@@ -1,0 +1,23 @@
+name: Erro no curso
+description: Uma palavra, tradução ou explicação está errada
+title: '[Conteúdo] '
+labels: [conteúdo]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Id do item
+      description: A app preenche este campo por ti quando usas "Reportar erro".
+  - type: textarea
+    id: texto
+    attributes:
+      label: Texto com o erro
+    validations:
+      required: true
+  - type: textarea
+    id: comentario
+    attributes:
+      label: O que está errado e como devia ser?
+      description: O repositório é público. Não escrevas dados pessoais.
+    validations:
+      required: true
