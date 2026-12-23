@@ -3,7 +3,7 @@
 | Fase | Tema                       | Estado                |
 | ---- | -------------------------- | --------------------- |
 | 0    | Fundações                  | À espera de aprovação |
-| 1    | Currículo e guia           | Por começar           |
+| 1    | Currículo e guia           | Em curso              |
 | 2    | Design                     | Por começar           |
 | 3    | Fatia vertical (unidade 1) | Por começar           |
 | 4    | A1 completo                | Por começar           |

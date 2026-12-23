@@ -39,4 +39,4 @@ App gratuita (PWA, uso não comercial) para aprender romeno até ao B2 com expli
 
 ## Estado
 
-Fase 0 concluída, à espera de aprovação. Detalhes em `docs/PROGRESS.md`.
+Fase 0 aprovada. Fase 1 (currículo) em curso. Detalhes em `docs/PROGRESS.md`.
