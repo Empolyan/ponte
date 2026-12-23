@@ -13,15 +13,14 @@
 | 8    | B2 completo                | Por começar |
 | 9    | Polimento final            | Por começar |
 
-## Fase 2 — Design (à espera da escolha da direção)
+## Fase 2 — Design (em curso)
 
 **Feito**
 
-- Três direções com os mesmos seis ecrãs e textos: Ponto, Linha e Palavra. Estão em `design/`, com o pedido em `design/PEDIDO.md`.
+- Três direções com os mesmos seis ecrãs e textos: Ponto, Linha e Palavra. O dono do produto escolheu a **Palavra**. Estão em `design/`, com o pedido em `design/PEDIDO.md`.
 
 **Falta**
 
-- [ ] O dono do produto escolhe uma direção. Só depois se muda a app.
 - [ ] Sistema de design, navegação e ecrãs base com dados de exemplo.
 
 **Como testar**

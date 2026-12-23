@@ -27,3 +27,11 @@
 ## ADR-007 — Sem `eslint-plugin-jsx-a11y`
 
 2026-12-23. O plugin ainda não suporta o ESLint 10. **Decisão:** garantir a acessibilidade com React Aria e com o axe em testes de browser.
+
+## ADR-008 — Direção visual «Palavra»
+
+2026-12-23. O dono do produto escolheu a direção Palavra entre três (`docs/design/`). **Decisão:** o romeno aparece sempre em Ysabeau e o português em Commissioner, ambas OFL e servidas pela app. A cor de marca, com peso mais grosso, só aparece nas partes da palavra que mudam (artigo e terminação) e na ação principal. As partes que mudam escrevem-se nos dados entre `[ ]`: `[o] cas[ă]`.
+
+## ADR-009 — Dados de exemplo na Fase 2
+
+2026-12-23. Os ecrãs precisam de dados antes de haver unidades e progresso. **Decisão:** `packages/content/demo/`, com ids `demo.*` e esquema próprio, e um aviso na app. Sai quando a unidade 1 e o progresso verdadeiro existirem.
