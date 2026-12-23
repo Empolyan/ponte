@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+
+/* Tokens provisórios: a paleta e a tipografia definitivas são escolhidas na Fase 2. */
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(#f7f6f3, #15191d);
+  --surface-raised: light-dark(#ffffff, #1f252b);
+  --text: light-dark(#1b2226, #eef1f2);
+  --text-muted: light-dark(#55626a, #a9b5bb);
+  --line: light-dark(#dcdad3, #343d45);
+  --brand: light-dark(#1d4e5f, #8cc7d9);
+  --on-brand: light-dark(#ffffff, #10222a);
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-surface text-text min-h-dvh font-sans antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
