@@ -178,11 +178,11 @@
         },
         {
           "form": "definite",
-          "target": "copil[ul]",
+          "target": "copi[lul]",
           "source": "a criança"
         }
       ],
-      "example": "Au [un] copil."
+      "example": "Au [un] copi[l]."
     },
     {
       "item": {
@@ -250,11 +250,11 @@
       },
       "unitNumber": 3,
       "state": "known",
-      "headword": "frate",
+      "headword": "fra[te]",
       "forms": [
         {
           "form": "singular",
-          "target": "[un] frate",
+          "target": "[un] fra[te]",
           "source": "um irmão"
         },
         {
@@ -264,11 +264,11 @@
         },
         {
           "form": "definite",
-          "target": "frate[le]",
+          "target": "fra[tele]",
           "source": "o irmão"
         }
       ],
-      "example": "Am [un] frate."
+      "example": "Am [un] fra[te]."
     },
     {
       "item": {
@@ -319,21 +319,21 @@
       "unitNumber": 1,
       "note": {
         "id": "demo.g.a-fi",
-        "title": "O verbo «ser» e «estar»",
+        "title": "[[A fi]]: «ser» e «estar»",
         "summary": "Em romeno, [[a fi]] vale por «ser» e por «estar».",
         "explanation": [
-          "No singular: [[sunt]], [[ești]], [[este]].",
+          "No singular: [[sunt]], [[ești]], [[este]]. No dia a dia, ouve-se também [[e]] em vez de [[este]].",
           "O pronome costuma ficar de fora, porque o verbo já mostra a pessoa."
         ],
-        "comparison": "O português separa «sou» de «estou». O romeno usa [[sunt]] nos dois casos.",
+        "comparison": "O romeno usa o mesmo verbo onde o português separa «ser» de «estar»: [[sunt]] é «sou» e «estou».",
         "tables": [
           {
-            "caption": "A fi no singular",
+            "caption": "[[A fi]] no singular",
             "headers": ["Romeno", "Português"],
             "rows": [
-              ["eu sunt", "eu sou, eu estou"],
-              ["tu ești", "tu és, tu estás"],
-              ["el este, ea este", "ele é, ela está"]
+              ["[[eu sunt]]", "eu sou ou estou"],
+              ["[[tu ești]]", "tu és ou estás"],
+              ["[[el este, ea este]]", "ele é ou está, ela é ou está"]
             ]
           }
         ],
@@ -360,7 +360,7 @@
       "unitNumber": 3,
       "note": {
         "id": "demo.g.un-o",
-        "title": "Um e uma: un, o",
+        "title": "Um e uma: [[un]], [[o]]",
         "summary": "Antes do nome, usa [[un]] no masculino e no neutro e [[o]] no feminino.",
         "explanation": [
           "O romeno tem três géneros: masculino, feminino e neutro.",
@@ -372,9 +372,9 @@
             "caption": "Artigo indefinido no singular",
             "headers": ["Género", "Romeno", "Português"],
             "rows": [
-              ["Masculino", "un frate", "um irmão"],
-              ["Feminino", "o soră", "uma irmã"],
-              ["Neutro", "un animal", "um animal"]
+              ["Masculino", "[[un frate]]", "um irmão"],
+              ["Feminino", "[[o soră]]", "uma irmã"],
+              ["Neutro", "[[un animal]]", "um animal"]
             ]
           }
         ],
@@ -397,23 +397,23 @@
       "unitNumber": 3,
       "note": {
         "id": "demo.g.a-avea",
-        "title": "O verbo «ter»",
-        "summary": "[[A avea]] significa «ter» e tem uma forma para quase todas as pessoas.",
+        "title": "[[A avea]]: «ter»",
+        "summary": "[[A avea]] significa «ter» e tem uma forma diferente para cada pessoa.",
         "explanation": [
           "As formas são curtas: [[am]], [[ai]], [[are]], [[avem]], [[aveți]], [[au]]."
         ],
         "comparison": "Tal como em português, o pronome pode ficar de fora: [[Am o soră]], «Tenho uma irmã».",
         "tables": [
           {
-            "caption": "A avea no presente",
+            "caption": "[[A avea]] no presente",
             "headers": ["Romeno", "Português"],
             "rows": [
-              ["eu am", "eu tenho"],
-              ["tu ai", "tu tens"],
-              ["el are, ea are", "ele tem, ela tem"],
-              ["noi avem", "nós temos"],
-              ["voi aveți", "vocês têm"],
-              ["ei au, ele au", "eles têm, elas têm"]
+              ["[[eu am]]", "eu tenho"],
+              ["[[tu ai]]", "tu tens"],
+              ["[[el are, ea are]]", "ele tem, ela tem"],
+              ["[[noi avem]]", "nós temos"],
+              ["[[voi aveți]]", "vocês têm"],
+              ["[[ei au, ele au]]", "eles têm, elas têm"]
             ]
           }
         ],
