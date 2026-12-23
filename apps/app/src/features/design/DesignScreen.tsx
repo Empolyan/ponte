@@ -1,33 +1,21 @@
 import { useLingui } from '@lingui/react';
-import demoData from '@ponte/content/demo/ro/pt-PT.json';
-import languageData from '@ponte/content/languages/ro.json';
-import { demoSchema, languageConfigSchema } from '@ponte/core';
 import { useState, type ReactNode } from 'react';
 import { Button } from '../../components/Button.tsx';
 import { Card } from '../../components/Card.tsx';
 import { Chip } from '../../components/Chip.tsx';
-import { CourseLanguageContext } from '../../components/courseLanguage.ts';
 import { Icon, iconNames } from '../../components/Icon.tsx';
+import { Page } from '../../components/Page.tsx';
 import { ProgressThread } from '../../components/ProgressThread.tsx';
-import { SegmentedControl } from '../../components/SegmentedControl.tsx';
+import { RichText } from '../../components/RichText.tsx';
 import { TargetText } from '../../components/TargetText.tsx';
 import { TextField } from '../../components/TextField.tsx';
 import { ButtonLink, ExternalLink, TextLink } from '../../components/TextLink.tsx';
 import { WordForms } from '../../components/WordForms.tsx';
-import { applyTheme, type Theme } from '../../design/theme.ts';
+import { useDemo } from '../demo/content.ts';
+import { ThemeControl } from '../settings/ThemeControl.tsx';
+import { useScreenTitle } from '../shell/screenTitle.ts';
+import { useWordLabels } from '../words/labels.ts';
 import { ChoiceExample, FeedbackExamples, WritingExample } from './ExerciseExamples.tsx';
-
-const demo = demoSchema.parse(demoData);
-const language = languageConfigSchema.parse(languageData);
-const courseLanguage = { target: language, source: demo.sourceLanguage };
-
-export function DesignScreen() {
-  return (
-    <CourseLanguageContext value={courseLanguage}>
-      <Catalogue />
-    </CourseLanguageContext>
-  );
-}
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -38,9 +26,11 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function Catalogue() {
+export function DesignScreen() {
   const { i18n } = useLingui();
-  const [theme, setTheme] = useState<Theme>('system');
+  const { demo, language } = useDemo();
+  const { states, forms } = useWordLabels();
+  useScreenTitle(i18n._('design.title'));
   const [sample, setSample] = useState(demo.units[2]?.title ?? '');
   const [query, setQuery] = useState('');
   const [note, setNote] = useState('');
@@ -48,21 +38,9 @@ function Catalogue() {
   const word = demo.vocab.find(({ item }) => item.id === 'demo.v.casa');
 
   return (
-    <div className="flex flex-col gap-10">
+    <Page>
       <h1 className="text-heading font-strong">{i18n._('design.title')}</h1>
-      <SegmentedControl
-        label={i18n._('theme.label')}
-        value={theme}
-        onChange={(next) => {
-          setTheme(next);
-          applyTheme(next);
-        }}
-        options={[
-          { id: 'system', label: i18n._('theme.system') },
-          { id: 'light', label: i18n._('theme.light') },
-          { id: 'dark', label: i18n._('theme.dark') },
-        ]}
-      />
+      <ThemeControl />
 
       <Section title={i18n._('design.target')}>
         <TextField
@@ -91,11 +69,7 @@ function Catalogue() {
           <TargetText as="p" size="hero" text={word.headword} />
           <WordForms
             forms={word.forms.map(({ form, target, source }) => ({
-              label: {
-                singular: i18n._('form.singular'),
-                plural: i18n._('form.plural'),
-                definite: i18n._('form.definite'),
-              }[form],
+              label: forms[form],
               target,
               source,
             }))}
@@ -163,12 +137,12 @@ function Catalogue() {
 
       <Section title={i18n._('design.card')}>
         <Card>
-          <p lang={demo.sourceLanguage} className="font-strong">
-            {demo.grammar[1]?.note.title}
+          <p className="font-strong">
+            <RichText text={demo.grammar[1]?.note.title ?? ''} />
           </p>
           <p className="mt-2 flex flex-wrap gap-2">
             <Chip>{i18n._('unit.number', { number: 3 })}</Chip>
-            <Chip>{i18n._('word.learning')}</Chip>
+            <Chip>{states.learning}</Chip>
           </p>
         </Card>
       </Section>
@@ -198,6 +172,6 @@ function Catalogue() {
       <Section title={i18n._('design.feedback')}>
         <FeedbackExamples demo={demo} />
       </Section>
-    </div>
+    </Page>
   );
 }

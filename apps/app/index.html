@@ -33,6 +33,13 @@
       crossorigin
     />
     <title>Ponte</title>
+    <script>
+      // Evita um clarão ao abrir com o tema forçado. Ver `applyTheme` em src/design/theme.ts.
+      try {
+        const theme = localStorage.getItem('ponte-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

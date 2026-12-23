@@ -13,8 +13,8 @@ function withoutSign(character: string) {
 export function MissingSigns({ label, word }: { label: string; word: string }) {
   const { code, direction } = useCourseLanguage().target;
   return (
-    <div className="@container flex flex-wrap items-center justify-between gap-x-4">
-      <p className="flex-[1_1_8rem]">{label}</p>
+    <div className="@container flex flex-wrap items-center justify-between gap-x-4 sm:justify-start sm:gap-x-12">
+      <p className="flex-[1_1_8rem] sm:flex-initial">{label}</p>
       <p lang={code} dir={direction} className="font-target font-medium max-w-full">
         <span className="sr-only">{word}</span>
         <span

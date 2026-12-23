@@ -3,8 +3,8 @@ import { Fragment, type CSSProperties } from 'react';
 import { useCourseLanguage } from './courseLanguage.ts';
 import { fitLines, longestWord, splitWords, type Piece, type Word } from './fitText.ts';
 
-/** Largura máxima do texto gigante, em percentagem do espaço. Ex.: 32.5 → «O / familie». */
-const GIANT = { word: 26.5, title: 32.5, hero: 54 } as const;
+/** Largura máxima do texto gigante, em percentagem do espaço. Ex.: 37 → «O / familie». */
+const GIANT = { word: 29, title: 37, hero: 61.5 } as const;
 /** Num `span`, parte do espaço que a palavra mais longa pode ocupar: sobra lugar para o resto. */
 const FLOWING = { index: 62, option: 70, form: 48, phrase: 100 } as const;
 
@@ -20,6 +20,8 @@ interface TargetTextProps {
   gaps?: readonly (string | null)[];
   /** Tira o traço das lacunas depois de respondidas. */
   isResolved?: boolean;
+  /** Palavra em destaque numa lista: a unidade em curso. */
+  isStrong?: boolean;
   id?: string;
 }
 
@@ -30,10 +32,12 @@ export function TargetText({
   as: Tag = 'span',
   gaps = [],
   isResolved = false,
+  isStrong = false,
   id,
 }: TargetTextProps) {
   const { code, direction } = useCourseLanguage().target;
   const words = splitWords(text);
+  const weight = isStrong ? 'font-mark' : 'font-medium';
   const shared = { id, lang: code, dir: direction };
   const pieces = (word: Word) =>
     word.map((piece, index) => (
@@ -43,9 +47,9 @@ export function TargetText({
   if (size === 'word' || size === 'title' || size === 'hero') {
     const { lines, width } = fitLines(words, { gaps, widest: 100 / GIANT[size] });
     return (
-      <Tag {...shared} className="font-target font-medium @container block w-full">
+      <Tag {...shared} className={`font-target ${weight} @container block w-full`}>
         <span
-          className="target-fit block"
+          className="target-fit -ml-[0.03em] block"
           style={
             {
               '--fit': width,
@@ -70,7 +74,7 @@ export function TargetText({
     const fontSize =
       size === 'inline' ? `min(1.1875em, ${100 / longestWord(words, gaps)}cqi)` : undefined;
     return (
-      <Tag {...shared} className="font-target font-medium leading-none" style={{ fontSize }}>
+      <Tag {...shared} className={`font-target ${weight} leading-none`} style={{ fontSize }}>
         {joinWords(words, pieces)}
       </Tag>
     );
@@ -81,7 +85,7 @@ export function TargetText({
   return (
     <Tag
       {...shared}
-      className={`font-target font-medium ${isBlock ? '@container block w-full' : ''}`}
+      className={`font-target ${weight} ${isBlock ? '@container block w-full' : ''}`}
     >
       <span
         className={`target-flow ${isBlock ? 'block' : ''}`}

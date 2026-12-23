@@ -8,7 +8,9 @@ const linesOf = (text: string, widest: number) =>
 
 describe('fitLines', () => {
   it('deixa numa linha o que cabe no tamanho máximo', () => {
-    expect(linesOf('{1} frate', 3.77)).toEqual(['_ frate']);
+    // 100 / 29: o tamanho `word`, usado nas frases dos exercícios.
+    expect(linesOf('{1} frate', 100 / 29)).toEqual(['_ frate']);
+    expect(linesOf('[un] frate', 100 / 29)).toEqual(['un frate']);
   });
 
   it.each([

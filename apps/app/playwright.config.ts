@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const url = 'http://localhost:4173/ponte/';
+// Outra porta quando a 4173 está ocupada por outro projeto ou worktree.
+const port = process.env.PONTE_E2E_PORT ?? '4173';
+const url = `http://localhost:${port}/ponte/`;
 
 export default defineConfig({
   testDir: 'e2e',
@@ -14,7 +16,7 @@ export default defineConfig({
   ],
   // Testa a versão compilada, a única com service worker.
   webServer: {
-    command: 'pnpm build && pnpm preview --port 4173 --strictPort',
+    command: `pnpm build && pnpm preview --port ${port} --strictPort`,
     url,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

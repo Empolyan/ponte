@@ -9,86 +9,288 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as DesignRouteImport } from './routes/design'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as LessonRouteImport } from './routes/lesson'
+import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppAboutRouteImport } from './routes/_app/about'
+import { Route as AppDesignRouteImport } from './routes/_app/design'
+import { Route as AppProgressRouteImport } from './routes/_app/progress'
+import { Route as AppReviewRouteImport } from './routes/_app/review'
+import { Route as AppSettingsRouteImport } from './routes/_app/settings'
+import { Route as AppGrammarIndexRouteImport } from './routes/_app/grammar/index'
+import { Route as AppGrammarNoteIdRouteImport } from './routes/_app/grammar/$noteId'
+import { Route as AppWordsIndexRouteImport } from './routes/_app/words/index'
+import { Route as AppWordsWordIdRouteImport } from './routes/_app/words/$wordId'
 
-const IndexRoute = IndexRouteImport.update({
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LessonRoute = LessonRouteImport.update({
+  id: '/lesson',
+  path: '/lesson',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
 } as any)
-const AboutRoute = AboutRouteImport.update({
+const AppAboutRoute = AppAboutRouteImport.update({
   id: '/about',
   path: '/about',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
 } as any)
-const DesignRoute = DesignRouteImport.update({
+const AppDesignRoute = AppDesignRouteImport.update({
   id: '/design',
   path: '/design',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProgressRoute = AppProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppReviewRoute = AppReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsRoute = AppSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGrammarIndexRoute = AppGrammarIndexRouteImport.update({
+  id: '/grammar/',
+  path: '/grammar/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGrammarNoteIdRoute = AppGrammarNoteIdRouteImport.update({
+  id: '/grammar/$noteId',
+  path: '/grammar/$noteId',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppWordsIndexRoute = AppWordsIndexRouteImport.update({
+  id: '/words/',
+  path: '/words/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppWordsWordIdRoute = AppWordsWordIdRouteImport.update({
+  id: '/words/$wordId',
+  path: '/words/$wordId',
+  getParentRoute: () => AppRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/design': typeof DesignRoute
+  '/': typeof AppIndexRoute
+  '/lesson': typeof LessonRoute
+  '/about': typeof AppAboutRoute
+  '/design': typeof AppDesignRoute
+  '/progress': typeof AppProgressRoute
+  '/review': typeof AppReviewRoute
+  '/settings': typeof AppSettingsRoute
+  '/grammar/$noteId': typeof AppGrammarNoteIdRoute
+  '/words/$wordId': typeof AppWordsWordIdRoute
+  '/grammar/': typeof AppGrammarIndexRoute
+  '/words/': typeof AppWordsIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/design': typeof DesignRoute
+  '/lesson': typeof LessonRoute
+  '/about': typeof AppAboutRoute
+  '/design': typeof AppDesignRoute
+  '/progress': typeof AppProgressRoute
+  '/review': typeof AppReviewRoute
+  '/settings': typeof AppSettingsRoute
+  '/': typeof AppIndexRoute
+  '/grammar/$noteId': typeof AppGrammarNoteIdRoute
+  '/words/$wordId': typeof AppWordsWordIdRoute
+  '/grammar': typeof AppGrammarIndexRoute
+  '/words': typeof AppWordsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/design': typeof DesignRoute
+  '/_app': typeof AppRouteWithChildren
+  '/lesson': typeof LessonRoute
+  '/_app/about': typeof AppAboutRoute
+  '/_app/design': typeof AppDesignRoute
+  '/_app/progress': typeof AppProgressRoute
+  '/_app/review': typeof AppReviewRoute
+  '/_app/settings': typeof AppSettingsRoute
+  '/_app/': typeof AppIndexRoute
+  '/_app/grammar/$noteId': typeof AppGrammarNoteIdRoute
+  '/_app/words/$wordId': typeof AppWordsWordIdRoute
+  '/_app/grammar/': typeof AppGrammarIndexRoute
+  '/_app/words/': typeof AppWordsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/design'
+  fullPaths:
+    | '/'
+    | '/lesson'
+    | '/about'
+    | '/design'
+    | '/progress'
+    | '/review'
+    | '/settings'
+    | '/grammar/$noteId'
+    | '/words/$wordId'
+    | '/grammar/'
+    | '/words/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/design'
-  id: '__root__' | '/' | '/about' | '/design'
+  to:
+    | '/lesson'
+    | '/about'
+    | '/design'
+    | '/progress'
+    | '/review'
+    | '/settings'
+    | '/'
+    | '/grammar/$noteId'
+    | '/words/$wordId'
+    | '/grammar'
+    | '/words'
+  id:
+    | '__root__'
+    | '/_app'
+    | '/lesson'
+    | '/_app/about'
+    | '/_app/design'
+    | '/_app/progress'
+    | '/_app/review'
+    | '/_app/settings'
+    | '/_app/'
+    | '/_app/grammar/$noteId'
+    | '/_app/words/$wordId'
+    | '/_app/grammar/'
+    | '/_app/words/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
-  DesignRoute: typeof DesignRoute
+  AppRoute: typeof AppRouteWithChildren
+  LessonRoute: typeof LessonRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lesson': {
+      id: '/lesson'
+      path: '/lesson'
+      fullPath: '/lesson'
+      preLoaderRoute: typeof LessonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/': {
+      id: '/_app/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/about': {
-      id: '/about'
+    '/_app/about': {
+      id: '/_app/about'
       path: '/about'
       fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppAboutRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/design': {
-      id: '/design'
+    '/_app/design': {
+      id: '/_app/design'
       path: '/design'
       fullPath: '/design'
-      preLoaderRoute: typeof DesignRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppDesignRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/progress': {
+      id: '/_app/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof AppProgressRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/review': {
+      id: '/_app/review'
+      path: '/review'
+      fullPath: '/review'
+      preLoaderRoute: typeof AppReviewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/settings': {
+      id: '/_app/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/grammar/': {
+      id: '/_app/grammar/'
+      path: '/grammar'
+      fullPath: '/grammar/'
+      preLoaderRoute: typeof AppGrammarIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/grammar/$noteId': {
+      id: '/_app/grammar/$noteId'
+      path: '/grammar/$noteId'
+      fullPath: '/grammar/$noteId'
+      preLoaderRoute: typeof AppGrammarNoteIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/words/': {
+      id: '/_app/words/'
+      path: '/words'
+      fullPath: '/words/'
+      preLoaderRoute: typeof AppWordsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/words/$wordId': {
+      id: '/_app/words/$wordId'
+      path: '/words/$wordId'
+      fullPath: '/words/$wordId'
+      preLoaderRoute: typeof AppWordsWordIdRouteImport
+      parentRoute: typeof AppRoute
     }
   }
 }
 
+interface AppRouteChildren {
+  AppAboutRoute: typeof AppAboutRoute
+  AppDesignRoute: typeof AppDesignRoute
+  AppProgressRoute: typeof AppProgressRoute
+  AppReviewRoute: typeof AppReviewRoute
+  AppSettingsRoute: typeof AppSettingsRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppGrammarNoteIdRoute: typeof AppGrammarNoteIdRoute
+  AppWordsWordIdRoute: typeof AppWordsWordIdRoute
+  AppGrammarIndexRoute: typeof AppGrammarIndexRoute
+  AppWordsIndexRoute: typeof AppWordsIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAboutRoute: AppAboutRoute,
+  AppDesignRoute: AppDesignRoute,
+  AppProgressRoute: AppProgressRoute,
+  AppReviewRoute: AppReviewRoute,
+  AppSettingsRoute: AppSettingsRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppGrammarNoteIdRoute: AppGrammarNoteIdRoute,
+  AppWordsWordIdRoute: AppWordsWordIdRoute,
+  AppGrammarIndexRoute: AppGrammarIndexRoute,
+  AppWordsIndexRoute: AppWordsIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
-  DesignRoute: DesignRoute,
+  AppRoute: AppRouteWithChildren,
+  LessonRoute: LessonRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

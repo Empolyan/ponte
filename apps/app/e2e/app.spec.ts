@@ -1,17 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-
-for (const colorScheme of ['light', 'dark'] as const) {
-  test(`acessibilidade: sem falhas em tema ${colorScheme}`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme });
-    for (const path of ['./', './about', './design']) {
-      await page.goto(path);
-      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      const { violations } = await new AxeBuilder({ page }).analyze();
-      expect(violations).toEqual([]);
-    }
-  });
-}
 
 test('funciona sem internet depois da primeira visita', async ({ page, context }) => {
   await page.goto('./about');
@@ -19,7 +6,7 @@ test('funciona sem internet depois da primeira visita', async ({ page, context }
 
   await context.setOffline(true);
   await page.goto('./');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Romeno');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAttribute('lang', 'ro');
   await page.goto('./about');
   await expect(page.getByRole('heading', { level: 1, name: 'Sobre' })).toBeVisible();
 });

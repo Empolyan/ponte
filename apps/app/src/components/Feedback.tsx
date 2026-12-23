@@ -35,7 +35,9 @@ export function Feedback({ result, answer, explanation, children, actions }: Fee
   return (
     <div
       className={
-        result ? `px-gutter pb-gutter animate-rise border-t-3 pt-4 ${tones[result].surface}` : ''
+        result
+          ? `px-gutter pb-[max(var(--spacing-gutter),env(safe-area-inset-bottom))] animate-rise border-t-3 pt-4 ${tones[result].surface}`
+          : ''
       }
     >
       <div role="status" className="@container flex flex-col gap-3">
@@ -64,7 +66,11 @@ export function Feedback({ result, answer, explanation, children, actions }: Fee
         )}
       </div>
       {result && children && <div className="mt-2">{children}</div>}
-      {result && actions && <div className="mt-4 flex flex-col items-center gap-1">{actions}</div>}
+      {result && actions && (
+        <div className="mt-4 flex flex-col items-center gap-1 sm:flex-row-reverse sm:flex-wrap sm:justify-between sm:[&>button]:w-auto sm:[&>button]:min-w-56">
+          {actions}
+        </div>
+      )}
     </div>
   );
 }

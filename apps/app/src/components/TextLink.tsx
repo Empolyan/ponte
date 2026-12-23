@@ -1,7 +1,7 @@
 import { createLink } from '@tanstack/react-router';
 import type { ComponentProps } from 'react';
 import { buttonClass } from './buttonStyles.ts';
-import { Icon } from './Icon.tsx';
+import { Icon, type IconName } from './Icon.tsx';
 
 const linkClass =
   'inline-flex min-h-touch items-center gap-1 underline decoration-outline decoration-1 underline-offset-[0.25em] hover:decoration-ink';
@@ -25,5 +25,14 @@ export function ExternalLink({ children, ...props }: AnchorProps & { href: strin
 export const ButtonLink = createLink(
   ({ variant = 'primary', ...props }: AnchorProps & { variant?: 'primary' | 'secondary' }) => (
     <a {...props} className={buttonClass(variant)} />
+  ),
+);
+
+/** Só ícone: o nome acessível é obrigatório. */
+export const IconLink = createLink(
+  ({ icon, ...props }: AnchorProps & { icon: IconName; 'aria-label': string }) => (
+    <a {...props} className={buttonClass('icon')}>
+      <Icon name={icon} />
+    </a>
   ),
 );
