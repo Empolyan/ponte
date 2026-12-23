@@ -1,0 +1,3 @@
+#!/bin/sh
+# Procura segredos e dados pessoais antes de cada push.
+pnpm audit:privacy

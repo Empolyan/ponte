@@ -1,0 +1,37 @@
+{
+  "name": "ponte",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @ponte/app dev",
+    "build": "pnpm --filter @ponte/app build",
+    "preview": "pnpm --filter @ponte/app preview",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "test:e2e": "pnpm --filter @ponte/app test:e2e",
+    "validate:content": "pnpm --filter @ponte/tools validate:content",
+    "audit:privacy": "pnpm --filter @ponte/tools audit:privacy",
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm validate:content",
+    "prepare": "git config core.hooksPath .githooks || exit 0"
+  },
+  "devDependencies": {
+    "@eslint/js": "catalog:",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
+    "globals": "catalog:",
+    "prettier": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "vitest": "catalog:"
+  }
+}
