@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react';
 import { createFileRoute } from '@tanstack/react-router';
-import { useOfflineStatus, type OfflineStatus } from '../features/pwa/useOfflineStatus.ts';
+import { useOfflineStatus, type OfflineStatus } from '../features/pwa/offlineStatus.ts';
 
 export const Route = createFileRoute('/about')({ component: AboutScreen });
 
@@ -12,6 +12,7 @@ function AboutScreen() {
   const offlineText: Record<OfflineStatus, string> = {
     checking: i18n._('about.offline.checking'),
     ready: i18n._('about.offline.ready'),
+    failed: i18n._('about.offline.failed'),
     unsupported: i18n._('about.offline.unsupported'),
   };
 

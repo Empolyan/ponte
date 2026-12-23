@@ -1,6 +1,7 @@
 import { useLingui } from '@lingui/react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { Button } from '../../components/Button.tsx';
+import { reportRegistrationError } from './offlineStatus.ts';
 
 /** Avisa quando há uma versão nova; só recarrega se a pessoa quiser. */
 export function UpdatePrompt() {
@@ -8,7 +9,7 @@ export function UpdatePrompt() {
   const {
     needRefresh: [needRefresh, setNeedRefresh],
     updateServiceWorker,
-  } = useRegisterSW();
+  } = useRegisterSW({ onRegisterError: reportRegistrationError });
 
   return (
     <div role="status" className="fixed inset-x-0 bottom-0 z-10 mx-auto max-w-2xl">

@@ -27,6 +27,10 @@ msgid "about.offline.checking"
 msgstr "A preparar a app para funcionar sem internet…"
 
 #. js-lingui-explicit-id
+msgid "about.offline.failed"
+msgstr "Não foi possível guardar a app neste dispositivo. Fecha-a e volta a abri-la com internet."
+
+#. js-lingui-explicit-id
 msgid "about.offline.ready"
 msgstr "Pronta: a app já funciona sem internet neste dispositivo."
 

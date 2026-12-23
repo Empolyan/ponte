@@ -20,8 +20,9 @@ const RULES: { rule: string; pattern: RegExp; allow?: RegExp }[] = [
   {
     rule: 'email',
     pattern: /[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b/gi,
-    // O último é o contacto público de uma biblioteca, que aparece em pnpm-lock.yaml.
-    allow: /@users\.noreply\.github\.com$|^noreply@|@example\.(?:com|org)$|^i@izs\.me$/i,
+    // Endereços públicos: o autor de uma biblioteca (pnpm-lock.yaml) e a assinatura do Dependabot.
+    allow:
+      /@users\.noreply\.github\.com$|^noreply@|@example\.(?:com|org)$|^i@izs\.me$|^support@github\.com$/i,
   },
   {
     rule: 'caminho pessoal',
