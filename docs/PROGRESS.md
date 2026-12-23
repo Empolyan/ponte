@@ -3,8 +3,8 @@
 | Fase | Tema                       | Estado      |
 | ---- | -------------------------- | ----------- |
 | 0    | Fundações                  | Aprovada    |
-| 1    | Currículo e guia           | Por aprovar |
-| 2    | Design                     | Por começar |
+| 1    | Currículo e guia           | Aprovada    |
+| 2    | Design                     | Em curso    |
 | 3    | Fatia vertical (unidade 1) | Por começar |
 | 4    | A1 completo                | Por começar |
 | 5    | Áudio                      | Por começar |
@@ -13,7 +13,7 @@
 | 8    | B2 completo                | Por começar |
 | 9    | Polimento final            | Por começar |
 
-## Fase 1 — Currículo e guia (à espera de aprovação)
+## Fase 1 — Currículo e guia (aprovada)
 
 **Feito**
 
@@ -21,10 +21,6 @@
 - `CONTENT_GUIDE.md`: tom, português, romeno, exercícios, tamanhos e revisão.
 - Revisão dos dois documentos pelo `revisor-romeno`, em duas passagens. Registo em `content-audit/curriculo.md`, com o que ficou por confirmar.
 - Limite de palavras por unidade no validador: 48 (6 lições × 8 palavras).
-
-**Falta**
-
-- [ ] Aprovação do dono do produto. Só depois começa a Fase 2.
 
 **Para as próximas fases**
 
