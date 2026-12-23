@@ -24,6 +24,14 @@ test('funciona sem internet depois da primeira visita', async ({ page, context }
   await expect(page.getByRole('heading', { level: 1, name: 'Sobre' })).toBeVisible();
 });
 
+test('avisa quando não consegue preparar o uso sem internet', async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.serviceWorker.register = () => Promise.reject(new Error('blocked'));
+  });
+  await page.goto('./about');
+  await expect(page.getByText('Não foi possível guardar a app')).toBeVisible();
+});
+
 test('o manifest permite instalar a app', async ({ page, request, baseURL }) => {
   await page.goto('./');
   const href = await page.locator('link[rel="manifest"]').getAttribute('href');

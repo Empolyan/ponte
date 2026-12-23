@@ -3,6 +3,12 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: monthly }
+    ignore:
+      # TypeScript 6.0 (ADR-001) e tipos da mesma versão do Node usada no projeto.
+      - dependency-name: typescript
+        update-types: [version-update:semver-minor, version-update:semver-major]
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
