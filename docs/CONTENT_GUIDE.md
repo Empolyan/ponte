@@ -1,0 +1,122 @@
+# Guia de conteúdo
+
+Regras para quem escreve e revê o curso. Não há revisor humano: em caso de dúvida, confirma ou troca a palavra.
+
+## 1. Tom
+
+Falamos com um adulto que estuda sozinho, ao fim do dia, no telemóvel. Amigável, direto, sem infantilizar.
+
+- Trata o aluno por **tu**: «Repara no artigo», «Experimenta outra vez».
+- Explica o porquê numa ou duas frases. Se precisares de mais, divide.
+- Quando a resposta falha, diz o que está certo e porquê. Sem culpa, sem exclamações em série, sem emojis.
+- Usa o nome gramatical quando ajuda, com uma explicação simples na primeira vez.
+
+| Evita                                      | Prefere                                                                    |
+| ------------------------------------------ | -------------------------------------------------------------------------- |
+| «Ups! Quase lá, campeão!»                  | «_Casă_ é feminino, por isso leva _o_: _o casă_.»                          |
+| «O artigo definido é enclítico em romeno.» | «Em romeno, o artigo definido cola-se ao fim da palavra: _casă_ → _casa_.» |
+
+## 2. Português de Portugal
+
+Ortografia do Acordo de 1990, tal como usada em Portugal.
+
+| Nunca                    | Sempre                        |
+| ------------------------ | ----------------------------- |
+| estou fazendo            | estou a fazer                 |
+| ônibus, trem             | autocarro, comboio            |
+| celular, tela            | telemóvel, ecrã               |
+| café da manhã, banheiro  | pequeno-almoço, casa de banho |
+| geladeira, moça          | frigorífico, rapariga         |
+| me chamo Ana (a começar) | chamo-me Ana                  |
+
+- _Tu_ em romeno traduz-se por **tu**.
+- _Dumneavoastră_ traduz-se por **o senhor / a senhora**, ou pelo verbo na 3.ª pessoa sem pronome. Evita «você», que em Portugal pode soar brusco.
+- A tradução deve soar natural em português. Se for muito diferente do romeno, acrescenta uma nota com o sentido literal.
+
+## 3. Romeno
+
+- **ș e ț com vírgula**, nunca com cedilha. O validador bloqueia as cedilhas.
+- **â** no interior da palavra (_român_, _când_); **î** no início e no fim (_înțeleg_, _a coborî_). O _î_ mantém-se depois de um prefixo: _neînțeles_, _a reînvăța_.
+- **sunt, suntem, sunteți**, nunca _sînt_.
+- No A1–A2, só construções frequentes e neutras. No B1–B2, o que um nativo diria no dia a dia. O que for formal, familiar ou regional leva uma nota `register`.
+- Omite o pronome sujeito quando um nativo o omitiria: _Sunt acasă_, e não sempre _Eu sunt acasă_.
+- Nomes e lugares variados: Roménia, Portugal, cidade e campo, todas as idades e profissões.
+
+### Confirmar com fontes
+
+Sem certeza absoluta de um género, plural ou conjugação, consulta o [dexonline.ro](https://dexonline.ro) e regista o endereço em `sources`. Regista só páginas que abriste mesmo. Se a dúvida continuar, troca a palavra.
+
+## 4. Vocabulário
+
+- Escolhe palavras frequentes e úteis para os objetivos da unidade.
+- Primeiro a tradução mais comum; as outras só se forem precisas.
+- Cada palavra tem pelo menos um exemplo curto, que só usa palavras e gramática já dadas, além da própria.
+- Notas `falseFriend` só para semelhanças reais. Exemplo: _cald_ significa «quente», não «caldo».
+
+```json
+{
+  "id": "a1-u05.v.casa",
+  "target": "casă",
+  "translations": ["casa"],
+  "partOfSpeech": "noun",
+  "gender": "feminine",
+  "forms": { "plural": "case", "definite": "casa" },
+  "missingForms": [],
+  "examples": [{ "target": "Am o casă.", "source": "Tenho uma casa." }],
+  "notes": [],
+  "sources": []
+}
+```
+
+## 5. Gramática
+
+Uma nota ensina **uma** ideia, por esta ordem:
+
+1. `summary`: a regra numa frase.
+2. `explanation`: como funciona, em parágrafos curtos.
+3. `comparison`: o que é igual ao português e o que muda.
+4. `tables`: só quando a tabela ajuda.
+5. `examples`: frases que o aluno pode usar.
+6. `commonMistakes`: erros que um português faria mesmo.
+
+Exemplo de erro típico: _Am 20 ani_ → _Am 20 **de** ani_. A partir de 20, o romeno põe _de_ entre o número e o substantivo.
+
+Construções úteis ainda não ensinadas podem aparecer como **expressão fixa**, sem análise. Assinala-o no texto: «Por agora, aprende a frase inteira.»
+
+Marcação permitida nas explicações: `**negrito**`, `*itálico*` e `[[texto em romeno]]`. No curso, o romeno vai sempre dentro de `[[ ]]`, para receber a pronúncia certa.
+
+## 6. Exercícios
+
+- Cada exercício treina o que declara em `trains`, e esses itens já foram apresentados num passo anterior.
+- Começa por reconhecer (escolher, associar), passa a completar e só depois a produzir (traduzir, ditado).
+- **Aceita todas as respostas certas razoáveis.** «Estou em casa» → _Sunt acasă_ e _Eu sunt acasă_.
+- **As erradas têm de ser mesmo erradas.** Em «Ea ___ studentă», com _este_ como resposta, _e_ não pode ser alternativa errada, porque também está certo. _Sunt_ e _ești_ podem.
+- As alternativas erradas devem ser erros plausíveis, não absurdos.
+- Não repitas a mesma frase em exercícios seguidos.
+- `explanation` diz porque é que a resposta é aquela, em uma ou duas frases.
+
+## 7. Tamanho
+
+| Elemento             | Objetivo                              |
+| -------------------- | ------------------------------------- |
+| Lições por unidade   | 4 a 6, mais revisão e teste           |
+| Duração da lição     | 5 a 10 minutos                        |
+| Palavras por passo   | até 5                                 |
+| Palavras novas/lição | até 8                                 |
+| Notas de gramática   | 1 a 3 por unidade                     |
+| Teste da unidade     | 10 a 15 exercícios; passa-se com 70 % |
+
+Alterna os passos: nunca mais de dois seguidos sem o aluno fazer alguma coisa.
+
+## 8. Ids
+
+- Formato: `<nível>-u<unidade>.<tipo>.<nome>`, só com a–z, 0–9, `-` e `.`: `a1-u01.v.buna`, `a1-u01.g.a-fi`, `a1-u01.ex.012`.
+- Depois de publicado, um id nunca muda nem é reutilizado, porque o progresso dos alunos depende dele.
+
+## 9. Revisão
+
+1. Quem escreve corre `pnpm validate:content`.
+2. O `revisor-romeno`, que nunca é quem escreveu, procura erros de romeno, de português, de respostas em falta e de progressão.
+3. O relatório fica em `docs/content-audit/<unidade>.md`.
+4. Quem escreveu corrige, ou justifica com uma fonte.
+5. A unidade só entra em `main` sem erros por resolver.
