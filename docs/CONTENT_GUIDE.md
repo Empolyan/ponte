@@ -2,6 +2,8 @@
 
 Regras para quem escreve e revê o curso. Não há revisor humano: em caso de dúvida, confirma ou troca a palavra.
 
+Neste documento, o romeno aparece em _itálico_. No curso usa-se outra marcação, explicada na secção 5.
+
 ## 1. Tom
 
 Falamos com um adulto que estuda sozinho, ao fim do dia, no telemóvel. Amigável, direto, sem infantilizar.
@@ -30,13 +32,14 @@ Ortografia do Acordo de 1990, tal como usada em Portugal.
 | me chamo Ana (a começar) | chamo-me Ana                  |
 
 - _Tu_ em romeno traduz-se por **tu**.
-- _Dumneavoastră_ traduz-se por **o senhor / a senhora**, ou pelo verbo na 3.ª pessoa sem pronome. Evita «você», que em Portugal pode soar brusco.
+- _Voi_ traduz-se por **vocês**, com o verbo na 3.ª pessoa do plural. Nunca «vós».
+- _Dumneavoastră_ traduz-se por **o senhor / a senhora**, ou pelo verbo na 3.ª pessoa sem pronome. Evita «você», que em Portugal pode soar brusco. Para várias pessoas: **os senhores / as senhoras**.
 - A tradução deve soar natural em português. Se for muito diferente do romeno, acrescenta uma nota com o sentido literal.
 
 ## 3. Romeno
 
 - **ș e ț com vírgula**, nunca com cedilha. O validador bloqueia as cedilhas.
-- **â** no interior da palavra (_român_, _când_); **î** no início e no fim (_înțeleg_, _a coborî_). O _î_ mantém-se depois de um prefixo: _neînțeles_, _a reînvăța_.
+- **â** no interior da palavra (_român_, _când_); **î** no início e no fim (_înțeleg_, _a coborî_). O _î_ mantém-se depois de um prefixo: _neînțeles_, _a reîncepe_. O mesmo nas palavras compostas: _bineînțeles_.
 - **sunt, suntem, sunteți**, nunca _sînt_.
 - No A1–A2, só construções frequentes e neutras. No B1–B2, o que um nativo diria no dia a dia. O que for formal, familiar ou regional leva uma nota `register`.
 - Omite o pronome sujeito quando um nativo o omitiria: _Sunt acasă_, e não sempre _Eu sunt acasă_.
@@ -79,7 +82,7 @@ Uma nota ensina **uma** ideia, por esta ordem:
 5. `examples`: frases que o aluno pode usar.
 6. `commonMistakes`: erros que um português faria mesmo.
 
-Exemplo de erro típico: _Am 20 ani_ → _Am 20 **de** ani_. A partir de 20, o romeno põe _de_ entre o número e o substantivo.
+Exemplo de erro típico: _Am 20 ani_ → _Am 20 **de** ani_. De 20 a 100, o romeno põe _de_ entre o número e o substantivo. Acima de 100, contam os dois últimos algarismos: há _de_ se forem 00 ou de 20 a 99 (_120 **de** ani_), mas não de 01 a 19 (_101 ani, 119 ani_).
 
 Construções úteis ainda não ensinadas podem aparecer como **expressão fixa**, sem análise. Assinala-o no texto: «Por agora, aprende a frase inteira.»
 
@@ -90,6 +93,7 @@ Marcação permitida nas explicações: `**negrito**`, `*itálico*` e `[[texto e
 - Cada exercício treina o que declara em `trains`, e esses itens já foram apresentados num passo anterior.
 - Começa por reconhecer (escolher, associar), passa a completar e só depois a produzir (traduzir, ditado).
 - **Aceita todas as respostas certas razoáveis.** «Estou em casa» → _Sunt acasă_ e _Eu sunt acasă_.
+- Não listes respostas sem diacríticos (_Sunt acasa_). O motor de exercícios trata-as como «quase certo».
 - **As erradas têm de ser mesmo erradas.** Em «Ea ___ studentă», com _este_ como resposta, _e_ não pode ser alternativa errada, porque também está certo. _Sunt_ e _ești_ podem.
 - As alternativas erradas devem ser erros plausíveis, não absurdos.
 - Não repitas a mesma frase em exercícios seguidos.
