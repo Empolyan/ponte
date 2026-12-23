@@ -1,0 +1,26 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.tanstack/
+*.tsbuildinfo
+*.log
+
+# Segredos e definições locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+.claude/settings.local.json
+.claude/worktrees/
+.claude-mem.json
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
