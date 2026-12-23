@@ -21,7 +21,7 @@ App gratuita (PWA, uso não comercial) para aprender romeno até ao B2 com expli
 - `packages/content`: `registry.json`, `languages/<alvo>.json`, `courses/<alvo>/<origem>/`
 - `packages/ui-locales/locales/<língua>`: textos da interface (`messages.po`) e do manifest
 - `tools/src`: validador de conteúdo e auditoria de privacidade
-- `docs`: BRIEF, PROGRESS, DECISIONS (ADR), CONTRIBUTING, ADDING_A_LANGUAGE
+- `docs`: BRIEF, PROGRESS, DECISIONS (ADR), CURRICULUM, CONTENT_GUIDE, CONTRIBUTING, ADDING_A_LANGUAGE
 - `.claude/agents`: equipa de agentes (regras na secção 12 do brief)
 
 ## Convenções
@@ -39,4 +39,4 @@ App gratuita (PWA, uso não comercial) para aprender romeno até ao B2 com expli
 
 ## Estado
 
-Fase 0 concluída, à espera de aprovação. Detalhes em `docs/PROGRESS.md`.
+Fases 0 e 1 aprovadas. Fase 2 (design) em curso. Detalhes em `docs/PROGRESS.md`.

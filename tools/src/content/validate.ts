@@ -21,8 +21,8 @@ export interface Issue {
   message: string;
 }
 
-/** Limites por unidade. Provisórios até o currículo ser aprovado (Fase 1). */
-export const UNIT_LIMITS = { vocab: [10, 40], exercises: [15, 120] } as const;
+/** Limites por unidade. Máximo de palavras: 6 lições × 8 palavras (docs/CONTENT_GUIDE.md). */
+export const UNIT_LIMITS = { vocab: [10, 48], exercises: [15, 120] } as const;
 
 /** Ficheiros de cada unidade; `unit.json` tem os restantes campos. */
 const UNIT_PARTS = ['vocab', 'grammar', 'dialogues', 'exercises', 'lessons'] as const;

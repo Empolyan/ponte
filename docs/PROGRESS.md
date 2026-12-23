@@ -1,17 +1,37 @@
 # Progresso
 
-| Fase | Tema                       | Estado                |
-| ---- | -------------------------- | --------------------- |
-| 0    | Fundações                  | À espera de aprovação |
-| 1    | Currículo e guia           | Por começar           |
-| 2    | Design                     | Por começar           |
-| 3    | Fatia vertical (unidade 1) | Por começar           |
-| 4    | A1 completo                | Por começar           |
-| 5    | Áudio                      | Por começar           |
-| 6    | A2 completo                | Por começar           |
-| 7    | B1 completo                | Por começar           |
-| 8    | B2 completo                | Por começar           |
-| 9    | Polimento final            | Por começar           |
+| Fase | Tema                       | Estado      |
+| ---- | -------------------------- | ----------- |
+| 0    | Fundações                  | Aprovada    |
+| 1    | Currículo e guia           | Aprovada    |
+| 2    | Design                     | Em curso    |
+| 3    | Fatia vertical (unidade 1) | Por começar |
+| 4    | A1 completo                | Por começar |
+| 5    | Áudio                      | Por começar |
+| 6    | A2 completo                | Por começar |
+| 7    | B1 completo                | Por começar |
+| 8    | B2 completo                | Por começar |
+| 9    | Polimento final            | Por começar |
+
+## Fase 1 — Currículo e guia (aprovada)
+
+**Feito**
+
+- `CURRICULUM.md`: 52 unidades (A1 12, A2 12, B1 14, B2 14), 299 lições, cerca de 2 030 palavras e 151 notas de gramática. Inclui matriz de gramática e anexo de falsos amigos e pronúncia.
+- `CONTENT_GUIDE.md`: tom, português, romeno, exercícios, tamanhos e revisão.
+- Revisão dos dois documentos pelo `revisor-romeno`, em duas passagens. Registo em `content-audit/curriculo.md`, com o que ficou por confirmar.
+- Limite de palavras por unidade no validador: 48 (6 lições × 8 palavras).
+
+**Para as próximas fases**
+
+- Géneros, plurais e conjugações confirmam-se no dexonline ao escrever cada unidade.
+- a2-u11 é a unidade mais densa: vigiar a carga ao escrevê-la.
+
+**Como testar**
+
+1. Em `CURRICULUM.md`, lê a secção 1 e a tabela-resumo de cada nível.
+2. Abre duas ou três unidades ao acaso. Os objetivos «Consigo…» são coisas que gostavas de saber fazer?
+3. Em `CONTENT_GUIDE.md`, lê a secção 1 (tom). É assim que queres que a app fale?
 
 ## Fase 0 — Fundações
 
