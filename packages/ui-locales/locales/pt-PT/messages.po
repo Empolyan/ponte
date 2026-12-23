@@ -7,32 +7,8 @@ msgstr ""
 "Language: pt-PT\n"
 
 #. js-lingui-explicit-id
-msgid "about.offline.checking"
-msgstr "A preparar a app para funcionar sem internet…"
-
-#. js-lingui-explicit-id
-msgid "about.offline.ready"
-msgstr "Pronta: a app já funciona sem internet neste dispositivo."
-
-#. js-lingui-explicit-id
-msgid "about.offline.unsupported"
-msgstr "Este browser não permite usar a app sem internet."
-
-#. js-lingui-explicit-id
-msgid "about.title"
-msgstr "Sobre"
-
-#. js-lingui-explicit-id
 msgid "about.description"
 msgstr "O Ponte é uma app gratuita e de código aberto para uso não comercial. Não tem contas, anúncios nem rastreio."
-
-#. js-lingui-explicit-id
-msgid "about.offline.title"
-msgstr "Uso sem internet"
-
-#. js-lingui-explicit-id
-msgid "about.licences.title"
-msgstr "Licenças"
 
 #. js-lingui-explicit-id
 msgid "about.licences.code"
@@ -43,36 +19,96 @@ msgid "about.licences.content"
 msgstr "Conteúdo do curso: CC BY-NC-SA 4.0"
 
 #. js-lingui-explicit-id
+msgid "about.licences.title"
+msgstr "Licenças"
+
+#. js-lingui-explicit-id
+msgid "about.offline.checking"
+msgstr "A preparar a app para funcionar sem internet…"
+
+#. js-lingui-explicit-id
+msgid "about.offline.ready"
+msgstr "Pronta: a app já funciona sem internet neste dispositivo."
+
+#. js-lingui-explicit-id
+msgid "about.offline.title"
+msgstr "Uso sem internet"
+
+#. js-lingui-explicit-id
+msgid "about.offline.unsupported"
+msgstr "Este browser não permite usar a app sem internet."
+
+#. js-lingui-explicit-id
 msgid "about.source"
 msgstr "Ver o projeto no GitHub"
+
+#. js-lingui-explicit-id
+msgid "about.title"
+msgstr "Sobre"
 
 #. js-lingui-explicit-id
 msgid "about.version"
 msgstr "Versão {version}"
 
 #. js-lingui-explicit-id
-msgid "home.loading"
-msgstr "A carregar…"
-
-#. js-lingui-explicit-id
-msgid "nav.skip"
-msgstr "Saltar para o conteúdo"
-
-#. js-lingui-explicit-id
 msgid "app.name"
 msgstr "Ponte"
 
 #. js-lingui-explicit-id
-msgid "nav.label"
-msgstr "Navegação principal"
+msgid "course.level.comingSoon"
+msgstr "Em preparação"
+
+#. js-lingui-explicit-id
+msgid "course.level.units"
+msgstr "{count, plural, one {# unidade} other {# unidades}}"
+
+#. js-lingui-explicit-id
+msgid "course.levels"
+msgstr "Níveis do curso"
+
+#. js-lingui-explicit-id
+msgid "course.pair"
+msgstr "{target} · explicações em {source}"
+
+#. js-lingui-explicit-id
+msgid "error.body"
+msgstr "Atualiza a página. Se o problema continuar, avisa-nos no GitHub."
+
+#. js-lingui-explicit-id
+msgid "error.retry"
+msgstr "Tentar outra vez"
+
+#. js-lingui-explicit-id
+msgid "error.title"
+msgstr "Algo correu mal"
+
+#. js-lingui-explicit-id
+msgid "home.loading"
+msgstr "A carregar…"
+
+#. js-lingui-explicit-id
+msgid "nav.about"
+msgstr "Sobre"
 
 #. js-lingui-explicit-id
 msgid "nav.home"
 msgstr "Início"
 
 #. js-lingui-explicit-id
-msgid "nav.about"
-msgstr "Sobre"
+msgid "nav.label"
+msgstr "Navegação principal"
+
+#. js-lingui-explicit-id
+msgid "nav.skip"
+msgstr "Saltar para o conteúdo"
+
+#. js-lingui-explicit-id
+msgid "notFound.back"
+msgstr "Voltar ao início"
+
+#. js-lingui-explicit-id
+msgid "notFound.title"
+msgstr "Esta página não existe"
 
 #. js-lingui-explicit-id
 msgid "update.available"
@@ -85,39 +121,3 @@ msgstr "Mais tarde"
 #. js-lingui-explicit-id
 msgid "update.now"
 msgstr "Atualizar"
-
-#. js-lingui-explicit-id
-msgid "course.pair"
-msgstr "{target} · explicações em {source}"
-
-#. js-lingui-explicit-id
-msgid "course.levels"
-msgstr "Níveis do curso"
-
-#. js-lingui-explicit-id
-msgid "course.level.units"
-msgstr "{count, plural, one {# unidade} other {# unidades}}"
-
-#. js-lingui-explicit-id
-msgid "course.level.comingSoon"
-msgstr "Em preparação"
-
-#. js-lingui-explicit-id
-msgid "notFound.title"
-msgstr "Esta página não existe"
-
-#. js-lingui-explicit-id
-msgid "notFound.back"
-msgstr "Voltar ao início"
-
-#. js-lingui-explicit-id
-msgid "error.title"
-msgstr "Algo correu mal"
-
-#. js-lingui-explicit-id
-msgid "error.body"
-msgstr "Atualiza a página. Se o problema continuar, avisa-nos no GitHub."
-
-#. js-lingui-explicit-id
-msgid "error.retry"
-msgstr "Tentar outra vez"
