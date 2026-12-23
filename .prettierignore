@@ -7,3 +7,6 @@ LICENSE
 docs/BRIEF.md
 .claude/
 *.po
+
+# Mockups da Fase 2: páginas autónomas, com fontes incluídas
+docs/design/*/index.html
