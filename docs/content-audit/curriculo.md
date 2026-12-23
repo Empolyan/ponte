@@ -105,11 +105,23 @@ Revisão linguística de [CURRICULUM.md](../CURRICULUM.md), em dezembro de 2026,
 | 26    | «Tempo» lido como meteorologia                                | Corrigido: dito na introdução da matriz                                                                                                                | Brief                                 |
 | 27–31 | Guia de conteúdo                                              | Fora deste registo: tratados à parte                                                                                                                   | —                                     |
 
+## Segunda passagem
+
+Um revisor voltou a ler tudo o que foi corrigido. Sem fonte aberta, salvo indicação.
+
+- b1-u10: a regra nova dos dois pronomes levava a _ni-o, vi-o, li-o_, que não existem. Corrigido: _ne-o, v-o, le-o_.
+- _Ei_ e _ou_ estavam atribuídos à unidade errada. Corrigido: _ei_ em a1-u03, _ou_ em a1-u06.
+- a2-u03: faltavam os particípios em _-t_ e _știut_. Corrigido.
+- a1-u12: faltava o feminino nas datas (_pe două mai_). Corrigido.
+- a1-u01, b1-u04 e b2-u11: frases pouco claras. Corrigido.
+- Guia de conteúdo (achados 27–31): corrigido e confirmado. _A reîncepe_ e _bineînțeles_ estão no dexonline.
+
 ## Por confirmar
 
 Nada disto bloqueia o currículo, mas deve ser confirmado ao escrever as unidades.
 
-- Numa gramática de referência: o artigo depois de preposição e com _cu_; _la_ ou _în_ com cidades; quando é obrigatório repetir o pronome no dativo; _nu cred să_; as formas do presuntivo; _de către_ só com pessoas e instituições.
+- Numa gramática de referência: o artigo depois de preposição e com _cu_; _la_ ou _în_ com cidades; quando é obrigatório repetir o pronome no dativo; _nu cred să_; as formas do presuntivo; _de către_ só com pessoas e instituições; _ne-o, v-o, le-o_; o género do número nas datas.
+- O tamanho previsto das unidades que ganharam ou perderam palavras na revisão.
 - A forma exata _Ne e frig_, que saiu do currículo, e as expressões _a o lua la fugă_ e _a o ține tot așa_, que não encontrámos no dexonline com estas palavras.
 - A locução _a avea de gând_ só foi vista dentro da definição de _a intenționa_.
 - As comparações de pronúncia são aproximações nossas, sem fonte que compare as duas línguas.

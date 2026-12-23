@@ -115,7 +115,7 @@ Palavras-chave: _bună_ «olá», _bună ziua_ «bom dia, boa tarde», _bună di
 - _Ce, ci_ soam «tch» e _ge, gi_ soam «dj»; com _h_ no meio (_che, chi, ghe, ghi_), voltam aos sons de «quê» e «gue».
 - _A fi_ no singular: _sunt, ești, este_. Um só verbo para «ser» e «estar», e o pronome omite-se como em português.
 
-**Fica para depois:** o plural de _a fi_ e a forma curta _e_ (unidade 2); verbos reflexivos: _mă numesc_ e _îmi pare rău_ aprendem-se como frases inteiras.
+**Fica para depois:** o plural de _a fi_ e a forma curta _e_ (unidade 2); verbos com pronome: _mă numesc_ e _îmi pare rău_ aprendem-se como frases inteiras.
 
 **Pronúncia e falsos amigos:** _Este_ e _ești_ começam por «ie» e _eu_ soa «ieu». Em _seara_ e _noapte_, _ea_ e _oa_ dizem-se numa só sílaba. _Da_ é «sim»; não é o «da» português («de» + «a»).
 
@@ -173,7 +173,7 @@ Palavras-chave: _familie_ «família», _mamă_ «mãe», _tată_ «pai», _frat
 
 **Fica para depois:** plural (unidade 4); _mama mea_, «a minha mãe», e os outros possessivos (A2, unidade 2).
 
-**Pronúncia e falsos amigos:** _Mamă, soră, fată_: o _ă_ final é fechado e não se engole. Falso amigo: _frate_ é «irmão», não «frade».
+**Pronúncia e falsos amigos:** _Mamă, soră, fată_: o _ă_ final é fechado e não se engole. Em _trei_, _ei_ soa «êi», não «âi». Falso amigo: _frate_ é «irmão», não «frade».
 
 **Recicla:**
 
@@ -328,7 +328,7 @@ Palavras-chave: _tren_ «comboio», _autobuz_ «autocarro», _metrou_ «metro»,
 
 **Recicla:**
 
-- a1-u02: ditongos _ea, oa, ei, ou_
+- a1-u02: ditongos _ea, oa_
 - a1-u05: preposições de lugar
 - a1-u06: presente dos verbos em -i com -esc
 - a1-u07: artigo definido singular, masculino e neutro; artigo definido singular feminino; presente dos verbos em -e; vocabulário
@@ -446,7 +446,7 @@ Palavras-chave: _film_ «filme», _vacanță_ «férias», _fotbal_ «futebol»,
 
 - _Îmi place filmul_, _Îmi plac filmele_: funciona como «agrada-me» e o nome leva artigo. Por agora só _îmi_ e _îți_, como fórmula.
 - Resumo das perguntas: _când, de ce, cât, cu cine, la ce oră, despre ce_; responder com _pentru că_.
-- _Pe 1 martie, pe 20 mai_: _pe_, o número e o mês, sem «de». O dia 1 lê-se _unu_ ou _întâi_.
+- _Pe 1 martie, pe 20 mai_: _pe_, o número e o mês, sem «de». O dia 1 lê-se _unu_ ou _întâi_; o 2 lê-se em geral no feminino: _pe două mai_.
 
 **Fica para depois:** _îmi place să…_ (A2, unidade 5) e os restantes pronomes (A2, unidade 11).
 
@@ -456,6 +456,7 @@ Palavras-chave: _film_ «filme», _vacanță_ «férias», _fotbal_ «futebol»,
 
 - a1-u02: perguntas e negação
 - a1-u03: números de 0 a 10; vocabulário
+- a1-u04: números, doi/două e de a partir de 20
 - a1-u05: concordância do adjetivo; preposições de lugar
 - a1-u06: presente dos verbos em -a; vocabulário
 - a1-u07: artigo definido singular feminino
@@ -521,7 +522,7 @@ Palavras-chave: _a se trezi_ «acordar», _a se spăla_ «lavar-se», _a se îmb
 
 **Recicla:**
 
-- a1-u02: ditongos _ea, oa, ei, ou_
+- a1-u02: ditongos _ea, oa_
 - a1-u06: presente dos verbos em -i com -esc; presente dos verbos em -a; vocabulário
 - a1-u08: presente dos verbos em -ea, -î e -i sem -esc
 - a1-u09: a que horas, de…a…; dizer as horas; vocabulário
@@ -577,7 +578,7 @@ Palavras-chave: _ieri_ «ontem», _aseară_ «ontem à noite», _alaltăieri_ «
 **Gramática ensinada**
 
 - _Am lucrat, ai lucrat, a lucrat, am lucrat, ați lucrat, au lucrat_. Corresponde a «trabalhei», não a «tenho trabalhado».
-- _-at_ (_lucrat_), _-it_ (_citit_), _-ât_ (_coborât_). Os verbos em _-e_ e _-ea_ fazem _-ut_ (_făcut, avut, văzut_) ou _-s_ (_scris, spus, mers, pus, rămas_). Irregular a sério: _fost_, de _a fi_. Com _am_, o particípio nunca muda.
+- _-at_ (_lucrat_), _-it_ (_citit_), _-ât_ (_coborât_). Os verbos em _-e_ e _-ea_ fazem _-ut_ (_făcut, avut, văzut_), _-s_ (_scris, spus, mers, pus, rămas_) ou, alguns, _-t_ (_fiert, rupt_). À parte: _fost_, de _a fi_, e _știut_, de _a ști_. Com _am_, o particípio nunca muda.
 - _Nu am mers_, _n-am mers_; _mai, și, tot_ ficam entre _am_ e o particípio: _Am mai fost aici._
 
 **Fica para depois:** reflexivos no passado (unidade 4); o imperfeito, «eu trabalhava» (B1, unidade 1).
@@ -1050,7 +1051,7 @@ Palavras-chave: _dorință_ «desejo», _sfat_ «conselho», _teamă_ «receio»
 **Gramática ensinada**
 
 - Terceira pessoa: _să fie, să aibă, să știe, să ia, să dea, să stea, să bea, să vrea_.
-- _Sper să vii, prefer să stau, e important să știi_. Depois de _a se teme_, o _nu_ não nega: _Mă tem să nu cad_ é «tenho medo de cair». Serve para o mesmo sujeito e para sujeitos diferentes.
+- _Sper să vii, prefer să stau, e important să știi_: _să_ serve para o mesmo sujeito e para sujeitos diferentes. Depois de _a se teme_, o _nu_ não nega: _Mă tem să nu cad_ é «tenho medo de cair».
 - _Să mergem!_ («vamos!»), _Să fii sănătos!_, _Să nu uiți!_, e as perguntas _Să vin?_
 
 **Fica para depois:** _ca să, fără să, înainte să_ (unidade 5).
@@ -1251,7 +1252,7 @@ Palavras-chave: _reclamație_ «reclamação», _plângere_ «queixa (formal)»,
 
 **Gramática ensinada**
 
-- Primeiro a quem, depois o quê: _mi-l dă, ți-o trimit, ni-i aduce_, «dá-mo», «mando-ta». As formas mudam: _îmi → mi, îți → ți, îi → i, ne → ni, vă → vi, le → li_. Ligam-se com hífen a _l, o, i_, mas não a _le_: _mi le dă, i le-am dat_.
+- Primeiro a quem, depois o quê: _mi-l dă, ți-o trimit, ni-i aduce_, «dá-mo», «mando-ta». As formas mudam: _îmi → mi, îți → ți, îi → i_. _Ne, vă, le_ passam a _ni, vi, li_ antes de _l, i, le_ (_ni-l, vi-i, li le_), mas antes de _o_ não: _ne-o, v-o, le-o_. Com _l, o, i_ há hífen; com _le_ não: _mi le dă, i le-am dat_.
 - _Dă-mi-l! Trimite-mi-o! Nu mi-l da! Vreau să mi-l aduci._
 - Indefinidos: _cineva, ceva, vreo problemă, niciun răspuns, oricine, orice_. Como _nimeni_, _cineva_ não repete o pronome: _Aștept pe cineva._
 
@@ -1805,7 +1806,7 @@ Palavras-chave: _invitat_ «convidado (de programa)», _emisiune_ «programa (r�
 
 - Verbos de relato: _a preciza, a susține, a nega, a recunoaște_; reproduzir dúvida com condicional: _ar fi spus_, «terá dito».
 - _Urma să plece, avea să devină, a spus că o să vină_: «ia partir», «viria a ser».
-- _Cică vine mâine_ («diz que vem»), _Vorbește de parcă ar ști tot_ («como se soubesse»).
+- _Cică vine mâine_ («dizem que vem amanhã»), _Se zice că se închide fabrica_ («diz-se que…»), _Vorbește de parcă ar ști tot_ («como se soubesse»).
 
 **Fica para depois:** nada de novo sobre tempos: é a última unidade com formas verbais novas.
 
@@ -1952,29 +1953,29 @@ Todos os pontos da secção 7 do brief, pela mesma ordem. «Introduzido» é a u
 
 ### Pontos do A1
 
-| Ponto                                | Introduzido            | Revisto                                                |
-| ------------------------------------ | ---------------------- | ------------------------------------------------------ |
-| Alfabeto e letras ă, â, î, ș, ț      | a1-u01                 | a1-u02, a1-u10                                         |
-| Ditongos (_ea, oa, ei, ou_)          | a1-u01, a1-u02         | a1-u08, a2-u01                                         |
-| _ce, ci, che, chi, ge, gi, ghe, ghi_ | a1-u01                 | a1-u04, a1-u10, a2-u08                                 |
-| Cumprimentos e apresentações         | a1-u01, a1-u02         | a1-u03, a1-u06, a2-u12                                 |
-| _A fi_                               | a1-u01, a1-u02         | a1-u03, a1-u06                                         |
-| _A avea_                             | a1-u03                 | a1-u04, a2-u03                                         |
-| Pronomes pessoais                    | a1-u02                 | a1-u03, a1-u06                                         |
-| Género: masculino, feminino e neutro | a1-u02, a1-u03         | a1-u04, a1-u05, a1-u07, a2-u02                         |
-| Plural                               | a1-u04                 | a1-u05, a1-u10                                         |
-| Artigo indefinido                    | a1-u03                 | a1-u04, a1-u05, a1-u07, a2-u02                         |
-| Artigo definido no fim da palavra    | a1-u07, a1-u11         | a1-u08, a1-u12, a2-u02, a2-u07, a2-u08, a2-u11         |
-| Números                              | a1-u03, a1-u04, a1-u11 | a1-u05, a1-u09, a1-u10, a1-u12, a2-u09, a2-u10         |
-| Família                              | a1-u03                 | a1-u04, a1-u05, a1-u12, a2-u02, b1-u01                 |
-| Comida e restaurante                 | a1-u10, a1-u11         | a2-u08, a2-u09, b1-u06                                 |
-| Casa                                 | a1-u05                 | a1-u06, a1-u07, a2-u10                                 |
-| Cidade e direções                    | a1-u07                 | a1-u08, a1-u10, a2-u10, b2-u05                         |
-| Horas, dias e datas                  | a1-u06, a1-u09, a1-u12 | a2-u01, a2-u03, a2-u05, a2-u11, b1-u14                 |
-| Presente dos verbos regulares        | a1-u06, a1-u07, a1-u08 | a1-u09, a1-u11, a1-u12, a2-u01, a2-u03, a2-u05, b2-u05 |
-| Presente dos irregulares frequentes  | a1-u09, a1-u10         | a1-u11, a2-u03, a2-u05, b1-u06                         |
-| Preposições básicas                  | a1-u05, a1-u08         | a1-u06, a1-u07, a1-u12, a2-u04, b1-u08                 |
-| Perguntas                            | a1-u02, a1-u12         | a1-u03, a1-u04, a1-u06, a2-u03, b1-u05                 |
+| Ponto                                | Introduzido                    | Revisto                                                |
+| ------------------------------------ | ------------------------------ | ------------------------------------------------------ |
+| Alfabeto e letras ă, â, î, ș, ț      | a1-u01                         | a1-u02, a1-u10                                         |
+| Ditongos (_ea, oa, ei, ou_)          | a1-u01, a1-u02, a1-u03, a1-u06 | a1-u08, a2-u01                                         |
+| _ce, ci, che, chi, ge, gi, ghe, ghi_ | a1-u01                         | a1-u04, a1-u10, a2-u08                                 |
+| Cumprimentos e apresentações         | a1-u01, a1-u02                 | a1-u03, a1-u06, a2-u12                                 |
+| _A fi_                               | a1-u01, a1-u02                 | a1-u03, a1-u06                                         |
+| _A avea_                             | a1-u03                         | a1-u04, a2-u03                                         |
+| Pronomes pessoais                    | a1-u02                         | a1-u03, a1-u06                                         |
+| Género: masculino, feminino e neutro | a1-u02, a1-u03                 | a1-u04, a1-u05, a1-u07, a2-u02                         |
+| Plural                               | a1-u04                         | a1-u05, a1-u10                                         |
+| Artigo indefinido                    | a1-u03                         | a1-u04, a1-u05, a1-u07, a2-u02                         |
+| Artigo definido no fim da palavra    | a1-u07, a1-u11                 | a1-u08, a1-u12, a2-u02, a2-u07, a2-u08, a2-u11         |
+| Números                              | a1-u03, a1-u04, a1-u11         | a1-u05, a1-u09, a1-u10, a1-u12, a2-u09, a2-u10         |
+| Família                              | a1-u03                         | a1-u04, a1-u05, a1-u12, a2-u02, b1-u01                 |
+| Comida e restaurante                 | a1-u10, a1-u11                 | a2-u08, a2-u09, b1-u06                                 |
+| Casa                                 | a1-u05                         | a1-u06, a1-u07, a2-u10                                 |
+| Cidade e direções                    | a1-u07                         | a1-u08, a1-u10, a2-u10, b2-u05                         |
+| Horas, dias e datas                  | a1-u06, a1-u09, a1-u12         | a2-u01, a2-u03, a2-u05, a2-u11, b1-u14                 |
+| Presente dos verbos regulares        | a1-u06, a1-u07, a1-u08         | a1-u09, a1-u11, a1-u12, a2-u01, a2-u03, a2-u05, b2-u05 |
+| Presente dos irregulares frequentes  | a1-u09, a1-u10                 | a1-u11, a2-u03, a2-u05, b1-u06                         |
+| Preposições básicas                  | a1-u05, a1-u08                 | a1-u06, a1-u07, a1-u12, a2-u04, b1-u08                 |
+| Perguntas                            | a1-u02, a1-u12                 | a1-u03, a1-u04, a1-u06, a2-u03, b1-u05                 |
 
 ### Pontos do A2
 
