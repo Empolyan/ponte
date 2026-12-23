@@ -55,8 +55,40 @@ msgid "about.version"
 msgstr "Versão {version}"
 
 #. js-lingui-explicit-id
+msgid "action.check"
+msgstr "Verificar"
+
+#. js-lingui-explicit-id
+msgid "action.close"
+msgstr "Fechar"
+
+#. js-lingui-explicit-id
+msgid "action.continue"
+msgstr "Continuar"
+
+#. js-lingui-explicit-id
+msgid "action.listen"
+msgstr "Ouvir"
+
+#. js-lingui-explicit-id
+msgid "action.listenSlow"
+msgstr "Ouvir devagar"
+
+#. js-lingui-explicit-id
+msgid "action.review"
+msgstr "Rever"
+
+#. js-lingui-explicit-id
 msgid "app.name"
 msgstr "Ponte"
+
+#. js-lingui-explicit-id
+msgid "choice.correct"
+msgstr "certa"
+
+#. js-lingui-explicit-id
+msgid "choice.wrong"
+msgstr "errada"
 
 #. js-lingui-explicit-id
 msgid "course.level.comingSoon"
@@ -75,6 +107,74 @@ msgid "course.pair"
 msgstr "{target} · explicações em {source}"
 
 #. js-lingui-explicit-id
+msgid "design.buttonLink"
+msgstr "Ligação com aspeto de botão"
+
+#. js-lingui-explicit-id
+msgid "design.buttons"
+msgstr "Botões e ligações"
+
+#. js-lingui-explicit-id
+msgid "design.card"
+msgstr "Cartão e etiquetas"
+
+#. js-lingui-explicit-id
+msgid "design.choice"
+msgstr "Exercício de escolha"
+
+#. js-lingui-explicit-id
+msgid "design.feedback"
+msgstr "Resultados"
+
+#. js-lingui-explicit-id
+msgid "design.field.disabled"
+msgstr "Campo inativo"
+
+#. js-lingui-explicit-id
+msgid "design.field.search"
+msgstr "Procurar"
+
+#. js-lingui-explicit-id
+msgid "design.field.text"
+msgstr "Campo de texto"
+
+#. js-lingui-explicit-id
+msgid "design.fields"
+msgstr "Campos"
+
+#. js-lingui-explicit-id
+msgid "design.forms"
+msgstr "Formas da palavra"
+
+#. js-lingui-explicit-id
+msgid "design.icons"
+msgstr "Ícones"
+
+#. js-lingui-explicit-id
+msgid "design.progress"
+msgstr "Progresso"
+
+#. js-lingui-explicit-id
+msgid "design.target"
+msgstr "Texto romeno"
+
+#. js-lingui-explicit-id
+msgid "design.target.hint"
+msgstr "Usa [ ] para marcar o que muda."
+
+#. js-lingui-explicit-id
+msgid "design.target.try"
+msgstr "Experimenta uma palavra ou um título"
+
+#. js-lingui-explicit-id
+msgid "design.title"
+msgstr "Sistema de design"
+
+#. js-lingui-explicit-id
+msgid "design.writing"
+msgstr "Exercício de escrita"
+
+#. js-lingui-explicit-id
 msgid "error.body"
 msgstr "Atualiza a página. Se o problema continuar, avisa-nos no GitHub."
 
@@ -87,8 +187,64 @@ msgid "error.title"
 msgstr "Algo correu mal"
 
 #. js-lingui-explicit-id
+msgid "exercise.chooseArticle"
+msgstr "Escolhe o artigo certo."
+
+#. js-lingui-explicit-id
+msgid "exercise.yourAnswer"
+msgstr "A tua resposta"
+
+#. js-lingui-explicit-id
+msgid "feedback.almost"
+msgstr "Quase certo."
+
+#. js-lingui-explicit-id
+msgid "feedback.answer"
+msgstr "Resposta:"
+
+#. js-lingui-explicit-id
+msgid "feedback.correct"
+msgstr "Certo."
+
+#. js-lingui-explicit-id
+msgid "feedback.missingSigns"
+msgstr "Faltam sinais nesta palavra:"
+
+#. js-lingui-explicit-id
+msgid "feedback.rightAnswer"
+msgstr "Resposta certa:"
+
+#. js-lingui-explicit-id
+msgid "feedback.wrong"
+msgstr "Ainda não."
+
+#. js-lingui-explicit-id
+msgid "field.clear"
+msgstr "Limpar"
+
+#. js-lingui-explicit-id
+msgid "form.definite"
+msgstr "Com artigo definido"
+
+#. js-lingui-explicit-id
+msgid "form.plural"
+msgstr "Plural"
+
+#. js-lingui-explicit-id
+msgid "form.singular"
+msgstr "Singular"
+
+#. js-lingui-explicit-id
 msgid "home.loading"
 msgstr "A carregar…"
+
+#. js-lingui-explicit-id
+msgid "keys.label"
+msgstr "Letras especiais"
+
+#. js-lingui-explicit-id
+msgid "keys.upper"
+msgstr "Maiúsculas"
 
 #. js-lingui-explicit-id
 msgid "nav.about"
@@ -115,6 +271,38 @@ msgid "notFound.title"
 msgstr "Esta página não existe"
 
 #. js-lingui-explicit-id
+msgid "progress.count"
+msgstr "{value} de {max}"
+
+#. js-lingui-explicit-id
+msgid "progress.lesson"
+msgstr "Progresso da lição"
+
+#. js-lingui-explicit-id
+msgid "target.gap"
+msgstr "espaço em branco"
+
+#. js-lingui-explicit-id
+msgid "theme.dark"
+msgstr "Escuro"
+
+#. js-lingui-explicit-id
+msgid "theme.label"
+msgstr "Tema"
+
+#. js-lingui-explicit-id
+msgid "theme.light"
+msgstr "Claro"
+
+#. js-lingui-explicit-id
+msgid "theme.system"
+msgstr "Sistema"
+
+#. js-lingui-explicit-id
+msgid "unit.number"
+msgstr "Unidade {number}"
+
+#. js-lingui-explicit-id
 msgid "update.available"
 msgstr "Há uma versão nova da app."
 
@@ -125,3 +313,7 @@ msgstr "Mais tarde"
 #. js-lingui-explicit-id
 msgid "update.now"
 msgstr "Atualizar"
+
+#. js-lingui-explicit-id
+msgid "word.learning"
+msgstr "A aprender"

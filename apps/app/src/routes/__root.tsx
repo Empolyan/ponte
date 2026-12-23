@@ -8,7 +8,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 const navLink =
-  'inline-flex min-h-11 items-center rounded-xl px-3 font-medium text-text-muted aria-[current=page]:text-brand aria-[current=page]:underline underline-offset-8 decoration-2';
+  'inline-flex min-h-11 items-center rounded-control px-3 font-strong text-ink-soft aria-[current=page]:text-ink aria-[current=page]:underline underline-offset-8 decoration-2';
 
 function RootLayout() {
   const { i18n } = useLingui();
@@ -16,16 +16,16 @@ function RootLayout() {
     <div className="mx-auto flex min-h-dvh max-w-2xl flex-col gap-6 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(6rem,env(safe-area-inset-bottom))]">
       <a
         href="#main"
-        className="bg-brand text-on-brand sr-only rounded-xl focus:not-sr-only focus:p-3"
+        className="bg-ink text-paper rounded-control sr-only focus:not-sr-only focus:p-3"
       >
         {i18n._('nav.skip')}
       </a>
-      <header className="flex items-center justify-between">
-        <span className="flex items-center gap-2 text-xl font-semibold">
+      <header className="flex flex-wrap items-center justify-between">
+        <span className="flex items-center gap-2 text-title font-strong">
           <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="size-8" />
           {i18n._('app.name')}
         </span>
-        <nav aria-label={i18n._('nav.label')} className="-mr-3 flex">
+        <nav aria-label={i18n._('nav.label')} className="-mx-3 flex">
           <Link to="/" className={navLink}>
             {i18n._('nav.home')}
           </Link>
@@ -34,7 +34,7 @@ function RootLayout() {
           </Link>
         </nav>
       </header>
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="@container outline-none">
         <Outlet />
       </main>
       <UpdatePrompt />

@@ -1,5 +1,6 @@
 import { useLingui } from '@lingui/react';
 import { createFileRoute } from '@tanstack/react-router';
+import { ExternalLink } from '../components/TextLink.tsx';
 import { useOfflineStatus, type OfflineStatus } from '../features/pwa/offlineStatus.ts';
 
 export const Route = createFileRoute('/about')({ component: AboutScreen });
@@ -19,25 +20,22 @@ function AboutScreen() {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold">{i18n._('about.title')}</h1>
-        <p className="text-text-muted text-lg">{i18n._('about.description')}</p>
+        <h1 className="text-heading font-strong">{i18n._('about.title')}</h1>
+        <p className="text-ink-soft text-body">{i18n._('about.description')}</p>
       </header>
       <section className="flex flex-col gap-1">
-        <h2 className="text-lg font-semibold">{i18n._('about.offline.title')}</h2>
+        <h2 className="text-title font-strong">{i18n._('about.offline.title')}</h2>
         <p role="status">{offlineText[status]}</p>
       </section>
       <section className="flex flex-col gap-1">
-        <h2 className="text-lg font-semibold">{i18n._('about.licences.title')}</h2>
+        <h2 className="text-title font-strong">{i18n._('about.licences.title')}</h2>
         <p>{i18n._('about.licences.code')}</p>
         <p>{i18n._('about.licences.content')}</p>
       </section>
-      <a
-        href={REPOSITORY_URL}
-        className="text-brand inline-flex min-h-11 items-center self-start font-medium underline"
-      >
-        {i18n._('about.source')}
-      </a>
-      <p className="text-text-muted text-sm">
+      <p>
+        <ExternalLink href={REPOSITORY_URL}>{i18n._('about.source')}</ExternalLink>
+      </p>
+      <p className="text-ink-soft text-note">
         {i18n._('about.version', { version: __APP_VERSION__ })}
       </p>
     </div>

@@ -9,37 +9,32 @@ export function CourseOverview({ course }: { course: Course }) {
   return (
     <article className="flex flex-col gap-6">
       <header className="flex flex-col gap-2">
-        <p className="text-text-muted text-sm">
+        <p className="text-ink-soft text-note">
           {i18n._('course.pair', {
             target: languageName(targetLanguage, i18n.locale),
             source: languageName(sourceLanguage, i18n.locale),
           })}
         </p>
-        <h1 lang={sourceLanguage} className="text-3xl font-semibold text-balance">
+        <h1 lang={sourceLanguage} className="text-heading font-strong text-balance">
           {course.title}
         </h1>
-        <p lang={sourceLanguage} className="text-text-muted text-lg">
+        <p lang={sourceLanguage} className="text-ink-soft text-body">
           {course.description}
         </p>
       </header>
 
       <ol aria-label={i18n._('course.levels')} className="flex flex-col gap-3">
         {course.levels.map(({ level, title, description, units }) => (
-          <li
-            key={level}
-            className="border-line bg-surface-raised flex gap-4 rounded-2xl border p-4"
-          >
-            <span className="bg-brand text-on-brand grid size-12 shrink-0 place-items-center rounded-xl font-semibold">
-              {level}
-            </span>
+          <li key={level} className="border-rule bg-paper flex gap-4 rounded-control border p-4">
+            <span className="font-strong text-title w-12 shrink-0">{level}</span>
             <div className="flex flex-col gap-1">
-              <h2 lang={sourceLanguage} className="text-lg font-semibold">
+              <h2 lang={sourceLanguage} className="text-title font-strong">
                 {title}
               </h2>
-              <p lang={sourceLanguage} className="text-text-muted">
+              <p lang={sourceLanguage} className="text-ink-soft">
                 {description}
               </p>
-              <p className="text-brand text-sm font-medium">
+              <p className="text-note">
                 {units.length > 0
                   ? i18n._('course.level.units', { count: units.length })
                   : i18n._('course.level.comingSoon')}

@@ -1,0 +1,147 @@
+import { useLingui } from '@lingui/react';
+import { Fragment, type CSSProperties } from 'react';
+import { useCourseLanguage } from './courseLanguage.ts';
+import { fitLines, longestWord, splitWords, type Piece, type Word } from './fitText.ts';
+
+/** Largura máxima do texto gigante, em percentagem do espaço. Ex.: 32.5 → «O / familie». */
+const GIANT = { word: 26.5, title: 32.5, hero: 54 } as const;
+/** Num `span`, parte do espaço que a palavra mais longa pode ocupar: sobra lugar para o resto. */
+const FLOWING = { index: 62, option: 70, form: 48, phrase: 100 } as const;
+
+/** `inherit` usa o tamanho de quem o envolve; `inline` é para o meio de uma frase. */
+export type TargetTextSize = 'inline' | 'inherit' | keyof typeof FLOWING | keyof typeof GIANT;
+
+interface TargetTextProps {
+  /** Texto na língua-alvo. `[ ]` marca o que muda; `{1}` abre uma lacuna. */
+  text: string;
+  size?: TargetTextSize;
+  as?: 'span' | 'p' | 'h1' | 'h2' | 'h3';
+  /** O que já está em cada lacuna, por ordem. `null` ou em falta: vazia. */
+  gaps?: readonly (string | null)[];
+  /** Tira o traço das lacunas depois de respondidas. */
+  isResolved?: boolean;
+  id?: string;
+}
+
+/** Todo o texto na língua-alvo passa por aqui: letra, `lang`, marcas e tamanho certos. */
+export function TargetText({
+  text,
+  size = 'inline',
+  as: Tag = 'span',
+  gaps = [],
+  isResolved = false,
+  id,
+}: TargetTextProps) {
+  const { code, direction } = useCourseLanguage().target;
+  const words = splitWords(text);
+  const shared = { id, lang: code, dir: direction };
+  const pieces = (word: Word) =>
+    word.map((piece, index) => (
+      <PieceText key={index} piece={piece} gaps={gaps} isResolved={isResolved} />
+    ));
+
+  if (size === 'word' || size === 'title' || size === 'hero') {
+    const { lines, width } = fitLines(words, { gaps, widest: 100 / GIANT[size] });
+    return (
+      <Tag {...shared} className="font-target font-medium @container block w-full">
+        <span
+          className="target-fit block"
+          style={
+            {
+              '--fit': width,
+              '--fit-max': `var(--text-target-${size})`,
+              '--fit-max-width': `${GIANT[size]}cqi`,
+            } as CSSProperties
+          }
+        >
+          {lines.map((line, index) => (
+            <Fragment key={index}>
+              {index > 0 && ' '}
+              <span className="block whitespace-nowrap">{joinWords(line, pieces)}</span>
+            </Fragment>
+          ))}
+        </span>
+      </Tag>
+    );
+  }
+
+  if (size === 'inline' || size === 'inherit') {
+    // Ysabeau parece mais pequena do que Commissioner: no meio de uma frase cresce um pouco.
+    const fontSize =
+      size === 'inline' ? `min(1.1875em, ${100 / longestWord(words, gaps)}cqi)` : undefined;
+    return (
+      <Tag {...shared} className="font-target font-medium leading-none" style={{ fontSize }}>
+        {joinWords(words, pieces)}
+      </Tag>
+    );
+  }
+
+  // Sozinho na linha, mede-se por ela; ao lado de outras coisas, pelo contentor à volta.
+  const isBlock = Tag !== 'span';
+  return (
+    <Tag
+      {...shared}
+      className={`font-target font-medium ${isBlock ? '@container block w-full' : ''}`}
+    >
+      <span
+        className={`target-flow ${isBlock ? 'block' : ''}`}
+        style={
+          {
+            '--fit': longestWord(words, gaps),
+            '--fit-max': `var(--text-target-${size})`,
+            '--fit-room': `${isBlock ? 100 : FLOWING[size]}cqi`,
+          } as CSSProperties
+        }
+      >
+        {joinWords(words, pieces)}
+      </span>
+    </Tag>
+  );
+}
+
+const joinWords = (words: readonly Word[], render: (word: Word) => React.ReactNode) =>
+  words.map((word, index) => (
+    <Fragment key={index}>
+      {index > 0 && ' '}
+      {render(word)}
+    </Fragment>
+  ));
+
+function PieceText({
+  piece,
+  gaps,
+  isResolved,
+}: {
+  piece: Piece;
+  gaps: readonly (string | null)[];
+  isResolved: boolean;
+}) {
+  const { i18n } = useLingui();
+  if (!('gap' in piece)) {
+    return piece.marked ? <span className="text-mark font-mark">{piece.text}</span> : piece.text;
+  }
+  const filled = gaps[piece.gap];
+  return (
+    <span
+      className={`text-mark font-mark relative inline-block min-w-[1.05em] text-center leading-none ${
+        isResolved
+          ? ''
+          : 'after:bg-mark after:absolute after:inset-x-0 after:top-[0.95em] after:h-[max(2px,0.035em)]'
+      }`}
+    >
+      {filled ? (
+        <span key={filled} className="animate-enter inline-block">
+          {filled}
+        </span>
+      ) : (
+        <>
+          {/* Espaço invisível: dá à lacuna vazia a mesma linha de base da palavra. */}
+          {'\u200b'}
+          <span lang={i18n.locale} className="sr-only">
+            {i18n._('target.gap')}
+          </span>
+        </>
+      )}
+    </span>
+  );
+}

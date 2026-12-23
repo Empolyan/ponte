@@ -14,17 +14,19 @@ export function UpdatePrompt() {
   return (
     <div role="status" className="fixed inset-x-0 bottom-0 z-10 mx-auto max-w-2xl">
       {needRefresh && (
-        <div className="border-line bg-surface-raised m-4 flex flex-wrap items-center gap-3 rounded-2xl border p-4 shadow-lg">
+        <div className="border-ink bg-paper m-4 flex flex-wrap items-center gap-3 rounded-control border-2 p-4">
           <p className="grow">{i18n._('update.available')}</p>
           <Button
-            variant="quiet"
+            variant="secondary"
             onPress={() => {
               setNeedRefresh(false);
             }}
           >
             {i18n._('update.later')}
           </Button>
-          <Button onPress={() => void updateServiceWorker(true)}>{i18n._('update.now')}</Button>
+          <Button variant="secondary" onPress={() => void updateServiceWorker(true)}>
+            {i18n._('update.now')}
+          </Button>
         </div>
       )}
     </div>
