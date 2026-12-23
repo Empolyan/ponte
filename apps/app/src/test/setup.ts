@@ -1,0 +1,15 @@
+import '@testing-library/jest-dom/vitest';
+import { cleanup } from '@testing-library/react';
+import { afterEach, beforeAll, vi } from 'vitest';
+import { activateLocale, DEFAULT_LOCALE, i18n } from '../i18n/index.ts';
+
+vi.stubGlobal('scrollTo', () => undefined);
+
+beforeAll(async () => {
+  await activateLocale(DEFAULT_LOCALE);
+  // Um id sem tradução faz falhar o teste, em vez de aparecer no ecrã.
+  i18n.on('missing', ({ id }) => {
+    throw new Error(`Missing translation: ${id}`);
+  });
+});
+afterEach(cleanup);

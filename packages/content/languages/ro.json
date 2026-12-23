@@ -1,0 +1,49 @@
+{
+  "code": "ro",
+  "nativeName": "română",
+  "direction": "ltr",
+  "specialCharacters": [
+    { "lower": "ă", "upper": "Ă" },
+    { "lower": "â", "upper": "Â" },
+    { "lower": "î", "upper": "Î" },
+    { "lower": "ș", "upper": "Ș" },
+    { "lower": "ț", "upper": "Ț" }
+  ],
+  "forbiddenCharacters": [
+    { "character": "ş", "replacement": "ș" },
+    { "character": "Ş", "replacement": "Ș" },
+    { "character": "ţ", "replacement": "ț" },
+    { "character": "Ţ", "replacement": "Ț" }
+  ],
+  "diacriticFolding": { "ă": "a", "â": "a", "î": "i", "ș": "s", "ț": "t" },
+  "genders": ["masculine", "feminine", "neuter"],
+  "forms": [
+    "plural",
+    "definite",
+    "definite-plural",
+    "genitive-dative",
+    "feminine",
+    "masculine-plural",
+    "feminine-plural",
+    "present-1sg",
+    "present-2sg",
+    "present-3sg",
+    "present-1pl",
+    "present-2pl",
+    "present-3pl",
+    "participle"
+  ],
+  "requiredForms": {
+    "noun": ["plural", "definite"],
+    "adjective": ["feminine", "masculine-plural", "feminine-plural"],
+    "verb": [
+      "present-1sg",
+      "present-2sg",
+      "present-3sg",
+      "present-1pl",
+      "present-2pl",
+      "present-3pl"
+    ]
+  },
+  "tts": { "locale": "ro-RO", "piperVoice": "ro_RO-mihai-medium" }
+}

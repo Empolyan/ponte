@@ -1,0 +1,29 @@
+# Decisões
+
+## ADR-001 — TypeScript 6.0 em vez de 7
+
+2026-12-23. O brief pede TypeScript 6. Já existe o 7, mas o `typescript-eslint` só suporta versões abaixo de 6.1. **Decisão:** fixar `~6.0`. Rever quando o `typescript-eslint` suportar o 7.
+
+## ADR-002 — Repositório público com licenças não comerciais
+
+2026-12-23. O dono do produto quis o repositório público desde o início, para usar o GitHub Actions gratuito, e só com uso não comercial. MIT e CC BY-SA 4.0 (brief original) permitem uso comercial. **Decisão:** PolyForm Noncommercial 1.0.0 no código e CC BY-NC-SA 4.0 no conteúdo. **Consequência:** pela definição da OSI, isto não é «open source»; os textos dizem «código aberto para uso não comercial».
+
+## ADR-003 — GitHub Pages
+
+2026-12-23. O GitHub Pages é gratuito em repositórios públicos e não exige outra conta. **Decisão:** publicar a partir do CI, só com os testes a passar. A app vive em `/ponte/` e o `404.html` é uma cópia do `index.html`, para as rotas internas abrirem diretamente.
+
+## ADR-004 — Atualizações da PWA com confirmação
+
+2026-12-23. Uma atualização automática podia recarregar a app a meio de uma lição. **Decisão:** mostrar um aviso e só atualizar quando a pessoa aceitar.
+
+## ADR-005 — Traduções com ids explícitos e sem macros
+
+2026-12-23. O brief proíbe português no código. As macros do Lingui põem o texto de origem no código. **Decisão:** usar `i18n._('area.chave')` e escrever o texto só no catálogo `.po`. O CI falha se o catálogo estiver desatualizado, e os testes de componentes falham se faltar uma tradução nos ecrãs que abrem.
+
+## ADR-006 — Uma unidade em seis ficheiros
+
+2026-12-23. Uma unidade inteira num só JSON seria difícil de rever. **Decisão:** `unit.json` (dados gerais, revisão e teste), `vocab.json`, `grammar.json`, `dialogues.json`, `exercises.json` e `lessons.json`. O validador junta-os e valida o conjunto com `unitSchema`.
+
+## ADR-007 — Sem `eslint-plugin-jsx-a11y`
+
+2026-12-23. O plugin ainda não suporta o ESLint 10. **Decisão:** garantir a acessibilidade com React Aria e com o axe em testes de browser.
