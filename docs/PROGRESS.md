@@ -13,6 +13,23 @@
 | 8    | B2 completo                | Por começar |
 | 9    | Polimento final            | Por começar |
 
+## Fase 2 — Design (à espera da escolha da direção)
+
+**Feito**
+
+- Três direções com os mesmos seis ecrãs e textos: Ponto, Linha e Palavra. Estão em `design/`, com o pedido em `design/PEDIDO.md`.
+
+**Falta**
+
+- [ ] O dono do produto escolhe uma direção. Só depois se muda a app.
+- [ ] Sistema de design, navegação e ecrãs base com dados de exemplo.
+
+**Como testar**
+
+1. Abre `design/index.html` e compara as três.
+2. Experimenta cada uma: em «Escolhe o artigo certo», responde bem e mal; em «Escreve em romeno», usa as teclas ă â î ș ț.
+3. Muda para o tema escuro.
+
 ## Fase 1 — Currículo e guia (aprovada)
 
 **Feito**
