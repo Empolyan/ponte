@@ -1,0 +1,10 @@
+{
+  "name": "@ponte/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "CC-BY-NC-SA-4.0",
+  "exports": {
+    "./*": "./*"
+  }
+}
