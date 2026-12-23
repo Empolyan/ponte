@@ -35,8 +35,8 @@ export default defineConfig(({ mode }) => ({
         ...manifest,
         lang: 'pt-PT',
         display: 'standalone',
-        background_color: '#f7f6f3',
-        theme_color: '#1d4e5f',
+        background_color: '#f3f5f6',
+        theme_color: '#f3f5f6',
         categories: ['education'],
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
