@@ -99,7 +99,7 @@ function UnitLine({ number, title, translation, value, isCurrent = false, end }:
       >
         {number}
       </span>
-      <span className="@container flex flex-wrap items-baseline gap-x-2">
+      <span className="@container flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <TargetText text={title} size="index" isStrong={isCurrent} />{' '}
         <ProgressThread value={value} max={1} />
         {end}

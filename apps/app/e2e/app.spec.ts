@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { waitForOffline } from './checks.ts';
+import { linesOf, waitForOffline } from './checks.ts';
 
 test('funciona sem internet depois da primeira visita', async ({ page, context }) => {
   await waitForOffline(page);
@@ -64,6 +64,37 @@ for (const width of [320, 390, 1280]) {
     });
   }
 }
+
+test('a vírgula do ș e do ț nunca toca na linha de baixo, em nenhum tamanho', async ({ page }) => {
+  await page.goto('./design');
+  const field = page.getByLabel('Experimenta uma palavra ou um título');
+  // A última amostra é para o meio de uma frase, onde a altura da linha é a do parágrafo.
+  const samples = page.locator('[data-testid="samples"] > :not(:last-child)');
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const text of ['ș[ase]', 'șaptezeci și șase de țări']) {
+      await field.fill(text);
+      const signed = await linesOf(samples);
+      await field.fill(text.replaceAll('ș', 's').replaceAll('ț', 't'));
+      const plain = await linesOf(samples);
+      expect(signed).toHaveLength(7);
+      for (const { between, after } of signed) {
+        expect(between, `entre linhas de «${text}», a ${width} px`).toBeGreaterThan(0);
+        expect(after, `depois de «${text}», a ${width} px`).toBeGreaterThan(0);
+      }
+      // Com e sem vírgula, o espaço é o mesmo: o ecrã não salta.
+      expect(signed.map(({ height }) => height)).toEqual(plain.map(({ height }) => height));
+    }
+  }
+  // Também num título em que o romeno vem no meio do português: «frați» fica por cima de «cărți».
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('./grammar/a1-u04.g.plural');
+  const title = page.getByRole('heading', { level: 1 });
+  await expect(title).toBeVisible();
+  const [between] = (await linesOf(title)).map((lines) => lines.between);
+  expect(between).toBeGreaterThan(0);
+  expect(between).toBeLessThan(1);
+});
 
 test('o tema forçado ganha ao do sistema', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });

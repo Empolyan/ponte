@@ -1,4 +1,5 @@
 import { parseMarks } from '@ponte/core';
+import type { CSSProperties } from 'react';
 import { useCourseLanguage } from './courseLanguage.ts';
 import { longestWord, splitWords } from './fitText.ts';
 import { TargetText } from './TargetText.tsx';
@@ -28,20 +29,30 @@ export function WordForms({ forms }: { forms: readonly WordForm[] }) {
   const articles = rows.flatMap(({ article }) => article ?? []);
   const articleWidth = articles.length > 0 ? widest(articles) + 0.28 : 0;
   const lineWidth = articleWidth + widest(rows.map(({ word }) => word));
-  const fontSize = `min(var(--text-target-form), 17cqi, ${100 / lineWidth}cqi)`;
   return (
     <dl className="border-ink @container border-t-2">
       {rows.map(({ label, article, word, source: translation }) => (
-        <div key={label} className="border-rule border-b pt-2 pb-3">
+        <div key={label} className="border-rule border-b py-2">
           <dt className="text-note text-ink-soft">{label}</dt>
           <dd className="flex flex-wrap items-baseline justify-between gap-x-3">
-            <span className="flex items-baseline leading-(--leading-target)" style={{ fontSize }}>
-              {articleWidth > 0 && (
-                <span className="shrink-0" style={{ width: `${articleWidth}em` }}>
-                  {article && <TargetText text={article} size="inherit" />}{' '}
-                </span>
-              )}
-              <TargetText text={word} size="inherit" />
+            <span
+              className="target-flow"
+              style={
+                {
+                  '--fit': lineWidth,
+                  '--fit-max': 'min(var(--text-target-form), 17cqi)',
+                  '--fit-room': '100cqi',
+                } as CSSProperties
+              }
+            >
+              <span className="flex items-baseline">
+                {articleWidth > 0 && (
+                  <span className="shrink-0" style={{ width: `${articleWidth}em` }}>
+                    {article && <TargetText text={article} size="inherit" />}{' '}
+                  </span>
+                )}
+                <TargetText text={word} size="inherit" />
+              </span>
             </span>
             {translation && (
               <span lang={source} className="ml-auto">

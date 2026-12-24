@@ -63,7 +63,7 @@
 
   /* Língua de origem */
   --text-heading: 2rem;
-  --text-heading--line-height: 1.2;
+  --text-heading--line-height: 1.3;
   --text-title: 1.375rem;
   --text-title--line-height: 1.3;
   --text-body: 1.0625rem;
@@ -148,19 +148,26 @@
       repeat-x;
 }
 
+/*
+ * Linhas na língua-alvo. A vírgula do «ș» e as pernas do «g» descem 0,31em abaixo da linha de base, e
+ * os sinais das maiúsculas sobem 0,91em: tudo isso cabe na caixa, para não tocar no texto à volta. O
+ * espaço é igual com e sem sinais.
+ */
+
 /* Palavra gigante: o tamanho sai da largura disponível. `--fit` é a largura da linha em em. */
 @utility target-fit {
   font-size: min(var(--fit-max), var(--fit-max-width), calc(100cqi / var(--fit)));
-  line-height: 0.9;
+  line-height: 1.05;
   letter-spacing: -0.025em;
-  /* Os diacríticos de cima e de baixo saem da linha: este espaço evita que toquem no resto. */
-  padding-block: 0.1em 0.14em;
+  padding-block: 0.02em 0.18em;
 }
 
 /* Textos médios: crescem com a letra do sistema até a palavra mais longa encher a linha. */
 @utility target-flow {
+  display: block;
   font-size: min(var(--fit-max), calc(var(--fit-room) / var(--fit)));
   line-height: var(--leading-target);
+  padding-bottom: 0.14em;
 }
 
 /*

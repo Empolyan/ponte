@@ -72,10 +72,17 @@ export function TargetText({
     );
   }
 
-  if (size === 'inline' || size === 'inherit') {
-    // Ysabeau parece mais pequena do que Commissioner: no meio de uma frase cresce um pouco.
-    const fontSize =
-      size === 'inline' ? `min(1.1875em, ${100 / longestWord(words, gaps)}cqi)` : undefined;
+  if (size === 'inherit') {
+    return (
+      <Tag {...shared} className={`font-target ${weight}`}>
+        {joinWords(words, pieces)}
+      </Tag>
+    );
+  }
+  if (size === 'inline') {
+    // Ysabeau parece mais pequena do que Commissioner: no meio de uma frase cresce um pouco. A altura
+    // da linha continua a ser a do parágrafo.
+    const fontSize = `min(1.1875em, ${100 / longestWord(words, gaps)}cqi)`;
     return (
       <Tag {...shared} className={`font-target ${weight} leading-none`} style={{ fontSize }}>
         {joinWords(words, pieces)}
@@ -93,7 +100,7 @@ export function TargetText({
       className={`font-target ${weight} ${isBlock ? '@container block w-full' : ''}`}
     >
       <span
-        className={`target-flow ${isBlock ? 'block' : ''}`}
+        className="target-flow"
         style={
           {
             '--fit': longestWord(words, gaps),
