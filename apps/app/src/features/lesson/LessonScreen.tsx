@@ -155,7 +155,10 @@ function LessonRun({ plan, unit }: { plan: SessionPlan; unit: Unit }) {
   useEffect(() => {
     latest.current = { advance, followOther, session };
   });
+  const hasOpened = useRef(false);
   useEffect(() => {
+    if (hasOpened.current) return;
+    hasOpened.current = true;
     latest.current.advance(latest.current.session);
   }, []);
 
