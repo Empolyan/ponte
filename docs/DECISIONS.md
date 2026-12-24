@@ -57,7 +57,7 @@
 - Ouvir e falar podem saltar-se: não conta como erro nem como treino. Falar sem ser percebido também não conta como erro, porque o reconhecimento de voz falha muito.
 - Só a primeira resposta de cada sessão entra no registo que o FSRS vai usar.
 - A lição seguinte abre quando se chega ao fim da anterior. Chumbar no teste não tranca a unidade seguinte.
-- Até 7 dias de pausa não apagam a sequência de dias.
+- O Início mostra os dias de estudo no total, e não uma sequência: uma pausa, por maior que seja, não tira nada. (Alterado na Fase 4: antes, 8 dias parado faziam voltar a 1.)
 
 ## ADR-014 — Separadores e microfone
 
@@ -79,6 +79,8 @@
 - «Aprendida» quer dizer que a palavra aguenta 21 dias ou mais sem rever. Um erro volta a «a aprender».
 - A sessão só usa exercícios já vistos. Ficam de fora os testes, para não os gastar, e os de falar, que não medem a memória. Se não houver nenhum para uma palavra, gera-se um: escrevê-la a partir da tradução, com a primeira letra e o número de letras.
 - Uma vez sim, outra não, a revisão pede a palavra escrita de memória, em vez de a reconhecer. Se o curso só tiver exercícios de reconhecer para essa palavra, usa-se o gerado.
+- Uma frase já revista só volta ao fim de 7 dias, se der para treinar a palavra de outra maneira. Se não der, pede-se só a palavra. Cada sessão tem no máximo dois exercícios de pares. Numa simulação de dois meses com as unidades 1 a 4 e 85 % de respostas certas, as frases repetidas em menos de uma semana desceram de 32 % para 12 %.
+- O dia em que se acabou uma revisão fica guardado (`reviewedOn`): começar outra a seguir não a desfaz.
 - O progresso passou à versão 2, que diz o que cada sessão somou. É o que permite juntar dois dispositivos sem contar a dobrar. A versão 1 converte-se ao ler.
 
 ## ADR-018 — Nenhuma resposta certa dada como errada

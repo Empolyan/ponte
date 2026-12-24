@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, dayOf, daysBetween, minutesByDay, studyStreak } from './calendar.ts';
+import { addDays, dayOf, daysBetween, minutesByDay, studyDays } from './calendar.ts';
 
 describe('dias', () => {
   it('usa o dia local do fuso pedido', () => {
@@ -25,42 +25,23 @@ describe('minutesByDay', () => {
   });
 });
 
-describe('studyStreak', () => {
-  const streak = (today: string, ...days: string[]) =>
-    studyStreak({ seconds: Object.fromEntries(days.map((day) => [day, 60])) }, today);
+describe('studyDays', () => {
+  const count = (today: string, ...days: string[]) =>
+    studyDays({ seconds: Object.fromEntries(days.map((day) => [day, 60])) }, today);
 
-  it('sem estudo, é zero', () => {
-    expect(streak('2026-01-05')).toEqual({ days: 0, longest: 0, isTodayDone: false });
-    expect(studyStreak({ seconds: { '2026-01-05': 0 } }, '2026-01-05').days).toBe(0);
+  it('conta os dias com tempo de estudo', () => {
+    expect(count('2026-01-05')).toBe(0);
+    expect(studyDays({ seconds: { '2026-01-05': 0 } }, '2026-01-05')).toBe(0);
+    expect(count('2026-01-05', '2026-01-03', '2026-01-04')).toBe(2);
+    expect(count('2026-01-05', '2026-01-03', '2026-01-04', '2026-01-05')).toBe(3);
   });
 
-  it('conta os dias de estudo; hoje por fazer não estraga nada', () => {
-    const days = ['2026-01-03', '2026-01-04'];
-    expect(streak('2026-01-05', ...days)).toEqual({ days: 2, longest: 2, isTodayDone: false });
-    expect(streak('2026-01-05', ...days, '2026-01-05')).toEqual({
-      days: 3,
-      longest: 3,
-      isTodayDone: true,
-    });
-  });
-
-  it('uma pausa até sete dias não soma nem apaga', () => {
-    expect(streak('2026-01-12', '2026-01-03', '2026-01-04').days).toBe(2);
-    expect(streak('2026-01-12', '2026-01-03', '2026-01-04', '2026-01-12').days).toBe(3);
-  });
-
-  it('depois de uma pausa maior, recomeça ao voltar e guarda a melhor', () => {
-    const days = ['2026-01-03', '2026-01-04'];
-    expect(streak('2026-01-13', ...days, '2026-01-13')).toEqual({
-      days: 1,
-      longest: 2,
-      isTodayDone: true,
-    });
-    // Antes de voltar, mostra a sequência que ficou: nunca «perdeste tudo».
-    expect(streak('2026-03-01', ...days).days).toBe(2);
+  it('uma pausa, por maior que seja, não tira nada', () => {
+    expect(count('2026-06-01', '2026-01-03', '2026-01-04')).toBe(2);
+    expect(count('2026-06-01', '2026-01-03', '2026-01-04', '2026-06-01')).toBe(3);
   });
 
   it('ignora dias no futuro (relógio errado)', () => {
-    expect(streak('2026-01-05', '2026-01-05', '2030-01-01')).toMatchObject({ days: 1, longest: 1 });
+    expect(count('2026-01-05', '2026-01-05', '2030-01-01')).toBe(1);
   });
 });

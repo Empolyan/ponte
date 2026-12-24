@@ -3,7 +3,7 @@ import { Link, useLocation } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import { IconLink } from '../../components/TextLink.tsx';
 import { languageName } from '../../i18n/index.ts';
-import { studyStreak } from '@ponte/core';
+import { studyDays } from '@ponte/core';
 import { useCourseLanguage } from '../../components/courseLanguage.ts';
 import { useCourse } from '../course/content.ts';
 import { usePath } from '../course/path.ts';
@@ -36,7 +36,7 @@ function CourseHeader() {
   const { target } = useCourseLanguage();
   const { course } = useCourse();
   const { current } = usePath();
-  const { days } = studyStreak(useProgress(), useToday());
+  const days = studyDays(useProgress(), useToday());
   const isHome = useLocation({ select: ({ pathname }) => pathname === '/' });
   const level = current?.ref.level ?? course.levels[0]?.level;
   const summary = [languageName(target.code, i18n.locale), ...(level ? [level] : [])];

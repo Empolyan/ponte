@@ -65,32 +65,6 @@ export const minutesByDay = (
     return studied > 0 ? Math.max(1, Math.round(studied / 60)) : 0;
   });
 
-/** Dias seguidos sem estudar que não interrompem a sequência. */
-export const MAX_REST_DAYS = 7;
-
-export interface StudyStreak {
-  /** Dias de estudo da sequência. Os dias de pausa não somam nem tiram. */
-  days: number;
-  longest: number;
-  isTodayDone: boolean;
-}
-
-/**
- * Sequência de dias com pausas sem castigo. Só recomeça quando a pessoa volta depois de mais de
- * `MAX_REST_DAYS` dias parada; até lá, continua a mostrar a que tinha.
- */
-export function studyStreak({ seconds }: Pick<Progress, 'seconds'>, today: string): StudyStreak {
-  const studied = Object.keys(seconds)
-    .filter((day) => day <= today && (seconds[day] ?? 0) > 0)
-    .sort();
-  let days = 0;
-  let longest = 0;
-  let previous: string | undefined;
-  for (const day of studied) {
-    const isBroken = previous !== undefined && daysBetween(previous, day) - 1 > MAX_REST_DAYS;
-    days = isBroken ? 1 : days + 1;
-    longest = Math.max(longest, days);
-    previous = day;
-  }
-  return { days, longest, isTodayDone: previous === today };
-}
+/** Dias em que se estudou. Uma pausa não tira nada: o número só cresce. */
+export const studyDays = ({ seconds }: Pick<Progress, 'seconds'>, today: string): number =>
+  Object.entries(seconds).filter(([day, value]) => day <= today && value > 0).length;

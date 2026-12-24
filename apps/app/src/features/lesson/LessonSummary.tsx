@@ -133,7 +133,7 @@ function ToReview({ entries }: { entries: SessionSummary['toReview'] }) {
     <>
       <h2 className="font-strong mb-2">{i18n._('summary.toReview')}</h2>
       <ul className="border-ink border-t-2">
-        {entries.map(({ exercise, result, isRecovered }) => (
+        {entries.map(({ exercise, result, fields, isRecovered }) => (
           <li key={exercise.id} className="border-rule @container flex gap-3 border-b py-3">
             <span className={`mt-1 ${result === 'almost' ? 'text-almost' : 'text-wrong'}`}>
               <Icon
@@ -142,7 +142,7 @@ function ToReview({ entries }: { entries: SessionSummary['toReview'] }) {
               />
             </span>
             <div className="min-w-0 flex-1">
-              {recapExercise(exercise).map(({ text, side }, index) => (
+              {recapExercise(exercise, fields).map(({ text, side }, index) => (
                 <SideText
                   key={index}
                   as="p"

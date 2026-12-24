@@ -36,7 +36,7 @@ export {
   type Progress,
   type ReadProgress,
 } from './progress/progress.ts';
-export { dayOf, minutesByDay, studyStreak, type StudyStreak } from './progress/calendar.ts';
+export { dayOf, minutesByDay, studyDays } from './progress/calendar.ts';
 export * from './progress/path.ts';
 export {
   buildAgenda,

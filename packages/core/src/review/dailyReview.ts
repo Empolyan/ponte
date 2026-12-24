@@ -21,6 +21,11 @@ export const DEFAULT_REVIEW_LIMIT = 15;
 export const reviewLimit = (goalMinutes: number) =>
   Math.min(Math.max(Math.round(goalMinutes) + 5, 5), 30);
 
+/** Uma frase já revista só volta ao fim destes dias, se der para treinar a palavra de outra maneira. */
+const REST_DAYS = 7;
+/** Associar pares treina muitas palavras de uma vez, mas é o mais fácil: sem limite, enchia a sessão. */
+const MAX_PAIRS = 2;
+
 export interface ReviewOptions {
   /** Unidades com tudo o que a pessoa já começou, pela ordem do curso. */
   units: readonly Unit[];
@@ -57,7 +62,8 @@ interface Candidate {
 /**
  * Prepara a revisão diária. Começa pelo item mais em risco e procura o exercício que, com ele, treina
  * mais itens em dia; depois passa ao seguinte que ainda falta. De duas em duas revisões, pede que a
- * palavra se escreva de memória: reconhecê-la é bem mais fácil do que dizê-la.
+ * palavra se escreva de memória: reconhecê-la é bem mais fácil do que dizê-la. Também pede só a
+ * palavra quando as frases dela apareceram todas há poucos dias, porque essas já se sabem de cor.
  */
 export function planDailyReview({
   units,
@@ -214,14 +220,20 @@ function choose(
   const covered = new Set<string>();
   const phrases = new Set<string>();
 
-  const scoreOf = ({ exercise: { id, type }, items }: Candidate) => {
+  const daysSince = ({ exercise: { id } }: Candidate) => {
+    const at = practiced[id];
+    return at === undefined ? PRACTICED_DAYS : (agenda.now / 1000 - at) / 86_400;
+  };
+  const scoreOf = (candidate: Candidate) => {
+    const {
+      exercise: { type },
+      items,
+    } = candidate;
     const gain = items.reduce(
       (sum, item) => sum + (covered.has(item) ? 0 : (gains.get(item) ?? 0)),
       0,
     );
-    const at = practiced[id];
-    const days = at === undefined ? PRACTICED_DAYS : (agenda.now / 1000 - at) / 86_400;
-    const rested = Math.min(Math.max(days / PRACTICED_DAYS, 0.1), 1);
+    const rested = Math.min(Math.max(daysSince(candidate) / PRACTICED_DAYS, 0.02), 1);
     const repeats = chosen.filter(({ exercise }) => exercise.type === type).length;
     return (gain * rested) / (1 + repeats / 3);
   };
@@ -233,11 +245,13 @@ function choose(
       chosen = withoutRedundant(chosen);
       if (chosen.length >= limit) break;
     }
-    const isFresh = ({ phrase }: Candidate) => !phrases.has(phrase);
-    const bestOf = (exercises: readonly SupportedExercise[]) =>
+    const pairs = chosen.filter(({ exercise }) => exercise.type === 'matchPairs').length;
+    const isAllowed = ({ phrase, exercise: { type } }: Candidate) =>
+      !phrases.has(phrase) && (type !== 'matchPairs' || pairs < MAX_PAIRS);
+    const bestOf = (exercises: readonly SupportedExercise[], minDays = 0) =>
       exercises
         .map(candidateOf)
-        .filter(isFresh)
+        .filter((candidate) => isAllowed(candidate) && daysSince(candidate) >= minDays)
         .map((candidate) => ({
           candidate,
           score: scoreOf(candidate),
@@ -247,14 +261,18 @@ function choose(
         .sort((a, b) => b.score - a.score || b.tie - a.tie)[0]?.candidate;
     const known = byItem.get(id) ?? [];
     const item = vocab.get(id);
-    const recalled =
+    const wordOnly = item ? [recallExercise(item)] : [];
+    const suited =
       item && isRecallTurn(schedule)
-        ? (bestOf(known.filter((exercise) => isRecalled(exercise, item))) ??
-          bestOf([recallExercise(item)]))
-        : undefined;
-    const best = recalled ?? bestOf(known) ?? (item && candidateOf(recallExercise(item)));
+        ? known.filter((exercise) => isRecalled(exercise, item))
+        : known;
+    // Na primeira revisão voltam as frases da lição. Depois, uma de há poucos dias já se responde de
+    // cor: antes de a repetir, pede-se só a palavra.
+    const minDays = schedule.days > 1 ? REST_DAYS : 0;
+    const best =
+      bestOf(suited, minDays) ?? bestOf(wordOnly, minDays) ?? bestOf(known) ?? bestOf(wordOnly);
     // Uma nota cujas frases já apareceram todas nesta sessão fica para a próxima.
-    if (!best || !isFresh(best)) continue;
+    if (!best) continue;
     chosen.push(best);
     phrases.add(best.phrase);
     for (const other of best.items) covered.add(other);

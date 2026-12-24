@@ -117,6 +117,13 @@ describe('banco de palavras', () => {
     expect(order('Mama', 'este acasă').result).toBe('correct');
   });
 
+  it('mostra sempre a frase escrita como deve ser, e não as peças juntas', () => {
+    expect(order('este', 'acasă', 'Mama').fields[0]).toMatchObject({
+      given: 'este acasă Mama',
+      answer: 'Mama este acasă?',
+    });
+  });
+
   it('uma peça parecida é uma escolha errada, não um sinal em falta', () => {
     expect(order('Mama', 'este', 'acasa', '?')).toEqual({
       result: 'wrong',
@@ -226,6 +233,17 @@ describe('associar pares', () => {
 
   it('um par por ligar está errado', () => {
     expect(results(exercise, { type: 'matchPairs', matches: pairs.slice(1) })[1]).toBe('wrong');
+  });
+
+  it('o resumo mostra só os pares que falharam', () => {
+    const [first] = pairs;
+    expect(recapExercise(exercise, ['wrong', 'correct', 'correct'])).toEqual([
+      { text: first?.target, side: 'target' },
+      { text: first?.source, side: 'source' },
+    ]);
+    const all = pairs.map(({ target }) => target).join(', ');
+    expect(recapExercise(exercise)[0]?.text).toBe(all);
+    expect(recapExercise(exercise, ['correct', 'correct', 'correct'])[0]?.text).toBe(all);
   });
 });
 
