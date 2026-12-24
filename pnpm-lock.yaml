@@ -285,6 +285,9 @@ catalogs:
     tailwindcss:
       specifier: ^4.3.5
       version: 4.3.5
+    ts-fsrs:
+      specifier: ^6.0.1
+      version: 6.0.1
     tsx:
       specifier: ^4.23.16
       version: 4.23.16
@@ -464,6 +467,9 @@ importers:
 
   packages/core:
     dependencies:
+      ts-fsrs:
+        specifier: 'catalog:'
+        version: 6.0.1
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -1678,6 +1684,10 @@ packages:
   '@noble/hashes@2.5.1':
     resolution: {integrity: sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g==}
     engines: {node: '>= 20.19.0'}
+
+  '@open-spaced-repetition/srs-kit@1.0.1':
+    resolution: {integrity: sha512-3lByXcLQjnsfoovEQabKLrGQVmjEDjbJMF7f8/d8Zeak/kqCSLtPBKrmYdT8ZxDTqBIZ37lYBbKRcStse57a5Q==}
+    engines: {node: '>=20.0.0'}
 
   '@oxc-project/types@0.163.0':
     resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
@@ -4050,6 +4060,10 @@ packages:
     peerDependencies:
       typescript: '>=4.8.4'
 
+  ts-fsrs@6.0.1:
+    resolution: {integrity: sha512-0p24HPUDf1THvanl/pyq2p0jfst111BKl9lB9p7NiByHhwkEPtNOkBUd6YV2jxiucI8cD/X9DnrQs1PbcrOFmQ==}
+    engines: {node: '>=24.0.0'}
+
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
@@ -5702,6 +5716,8 @@ snapshots:
       moo: 0.5.3
 
   '@noble/hashes@2.5.1': {}
+
+  '@open-spaced-repetition/srs-kit@1.0.1': {}
 
   '@oxc-project/types@0.163.0': {}
 
@@ -8096,6 +8112,10 @@ snapshots:
   ts-api-utils@2.5.0(typescript@6.0.3):
     dependencies:
       typescript: 6.0.3
+
+  ts-fsrs@6.0.1:
+    dependencies:
+      '@open-spaced-repetition/srs-kit': 1.0.1
 
   tslib@2.9.1: {}
 

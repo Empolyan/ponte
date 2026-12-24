@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { ExerciseResponse } from '../answers/gradeExercise.ts';
 import { planSession } from '../session/plan.ts';
 import { answerStep, continueSession, skipStep, startSession } from '../session/session.ts';
+import { asVersion1 } from '../testing/course.ts';
 import { languages, unit } from '../testing/fixtures.ts';
 import { lessonStates, unitSequence } from './path.ts';
 import {
@@ -200,7 +201,13 @@ describe('versão 1', () => {
   });
 
   it('migra um progresso vazio, ou só com passos vistos', () => {
-    const none = { ...v1, lessons: {}, exercises: { total: 0, right: 0 }, seconds: {}, answers: {} };
+    const none = {
+      ...v1,
+      lessons: {},
+      exercises: { total: 0, right: 0 },
+      seconds: {},
+      answers: {},
+    };
     expect(readProgress(none)).toEqual({ status: 'ok', progress: empty });
     const seen = readProgress({ ...none, lessons: v1.lessons, seconds: v1.seconds });
     expect(seen.status === 'ok' && Object.keys(seen.progress.sessions)).toEqual(['v1-1767643200']);
@@ -209,8 +216,7 @@ describe('versão 1', () => {
   it('continua uma lição que ficou a meio na versão 1', () => {
     const p = plan('l.1');
     let session = continueSession(startSession(p, { now: T0, seed: 1 }), p, T0 + 30_000);
-    const { sessions: _, practiced: __, ...half } = recordSession(empty, session, p, timeZone);
-    const migrated = readProgress({ ...half, version: 1 });
+    const migrated = readProgress(asVersion1(recordSession(empty, session, p, timeZone)));
     if (migrated.status !== 'ok') throw new Error(migrated.status);
     session = answerStep(session, p, option('un'), T0 + 50_000).session;
     const after = recordSession(migrated.progress, session, p, timeZone);
@@ -232,10 +238,10 @@ describe('origem dos totais e exercícios recentes', () => {
     });
   });
 
-  it('esquece os exercícios de há mais de duas semanas', () => {
+  it('esquece os exercícios de há mais de uma semana', () => {
     let progress = record(empty, 'l.3', [option('un')]);
     expect(progress.practiced).toEqual({ 'e.4': T0 / 1000 + 60 });
-    progress = record(progress, 'l.4', [option('un')], T0 + 15 * DAY);
+    progress = record(progress, 'l.4', [option('un')], T0 + 8 * DAY);
     expect(Object.keys(progress.practiced)).toEqual(['e.5']);
   });
 });

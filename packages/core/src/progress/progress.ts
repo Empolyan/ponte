@@ -69,7 +69,7 @@ export type Progress = z.infer<typeof progressSchema>;
 /** Id da sessão e do registo da revisão diária. Os do conteúdo começam sempre pelo da unidade. */
 export const DAILY_REVIEW_ID = 'daily-review';
 /** Durante quantos dias se sabe que um exercício apareceu há pouco. */
-export const PRACTICED_DAYS = 14;
+export const PRACTICED_DAYS = 7;
 
 const CODES = { wrong: 1, almost: 2, correct: 3 } as const;
 const RESULTS = { 1: 'wrong', 2: 'almost', 3: 'correct' } as const;
