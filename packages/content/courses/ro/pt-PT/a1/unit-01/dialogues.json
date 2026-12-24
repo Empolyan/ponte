@@ -1,0 +1,140 @@
+[
+  {
+    "id": "a1-u01.d.curso",
+    "title": "No primeiro dia do curso",
+    "speakers": [
+      {
+        "id": "rita",
+        "name": "Rita"
+      },
+      {
+        "id": "mihai",
+        "name": "Mihai"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u01.d.curso.l1",
+        "speaker": "rita",
+        "target": "Bună! Eu mă numesc Rita. Tu cum te numești?",
+        "source": "Olá! Eu chamo-me Rita. E tu, como te chamas?"
+      },
+      {
+        "id": "a1-u01.d.curso.l2",
+        "speaker": "mihai",
+        "target": "Bună, Rita! Mă numesc Mihai.",
+        "source": "Olá, Rita! Chamo-me Mihai."
+      },
+      {
+        "id": "a1-u01.d.curso.l3",
+        "speaker": "rita",
+        "target": "Îmi pare bine, Mihai!",
+        "source": "Prazer, Mihai!"
+      },
+      {
+        "id": "a1-u01.d.curso.l4",
+        "speaker": "mihai",
+        "target": "Îmi pare bine!",
+        "source": "Prazer!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u01.d.hotel",
+    "title": "Na receção do hotel",
+    "speakers": [
+      {
+        "id": "rececionista",
+        "name": "Rececionista"
+      },
+      {
+        "id": "duarte",
+        "name": "Duarte"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u01.d.hotel.l1",
+        "speaker": "rececionista",
+        "target": "Bună seara! Cum vă numiți, vă rog?",
+        "source": "Boa noite! Como se chama, por favor?"
+      },
+      {
+        "id": "a1-u01.d.hotel.l2",
+        "speaker": "duarte",
+        "target": "Bună seara! Mă numesc Duarte Lopes.",
+        "source": "Boa noite! Chamo-me Duarte Lopes."
+      },
+      {
+        "id": "a1-u01.d.hotel.l3",
+        "speaker": "rececionista",
+        "target": "Da, Duarte Lopes. Mulțumesc.",
+        "source": "Sim, Duarte Lopes. Obrigada."
+      },
+      {
+        "id": "a1-u01.d.hotel.l4",
+        "speaker": "duarte",
+        "target": "Cu plăcere. Noapte bună!",
+        "source": "De nada. Boa noite!"
+      },
+      {
+        "id": "a1-u01.d.hotel.l5",
+        "speaker": "rececionista",
+        "target": "Noapte bună!",
+        "source": "Boa noite!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u01.d.amigos",
+    "title": "Um encontro rápido",
+    "speakers": [
+      {
+        "id": "ioana",
+        "name": "Ioana"
+      },
+      {
+        "id": "andrei",
+        "name": "Andrei"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u01.d.amigos.l1",
+        "speaker": "ioana",
+        "target": "Bună, Andrei! Ce mai faci?",
+        "source": "Olá, Andrei! Como estás?"
+      },
+      {
+        "id": "a1-u01.d.amigos.l2",
+        "speaker": "andrei",
+        "target": "Bună, Ioana! Sunt bine, mulțumesc. Tu?",
+        "source": "Olá, Ioana! Estou bem, obrigado. E tu?"
+      },
+      {
+        "id": "a1-u01.d.amigos.l3",
+        "speaker": "ioana",
+        "target": "Bine, mulțumesc. Maria este bine?",
+        "source": "Bem, obrigada. A Maria está bem?"
+      },
+      {
+        "id": "a1-u01.d.amigos.l4",
+        "speaker": "andrei",
+        "target": "Da, este bine.",
+        "source": "Sim, está bem."
+      },
+      {
+        "id": "a1-u01.d.amigos.l5",
+        "speaker": "ioana",
+        "target": "Pa, Andrei!",
+        "source": "Tchau, Andrei!"
+      },
+      {
+        "id": "a1-u01.d.amigos.l6",
+        "speaker": "andrei",
+        "target": "Pa, Ioana!",
+        "source": "Tchau, Ioana!"
+      }
+    ]
+  }
+]

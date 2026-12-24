@@ -1,0 +1,580 @@
+[
+  {
+    "id": "a1-u01.v.buna",
+    "target": "bună",
+    "translations": ["olá"],
+    "partOfSpeech": "interjection",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Bună, Ana!",
+        "source": "Olá, Ana!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "register",
+        "text": "É um cumprimento informal, para amigos, colegas e gente da tua idade. Entre amigos também ouves [[Salut!]]"
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no [[u]]. O [[ă]] final soa como o «a» final de «casa»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/bun%C4%83",
+      "https://en.wikibooks.org/wiki/Romanian/Lesson_1"
+    ]
+  },
+  {
+    "id": "a1-u01.v.ma-numesc",
+    "target": "mă numesc",
+    "translations": ["chamo-me"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Bună! Mă numesc Rita.",
+        "source": "Olá! Chamo-me Rita."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Por agora, aprende a frase inteira e junta-lhe o teu nome. Também vais ouvir [[Mă cheamă Rita]], que significa o mesmo."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/numi", "https://dexonline.ro/definitie/chema"]
+  },
+  {
+    "id": "a1-u01.v.imi-pare-bine",
+    "target": "îmi pare bine",
+    "translations": ["prazer", "muito prazer"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Îmi pare bine, Ana!",
+        "source": "Prazer, Ana!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Diz-se quando conheces alguém, seja homem ou mulher. À letra, é «parece-me bem». Por agora, aprende a frase inteira."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/p%C4%83rea",
+      "https://en.wikibooks.org/wiki/Romanian/Lesson_1"
+    ]
+  },
+  {
+    "id": "a1-u01.v.multumesc",
+    "target": "mulțumesc",
+    "translations": ["obrigado", "obrigada"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Mulțumesc, Mihai!",
+        "source": "Obrigado, Mihai!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "À letra, é «agradeço», por isso não muda: homens e mulheres dizem o mesmo."
+      },
+      {
+        "kind": "register",
+        "text": "Entre amigos também ouves [[mersi]]."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/mul%C8%9Bumi",
+      "https://dexonline.ro/definitie/mersi"
+    ]
+  },
+  {
+    "id": "a1-u01.v.pa",
+    "target": "pa",
+    "translations": ["tchau", "adeus (informal)"],
+    "partOfSpeech": "interjection",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Pa, Rita!",
+        "source": "Tchau, Rita!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Parece o nosso «pá», mas é uma despedida."
+      },
+      {
+        "kind": "register",
+        "text": "Usa-se com amigos, família e crianças."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pa"]
+  },
+  {
+    "id": "a1-u01.v.da",
+    "target": "da",
+    "translations": ["sim"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Da, mulțumesc.",
+        "source": "Sim, obrigado."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não tem nada a ver com o «da» português: [[da]] é «sim»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/da"]
+  },
+  {
+    "id": "a1-u01.v.nu",
+    "target": "nu",
+    "translations": ["não"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nu, mulțumesc.",
+        "source": "Não, obrigada."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Lê-se como o nosso «nu», mas quer dizer «não»."
+      }
+    ],
+    "sources": []
+  },
+  {
+    "id": "a1-u01.v.buna-dimineata",
+    "target": "bună dimineața",
+    "translations": ["bom dia (de manhã)"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Bună dimineața, Elena!",
+        "source": "Bom dia, Elena!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Diz-se de manhã, sobretudo nas primeiras horas."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/diminea%C8%9B%C4%83"]
+  },
+  {
+    "id": "a1-u01.v.buna-ziua",
+    "target": "bună ziua",
+    "translations": ["bom dia", "boa tarde"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Bună ziua! Mă numesc Duarte Lopes.",
+        "source": "Boa tarde! Chamo-me Duarte Lopes."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Serve do meio da manhã até ao fim da tarde. Em romeno, uma só expressão cobre o nosso «bom dia» e o nosso «boa tarde»."
+      },
+      {
+        "kind": "register",
+        "text": "É o cumprimento certo com quem não conheces: em lojas, serviços e no trabalho."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Ziua]] tem duas sílabas, com a força na primeira: «ZI-ua»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ziu%C4%83"]
+  },
+  {
+    "id": "a1-u01.v.buna-seara",
+    "target": "bună seara",
+    "translations": ["boa noite (à chegada)"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Bună seara, Elena!",
+        "source": "Boa noite, Elena!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Diz-se quando encontras alguém ao fim do dia ou à noite."
+      },
+      {
+        "kind": "falseFriend",
+        "text": "[[Seara]] é a parte do dia entre a tarde e a noite. Não é a nossa «seara», o campo de trigo."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/sear%C4%83"]
+  },
+  {
+    "id": "a1-u01.v.noapte-buna",
+    "target": "noapte bună",
+    "translations": ["boa noite (à despedida)"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Noapte bună, Mihai!",
+        "source": "Boa noite, Mihai!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Diz-se antes de ir dormir ou quando te despedes à noite. Nunca serve para cumprimentar quem chega."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/noapte"]
+  },
+  {
+    "id": "a1-u01.v.la-revedere",
+    "target": "la revedere",
+    "translations": ["adeus"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Mulțumesc! La revedere!",
+        "source": "Obrigado! Adeus!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Serve com qualquer pessoa. À letra, é «até nos revermos», sem o tom definitivo que «adeus» às vezes tem."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/revedere"]
+  },
+  {
+    "id": "a1-u01.v.cu-placere",
+    "target": "cu plăcere",
+    "translations": ["de nada"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Cu plăcere, Ana!",
+        "source": "De nada, Ana!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "À letra, é «com prazer». Também vais ouvir [[Cu drag!]], uma resposta mais recente e calorosa."
+      },
+      {
+        "kind": "falseFriend",
+        "text": "[[Cu]] quer dizer «com». Soa a uma palavra grosseira em português, mas em romeno é uma palavra normalíssima."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pl%C4%83cere"]
+  },
+  {
+    "id": "a1-u01.v.eu",
+    "target": "eu",
+    "translations": ["eu"],
+    "partOfSpeech": "pronoun",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Eu mă numesc Vlad.",
+        "source": "Eu chamo-me Vlad."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Escreve-se como em português, mas soa «ieu»."
+      },
+      {
+        "kind": "usage",
+        "text": "Como em português, muitas vezes nem se diz: [[Mă numesc Vlad]] chega."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/eu"]
+  },
+  {
+    "id": "a1-u01.v.tu",
+    "target": "tu",
+    "translations": ["tu"],
+    "partOfSpeech": "pronoun",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Eu mă numesc Vlad. Tu?",
+        "source": "Eu chamo-me Vlad. E tu?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "register",
+        "text": "Usa-se como o nosso «tu»: com amigos, família e crianças."
+      }
+    ],
+    "sources": []
+  },
+  {
+    "id": "a1-u01.v.cum-te-numesti",
+    "target": "cum te numești?",
+    "translations": ["como te chamas?"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Tu cum te numești?",
+        "source": "E tu, como te chamas?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Por agora, aprende a frase inteira. Também vais ouvir [[Cum te cheamă?]], que significa o mesmo."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/numi",
+      "https://en.wikibooks.org/wiki/Romanian/Lesson_1"
+    ]
+  },
+  {
+    "id": "a1-u01.v.cum-va-numiti",
+    "target": "cum vă numiți?",
+    "translations": ["como se chama?"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Bună ziua! Cum vă numiți?",
+        "source": "Boa tarde! Como se chama?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "register",
+        "text": "É a pergunta para quem tratas por «o senhor» ou «a senhora». Também serve para várias pessoas: «como se chamam?»."
+      }
+    ],
+    "sources": ["https://en.wikibooks.org/wiki/Romanian/Lesson_1"]
+  },
+  {
+    "id": "a1-u01.v.te-rog",
+    "target": "te rog",
+    "translations": ["por favor (a quem tratas por tu)"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Da, te rog.",
+        "source": "Sim, por favor."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "À letra, é «rogo-te»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ruga"]
+  },
+  {
+    "id": "a1-u01.v.va-rog",
+    "target": "vă rog",
+    "translations": ["por favor (formal ou a várias pessoas)"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Cum vă numiți, vă rog?",
+        "source": "Como se chama, por favor?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "register",
+        "text": "Na dúvida, com um desconhecido usa [[vă rog]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ruga"]
+  },
+  {
+    "id": "a1-u01.v.bine",
+    "target": "bine",
+    "translations": ["bem"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Bine, mulțumesc.",
+        "source": "Bem, obrigada."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[e]] final ouve-se bem. Não o engulas, como fazemos no «e» de «noite»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/bine"]
+  },
+  {
+    "id": "a1-u01.v.ce-mai-faci",
+    "target": "ce mai faci?",
+    "translations": ["como estás?"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Bună, Ana! Ce mai faci?",
+        "source": "Olá, Ana! Como estás?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Pergunta-se a quem já conheces e tratas por tu. Por agora, aprende a frase inteira."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Ce]] soa «tche». [[Faci]] soa quase como «fatch», com um «i» final muito leve."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/face",
+      "https://en.wikibooks.org/wiki/Romanian/Lesson_1"
+    ]
+  },
+  {
+    "id": "a1-u01.v.a-fi",
+    "target": "a fi",
+    "translations": ["ser", "estar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "sunt",
+      "present-2sg": "ești",
+      "present-3sg": "este",
+      "present-1pl": "suntem",
+      "present-2pl": "sunteți",
+      "present-3pl": "sunt"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Eu sunt Rita.",
+        "source": "Eu sou a Rita."
+      },
+      {
+        "target": "Sunt bine.",
+        "source": "Estou bem."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "[[Este]] é uma forma do verbo: «é» ou «está». Não é o nosso «este»."
+      },
+      {
+        "kind": "usage",
+        "text": "Para já, só precisas do singular. O plural fica para a próxima unidade."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/fi"]
+  },
+  {
+    "id": "a1-u01.v.scuze",
+    "target": "scuze",
+    "translations": ["desculpa", "desculpe"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Scuze, Ana!",
+        "source": "Desculpa, Ana!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Serve para pequenas falhas e também para chamar a atenção de alguém: [[Scuze, ești Vlad?]]"
+      },
+      {
+        "kind": "register",
+        "text": "É descontraído. Num contexto formal, [[îmi pare rău]] é mais seguro."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/scuz%C4%83"]
+  },
+  {
+    "id": "a1-u01.v.imi-pare-rau",
+    "target": "îmi pare rău",
+    "translations": ["lamento", "peço desculpa"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nu, îmi pare rău.",
+        "source": "Não, lamento."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É o contrário de [[îmi pare bine]]: [[bine]] é «bem» e [[rău]] é «mal». Mostra mais pena do que [[scuze]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Rău]] diz-se numa só sílaba."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/p%C4%83rea"]
+  }
+]
