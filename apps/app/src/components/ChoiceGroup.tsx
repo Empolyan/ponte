@@ -1,4 +1,6 @@
 import { useLingui } from '@lingui/react';
+import type { Side } from '@ponte/core';
+import type { ReactNode } from 'react';
 import { Label, RadioButton, RadioField, RadioGroup } from 'react-aria-components';
 import { useCourseLanguage } from './courseLanguage.ts';
 import { Icon } from './Icon.tsx';
@@ -11,13 +13,13 @@ export interface Choice {
 }
 
 interface ChoiceGroupProps {
-  label: string;
+  label: ReactNode;
   isLabelHidden?: boolean;
   options: readonly Choice[];
   value: string | null;
   onChange: (id: string) => void;
   /** Língua das opções. */
-  side?: 'target' | 'source';
+  side?: Side;
   /** Depois de verificar: ids certos. Bloqueia a escolha e assinala certo e errado. */
   correctIds?: readonly string[];
 }

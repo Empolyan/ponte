@@ -20,6 +20,8 @@ interface TargetTextProps {
   gaps?: readonly (string | null)[];
   /** Tira o traço das lacunas depois de respondidas. */
   isResolved?: boolean;
+  /** As lacunas mudam a cada letra escrita: sem animação. */
+  isLive?: boolean;
   /** Palavra em destaque numa lista: a unidade em curso. */
   isStrong?: boolean;
   id?: string;
@@ -32,6 +34,7 @@ export function TargetText({
   as: Tag = 'span',
   gaps = [],
   isResolved = false,
+  isLive = false,
   isStrong = false,
   id,
 }: TargetTextProps) {
@@ -41,7 +44,7 @@ export function TargetText({
   const shared = { id, lang: code, dir: direction };
   const pieces = (word: Word) =>
     word.map((piece, index) => (
-      <PieceText key={index} piece={piece} gaps={gaps} isResolved={isResolved} />
+      <PieceText key={index} piece={piece} {...{ gaps, isResolved, isLive }} />
     ));
 
   if (size === 'word' || size === 'title' || size === 'hero') {
@@ -115,10 +118,12 @@ function PieceText({
   piece,
   gaps,
   isResolved,
+  isLive,
 }: {
   piece: Piece;
   gaps: readonly (string | null)[];
   isResolved: boolean;
+  isLive: boolean;
 }) {
   const { i18n } = useLingui();
   if (!('gap' in piece)) {
@@ -134,7 +139,7 @@ function PieceText({
       }`}
     >
       {filled ? (
-        <span key={filled} className="animate-enter inline-block">
+        <span key={isLive ? '' : filled} className={isLive ? '' : 'animate-enter inline-block'}>
           {filled}
         </span>
       ) : (

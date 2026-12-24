@@ -1,0 +1,128 @@
+import { useLingui } from '@lingui/react';
+import type { ExerciseResponse, FieldGrade, Side, SupportedExercise } from '@ponte/core';
+import type { KeyboardEvent, ReactNode } from 'react';
+import { Button } from '../../components/Button.tsx';
+import { Chip } from '../../components/Chip.tsx';
+import { Feedback } from '../../components/Feedback.tsx';
+import { MissingMarks } from '../../components/MissingMarks.tsx';
+import { ListenButtons } from '../speech/ListenButtons.tsx';
+import { exerciseText } from './reportText.ts';
+import { ReportLink } from './ReportLink.tsx';
+import { useStep } from './step.ts';
+
+interface ExerciseFrameProps {
+  exercise: SupportedExercise;
+  instruction: ReactNode;
+  children: ReactNode;
+  /** Resposta pronta a verificar, ou `null` enquanto faltar alguma coisa. */
+  response?: ExerciseResponse | null;
+  /** Resposta vazia: mostra «Não sei», para ninguém ficar preso num exercício de escrita. */
+  blank?: ExerciseResponse;
+  /** Outras ações antes de responder. */
+  otherActions?: ReactNode;
+  /** Resposta a mostrar no resultado. */
+  answer?: { text: string; side: Side } | null;
+  /** A explicação é para quando falha; nos exercícios de reconhecer, ajuda sempre. */
+  isAlwaysExplained?: boolean;
+  /** O que se pode ouvir depois de responder. */
+  listen?: string | readonly string[] | null;
+}
+
+/** Instrução em cima, exercício ao centro, ação ou resultado no fundo do ecrã. */
+export function ExerciseFrame({
+  exercise,
+  instruction,
+  children,
+  response,
+  blank,
+  otherActions,
+  answer,
+  isAlwaysExplained = false,
+  listen,
+}: ExerciseFrameProps) {
+  const { i18n } = useLingui();
+  const { grade, isRepeat, answer: submit, next } = useStep();
+  const result = grade?.result ?? null;
+  const hasCheck = response !== undefined;
+  // No «quase», a explicação é o sinal em falta.
+  const isExplained = isAlwaysExplained || result === 'wrong';
+  const issues = (grade?.fields ?? []).flatMap(({ words, side }: FieldGrade) =>
+    words.map((issue) => ({ issue, side })),
+  );
+
+  /** Enter verifica, ou passa ao campo que falta. Nos botões continua a carregar neles. */
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const { target } = event;
+    const isField = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
+    if (event.key !== 'Enter' || event.nativeEvent.isComposing || !isField || grade) return;
+    event.preventDefault();
+    if (response) {
+      submit(response);
+      return;
+    }
+    const fields = event.currentTarget.querySelectorAll<HTMLInputElement>('input[type="text"]');
+    [...fields].find(({ value }) => !value.trim())?.focus();
+  };
+
+  return (
+    <>
+      <div
+        className="px-gutter flex flex-1 flex-col pt-6 pb-6 sm:flex-none sm:pt-12"
+        onKeyDownCapture={onKeyDown}
+      >
+        {isRepeat && (
+          <p className="mb-2">
+            <Chip>{i18n._('lesson.repeat')}</Chip>
+          </p>
+        )}
+        <h1 className="font-strong">{instruction}</h1>
+        {children}
+      </div>
+      {!grade && (hasCheck || otherActions) && (
+        <div className="px-gutter flex flex-col items-center gap-1 pb-[max(var(--spacing-gutter),env(safe-area-inset-bottom))]">
+          {hasCheck && (
+            <Button
+              isDisabled={!response}
+              onPress={() => {
+                if (response) submit(response);
+              }}
+            >
+              {i18n._('action.check')}
+            </Button>
+          )}
+          {blank && (
+            <Button
+              variant="quiet"
+              onPress={() => {
+                submit(blank);
+              }}
+            >
+              {i18n._('action.dontKnow')}
+            </Button>
+          )}
+          {otherActions}
+        </div>
+      )}
+      <div className="sm:px-gutter sm:pb-gutter">
+        <Feedback
+          result={result}
+          {...(answer && { answer: answer.text, answerSide: answer.side })}
+          {...(isExplained && { explanation: exercise.explanation })}
+          actions={
+            <>
+              <Button autoFocus onPress={next}>
+                {i18n._('action.continue')}
+              </Button>
+              <ReportLink id={exercise.id} text={exerciseText(exercise)} />
+            </>
+          }
+        >
+          {issues.map(({ issue, side }, index) => (
+            <MissingMarks key={index} issue={issue} side={side} />
+          ))}
+          {listen && <ListenButtons text={listen} whenMissing="hide" />}
+        </Feedback>
+      </div>
+    </>
+  );
+}

@@ -18,4 +18,7 @@ export function languageName(code: string, uiLocale: string): string {
   return new Intl.DisplayNames([uiLocale], { type: 'language' }).of(code) ?? code;
 }
 
+/** `pt-PT` → `pt`: para dizer «português» em vez de «português europeu». */
+export const baseLanguage = (code: string) => new Intl.Locale(code).language;
+
 export { i18n };

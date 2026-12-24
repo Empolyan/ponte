@@ -23,7 +23,7 @@ const loading = loadPreferences(storage).then((loaded) => {
 });
 const [preferences] = await Promise.all([loading, activateLocale(DEFAULT_LOCALE)]);
 
-const router = createAppRouter({ basepath: import.meta.env.BASE_URL });
+const router = createAppRouter({ basepath: import.meta.env.BASE_URL, storage });
 if (Capacitor.isNativePlatform()) setupNativeApp(router);
 
 createRoot(container).render(

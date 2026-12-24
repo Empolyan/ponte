@@ -1,19 +1,21 @@
 import { useLingui } from '@lingui/react';
+import type { Side } from '@ponte/core';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Icon } from './Icon.tsx';
 import { RichText } from './RichText.tsx';
-import { TargetText } from './TargetText.tsx';
+import { SideText } from './SideText.tsx';
 
 export type FeedbackResult = 'correct' | 'almost' | 'wrong';
 
 interface FeedbackProps {
   /** `null` antes de responder. Mantém o componente montado, para o resultado ser anunciado. */
   result: FeedbackResult | null;
-  /** Resposta na língua-alvo, com marcas. */
+  /** Resposta. Na língua-alvo, aceita marcas. */
   answer?: string;
+  answerSide?: Side;
   /** Explicação do curso, com `[[ ]]`. */
   explanation?: string;
-  /** Extras entre a explicação e as ações: `MissingSigns`, botões de som. */
+  /** Extras entre a explicação e as ações: `MissingMarks`, botões de som. */
   children?: ReactNode;
   /** Botão «Continuar» e, se preciso, uma ligação. Fora da zona anunciada. */
   actions?: ReactNode;
@@ -25,7 +27,14 @@ const tones = {
   wrong: { surface: 'bg-wrong-soft border-wrong', title: 'text-wrong' },
 };
 
-export function Feedback({ result, answer, explanation, children, actions }: FeedbackProps) {
+export function Feedback({
+  result,
+  answer,
+  answerSide = 'target',
+  explanation,
+  children,
+  actions,
+}: FeedbackProps) {
   const { i18n } = useLingui();
   const ref = useRef<HTMLDivElement>(null);
   // Num ecrã baixo, desliza até o resultado se ver todo, por cima das ações presas ao fundo.
@@ -56,7 +65,13 @@ export function Feedback({ result, answer, explanation, children, actions }: Fee
                 <p>
                   {result === 'wrong' ? i18n._('feedback.rightAnswer') : i18n._('feedback.answer')}
                 </p>
-                <TargetText as="p" size="phrase" text={answer} />
+                <SideText
+                  as="p"
+                  size="phrase"
+                  className="text-title font-strong"
+                  text={answer}
+                  side={answerSide}
+                />
               </div>
             )}
             {explanation && (

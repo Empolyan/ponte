@@ -71,6 +71,10 @@ msgid "action.continue"
 msgstr "Continuar"
 
 #. js-lingui-explicit-id
+msgid "action.dontKnow"
+msgstr "Não sei"
+
+#. js-lingui-explicit-id
 msgid "action.listen"
 msgstr "Ouvir"
 
@@ -83,8 +87,16 @@ msgid "action.report"
 msgstr "Reportar erro"
 
 #. js-lingui-explicit-id
+msgid "action.resume"
+msgstr "Retomar"
+
+#. js-lingui-explicit-id
 msgid "action.review"
 msgstr "Rever"
+
+#. js-lingui-explicit-id
+msgid "action.start"
+msgstr "Começar"
 
 #. js-lingui-explicit-id
 msgid "app.name"
@@ -97,10 +109,6 @@ msgstr "certa"
 #. js-lingui-explicit-id
 msgid "choice.wrong"
 msgstr "errada"
-
-#. js-lingui-explicit-id
-msgid "demo.notice"
-msgstr "Os dados são de exemplo."
 
 #. js-lingui-explicit-id
 msgid "design.buttonLink"
@@ -117,6 +125,10 @@ msgstr "Cartão e etiquetas"
 #. js-lingui-explicit-id
 msgid "design.choice"
 msgstr "Exercício de escolha"
+
+#. js-lingui-explicit-id
+msgid "design.dialogue"
+msgstr "Diálogo"
 
 #. js-lingui-explicit-id
 msgid "design.feedback"
@@ -147,6 +159,14 @@ msgid "design.icons"
 msgstr "Ícones"
 
 #. js-lingui-explicit-id
+msgid "design.pairs"
+msgstr "Pares"
+
+#. js-lingui-explicit-id
+msgid "design.pieces"
+msgstr "Banco de palavras"
+
+#. js-lingui-explicit-id
 msgid "design.progress"
 msgstr "Progresso"
 
@@ -171,6 +191,18 @@ msgid "design.writing"
 msgstr "Exercício de escrita"
 
 #. js-lingui-explicit-id
+msgid "dialogue.hide"
+msgstr "Esconder a tradução"
+
+#. js-lingui-explicit-id
+msgid "dialogue.show"
+msgstr "Mostrar a tradução"
+
+#. js-lingui-explicit-id
+msgid "empty.start"
+msgstr "Fazer uma lição"
+
+#. js-lingui-explicit-id
 msgid "error.body"
 msgstr "Atualiza a página. Se o problema continuar, avisa-nos no GitHub."
 
@@ -183,8 +215,44 @@ msgid "error.title"
 msgstr "Algo correu mal"
 
 #. js-lingui-explicit-id
-msgid "exercise.chooseArticle"
-msgstr "Escolhe o artigo certo."
+msgid "exercise.blank"
+msgstr "A palavra que falta"
+
+#. js-lingui-explicit-id
+msgid "exercise.blankNumber"
+msgstr "{number}.ª palavra que falta"
+
+#. js-lingui-explicit-id
+msgid "exercise.choose"
+msgstr "Escolhe a resposta certa."
+
+#. js-lingui-explicit-id
+msgid "exercise.chooseForm"
+msgstr "Escolhe a forma certa."
+
+#. js-lingui-explicit-id
+msgid "exercise.dictation"
+msgstr "Escreve o que ouves."
+
+#. js-lingui-explicit-id
+msgid "exercise.fillBlanks"
+msgstr "Completa a frase."
+
+#. js-lingui-explicit-id
+msgid "exercise.listening"
+msgstr "Ouve e responde."
+
+#. js-lingui-explicit-id
+msgid "exercise.matchPairs"
+msgstr "Junta os pares: toca numa palavra e no que lhe corresponde."
+
+#. js-lingui-explicit-id
+msgid "exercise.speaking"
+msgstr "Diz em voz alta."
+
+#. js-lingui-explicit-id
+msgid "exercise.wordBank"
+msgstr "Forma a frase em {language}. Podem sobrar palavras."
 
 #. js-lingui-explicit-id
 msgid "exercise.writeIn"
@@ -207,8 +275,16 @@ msgid "feedback.correct"
 msgstr "Certo."
 
 #. js-lingui-explicit-id
-msgid "feedback.missingSigns"
-msgstr "Faltam sinais nesta palavra:"
+msgid "feedback.fields"
+msgstr "Resultado de cada resposta"
+
+#. js-lingui-explicit-id
+msgid "feedback.given"
+msgstr "A tua resposta:"
+
+#. js-lingui-explicit-id
+msgid "feedback.noAnswer"
+msgstr "Sem resposta."
 
 #. js-lingui-explicit-id
 msgid "feedback.rightAnswer"
@@ -227,8 +303,56 @@ msgid "form.definite"
 msgstr "Com artigo definido"
 
 #. js-lingui-explicit-id
+msgid "form.definitePlural"
+msgstr "Plural com artigo definido"
+
+#. js-lingui-explicit-id
+msgid "form.feminine"
+msgstr "Feminino"
+
+#. js-lingui-explicit-id
+msgid "form.femininePlural"
+msgstr "Feminino plural"
+
+#. js-lingui-explicit-id
+msgid "form.genitiveDative"
+msgstr "Genitivo e dativo"
+
+#. js-lingui-explicit-id
+msgid "form.masculinePlural"
+msgstr "Masculino plural"
+
+#. js-lingui-explicit-id
+msgid "form.participle"
+msgstr "Particípio"
+
+#. js-lingui-explicit-id
 msgid "form.plural"
 msgstr "Plural"
+
+#. js-lingui-explicit-id
+msgid "form.present1pl"
+msgstr "Nós"
+
+#. js-lingui-explicit-id
+msgid "form.present1sg"
+msgstr "Eu"
+
+#. js-lingui-explicit-id
+msgid "form.present2pl"
+msgstr "Vocês"
+
+#. js-lingui-explicit-id
+msgid "form.present2sg"
+msgstr "Tu"
+
+#. js-lingui-explicit-id
+msgid "form.present3pl"
+msgstr "Eles, elas"
+
+#. js-lingui-explicit-id
+msgid "form.present3sg"
+msgstr "Ele, ela"
 
 #. js-lingui-explicit-id
 msgid "form.singular"
@@ -257,6 +381,10 @@ msgstr "Comparação com o português"
 #. js-lingui-explicit-id
 msgid "grammar.count"
 msgstr "{count, plural, =0 {Nenhuma nota encontrada} one {# nota} other {# notas}}"
+
+#. js-lingui-explicit-id
+msgid "grammar.empty"
+msgstr "As notas de gramática aparecem aqui à medida que as encontras nas lições."
 
 #. js-lingui-explicit-id
 msgid "grammar.examples"
@@ -291,12 +419,36 @@ msgid "home.loading"
 msgstr "A carregar…"
 
 #. js-lingui-explicit-id
+msgid "home.minutes"
+msgstr "{minutes} min"
+
+#. js-lingui-explicit-id
+msgid "home.nextUnits"
+msgstr "As próximas unidades"
+
+#. js-lingui-explicit-id
 msgid "home.path"
 msgstr "Percurso do {level}"
 
 #. js-lingui-explicit-id
 msgid "home.streak"
-msgstr "{count, plural, one {# dia seguido} other {# dias seguidos}}"
+msgstr "{count, plural, one {# dia de estudo} other {# dias de estudo}}"
+
+#. js-lingui-explicit-id
+msgid "home.test"
+msgstr "Vê o que já sabes desta unidade. Podes repetir quando quiseres."
+
+#. js-lingui-explicit-id
+msgid "home.today"
+msgstr "Hoje: {minutes} de {goal} min"
+
+#. js-lingui-explicit-id
+msgid "home.todayDone"
+msgstr "Objetivo de hoje cumprido: {minutes} min"
+
+#. js-lingui-explicit-id
+msgid "home.unitDone"
+msgstr "Chegaste ao fim da unidade {number}. A próxima está em preparação. Até lá, podes repetir qualquer lição."
 
 #. js-lingui-explicit-id
 msgid "keys.label"
@@ -307,8 +459,16 @@ msgid "keys.upper"
 msgstr "Maiúsculas"
 
 #. js-lingui-explicit-id
+msgid "lesson.changed"
+msgstr "Esta lição foi corrigida desde a última vez, por isso recomeça do princípio. O que já fizeste continua guardado."
+
+#. js-lingui-explicit-id
 msgid "lesson.close"
 msgstr "Fechar a lição"
+
+#. js-lingui-explicit-id
+msgid "lesson.finishedElsewhere"
+msgstr "Acabaste esta lição noutro separador."
 
 #. js-lingui-explicit-id
 msgid "lesson.leave.body"
@@ -327,8 +487,64 @@ msgid "lesson.leave.title"
 msgstr "Sair da lição?"
 
 #. js-lingui-explicit-id
+msgid "lesson.moved"
+msgstr "Avançaste nesta lição noutro separador. Continuas a partir daí."
+
+#. js-lingui-explicit-id
+msgid "lesson.repeat"
+msgstr "Outra vez"
+
+#. js-lingui-explicit-id
+msgid "lesson.resumed"
+msgstr "Continuas onde ficaste."
+
+#. js-lingui-explicit-id
 msgid "lesson.title"
 msgstr "Lição"
+
+#. js-lingui-explicit-id
+msgid "listening.transcript"
+msgstr "O que se ouve"
+
+#. js-lingui-explicit-id
+msgid "mark.acute"
+msgstr "{count, plural, one {Falta o acento agudo no «{base}».} other {Faltam # acentos agudos no «{base}».}}"
+
+#. js-lingui-explicit-id
+msgid "mark.apostrophe"
+msgstr "Falta o apóstrofo depois de «{before}»."
+
+#. js-lingui-explicit-id
+msgid "mark.breve"
+msgstr "{count, plural, one {Falta o arco por cima do «{base}».} other {Faltam # arcos por cima do «{base}».}}"
+
+#. js-lingui-explicit-id
+msgid "mark.cedilla"
+msgstr "{count, plural, one {Falta a cedilha no «{base}».} other {Faltam # cedilhas no «{base}».}}"
+
+#. js-lingui-explicit-id
+msgid "mark.circumflex"
+msgstr "{count, plural, one {Falta o acento circunflexo no «{base}».} other {Faltam # acentos circunflexos no «{base}».}}"
+
+#. js-lingui-explicit-id
+msgid "mark.commaBelow"
+msgstr "{count, plural, one {Falta a vírgula por baixo do «{base}».} other {Faltam # vírgulas por baixo do «{base}».}}"
+
+#. js-lingui-explicit-id
+msgid "mark.grave"
+msgstr "{count, plural, one {Falta o acento grave no «{base}».} other {Faltam # acentos graves no «{base}».}}"
+
+#. js-lingui-explicit-id
+msgid "mark.hyphen"
+msgstr "Falta o hífen depois de «{before}»."
+
+#. js-lingui-explicit-id
+msgid "mark.other"
+msgstr "{count, plural, one {Falta um sinal: «{letter}» em vez de «{base}».} other {Faltam # sinais: «{letter}» em vez de «{base}».}}"
+
+#. js-lingui-explicit-id
+msgid "mark.tilde"
+msgstr "{count, plural, one {Falta o til no «{base}».} other {Faltam # tis no «{base}».}}"
 
 #. js-lingui-explicit-id
 msgid "nav.about"
@@ -367,12 +583,64 @@ msgid "nav.words"
 msgstr "Palavras"
 
 #. js-lingui-explicit-id
+msgid "note.falseFriend"
+msgstr "Falso amigo."
+
+#. js-lingui-explicit-id
+msgid "note.pronunciation"
+msgstr "Pronúncia."
+
+#. js-lingui-explicit-id
+msgid "note.register"
+msgstr "Quando usar."
+
+#. js-lingui-explicit-id
+msgid "note.usage"
+msgstr "Uso."
+
+#. js-lingui-explicit-id
 msgid "notFound.back"
 msgstr "Voltar ao início"
 
 #. js-lingui-explicit-id
 msgid "notFound.title"
 msgstr "Esta página não existe"
+
+#. js-lingui-explicit-id
+msgid "pairs.done"
+msgstr "par feito"
+
+#. js-lingui-explicit-id
+msgid "path.done"
+msgstr "feita"
+
+#. js-lingui-explicit-id
+msgid "path.lesson"
+msgstr "Lição {number}"
+
+#. js-lingui-explicit-id
+msgid "path.locked"
+msgstr "ainda fechada"
+
+#. js-lingui-explicit-id
+msgid "path.review"
+msgstr "Revisão"
+
+#. js-lingui-explicit-id
+msgid "path.started"
+msgstr "A meio"
+
+#. js-lingui-explicit-id
+msgid "path.test"
+msgstr "Teste"
+
+#. js-lingui-explicit-id
+msgid "pieces.bank"
+msgstr "Palavras disponíveis"
+
+#. js-lingui-explicit-id
+msgid "pieces.sentence"
+msgstr "A tua frase"
 
 #. js-lingui-explicit-id
 msgid "pos.adjective"
@@ -420,7 +688,7 @@ msgstr "verbo"
 
 #. js-lingui-explicit-id
 msgid "progress.accuracy"
-msgstr "Respostas certas"
+msgstr "Respostas certas à primeira"
 
 #. js-lingui-explicit-id
 msgid "progress.count"
@@ -439,6 +707,10 @@ msgid "progress.duration"
 msgstr "{hours, plural, =0 {} other {# h }}{minutes} min"
 
 #. js-lingui-explicit-id
+msgid "progress.empty"
+msgstr "Quando começares a estudar, vês aqui o tempo, as lições feitas e as palavras treinadas."
+
+#. js-lingui-explicit-id
 msgid "progress.goalLine"
 msgstr "A linha tracejada é o teu objetivo: {goal} min por dia."
 
@@ -447,8 +719,8 @@ msgid "progress.lesson"
 msgstr "Progresso da lição"
 
 #. js-lingui-explicit-id
-msgid "progress.level"
-msgstr "Nível"
+msgid "progress.lessons"
+msgstr "Lições feitas"
 
 #. js-lingui-explicit-id
 msgid "progress.totalTime"
@@ -464,31 +736,59 @@ msgstr "{days, plural, =0 {{total} min no total.} one {{total} min no total. Cum
 
 #. js-lingui-explicit-id
 msgid "progress.words"
-msgstr "Palavras aprendidas"
+msgstr "Palavras treinadas"
 
 #. js-lingui-explicit-id
 msgid "report.title"
 msgstr "[Conteúdo] {id}"
 
 #. js-lingui-explicit-id
-msgid "review.due"
-msgstr "{count, plural, =0 {Nenhuma palavra para rever} one {# palavra para rever} other {# palavras para rever}}"
+msgid "review.again"
+msgstr "Repetir"
 
 #. js-lingui-explicit-id
-msgid "review.sample"
-msgstr "Nesta amostra vês {shown} das {total}."
+msgid "review.later"
+msgstr "Mais tarde"
 
 #. js-lingui-explicit-id
-msgid "review.soon"
-msgstr "As sessões de revisão chegam numa fase seguinte."
+msgid "review.later.body"
+msgstr "A revisão diária ainda está em preparação: cada palavra vai voltar no dia certo para não a esqueceres. As tuas respostas já ficam guardadas para isso."
 
 #. js-lingui-explicit-id
-msgid "review.start"
-msgstr "Começar"
+msgid "review.locked"
+msgstr "{count, plural, one {Abre quando acabares a lição da unidade.} other {Abre quando acabares as # lições da unidade.}}"
 
 #. js-lingui-explicit-id
-msgid "review.words"
-msgstr "Palavras"
+msgid "review.unit"
+msgstr "Revisão da unidade {number}"
+
+#. js-lingui-explicit-id
+msgid "save.failed"
+msgstr "Não é possível guardar o progresso neste dispositivo. Podes estudar na mesma, mas o que fizeres perde-se ao fechares a app."
+
+#. js-lingui-explicit-id
+msgid "save.invalid"
+msgstr "Não conseguimos ler o progresso guardado neste dispositivo, por isso não gravámos nada por cima."
+
+#. js-lingui-explicit-id
+msgid "save.newer"
+msgstr "O teu progresso foi guardado por uma versão mais recente da app. Fecha a app e volta a abri-la com internet, para a atualizares."
+
+#. js-lingui-explicit-id
+msgid "save.startOver"
+msgstr "Começar do zero"
+
+#. js-lingui-explicit-id
+msgid "save.startOver.body"
+msgstr "Se estudares assim, o que fizeres agora não fica guardado. Se começares do zero, o progresso antigo não se apaga: fica à parte neste dispositivo."
+
+#. js-lingui-explicit-id
+msgid "save.studyAnyway"
+msgstr "Estudar sem guardar"
+
+#. js-lingui-explicit-id
+msgid "save.understood"
+msgstr "Percebi"
 
 #. js-lingui-explicit-id
 msgid "settings.about"
@@ -527,6 +827,22 @@ msgid "settings.reminders.body"
 msgstr "Vais poder escolher uma hora para te lembrarmos de estudar."
 
 #. js-lingui-explicit-id
+msgid "settings.speaking"
+msgstr "Exercícios de falar"
+
+#. js-lingui-explicit-id
+msgid "settings.speaking.ask"
+msgstr "Perguntar"
+
+#. js-lingui-explicit-id
+msgid "settings.speaking.off"
+msgstr "Saltar"
+
+#. js-lingui-explicit-id
+msgid "settings.speaking.on"
+msgstr "Usar"
+
+#. js-lingui-explicit-id
 msgid "settings.speed"
 msgstr "Velocidade do áudio"
 
@@ -543,6 +859,94 @@ msgid "settings.speed.slow"
 msgstr "Lenta"
 
 #. js-lingui-explicit-id
+msgid "sound.back"
+msgstr "Afinal posso ouvir"
+
+#. js-lingui-explicit-id
+msgid "sound.cannot"
+msgstr "Agora não posso ouvir"
+
+#. js-lingui-explicit-id
+msgid "sound.missing.body"
+msgstr "Este dispositivo não tem uma voz em {language}. Talvez a possas instalar nas definições do sistema. Até lá, podes saltar: não conta como erro."
+
+#. js-lingui-explicit-id
+msgid "sound.missing.title"
+msgstr "Este exercício precisa de som"
+
+#. js-lingui-explicit-id
+msgid "sound.quiet.body"
+msgstr "Podes saltar este exercício. Não conta como erro."
+
+#. js-lingui-explicit-id
+msgid "sound.quiet.title"
+msgstr "Sem som, por agora"
+
+#. js-lingui-explicit-id
+msgid "sound.skip"
+msgstr "Saltar este exercício"
+
+#. js-lingui-explicit-id
+msgid "sound.skipAll"
+msgstr "Saltar todos os que precisam de som nesta lição"
+
+#. js-lingui-explicit-id
+msgid "speaking.again"
+msgstr "Tentar outra vez"
+
+#. js-lingui-explicit-id
+msgid "speaking.consent.accept"
+msgstr "Aceito e quero falar"
+
+#. js-lingui-explicit-id
+msgid "speaking.consent.body"
+msgstr "Para perceber o que dizes, muitos browsers enviam o som da tua voz para um servidor do fabricante, como a Google, a Microsoft ou a Apple. O Ponte não recebe nem guarda esse som."
+
+#. js-lingui-explicit-id
+msgid "speaking.consent.later"
+msgstr "Podes mudar de ideias nas definições."
+
+#. js-lingui-explicit-id
+msgid "speaking.consent.title"
+msgstr "Antes de falares"
+
+#. js-lingui-explicit-id
+msgid "speaking.denied"
+msgstr "O browser não deixou usar o microfone. Podes autorizá-lo nas definições do site, ou saltar."
+
+#. js-lingui-explicit-id
+msgid "speaking.failed"
+msgstr "Não foi possível perceber. Tenta outra vez, ou salta."
+
+#. js-lingui-explicit-id
+msgid "speaking.heard"
+msgstr "O que se percebeu:"
+
+#. js-lingui-explicit-id
+msgid "speaking.listening"
+msgstr "A ouvir…"
+
+#. js-lingui-explicit-id
+msgid "speaking.offline"
+msgstr "O reconhecimento de voz precisa de internet. Podes saltar."
+
+#. js-lingui-explicit-id
+msgid "speaking.silence"
+msgstr "Não se ouviu nada. Tenta outra vez, mais perto do microfone."
+
+#. js-lingui-explicit-id
+msgid "speaking.skip"
+msgstr "Saltar este exercício"
+
+#. js-lingui-explicit-id
+msgid "speaking.start"
+msgstr "Falar"
+
+#. js-lingui-explicit-id
+msgid "speaking.unsupported"
+msgstr "Este browser não percebe {language}. Podes saltar: não conta como erro."
+
+#. js-lingui-explicit-id
 msgid "speech.failed"
 msgstr "Não foi possível ouvir. Se estiveres sem internet, tenta outra vez quando tiveres ligação."
 
@@ -551,24 +955,80 @@ msgid "speech.missing"
 msgstr "Este dispositivo não tem uma voz em {language}. Talvez a possas instalar nas definições do sistema."
 
 #. js-lingui-explicit-id
+msgid "step.dialogue"
+msgstr "Diálogo"
+
+#. js-lingui-explicit-id
+msgid "step.tip"
+msgstr "Dica"
+
+#. js-lingui-explicit-id
+msgid "step.words"
+msgstr "{count, plural, one {Uma palavra nova} other {# palavras novas}}"
+
+#. js-lingui-explicit-id
 msgid "summary.allRight"
 msgstr "Acertaste tudo. Não há erros para rever."
 
 #. js-lingui-explicit-id
 msgid "summary.almost"
-msgstr "{count, plural, one {# quase certa} other {# quase certas}}"
+msgstr "{count, plural, one {Numa delas faltaram sinais.} other {Em # delas faltaram sinais.}}"
 
 #. js-lingui-explicit-id
-msgid "summary.demo"
-msgstr "Esta lição é um exemplo: o resultado não fica guardado."
+msgid "summary.next"
+msgstr "A seguir: {name}"
+
+#. js-lingui-explicit-id
+msgid "summary.noAnswers"
+msgstr "Desta vez não respondeste a nenhum exercício."
+
+#. js-lingui-explicit-id
+msgid "summary.recovered"
+msgstr "Acertaste quando voltou."
 
 #. js-lingui-explicit-id
 msgid "summary.restart"
 msgstr "Repetir a lição"
 
 #. js-lingui-explicit-id
+msgid "summary.restartTest"
+msgstr "Repetir o teste"
+
+#. js-lingui-explicit-id
+msgid "summary.review"
+msgstr "Revisão terminada"
+
+#. js-lingui-explicit-id
+msgid "summary.saved"
+msgstr "O teu progresso ficou guardado neste dispositivo."
+
+#. js-lingui-explicit-id
 msgid "summary.score"
-msgstr "{right} de {total} certas"
+msgstr "{total, plural, one {{right} de # certa à primeira} other {{right} de # certas à primeira}}"
+
+#. js-lingui-explicit-id
+msgid "summary.skipped"
+msgstr "{count, plural, one {Saltaste # exercício de ouvir.} other {Saltaste # exercícios de ouvir.}}"
+
+#. js-lingui-explicit-id
+msgid "summary.testFailed"
+msgstr "Ainda não foi desta"
+
+#. js-lingui-explicit-id
+msgid "summary.testFailed.body"
+msgstr "Tiveste {score} e o teste passa com {needed}. Repete quando quiseres: o percurso continua aberto."
+
+#. js-lingui-explicit-id
+msgid "summary.testPassed"
+msgstr "Passaste no teste"
+
+#. js-lingui-explicit-id
+msgid "summary.testPassed.body"
+msgstr "Tiveste {score}."
+
+#. js-lingui-explicit-id
+msgid "summary.time"
+msgstr "{minutes, plural, one {# minuto de estudo.} other {# minutos de estudo.}}"
 
 #. js-lingui-explicit-id
 msgid "summary.title"
@@ -599,20 +1059,8 @@ msgid "theme.system"
 msgstr "Sistema"
 
 #. js-lingui-explicit-id
-msgid "unit.current"
-msgstr "Em curso,"
-
-#. js-lingui-explicit-id
-msgid "unit.done"
-msgstr "concluída"
-
-#. js-lingui-explicit-id
 msgid "unit.number"
 msgstr "Unidade {number}"
-
-#. js-lingui-explicit-id
-msgid "unit.todo"
-msgstr "por fazer"
 
 #. js-lingui-explicit-id
 msgid "update.available"
@@ -627,12 +1075,8 @@ msgid "update.now"
 msgstr "Atualizar"
 
 #. js-lingui-explicit-id
-msgid "word.example"
-msgstr "Exemplo"
-
-#. js-lingui-explicit-id
-msgid "word.known"
-msgstr "Aprendida"
+msgid "word.examples"
+msgstr "{count, plural, one {Exemplo} other {Exemplos}}"
 
 #. js-lingui-explicit-id
 msgid "word.learning"
@@ -657,6 +1101,10 @@ msgstr "Limpar pesquisa e filtros"
 #. js-lingui-explicit-id
 msgid "words.count"
 msgstr "{count, plural, =0 {Nenhuma palavra encontrada} one {# palavra} other {# palavras}}"
+
+#. js-lingui-explicit-id
+msgid "words.empty"
+msgstr "As palavras aparecem aqui à medida que as encontras nas lições."
 
 #. js-lingui-explicit-id
 msgid "words.search"

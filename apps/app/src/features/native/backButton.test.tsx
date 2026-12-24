@@ -1,6 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
+import { createMemoryStorage } from '../../storage/memoryStorage.ts';
 import { renderApp } from '../../test/renderApp.tsx';
 import { handleBackButton } from './backButton.ts';
 
@@ -29,12 +30,14 @@ it('anda para trás e só sai no Início', async () => {
   expect(exit).toHaveBeenCalledOnce();
 });
 
-it('a meio de uma lição pergunta primeiro, e volta a carregar fecha a pergunta', async () => {
+it('a meio de uma lição que não se consegue guardar pergunta primeiro, e volta a carregar fecha a pergunta', async () => {
   const exit = vi.fn();
-  const { router } = await renderApp('/lesson');
-  await title('Escolhe o artigo certo.');
-  await userEvent.click(screen.getByRole('radio', { name: 'un' }));
-  await userEvent.click(screen.getByRole('button', { name: 'Verificar' }));
+  const storage = createMemoryStorage();
+  storage.update = () => Promise.reject(new Error('full'));
+  const { router } = await renderApp('/lesson/a1-u01.l1', storage);
+  await title(/palavras novas/);
+  await userEvent.click(screen.getByRole('button', { name: 'Continuar' }));
+  await screen.findByText(/Não é possível guardar/);
 
   handleBackButton(router, exit);
   expect(await screen.findByRole('alertdialog')).toBeVisible();
@@ -42,6 +45,6 @@ it('a meio de uma lição pergunta primeiro, e volta a carregar fecha a pergunta
   await waitFor(() => {
     expect(screen.queryByRole('alertdialog')).toBeNull();
   });
-  expect(router.state.location.pathname).toBe('/lesson');
+  expect(router.state.location.pathname).toBe('/lesson/a1-u01.l1');
   expect(exit).not.toHaveBeenCalled();
 });

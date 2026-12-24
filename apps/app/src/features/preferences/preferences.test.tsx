@@ -6,11 +6,12 @@ import type { StorageAdapter } from '../../storage/storageAdapter.ts';
 import { renderApp } from '../../test/renderApp.tsx';
 import { loadPreferences } from './preferences.ts';
 
-const defaults = { theme: 'system', dailyGoalMinutes: 15, audioSpeed: 'normal' };
+const defaults = { theme: 'system', dailyGoalMinutes: 15, audioSpeed: 'normal', speaking: 'ask' };
 const broken: StorageAdapter = {
   read: () => Promise.reject(new Error('blocked')),
   write: () => Promise.reject(new Error('blocked')),
   remove: () => Promise.reject(new Error('blocked')),
+  update: () => Promise.reject(new Error('blocked')),
 };
 
 afterEach(() => {
@@ -49,9 +50,10 @@ describe('Definições', () => {
       theme: 'dark',
       dailyGoalMinutes: 5,
       audioSpeed: 'slow',
+      speaking: 'ask',
     });
-    await userEvent.click(screen.getByRole('link', { name: 'Progresso' }));
-    expect(await screen.findByText(/objetivo de 5 min em 5 dias/)).toBeVisible();
+    await userEvent.click(screen.getByRole('link', { name: 'Início' }));
+    expect(await screen.findByText('Hoje: 0 de 5 min')).toBeVisible();
   });
 
   it('funciona sem armazenamento', async () => {

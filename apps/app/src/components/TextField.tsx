@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react';
-import { useLayoutEffect, useRef, type KeyboardEvent } from 'react';
+import { useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import {
   Button as AriaButton,
   Input,
@@ -14,7 +14,7 @@ import { useCourseLanguage } from './courseLanguage.ts';
 import { Icon } from './Icon.tsx';
 
 interface TextFieldProps {
-  label: string;
+  label: ReactNode;
   value: string;
   onChange: (value: string) => void;
   /** `multiline` cresce com o texto. */
@@ -24,7 +24,9 @@ interface TextFieldProps {
   /** Teclas de letras especiais por cima do campo. Por omissão, aparecem com `isTarget`. */
   hasKeys?: boolean;
   isLabelHidden?: boolean;
-  description?: string;
+  description?: ReactNode;
+  /** Língua em que se escreve, quando não é a língua-alvo nem a da interface. */
+  lang?: string;
   /** Chamado com Enter. Em `multiline`, Enter deixa de mudar de linha. */
   onSubmit?: () => void;
   isDisabled?: boolean;
@@ -61,6 +63,7 @@ function BaseField({
   isDisabled = false,
   autoFocus = false,
   maxLength,
+  lang,
   targetProps,
 }: Omit<TextFieldProps, 'isTarget'> & { targetProps?: { lang: string; dir: string } }) {
   const { i18n } = useLingui();
@@ -89,6 +92,7 @@ function BaseField({
     } ${kind === 'multiline' ? 'field-sizing-content min-h-[2lh] box-content overflow-hidden' : 'min-h-touch'}`,
     onKeyDown: submit,
     maxLength,
+    ...(lang && { lang }),
     ...targetProps,
     ...(targetProps && { spellCheck: false, autoCorrect: 'off', autoComplete: 'off' }),
   };

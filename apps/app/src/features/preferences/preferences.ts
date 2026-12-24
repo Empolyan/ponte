@@ -5,8 +5,15 @@ import type { StorageAdapter } from '../../storage/storageAdapter.ts';
 
 export const DAILY_GOALS = [5, 10, 15, 20] as const;
 export const AUDIO_SPEEDS = ['slow', 'normal', 'fast'] as const;
+/** O reconhecimento de voz pode enviar o som para fora: só se usa com o acordo da pessoa. */
+export const SPEAKING = ['ask', 'on', 'off'] as const;
 
-const defaults = { theme: 'system', dailyGoalMinutes: 15, audioSpeed: 'normal' } as const;
+const defaults = {
+  theme: 'system',
+  dailyGoalMinutes: 15,
+  audioSpeed: 'normal',
+  speaking: 'ask',
+} as const;
 
 /** Um valor estragado volta ao de origem sem perder os outros. */
 const preferencesSchema = z
@@ -14,6 +21,7 @@ const preferencesSchema = z
     theme: z.enum(THEMES).catch(defaults.theme),
     dailyGoalMinutes: z.literal(DAILY_GOALS).catch(defaults.dailyGoalMinutes),
     audioSpeed: z.enum(AUDIO_SPEEDS).catch(defaults.audioSpeed),
+    speaking: z.enum(SPEAKING).catch(defaults.speaking),
   })
   .catch(defaults);
 export type Preferences = z.infer<typeof preferencesSchema>;

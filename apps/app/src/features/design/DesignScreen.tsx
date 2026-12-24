@@ -11,11 +11,19 @@ import { TargetText } from '../../components/TargetText.tsx';
 import { TextField } from '../../components/TextField.tsx';
 import { ButtonLink, ExternalLink, TextLink } from '../../components/TextLink.tsx';
 import { WordForms } from '../../components/WordForms.tsx';
-import { useDemo } from '../demo/content.ts';
 import { ThemeControl } from '../settings/ThemeControl.tsx';
 import { useScreenTitle } from '../shell/screenTitle.ts';
 import { useWordLabels } from '../words/labels.ts';
-import { ChoiceExample, FeedbackExamples, WritingExample } from './ExerciseExamples.tsx';
+import { useDemo } from './demo.ts';
+import {
+  ChoiceExample,
+  DialogueExample,
+  FeedbackExamples,
+  FieldResultsExample,
+  PairExample,
+  PieceExample,
+  WritingExample,
+} from './ExerciseExamples.tsx';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -28,7 +36,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 export function DesignScreen() {
   const { i18n } = useLingui();
-  const { demo, language } = useDemo();
+  const demo = useDemo();
   const { states, forms } = useWordLabels();
   useScreenTitle(i18n._('design.title'));
   const [sample, setSample] = useState(demo.units[2]?.title ?? '');
@@ -69,7 +77,7 @@ export function DesignScreen() {
           <TargetText as="p" size="hero" text={word.headword} />
           <WordForms
             forms={word.forms.map(({ form, target, source }) => ({
-              label: forms[form],
+              label: forms[form] ?? '',
               target,
               source,
             }))}
@@ -82,6 +90,7 @@ export function DesignScreen() {
           <Button>{i18n._('action.continue')}</Button>
           <Button isDisabled>{i18n._('action.check')}</Button>
           <Button variant="secondary">{i18n._('action.review')}</Button>
+          <Button variant="quiet">{i18n._('action.dontKnow')}</Button>
           <Button variant="secondary" isDisabled>
             {i18n._('action.review')}
           </Button>
@@ -101,6 +110,12 @@ export function DesignScreen() {
             {i18n._('action.listen')}
           </Button>
           <Button variant="sound" isSlow>
+            {i18n._('action.listenSlow')}
+          </Button>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Button variant="soundLarge">{i18n._('action.listen')}</Button>
+          <Button variant="soundLarge" isSlow>
             {i18n._('action.listenSlow')}
           </Button>
         </div>
@@ -167,10 +182,20 @@ export function DesignScreen() {
         <ChoiceExample demo={demo} />
       </Section>
       <Section title={i18n._('design.writing')}>
-        <WritingExample demo={demo} language={language} />
+        <WritingExample demo={demo} />
+      </Section>
+      <Section title={i18n._('design.pieces')}>
+        <PieceExample demo={demo} />
+      </Section>
+      <Section title={i18n._('design.pairs')}>
+        <PairExample demo={demo} />
+      </Section>
+      <Section title={i18n._('design.dialogue')}>
+        <DialogueExample demo={demo} />
       </Section>
       <Section title={i18n._('design.feedback')}>
         <FeedbackExamples demo={demo} />
+        <FieldResultsExample demo={demo} />
       </Section>
     </Page>
   );

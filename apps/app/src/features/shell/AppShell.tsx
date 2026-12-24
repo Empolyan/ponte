@@ -3,7 +3,11 @@ import { Link, useLocation } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import { IconLink } from '../../components/TextLink.tsx';
 import { languageName } from '../../i18n/index.ts';
-import { useDemo } from '../demo/content.ts';
+import { studyStreak } from '@ponte/core';
+import { useCourseLanguage } from '../../components/courseLanguage.ts';
+import { useCourse } from '../course/content.ts';
+import { usePath } from '../course/path.ts';
+import { useProgress, useToday } from '../progress/progress.ts';
 
 /** Navegação e conteúdo. A lição fica fora daqui, porque ocupa o ecrã inteiro. */
 export function AppShell({ children }: { children: ReactNode }) {
@@ -28,17 +32,18 @@ export function AppShell({ children }: { children: ReactNode }) {
 /** No telemóvel só aparece no Início; no computador está sempre, para a navegação não saltar. */
 function CourseHeader() {
   const { i18n } = useLingui();
-  const { demo, language } = useDemo();
+  const { target } = useCourseLanguage();
+  const { course } = useCourse();
+  const { current } = usePath();
+  const { days } = studyStreak(useProgress(), useToday());
   const isHome = useLocation({ select: ({ pathname }) => pathname === '/' });
-  const summary = [languageName(language.code, i18n.locale), demo.level];
-  if (demo.streakDays > 0) summary.push(i18n._('home.streak', { count: demo.streakDays }));
+  const level = current?.ref.level ?? course.levels[0]?.level;
+  const summary = [languageName(target.code, i18n.locale), ...(level ? [level] : [])];
+  if (days > 0) summary.push(i18n._('home.streak', { count: days }));
   return (
     <header className={isHome ? '' : 'hidden lg:block'}>
       <div className="max-w-book px-gutter mx-auto flex w-full items-center justify-between gap-4 pt-3">
-        <div className="text-note text-ink-soft">
-          <p className="first-letter:uppercase">{summary.join(' · ')}</p>
-          <p>{i18n._('demo.notice')}</p>
-        </div>
+        <p className="text-note text-ink-soft first-letter:uppercase">{summary.join(' · ')}</p>
         <span className="-mr-[min(0.75rem,var(--spacing-gutter))] shrink-0">
           <IconLink to="/settings" icon="settings" aria-label={i18n._('nav.settings')} />
         </span>

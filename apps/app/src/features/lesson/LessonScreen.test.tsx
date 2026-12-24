@@ -1,130 +1,267 @@
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
-import { renderApp } from '../../test/renderApp.tsx';
+import { readProgress } from '@ponte/core';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createMemoryStorage } from '../../storage/memoryStorage.ts';
+import type { StorageAdapter } from '../../storage/storageAdapter.ts';
+import { installSpeech, removeSpeech } from '../../test/fakeSpeech.ts';
+import { choose, heading, press, renderLesson } from '../../test/renderLesson.tsx';
+import { testUnit } from '../../test/unit.ts';
 
-const click = (role: 'button' | 'link' | 'radio', name: string | RegExp) =>
-  userEvent.click(screen.getByRole(role, { name }));
+const PROGRESS = 'progress:ro-pt-pt';
+const SESSION = 'session:ro-pt-pt:t-u01.l1';
 
-async function openLesson() {
-  const app = await renderApp('/lesson');
-  await screen.findByRole('heading', { level: 1, name: 'Escolhe o artigo certo.' });
-  return app;
-}
-async function choose(option: string) {
-  await click('radio', option);
-  await click('button', 'Verificar');
-}
-async function write(text: string) {
-  await userEvent.type(screen.getByRole('textbox', { name: 'A tua resposta' }), text);
-  await click('button', 'Verificar');
-}
-/** Tudo o que «Reportar erro» envia. */
-const reportParams = () => {
-  const { href } = screen.getByRole<HTMLAnchorElement>('link', { name: 'Reportar erro' });
-  return Object.fromEntries(new URL(href).searchParams);
+beforeEach(() => {
+  installSpeech();
+});
+afterEach(removeSpeech);
+
+const answer = async (option: string) => {
+  await choose(option);
+  await press('Verificar');
 };
-
-describe('lição de exemplo', () => {
-  it('tudo certo: explica, avança e resume sem erros', async () => {
-    await openLesson();
-    expect(screen.queryByRole('navigation')).toBeNull();
-    expect(screen.getByRole('button', { name: 'Verificar' })).toBeDisabled();
-    await choose('un');
-    expect(screen.getByText('Certo.')).toBeVisible();
-    expect(screen.queryByText('Resposta certa:')).toBeNull();
-
-    await click('button', 'Continuar');
-    const title = screen.getByRole('heading', { level: 1, name: 'Escreve em romeno.' });
-    expect(title).toHaveFocus();
-    await write('am un frate și o soră');
-    expect(screen.getByText('Certo.')).toBeVisible();
-
-    await click('button', 'Continuar');
-    expect(screen.getByRole('heading', { level: 1, name: 'Lição terminada' })).toHaveFocus();
-    expect(screen.getByText('2 de 2 certas')).toBeVisible();
-    expect(screen.queryByText('Para rever')).toBeNull();
+const saved = async (storage: StorageAdapter) => {
+  const read = readProgress(await storage.read(PROGRESS));
+  if (read.status !== 'ok') throw new Error(read.status);
+  return read.progress;
+};
+const returnToTab = () =>
+  act(async () => {
+    document.dispatchEvent(new Event('visibilitychange'));
+    await new Promise((resolve) => setTimeout(resolve, 10));
   });
 
-  it('errado: só o artigo leva marca e o erro fica para rever', async () => {
-    const { container } = await openLesson();
-    await choose('o');
-    expect(screen.getByText('Ainda não.')).toBeVisible();
-    const answer = screen.getByText('Resposta certa:').nextElementSibling;
-    expect(answer).toHaveTextContent('un frate');
-    expect(answer).toHaveAttribute('lang', 'ro');
-    const marked = [...(answer?.querySelectorAll('.text-mark') ?? [])];
-    expect(marked.map((mark) => mark.textContent)).toEqual(['un']);
-    expect(reportParams()).toEqual({
-      template: 'erro-conteudo.yml',
-      title: '[Conteúdo] demo.ex.001',
-      item: 'demo.ex.001',
-      texto: '___ frate\num irmão\nun / o',
-    });
+describe('passos de conteúdo', () => {
+  it('palavras, gramática, diálogo e dica, com «Reportar erro» em todos', async () => {
+    await renderLesson(
+      testUnit(
+        { id: 's.v', type: 'vocab', items: ['t-u01.v.frate', 't-u01.v.sora'] },
+        { id: 's.g', type: 'grammar', note: 't-u01.g.un-o' },
+        { id: 's.d', type: 'dialogue', dialogue: 't-u01.d.a' },
+        { id: 's.t', type: 'tip', title: 'Um som', body: 'Lê [[frate]] assim.' },
+      ),
+    );
+    const report = () =>
+      new URL(screen.getByRole<HTMLAnchorElement>('link', { name: 'Reportar erro' }).href)
+        .searchParams;
 
-    await click('button', 'Continuar');
-    await write('Am o frate');
-    expect(screen.getByText('Ainda não.')).toBeVisible();
-    expect(reportParams().texto).not.toContain('Am o frate');
-    await click('button', 'Continuar');
-    expect(screen.getByText('0 de 2 certas')).toBeVisible();
-    expect(container.querySelectorAll('main li')).toHaveLength(2);
-  });
+    expect(heading('2 palavras novas')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'soră' })).toHaveAttribute('lang', 'ro');
+    expect(screen.getByText('Tenho irmã.')).toHaveAttribute('lang', 'pt-PT');
+    expect(screen.getAllByText('Uso.')).toHaveLength(2);
+    expect(report().get('item')).toBe('s.v');
+    expect(report().get('texto')).toContain('t-u01.v.sora: soră = irmã');
 
-  it('quase: mostra a palavra em que faltam sinais e sublinha-a na resposta', async () => {
-    await openLesson();
-    await choose('un');
-    await click('button', 'Continuar');
-    await write('Am un frate si o soră.');
-    expect(screen.getByText('Quase certo.')).toBeVisible();
-    expect(screen.getByText('Faltam sinais nesta palavra:')).toBeVisible();
-    expect(screen.getByText('si', { selector: '.underline' })).toBeVisible();
-    await click('button', 'Continuar');
-    expect(screen.getByText('1 de 2 certas')).toBeVisible();
-    expect(screen.getByText('1 quase certa')).toBeVisible();
-    expect(screen.getByRole('img', { name: 'Quase certo.' })).toBeVisible();
+    await press('Continuar');
+    expect(heading(/Um e uma/)).toHaveFocus();
+    expect(report().get('item')).toBe('s.g');
 
-    await click('button', 'Repetir a lição');
+    await press('Continuar');
+    expect(screen.getByText('Olá, Ana!')).toBeVisible();
+    await press('Esconder a tradução');
+    expect(screen.queryByText('Olá, Ana!')).toBeNull();
+    expect(screen.getByText('Bună, Ana!')).toBeVisible();
+    // Cada linha diz ao leitor de ecrã que frase lê.
+    const [, second] = screen.getAllByRole('listitem');
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Escolhe o artigo certo.' }),
-    ).toHaveFocus();
+      within(second as HTMLElement).getByRole('button', { name: 'Ouvir' }),
+    ).toHaveAccessibleDescription('Bună, Ana!');
+
+    await press('Continuar');
+    expect(heading('Um som')).toBeInTheDocument();
+    expect(report().get('texto')).toContain('Um som');
+    await press('Continuar');
+    expect(heading('Lição terminada')).toHaveFocus();
+    expect(screen.getByText('Desta vez não respondeste a nenhum exercício.')).toBeVisible();
+  });
+});
+
+describe('guardar e retomar', () => {
+  it('guarda cada resposta e retoma no passo seguinte', async () => {
+    const storage = createMemoryStorage();
+    const unit = testUnit('chooseForm', 'multipleChoice');
+    const first = await renderLesson(unit, { storage });
+    await answer('un');
+    await waitFor(async () => {
+      expect(await storage.read(SESSION)).toMatchObject({ log: [{ outcome: 'correct' }] });
+    });
+    expect((await saved(storage)).answers['t-u01.v.frate']).toHaveLength(1);
+    first.unmount();
+
+    await renderLesson(unit, { storage });
+    expect(heading('Escolhe a resposta certa.')).toBeInTheDocument();
+    expect(screen.getByText('Continuas onde ficaste.')).toBeVisible();
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuetext', '1 de 2');
+    await answer('Olá!');
+    await press('Continuar');
+    expect(screen.getByText('2 de 2 certas à primeira')).toBeVisible();
+    expect(await screen.findByText(/ficou guardado/)).toBeVisible();
+    const lesson = (await saved(storage)).lessons['t-u01.l1'];
+    expect(lesson).toMatchObject({ runs: 1, bestScore: 1 });
+    expect(lesson?.doneAt).not.toBeNull();
+  });
+
+  it('se o conteúdo mudou, recomeça e explica, sem perder o que já se fez', async () => {
+    const storage = createMemoryStorage();
+    const first = await renderLesson(testUnit('chooseForm', 'multipleChoice'), { storage });
+    await answer('un');
+    first.unmount();
+    await renderLesson(testUnit('chooseForm', 'toTarget'), { storage });
+    expect(screen.getByText(/Esta lição foi corrigida/)).toBeVisible();
+    expect(heading('Escolhe a forma certa.')).toBeInTheDocument();
+    await answer('un');
+    await waitFor(async () => {
+      expect((await saved(storage)).answers['t-u01.v.frate']).toHaveLength(2);
+    });
+  });
+
+  it('os errados voltam no fim e o resumo diz o que rever', async () => {
+    await renderLesson(testUnit('chooseForm', 'multipleChoice'));
+    await answer('o');
+    await press('Continuar');
+    await answer('Olá!');
+    await press('Continuar');
+    expect(screen.getByText('Outra vez')).toBeVisible();
+    await answer('un');
+    await press('Continuar');
+    expect(screen.getByText('1 de 2 certas à primeira')).toBeVisible();
+    expect(screen.getByText('un frate').closest('[lang]')).toHaveAttribute('lang', 'ro');
+    expect(screen.getByText('Acertaste quando voltou.')).toBeVisible();
+
+    await press('Repetir a lição');
+    expect(heading('Escolhe a forma certa.')).toHaveFocus();
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuetext', '0 de 2');
   });
 
-  it('na escolha, Enter verifica', async () => {
-    await openLesson();
-    screen.getByRole('radio', { name: 'un' }).focus();
-    await userEvent.keyboard('{Enter}');
-    expect(screen.queryByText('Certo.')).toBeNull();
-    await userEvent.keyboard(' {Enter}');
-    expect(screen.getByText('Certo.')).toBeVisible();
+  it('com dois separadores, o que ficou para trás segue o outro e nada se perde', async () => {
+    const storage = createMemoryStorage();
+    const unit = testUnit('chooseForm', 'multipleChoice', 'toTarget');
+    const old = await renderLesson(unit, { storage });
+    await answer('un');
+    await press('Continuar');
+    const container = within(old.container);
+
+    // Outro separador retoma a mesma lição e responde primeiro.
+    const other = await renderLesson(unit, { storage });
+    const there = within(other.container);
+    await userEvent.click(there.getByRole('radio', { name: 'Olá!' }));
+    await userEvent.click(there.getByRole('button', { name: 'Verificar' }));
+
+    // Responder aqui já não conta duas vezes: passa ao sítio onde o outro ficou.
+    await userEvent.click(container.getByRole('radio', { name: 'Adeus!' }));
+    await userEvent.click(container.getByRole('button', { name: 'Verificar' }));
+    expect(await container.findByText(/Avançaste nesta lição noutro separador/)).toBeVisible();
+    expect(container.getByRole('heading', { level: 1 })).toHaveTextContent('Escreve em romeno.');
+    expect((await saved(storage)).answers['t-u01.v.frate']?.map(([, code]) => code)).toEqual([
+      3, 3,
+    ]);
   });
 
-  it('fecha logo se ainda não houver respostas', async () => {
-    const { router } = await openLesson();
-    await click('link', 'Fechar a lição');
-    await waitFor(() => {
-      expect(router.state.location.pathname).toBe('/');
+  it('ao voltar ao separador, vê que a lição já acabou no outro', async () => {
+    const storage = createMemoryStorage();
+    const unit = testUnit('chooseForm', 'multipleChoice');
+    const old = await renderLesson(unit, { storage });
+    await answer('un');
+    await press('Continuar');
+    const other = within((await renderLesson(unit, { storage })).container);
+    await userEvent.click(other.getByRole('radio', { name: 'Olá!' }));
+    await userEvent.click(other.getByRole('button', { name: 'Verificar' }));
+    await userEvent.click(other.getByRole('button', { name: 'Continuar' }));
+    await returnToTab();
+    expect(
+      await within(old.container).findByText('Acabaste esta lição noutro separador.'),
+    ).toBeVisible();
+  });
+});
+
+describe('teste da unidade', () => {
+  const run = async (isRight: boolean) => {
+    await answer(isRight ? 'Olá!' : 'Adeus!');
+    await press('Continuar');
+    await answer(isRight ? 'un' : 'o');
+    await press('Continuar');
+    for (let i = 0; i < 2; i++) {
+      await press('Não sei');
+      await press('Continuar');
+    }
+    for (const piece of ['am', 'un', 'frate']) {
+      await userEvent.click(
+        within(screen.getByRole('group', { name: 'Palavras disponíveis' })).getByRole('button', {
+          name: piece,
+        }),
+      );
+    }
+    await press('Verificar');
+    await press('Continuar');
+  };
+
+  it('não passar não tranca nada e deixa repetir', async () => {
+    const { storage } = await renderLesson(testUnit('chooseForm'), { lessonId: 't-u01.test' });
+    await run(false);
+    expect(heading('Ainda não foi desta')).toBeInTheDocument();
+    expect(screen.getByText(/20\s?%.*70\s?%.*o percurso continua aberto/)).toBeVisible();
+    expect((await saved(storage)).lessons['t-u01.test']).toMatchObject({ runs: 1, doneAt: null });
+    await press('Repetir o teste');
+    expect(heading('Escolhe a resposta certa.')).toBeInTheDocument();
+  });
+});
+
+describe('quando não dá para guardar', () => {
+  const broken: StorageAdapter = {
+    ...createMemoryStorage(),
+    update: () => Promise.reject(new Error('full')),
+  };
+
+  it('avisa uma vez, deixa estudar e pergunta antes de sair', async () => {
+    const { router } = await renderLesson(testUnit('chooseForm', 'multipleChoice', 'toTarget'), {
+      storage: broken,
     });
-    expect(screen.queryByRole('alertdialog')).toBeNull();
-  });
+    await answer('un');
+    expect(await screen.findByText(/Não é possível guardar o progresso/)).toBeVisible();
+    await press('Percebi');
+    await press('Continuar');
+    await answer('Olá!');
+    await press('Continuar');
+    expect(screen.queryByText(/Não é possível guardar o progresso/)).toBeNull();
 
-  it('com respostas, pergunta antes de fechar', async () => {
-    const { router } = await openLesson();
-    await choose('un');
-    await click('link', 'Fechar a lição');
+    await userEvent.click(screen.getByRole('link', { name: 'Fechar a lição' }));
     expect(await screen.findByRole('alertdialog', { name: 'Sair da lição?' })).toBeVisible();
-    await click('button', 'Continuar a lição');
+    await press('Continuar a lição');
     await waitFor(() => {
       expect(screen.queryByRole('alertdialog')).toBeNull();
     });
-    expect(screen.getByText('Certo.')).toBeVisible();
-
-    await click('link', 'Fechar a lição');
+    await userEvent.click(screen.getByRole('link', { name: 'Fechar a lição' }));
     await screen.findByRole('alertdialog');
-    await click('button', 'Sair');
+    await press('Sair');
     await waitFor(() => {
       expect(router.state.location.pathname).toBe('/');
     });
+  });
+
+  it('com o progresso guardado, sai logo', async () => {
+    const { router } = await renderLesson(testUnit('chooseForm', 'multipleChoice'));
+    await answer('un');
+    await userEvent.click(screen.getByRole('link', { name: 'Fechar a lição' }));
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/');
+    });
+  });
+
+  it.each([
+    ['de uma versão mais recente', { version: 99, novo: true }, /versão mais recente/],
+    ['estragado', { version: 1, lessons: 'x' }, /Não conseguimos ler/],
+  ])('progresso %s: não grava por cima até a pessoa decidir', async (_, old, message) => {
+    const storage = createMemoryStorage({ [PROGRESS]: old });
+    await renderLesson(testUnit('chooseForm', 'multipleChoice'), { storage });
+    expect(screen.getByText(message)).toBeVisible();
+    await answer('un');
+    expect(await storage.read(PROGRESS)).toBe(old);
+    expect(await storage.read(SESSION)).toBeUndefined();
+
+    await press('Começar do zero');
+    await waitFor(async () => {
+      expect((await saved(storage)).answers['t-u01.v.frate']).toHaveLength(1);
+    });
+    expect(screen.queryByText(message)).toBeNull();
   });
 });

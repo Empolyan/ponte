@@ -4,13 +4,27 @@ import { createRootRouteWithContext, Outlet, useLocation, useRouter } from '@tan
 import { useEffect } from 'react';
 import { CourseLanguageContext } from '../components/courseLanguage.ts';
 import { NotFoundScreen } from '../components/StatusScreens.tsx';
-import { demoQuery, useDemo } from '../features/demo/content.ts';
+import { courseQuery, openUnitRefs, unitQuery, useCourse } from '../features/course/content.ts';
+import { ProgressContext } from '../features/progress/progress.ts';
+import type { ProgressStore } from '../features/progress/progressStore.ts';
+import { SaveNotice } from '../features/progress/SaveNotice.tsx';
 import { UpdatePrompt } from '../features/pwa/UpdatePrompt.tsx';
 import { AppShell } from '../features/shell/AppShell.tsx';
 import { focusHeadingOnNavigation } from '../features/shell/screenTitle.ts';
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  loader: ({ context }) => context.queryClient.query({ ...demoQuery, staleTime: 'static' }),
+interface RouterContext {
+  queryClient: QueryClient;
+  progress: ProgressStore;
+}
+
+export const Route = createRootRouteWithContext<RouterContext>()({
+  loader: async ({ context: { queryClient, progress } }) => {
+    const [{ refs }] = await Promise.all([queryClient.query(courseQuery), progress.load()]);
+    // As unidades abertas ficam prontas antes do primeiro ecrã.
+    const open = openUnitRefs(refs, progress.getState().progress);
+    await Promise.all(open.map((ref) => queryClient.query(unitQuery(ref))));
+  },
+  staleTime: Infinity,
   pendingComponent: Pending,
   component: RootLayout,
   notFoundComponent: () => (
@@ -30,15 +44,29 @@ function Pending() {
 }
 
 function RootLayout() {
-  const { language, course } = useDemo();
+  const { language } = useCourse();
+  const { progress } = Route.useRouteContext();
   const router = useRouter();
-  const isLesson = useLocation({ select: ({ pathname }) => pathname === '/lesson' });
+  const isLesson = useLocation({ select: ({ pathname }) => pathname.startsWith('/lesson/') });
   useEffect(() => focusHeadingOnNavigation(router), [router]);
+  useEffect(() => {
+    // Ao voltar à app, traz o que se fez noutro separador.
+    const refresh = () => {
+      if (document.visibilityState === 'visible') void progress.refresh();
+    };
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [progress]);
   return (
-    <CourseLanguageContext value={{ target: language, source: course.sourceLanguage }}>
-      {/* A meio de uma lição, o aviso espera (ADR-004). */}
-      <UpdatePrompt isPaused={isLesson} />
-      <Outlet />
-    </CourseLanguageContext>
+    <ProgressContext value={progress}>
+      <CourseLanguageContext value={language}>
+        {/* A meio de uma lição, o aviso espera (ADR-004). */}
+        <UpdatePrompt isPaused={isLesson} />
+        <SaveNotice />
+        <Outlet />
+      </CourseLanguageContext>
+    </ProgressContext>
   );
 }

@@ -5,6 +5,7 @@ import { SegmentedControl } from '../../components/SegmentedControl.tsx';
 import { IconLink, TextLink } from '../../components/TextLink.tsx';
 import { DAILY_GOALS, usePreferences } from '../preferences/preferences.ts';
 import { ScreenHeader } from '../shell/ScreenHeader.tsx';
+import { canRecognise } from '../speech/recognition.ts';
 import { ThemeControl } from './ThemeControl.tsx';
 
 export function SettingsScreen() {
@@ -45,6 +46,23 @@ export function SettingsScreen() {
             { id: 'fast', label: i18n._('settings.speed.fast') },
           ]}
         />
+        {canRecognise() && (
+          <div className="flex flex-col gap-2">
+            <SegmentedControl
+              label={i18n._('settings.speaking')}
+              value={preferences.speaking}
+              onChange={(speaking) => {
+                update({ speaking });
+              }}
+              options={[
+                { id: 'ask', label: i18n._('settings.speaking.ask') },
+                { id: 'on', label: i18n._('settings.speaking.on') },
+                { id: 'off', label: i18n._('settings.speaking.off') },
+              ]}
+            />
+            <p className="text-note text-ink-soft">{i18n._('speaking.consent.body')}</p>
+          </div>
+        )}
         <section className="mt-2">
           <h2 className="text-title font-strong mb-2">{i18n._('settings.later')}</h2>
           <ul className="border-ink border-t-2">
