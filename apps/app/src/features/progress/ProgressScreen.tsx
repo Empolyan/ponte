@@ -1,29 +1,40 @@
 import { useLingui } from '@lingui/react';
-import { minutesByDay } from '@ponte/core';
-import type { ReactNode } from 'react';
-import { Page } from '../../components/Page.tsx';
+import { itemState, LEARNED_INTERVAL, minutesByDay, reviewForecast } from '@ponte/core';
 import { EmptyState } from '../../components/EmptyState.tsx';
-import { useOpenUnits, useProgress, useToday } from './progress.ts';
+import { Page } from '../../components/Page.tsx';
+import { ProgressThread } from '../../components/ProgressThread.tsx';
+import { StatRow } from '../../components/StatRow.tsx';
+import { useCourseLanguage } from '../../components/courseLanguage.ts';
+import { useCourse } from '../course/content.ts';
+import { usePath } from '../course/path.ts';
 import { usePreferences } from '../preferences/preferences.ts';
+import { Forecast } from '../review/Forecast.tsx';
+import { FORECAST_DAYS } from '../review/todayReview.ts';
+import { useAgenda } from '../review/useAgenda.ts';
 import { ScreenHeader } from '../shell/ScreenHeader.tsx';
+import { useProgress, useToday } from './progress.ts';
+import { WeekChart } from './WeekChart.tsx';
 
 export function ProgressScreen() {
   const { i18n } = useLingui();
   const progress = useProgress();
+  const agenda = useAgenda();
   const today = useToday();
-  const open = useOpenUnits();
+  const { units } = usePath();
   const goal = usePreferences().preferences.dailyGoalMinutes;
   const week = minutesByDay(progress, today, 7);
   const total = week.reduce((sum, minutes) => sum + minutes, 0);
   const studied = Object.values(progress.seconds).reduce((sum, seconds) => sum + seconds, 0);
   const totalMinutes = studied > 0 ? Math.max(1, Math.round(studied / 60)) : 0;
-  const words = open.flatMap(({ unit }) => unit.vocab).filter(({ id }) => progress.answers[id]);
+  const states = units.flatMap(({ unit }) => unit.vocab).map(({ id }) => itemState(agenda, id));
+  const learned = states.filter((state) => state === 'learned').length;
+  const learning = states.filter((state) => state === 'learning').length;
   // A mesma conta dos resumos: por exercício, à primeira.
   const { total: answered, right } = progress.exercises;
   // A revisão e o teste não são lições.
-  const lessonsDone = open
-    .flatMap(({ unit }) => unit.lessons)
-    .filter(({ id }) => (progress.lessons[id]?.doneAt ?? null) !== null);
+  const lessonsDone = units
+    .flatMap(({ items }) => items)
+    .filter(({ kind, state }) => kind === 'lesson' && state === 'done').length;
   const format = new Intl.NumberFormat(i18n.locale);
 
   if (Object.keys(progress.lessons).length === 0) {
@@ -37,6 +48,7 @@ export function ProgressScreen() {
   return (
     <Page>
       <ScreenHeader title={i18n._('nav.progress')} />
+      <LevelProgress />
       <section className="flex flex-col gap-2">
         <h2 className="text-title font-strong">{i18n._('progress.week')}</h2>
         <p>
@@ -48,91 +60,57 @@ export function ProgressScreen() {
         </p>
         <WeekChart minutesByDay={week} goal={goal} />
       </section>
-      <dl className="border-ink mt-2 border-t-2">
-        <Stat label={i18n._('progress.totalTime')}>
-          {i18n._('progress.duration', {
-            hours: Math.floor(totalMinutes / 60),
-            minutes: totalMinutes % 60,
-          })}
-        </Stat>
-        <Stat label={i18n._('progress.lessons')}>{format.format(lessonsDone.length)}</Stat>
-        <Stat label={i18n._('progress.words')}>{format.format(words.length)}</Stat>
-        {answered > 0 && (
-          <Stat label={i18n._('progress.accuracy')}>
-            {new Intl.NumberFormat(i18n.locale, { style: 'percent' }).format(right / answered)}
-          </Stat>
-        )}
-      </dl>
+      <div className="flex flex-col gap-3">
+        <dl className="border-ink mt-2 border-t-2">
+          <StatRow label={i18n._('progress.learned')}>{format.format(learned)}</StatRow>
+          <StatRow label={i18n._('progress.learning')}>{format.format(learning)}</StatRow>
+          <StatRow label={i18n._('progress.lessons')}>{format.format(lessonsDone)}</StatRow>
+          {answered > 0 && (
+            <StatRow label={i18n._('progress.accuracy')}>
+              {new Intl.NumberFormat(i18n.locale, { style: 'percent' }).format(right / answered)}
+            </StatRow>
+          )}
+          <StatRow label={i18n._('progress.totalTime')}>
+            {i18n._('progress.duration', {
+              hours: Math.floor(totalMinutes / 60),
+              minutes: totalMinutes % 60,
+            })}
+          </StatRow>
+        </dl>
+        <p className="text-note text-ink-soft">
+          {i18n._('progress.learnedNote', { days: LEARNED_INTERVAL })}
+        </p>
+      </div>
+      {agenda.items.size > 0 && (
+        <section className="mt-2 flex flex-col gap-3">
+          <h2 className="text-title font-strong">{i18n._('review.forecast')}</h2>
+          <Forecast days={reviewForecast(agenda, FORECAST_DAYS + 1).slice(1)} />
+          <p className="text-note text-ink-soft">{i18n._('review.forecast.note')}</p>
+        </section>
+      )}
     </Page>
   );
 }
 
-function Stat({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="border-rule flex flex-wrap items-baseline justify-between gap-x-4 border-b py-3">
-      <dt>{label}</dt>
-      <dd className="text-heading font-strong tabular-nums">{children}</dd>
-    </div>
-  );
-}
-
-/** Cada dia é um item de lista com o texto completo; as barras são só para ver. */
-function WeekChart({ minutesByDay, goal }: { minutesByDay: readonly number[]; goal: number }) {
+/** Em que ponto se está no nível, a contar com as unidades que ainda estão por escrever. */
+function LevelProgress() {
   const { i18n } = useLingui();
-  const highest = Math.max(goal, ...minutesByDay);
-  const today = new Date();
-  const weekday = (date: Date, style: 'long' | 'narrow') =>
-    new Intl.DateTimeFormat(i18n.locale, { weekday: style }).format(date);
-  const height = (minutes: number) => `${(minutes / highest) * 100}%`;
+  const { source } = useCourseLanguage();
+  const { course } = useCourse();
+  const { units, current } = usePath();
+  const level = course.levels.find((entry) => entry.level === current?.ref.level);
+  if (!level) return null;
+  const done = units.filter(({ ref, isDone }) => ref.level === level.level && isDone).length;
+  const max = level.plannedUnits;
   return (
-    <div className="relative mt-4">
-      {/* A linha do objetivo ocupa a mesma altura das barras. */}
-      <div aria-hidden className="absolute inset-x-0 top-6 h-40">
-        <span
-          className="border-outline absolute inset-x-0 border-t border-dashed"
-          style={{ bottom: height(goal) }}
-        />
-      </div>
-      <ol aria-label={i18n._('progress.week')} className="relative grid grid-cols-7 gap-[2cqi]">
-        {minutesByDay.map((minutes, index) => {
-          const date = new Date(today);
-          date.setDate(today.getDate() - (minutesByDay.length - 1 - index));
-          const values = { day: weekday(date, 'long'), minutes };
-          return (
-            <li key={index} className="text-center">
-              <span className="sr-only">
-                {minutes >= goal
-                  ? i18n._('progress.dayGoalMet', values)
-                  : i18n._('progress.day', values)}
-              </span>
-              <span aria-hidden className="text-note flex flex-col items-center tabular-nums">
-                <span className="flex h-46 w-full flex-col items-center justify-end">
-                  <span
-                    className={
-                      minutes >= goal
-                        ? 'bg-paper px-1.5 font-strong'
-                        : 'bg-paper px-1.5 text-ink-soft'
-                    }
-                  >
-                    {minutes}
-                  </span>
-                  <span
-                    className={`w-full max-w-12 border-2 border-b-0 ${minutes >= goal ? 'bg-ink border-ink' : minutes > 0 ? 'border-outline bg-paper' : 'border-transparent'}`}
-                    style={{ height: `${(minutes / highest) * 10}rem` }}
-                  />
-                </span>
-                <span className="border-ink text-ink-soft w-full border-t-2 pt-1">
-                  <span className="hidden @min-[17rem]:inline">
-                    {weekday(date, 'long').slice(0, 3)}
-                  </span>
-                  <span className="uppercase @min-[17rem]:hidden">{weekday(date, 'narrow')}</span>
-                </span>
-              </span>
-            </li>
-          );
-        })}
-      </ol>
-      <p className="text-note text-ink-soft mt-3">{i18n._('progress.goalLine', { goal })}</p>
-    </div>
+    <section className="@container">
+      <h2 className="text-title font-strong">
+        {level.level} <span lang={source}>{level.title}</span>
+      </h2>
+      <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span>{i18n._('progress.units', { done, count: max })}</span>
+        <ProgressThread value={done} max={max} />
+      </p>
+    </section>
   );
 }

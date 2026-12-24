@@ -1,4 +1,5 @@
 import { useLingui } from '@lingui/react';
+import { itemState } from '@ponte/core';
 import { useNavigate } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
 import { Button } from '../../components/Button.tsx';
@@ -9,9 +10,10 @@ import { useCourseLanguage } from '../../components/courseLanguage.ts';
 import { EmptyState } from '../../components/EmptyState.tsx';
 import { learnedIds } from '../course/learned.ts';
 import { useOpenUnits, useProgress } from '../progress/progress.ts';
+import { useAgenda } from '../review/useAgenda.ts';
 import { matches } from '../search/matches.ts';
 import { ScreenHeader } from '../shell/ScreenHeader.tsx';
-import { useWordLabels, WORD_STATES, wordState, type Word } from './labels.ts';
+import { useWordLabels, WORD_STATES, type Word } from './labels.ts';
 import { WordRow } from './WordRow.tsx';
 
 export interface WordFilters {
@@ -25,6 +27,7 @@ export function WordsScreen({ filters }: { filters: WordFilters }) {
   const language = useCourseLanguage();
   const open = useOpenUnits();
   const progress = useProgress();
+  const agenda = useAgenda();
   const { states } = useWordLabels();
   const navigate = useNavigate();
   // O texto vive aqui e é copiado para o endereço, que muda tarde de mais para mandar no campo.
@@ -45,9 +48,9 @@ export function WordsScreen({ filters }: { filters: WordFilters }) {
     return open.flatMap(({ ref, unit: { vocab } }): Word[] =>
       vocab
         .filter(({ id }) => ids.has(id))
-        .map((item) => ({ item, unitNumber: ref.number, state: wordState(progress, item.id) })),
+        .map((item) => ({ item, unitNumber: ref.number, state: itemState(agenda, item.id) })),
     );
-  }, [open, progress, language]);
+  }, [open, progress, agenda, language]);
   const units = [...new Set(seen.map(({ unitNumber }) => unitNumber))];
   const words = seen
     .filter(

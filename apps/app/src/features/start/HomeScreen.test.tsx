@@ -130,3 +130,10 @@ it('depois de não passar no teste, pode repetir-se ou seguir já para a unidade
   await screen.findByRole('heading', { level: 1, name: 'Titlu 2' });
   expect(screen.getByRole('link', { name: 'Repetir o teste' })).toBeVisible();
 });
+
+it('sem o teste passado, a unidade não conta como feita no nível', async () => {
+  const progress = inUnit3();
+  progress.lessons['t-u01.test'] = failedTest;
+  await renderApp('/progress', storageWith(progress), { units, plannedUnits: 12 });
+  expect(await screen.findByText('1 de 12 unidades feitas')).toBeVisible();
+});

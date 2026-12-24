@@ -767,6 +767,18 @@ msgid "progress.goalLine"
 msgstr "A linha tracejada é o teu objetivo: {goal} min por dia."
 
 #. js-lingui-explicit-id
+msgid "progress.learned"
+msgstr "Palavras aprendidas"
+
+#. js-lingui-explicit-id
+msgid "progress.learnedNote"
+msgstr "Uma palavra conta como aprendida quando já podes passar {days} dias ou mais sem a rever."
+
+#. js-lingui-explicit-id
+msgid "progress.learning"
+msgstr "Palavras a aprender"
+
+#. js-lingui-explicit-id
 msgid "progress.lesson"
 msgstr "Progresso {kind, select, review {da revisão} test {do teste} other {da lição}}"
 
@@ -779,16 +791,16 @@ msgid "progress.totalTime"
 msgstr "Tempo total"
 
 #. js-lingui-explicit-id
+msgid "progress.units"
+msgstr "{count, plural, one {{done} de # unidade feita} other {{done} de # unidades feitas}}"
+
+#. js-lingui-explicit-id
 msgid "progress.week"
 msgstr "Últimos 7 dias"
 
 #. js-lingui-explicit-id
 msgid "progress.weekSummary"
 msgstr "{days, plural, =0 {{total} min no total.} one {{total} min no total. Cumpriste o objetivo de {goal} min em # dia.} other {{total} min no total. Cumpriste o objetivo de {goal} min em # dias.}}"
-
-#. js-lingui-explicit-id
-msgid "progress.words"
-msgstr "Palavras treinadas"
 
 #. js-lingui-explicit-id
 msgid "report.title"
@@ -1219,8 +1231,16 @@ msgid "update.now"
 msgstr "Atualizar"
 
 #. js-lingui-explicit-id
+msgid "word.dueToday"
+msgstr "Já está na altura de a rever."
+
+#. js-lingui-explicit-id
 msgid "word.examples"
 msgstr "{count, plural, one {Exemplo} other {Exemplos}}"
+
+#. js-lingui-explicit-id
+msgid "word.learned"
+msgstr "Aprendida"
 
 #. js-lingui-explicit-id
 msgid "word.learning"
@@ -1229,6 +1249,14 @@ msgstr "A aprender"
 #. js-lingui-explicit-id
 msgid "word.new"
 msgstr "Nova"
+
+#. js-lingui-explicit-id
+msgid "word.notScheduled"
+msgstr "Entra na revisão depois de a treinares pela primeira vez."
+
+#. js-lingui-explicit-id
+msgid "word.returns"
+msgstr "Volta à revisão {when}."
 
 #. js-lingui-explicit-id
 msgid "words.all"

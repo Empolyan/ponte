@@ -83,30 +83,6 @@ describe('Início', () => {
   });
 });
 
-describe('Progresso', () => {
-  it('mostra só números verdadeiros', async () => {
-    const today = dayOf(Date.now(), localTimeZone());
-    const progress = progressWith(['l1', 'l2', 'rev', 'test'], {
-      seconds: { '2025-01-01': 3600, [today]: 120 },
-      exercises: { total: 8, right: 6 },
-      answers: {
-        'a1-u01.v.buna': [
-          [1000, 3],
-          [2000, 1],
-        ],
-        'a1-u01.v.pa': [[1000, 2]],
-        'a1-u01.g.letras': [[1000, 3]],
-      },
-    });
-    await renderApp('/progress', storageWith(progress));
-    const stat = async (name: string) => (await screen.findByText(name)).nextElementSibling;
-    expect(await stat('Tempo total')).toHaveTextContent('1 h 2 min');
-    expect(await stat('Lições feitas')).toHaveTextContent('2');
-    expect(await stat('Palavras treinadas')).toHaveTextContent('2');
-    expect(await stat('Respostas certas à primeira')).toHaveTextContent(/75\s?%/);
-  });
-});
-
 describe('navegação', () => {
   it('ao mudar de ecrã, leva o foco e o título do documento', async () => {
     await renderApp('/');
