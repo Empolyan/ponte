@@ -26,7 +26,7 @@ export interface WordIssue {
 
 export interface WrittenGrade {
   result: AnswerResult;
-  /** Resposta certa mais parecida com o que a pessoa escreveu. */
+  /** Resposta certa a mostrar: a principal, ou outra bem mais parecida com o que se escreveu. */
   answer: string;
   /** Palavras com sinais em falta. Vazio se `result` não for `almost`. */
   words: WordIssue[];
@@ -63,6 +63,11 @@ interface Rules {
 
 /** Abaixo disto, a resposta não se parece com nenhuma e mostra-se a principal. */
 const MIN_SIMILARITY = 1 / 3;
+/**
+ * Mostra-se a resposta principal, que usa o que o curso ensina. Outra só passa à frente se estiver
+ * claramente mais perto do que a pessoa escreveu.
+ */
+const CLEARLY_CLOSER = 0.15;
 /** Limita o custo da comparação se alguém colar um texto enorme. */
 const MAX_COMPARED = 500;
 
@@ -95,10 +100,12 @@ export function gradeWritten(
   }
 
   const typed = plain(given, rules);
-  let answer = answers[0] ?? '';
-  let closest = MIN_SIMILARITY;
-  for (const candidate of candidates) {
-    const score = similarity(typed, plain(candidate.atoms, rules));
+  const scoreOf = ({ atoms }: { atoms: Atom[] }) => similarity(typed, plain(atoms, rules));
+  const [main, ...others] = candidates;
+  let answer = main?.answer ?? '';
+  let closest = Math.max(MIN_SIMILARITY, (main ? scoreOf(main) : 0) + CLEARLY_CLOSER);
+  for (const candidate of others) {
+    const score = scoreOf(candidate);
     if (score > closest) {
       closest = score;
       answer = candidate.answer;

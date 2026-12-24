@@ -29,6 +29,12 @@ describe('expandVariants', () => {
     expect(expandVariants('Ela (tem) uma irmã.')).toEqual(['Ela tem uma irmã.', 'Ela uma irmã.']);
   });
 
+  it('acerta a maiúscula de cada frase, mas não depois de um algarismo', () => {
+    expect(expandVariants('Olá! (Eu )sou a Rita. (Tu )és?')).toContain('Olá! Sou a Rita. És?');
+    expect(expandVariants('(Trei|3) bilete.')).toEqual(['Trei bilete.', '3 bilete.']);
+    expect(expandVariants('(um |)gato. (um |)cão')).toContain('gato. cão');
+  });
+
   it('não repete respostas iguais', () => {
     expect(expandVariants('Olá(|, |)')).toEqual(['Olá', 'Olá,']);
   });

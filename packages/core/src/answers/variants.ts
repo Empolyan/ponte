@@ -10,7 +10,7 @@ const GROUP = /\(([^()]*)\)/;
  * - `Como (se chama|é que se chama)?` vale com qualquer uma das duas;
  * - `Bom dia(, Ana|, dona Ana|)!` junta as duas coisas.
  *
- * Não há grupos dentro de grupos. Os espaços a mais e a maiúscula inicial acertam-se sozinhos.
+ * Não há grupos dentro de grupos. Os espaços a mais e a maiúscula de cada frase acertam-se sozinhos.
  */
 export function expandVariants(pattern: string): string[] {
   if (!GROUP.test(pattern)) return [pattern];
@@ -32,7 +32,13 @@ function tidy(text: string, isUpper: boolean): string {
     .replace(/[ \t]+/g, ' ')
     .replace(/ +(?=[,.;:?!…])/g, '')
     .replace(/^[\s,;:]+|\s+$/g, '');
-  return isUpper ? clean.replace(/\p{L}/u, (letter) => letter.toUpperCase()) : clean;
+  // Também depois de um ponto final. Uma frase que comece por um algarismo fica como está.
+  return isUpper
+    ? clean.replace(
+        /(^|[.?!]\s+)([^\p{L}\p{N}]*)(\p{L})/gu,
+        (_match, end: string, gap: string, letter: string) => end + gap + letter.toUpperCase(),
+      )
+    : clean;
 }
 
 /** Tem parênteses certos, sem grupos vazios nem uns dentro dos outros, e não dá respostas a mais. */

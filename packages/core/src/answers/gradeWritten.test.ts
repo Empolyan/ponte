@@ -73,9 +73,18 @@ describe('gradeWritten na língua-alvo', () => {
       'Am o soră și un frate.',
     ];
     expect(inTarget('Am o sora si o frate', ...answers).answer).toBe(answers[2]);
-    expect(inTarget('Sunt', 'Eu sunt acasă', 'Sunt acasă').answer).toBe('Sunt acasă');
+    expect(inTarget('Sunt acas', 'Eu sunt acasă', 'Sunt acasă').answer).toBe('Sunt acasă');
     expect(inTarget('', ...answers).answer).toBe(answers[0]);
     expect(inTarget('xyz', ...answers).answer).toBe(answers[0]);
+  });
+
+  it('a quem erra, mostra a principal, salvo se outra estiver bem mais perto', () => {
+    const live = ['Locuiesc la Lisabona.', '(Eu )(stau|trăiesc) la Lisabona.'];
+    expect(inTarget('Moro la Lisabona', ...live).answer).toBe('Locuiesc la Lisabona.');
+    expect(inTarget('Ea este romena', 'Ea este româncă.', 'Ea este română.').answer).toBe(
+      'Ea este româncă.',
+    );
+    expect(inTarget('Eu trăies la Lisabona', ...live).answer).toBe('Eu trăiesc la Lisabona.');
   });
 
   it('com várias quase certas, escolhe aquela a que faltam menos sinais', () => {

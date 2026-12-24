@@ -57,6 +57,7 @@ As indicações entre « » leem-se à portuguesa, com sílabas separadas por h�
 
 - **«ê» e «ô» sempre**, mesmo sem força. Um português leria «pru-fe-sôr»; em romeno, estas vogais não se fecham nem se engolem.
 - **«a» é sempre aberto**, também no fim. O som do «a» final de «casa» escreve-se com a letra romena: «NU-măr», «QUIÁ-mă».
+- **«ea» e «oa»** ficam juntos, numa só sílaba, com o som ensinado na unidade 1: «prô-fê-SOA-ră».
 - **«ă» e «â»** têm aqui o som romeno, ensinado na unidade 1: «rô-mâ-NI-a».
 - **«tch», «dj», «ch», «ts», «z»** como em «tchau», «jazz», «chá», «tsunami» e «zebra». Entre vogais, um «s» de «sol» fica no início da sílaba: «li-sa-BÔ-na».
 - **«m» e «n»** no fim da sílaba ouvem-se mesmo e não tornam a vogal nasal. Diz-o ao aluno sempre que a leitura portuguesa engane: «um», «também», «som».
