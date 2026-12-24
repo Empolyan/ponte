@@ -85,7 +85,11 @@ function WeekChart({ minutesByDay, goal }: { minutesByDay: readonly number[]; go
               <span aria-hidden className="text-note flex flex-col items-center tabular-nums">
                 <span className="flex h-46 w-full flex-col items-center justify-end">
                   <span
-                    className={minutes >= goal ? 'bg-paper font-strong' : 'bg-paper text-ink-soft'}
+                    className={
+                      minutes >= goal
+                        ? 'bg-paper px-1.5 font-strong'
+                        : 'bg-paper px-1.5 text-ink-soft'
+                    }
                   >
                     {minutes}
                   </span>
@@ -95,10 +99,10 @@ function WeekChart({ minutesByDay, goal }: { minutesByDay: readonly number[]; go
                   />
                 </span>
                 <span className="border-ink text-ink-soft w-full border-t-2 pt-1">
-                  <span className="hidden @min-[20rem]:inline">
+                  <span className="hidden @min-[17rem]:inline">
                     {weekday(date, 'long').slice(0, 3)}
                   </span>
-                  <span className="uppercase @min-[20rem]:hidden">{weekday(date, 'narrow')}</span>
+                  <span className="uppercase @min-[17rem]:hidden">{weekday(date, 'narrow')}</span>
                 </span>
               </span>
             </li>

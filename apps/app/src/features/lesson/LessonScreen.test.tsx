@@ -91,6 +91,15 @@ describe('lição de exemplo', () => {
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuetext', '0 de 2');
   });
 
+  it('na escolha, Enter verifica', async () => {
+    await openLesson();
+    screen.getByRole('radio', { name: 'un' }).focus();
+    await userEvent.keyboard('{Enter}');
+    expect(screen.queryByText('Certo.')).toBeNull();
+    await userEvent.keyboard(' {Enter}');
+    expect(screen.getByText('Certo.')).toBeVisible();
+  });
+
   it('fecha logo se ainda não houver respostas', async () => {
     const { router } = await openLesson();
     await click('link', 'Fechar a lição');

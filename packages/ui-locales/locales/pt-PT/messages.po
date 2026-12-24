@@ -651,6 +651,10 @@ msgid "words.back"
 msgstr "Voltar às palavras"
 
 #. js-lingui-explicit-id
+msgid "words.clear"
+msgstr "Limpar pesquisa e filtros"
+
+#. js-lingui-explicit-id
 msgid "words.count"
 msgstr "{count, plural, =0 {Nenhuma palavra encontrada} one {# palavra} other {# palavras}}"
 

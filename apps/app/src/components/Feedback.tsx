@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Icon } from './Icon.tsx';
 import { RichText } from './RichText.tsx';
 import { TargetText } from './TargetText.tsx';
@@ -27,6 +27,11 @@ const tones = {
 
 export function Feedback({ result, answer, explanation, children, actions }: FeedbackProps) {
   const { i18n } = useLingui();
+  const ref = useRef<HTMLDivElement>(null);
+  // Num ecrã baixo, desliza até o resultado se ver todo, por cima das ações presas ao fundo.
+  useEffect(() => {
+    if (result) ref.current?.scrollIntoView({ block: 'nearest' });
+  }, [result]);
   const titles = {
     correct: i18n._('feedback.correct'),
     almost: i18n._('feedback.almost'),
@@ -34,11 +39,8 @@ export function Feedback({ result, answer, explanation, children, actions }: Fee
   };
   return (
     <div
-      className={
-        result
-          ? `px-gutter pb-[max(var(--spacing-gutter),env(safe-area-inset-bottom))] animate-rise border-t-3 pt-4 ${tones[result].surface}`
-          : ''
-      }
+      ref={ref}
+      className={result ? `px-gutter animate-rise border-t-3 pt-4 ${tones[result].surface}` : ''}
     >
       <div role="status" className="@container flex flex-col gap-3">
         {result && (
@@ -67,7 +69,8 @@ export function Feedback({ result, answer, explanation, children, actions }: Fee
       </div>
       {result && children && <div className="mt-2">{children}</div>}
       {result && actions && (
-        <div className="mt-4 flex flex-col items-center gap-1 sm:flex-row-reverse sm:flex-wrap sm:justify-between sm:[&>button]:w-auto sm:[&>button]:min-w-56">
+        // Presas ao fundo: num ecrã baixo, «Continuar» está sempre à mão.
+        <div className="sticky bottom-0 flex flex-col items-center gap-1 bg-inherit pt-4 pb-[max(var(--spacing-gutter),env(safe-area-inset-bottom))] sm:flex-row-reverse sm:flex-wrap sm:justify-between sm:[&>button]:w-auto sm:[&>button]:min-w-56">
           {actions}
         </div>
       )}

@@ -35,3 +35,7 @@
 ## ADR-009 — Dados de exemplo na Fase 2
 
 2026-12-23. Os ecrãs precisam de dados antes de haver unidades e progresso. **Decisão:** `packages/content/demo/`, com ids `demo.*` e esquema próprio, e um aviso na app. Sai quando a unidade 1 e o progresso verdadeiro existirem.
+
+## ADR-010 — Tema copiado para o `localStorage`
+
+2026-12-24. As preferências vivem no IndexedDB, através da `StorageAdapter`, mas este responde tarde demais e o ecrã piscava ao abrir com o tema forçado. **Decisão:** `applyTheme` guarda uma cópia do tema no `localStorage`, e o `index.html` lê-a antes do primeiro desenho. A escolha verdadeira continua nas preferências.

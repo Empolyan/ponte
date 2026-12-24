@@ -32,7 +32,7 @@ export function GrammarNoteScreen({ entry }: { entry: Demo['grammar'][number] })
             </div>
           )}
           <h1 className="text-heading font-strong">
-            <RichText text={note.title} />
+            <RichText text={note.title} isStrong />
           </h1>
           <p className="text-title">
             <RichText text={note.summary} />
@@ -107,7 +107,7 @@ function NoteTable({ table }: { table: GrammarNote['tables'][number] }) {
     <div role="region" aria-labelledby={id} tabIndex={0} className="overflow-x-auto">
       <table className="w-full border-collapse text-left">
         <caption id={id} className="font-strong pb-2 text-left">
-          <RichText text={table.caption} />
+          <RichText text={table.caption} isStrong />
         </caption>
         <thead>
           <tr className="border-ink border-t-2">

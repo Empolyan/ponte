@@ -2,13 +2,21 @@ import { describe, expect, it } from 'vitest';
 import { gradeText } from './gradeText.ts';
 import { parseMarks, plainText } from '../language/marks.ts';
 
-const ro = { code: 'ro', diacriticFolding: { ă: 'a', â: 'a', î: 'i', ș: 's', ț: 't' } };
+const ro = {
+  code: 'ro',
+  diacriticFolding: { ă: 'a', â: 'a', î: 'i', ș: 's', ț: 't' },
+  forbiddenCharacters: [{ character: '\u015f', replacement: 'ș' }],
+};
 const answers = ['Am un frate și o soră.', 'Eu am un frate și o soră.'] as const;
 
 describe('gradeText', () => {
   it('ignora maiúsculas, espaços e pontuação', () => {
     expect(gradeText('  am un  FRATE și o soră ', answers, ro).result).toBe('correct');
     expect(gradeText('Eu am un frate și o soră.', answers, ro).result).toBe('correct');
+  });
+
+  it('aceita as variantes com cedilha de alguns teclados', () => {
+    expect(gradeText('Am un frate \u015fi o soră', answers, ro).result).toBe('correct');
   });
 
   it('diz em que palavras faltam sinais', () => {

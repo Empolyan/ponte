@@ -24,9 +24,11 @@ export function LessonScreen() {
   const exercise = exercises[index];
 
   // Apanha o botão «Fechar» e o «Voltar» do telemóvel.
+  const hasAnswers = exercise !== undefined && answers.length > 0;
   const blocker = useBlocker({
-    shouldBlockFn: () => exercise !== undefined && answers.length > 0,
-    enableBeforeUnload: false,
+    shouldBlockFn: () => hasAnswers,
+    // Ao recarregar ou fechar o separador, quem pergunta é o browser.
+    enableBeforeUnload: hasAnswers,
     withResolver: true,
   });
 

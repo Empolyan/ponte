@@ -76,6 +76,7 @@ export function WriteStep({
           <TextField
             kind="multiline"
             isTarget
+            maxLength={300}
             label={i18n._('exercise.yourAnswer')}
             value={text}
             onChange={setText}

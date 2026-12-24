@@ -16,9 +16,9 @@ App gratuita (PWA, uso não comercial) para aprender romeno até ao B2 com expli
 
 ## Onde está cada coisa
 
-- `apps/app`: React. `src/routes` (ecrãs), `src/features` (funcionalidades), `src/components` (base), `src/design/theme.css` (tokens), `src/i18n`
+- `apps/app`: React. `src/routes` (ecrãs), `src/features` (funcionalidades), `src/components` (base), `src/design/theme.css` (tokens; componentes à vista em `/design`), `src/storage` (guardar no dispositivo), `src/i18n`
 - `packages/core/src/schemas`: esquemas Zod, o contrato entre app, conteúdo e ferramentas
-- `packages/content`: `registry.json`, `languages/<alvo>.json`, `courses/<alvo>/<origem>/`
+- `packages/content`: `demo/` (dados de exemplo, ADR-009), `registry.json`, `languages/<alvo>.json`, `courses/<alvo>/<origem>/`
 - `packages/ui-locales/locales/<língua>`: textos da interface (`messages.po`) e do manifest
 - `tools/src`: validador de conteúdo e auditoria de privacidade
 - `docs`: BRIEF, PROGRESS, DECISIONS (ADR), CURRICULUM, CONTENT_GUIDE, CONTRIBUTING, ADDING_A_LANGUAGE
@@ -39,4 +39,4 @@ App gratuita (PWA, uso não comercial) para aprender romeno até ao B2 com expli
 
 ## Estado
 
-Fases 0 e 1 aprovadas. Fase 2 (design) em curso. Detalhes em `docs/PROGRESS.md`.
+Fases 0 e 1 aprovadas. Fase 2 (design) à espera de aprovação. Detalhes em `docs/PROGRESS.md`.

@@ -43,7 +43,7 @@ export function GrammarScreen() {
                 >
                   <span className="flex flex-wrap items-baseline justify-between gap-x-4">
                     <span className="text-title font-strong">
-                      <RichText text={note.title} />
+                      <RichText text={note.title} isStrong />
                     </span>{' '}
                     <span className="text-note text-ink-soft">
                       {i18n._('unit.number', { number: unitNumber })}

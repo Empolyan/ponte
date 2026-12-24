@@ -28,6 +28,7 @@ interface TextFieldProps {
   /** Chamado com Enter. Em `multiline`, Enter deixa de mudar de linha. */
   onSubmit?: () => void;
   isDisabled?: boolean;
+  maxLength?: number;
   autoFocus?: boolean;
 }
 
@@ -59,6 +60,7 @@ function BaseField({
   onSubmit,
   isDisabled = false,
   autoFocus = false,
+  maxLength,
   targetProps,
 }: Omit<TextFieldProps, 'isTarget'> & { targetProps?: { lang: string; dir: string } }) {
   const { i18n } = useLingui();
@@ -86,6 +88,7 @@ function BaseField({
         : 'text-title'
     } ${kind === 'multiline' ? 'field-sizing-content min-h-[2lh] box-content overflow-hidden' : 'min-h-touch'}`,
     onKeyDown: submit,
+    maxLength,
     ...targetProps,
     ...(targetProps && { spellCheck: false, autoCorrect: 'off', autoComplete: 'off' }),
   };

@@ -13,6 +13,8 @@ it.each([
   ['CASĂ', ['casa']],
   ['frati', ['frate']],
   ['irmao', ['frate']],
+  ['o casă', ['casa']],
+  ['um irmão', ['frate']],
   ['  ', ['animal', 'casa', 'copil', 'familie', 'frate', 'mama']],
   ['xyz', []],
 ])('procurar «%s» nas palavras encontra %j', async (query, expected) => {

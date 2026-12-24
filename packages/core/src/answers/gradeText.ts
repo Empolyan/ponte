@@ -18,9 +18,18 @@ const words = (text: string, locale: string) =>
 export function gradeText(
   input: string,
   answers: readonly [string, ...string[]],
-  { code, diacriticFolding }: Pick<LanguageConfig, 'code' | 'diacriticFolding'>,
+  {
+    code,
+    diacriticFolding,
+    forbiddenCharacters,
+  }: Pick<LanguageConfig, 'code' | 'diacriticFolding' | 'forbiddenCharacters'>,
 ): TextGrade {
-  const given = words(input, code);
+  // Alguns teclados escrevem variantes quase iguais (ex.: cedilha em vez de vírgula): valem o mesmo.
+  const typedText = forbiddenCharacters.reduce(
+    (text, { character, replacement }) => text.replaceAll(character, replacement),
+    input.normalize('NFC'),
+  );
+  const given = words(typedText, code);
   const fold = (word: string) =>
     Array.from(word, (char) => diacriticFolding[char] ?? char).join('');
   // Só perdoa sinais em falta: um sinal errado ou a mais conta como erro.

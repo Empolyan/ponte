@@ -5,7 +5,8 @@ import { usePreferences, type Preferences } from '../preferences/preferences.ts'
 /** Há browsers sem síntese de voz. */
 const getSynth = () => ('speechSynthesis' in window ? window.speechSynthesis : null);
 
-/** Muitos browsers entregam a lista de vozes mais tarde. Passado este tempo, assume-se que não há. */
+/** Muitos browsers entregam a lista de vozes mais tarde. Passado este tempo
+ * desde a abertura da app, assume-se que não há: esperar em cada ecrã faria o texto saltar. */
 const VOICES_WAIT = 2000;
 
 function subscribe(listener: () => void) {
@@ -13,6 +14,11 @@ function subscribe(listener: () => void) {
   synth?.addEventListener('voiceschanged', listener);
   return () => synth?.removeEventListener('voiceschanged', listener);
 }
+
+/** Pede a lista de vozes ao abrir a app: há browsers que só a carregam depois do primeiro pedido. */
+export const warmUpVoices = () => {
+  getSynth()?.getVoices();
+};
 
 const normalise = (locale: string) => locale.replace('_', '-').toLowerCase();
 
@@ -44,14 +50,16 @@ export function useSpeech(text: string) {
     subscribe,
     () => findVoice(getSynth()?.getVoices() ?? [], language.tts.locale)?.voiceURI,
   );
-  const [hasWaited, setHasWaited] = useState(() => getSynth() === null);
+  const [hasWaited, setHasWaited] = useState(
+    () => getSynth() === null || performance.now() >= VOICES_WAIT,
+  );
   const [hasFailed, setHasFailed] = useState(false);
   const [playing, setPlaying] = useState<'normal' | 'slow' | null>(null);
   // Guardar a frase evita que o browser a apague da memória antes do fim.
   const current = useRef<SpeechSynthesisUtterance | null>(null);
 
   useEffect(() => {
-    const timer = setTimeout(setHasWaited, VOICES_WAIT, true);
+    const timer = setTimeout(setHasWaited, Math.max(0, VOICES_WAIT - performance.now()), true);
     return () => {
       clearTimeout(timer);
     };

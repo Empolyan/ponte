@@ -1,6 +1,8 @@
 import { useLingui } from '@lingui/react';
+import { plainText } from '@ponte/core';
 import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
+import { Button } from '../../components/Button.tsx';
 import { Page } from '../../components/Page.tsx';
 import { SegmentedControl } from '../../components/SegmentedControl.tsx';
 import { TextField } from '../../components/TextField.tsx';
@@ -38,10 +40,14 @@ export function WordsScreen({ filters }: { filters: WordFilters }) {
   const units = [...new Set(demo.vocab.map(({ unitNumber }) => unitNumber))].sort((a, b) => a - b);
   const words = demo.vocab
     .filter(
-      ({ item, unitNumber, state: wordState }) =>
+      ({ item, unitNumber, state: wordState, forms }) =>
         (unit === undefined || unitNumber === unit) &&
         (state === undefined || wordState === state) &&
-        matches(query, [item.target, ...item.translations, ...Object.values(item.forms)]),
+        matches(query, [
+          item.target,
+          ...item.translations,
+          ...forms.flatMap(({ target, source }) => [plainText(target), source]),
+        ]),
     )
     .sort((a, b) => a.item.target.localeCompare(b.item.target, language.code));
 
@@ -85,6 +91,17 @@ export function WordsScreen({ filters }: { filters: WordFilters }) {
         <p role="status" className="text-note text-ink-soft mb-2">
           {i18n._('words.count', { count: words.length })}
         </p>
+        {words.length === 0 && (
+          <Button
+            variant="secondary"
+            onPress={() => {
+              setQuery('');
+              setFilters({ q: undefined, unit: undefined, state: undefined });
+            }}
+          >
+            {i18n._('words.clear')}
+          </Button>
+        )}
         {words.length > 0 && (
           <ul className="border-ink border-t-2">
             {words.map((word) => (

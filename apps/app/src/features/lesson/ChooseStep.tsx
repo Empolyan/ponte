@@ -29,6 +29,7 @@ export function ChooseStep({
   const instruction = i18n._('exercise.chooseArticle');
 
   const check = () => {
+    if (!choice || result) return;
     const next = right.some((option) => option.id === choice) ? 'correct' : 'wrong';
     setResult(next);
     onAnswer({ id, result: next, answer, meaning: translation });
@@ -77,14 +78,22 @@ export function ChooseStep({
           {translation}
         </p>
       </div>
-      <ChoiceGroup
-        label={instruction}
-        isLabelHidden
-        options={options.map(({ id: optionId, text }) => ({ id: optionId, text: `[${text}]` }))}
-        value={choice}
-        onChange={setChoice}
-        {...(result && { correctIds: right.map((option) => option.id) })}
-      />
+      <div
+        onKeyDownCapture={(event) => {
+          if (event.key !== 'Enter') return;
+          event.preventDefault();
+          check();
+        }}
+      >
+        <ChoiceGroup
+          label={instruction}
+          isLabelHidden
+          options={options.map(({ id: optionId, text }) => ({ id: optionId, text: `[${text}]` }))}
+          value={choice}
+          onChange={setChoice}
+          {...(result && { correctIds: right.map((option) => option.id) })}
+        />
+      </div>
     </StepLayout>
   );
 }

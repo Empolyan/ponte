@@ -186,3 +186,21 @@ test('a navegação não tapa o fim do conteúdo', async ({ page }) => {
   const isAbove = nav.y + nav.height <= last.y;
   expect(isBelow || isAbove).toBe(true);
 });
+
+test('«Continuar» fica à vista num ecrã baixo e não salta', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('./lesson');
+  await page.getByRole('radio', { name: 'o', exact: true }).press('Space');
+  await page.getByRole('button', { name: 'Verificar' }).click();
+  const next = page.getByRole('button', { name: 'Continuar', exact: true });
+  await expect(next).toBeInViewport({ ratio: 1 });
+  // Espera pelo fim da entrada e pela resposta sobre a voz do dispositivo.
+  await page.waitForTimeout(500);
+  const before = await next.boundingBox();
+  await page.waitForTimeout(2500);
+  const after = await next.boundingBox();
+  expect(Math.abs((after?.y ?? 0) - (before?.y ?? 0))).toBeLessThan(1);
+  // A explicação não fica tapada pelo botão.
+  const reason = await page.getByText('é masculino, por isso leva').boundingBox();
+  expect((reason?.y ?? 0) + (reason?.height ?? 0)).toBeLessThanOrEqual(before?.y ?? 0);
+});
