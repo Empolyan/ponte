@@ -10,4 +10,6 @@ export interface StorageAdapter {
    * escrever a meio. Grava tudo ou nada. `change` não pode esperar por nada.
    */
   update(keys: readonly string[], change: (values: StoredValues) => StoredValues): Promise<void>;
+  /** Avisa quando outro separador grava esta chave. Devolve a função que deixa de avisar. */
+  watch(key: string, listener: () => void): () => void;
 }

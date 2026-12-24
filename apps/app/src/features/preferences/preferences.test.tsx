@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryStorage } from '../../storage/memoryStorage.ts';
@@ -12,6 +12,7 @@ const broken: StorageAdapter = {
   write: () => Promise.reject(new Error('blocked')),
   remove: () => Promise.reject(new Error('blocked')),
   update: () => Promise.reject(new Error('blocked')),
+  watch: () => () => undefined,
 };
 
 afterEach(() => {
@@ -54,6 +55,19 @@ describe('Definições', () => {
     });
     await userEvent.click(screen.getByRole('link', { name: 'Início' }));
     expect(await screen.findByText('Hoje: 0 de 5 min')).toBeVisible();
+  });
+
+  it('o que se muda num separador chega aos outros, sem apagar o resto', async () => {
+    const storage = createMemoryStorage();
+    const [one, other] = [await renderApp('/settings', storage), await renderApp('/settings', storage)];
+    const here = within(one.container);
+    const there = within(other.container);
+    await userEvent.click(await here.findByRole('radio', { name: 'Escuro' }));
+    await waitFor(() => {
+      expect(there.getByRole('radio', { name: 'Escuro' })).toBeChecked();
+    });
+    await userEvent.click(there.getByRole('radio', { name: '20' }));
+    expect(await loadPreferences(storage)).toMatchObject({ theme: 'dark', dailyGoalMinutes: 20 });
   });
 
   it('funciona sem armazenamento', async () => {

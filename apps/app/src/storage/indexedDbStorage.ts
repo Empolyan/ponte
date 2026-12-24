@@ -51,35 +51,43 @@ export function createIndexedDbStorage(name: string): StorageAdapter {
   }
 
   const none = () => undefined;
+  // Não chega a quem enviou: só aos outros separadores.
+  const channel = 'BroadcastChannel' in globalThis ? new BroadcastChannel(name) : null;
+  const announce = (keys: readonly string[]) => channel?.postMessage(keys);
   return {
     read: (key) =>
       run<unknown>('readonly', (store) => {
         const request = store.get(key);
         return () => request.result as unknown;
       }),
-    write: (key, value) =>
-      run('readwrite', (store) => {
+    write: async (key, value) => {
+      await run('readwrite', (store) => {
         store.put(value, key);
         return none;
-      }),
-    remove: (key) =>
-      run('readwrite', (store) => {
+      });
+      announce([key]);
+    },
+    remove: async (key) => {
+      await run('readwrite', (store) => {
         store.delete(key);
         return none;
-      }),
+      });
+      announce([key]);
+    },
     // O IndexedDB só abre a transação seguinte, mesmo de outro separador, quando esta acaba.
-    update: (keys, change) => {
+    update: async (keys, change) => {
       let failure: unknown;
-      return run<undefined>('readwrite', (store, transaction) => {
+      let written: string[] = [];
+      await run<undefined>('readwrite', (store, transaction) => {
         const requests = keys.map((key) => store.get(key));
         const last = requests.at(-1);
         if (!last) return none;
         last.onsuccess = () => {
           try {
             const values = keys.map((key, i) => [key, requests[i]?.result as unknown] as const);
-            for (const [key, value] of Object.entries(change(Object.fromEntries(values)))) {
-              store.put(value, key);
-            }
+            const writes = change(Object.fromEntries(values));
+            for (const [key, value] of Object.entries(writes)) store.put(value, key);
+            written = Object.keys(writes);
           } catch (error) {
             failure = error;
             transaction.abort();
@@ -89,6 +97,14 @@ export function createIndexedDbStorage(name: string): StorageAdapter {
       }).catch((error: unknown) => {
         throw toError(failure ?? error);
       });
+      announce(written);
+    },
+    watch: (key, listener) => {
+      const onMessage = ({ data }: MessageEvent<unknown>) => {
+        if (Array.isArray(data) && data.includes(key)) listener();
+      };
+      channel?.addEventListener('message', onMessage);
+      return () => channel?.removeEventListener('message', onMessage);
     },
   };
 }
