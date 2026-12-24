@@ -82,6 +82,7 @@ export function ImportMessage({ state, onReplace }: ImportMessageProps) {
     foreign: { title: i18n._('import.foreign'), body: i18n._('import.foreign.body') },
     tooLarge: { title: i18n._('import.tooLarge'), body: i18n._('import.foreign.body') },
     invalid: { title: i18n._('import.invalid'), body: i18n._('import.invalid.body') },
+    noContent: { title: i18n._('import.noContent'), body: i18n._('import.noContent.body') },
     newer: { title: i18n._('import.newer'), body: i18n._('import.newer.body') },
     otherCourse: {
       title: i18n._('import.otherCourse'),

@@ -623,6 +623,14 @@ msgid "import.newer.body"
 msgstr "Atualiza a app neste dispositivo: fecha-a e volta a abri-la com internet. Depois, importa o ficheiro outra vez."
 
 #. js-lingui-explicit-id
+msgid "import.noContent"
+msgstr "Faltam partes do curso neste dispositivo"
+
+#. js-lingui-explicit-id
+msgid "import.noContent.body"
+msgstr "Liga-te à internet, espera um pouco e importa outra vez. Aqui não mudou nada."
+
+#. js-lingui-explicit-id
 msgid "import.noNews"
 msgstr "Já tinhas tudo o que está neste ficheiro"
 

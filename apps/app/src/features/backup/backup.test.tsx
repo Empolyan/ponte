@@ -290,6 +290,17 @@ describe('importar', () => {
     expect(screen.queryByText(/demasiado grande/)).toBeNull();
   });
 
+  it('sem internet e com unidades por carregar, pede para tentar mais tarde', async () => {
+    const storage = createMemoryStorage();
+    // Aqui só está a primeira unidade, e a segunda não se consegue ir buscar.
+    const { router } = await open('/settings', storage);
+    router.options.context.queryClient.removeQueries({ queryKey: ['unit', 't-u02'] });
+    await choose(backupOf(there));
+    expect(await screen.findByText('Faltam partes do curso neste dispositivo')).toBeVisible();
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect(await storage.read(PROGRESS)).toBeUndefined();
+  });
+
   it('se o progresso daqui é de uma versão mais recente, não lhe toca', async () => {
     const newer = { version: 9, algo: true };
     const storage = storageOf(newer);

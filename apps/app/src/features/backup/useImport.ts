@@ -30,7 +30,8 @@ export interface ImportChoice {
 export type ImportState =
   | { step: 'idle' }
   | { step: 'reading' }
-  | { step: 'rejected'; problem: FileProblem }
+  /** `noContent`: há progresso em unidades que este dispositivo ainda não carregou, e está sem internet. */
+  | { step: 'rejected'; problem: FileProblem | 'noContent' }
   | { step: 'confirming'; backup: PendingImport }
   | { step: 'joining' }
   /** O problema está no progresso deste dispositivo, que ficou como estava. */
@@ -59,10 +60,14 @@ export function useImport() {
       return;
     }
     const { progress, exportedAt } = read;
-    const summary = await summarize(progress);
     const changed = changedPreferences(preferences, read.preferences);
-    const backup = { progress, exportedAt, summary, preferences: changed };
-    setState({ step: 'confirming', backup });
+    try {
+      const summary = await summarize(progress);
+      const backup = { progress, exportedAt, summary, preferences: changed };
+      setState({ step: 'confirming', backup });
+    } catch {
+      setState({ step: 'rejected', problem: 'noContent' });
+    }
   };
 
   const join = async (choice: ImportChoice) => {
