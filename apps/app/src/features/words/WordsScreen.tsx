@@ -13,6 +13,7 @@ import { useOpenUnits, useProgress } from '../progress/progress.ts';
 import { useAgenda } from '../review/useAgenda.ts';
 import { matches } from '../search/matches.ts';
 import { ScreenHeader } from '../shell/ScreenHeader.tsx';
+import { focusHeading } from '../shell/screenTitle.ts';
 import { useWordLabels, WORD_STATES, type Word } from './labels.ts';
 import { WordRow } from './WordRow.tsx';
 
@@ -122,6 +123,8 @@ export function WordsScreen({ filters }: { filters: WordFilters }) {
             onPress={() => {
               setQuery('');
               setFilters({ q: undefined, unit: undefined, state: undefined });
+              // Este botão desaparece.
+              focusHeading();
             }}
           >
             {i18n._('words.clear')}

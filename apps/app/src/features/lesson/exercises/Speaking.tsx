@@ -20,6 +20,9 @@ export function Speaking({ exercise }: { exercise: ExerciseOf<'speaking'> }) {
   const { grade, skip, retry } = useStep();
   const { preferences, update } = usePreferences();
   const [attempt, setAttempt] = useState<Attempt>('idle');
+  /** «Falar» veio ocupar o lugar do botão que a pessoa acabou de usar: fica com o foco dele. */
+  const [takesFocus, setTakesFocus] = useState(false);
+  const skipRef = useRef<HTMLButtonElement>(null);
   const stop = useRef<(() => void) | null>(null);
   useEffect(
     () => () => {
@@ -50,6 +53,8 @@ export function Speaking({ exercise }: { exercise: ExerciseOf<'speaking'> }) {
     stop.current = null;
     if (!result) setAttempt('idle');
     else setAttempt('problem' in result ? result.problem : result);
+    // Se afinal não dá para falar aqui, «Falar» desaparece e só resta saltar.
+    if (!canRecognise()) skipRef.current?.focus();
   };
 
   const messages: Partial<Record<string, string>> = {
@@ -61,7 +66,7 @@ export function Speaking({ exercise }: { exercise: ExerciseOf<'speaking'> }) {
     failed: i18n._('speaking.failed'),
   };
   const skipButton = (
-    <Button variant="quiet" onPress={skip}>
+    <Button ref={skipRef} variant="quiet" onPress={skip}>
       {i18n._('speaking.skip')}
     </Button>
   );
@@ -91,6 +96,7 @@ export function Speaking({ exercise }: { exercise: ExerciseOf<'speaking'> }) {
             variant="quiet"
             onPress={() => {
               setAttempt('idle');
+              setTakesFocus(true);
               retry();
             }}
           >
@@ -114,6 +120,7 @@ export function Speaking({ exercise }: { exercise: ExerciseOf<'speaking'> }) {
           <p className="text-note text-ink-soft">{i18n._('speaking.consent.later')}</p>
           <Button
             onPress={() => {
+              setTakesFocus(true);
               update({ speaking: 'on' });
             }}
           >
@@ -134,9 +141,10 @@ export function Speaking({ exercise }: { exercise: ExerciseOf<'speaking'> }) {
         <div className="my-auto flex flex-col gap-4 pt-8">
           {canRecognise() && (
             <Button
+              autoFocus={takesFocus}
               variant={heard ? 'secondary' : 'primary'}
               icon="mic"
-              isDisabled={attempt === 'listening'}
+              isBusy={attempt === 'listening'}
               onPress={() => void listen()}
             >
               {attempt === 'idle' || attempt === 'listening'

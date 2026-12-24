@@ -1,6 +1,6 @@
 import { dayOf, summarizeProgress, type BackupSummary, type Progress } from '@ponte/core';
 import { useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { activeCourse, openUnitRefs, unitQuery, useCourse } from '../course/content.ts';
 import {
   changedPreferences,
@@ -47,6 +47,18 @@ export function useImport() {
   const { preferences, update } = usePreferences();
   const { update: updateLog } = useBackupLog();
   const [state, setState] = useState<ImportState>({ step: 'idle' });
+  const latest = useRef(0);
+  /**
+   * Começa uma ação e devolve como mostrar o que lhe acontece. Se entretanto começar outra, esta já não
+   * se vê: conta o último ficheiro que a pessoa escolheu.
+   */
+  const begin = (first: ImportState) => {
+    const action = ++latest.current;
+    setState(first);
+    return (next: ImportState) => {
+      if (action === latest.current) setState(next);
+    };
+  };
 
   /** O resumo só está certo com todas as unidades em que há progresso. */
   const summarize = async (progress: Progress) => {
@@ -55,10 +67,10 @@ export function useImport() {
   };
 
   const choose = async (file: File) => {
-    setState({ step: 'reading' });
+    const show = begin({ step: 'reading' });
     const read = await readFile(file, activeCourse.id);
     if (read.status !== 'ok') {
-      setState({ step: 'rejected', problem: read.status });
+      show({ step: 'rejected', problem: read.status });
       return;
     }
     const { progress, exportedAt } = read;
@@ -66,37 +78,37 @@ export function useImport() {
     try {
       const summary = await summarize(progress);
       const backup = { progress, exportedAt, summary, preferences: changed };
-      setState({ step: 'confirming', backup });
+      show({ step: 'confirming', backup });
     } catch {
-      setState({ step: 'rejected', problem: 'noContent' });
+      show({ step: 'rejected', problem: 'noContent' });
     }
   };
 
   const join = async (choice: ImportChoice) => {
     const { backup, withPreferences } = choice;
-    setState({ step: 'joining' });
+    const show = begin({ step: 'joining' });
     const result = await store.importProgress(backup.progress);
     if (result.status !== 'joined') {
-      setState({ step: 'blocked', problem: result.status, retry: choice });
+      show({ step: 'blocked', problem: result.status, retry: choice });
       return;
     }
     if (withPreferences) update(backup.preferences);
     // Quem acabou de usar uma cópia não precisa que lhe lembrem já de a fazer.
     updateLog({ remindedOn: dayOf(Date.now(), localTimeZone()), isDismissed: true });
     const summary = await summarize(store.getState().progress);
-    setState({ step: 'joined', hasNews: result.hasNews, summary });
+    show({ step: 'joined', hasNews: result.hasNews, summary });
   };
 
   return {
     state,
     choose,
     cancel: () => {
-      setState({ step: 'idle' });
+      begin({ step: 'idle' });
     },
     join,
     /** O progresso daqui não se consegue ler: guarda-o à parte e fica com o do ficheiro. */
     replace: async (choice: ImportChoice) => {
-      setState({ step: 'joining' });
+      begin({ step: 'joining' });
       await store.startOver();
       await join(choice);
     },

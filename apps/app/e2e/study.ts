@@ -1,13 +1,15 @@
 import {
   buildAgenda,
+  emptyProgress,
   planDailyReview,
   recordSession,
   reviewLimit,
+  type Exercise,
   type Progress,
   type SessionPlan,
 } from '@ponte/core';
 import type { Page } from '@playwright/test';
-import { DAY, runSession, study, timeZone } from '../src/test/study.ts';
+import { DAY, planOf, runSession, study, timeZone } from '../src/test/study.ts';
 import { languages, sequenceOf, units, type Walk } from './unit.ts';
 
 /** Segunda-feira, 23 de março de 2026, às 19h em Lisboa. */
@@ -54,6 +56,33 @@ export function entriesInReview(progress: Progress, plan: SessionPlan, until?: n
   return entriesOf(recordSession(progress, session, plan, timeZone), {
     'session:ro-pt-pt:daily-review': session,
   });
+}
+
+/** Uma lição deixada a meio, com o primeiro exercício de um tipo a seguir. */
+export function lessonAt<T extends Exercise['type']>(type: T) {
+  for (const unit of units) {
+    for (const { id, steps } of unit.lessons) {
+      const until = steps.findIndex(
+        (step) =>
+          step.type === 'exercise' &&
+          unit.exercises.some(
+            (exercise) => exercise.id === step.exercise && exercise.type === type,
+          ),
+      );
+      const step = steps[until];
+      const exercise = unit.exercises.find(
+        (entry): entry is Extract<Exercise, { type: T }> =>
+          step?.type === 'exercise' && entry.id === step.exercise,
+      );
+      if (!exercise) continue;
+      const plan = planOf(unit, id, languages);
+      const session = runSession(plan, NOW - 900_000, { until });
+      const progress = recordSession(emptyProgress('ro-pt-pt'), session, plan, timeZone);
+      const entries = entriesOf(progress, { [`session:ro-pt-pt:${id}`]: session });
+      return { path: `./lesson/${id}`, exercise, entries };
+    }
+  }
+  throw new Error(`Missing exercise: ${type}`);
 }
 
 /** Põe o relógio em `NOW` e o que estiver em `entries` no armazenamento, antes de abrir a app. */

@@ -264,6 +264,7 @@ describe('ouvir', () => {
     await press('Agora não posso ouvir');
     await press('Afinal posso ouvir');
     expect(screen.getByRole('textbox')).toBeInTheDocument();
+    expect(heading('Escreve o que ouves.')).toHaveFocus();
     await press('Agora não posso ouvir');
     await press('Saltar este exercício');
     expect(heading('Escolhe a forma certa.')).toBeInTheDocument();
@@ -288,6 +289,8 @@ describe('falar', () => {
     expect(screen.queryByRole('button', { name: 'Falar' })).toBeNull();
     await press('Aceito e quero falar');
     expect(starts).not.toHaveBeenCalled();
+    // O botão do acordo desapareceu: o foco passa para o que veio no lugar dele.
+    expect(screen.getByRole('button', { name: 'Falar' })).toHaveFocus();
     await press('Falar');
     expect(starts).toHaveBeenCalledWith('ro-RO');
     const heard = await screen.findByText('bună ziua');
@@ -313,6 +316,7 @@ describe('falar', () => {
     expect(screen.getByText('A frase é:').nextElementSibling).toHaveTextContent('Bună ziua!');
     answer = { heard: ['bună ziua'] };
     await press('Tentar outra vez');
+    expect(screen.getByRole('button', { name: 'Falar' })).toHaveFocus();
     await press('Falar');
     await screen.findByText('bună ziua');
     await press('Verificar');
