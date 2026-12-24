@@ -1,36 +1,30 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useDemo } from '../demo/content.ts';
 import { usePreferences, type Preferences } from '../preferences/preferences.ts';
+import type { DeviceVoice } from './engine.ts';
+import { getEngine } from './getEngine.ts';
 
-/** Há browsers sem síntese de voz. */
-const getSynth = () => ('speechSynthesis' in window ? window.speechSynthesis : null);
-
-/** Muitos browsers entregam a lista de vozes mais tarde. Passado este tempo
+/** Muitos dispositivos entregam a lista de vozes mais tarde. Passado este tempo
  * desde a abertura da app, assume-se que não há: esperar em cada ecrã faria o texto saltar. */
 const VOICES_WAIT = 2000;
 
-function subscribe(listener: () => void) {
-  const synth = getSynth();
-  synth?.addEventListener('voiceschanged', listener);
-  return () => synth?.removeEventListener('voiceschanged', listener);
-}
+const subscribe = (listener: () => void) => getEngine().subscribe(listener);
 
-/** Pede a lista de vozes ao abrir a app: há browsers que só a carregam depois do primeiro pedido. */
 export const warmUpVoices = () => {
-  getSynth()?.getVoices();
+  getEngine().warmUp();
 };
 
 const normalise = (locale: string) => locale.replace('_', '-').toLowerCase();
 
 /** Só aceita vozes da própria língua. Prefere a região certa e as que funcionam sem internet. */
-export function findVoice(voices: readonly SpeechSynthesisVoice[], locale: string) {
+export function findVoice(voices: readonly DeviceVoice[], locale: string) {
   const wanted = normalise(locale);
   const [language] = wanted.split('-');
-  const score = (voice: SpeechSynthesisVoice) =>
+  const score = (voice: DeviceVoice) =>
     (voice.localService ? 2 : 0) + (normalise(voice.lang) === wanted ? 1 : 0);
   return voices
     .filter((voice) => normalise(voice.lang).split('-')[0] === language)
-    .reduce<SpeechSynthesisVoice | undefined>(
+    .reduce<DeviceVoice | undefined>(
       (best, voice) => (best && score(best) >= score(voice) ? best : voice),
       undefined,
     );
@@ -46,17 +40,16 @@ export function useSpeech(text: string) {
   const { language } = useDemo();
   const { audioSpeed } = usePreferences().preferences;
   // O nome chega para saber se a voz mudou; a lista é um objeto novo de cada vez.
-  const voiceUri = useSyncExternalStore(
+  const voiceId = useSyncExternalStore(
     subscribe,
-    () => findVoice(getSynth()?.getVoices() ?? [], language.tts.locale)?.voiceURI,
+    () => findVoice(getEngine().voices(), language.tts.locale)?.id,
   );
   const [hasWaited, setHasWaited] = useState(
-    () => getSynth() === null || performance.now() >= VOICES_WAIT,
+    () => !getEngine().isAvailable() || performance.now() >= VOICES_WAIT,
   );
   const [hasFailed, setHasFailed] = useState(false);
   const [playing, setPlaying] = useState<'normal' | 'slow' | null>(null);
-  // Guardar a frase evita que o browser a apague da memória antes do fim.
-  const current = useRef<SpeechSynthesisUtterance | null>(null);
+  const current = useRef<object | null>(null);
 
   useEffect(() => {
     const timer = setTimeout(setHasWaited, Math.max(0, VOICES_WAIT - performance.now()), true);
@@ -69,40 +62,38 @@ export function useSpeech(text: string) {
     () => () => {
       if (!current.current) return;
       current.current = null;
-      getSynth()?.cancel();
+      getEngine().stop();
     },
     [text],
   );
 
   const speak = (speed: 'normal' | 'slow') => {
-    const synth = getSynth();
-    const voice = synth?.getVoices().find((entry) => entry.voiceURI === voiceUri);
-    if (!synth || !voice) return;
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.voice = voice;
-    utterance.lang = voice.lang;
-    utterance.rate = RATES[audioSpeed] * (speed === 'slow' ? SLOW_FACTOR : 1);
+    if (!voiceId) return;
+    const request = {};
     // Ao recomeçar, a frase anterior ainda avisa que acabou: só conta a atual.
     const finish = (failed: boolean) => {
-      if (current.current !== utterance) return;
+      if (current.current !== request) return;
       current.current = null;
       setPlaying(null);
       setHasFailed(failed);
     };
-    utterance.onend = () => {
-      finish(false);
-    };
-    utterance.onerror = () => {
-      finish(true);
-    };
-    current.current = utterance;
-    synth.cancel();
+    current.current = request;
     setHasFailed(false);
     setPlaying(speed);
-    synth.speak(utterance);
+    const rate = RATES[audioSpeed] * (speed === 'slow' ? SLOW_FACTOR : 1);
+    getEngine()
+      .speak({ text, voiceId, rate })
+      .then(
+        () => {
+          finish(false);
+        },
+        () => {
+          finish(true);
+        },
+      );
   };
 
-  const status: SpeechStatus = !voiceUri
+  const status: SpeechStatus = !voiceId
     ? hasWaited
       ? 'missing'
       : 'waiting'

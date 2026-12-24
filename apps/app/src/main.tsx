@@ -1,8 +1,10 @@
+import { Capacitor } from '@capacitor/core';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import './design/theme.css';
 import { applyTheme } from './design/theme.ts';
+import { setupNativeApp } from './features/native/setup.ts';
 import { loadPreferences } from './features/preferences/preferences.ts';
 import { warmUpVoices } from './features/speech/speech.ts';
 import { activateLocale, DEFAULT_LOCALE } from './i18n/index.ts';
@@ -21,12 +23,11 @@ const loading = loadPreferences(storage).then((loaded) => {
 });
 const [preferences] = await Promise.all([loading, activateLocale(DEFAULT_LOCALE)]);
 
+const router = createAppRouter({ basepath: import.meta.env.BASE_URL });
+if (Capacitor.isNativePlatform()) setupNativeApp(router);
+
 createRoot(container).render(
   <StrictMode>
-    <App
-      router={createAppRouter({ basepath: import.meta.env.BASE_URL })}
-      storage={storage}
-      preferences={preferences}
-    />
+    <App router={router} storage={storage} preferences={preferences} />
   </StrictMode>,
 );
