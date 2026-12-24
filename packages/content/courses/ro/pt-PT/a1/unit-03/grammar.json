@@ -1,0 +1,153 @@
+[
+  {
+    "id": "a1-u03.g.a-avea",
+    "title": "[[A avea]]: «ter»",
+    "summary": "O verbo «ter» é [[a avea]]: [[am]], [[ai]], [[are]], [[avem]], [[aveți]], [[au]].",
+    "explanation": [
+      "Muda com a pessoa, por isso podes deixar cair o pronome, como em português: [[Am un frate]].",
+      "Para perguntar, muda só a entoação: [[Ai o soră?]] Com cortesia, usa a forma do plural: [[Aveți o soră?]]",
+      "Para negar, [[nu]] vem antes do verbo: [[Nu am un frate]]. Nas conversas, [[nu am]] encurta-se em [[n-am]]."
+    ],
+    "comparison": "Usa-se quase como o nosso «ter». Atenção a «vocês **têm**»: em romeno é [[voi aveți]], e [[au]] fica só para «eles» e «elas».",
+    "tables": [
+      {
+        "caption": "[[a avea]] no presente",
+        "headers": ["Pessoa", "Forma", "Em português"],
+        "rows": [
+          ["[[eu]]", "[[am]]", "tenho"],
+          ["[[tu]]", "[[ai]]", "tens"],
+          ["[[el]], [[ea]]", "[[are]]", "tem"],
+          ["[[noi]]", "[[avem]]", "temos"],
+          ["[[voi]], [[dumneavoastră]]", "[[aveți]]", "vocês têm, o senhor tem"],
+          ["[[ei]], [[ele]]", "[[au]]", "têm"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Am un frate și o soră.",
+        "source": "Tenho um irmão e uma irmã."
+      },
+      {
+        "target": "Rita are o soră.",
+        "source": "A Rita tem uma irmã."
+      },
+      {
+        "target": "Aveți un frate?",
+        "source": "O senhor tem um irmão?"
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Voi au o soră?",
+        "right": "Voi aveți o soră?",
+        "why": "«Vocês têm» e «eles têm» são iguais em português, mas não em romeno."
+      },
+      {
+        "wrong": "Dumneavoastră are un frate?",
+        "right": "Dumneavoastră aveți un frate?",
+        "why": "Tal como em [[sunteți]], a cortesia pede o verbo no plural."
+      }
+    ]
+  },
+  {
+    "id": "a1-u03.g.generos",
+    "title": "[[Un]], [[o]] e os três géneros",
+    "summary": "O romeno tem masculino, feminino e **neutro**. No singular só há dois artigos: [[un]] para o masculino e o neutro, [[o]] para o feminino.",
+    "explanation": [
+      "[[Un frate]] é masculino, [[o soră]] é feminino e [[un animal]] é neutro.",
+      "No singular, o neutro é igual ao masculino. A diferença só aparece no plural, que vês na próxima unidade. O neutro é sobretudo para coisas.",
+      "O fim da palavra ajuda: quase todas as que acabam em [[ă]] são femininas, e as que acabam em consoante levam [[un]]. As que acabam em [[e]] aprendem-se com o artigo: [[un frate]], mas [[o familie]]."
+    ],
+    "comparison": "[[Un]] parece «um», mas [[o]] engana: é «**uma**». E o género pode não ser o nosso: [[o pisică]] é «um gato» ou «uma gata».",
+    "tables": [
+      {
+        "caption": "Os três géneros no singular",
+        "headers": ["Género", "Artigo", "Exemplos"],
+        "rows": [
+          ["masculino", "[[un]]", "[[un frate]], [[un câine]]"],
+          ["feminino", "[[o]]", "[[o soră]], [[o pisică]]"],
+          ["neutro", "[[un]]", "[[un animal]], [[un număr]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Avem un câine și o pisică.",
+        "source": "Temos um cão e um gato."
+      },
+      {
+        "target": "Este un animal.",
+        "source": "É um animal."
+      },
+      {
+        "target": "Am o soră la Porto.",
+        "source": "Tenho uma irmã no Porto."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Am o câine.",
+        "right": "Am un câine.",
+        "why": "[[O]] não é o nosso «o»: quer dizer «uma». [[Câine]] é masculino e leva [[un]]."
+      },
+      {
+        "wrong": "Am un pisică.",
+        "right": "Am o pisică.",
+        "why": "Nós dizemos «um gato», mas [[pisică]] é sempre feminino."
+      }
+    ]
+  },
+  {
+    "id": "a1-u03.g.numeros",
+    "title": "Contar de zero a dez",
+    "summary": "Para contar e dizer um número de telefone usa-se [[unu]], [[doi]], [[trei]]… Antes de um nome, «um» e «uma» são [[un]] e [[o]].",
+    "explanation": [
+      "Os números de telefone dizem-se muitas vezes algarismo a algarismo: [[zero, șapte, doi]]…",
+      "[[Unu]] só serve para contar. Com um nome, volta ao artigo: [[un frate]], [[o soră]].",
+      "O par mais fácil de confundir é [[șase]], «seis», e [[șapte]], «sete». Presta atenção ao meio da palavra: em [[șapte]] ouve-se «pt»."
+    ],
+    "comparison": "Em português, «um» serve para contar e para acompanhar um nome. Em romeno são duas palavras: [[unu]] e [[un]].",
+    "tables": [
+      {
+        "caption": "De 0 a 10",
+        "headers": ["Número", "Romeno", "Soa"],
+        "rows": [
+          ["0", "[[zero]]", "«ZÊ-ro»"],
+          ["1", "[[unu]]", "«U-nu»"],
+          ["2", "[[doi]]", "«dôi», como «dois» sem o «s»"],
+          ["3", "[[trei]]", "«trêi»"],
+          ["4", "[[patru]]", "«PA-tru»"],
+          ["5", "[[cinci]]", "«tchintch»"],
+          ["6", "[[șase]]", "«CHA-sê»"],
+          ["7", "[[șapte]]", "«CHAP-tê»"],
+          ["8", "[[opt]]", "«ôpt»"],
+          ["9", "[[nouă]]", "«NÔ-uă»"],
+          ["10", "[[zece]]", "«ZÊ-tchê»"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Ce număr este? Este șapte.",
+        "source": "Que número é? É o sete."
+      },
+      {
+        "target": "Am un frate.",
+        "source": "Tenho um irmão."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Am unu frate.",
+        "right": "Am un frate.",
+        "why": "[[Unu]] é para contar. Antes de um nome masculino ou neutro usa-se [[un]]."
+      },
+      {
+        "wrong": "Am una soră.",
+        "right": "Am o soră.",
+        "why": "Antes de um nome feminino, «uma» é [[o]]."
+      }
+    ]
+  }
+]

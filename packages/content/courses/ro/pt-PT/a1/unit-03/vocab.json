@@ -1,0 +1,834 @@
+[
+  {
+    "id": "a1-u03.v.un",
+    "target": "un",
+    "translations": ["um", "uma"],
+    "partOfSpeech": "determiner",
+    "forms": {
+      "feminine": "o"
+    },
+    "marks": {
+      "target": "[un]",
+      "feminine": "[o]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "un frate, o soră",
+        "source": "um irmão, uma irmã"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "[[O]] é «**uma**», não o nosso artigo «o»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/un"]
+  },
+  {
+    "id": "a1-u03.v.frate",
+    "target": "frate",
+    "translations": ["irmão"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "frați",
+      "definite": "fratele"
+    },
+    "marks": {
+      "target": "fra[te]",
+      "plural": "fra[ți]",
+      "definite": "fra[tele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Mihai este frate cu Ana.",
+        "source": "O Mihai é irmão da Ana."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não é «frade»: [[frate]] é «irmão»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/frate"]
+  },
+  {
+    "id": "a1-u03.v.sora",
+    "target": "soră",
+    "translations": ["irmã"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "surori",
+      "definite": "sora"
+    },
+    "marks": {
+      "target": "s[oră]",
+      "plural": "s[urori]",
+      "definite": "s[ora]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ana este soră cu Mihai.",
+        "source": "A Ana é irmã do Mihai."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/sor%C4%83"]
+  },
+  {
+    "id": "a1-u03.v.a-avea",
+    "target": "a avea",
+    "translations": ["ter"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "am",
+      "present-2sg": "ai",
+      "present-3sg": "are",
+      "present-1pl": "avem",
+      "present-2pl": "aveți",
+      "present-3pl": "au"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am un frate.",
+        "source": "Tenho um irmão."
+      },
+      {
+        "target": "Ai o soră?",
+        "source": "Tens uma irmã?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Na negativa, [[nu am]] ouve-se muitas vezes [[n-am]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/avea"]
+  },
+  {
+    "id": "a1-u03.v.sau",
+    "target": "sau",
+    "translations": ["ou"],
+    "partOfSpeech": "conjunction",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ai un frate sau o soră?",
+        "source": "Tens um irmão ou uma irmã?"
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/sau"]
+  },
+  {
+    "id": "a1-u03.v.familie",
+    "target": "familie",
+    "translations": ["família"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "familii",
+      "definite": "familia"
+    },
+    "marks": {
+      "target": "famili[e]",
+      "plural": "famili[i]",
+      "definite": "famili[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am o familie la Iași.",
+        "source": "Tenho uma família em Iași."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São quatro sílabas: «fa-MI-li-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/familie"]
+  },
+  {
+    "id": "a1-u03.v.caine",
+    "target": "câine",
+    "translations": ["cão"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "câini",
+      "definite": "câinele"
+    },
+    "marks": {
+      "target": "câin[e]",
+      "plural": "câin[i]",
+      "definite": "câin[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am un câine.",
+        "source": "Tenho um cão."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São duas sílabas: «CÂI-nê»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/c%C3%A2ine",
+      "https://en.wiktionary.org/wiki/c%C3%A2ine"
+    ]
+  },
+  {
+    "id": "a1-u03.v.pisica",
+    "target": "pisică",
+    "translations": ["gato", "gata"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "pisici",
+      "definite": "pisica"
+    },
+    "marks": {
+      "target": "pisic[ă]",
+      "plural": "pisic[i]",
+      "definite": "pisic[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Irina are o pisică.",
+        "source": "A Irina tem um gato."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "A palavra é feminina e serve para gatos e gatas."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pisic%C4%83"]
+  },
+  {
+    "id": "a1-u03.v.animal",
+    "target": "animal",
+    "translations": ["animal"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "animale",
+      "definite": "animalul"
+    },
+    "marks": {
+      "target": "animal",
+      "plural": "animal[e]",
+      "definite": "animal[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ai un animal?",
+        "source": "Tens um animal?"
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/animal"]
+  },
+  {
+    "id": "a1-u03.v.copil",
+    "target": "copil",
+    "translations": ["criança", "filho", "filha"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "copii",
+      "definite": "copilul"
+    },
+    "marks": {
+      "target": "copi[l]",
+      "plural": "copi[i]",
+      "definite": "copi[lul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Vlad este un copil.",
+        "source": "O Vlad é uma criança."
+      },
+      {
+        "target": "Avem un copil.",
+        "source": "Temos um filho."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É masculino, mesmo para uma menina. Com [[a avea]], costuma ser «filho» ou «filha»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim: «co-PIL»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/copil", "https://en.wiktionary.org/wiki/copil"]
+  },
+  {
+    "id": "a1-u03.v.baiat",
+    "target": "băiat",
+    "translations": ["rapaz", "filho"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "băieți",
+      "definite": "băiatul"
+    },
+    "marks": {
+      "target": "băi[at]",
+      "plural": "băi[eți]",
+      "definite": "băi[atul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Matei este un băiat.",
+        "source": "O Matei é um rapaz."
+      },
+      {
+        "target": "Am un băiat.",
+        "source": "Tenho um filho."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Também quer dizer «filho» quando se fala da família."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/b%C4%83iat"]
+  },
+  {
+    "id": "a1-u03.v.fata",
+    "target": "fată",
+    "translations": ["rapariga", "filha"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "fete",
+      "definite": "fata"
+    },
+    "marks": {
+      "target": "f[ată]",
+      "plural": "f[ete]",
+      "definite": "f[ata]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Sofia este o fată.",
+        "source": "A Sofia é uma rapariga."
+      },
+      {
+        "target": "Ioana are o fată.",
+        "source": "A Ioana tem uma filha."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Também quer dizer «filha» quando se fala da família."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/fat%C4%83"]
+  },
+  {
+    "id": "a1-u03.v.zero",
+    "target": "zero",
+    "translations": ["zero"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "zero, unu, doi",
+        "source": "zero, um, dois"
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/zero"]
+  },
+  {
+    "id": "a1-u03.v.unu",
+    "target": "unu",
+    "translations": ["um"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "unu, doi",
+        "source": "um, dois"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É o «um» de contar. Antes de um nome diz-se [[un]] ou [[o]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/unu"]
+  },
+  {
+    "id": "a1-u03.v.doi",
+    "target": "doi",
+    "translations": ["dois"],
+    "partOfSpeech": "numeral",
+    "forms": {
+      "feminine": "două"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "unu, doi",
+        "source": "um, dois"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Tem um feminino, [[două]], que vais usar na próxima unidade."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/doi"]
+  },
+  {
+    "id": "a1-u03.v.trei",
+    "target": "trei",
+    "translations": ["três"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "doi, trei",
+        "source": "dois, três"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Soa «trêi», nunca «trâi»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/trei", "https://en.wiktionary.org/wiki/trei"]
+  },
+  {
+    "id": "a1-u03.v.patru",
+    "target": "patru",
+    "translations": ["quatro"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "trei, patru",
+        "source": "três, quatro"
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/patru"]
+  },
+  {
+    "id": "a1-u03.v.cinci",
+    "target": "cinci",
+    "translations": ["cinco"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "patru, cinci",
+        "source": "quatro, cinco"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Soa quase «tchintch», com o «n» bem dito e um «i» final muito leve."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/cinci", "https://en.wiktionary.org/wiki/cinci"]
+  },
+  {
+    "id": "a1-u03.v.numar",
+    "target": "număr",
+    "translations": ["número"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "numere",
+      "definite": "numărul"
+    },
+    "marks": {
+      "target": "num[ăr]",
+      "plural": "num[ere]",
+      "definite": "num[ărul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ce număr ai?",
+        "source": "Que número tens?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no [[u]]: «NU-măr»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/num%C4%83r"]
+  },
+  {
+    "id": "a1-u03.v.mama",
+    "target": "mamă",
+    "translations": ["mãe"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "mame",
+      "definite": "mama"
+    },
+    "marks": {
+      "target": "mam[ă]",
+      "plural": "mam[e]",
+      "definite": "mam[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Cristina este mamă.",
+        "source": "A Cristina é mãe."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/mam%C4%83"]
+  },
+  {
+    "id": "a1-u03.v.tata",
+    "target": "tată",
+    "translations": ["pai"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "tați",
+      "definite": "tatăl"
+    },
+    "marks": {
+      "target": "ta[tă]",
+      "plural": "ta[ți]",
+      "definite": "ta[tăl]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Radu este tată.",
+        "source": "O Radu é pai."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Acaba em [[ă]], mas é masculino: [[un tată]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/tat%C4%83"]
+  },
+  {
+    "id": "a1-u03.v.sot",
+    "target": "soț",
+    "translations": ["marido"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "soți",
+      "definite": "soțul"
+    },
+    "marks": {
+      "target": "soț",
+      "plural": "soț[i]",
+      "definite": "soț[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Elena are un soț portughez.",
+        "source": "A Elena tem um marido português."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/so%C8%9B"]
+  },
+  {
+    "id": "a1-u03.v.sotie",
+    "target": "soție",
+    "translations": ["mulher", "esposa"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "soții",
+      "definite": "soția"
+    },
+    "marks": {
+      "target": "soți[e]",
+      "plural": "soți[i]",
+      "definite": "soți[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nuno are o soție româncă.",
+        "source": "O Nuno tem uma mulher romena."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É a mulher com quem se é casado."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São três sílabas: «so-TSI-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/so%C8%9Bie"]
+  },
+  {
+    "id": "a1-u03.v.bunic",
+    "target": "bunic",
+    "translations": ["avô"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "bunici",
+      "definite": "bunicul"
+    },
+    "marks": {
+      "target": "bunic",
+      "plural": "bunic[i]",
+      "definite": "bunic[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Gheorghe este bunic.",
+        "source": "O Gheorghe é avô."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/bunic"]
+  },
+  {
+    "id": "a1-u03.v.bunica",
+    "target": "bunică",
+    "translations": ["avó"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "bunici",
+      "definite": "bunica"
+    },
+    "marks": {
+      "target": "bunic[ă]",
+      "plural": "bunic[i]",
+      "definite": "bunic[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am o bunică la Cluj.",
+        "source": "Tenho uma avó em Cluj."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/bunic%C4%83"]
+  },
+  {
+    "id": "a1-u03.v.sase",
+    "target": "șase",
+    "translations": ["seis"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "cinci, șase",
+        "source": "cinco, seis"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Soa «CHA-sê», com o [[s]] de «sol»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/%C8%99ase",
+      "https://en.wiktionary.org/wiki/%C8%99ase"
+    ]
+  },
+  {
+    "id": "a1-u03.v.sapte",
+    "target": "șapte",
+    "translations": ["sete"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "șase, șapte",
+        "source": "seis, sete"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Ao telefone também ouves [[șepte]], para não se confundir com [[șase]]."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/%C8%99apte",
+      "https://en.wikipedia.org/wiki/Romanian_numbers"
+    ]
+  },
+  {
+    "id": "a1-u03.v.opt",
+    "target": "opt",
+    "translations": ["oito"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "șapte, opt",
+        "source": "sete, oito"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Ouvem-se as duas consoantes: «ôpt», sem «e» nenhum no meio nem no fim."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/opt"]
+  },
+  {
+    "id": "a1-u03.v.noua",
+    "target": "nouă",
+    "translations": ["nove"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "opt, nouă",
+        "source": "oito, nove"
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/nou%C4%83"]
+  },
+  {
+    "id": "a1-u03.v.zece",
+    "target": "zece",
+    "translations": ["dez"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "nouă, zece",
+        "source": "nove, dez"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Soa «ZÊ-tchê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/zece"]
+  },
+  {
+    "id": "a1-u03.v.om",
+    "target": "om",
+    "translations": ["homem", "pessoa"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "oameni",
+      "definite": "omul"
+    },
+    "marks": {
+      "target": "o[m]",
+      "plural": "o[ameni]",
+      "definite": "o[mul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Este un om.",
+        "source": "É uma pessoa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Pode ser «homem» ou «pessoa»: depende da frase."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/om"]
+  },
+  {
+    "id": "a1-u03.v.femeie",
+    "target": "femeie",
+    "translations": ["mulher"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "femei",
+      "definite": "femeia"
+    },
+    "marks": {
+      "target": "femei[e]",
+      "plural": "femei",
+      "definite": "femei[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "un om și o femeie",
+        "source": "um homem e uma mulher"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É «mulher» em geral. A mulher de alguém é [[soție]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/femeie"]
+  }
+]
