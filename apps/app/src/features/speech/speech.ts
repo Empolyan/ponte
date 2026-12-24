@@ -61,12 +61,17 @@ export function useVoice(): {
   return { voiceId, status: voiceId ? 'ready' : hasWaited ? 'missing' : 'waiting' };
 }
 
-/** Lê uma ou várias falas seguidas. `key` diz qual dos botões do ecrã está a tocar. */
+/**
+ * Lê uma ou várias falas seguidas. Em `playing`, `key` diz qual dos botões do ecrã está a tocar e
+ * `index` em que fala vai.
+ */
 export function useSpeech() {
   const { voiceId, status } = useVoice();
   const { audioSpeed } = usePreferences().preferences;
   const [hasFailed, setHasFailed] = useState(false);
-  const [playing, setPlaying] = useState<{ key: string; speed: SpeechSpeed } | null>(null);
+  const [playing, setPlaying] = useState<{ key: string; speed: SpeechSpeed; index: number } | null>(
+    null,
+  );
   const current = useRef<object | null>(null);
 
   // Ao sair do ecrã, cala-se.
@@ -92,12 +97,13 @@ export function useSpeech() {
     };
     current.current = request;
     setHasFailed(false);
-    setPlaying({ key, speed });
+    setPlaying({ key, speed, index: 0 });
     const rate = RATES[audioSpeed] * (speed === 'slow' ? SLOW_FACTOR : 1);
     const read = async () => {
       for (const [index, text] of texts.entries()) {
         if (index > 0) await new Promise((resolve) => setTimeout(resolve, PAUSE));
         if (!isCurrent()) return;
+        setPlaying({ key, speed, index });
         await getEngine().speak({ text, voiceId, rate });
       }
     };
@@ -114,3 +120,5 @@ export function useSpeech() {
   const shown: SpeechStatus = status === 'ready' && hasFailed ? 'failed' : status;
   return { status: shown, playing, speak };
 }
+
+export type Speech = ReturnType<typeof useSpeech>;

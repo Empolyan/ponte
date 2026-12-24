@@ -2,7 +2,7 @@ import { useLingui } from '@lingui/react';
 import { Button } from '../../components/Button.tsx';
 import { useCourseLanguage } from '../../components/courseLanguage.ts';
 import { languageName } from '../../i18n/index.ts';
-import { useSpeech, useVoice, type SpeechStatus } from './speech.ts';
+import { useSpeech, useVoice, type Speech, type SpeechStatus } from './speech.ts';
 
 interface ListenButtonsProps {
   /** Texto na língua-alvo, sem marcas. Uma lista lê-se com uma pausa entre as falas. */
@@ -11,16 +11,27 @@ interface ListenButtonsProps {
   whenMissing?: 'explain' | 'hide';
   /** Botões grandes, para quando ouvir é o exercício. */
   isLarge?: boolean;
+  /** Som partilhado com o resto do ecrã, para se saber em que fala vai. */
+  speech?: Speech;
 }
+/** Chave do som que lê tudo, quando o som é partilhado. */
+const ALL = 'all';
+
+/** Posição da fala que está a tocar num ecrã com som partilhado. */
+export const playingLine = ({ playing }: Speech) =>
+  playing && (playing.key === ALL ? playing.index : Number(playing.key));
 
 /** «Ouvir» e «Ouvir devagar». */
 export function ListenButtons({
   text,
   whenMissing = 'explain',
   isLarge = false,
+  speech,
 }: ListenButtonsProps) {
   const { i18n } = useLingui();
-  const { status, playing, speak } = useSpeech();
+  const own = useSpeech();
+  const { status, speak, ...rest } = speech ?? own;
+  const playing = rest.playing?.key === ALL ? rest.playing : null;
   const texts = typeof text === 'string' ? [text] : text;
   const isDisabled = status === 'waiting' || status === 'missing';
   if (isDisabled && whenMissing === 'hide') return null;
@@ -33,7 +44,7 @@ export function ListenButtons({
           isDisabled={isDisabled}
           isPlaying={playing?.speed === 'normal'}
           onPress={() => {
-            speak(texts, 'normal');
+            speak(texts, 'normal', ALL);
           }}
         >
           {i18n._('action.listen')}
@@ -44,7 +55,7 @@ export function ListenButtons({
           isDisabled={isDisabled}
           isPlaying={playing?.speed === 'slow'}
           onPress={() => {
-            speak(texts, 'slow');
+            speak(texts, 'slow', ALL);
           }}
         >
           {i18n._('action.listenSlow')}
@@ -73,10 +84,19 @@ export function VoiceNotice() {
   return <SpeechMessage status={useVoice().status} />;
 }
 
+interface ListenIconProps {
+  text: string;
+  describedBy: string;
+  /** Som partilhado por várias falas e a posição desta. */
+  shared?: { speech: Speech; line: number };
+}
+
 /** Botão só com o ícone, ao lado da frase que lê. `describedBy` é o id dessa frase. */
-export function ListenIcon({ text, describedBy }: { text: string; describedBy: string }) {
+export function ListenIcon({ text, describedBy, shared }: ListenIconProps) {
   const { i18n } = useLingui();
-  const { status, playing, speak } = useSpeech();
+  const own = useSpeech();
+  const { status, playing, speak } = shared?.speech ?? own;
+  const key = String(shared?.line ?? 0);
   if (status === 'missing') return null;
   return (
     <Button
@@ -85,9 +105,9 @@ export function ListenIcon({ text, describedBy }: { text: string; describedBy: s
       aria-label={i18n._('action.listen')}
       aria-describedby={describedBy}
       isDisabled={status === 'waiting'}
-      isPlaying={playing !== null}
+      isPlaying={playing?.key === key}
       onPress={() => {
-        speak([text]);
+        speak([text], 'normal', key);
       }}
     />
   );
