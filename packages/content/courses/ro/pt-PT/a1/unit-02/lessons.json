@@ -29,7 +29,7 @@
         "id": "a1-u02.l1.s05",
         "type": "tip",
         "title": "Cidades",
-        "body": "[[Sunt din]] também serve para a tua cidade. Lisboa é [[Lisabona]] e Bucareste é [[București]], com a força em «RÊCHT». O Porto diz-se [[Porto]], sem artigo: [[Sunt din Porto]]."
+        "body": "[[Sunt din]] também serve para a tua cidade. Lisboa é [[Lisabona]]: «li-sa-BÔ-na», com o «s» de «sol» e não o de «casa». Bucareste é [[București]]: «bu-cu-RÊCHT», com um «i» final muito leve. O Porto diz-se [[Porto]], sem artigo e com «ô» no fim: [[Sunt din Porto]]."
       },
       {
         "id": "a1-u02.l1.s06",
@@ -82,7 +82,7 @@
     "id": "a1-u02.l2",
     "title": "Romeno ou romena?",
     "goal": "Dizer a tua nacionalidade e a de outras pessoas, e responder que não.",
-    "minutes": 10,
+    "minutes": 9,
     "steps": [
       {
         "id": "a1-u02.l2.s01",
@@ -98,11 +98,6 @@
         "id": "a1-u02.l2.s03",
         "type": "vocab",
         "items": ["a1-u02.v.portughez", "a1-u02.v.portugheza"]
-      },
-      {
-        "id": "a1-u02.l2.s04",
-        "type": "grammar",
-        "note": "a1-u02.g.pares"
       },
       {
         "id": "a1-u02.l2.s05",
@@ -194,6 +189,11 @@
         "exercise": "a1-u02.ex.022"
       },
       {
+        "id": "a1-u02.l3.s09",
+        "type": "vocab",
+        "items": ["a1-u02.v.dumneavoastra"]
+      },
+      {
         "id": "a1-u02.l3.s05",
         "type": "grammar",
         "note": "a1-u02.g.a-fi-plural"
@@ -212,11 +212,6 @@
         "id": "a1-u02.l3.s08",
         "type": "exercise",
         "exercise": "a1-u02.ex.025"
-      },
-      {
-        "id": "a1-u02.l3.s09",
-        "type": "vocab",
-        "items": ["a1-u02.v.dumneavoastra"]
       },
       {
         "id": "a1-u02.l3.s10",
@@ -253,7 +248,7 @@
   {
     "id": "a1-u02.l4",
     "title": "O que fazes na vida?",
-    "goal": "Dizer a tua profissão ou o que estudas, e falar de colegas.",
+    "goal": "Dizer a tua profissão ou que és estudante, e falar de colegas.",
     "minutes": 10,
     "steps": [
       {
@@ -270,6 +265,11 @@
         "id": "a1-u02.l4.s03",
         "type": "vocab",
         "items": ["a1-u02.v.profesor", "a1-u02.v.profesoara"]
+      },
+      {
+        "id": "a1-u02.l4.s14",
+        "type": "grammar",
+        "note": "a1-u02.g.pares"
       },
       {
         "id": "a1-u02.l4.s04",

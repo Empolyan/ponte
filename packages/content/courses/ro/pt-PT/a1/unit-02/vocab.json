@@ -16,7 +16,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "A força está no [[i]]: «ro-mâ-NI-a»."
+        "text": "A força está no [[i]]: «rô-mâ-NI-a»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/rom%C3%A2nia"]
@@ -38,7 +38,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "A força está em «GA»: «por-tu-GA-li-a»."
+        "text": "A força está no primeiro [[a]]: «pôr-tu-GA-li-a»."
       }
     ],
     "sources": ["https://en.wiktionary.org/wiki/Portugalia"]
@@ -131,7 +131,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "Soa «tchê». Sozinho vale por «o que», e antes de um nome vale por «que»: [[Ce țară este?]]"
+        "text": "Já o conheces de [[ce mai faci?]] Sozinho, vale por «o que»; antes de um nome, vale por «que»: [[Ce țară este?]]"
       }
     ],
     "sources": ["https://dexonline.ro/definitie/ce"]
@@ -161,7 +161,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "A força está no [[â]]: «ro-MÂN», com o «n» bem dito."
+        "text": "A força está no [[â]]: «rô-MÂN», com o «n» bem dito."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/rom%C3%A2n"]
@@ -224,7 +224,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "O fim ouve-se como o «z» de «zebra»: «por-tu-GUÊZ». Nunca soa «ch»."
+        "text": "O fim ouve-se como o «z» de «zebra»: «pôr-tu-GUÊZ». Nunca soa «ch»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/portughez"]
@@ -270,7 +270,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "Soa «iel», como se tivesse um «i» no início."
+        "text": "Soa «iêl», como se tivesse um «i» no início."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/ei"]
@@ -291,7 +291,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "Soa «ia», numa só sílaba."
+        "text": "Soa «ia», numa só sílaba e com a força no [[a]]."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/ei"]
@@ -349,7 +349,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "Soa «iei»."
+        "text": "Soa «iêi»."
       },
       {
         "kind": "usage",
@@ -403,7 +403,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "A força está em [[oa]]: «dum-nea-VOAS-tră»."
+        "text": "São quatro sílabas, com a força na terceira. [[Ea]] e [[oa]] dizem-se de uma só vez, como em [[seara]] e [[noapte]]."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/dumneavoastr%C4%83"]
@@ -509,7 +509,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "A força não está onde esperas: «pro-FÊ-sor»."
+        "text": "A força não está onde esperas: «prô-FÊ-sôr»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/profesor"]
@@ -539,7 +539,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "No feminino, o [[o]] passa a [[oa]] e leva a força: «pro-fê-SOA-ră»."
+        "text": "No feminino, o [[o]] passa a [[oa]] e leva a força. Diz-se de uma só vez, como em [[noapte]]."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/profesoar%C4%83"]
@@ -571,11 +571,11 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "A força está no início: «DOC-tor»."
+        "text": "A força está no início: «DÔC-tôr»."
       },
       {
         "kind": "usage",
-        "text": "Para uma mulher existe [[doctoriță]], mas muitas médicas dizem simplesmente [[Sunt doctor]]."
+        "text": "Para uma mulher existe [[doctoriță]], também com a força no início. Mas é comum uma médica dizer simplesmente [[Sunt doctor]]."
       }
     ],
     "sources": [
@@ -610,7 +610,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "O [[g]] soa «dj»: «in-dji-NÊR»."
+        "text": "O [[g]] soa «dj» e o «n» ouve-se bem: «in-dji-NÊR»."
       },
       {
         "kind": "usage",
@@ -695,7 +695,12 @@
         "source": "Onde está a Ana?"
       }
     ],
-    "notes": [],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Na resposta, [[la]] antes de uma cidade vale por «em»: [[La Cluj]]."
+      }
+    ],
     "sources": ["https://dexonline.ro/definitie/unde"]
   },
   {
@@ -748,7 +753,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "[[Românește]] tem a força perto do fim: «ro-mâ-NÊCH-tê»."
+        "text": "[[Românește]] tem a força perto do fim: «rô-mâ-NÊCH-tê»."
       }
     ],
     "sources": [
@@ -772,11 +777,11 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "Por agora, aprende a frase inteira, para cidades. Também está certo dizer [[Locuiesc în Lisabona]]."
+        "text": "Por agora, aprende a frase inteira, para cidades. Também vais ouvir muitas vezes [[Locuiesc în Lisabona]]: as duas formas estão certas."
       },
       {
         "kind": "pronunciation",
-        "text": "São três sílabas, com a força no fim: «lo-cu-IÊSC»."
+        "text": "[[Locuiesc]] tem três sílabas, com a força no fim: «lô-cu-IÊSC»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/locui"]

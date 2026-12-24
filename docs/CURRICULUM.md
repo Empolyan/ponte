@@ -144,7 +144,7 @@ Palavras-chave: _România_ «Roménia», _Portugalia_ «Portugal», _român_ «r
 
 **Fica para depois:** artigos e género das coisas (unidade 3); _sunt din…_ é uma frase fixa até à unidade 5; _vorbesc românește_ e _locuiesc la Lisabona_ são frases fixas até à unidade 6.
 
-**Pronúncia e falsos amigos:** Ditongos: _ea_ e _oa_ numa só sílaba (_seara_, _profesoară_). O pronome _ea_ soa «ia», enquanto _el_ soa «iel». Falso amigo: _cine_ é «quem», não «cinema».
+**Pronúncia e falsos amigos:** Ditongos: _ea_ e _oa_ numa só sílaba (_seara_, _profesoară_). O pronome _ea_ soa «ia», enquanto _el_ soa «iêl». Falso amigo: _cine_ é «quem», não «cinema».
 
 **Recicla:**
 

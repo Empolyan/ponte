@@ -159,7 +159,7 @@
         ]
       }
     ],
-    "explanation": "Depois de [[din]] vem sempre a terra de quem fala."
+    "explanation": "Cada pessoa diz a sua terra depois de [[din]]: quem pergunta é do Porto e a outra pessoa é de Cluj."
   },
   {
     "id": "a1-u02.ex.006",
@@ -213,7 +213,7 @@
     "bank": ["ce", "țară", "este", "Portugalia", "din", "este", "unde"],
     "answers": [["ce", "țară", "este", "este", "Portugalia"]],
     "sentence": "Ce țară este? Este Portugalia.",
-    "explanation": "«Que país» é [[ce țară]]. Em romeno, [[Portugalia]] vem logo depois do verbo."
+    "explanation": "«Que país» é [[ce țară]]. A pergunta e a resposta usam o mesmo verbo: [[este]]."
   },
   {
     "id": "a1-u02.ex.009",
@@ -233,15 +233,15 @@
     "id": "a1-u02.ex.010",
     "type": "speaking",
     "trains": {
-      "vocab": ["a1-u02.v.sunt-din", "a1-u02.v.de-unde-esti"],
+      "vocab": ["a1-u02.v.sunt-din", "a1-u02.v.de-unde-esti", "a1-u01.v.tu"],
       "grammar": []
     },
     "phrase": {
-      "target": "Sunt din Portugalia. De unde ești?",
-      "source": "Sou de Portugal. De onde és?"
+      "target": "Sunt din Portugalia. Tu de unde ești?",
+      "source": "Sou de Portugal. E tu, de onde és?"
     },
     "alternatives": [],
-    "explanation": "Na pergunta, a força vai para [[unde]]: «UN-dê»."
+    "explanation": "Na pergunta, a força vai para [[unde]], e o [[e]] final ouve-se."
   },
   {
     "id": "a1-u02.ex.011",
@@ -277,7 +277,7 @@
     "type": "chooseForm",
     "trains": {
       "vocab": ["a1-u02.v.portugheza"],
-      "grammar": ["a1-u02.g.pares"]
+      "grammar": []
     },
     "template": "Rita este {1}.",
     "translation": "A Rita é portuguesa.",
@@ -305,7 +305,7 @@
     "type": "chooseForm",
     "trains": {
       "vocab": ["a1-u02.v.roman"],
-      "grammar": ["a1-u02.g.pares", "a1-u01.g.letras"]
+      "grammar": ["a1-u01.g.letras"]
     },
     "template": "Andrei este {1}.",
     "translation": "O Andrei é romeno.",
@@ -340,7 +340,7 @@
         "a1-u02.v.el",
         "a1-u02.v.ea"
       ],
-      "grammar": ["a1-u02.g.pares"]
+      "grammar": []
     },
     "pairs": [
       {
@@ -368,14 +368,14 @@
         "source": "portuguesa"
       }
     ],
-    "explanation": "[[El]] e [[ea]] soam «iel» e «ia». Os femininos em [[ă]] são os das mulheres."
+    "explanation": "[[El]] é «ele» e [[ea]] é «ela». As formas em [[ă]] são as das mulheres."
   },
   {
     "id": "a1-u02.ex.015",
     "type": "fillBlanks",
     "trains": {
       "vocab": ["a1-u01.v.nu", "a1-u02.v.portughez", "a1-u02.v.roman"],
-      "grammar": ["a1-u02.g.pares"]
+      "grammar": []
     },
     "template": "— Ești român?\n— Nu, {1} sunt român. Sunt {2}.",
     "translation": "— És romeno?\n— Não, não sou romeno. Sou português.",
@@ -394,11 +394,11 @@
     "type": "translation",
     "trains": {
       "vocab": ["a1-u02.v.romanca", "a1-u01.v.nu"],
-      "grammar": ["a1-u02.g.pares"]
+      "grammar": []
     },
     "direction": "sourceToTarget",
     "prompt": "Não sou romena.",
-    "answers": ["Nu sunt româncă.", "Nu sunt română.", "Eu nu sunt româncă.", "Eu nu sunt română."],
+    "answers": ["Nu sunt româncă.", "(Eu )nu sunt (româncă|română)."],
     "explanation": "[[Nu]] vem antes de [[sunt]]. Para uma mulher, o habitual é [[româncă]]."
   },
   {
@@ -457,7 +457,7 @@
         ]
       }
     ],
-    "explanation": "A ordem das palavras é a mesma na pergunta e na resposta. O que muda é a voz, que sobe no fim da pergunta."
+    "explanation": "As palavras e a ordem são as de uma afirmação. Só muda a voz, que sobe no fim da pergunta."
   },
   {
     "id": "a1-u02.ex.018",
@@ -470,9 +470,8 @@
     "prompt": "Ea este româncă, el este portughez.",
     "answers": [
       "Ela é romena, ele é português.",
-      "Ela é romena e ele é português.",
-      "Ela é romena mas ele é português.",
-      "Ela é romena, e ele é português."
+      "Ela é romena(,| e|, mas) ele é português.",
+      "Ela é romena(,| e) ele português."
     ],
     "explanation": "[[Ea]] é «ela» e [[el]] é «ele»."
   },
@@ -487,7 +486,7 @@
       "target": "El este român, ea este portugheză.",
       "source": "Ele é romeno, ela é portuguesa."
     },
-    "alternatives": ["El e român, ea e portugheză."],
+    "alternatives": ["El (este|e) român, ea (este|e) portugheză."],
     "explanation": "[[Român]] tem [[â]] no meio e [[portugheză]] acaba em [[ă]]. Aqui, o som «gu» escreve-se [[gh]]."
   },
   {
@@ -605,31 +604,22 @@
   },
   {
     "id": "a1-u02.ex.024",
-    "type": "chooseForm",
+    "type": "fillBlanks",
     "trains": {
-      "vocab": ["a1-u02.v.ele"],
+      "vocab": ["a1-u02.v.ei", "a1-u02.v.ele"],
       "grammar": ["a1-u02.g.a-fi-plural"]
     },
-    "template": "{1} sunt din Cluj.",
-    "translation": "Elas são de Cluj.",
-    "options": [
+    "template": "{1} sunt din Cluj și {2} sunt din Iași.",
+    "translation": "Eles são de Cluj e elas são de Iași.",
+    "blanks": [
       {
-        "id": "a",
-        "text": "El",
-        "correct": false
+        "answers": ["Ei"]
       },
       {
-        "id": "b",
-        "text": "Ea",
-        "correct": false
-      },
-      {
-        "id": "c",
-        "text": "Ele",
-        "correct": true
+        "answers": ["ele"]
       }
     ],
-    "explanation": "«Elas» é [[ele]]. Com [[el]] ou [[ea]], o verbo seria [[este]]."
+    "explanation": "«Eles» é [[ei]] e «elas» é [[ele]]. Com [[el]] ou [[ea]], o verbo seria [[este]]."
   },
   {
     "id": "a1-u02.ex.025",
@@ -726,29 +716,33 @@
     "id": "a1-u02.ex.029",
     "type": "translation",
     "trains": {
-      "vocab": ["a1-u02.v.noi", "a1-u02.v.sunt-din"],
+      "vocab": ["a1-u02.v.noi", "a1-u02.v.voi", "a1-u02.v.sunt-din", "a1-u02.v.de-unde-esti"],
       "grammar": ["a1-u02.g.a-fi-plural"]
     },
     "direction": "sourceToTarget",
-    "prompt": "Nós somos de Lisboa.",
-    "answers": ["Noi suntem din Lisabona.", "Suntem din Lisabona."],
-    "explanation": "A forma de [[noi]] é [[suntem]]. Lisboa é [[Lisabona]]."
+    "prompt": "Nós somos de Lisboa. E vocês, de onde são?",
+    "answers": [
+      "Noi suntem din Lisabona. Voi de unde sunteți?",
+      "(Noi )suntem din Lisabona. (Voi|Și voi|Dar voi|Iar voi) de unde sunteți?",
+      "(Noi )suntem din Lisabona. De unde sunteți voi?"
+    ],
+    "explanation": "Cada pronome tem a sua forma: [[noi suntem]], [[voi sunteți]]. «E vocês» diz-se só [[voi]], tal como «e tu» é [[tu]]."
   },
   {
     "id": "a1-u02.ex.030",
     "type": "listening",
     "trains": {
-      "vocab": ["a1-u02.v.voi", "a1-u02.v.si"],
+      "vocab": ["a1-u02.v.si", "a1-u02.v.ea", "a1-u02.v.sunt-din"],
       "grammar": ["a1-u02.g.a-fi-plural"]
     },
     "transcript": [
       {
-        "target": "Voi de unde sunteți?",
-        "source": "E vocês, de onde são?"
+        "target": "Bună! Sunteți din România?",
+        "source": "Olá! São da Roménia?"
       },
       {
-        "target": "Suntem din Portugalia. Eu sunt din Porto și ea este din Lisabona.",
-        "source": "Somos de Portugal. Eu sou do Porto e ela é de Lisboa."
+        "target": "Nu, suntem din Portugalia. Eu sunt din Porto și ea este din Lisabona.",
+        "source": "Não, somos de Portugal. Eu sou do Porto e ela é de Lisboa."
       }
     ],
     "questions": [
@@ -779,7 +773,7 @@
         "options": [
           {
             "id": "a",
-            "text": "A pessoa que está com quem responde",
+            "text": "A outra pessoa do grupo",
             "correct": true
           },
           {
@@ -802,7 +796,7 @@
     "type": "multipleChoice",
     "trains": {
       "vocab": ["a1-u02.v.studenta", "a1-u02.v.sunt-din"],
-      "grammar": ["a1-u02.g.pares"]
+      "grammar": []
     },
     "prompt": "Sunt studentă. Sunt din Iași.",
     "promptSide": "target",
@@ -858,13 +852,18 @@
     "id": "a1-u02.ex.033",
     "type": "translation",
     "trains": {
-      "vocab": ["a1-u02.v.profesor"],
+      "vocab": ["a1-u02.v.profesor", "a1-u02.v.student", "a1-u01.v.nu"],
       "grammar": ["a1-u02.g.pares"]
     },
     "direction": "sourceToTarget",
-    "prompt": "Sou professor.",
-    "answers": ["Sunt profesor.", "Eu sunt profesor."],
-    "explanation": "A profissão vem logo depois do verbo, sem mais nada, como em português."
+    "prompt": "Não sou professor, sou estudante universitário.",
+    "answers": [
+      "Nu sunt profesor, sunt student.",
+      "(Eu )nu sunt profesor, (eu )sunt student.",
+      "(Eu )nu sunt profesor, ci (sunt )student.",
+      "(Eu )sunt student, nu (sunt )profesor."
+    ],
+    "explanation": "[[Nu]] vem antes do verbo. A profissão vem logo depois dele, sem mais nada, como em português."
   },
   {
     "id": "a1-u02.ex.034",
@@ -986,30 +985,24 @@
     "bank": ["din", "coleg", "cu", "Mihai", "este", "colegă", "Ana"],
     "answers": [["Ana", "este", "colegă", "cu", "Mihai"]],
     "sentence": "Ana este colegă cu Mihai.",
-    "explanation": "A Ana é mulher, por isso [[colegă]]. E em romeno és colega [[cu]] alguém."
+    "explanation": "A frase é sobre a Ana: leva [[colegă]], com [[cu]] a seguir. [[Mihai este coleg cu Ana]] diz o mesmo, mas a partir do Mihai."
   },
   {
     "id": "a1-u02.ex.037",
-    "type": "translation",
+    "type": "wordBank",
     "trains": {
-      "vocab": ["a1-u02.v.si", "a1-u02.v.inginer", "a1-u02.v.studenta"],
-      "grammar": ["a1-u02.g.a-fi-plural"]
+      "vocab": ["a1-u02.v.profesoara", "a1-u02.v.studenta", "a1-u02.v.ea", "a1-u02.v.si"],
+      "grammar": ["a1-u02.g.pares"]
     },
-    "direction": "targetToSource",
-    "prompt": "Suntem din Cluj. El este inginer și eu sunt studentă.",
+    "prompt": "Ela é professora e eu sou estudante universitária.",
+    "bank": ["sunt", "el", "profesoară", "și", "ea", "studentă", "ești", "este", "eu"],
     "answers": [
-      "Somos de Cluj. Ele é engenheiro e eu sou estudante universitária.",
-      "Somos de Cluj. Ele é engenheiro e eu sou estudante.",
-      "Somos de Cluj. Ele é engenheiro e eu sou universitária.",
-      "Somos de Cluj. Ele é engenheiro e eu sou aluna universitária.",
-      "Somos de Cluj. Ele é engenheiro e eu sou estudante da universidade.",
-      "Nós somos de Cluj. Ele é engenheiro e eu sou estudante universitária.",
-      "Nós somos de Cluj. Ele é engenheiro e eu sou estudante.",
-      "Nós somos de Cluj. Ele é engenheiro e eu sou universitária.",
-      "Nós somos de Cluj. Ele é engenheiro e eu sou aluna universitária.",
-      "Nós somos de Cluj. Ele é engenheiro e eu sou estudante da universidade."
+      ["ea", "este", "profesoară", "și", "eu", "sunt", "studentă"],
+      ["eu", "sunt", "studentă", "și", "ea", "este", "profesoară"],
+      ["este", "profesoară", "și", "eu", "sunt", "studentă"]
     ],
-    "explanation": "[[Suntem]] é «somos», mesmo sem [[noi]]. Quem fala é uma mulher: [[studentă]]."
+    "sentence": "Ea este profesoară și eu sunt studentă.",
+    "explanation": "São duas mulheres, por isso as duas palavras acabam em [[ă]]: [[profesoară]] e [[studentă]]."
   },
   {
     "id": "a1-u02.ex.038",
@@ -1020,20 +1013,7 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Ele não é médico.",
-    "answers": [
-      "El nu este doctor.",
-      "El nu este medic.",
-      "El nu e doctor.",
-      "El nu e medic.",
-      "Nu este doctor.",
-      "Nu este medic.",
-      "Nu e doctor.",
-      "Nu e medic.",
-      "El nu-i doctor.",
-      "El nu-i medic.",
-      "Nu-i doctor.",
-      "Nu-i medic."
-    ],
+    "answers": ["El nu este doctor.", "(El )nu( este| e|-i) (doctor|medic)."],
     "explanation": "[[Nu]] vem antes do verbo: [[el nu este]]. Também se ouve [[el nu e]]."
   },
   {
@@ -1047,22 +1027,22 @@
       "target": "Eu sunt profesoară și el este doctor.",
       "source": "Eu sou professora e ele é médico."
     },
-    "alternatives": ["Eu sunt profesoară și el e doctor."],
+    "alternatives": ["Eu sunt profesoară și el (este|e) doctor."],
     "explanation": "Escreve [[oa]] em [[profesoară]] e [[ș]] em [[și]]."
   },
   {
     "id": "a1-u02.ex.040",
     "type": "speaking",
     "trains": {
-      "vocab": ["a1-u02.v.inginer", "a1-u01.v.ma-numesc"],
+      "vocab": ["a1-u02.v.inginer", "a1-u02.v.si", "a1-u01.v.ma-numesc"],
       "grammar": []
     },
     "phrase": {
-      "target": "Mă numesc Pedro și sunt inginer.",
-      "source": "Chamo-me Pedro e sou engenheiro."
+      "target": "Mă numesc Tiago și sunt inginer.",
+      "source": "Chamo-me Tiago e sou engenheiro."
     },
     "alternatives": [],
-    "explanation": "[[Inginer]] soa «in-dji-NÊR», com a força no fim."
+    "explanation": "Em [[inginer]], o [[g]] soa como em «jazz» e a força está no fim."
   },
   {
     "id": "a1-u02.ex.041",
@@ -1167,7 +1147,7 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Onde está o Mihai?",
-    "answers": ["Unde este Mihai?", "Unde e Mihai?", "Unde-i Mihai?"],
+    "answers": ["Unde este Mihai?", "Unde( este| e|-i) Mihai?", "Mihai unde( este| e|-i)?"],
     "explanation": "[[Unde]] vem primeiro e o verbo logo a seguir. Antes do nome não há artigo."
   },
   {
@@ -1203,22 +1183,17 @@
     "id": "a1-u02.ex.046",
     "type": "wordBank",
     "trains": {
-      "vocab": [
-        "a1-u02.v.locuiesc-la",
-        "a1-u02.v.vorbesc-romaneste",
-        "a1-u02.v.portugheza",
-        "a1-u02.v.si"
-      ],
+      "vocab": ["a1-u02.v.locuiesc-la", "a1-u02.v.vorbesc-romaneste", "a1-u02.v.si"],
       "grammar": []
     },
-    "prompt": "Falo português e moro em Lisboa.",
-    "bank": ["la", "sunt", "și", "portugheză", "locuiesc", "din", "Lisabona", "vorbesc"],
+    "prompt": "Falo romeno e moro no Porto.",
+    "bank": ["la", "sunt", "și", "românește", "locuiesc", "din", "Porto", "portugheză", "vorbesc"],
     "answers": [
-      ["vorbesc", "portugheză", "și", "locuiesc", "la", "Lisabona"],
-      ["locuiesc", "la", "Lisabona", "și", "vorbesc", "portugheză"]
+      ["vorbesc", "românește", "și", "locuiesc", "la", "Porto"],
+      ["locuiesc", "la", "Porto", "și", "vorbesc", "românește"]
     ],
-    "sentence": "Vorbesc portugheză și locuiesc la Lisabona.",
-    "explanation": "[[Vorbesc portugheză]] é «falo português» e [[locuiesc la]] é «moro em»."
+    "sentence": "Vorbesc românește și locuiesc la Porto.",
+    "explanation": "[[Vorbesc românește]] é «falo romeno» e [[locuiesc la]] é «moro em». [[Sunt din Porto]] diz só de onde és."
   },
   {
     "id": "a1-u02.ex.047",
@@ -1231,33 +1206,11 @@
     "prompt": "Ce limbă este? Este portugheză?",
     "answers": [
       "Que língua é? É português?",
-      "Que língua é? É o português?",
-      "Que língua é esta? É português?",
-      "Que língua é esta? É o português?",
-      "Que língua é essa? É português?",
-      "Que língua é essa? É o português?",
-      "Que língua é este? É português?",
-      "Que língua é este? É o português?",
-      "Que língua é esse? É português?",
-      "Que língua é esse? É o português?",
-      "Que idioma é? É português?",
-      "Que idioma é? É o português?",
-      "Que idioma é esta? É português?",
-      "Que idioma é esta? É o português?",
-      "Que idioma é essa? É português?",
-      "Que idioma é essa? É o português?",
-      "Que idioma é este? É português?",
-      "Que idioma é este? É o português?",
-      "Que idioma é esse? É português?",
-      "Que idioma é esse? É o português?",
-      "Qual é a língua? É português?",
-      "Qual é a língua? É o português?",
-      "Qual é esta língua? É português?",
-      "Qual é esta língua? É o português?",
-      "Qual é essa língua? É português?",
-      "Qual é essa língua? É o português?",
-      "Esta língua é qual? É português?",
-      "Essa língua é qual? É português?"
+      "Que língua é( esta| essa| isto| isso|)? É (português|o português|portuguesa|a portuguesa)?",
+      "Que idioma é( este| esse| isto| isso|)? É (o )português?",
+      "Qual é (a|esta|essa) língua? É (português|o português|portuguesa|a portuguesa)?",
+      "Qual é (o|este|esse) idioma? É (o )português?",
+      "(Esta|Essa) língua é qual? É (português|portuguesa)?"
     ],
     "explanation": "[[Limbă]] é «língua». O nome da língua, [[portugheză]], é feminino em romeno."
   },
@@ -1270,16 +1223,7 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Moro em Lisboa.",
-    "answers": [
-      "Locuiesc la Lisabona.",
-      "Locuiesc în Lisabona.",
-      "Eu locuiesc la Lisabona.",
-      "Eu locuiesc în Lisabona.",
-      "Stau la Lisabona.",
-      "Stau în Lisabona.",
-      "Eu stau la Lisabona.",
-      "Eu stau în Lisabona."
-    ],
+    "answers": ["Locuiesc la Lisabona.", "(Eu )(locuiesc|stau) (la|în) Lisabona."],
     "explanation": "«Moro em» é [[locuiesc la]]. Também está certo [[locuiesc în]]."
   },
   {
@@ -1353,31 +1297,28 @@
     "id": "a1-u02.ex.050",
     "type": "speaking",
     "trains": {
-      "vocab": ["a1-u02.v.locuiesc-la", "a1-u02.v.vorbesc-romaneste"],
+      "vocab": ["a1-u02.v.sunt-din", "a1-u02.v.vorbesc-romaneste", "a1-u02.v.si"],
       "grammar": []
     },
     "phrase": {
-      "target": "Locuiesc la Porto și vorbesc românește.",
-      "source": "Moro no Porto e falo romeno."
+      "target": "Sunt din Portugalia și vorbesc românește.",
+      "source": "Sou de Portugal e falo romeno."
     },
     "alternatives": [],
-    "explanation": "[[Românește]] tem a força em «NÊCH» e o [[e]] final ouve-se."
+    "explanation": "Em [[românește]], a força está no primeiro [[e]], e o último também se ouve."
   },
   {
     "id": "a1-u02.ex.051",
     "type": "wordBank",
     "trains": {
-      "vocab": ["a1-u02.v.sunt-din", "a1-u02.v.portugheza"],
-      "grammar": []
+      "vocab": ["a1-u02.v.limba", "a1-u02.v.ce", "a1-u02.v.portugheza"],
+      "grammar": ["a1-u02.g.perguntas"]
     },
-    "prompt": "Sou portuguesa e sou do Porto.",
-    "bank": ["portughez", "din", "Porto", "sunt", "și", "este", "sunt", "portugheză"],
-    "answers": [
-      ["sunt", "portugheză", "și", "sunt", "din", "Porto"],
-      ["sunt", "din", "Porto", "și", "sunt", "portugheză"]
-    ],
-    "sentence": "Sunt portugheză și sunt din Porto.",
-    "explanation": "Quem fala é uma mulher: [[portugheză]]. A origem diz-se com [[din]]."
+    "prompt": "Que língua é? É português?",
+    "bank": ["țară", "este", "portughez", "ce", "portugheză", "limbă", "este"],
+    "answers": [["ce", "limbă", "este", "este", "portugheză"]],
+    "sentence": "Ce limbă este? Este portugheză?",
+    "explanation": "O nome da língua é feminino em romeno, por isso é [[portugheză]] e não [[portughez]]. [[Țară]] é «país»."
   },
   {
     "id": "a1-u02.ex.052",
@@ -1464,23 +1405,14 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Ela é romena.",
-    "answers": [
-      "Ea este româncă.",
-      "Ea este română.",
-      "Ea e româncă.",
-      "Ea e română.",
-      "Este româncă.",
-      "Este română.",
-      "E româncă.",
-      "E română."
-    ],
+    "answers": ["Ea este româncă.", "(Ea )(este|e) (româncă|română)."],
     "explanation": "«Ela» é [[ea]] e «romena» é [[româncă]]."
   },
   {
     "id": "a1-u02.ex.056",
     "type": "listening",
     "trains": {
-      "vocab": ["a1-u02.v.coleg", "a1-u02.v.roman"],
+      "vocab": ["a1-u02.v.portughez", "a1-u02.v.coleg", "a1-u02.v.roman"],
       "grammar": []
     },
     "transcript": [
@@ -1585,20 +1517,14 @@
     "id": "a1-u02.ex.058",
     "type": "translation",
     "trains": {
-      "vocab": ["a1-u01.v.nu", "a1-u02.v.profesoara"],
+      "vocab": ["a1-u01.v.nu", "a1-u02.v.profesoara", "a1-u02.v.studenta"],
       "grammar": ["a1-u02.g.perguntas"]
     },
     "direction": "targetToSource",
     "prompt": "Nu, nu sunt profesoară. Sunt studentă.",
     "answers": [
       "Não, não sou professora. Sou estudante universitária.",
-      "Não, não sou professora. Sou estudante.",
-      "Não, não sou professora. Sou universitária.",
-      "Não, não sou professora. Sou aluna universitária.",
-      "Não, eu não sou professora. Sou estudante universitária.",
-      "Não, eu não sou professora. Sou estudante.",
-      "Não, eu não sou professora. Sou universitária.",
-      "Não, eu não sou professora. Sou aluna universitária."
+      "Não, (eu )não sou professora. (Eu sou|Sou) (estudante universitária|estudante|universitária|aluna universitária|estudante da universidade)."
     ],
     "explanation": "O primeiro [[nu]] responde e o segundo nega o verbo."
   },
@@ -1613,18 +1539,14 @@
       "target": "Unde este Elena? Este la București.",
       "source": "Onde está a Elena? Está em Bucareste."
     },
-    "alternatives": [
-      "Unde e Elena? E la București.",
-      "Unde e Elena? Este la București.",
-      "Unde este Elena? E la București."
-    ],
+    "alternatives": ["Unde (este|e) Elena? (Este|E) la București."],
     "explanation": "[[București]] escreve-se com [[ș]] e acaba num [[i]] que mal se ouve."
   },
   {
     "id": "a1-u02.ex.060",
     "type": "speaking",
     "trains": {
-      "vocab": ["a1-u02.v.portughez", "a1-u02.v.locuiesc-la"],
+      "vocab": ["a1-u02.v.portughez", "a1-u02.v.locuiesc-la", "a1-u02.v.si"],
       "grammar": []
     },
     "phrase": {
@@ -1632,7 +1554,7 @@
       "source": "Sou português e moro em Lisboa."
     },
     "alternatives": ["Sunt portugheză și locuiesc la Lisabona."],
-    "explanation": "Lê devagar [[locuiesc]]: «lo-cu-IÊSC». Se fores mulher, diz [[portugheză]]."
+    "explanation": "[[Locuiesc]] tem três sílabas, com a força na última. Se fores mulher, diz [[portugheză]]."
   },
   {
     "id": "a1-u02.ex.061",
@@ -1685,7 +1607,7 @@
       },
       {
         "id": "b",
-        "text": "Sunt",
+        "text": "Ești",
         "correct": false
       },
       {
@@ -1707,7 +1629,8 @@
     "bank": ["unde", "sunt", "inginer", "doctor", "sunt", "nu", "este"],
     "answers": [
       ["nu", "sunt", "doctor", "sunt", "inginer"],
-      ["sunt", "inginer", "nu", "sunt", "doctor"]
+      ["sunt", "inginer", "nu", "sunt", "doctor"],
+      ["sunt", "inginer", "nu", "doctor"]
     ],
     "sentence": "Nu sunt doctor, sunt inginer.",
     "explanation": "[[Nu]] nega o verbo que vem a seguir."
@@ -1761,8 +1684,8 @@
       "vocab": ["a1-u02.v.romanca"],
       "grammar": ["a1-u02.g.pares"]
     },
-    "template": "Irina este din Cluj. Este {1}.",
-    "translation": "A Irina é de Cluj. É romena.",
+    "template": "Irina este din Iași. Este {1}.",
+    "translation": "A Irina é de Iași. É romena.",
     "options": [
       {
         "id": "a",
@@ -1869,28 +1792,28 @@
       "grammar": ["a1-u02.g.a-fi-plural"]
     },
     "direction": "targetToSource",
-    "prompt": "Voi sunteți din România?",
-    "answers": ["Vocês são da Roménia?", "São da Roménia?"],
+    "prompt": "Voi sunteți din Portugalia?",
+    "answers": ["Vocês são de Portugal?", "(Vocês )são de Portugal?", "E vocês, são de Portugal?"],
     "explanation": "[[Voi]] é «vocês» e [[sunteți]] é «são»."
   },
   {
     "id": "a1-u02.ex.069",
     "type": "fillBlanks",
     "trains": {
-      "vocab": ["a1-u02.v.profesoara", "a1-u02.v.si"],
+      "vocab": ["a1-u02.v.portugheza", "a1-u02.v.si", "a1-u02.v.roman"],
       "grammar": ["a1-u02.g.pares"]
     },
-    "template": "Elena este {1} {2} Bogdan este student.",
-    "translation": "A Elena é professora e o Bogdan é estudante universitário.",
+    "template": "Marta este {1} {2} Bogdan este român.",
+    "translation": "A Marta é portuguesa e o Bogdan é romeno.",
     "blanks": [
       {
-        "answers": ["profesoară", "profesor"]
+        "answers": ["portugheză"]
       },
       {
-        "answers": ["și"]
+        "answers": ["și", "iar"]
       }
     ],
-    "explanation": "O feminino de [[profesor]] é [[profesoară]]. «E» é [[și]]."
+    "explanation": "Para uma mulher, a nacionalidade acaba em [[ă]]: [[portugheză]]. «E» é [[și]]."
   },
   {
     "id": "a1-u02.ex.070",
@@ -1901,7 +1824,7 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Onde está a Ana?",
-    "answers": ["Unde este Ana?", "Unde e Ana?", "Unde-i Ana?"],
+    "answers": ["Unde este Ana?", "Unde( este| e|-i) Ana?", "Ana unde( este| e|-i)?"],
     "explanation": "[[Unde]] vem primeiro, depois o verbo e o nome sem artigo."
   },
   {
@@ -1958,5 +1881,42 @@
     "prompt": "Eles são de Bucareste.",
     "answers": ["Ei sunt din București.", "Sunt din București."],
     "explanation": "«Eles são» é [[ei sunt]]. Bucareste é [[București]]."
+  },
+  {
+    "id": "a1-u02.ex.074",
+    "type": "listening",
+    "trains": {
+      "vocab": [],
+      "grammar": ["a1-u02.g.perguntas"]
+    },
+    "transcript": [
+      {
+        "target": "Elena este din Brașov.",
+        "source": "A Elena é de Brașov."
+      },
+      {
+        "target": "Elena este din Brașov?",
+        "source": "A Elena é de Brașov?"
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u02.ex.074.q1",
+        "question": "Qual das duas frases é a pergunta?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A primeira",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "A segunda",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "As palavras são as mesmas nas duas frases. Na pergunta, a voz sobe no fim."
   }
 ]
