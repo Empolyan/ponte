@@ -1,7 +1,8 @@
 import { dayOf } from '@ponte/core';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { handleBackButton } from './features/native/backButton.ts';
 import { localTimeZone } from './features/progress/progressStore.ts';
 import { progressWith, storageWith } from './test/progress.ts';
 import { renderApp } from './test/renderApp.tsx';
@@ -46,6 +47,19 @@ describe('Início', () => {
     expect(screen.getByText('Hoje: 6 de 15 min')).toBeVisible();
   });
 
+  it('com o teste por passar, diz a nota e deixa repetir', async () => {
+    const progress = progressWith(['l1', 'l2', 'l3', 'l4', 'rev', 'test']);
+    const test = progress.lessons['a1-u01.test'];
+    if (!test) throw new Error('sem teste');
+    progress.lessons['a1-u01.test'] = { ...test, doneAt: null, bestScore: 0.6 };
+    await renderApp('/', storageWith(progress));
+    expect(await screen.findByRole('link', { name: 'Repetir o teste' })).toHaveAttribute(
+      'href',
+      '/lesson/a1-u01.test',
+    );
+    expect(screen.getByText(/é 60\s?%, e passa-se com 70\s?%/)).toBeVisible();
+  });
+
   it('com a unidade toda feita, diz que a próxima está em preparação', async () => {
     const all = ['l1', 'l2', 'l3', 'l4', 'rev', 'test'];
     await renderApp('/', storageWith(progressWith(all)));
@@ -71,8 +85,9 @@ describe('Rever', () => {
 describe('Progresso', () => {
   it('mostra só números verdadeiros', async () => {
     const today = dayOf(Date.now(), localTimeZone());
-    const progress = progressWith(['l1', 'l2'], {
+    const progress = progressWith(['l1', 'l2', 'rev', 'test'], {
       seconds: { '2025-01-01': 3600, [today]: 120 },
+      exercises: { total: 8, right: 6 },
       answers: {
         'a1-u01.v.buna': [
           [1000, 3],
@@ -113,6 +128,28 @@ describe('navegação', () => {
       await renderApp(address);
       expect(await screen.findByText('Esta página não existe')).toBeVisible();
       expect(screen.getByRole('navigation', { name: 'Navegação principal' })).toBeVisible();
+    },
+  );
+
+  it.each(['/', '/review'])(
+    'depois de sair de uma lição, «Voltar» vai para o ecrã anterior a ela (%s)',
+    async (origin) => {
+      const done = progressWith(['l1', 'l2', 'l3', 'l4']);
+      const { router } = await renderApp(origin, storageWith(done));
+      await userEvent.click(await screen.findByRole('link', { name: /^(Começar|Continuar)$/ }));
+      await userEvent.click(await screen.findByRole('link', { name: 'Fechar a lição' }));
+      await screen.findByRole('navigation', { name: 'Navegação principal' });
+      expect(router.state.location.pathname).toBe('/');
+      // No APK, o Início fecha a app em vez de voltar à lição.
+      const exit = vi.fn();
+      handleBackButton(router, exit);
+      expect(exit).toHaveBeenCalledOnce();
+
+      router.history.back();
+      await waitFor(() => {
+        expect(router.state.location.pathname).toBe(origin);
+      });
+      expect(router.history.canGoBack()).toBe(false);
     },
   );
 

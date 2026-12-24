@@ -49,7 +49,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await expect(page.getByText('ficou guardado neste dispositivo')).toBeVisible();
       await expectNoViolations(page, `${lesson.id} resumo`);
       await page.getByRole('link', { name: 'Voltar ao início' }).click();
+      await expect(page).toHaveURL(/ponte\/$/);
     }
+    // «Voltar» não abre outra tentativa.
+    await page.goBack();
+    await expect(page).toHaveURL(/ponte\/$/);
 
     await expect(page.getByText('Chegaste ao fim da unidade 1.')).toBeVisible();
     await expect(page.getByText('6 de 6')).toBeVisible();
@@ -58,7 +62,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await expect(heading(page)).toBeVisible();
       await expectNoViolations(page, path);
     }
-    await expect(page.getByText('Lições feitas').locator('..')).toContainText('6');
+    await expect(page.getByText('Lições feitas').locator('..')).toContainText('4');
   });
 }
 

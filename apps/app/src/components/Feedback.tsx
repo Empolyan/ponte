@@ -10,6 +10,9 @@ export type FeedbackResult = 'correct' | 'almost' | 'wrong';
 interface FeedbackProps {
   /** `null` antes de responder. Mantém o componente montado, para o resultado ser anunciado. */
   result: FeedbackResult | null;
+  /** Substitui o título e a etiqueta da resposta, quando «errado» seria injusto. */
+  title?: string;
+  answerLabel?: string;
   /** Resposta. Na língua-alvo, aceita marcas. */
   answer?: string;
   answerSide?: Side;
@@ -29,6 +32,8 @@ const tones = {
 
 export function Feedback({
   result,
+  title,
+  answerLabel,
   answer,
   answerSide = 'target',
   explanation,
@@ -49,7 +54,11 @@ export function Feedback({
   return (
     <div
       ref={ref}
-      className={result ? `px-gutter animate-rise border-t-3 pt-4 ${tones[result].surface}` : ''}
+      className={
+        result
+          ? `scroll-mt-(--lesson-top) px-gutter animate-rise border-t-3 pt-4 ${tones[result].surface}`
+          : ''
+      }
     >
       <div role="status" className="@container flex flex-col gap-3">
         {result && (
@@ -58,12 +67,15 @@ export function Feedback({
               className={`text-title font-strong flex items-center gap-2 leading-tight ${tones[result].title}`}
             >
               <Icon name={result} />
-              {titles[result]}
+              {title ?? titles[result]}
             </p>
             {answer && (
               <div className="flex flex-col gap-1">
                 <p>
-                  {result === 'wrong' ? i18n._('feedback.rightAnswer') : i18n._('feedback.answer')}
+                  {answerLabel ??
+                    (result === 'wrong'
+                      ? i18n._('feedback.rightAnswer')
+                      : i18n._('feedback.answer'))}
                 </p>
                 <SideText
                   as="p"

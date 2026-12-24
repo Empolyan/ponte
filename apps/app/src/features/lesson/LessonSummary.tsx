@@ -12,6 +12,7 @@ import { Icon } from '../../components/Icon.tsx';
 import { SideText } from '../../components/SideText.tsx';
 import { TargetText } from '../../components/TargetText.tsx';
 import { ButtonLink } from '../../components/TextLink.tsx';
+import { canRecognise } from '../speech/recognition.ts';
 import { usePath } from '../course/path.ts';
 import { usePathLabels } from '../course/usePathLabels.ts';
 
@@ -42,8 +43,9 @@ export function LessonSummary({ session, plan, unit, isSaved, onRestart }: Lesso
     review: i18n._('summary.restartReview'),
     test: i18n._('summary.restartTest'),
   };
-  // Só conta o que a pessoa saltou: falar onde não há reconhecimento de voz não é escolha dela.
-  const skipped = countSkipped(session, plan);
+  const skippedTypes = typesSkipped(session, plan);
+  const skippedSpeaking = skippedTypes.filter((type) => type === 'speaking').length;
+  const skippedSound = skippedTypes.length - skippedSpeaking;
   const restart = (
     <Button variant={isFailed ? 'primary' : 'secondary'} onPress={onRestart}>
       {restartLabels[plan.kind]}
@@ -72,7 +74,11 @@ export function LessonSummary({ session, plan, unit, isSaved, onRestart }: Lesso
             : i18n._('summary.testPassed.body', { score: percent(summary.score) })}
         </p>
       )}
-      {skipped > 0 && <p>{i18n._('summary.skipped', { count: skipped })}</p>}
+      {skippedSound > 0 && <p>{i18n._('summary.skipped', { count: skippedSound })}</p>}
+      {/* Onde não há reconhecimento de voz, saltar não foi escolha de ninguém. */}
+      {skippedSpeaking > 0 && canRecognise() && (
+        <p>{i18n._('summary.skippedSpeaking', { count: skippedSpeaking })}</p>
+      )}
       <p className="text-note text-ink-soft mt-2">
         {i18n._('summary.time', { minutes: Math.max(1, Math.round(seconds / 60)) })}{' '}
         {isSaved && i18n._('summary.saved')}
@@ -85,13 +91,14 @@ export function LessonSummary({ session, plan, unit, isSaved, onRestart }: Lesso
         {isFailed && <div className="sm:w-64">{restart}</div>}
         {next && next.id !== plan.id && !isFailed && (
           <div className="sm:w-64">
-            <ButtonLink to="/lesson/$lessonId" params={{ lessonId: next.id }}>
+            <ButtonLink to="/lesson/$lessonId" replace params={{ lessonId: next.id }}>
               {i18n._('summary.next', { name: name(next) })}
             </ButtonLink>
           </div>
         )}
         <ButtonLink
           to="/"
+          replace
           variant={(next && next.id !== plan.id) || isFailed ? 'secondary' : 'primary'}
         >
           {i18n._('notFound.back')}
@@ -102,16 +109,12 @@ export function LessonSummary({ session, plan, unit, isSaved, onRestart }: Lesso
   );
 }
 
-function countSkipped(session: Session, plan: SessionPlan) {
-  return session.log.filter(({ step: id, outcome }) => {
+const typesSkipped = (session: Session, plan: SessionPlan) =>
+  session.log.flatMap(({ step: id, outcome }) => {
     const step = plan.steps.find((candidate) => candidate.id === id);
-    return (
-      outcome === 'skipped' &&
-      step?.type === 'exercise' &&
-      plan.exercises.get(step.exercise)?.type !== 'speaking'
-    );
-  }).length;
-}
+    if (outcome !== 'skipped' || step?.type !== 'exercise') return [];
+    return plan.exercises.get(step.exercise)?.type ?? [];
+  });
 
 function ToReview({ entries }: { entries: SessionSummary['toReview'] }) {
   const { i18n } = useLingui();

@@ -149,13 +149,18 @@ export async function walkLesson(
   { outcome = () => 'right', onScreen, from = 0, until = Infinity }: WalkOptions = {},
 ) {
   const queue = [...lesson.steps];
+  if (lesson.id === unit.test.id && from === 0) {
+    await onScreen?.(`${lesson.id} intro`);
+    await button(page, 'Começar o teste').click();
+  }
   for (let index = from; index < Math.min(queue.length, until); index++) {
     const step = queue[index];
     if (!step) break;
     const next = button(page, 'Continuar');
+    // As repetições vêm à parte e não aumentam a conta.
     await expect(page.getByRole('progressbar')).toHaveAttribute(
       'aria-valuetext',
-      `${index} de ${queue.length}`,
+      index < lesson.steps.length ? `${index} de ${lesson.steps.length}` : 'A rever o que falhou',
     );
     if (step.type !== 'exercise') {
       await onScreen?.(`${lesson.id} ${step.type}`);

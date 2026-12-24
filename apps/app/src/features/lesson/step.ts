@@ -16,6 +16,8 @@ export interface StepControls {
   isRepeat: boolean;
   answer: (response: ExerciseResponse) => void;
   next: () => void;
+  /** Volta a tentar sem mudar o que ficou registado: só em falar. */
+  retry: () => void;
   /** «Agora não posso»: só em ouvir e falar. */
   skip: () => void;
   /** Salta este e todos os que precisam de som até ao fim da sessão. */

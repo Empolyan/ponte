@@ -195,6 +195,10 @@ msgid "dialogue.hide"
 msgstr "Esconder a tradução"
 
 #. js-lingui-explicit-id
+msgid "dialogue.playing"
+msgstr "a tocar"
+
+#. js-lingui-explicit-id
 msgid "dialogue.show"
 msgstr "Mostrar a tradução"
 
@@ -439,6 +443,10 @@ msgid "home.test"
 msgstr "Vê o que já sabes desta unidade. Podes repetir quando quiseres."
 
 #. js-lingui-explicit-id
+msgid "home.testFailed"
+msgstr "A tua melhor nota no teste é {best}, e passa-se com {needed}. Repete quando quiseres."
+
+#. js-lingui-explicit-id
 msgid "home.today"
 msgstr "Hoje: {minutes} de {goal} min"
 
@@ -492,7 +500,7 @@ msgstr "Avançaste nesta lição noutro separador. Continuas a partir daí."
 
 #. js-lingui-explicit-id
 msgid "lesson.repeat"
-msgstr "Outra vez"
+msgstr "A rever o que falhou"
 
 #. js-lingui-explicit-id
 msgid "lesson.resumed"
@@ -907,6 +915,10 @@ msgid "speaking.consent.later"
 msgstr "Podes mudar de ideias nas definições."
 
 #. js-lingui-explicit-id
+msgid "speaking.consent.refuse"
+msgstr "Não quero falar"
+
+#. js-lingui-explicit-id
 msgid "speaking.consent.title"
 msgstr "Antes de falares"
 
@@ -927,8 +939,16 @@ msgid "speaking.listening"
 msgstr "A ouvir…"
 
 #. js-lingui-explicit-id
+msgid "speaking.misheard"
+msgstr "Não se percebeu bem."
+
+#. js-lingui-explicit-id
 msgid "speaking.offline"
 msgstr "O reconhecimento de voz precisa de internet. Podes saltar."
+
+#. js-lingui-explicit-id
+msgid "speaking.phrase"
+msgstr "A frase é:"
 
 #. js-lingui-explicit-id
 msgid "speaking.silence"
@@ -1015,6 +1035,10 @@ msgid "summary.skipped"
 msgstr "{count, plural, one {Saltaste # exercício de ouvir.} other {Saltaste # exercícios de ouvir.}}"
 
 #. js-lingui-explicit-id
+msgid "summary.skippedSpeaking"
+msgstr "{count, plural, one {Saltaste # exercício de falar.} other {Saltaste # exercícios de falar.}}"
+
+#. js-lingui-explicit-id
 msgid "summary.testFailed"
 msgstr "Ainda não foi desta"
 
@@ -1045,6 +1069,26 @@ msgstr "Para rever"
 #. js-lingui-explicit-id
 msgid "target.gap"
 msgstr "espaço em branco"
+
+#. js-lingui-explicit-id
+msgid "testIntro.mistakes"
+msgstr "Cada pergunta aparece uma só vez. Os erros não trancam nada e podes repetir o teste."
+
+#. js-lingui-explicit-id
+msgid "testIntro.questions"
+msgstr "{count, plural, one {# pergunta.} other {# perguntas.}}"
+
+#. js-lingui-explicit-id
+msgid "testIntro.score"
+msgstr "Passa-se com {needed} de respostas certas."
+
+#. js-lingui-explicit-id
+msgid "testIntro.start"
+msgstr "Começar o teste"
+
+#. js-lingui-explicit-id
+msgid "testIntro.title"
+msgstr "Teste da unidade"
 
 #. js-lingui-explicit-id
 msgid "theme.dark"

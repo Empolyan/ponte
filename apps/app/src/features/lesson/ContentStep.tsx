@@ -10,6 +10,7 @@ import { RichText } from '../../components/RichText.tsx';
 import { TargetText } from '../../components/TargetText.tsx';
 import { GrammarNoteBody } from '../grammar/GrammarNoteScreen.tsx';
 import { ListenButtons, VoiceNotice } from '../speech/ListenButtons.tsx';
+import { useSpeech } from '../speech/speech.ts';
 import { WordFormList, WordNotes } from '../words/WordDetails.tsx';
 import { ReportLink } from './ReportLink.tsx';
 import { dialogueText, grammarText, vocabText } from './reportText.ts';
@@ -117,6 +118,7 @@ function DialogueStep({ dialogue }: { dialogue: Dialogue }) {
   const { i18n } = useLingui();
   const { source } = useCourseLanguage();
   const [hasTranslation, setHasTranslation] = useState(true);
+  const speech = useSpeech();
   return (
     <>
       <p className="text-note text-ink-soft">{i18n._('step.dialogue')}</p>
@@ -124,7 +126,7 @@ function DialogueStep({ dialogue }: { dialogue: Dialogue }) {
         {dialogue.title}
       </h1>
       <div className="mb-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-        <ListenButtons text={dialogue.lines.map(({ target }) => target)} />
+        <ListenButtons text={dialogue.lines.map(({ target }) => target)} speech={speech} />
         <Button
           variant="secondary"
           onPress={() => {
@@ -134,7 +136,7 @@ function DialogueStep({ dialogue }: { dialogue: Dialogue }) {
           {hasTranslation ? i18n._('dialogue.hide') : i18n._('dialogue.show')}
         </Button>
       </div>
-      <DialogueLines dialogue={dialogue} hasTranslation={hasTranslation} />
+      <DialogueLines dialogue={dialogue} hasTranslation={hasTranslation} speech={speech} />
     </>
   );
 }

@@ -83,6 +83,8 @@ export function TargetText({
     );
   }
 
+  // Num diálogo, cada fala fica na sua linha. O espaço é para quem lê o texto seguido.
+  const lines = text.split('\n').map(splitWords);
   // Sozinho na linha, mede-se por ela; ao lado de outras coisas, pelo contentor à volta.
   const isBlock = Tag !== 'span';
   return (
@@ -100,7 +102,14 @@ export function TargetText({
           } as CSSProperties
         }
       >
-        {joinWords(words, pieces)}
+        {lines.length === 1
+          ? joinWords(words, pieces)
+          : lines.map((line, index) => (
+              <Fragment key={index}>
+                {index > 0 && ' '}
+                <span className="block">{joinWords(line, pieces)}</span>
+              </Fragment>
+            ))}
       </span>
     </Tag>
   );

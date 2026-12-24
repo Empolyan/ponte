@@ -22,7 +22,7 @@ export function SideText({
   const { source } = useCourseLanguage();
   if (side === 'target') return <TargetText as={Tag} size={size} text={text} />;
   return (
-    <Tag lang={source} className={className}>
+    <Tag lang={source} className={`whitespace-pre-line ${className ?? ''}`}>
       {text}
     </Tag>
   );

@@ -1,6 +1,5 @@
 import {
   BLANK_PATTERN,
-  joinPieces,
   type Dialogue,
   type GrammarNote,
   type SupportedExercise,
@@ -23,7 +22,7 @@ export function exerciseText(exercise: SupportedExercise): string {
       case 'translation':
         return [exercise.prompt, ...exercise.answers.slice(0, 3)];
       case 'wordBank':
-        return [exercise.prompt, exercise.bank.join(' / '), ...exercise.answers.map(joinPieces)];
+        return [exercise.prompt, exercise.bank.join(' / '), exercise.sentence];
       case 'fillBlanks':
         return [
           withGaps(exercise.template),

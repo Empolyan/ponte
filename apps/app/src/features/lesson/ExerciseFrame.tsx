@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react';
 import type { ExerciseResponse, FieldGrade, Side, SupportedExercise } from '@ponte/core';
-import type { KeyboardEvent, ReactNode } from 'react';
+import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
 import { Button } from '../../components/Button.tsx';
 import { Chip } from '../../components/Chip.tsx';
 import { Feedback } from '../../components/Feedback.tsx';
@@ -24,6 +24,10 @@ interface ExerciseFrameProps {
   answer?: { text: string; side: Side } | null;
   /** A explicação é para quando falha; nos exercícios de reconhecer, ajuda sempre. */
   isAlwaysExplained?: boolean;
+  /** Outro resultado no lugar de «Ainda não.» */
+  verdict?: Pick<ComponentProps<typeof Feedback>, 'result' | 'title' | 'answerLabel'> | null;
+  /** Mais uma ação ao lado de «Continuar». */
+  resultAction?: ReactNode;
   /** O que se pode ouvir depois de responder. */
   listen?: string | readonly string[] | null;
 }
@@ -38,6 +42,8 @@ export function ExerciseFrame({
   otherActions,
   answer,
   isAlwaysExplained = false,
+  verdict,
+  resultAction,
   listen,
 }: ExerciseFrameProps) {
   const { i18n } = useLingui();
@@ -49,6 +55,8 @@ export function ExerciseFrame({
   const issues = (grade?.fields ?? []).flatMap(({ words, side }: FieldGrade) =>
     words.map((issue) => ({ issue, side })),
   );
+
+  const report = <ReportLink id={exercise.id} text={exerciseText(exercise)} />;
 
   /** Enter verifica, ou passa ao campo que falta. Nos botões continua a carregar neles. */
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -78,7 +86,7 @@ export function ExerciseFrame({
         <h1 className="font-strong">{instruction}</h1>
         {children}
       </div>
-      {!grade && (hasCheck || otherActions) && (
+      {!grade && (
         <div className="px-gutter flex flex-col items-center gap-1 pb-[max(var(--spacing-gutter),env(safe-area-inset-bottom))]">
           {hasCheck && (
             <Button
@@ -90,22 +98,26 @@ export function ExerciseFrame({
               {i18n._('action.check')}
             </Button>
           )}
-          {blank && (
-            <Button
-              variant="quiet"
-              onPress={() => {
-                submit(blank);
-              }}
-            >
-              {i18n._('action.dontKnow')}
-            </Button>
-          )}
-          {otherActions}
+          <div className="flex flex-wrap items-center justify-center gap-x-4">
+            {blank && (
+              <Button
+                variant="quiet"
+                onPress={() => {
+                  submit(blank);
+                }}
+              >
+                {i18n._('action.dontKnow')}
+              </Button>
+            )}
+            {otherActions}
+            {report}
+          </div>
         </div>
       )}
       <div className="sm:px-gutter sm:pb-gutter">
         <Feedback
           result={result}
+          {...verdict}
           {...(answer && { answer: answer.text, answerSide: answer.side })}
           {...(isExplained && { explanation: exercise.explanation })}
           actions={
@@ -113,12 +125,13 @@ export function ExerciseFrame({
               <Button autoFocus onPress={next}>
                 {i18n._('action.continue')}
               </Button>
-              <ReportLink id={exercise.id} text={exerciseText(exercise)} />
+              {resultAction}
+              {report}
             </>
           }
         >
           {issues.map(({ issue, side }, index) => (
-            <MissingMarks key={index} issue={issue} side={side} />
+            <MissingMarks key={index} issue={issue} side={side} isStacked={issues.length > 1} />
           ))}
           {listen && <ListenButtons text={listen} whenMissing="hide" />}
         </Feedback>

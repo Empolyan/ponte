@@ -162,3 +162,23 @@
   font-size: min(var(--fit-max), calc(var(--fit-room) / var(--fit)));
   line-height: var(--leading-target);
 }
+
+/*
+ * Topo da lição: fica à vista ao mostrar o resultado, menos em ecrãs baixos ou com o teclado aberto,
+ * onde o espaço faz falta. `--lesson-top` é o que ele tapa.
+ */
+@layer components {
+  .lesson-screen {
+    --lesson-top: 0px;
+  }
+  @media (min-height: 34rem) {
+    .lesson-screen {
+      --lesson-top: calc(4rem + env(safe-area-inset-top));
+    }
+    .lesson-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+  }
+}

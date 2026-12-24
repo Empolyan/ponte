@@ -11,7 +11,7 @@ export function KeyedFields({ children }: { children: ReactNode }) {
   return (
     <div className="@container flex flex-col gap-4">
       {/* Presas ao topo: com o teclado do telemóvel aberto, continuam à mão em todos os campos. */}
-      <div className="bg-paper sticky top-0 z-10 py-1">
+      <div className="bg-paper sticky top-(--lesson-top) z-10 py-1">
         <CharacterKeys inputRef={inputRef} />
       </div>
       <div

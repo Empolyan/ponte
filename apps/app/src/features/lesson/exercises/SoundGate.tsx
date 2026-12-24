@@ -1,18 +1,27 @@
 import { useLingui } from '@lingui/react';
+import type { SupportedExercise } from '@ponte/core';
 import { createContext, use, useState, type ReactNode } from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { useCourseLanguage } from '../../../components/courseLanguage.ts';
 import { languageName } from '../../../i18n/index.ts';
 import { useVoice } from '../../speech/speech.ts';
+import { ReportLink } from '../ReportLink.tsx';
+import { exerciseText } from '../reportText.ts';
 import { useStep } from '../step.ts';
 
 const GateContext = createContext<() => void>(() => undefined);
+
+interface SoundGateProps {
+  exercise: SupportedExercise;
+  instruction: string;
+  children: ReactNode;
+}
 
 /**
  * À frente dos exercícios de ouvir. Sem voz na língua-alvo, ou se a pessoa agora não puder ouvir,
  * explica e deixa saltar este exercício ou todos os que precisam de som.
  */
-export function SoundGate({ instruction, children }: { instruction: string; children: ReactNode }) {
+export function SoundGate({ exercise, instruction, children }: SoundGateProps) {
   const { i18n } = useLingui();
   const { target } = useCourseLanguage();
   const { grade, skip, skipSound } = useStep();
@@ -58,6 +67,7 @@ export function SoundGate({ instruction, children }: { instruction: string; chil
             {i18n._('sound.back')}
           </Button>
         )}
+        <ReportLink id={exercise.id} text={exerciseText(exercise)} />
       </div>
     </div>
   );

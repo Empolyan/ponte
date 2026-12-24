@@ -74,11 +74,15 @@ function NextLesson({ unit: { ref, unit }, next }: { unit: PathUnit; next?: Path
   const { source } = useCourseLanguage();
   const { name } = usePathLabels();
   const hasStudied = Object.keys(useProgress().lessons).length > 0;
+  const percent = new Intl.NumberFormat(i18n.locale, { style: 'percent' });
+  const failed = next?.isStarted ? null : next?.failed;
   const action = next?.isStarted
     ? i18n._('action.resume')
-    : hasStudied
-      ? i18n._('action.continue')
-      : i18n._('action.start');
+    : failed
+      ? i18n._('summary.restartTest')
+      : hasStudied
+        ? i18n._('action.continue')
+        : i18n._('action.start');
   return (
     <section className="lg:self-center">
       <p className="text-note flex flex-wrap justify-between gap-x-4">
@@ -114,7 +118,14 @@ function NextLesson({ unit: { ref, unit }, next }: { unit: PathUnit; next?: Path
                 {next.goal}
               </p>
             ) : (
-              <p className="text-ink-soft text-pretty">{i18n._('home.test')}</p>
+              <p className="text-ink-soft text-pretty">
+                {failed
+                  ? i18n._('home.testFailed', {
+                      best: percent.format(failed.best),
+                      needed: percent.format(failed.needed),
+                    })
+                  : i18n._('home.test')}
+              </p>
             )}
           </div>
           <div className="lg:w-64">

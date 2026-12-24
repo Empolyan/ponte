@@ -9,10 +9,18 @@ interface ProgressThreadProps {
   label?: string;
   /** Mostra «3 de 10» ao lado. */
   showCount?: boolean;
+  /** O que o leitor de ecrã diz em vez de «3 de 10». */
+  valueLabel?: string;
 }
 
 /** O fio: pontilhado por fazer, cheio no que está feito. Ocupa o espaço livre da linha. */
-export function ProgressThread({ value, max, label, showCount = false }: ProgressThreadProps) {
+export function ProgressThread({
+  value,
+  max,
+  label,
+  showCount = false,
+  valueLabel,
+}: ProgressThreadProps) {
   const { i18n } = useLingui();
   const done = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
   const thread = (
@@ -39,7 +47,7 @@ export function ProgressThread({ value, max, label, showCount = false }: Progres
       aria-label={label}
       value={value}
       maxValue={max}
-      valueLabel={count}
+      valueLabel={valueLabel ?? count}
       className="flex flex-1 items-center gap-3"
     >
       {thread}

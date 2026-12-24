@@ -157,6 +157,9 @@ test('«Continuar» fica à vista num ecrã baixo e não salta', async ({ page }
   await page.getByRole('button', { name: 'Verificar' }).click();
   const next = page.getByRole('button', { name: 'Continuar', exact: true });
   await expect(next).toBeInViewport({ ratio: 1 });
+  // O topo da lição também.
+  await expect(page.getByRole('link', { name: 'Fechar a lição' })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('progressbar')).toBeInViewport({ ratio: 1 });
   // Espera pelo fim da entrada e pela resposta sobre a voz do dispositivo.
   await page.waitForTimeout(500);
   const before = await next.boundingBox();

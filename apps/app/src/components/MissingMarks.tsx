@@ -58,18 +58,31 @@ function useMarkMessages() {
   };
 }
 
+interface MissingMarksProps {
+  issue: WordIssue;
+  side: Side;
+  /** Há várias palavras: a frase por cima e a palavra por baixo, alinhadas em todas. */
+  isStacked?: boolean;
+}
+
 /**
  * Diz que sinal falta e mostra-o em grande na palavra: só a vírgula do «ș», só o arco do «ă».
  * A letra sem sinal, a tinta, fica por cima da letra completa.
  */
-export function MissingMarks({ issue, side }: { issue: WordIssue; side: Side }) {
+export function MissingMarks({ issue, side, isStacked = false }: MissingMarksProps) {
   const { target, source } = useCourseLanguage();
   const messages = useMarkMessages()(issue);
   const { word, missing } = issue;
   const isTarget = side === 'target';
   return (
-    <div className="@container flex flex-wrap items-center justify-between gap-x-4 sm:justify-start sm:gap-x-12">
-      <p className="flex-[1_1_8rem] sm:flex-initial">{messages.join(' ')}</p>
+    <div
+      className={`@container ${
+        isStacked
+          ? 'pb-2'
+          : 'flex flex-wrap items-center justify-between gap-x-4 sm:justify-start sm:gap-x-12'
+      }`}
+    >
+      <p className={isStacked ? '' : 'flex-[1_1_8rem] sm:flex-initial'}>{messages.join(' ')}</p>
       <p
         lang={isTarget ? target.code : source}
         {...(isTarget && { dir: target.direction })}
@@ -78,9 +91,10 @@ export function MissingMarks({ issue, side }: { issue: WordIssue; side: Side }) 
         <span className="sr-only">{word}</span>
         <span
           aria-hidden
-          className="block leading-[1.1] tracking-[-0.025em] whitespace-nowrap"
+          // A vírgula por baixo do «ș» sai da linha: o espaço é para ela não tocar no que vem a seguir.
+          className="block pb-[0.2em] leading-[1.1] tracking-[-0.025em] whitespace-nowrap"
           style={{
-            fontSize: `min(${isTarget ? 7 : 4.5}rem, 30cqi, ${100 / Math.max(1, word.length * 0.62)}cqi)`,
+            fontSize: `min(${(isTarget ? 7 : 4.5) * (isStacked ? 0.65 : 1)}rem, ${isStacked ? 20 : 30}cqi, ${100 / Math.max(1, word.length * 0.62)}cqi)`,
           }}
         >
           {Array.from(word, (character, index) => {

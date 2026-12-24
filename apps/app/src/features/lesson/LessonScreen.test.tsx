@@ -118,10 +118,14 @@ describe('guardar e retomar', () => {
   it('os errados voltam no fim e o resumo diz o que rever', async () => {
     await renderLesson(testUnit('chooseForm', 'multipleChoice'));
     await answer('o');
+    expect(screen.getByText('1 de 2')).toBeVisible();
     await press('Continuar');
     await answer('Olá!');
     await press('Continuar');
-    expect(screen.getByText('Outra vez')).toBeVisible();
+    // A conta não cresce: o que falhou volta à parte.
+    expect(screen.getByText('A rever o que falhou')).toBeVisible();
+    expect(screen.queryByText(/^\d+ de \d+$/)).toBeNull();
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuetext', 'A rever o que falhou');
     await answer('un');
     await press('Continuar');
     expect(screen.getByText('1 de 2 certas à primeira')).toBeVisible();
@@ -176,6 +180,11 @@ describe('guardar e retomar', () => {
 
 describe('teste da unidade', () => {
   const run = async (isRight: boolean) => {
+    expect(heading('Teste da unidade')).toBeInTheDocument();
+    expect(screen.getByText('5 perguntas.')).toBeVisible();
+    expect(screen.getByText(/Passa-se com 70\s?%/)).toBeVisible();
+    expect(screen.getByText(/Os erros não trancam nada/)).toBeVisible();
+    await press('Começar o teste');
     await answer(isRight ? 'Olá!' : 'Adeus!');
     await press('Continuar');
     await answer(isRight ? 'un' : 'o');

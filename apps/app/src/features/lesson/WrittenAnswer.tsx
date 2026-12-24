@@ -4,7 +4,7 @@ import { Fragment } from 'react';
 import { useCourseLanguage } from '../../components/courseLanguage.ts';
 
 /** O que a pessoa escreveu, com as palavras a que faltam sinais sublinhadas. */
-export function WrittenAnswer({ field }: { field: FieldGrade }) {
+export function WrittenAnswer({ field, label }: { field: FieldGrade; label?: string }) {
   const { i18n } = useLingui();
   const { target, source } = useCourseLanguage();
   const { given, answer, side, result } = field;
@@ -22,7 +22,7 @@ export function WrittenAnswer({ field }: { field: FieldGrade }) {
   const isAligned = result === 'almost' && written.length === expected.length;
   return (
     <div className="my-auto pt-8 pb-2">
-      <p className="text-note text-ink-soft">{i18n._('exercise.yourAnswer')}</p>
+      <p className="text-note text-ink-soft">{label ?? i18n._('exercise.yourAnswer')}</p>
       {given.trim() === '' ? (
         <p>{i18n._('feedback.noAnswer')}</p>
       ) : (

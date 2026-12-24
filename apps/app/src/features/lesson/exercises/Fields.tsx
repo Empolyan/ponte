@@ -36,7 +36,7 @@ export function FillBlanks({ exercise }: { exercise: ExerciseOf<'fillBlanks'> })
       instruction={i18n._('exercise.fillBlanks')}
       response={isComplete ? { type, texts } : null}
       blank={{ type, texts: blanks.map(() => '') }}
-      listen={answers ? fillTemplate(template, answers) : null}
+      listen={answers ? fillTemplate(template, answers).split('\n') : null}
     >
       <div className="@container my-auto pt-4 pb-6">
         <TargetText
@@ -47,7 +47,7 @@ export function FillBlanks({ exercise }: { exercise: ExerciseOf<'fillBlanks'> })
           isResolved={grade !== null}
           isLive={grade === null}
         />
-        <p lang={source} className="mt-2">
+        <p lang={source} className="mt-2 whitespace-pre-line">
           {translation}
         </p>
       </div>

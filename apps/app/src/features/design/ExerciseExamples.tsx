@@ -19,6 +19,7 @@ import { PairBoard } from '../../components/PairBoard.tsx';
 import { PieceBoard } from '../../components/PieceBoard.tsx';
 import { TargetText } from '../../components/TargetText.tsx';
 import { TextField } from '../../components/TextField.tsx';
+import { useSpeech } from '../speech/speech.ts';
 
 const findExercise = <T extends Exercise['type']>(demo: Demo, type: T) =>
   demo.exercises.find((entry): entry is Extract<Exercise, { type: T }> => entry.type === type);
@@ -198,6 +199,7 @@ export function FieldResultsExample({ demo }: { demo: Demo }) {
 }
 
 export function DialogueExample({ demo }: { demo: Demo }) {
+  const speech = useSpeech();
   const phrases = demo.vocab.slice(0, 3).flatMap(({ item }) => item.examples.slice(0, 1));
   const dialogue: Pick<Dialogue, 'speakers' | 'lines'> = {
     speakers: [
@@ -210,5 +212,5 @@ export function DialogueExample({ demo }: { demo: Demo }) {
       speaker: index % 2 === 0 ? 'a' : 'b',
     })),
   };
-  return <DialogueLines dialogue={dialogue} hasTranslation />;
+  return <DialogueLines dialogue={dialogue} hasTranslation speech={speech} />;
 }

@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react';
-import { itemHistory, minutesByDay } from '@ponte/core';
+import { minutesByDay } from '@ponte/core';
 import type { ReactNode } from 'react';
 import { Page } from '../../components/Page.tsx';
 import { EmptyState } from '../../components/EmptyState.tsx';
@@ -18,9 +18,12 @@ export function ProgressScreen() {
   const studied = Object.values(progress.seconds).reduce((sum, seconds) => sum + seconds, 0);
   const totalMinutes = studied > 0 ? Math.max(1, Math.round(studied / 60)) : 0;
   const words = open.flatMap(({ unit }) => unit.vocab).filter(({ id }) => progress.answers[id]);
-  const answers = Object.keys(progress.answers).flatMap((id) => itemHistory(progress, id));
-  const right = answers.filter(({ result }) => result !== 'wrong').length;
-  const lessonsDone = Object.values(progress.lessons).filter(({ doneAt }) => doneAt !== null);
+  // A mesma conta dos resumos: por exercício, à primeira.
+  const { total: answered, right } = progress.exercises;
+  // A revisão e o teste não são lições.
+  const lessonsDone = open
+    .flatMap(({ unit }) => unit.lessons)
+    .filter(({ id }) => (progress.lessons[id]?.doneAt ?? null) !== null);
   const format = new Intl.NumberFormat(i18n.locale);
 
   if (Object.keys(progress.lessons).length === 0) {
@@ -54,11 +57,9 @@ export function ProgressScreen() {
         </Stat>
         <Stat label={i18n._('progress.lessons')}>{format.format(lessonsDone.length)}</Stat>
         <Stat label={i18n._('progress.words')}>{format.format(words.length)}</Stat>
-        {answers.length > 0 && (
+        {answered > 0 && (
           <Stat label={i18n._('progress.accuracy')}>
-            {new Intl.NumberFormat(i18n.locale, { style: 'percent' }).format(
-              right / answers.length,
-            )}
+            {new Intl.NumberFormat(i18n.locale, { style: 'percent' }).format(right / answered)}
           </Stat>
         )}
       </dl>

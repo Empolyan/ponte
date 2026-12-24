@@ -33,6 +33,7 @@ import { ContentStep } from './ContentStep.tsx';
 import { ExerciseStep } from './ExerciseStep.tsx';
 import { LessonSummary } from './LessonSummary.tsx';
 import { StepContext, type StepControls } from './step.ts';
+import { TestIntro } from './TestIntro.tsx';
 
 interface LessonScreenProps {
   unit: Unit;
@@ -93,6 +94,7 @@ function LessonRun({ plan, unit }: { plan: SessionPlan; unit: Unit }) {
   /** Acabou esta lição noutro separador. */
   const [isFinishedElsewhere, setIsFinishedElsewhere] = useState(false);
   const isMuted = useRef(false);
+  const [hasBegun, setHasBegun] = useState(position.session.log.length > 0);
   const { session, grade, notice } = position;
 
   const titles = {
@@ -124,9 +126,11 @@ function LessonRun({ plan, unit }: { plan: SessionPlan; unit: Unit }) {
   };
 
   const go = (next: Session, nextGrade: ExerciseGrade | null = null) => {
-    if (next === session) return;
-    setPosition({ session: next, grade: nextGrade, notice: null });
-    void save(next, session.log.length);
+    // Numa segunda tentativa de falar, a sessão já tem o registo: só muda a correção.
+    if (next !== session || nextGrade) {
+      setPosition({ session: next, grade: nextGrade, notice: null });
+    }
+    if (next !== session) void save(next, session.log.length);
   };
   const advance = (next: Session) => {
     go(skipUnavailable(next, plan, isUnavailable, Date.now()));
@@ -141,8 +145,14 @@ function LessonRun({ plan, unit }: { plan: SessionPlan; unit: Unit }) {
     next: () => {
       advance(continueSession(session, plan, Date.now()));
     },
+    retry: () => {
+      setPosition({ ...position, grade: null });
+    },
     skip: () => {
-      advance(skipStep(session, plan, Date.now()));
+      const now = Date.now();
+      const skipped = skipStep(session, plan, now);
+      // Depois de uma primeira tentativa já não há o que saltar: segue em frente.
+      advance(skipped === session ? continueSession(session, plan, now) : skipped);
     },
     skipSound: () => {
       isMuted.current = true;
@@ -150,17 +160,18 @@ function LessonRun({ plan, unit }: { plan: SessionPlan; unit: Unit }) {
     },
   };
 
-  // Ao abrir, o primeiro passo já pode ser um que este dispositivo não faz.
   const latest = useRef({ advance, followOther, session });
   useEffect(() => {
     latest.current = { advance, followOther, session };
   });
-  const hasOpened = useRef(false);
+  // Ao abrir, o primeiro passo já pode ser um que este dispositivo não faz. O mesmo quando a pessoa
+  // deixa de querer falar, aqui ou noutro separador.
+  const seenSpeaking = useRef<typeof speaking | null>(null);
   useEffect(() => {
-    if (hasOpened.current) return;
-    hasOpened.current = true;
+    if (seenSpeaking.current === speaking) return;
+    seenSpeaking.current = speaking;
     latest.current.advance(latest.current.session);
-  }, []);
+  }, [speaking]);
 
   // Ao voltar a este separador, vê se a lição avançou noutro.
   useEffect(() => {
@@ -194,7 +205,11 @@ function LessonRun({ plan, unit }: { plan: SessionPlan; unit: Unit }) {
   });
 
   const current = currentStep(session, plan);
-  const { done, total } = sessionProgress(session);
+  // A barra conta só os passos da lição: o que falhou volta depois, à parte.
+  const total = plan.steps.length;
+  const done = Math.min(sessionProgress(session).done, total);
+  const isRepeat = current?.type === 'exercise' && current.attempt > 1;
+  const isIntro = plan.kind === 'test' && !hasBegun && session.log.length === 0;
   const notices: Record<Notice, string> = {
     resumed: i18n._('lesson.resumed'),
     changed: i18n._('lesson.changed'),
@@ -202,10 +217,17 @@ function LessonRun({ plan, unit }: { plan: SessionPlan; unit: Unit }) {
   };
 
   return (
-    <main className="max-w-lesson @container mx-auto flex min-h-dvh w-full flex-col pt-[env(safe-area-inset-top)]">
-      <div className="pr-gutter flex items-center gap-3 pt-3 pl-[calc(var(--spacing-gutter)-0.75rem)]">
-        <IconLink to="/" icon="close" aria-label={i18n._('lesson.close')} />
-        <ProgressThread label={i18n._('progress.lesson')} value={done} max={total} showCount />
+    <main className="lesson-screen max-w-lesson @container mx-auto flex min-h-dvh w-full flex-col">
+      <div className="lesson-bar bg-paper pr-gutter flex items-center gap-3 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-1 pl-[calc(var(--spacing-gutter)-0.75rem)]">
+        {/* Sai sem deixar a lição no histórico: «Voltar» abria uma tentativa nova. */}
+        <IconLink to="/" replace icon="close" aria-label={i18n._('lesson.close')} />
+        <ProgressThread
+          label={i18n._('progress.lesson')}
+          value={done}
+          max={total}
+          showCount={!isRepeat}
+          {...(isRepeat && { valueLabel: i18n._('lesson.repeat') })}
+        />
       </div>
       <p role="status" className="px-gutter text-note text-ink-soft">
         {!isFinishedElsewhere && notice && notices[notice]}
@@ -213,13 +235,26 @@ function LessonRun({ plan, unit }: { plan: SessionPlan; unit: Unit }) {
       {isFinishedElsewhere ? (
         <div className="px-gutter my-auto flex flex-col gap-4 py-8">
           <h1 className="text-heading font-strong">{i18n._('lesson.finishedElsewhere')}</h1>
-          <ButtonLink to="/">{i18n._('notFound.back')}</ButtonLink>
+          <ButtonLink to="/" replace>
+            {i18n._('notFound.back')}
+          </ButtonLink>
         </div>
+      ) : isIntro ? (
+        <TestIntro
+          plan={plan}
+          unit={unit}
+          onStart={() => {
+            setHasBegun(true);
+            // O tempo conta a partir daqui.
+            setPosition({
+              session: startSession(plan, startOptions(store, plan)),
+              grade: null,
+              notice: null,
+            });
+          }}
+        />
       ) : (
-        <StepContext
-          key={stepKey}
-          value={{ ...controls, isRepeat: current?.type === 'exercise' && current.attempt > 1 }}
-        >
+        <StepContext key={stepKey} value={{ ...controls, isRepeat }}>
           {current?.type === 'content' && <ContentStep step={current.step} unit={unit} />}
           {current?.type === 'exercise' && <ExerciseStep step={current} />}
           {!current && (

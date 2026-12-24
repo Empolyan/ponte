@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
@@ -38,7 +38,7 @@ describe('escolha', () => {
     expect(screen.getByRole('radio', { name: 'Adeus! errada' })).toBeChecked();
     // Volta no fim da lição.
     await press('Continuar');
-    expect(screen.getByText('Outra vez')).toBeVisible();
+    expect(screen.getByText('A rever o que falhou')).toBeVisible();
     await choose('Olá!');
     await press('Verificar');
     expect(verdict('Certo.')).toBeVisible();
@@ -139,7 +139,7 @@ describe('banco de palavras', () => {
     await userEvent.keyboard(' ');
     await press('Verificar');
     expect(verdict('Ainda não.')).toBeVisible();
-    expect(screen.getByText('am un frate')).toBeVisible();
+    expect(screen.getByText('Am un frate.')).toBeVisible();
   });
 });
 
@@ -211,8 +211,10 @@ describe('pares', () => {
 describe('ouvir', () => {
   it('ditado: o texto só aparece depois da resposta', async () => {
     const { container } = await renderLesson(testUnit('dictation'));
+    // Antes da resposta, só no endereço de «Reportar erro».
+    expect(report().texto).toContain('Bună seara');
     expect(heading('Escreve o que ouves.')).toBeInTheDocument();
-    expect(container.innerHTML).not.toMatch(/seara|Boa noite/);
+    expect(container.textContent).not.toMatch(/seara|Boa noite/);
     await press('Ouvir');
     expect(synth.spoken).toMatchObject([{ text: 'Bună seara, Ana!', lang: 'ro-RO' }]);
     await type('A tua resposta', 'buna seara ana{Enter}');
@@ -223,7 +225,7 @@ describe('ouvir', () => {
 
   it('compreensão: lê as falas todas e mostra a transcrição no fim', async () => {
     const { container } = await renderLesson(testUnit('listening'));
-    expect(container.innerHTML).not.toMatch(/pare bine/);
+    expect(container.textContent).not.toMatch(/pare bine/);
     await press('Ouvir');
     await waitFor(() => {
       expect(synth.spoken.map(({ text }) => text)).toEqual(['Mă numesc Mihai.', 'Îmi pare bine!']);
@@ -245,6 +247,7 @@ describe('ouvir', () => {
       await screen.findByText('Este exercício precisa de som', {}, { timeout: 4000 }),
     ).toBeVisible();
     expect(screen.queryByRole('textbox')).toBeNull();
+    expect(report().item).toBe('t-u01.ex.dictation');
     await press('Saltar todos os que precisam de som nesta lição');
     await choose('un');
     await press('Verificar');
@@ -305,14 +308,45 @@ describe('falar', () => {
     await press('Tentar outra vez');
     await screen.findByText('bine');
     await press('Verificar');
-    expect(verdict('Ainda não.')).toBeVisible();
+    // Não perceber não é errar.
+    expect(verdict('Não se percebeu bem.')).toBeVisible();
+    expect(screen.getByText('A frase é:').nextElementSibling).toHaveTextContent('Bună ziua!');
+    answer = { heard: ['bună ziua'] };
+    await press('Tentar outra vez');
+    await press('Falar');
+    await screen.findByText('bună ziua');
+    await press('Verificar');
+    expect(verdict('Certo.')).toBeVisible();
     await press('Continuar');
     await choose('un');
     await press('Verificar');
     await press('Continuar');
-    // Volta no fim, e aí a pessoa salta.
-    await press('Saltar este exercício');
+    expect(screen.getByText('1 de 1 certa à primeira')).toBeVisible();
     expect(heading('Lição terminada')).toBeInTheDocument();
+  });
+
+  it('«Não quero falar» salta, guarda a escolha e aparece no resumo', async () => {
+    installRecognition(() => ({ heard: [] }));
+    const { storage } = await renderLesson(testUnit('speaking', 'chooseForm'));
+    expect(report().item).toBe('t-u01.ex.speaking');
+    await press('Não quero falar');
+    expect(await storage.read('preferences')).toMatchObject({ speaking: 'off' });
+    await choose('un');
+    await press('Verificar');
+    await press('Continuar');
+    expect(screen.getByText('Saltaste 1 exercício de falar.')).toBeVisible();
+  });
+
+  it('retirar o acordo noutro separador vale logo', async () => {
+    const starts = installRecognition(() => ({ heard: ['bună ziua'] }));
+    const storage = createMemoryStorage({ preferences: { speaking: 'on' } });
+    await renderLesson(testUnit('speaking', 'chooseForm'), { storage });
+    expect(screen.getByRole('button', { name: 'Falar' })).toBeVisible();
+    await act(() => storage.write('preferences', { speaking: 'ask' }));
+    await screen.findByRole('button', { name: 'Aceito e quero falar' });
+    await act(() => storage.write('preferences', { speaking: 'off' }));
+    expect(await screen.findByRole('heading', { name: 'Escolhe a forma certa.' })).toBeVisible();
+    expect(starts).not.toHaveBeenCalled();
   });
 
   it('com «Saltar» nas definições, nunca aparece', async () => {
@@ -323,8 +357,10 @@ describe('falar', () => {
   });
 });
 
-it('cada exercício tem o id e o texto em «Reportar erro», sem a resposta', async () => {
+it('cada exercício tem o id e o texto em «Reportar erro», sem marcas nem a resposta', async () => {
   await renderLesson(testUnit('toTarget'));
+  expect(report()).toMatchObject({ item: samples.toTarget.id });
+  expect(report().texto).toContain('Porque frate é assim.');
   await type('A tua resposta', 'xyz segredo{Enter}');
   expect(report()).toMatchObject({ item: samples.toTarget.id });
   expect(JSON.stringify(report())).not.toContain('segredo');

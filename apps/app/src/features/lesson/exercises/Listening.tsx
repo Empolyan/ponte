@@ -16,7 +16,7 @@ export function Listening({ exercise }: { exercise: ExerciseOf<'listening'> }) {
   const isComplete = questions.every(({ id }) => choices[id]);
   const instruction = i18n._('exercise.listening');
   return (
-    <SoundGate instruction={instruction}>
+    <SoundGate exercise={exercise} instruction={instruction}>
       <ExerciseFrame
         exercise={exercise}
         instruction={instruction}
