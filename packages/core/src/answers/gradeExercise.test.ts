@@ -107,6 +107,7 @@ describe('banco de palavras', () => {
       ['Mama', 'este', 'acasă', '?'],
       ['este', 'acasă', 'Mama', '?'],
     ],
+    sentence: 'Mama este acasă?',
   });
   const order = (...pieces: string[]) => grade(exercise, { type: 'wordBank', pieces });
 

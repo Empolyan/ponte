@@ -69,6 +69,8 @@ const wordBank = z
     /** Peças disponíveis, incluindo as que sobram. */
     bank: z.array(textSchema).min(2),
     answers: z.array(z.array(textSchema).min(2)).min(1, 'falta pelo menos uma resposta correta'),
+    /** A primeira resposta escrita como deve ser, com maiúsculas e pontuação: é a que se mostra. */
+    sentence: textSchema,
   })
   .refine(({ bank, answers }) => answers.every((answer) => canBuild(answer, bank)), {
     path: ['answers'],

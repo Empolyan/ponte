@@ -38,7 +38,8 @@
     "prompt": "Olá! Chamo-me Rita.",
     "bank": ["numesc", "Ana", "bună", "mă", "Rita"],
     "answers": [["bună", "mă", "numesc", "Rita"]],
-    "explanation": "Em romeno, [[mă]] vem antes do verbo: [[mă numesc]], à letra «me chamo»."
+    "explanation": "Em romeno, [[mă]] vem antes do verbo: [[mă numesc]], à letra «me chamo».",
+    "sentence": "Bună! Mă numesc Rita."
   },
   {
     "id": "a1-u01.ex.003",
@@ -548,8 +549,8 @@
       "vocab": ["a1-u01.v.cu-placere", "a1-u01.v.multumesc"],
       "grammar": ["a1-u01.g.ce-ci"]
     },
-    "template": "— Mulțumesc! — Cu {1}!",
-    "translation": "— Obrigada! — De nada!",
+    "template": "— Mulțumesc!\n— Cu {1}!",
+    "translation": "— Obrigada!\n— De nada!",
     "blanks": [
       {
         "answers": ["plăcere", "drag"]
@@ -713,7 +714,8 @@
       ["tu", "cum", "te", "numești"],
       ["cum", "te", "numești", "tu"]
     ],
-    "explanation": "Com [[tu]], usa [[te numești]]. [[Mă numesc]] é para falares de ti."
+    "explanation": "«E tu» traduz-se com [[tu]]: sem ele, perguntas só «como te chamas?». Com [[tu]], usa [[te numești]].",
+    "sentence": "Tu cum te numești?"
   },
   {
     "id": "a1-u01.ex.026",
@@ -1204,7 +1206,8 @@
       ["bine", "mulțumesc"],
       ["mulțumesc", "bine"]
     ],
-    "explanation": "«Estou» é [[sunt]]. À pergunta [[ce mai faci?]], o mais comum é responder só [[bine, mulțumesc]]."
+    "explanation": "«Estou» é [[sunt]]. À pergunta [[ce mai faci?]], o mais comum é responder só [[bine, mulțumesc]].",
+    "sentence": "Sunt bine, mulțumesc."
   },
   {
     "id": "a1-u01.ex.042",
@@ -1321,7 +1324,8 @@
       ["bună", "ce", "mai", "faci", "Ana"],
       ["Ana", "bună", "ce", "mai", "faci"]
     ],
-    "explanation": "«Como estás?» diz-se [[ce mai faci?]], sempre por esta ordem."
+    "explanation": "«Como estás?» diz-se [[ce mai faci?]], sempre por esta ordem.",
+    "sentence": "Bună, Ana! Ce mai faci?"
   },
   {
     "id": "a1-u01.ex.047",
@@ -1364,8 +1368,8 @@
       "vocab": ["a1-u01.v.a-fi", "a1-u01.v.eu", "a1-u01.v.tu", "a1-u01.v.scuze"],
       "grammar": ["a1-u01.g.a-fi"]
     },
-    "template": "— Scuze, tu {1} Mihai? — Nu, eu {2} Vlad.",
-    "translation": "— Desculpa, tu és o Mihai? — Não, eu sou o Vlad.",
+    "template": "— Scuze, tu {1} Mihai?\n— Nu, eu {2} Vlad.",
+    "translation": "— Desculpa, tu és o Mihai?\n— Não, eu sou o Vlad.",
     "blanks": [
       {
         "answers": ["ești"]
@@ -1499,7 +1503,8 @@
       ["îmi", "pare", "rău", "Ana"],
       ["Ana", "îmi", "pare", "rău"]
     ],
-    "explanation": "[[Rău]] é «mal». Com [[bine]], dizias «prazer, Ana»."
+    "explanation": "[[Rău]] é «mal». Com [[bine]], dizias «prazer, Ana».",
+    "sentence": "Îmi pare rău, Ana."
   },
   {
     "id": "a1-u01.ex.053",
@@ -1706,8 +1711,8 @@
       "vocab": ["a1-u01.v.a-fi", "a1-u01.v.bine", "a1-u01.v.da"],
       "grammar": ["a1-u01.g.a-fi"]
     },
-    "template": "— Elena {1} bine? — Da, {2} bine.",
-    "translation": "— A Elena está bem? — Sim, está bem.",
+    "template": "— Elena {1} bine?\n— Da, {2} bine.",
+    "translation": "— A Elena está bem?\n— Sim, está bem.",
     "blanks": [
       {
         "answers": ["este", "e"]
@@ -1731,7 +1736,8 @@
       ["cum", "vă", "numiți", "vă", "rog"],
       ["vă", "rog", "cum", "vă", "numiți"]
     ],
-    "explanation": "Com um senhor usas a cortesia nos dois sítios: [[vă numiți]] e [[vă rog]]."
+    "explanation": "Com um senhor usas a cortesia nos dois sítios: [[vă numiți]] e [[vă rog]].",
+    "sentence": "Cum vă numiți, vă rog?"
   },
   {
     "id": "a1-u01.ex.062",

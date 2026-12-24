@@ -156,9 +156,11 @@ export function answerStep(
   const grade = gradeExercise(current.exercise, response, plan.languages);
   if (current.isAnswered) return { session, grade };
 
-  const logged = log(session, current.step.id, grade.result, now, grade);
-  const isRepeated =
-    grade.result === 'wrong' && plan.kind !== 'test' && current.attempt < MAX_ATTEMPTS;
+  // O reconhecimento de voz falha muito, sobretudo com nomes: não perceber não conta como erro.
+  const outcome =
+    current.exercise.type === 'speaking' && grade.result === 'wrong' ? 'seen' : grade.result;
+  const logged = log(session, current.step.id, outcome, now, grade);
+  const isRepeated = outcome === 'wrong' && plan.kind !== 'test' && current.attempt < MAX_ATTEMPTS;
   return {
     session: isRepeated ? { ...logged, queue: [...logged.queue, current.step.id] } : logged,
     grade,

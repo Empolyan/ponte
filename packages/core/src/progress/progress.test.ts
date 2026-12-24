@@ -96,6 +96,7 @@ describe('recordSession', () => {
       'correct',
       'wrong',
     ]);
+    expect(progress.exercises).toEqual({ total: 2, right: 1 });
     // Uma sessão mais antiga do que a última já não conta.
     expect(record(progress, 'l.3', [option('un')])).toBe(progress);
   });

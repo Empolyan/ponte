@@ -66,6 +66,7 @@ export const samples = {
     prompt: 'Tenho um irmão.',
     bank: ['frate', 'am', 'o', 'un'],
     answers: [['am', 'un', 'frate']],
+    sentence: 'Am un frate.',
   },
   fillBlanks: {
     id: 't-u01.ex.fill',

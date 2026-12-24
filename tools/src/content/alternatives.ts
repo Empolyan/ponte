@@ -98,6 +98,15 @@ export function checkWordBank(
     spellings.set(key, piece);
   });
 
+  const [main = []] = exercise.answers;
+  if (normalise(exercise.sentence, locale) !== normalise(main.join(' '), locale)) {
+    report(
+      file,
+      `${exercise.id}: sentence é "${exercise.sentence}", mas tem de ter as palavras da ` +
+        `primeira resposta: "${main.join(' ')}"`,
+    );
+  }
+
   const listed = new Set(exercise.answers.map((answer) => normalise(answer.join(' '), locale)));
   for (const target of known.get(normalise(exercise.prompt, locale)) ?? []) {
     const phrase = normalise(target, locale);

@@ -122,6 +122,7 @@ const wordBank = (bank: string[], answers: string[][], prompt = 'Uma casa.'): Ex
   prompt,
   bank,
   answers,
+  sentence: 'O casă.',
 });
 function addStep(unit: Unit, step: Unit['review']['steps'][number]) {
   unit.lessons[1]?.steps.push(step);
@@ -356,6 +357,34 @@ describe.each<[string, RegExp, Change, Change]>([
     (u) => {
       firstWord(u).examples = [{ target: 'O casă.', source: 'Uma casa.' }];
       setExercise(u, wordBank(['o', 'casă', 'case'], [['o', 'casă']]));
+    },
+  ],
+  [
+    'frase do banco de palavras diferente da primeira resposta',
+    /ex-1: sentence é "O casă\.", mas tem de ter as palavras da primeira resposta: "casă o"/,
+    (u) => {
+      setExercise(
+        u,
+        wordBank(
+          ['o', 'casă'],
+          [
+            ['casă', 'o'],
+            ['o', 'casă'],
+          ],
+        ),
+      );
+    },
+    (u) => {
+      setExercise(
+        u,
+        wordBank(
+          ['o', 'casă'],
+          [
+            ['o', 'casă'],
+            ['casă', 'o'],
+          ],
+        ),
+      );
     },
   ],
   [

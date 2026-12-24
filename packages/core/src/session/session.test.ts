@@ -278,3 +278,27 @@ describe('tempo de estudo', () => {
     expect(summarizeSession(session, p).seconds).toBe(180);
   });
 });
+
+it('falar sem ser percebido não conta como erro, não volta e fica fora do resumo', () => {
+  const p = plan('l.1', {
+    ...unit,
+    exercises: unit.exercises.map((exercise) =>
+      exercise.type === 'dictation' ? { ...exercise, type: 'speaking' as const } : exercise,
+    ),
+  });
+  let session = startSession(p, { now: T0, seed: 1 });
+  while (stepId(session, p) !== 's.e.dict') {
+    const isExercise = currentStep(session, p)?.type === 'exercise';
+    session = isExercise ? reply(session, p, right) : continueSession(session, p, T0);
+  }
+  const before = summarizeSession(session, p);
+  const { grade, session: next } = answerStep(
+    session,
+    p,
+    { type: 'speaking', transcripts: ['outra coisa'] },
+    T0,
+  );
+  expect(grade.result).toBe('wrong');
+  expect(next.queue).toEqual(session.queue);
+  expect(summarizeSession(next, p)).toEqual(before);
+});

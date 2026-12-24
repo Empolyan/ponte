@@ -32,6 +32,8 @@ export const progressSchema = z.strictObject({
   courseId: idSchema,
   /** Lições, revisões e testes, pelo id. */
   lessons: z.record(idSchema, lessonProgressSchema),
+  /** Exercícios respondidos e acertados à primeira, em todas as sessões. «Quase» conta como certo. */
+  exercises: z.strictObject({ total: z.int().nonnegative(), right: z.int().nonnegative() }),
   /** Segundos de estudo por dia local. */
   seconds: z.record(z.iso.date(), z.int().nonnegative()),
   /** Respostas por item treinado, da mais antiga para a mais recente. 1 errado, 2 quase, 3 certo. */
@@ -49,6 +51,7 @@ export const emptyProgress = (courseId: string): Progress => ({
   version: PROGRESS_VERSION,
   courseId,
   lessons: {},
+  exercises: { total: 0, right: 0 },
   seconds: {},
   answers: {},
 });
@@ -101,11 +104,16 @@ export function recordSession(
     seconds[day] = (seconds[day] ?? 0) + entry.seconds;
   }
 
+  const exercises = { ...progress.exercises };
   const answers = { ...progress.answers };
   const first = new Set(firstAttempts(session));
   for (const entry of fresh) {
     // Uma repetição vem logo a seguir à correção: não diz nada sobre a memória.
     if (!first.has(entry)) continue;
+    if (entry.outcome !== 'seen' && entry.outcome !== 'skipped') {
+      exercises.total++;
+      if (entry.outcome !== 'wrong') exercises.right++;
+    }
     for (const [id, result] of trainedItems(entry, plan)) {
       answers[id] = [...(answers[id] ?? []), [Math.floor(entry.at / 1000), CODES[result]]];
     }
@@ -127,7 +135,13 @@ export function recordSession(
     if (score !== null) lesson.bestScore = Math.max(lesson.bestScore ?? 0, score);
     if (isPassed !== false) lesson.doneAt ??= Math.floor(session.clock / 1000);
   }
-  return { ...progress, lessons: { ...progress.lessons, [plan.id]: lesson }, seconds, answers };
+  return {
+    ...progress,
+    lessons: { ...progress.lessons, [plan.id]: lesson },
+    exercises,
+    seconds,
+    answers,
+  };
 }
 
 /** Itens treinados num passo, com o resultado de cada um. */

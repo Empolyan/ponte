@@ -118,11 +118,13 @@ export function gradeExercise(
     }
     case 'wordBank': {
       const { pieces } = responseTo(exercise.type, response);
-      const field = inTarget(joinPieces(pieces), exercise.answers.map(joinPieces));
-      // As peças já vêm escritas: uma sem o sinal certo é uma escolha errada.
-      return overall([
-        field.result === 'almost' ? { ...field, result: 'wrong', words: [] } : field,
+      const field = inTarget(joinPieces(pieces), [
+        exercise.sentence,
+        ...exercise.answers.slice(1).map(joinPieces),
       ]);
+      if (field.result === 'correct') return overall([field]);
+      // As peças já vêm escritas: uma sem o sinal certo é uma escolha errada.
+      return overall([{ ...field, result: 'wrong', answer: exercise.sentence, words: [] }]);
     }
     case 'fillBlanks': {
       const { texts } = responseTo(exercise.type, response);
@@ -229,7 +231,7 @@ export function recapExercise(exercise: SupportedExercise): RecapLine[] {
         : both(exercise.prompt, answer);
     }
     case 'wordBank':
-      return both(joinPieces(exercise.answers[0] ?? []), exercise.prompt);
+      return both(exercise.sentence, exercise.prompt);
     case 'fillBlanks':
       return both(fillTemplate(exercise.template, first(exercise.blanks)), exercise.translation);
     case 'inflection':

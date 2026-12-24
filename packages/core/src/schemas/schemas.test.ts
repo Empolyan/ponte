@@ -58,6 +58,7 @@ describe('exercícios', () => {
       prompt: 'frase',
       bank: ['a', 'b', 'c'],
       answers,
+      sentence: 'B a.',
     });
     expect(exerciseSchema.safeParse(exercise([['b', 'a']])).success).toBe(true);
     expect(exerciseSchema.safeParse(exercise([['a', 'a']])).success).toBe(false);

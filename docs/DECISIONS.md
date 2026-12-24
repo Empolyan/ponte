@@ -34,7 +34,7 @@
 
 ## ADR-009 — Dados de exemplo na Fase 2
 
-2026-12-23. Os ecrãs precisam de dados antes de haver unidades e progresso. **Decisão:** `packages/content/demo/`, com ids `demo.*` e esquema próprio, e um aviso na app. Sai quando a unidade 1 e o progresso verdadeiro existirem.
+2026-12-23. Os ecrãs precisam de dados antes de haver unidades e progresso. **Decisão:** `packages/content/demo/`, com ids `demo.*` e esquema próprio, e um aviso na app. Desde a Fase 3, só servem o ecrã `/design`.
 
 ## ADR-010 — Tema copiado para o `localStorage`
 
@@ -54,7 +54,11 @@
 
 - «Quase certo» é só para sinais em falta (e hífen trocado por espaço em romeno). Uma gralha é erro, porque em romeno uma letra muda a forma da palavra. «Quase» conta como acerto na nota.
 - Um exercício errado volta no fim da lição, até 3 vezes ao todo. No teste não se repete.
-- Ouvir e falar podem saltar-se: não conta como erro nem como treino.
+- Ouvir e falar podem saltar-se: não conta como erro nem como treino. Falar sem ser percebido também não conta como erro, porque o reconhecimento de voz falha muito.
 - Só a primeira resposta de cada sessão entra no registo que o FSRS vai usar.
 - A lição seguinte abre quando se chega ao fim da anterior. Chumbar no teste não tranca a unidade seguinte.
 - Até 7 dias de pausa não apagam a sequência de dias.
+
+## ADR-014 — Separadores e microfone
+
+2026-12-24. **Decisão:** cada gravação lê, junta e escreve numa só transação, por isso dois separadores somam-se; na mesma lição, o mais atrasado segue o mais avançado. O reconhecimento de voz só começa com o acordo da pessoa, porque muitos browsers enviam o som para um servidor do fabricante. No APK, os exercícios de falar saltam-se.
