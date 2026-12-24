@@ -560,7 +560,7 @@ msgstr "Chegaste ao fim da unidade {number}. A próxima está em preparação. A
 
 #. js-lingui-explicit-id
 msgid "import.body"
-msgstr "Junta-se ao que já tens neste dispositivo. Nada se perde."
+msgstr "Junta-se ao que já tens neste dispositivo: as lições e as respostas dos dois ficam guardadas."
 
 #. js-lingui-explicit-id
 msgid "import.cancel"

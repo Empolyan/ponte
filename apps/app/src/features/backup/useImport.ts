@@ -1,4 +1,4 @@
-import { summarizeProgress, type BackupSummary, type Progress } from '@ponte/core';
+import { dayOf, summarizeProgress, type BackupSummary, type Progress } from '@ponte/core';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { activeCourse, openUnitRefs, unitQuery, useCourse } from '../course/content.ts';
@@ -8,7 +8,8 @@ import {
   type Preferences,
 } from '../preferences/preferences.ts';
 import { useProgressStore } from '../progress/progress.ts';
-import type { SaveProblem } from '../progress/progressStore.ts';
+import { localTimeZone, type SaveProblem } from '../progress/progressStore.ts';
+import { useBackupLog } from './backupLog.ts';
 import { readFile, type FileProblem } from './readFile.ts';
 
 /** Uma cópia já lida, à espera que a pessoa confirme. */
@@ -44,6 +45,7 @@ export function useImport() {
   const client = useQueryClient();
   const { refs } = useCourse();
   const { preferences, update } = usePreferences();
+  const { update: updateLog } = useBackupLog();
   const [state, setState] = useState<ImportState>({ step: 'idle' });
 
   /** O resumo só está certo com todas as unidades em que há progresso. */
@@ -79,6 +81,8 @@ export function useImport() {
       return;
     }
     if (withPreferences) update(backup.preferences);
+    // Quem acabou de usar uma cópia não precisa que lhe lembrem já de a fazer.
+    updateLog({ remindedOn: dayOf(Date.now(), localTimeZone()), isDismissed: true });
     const summary = await summarize(store.getState().progress);
     setState({ step: 'joined', hasNews: result.hasNews, summary });
   };
