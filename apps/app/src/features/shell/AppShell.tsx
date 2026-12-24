@@ -13,7 +13,8 @@ import { useProgress, useToday } from '../progress/progress.ts';
 export function AppShell({ children }: { children: ReactNode }) {
   const { i18n } = useLingui();
   return (
-    <div className="@container flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
+    // Com letra muito grande, uma palavra comprida parte-se em vez de sair do ecrã.
+    <div className="@container flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] wrap-break-word">
       <a
         href="#main"
         className="bg-ink text-paper rounded-control sr-only focus:not-sr-only focus:p-3"

@@ -468,19 +468,23 @@ msgstr "Maiúsculas"
 
 #. js-lingui-explicit-id
 msgid "lesson.changed"
-msgstr "Esta lição foi corrigida desde a última vez, por isso recomeça do princípio. O que já fizeste continua guardado."
+msgstr "{kind, select, review {Esta revisão foi corrigida} test {Este teste foi corrigido} other {Esta lição foi corrigida}} desde a última vez, por isso recomeça do princípio. O que já fizeste continua guardado."
 
 #. js-lingui-explicit-id
 msgid "lesson.close"
-msgstr "Fechar a lição"
+msgstr "{kind, select, review {Fechar a revisão} test {Fechar o teste} other {Fechar a lição}}"
+
+#. js-lingui-explicit-id
+msgid "lesson.elsewhere"
+msgstr "{kind, select, review {Esta revisão ficou} test {Este teste ficou} other {Esta lição ficou}} a meio noutro dispositivo. Aqui recomeça do princípio, e o que já fizeste continua guardado."
 
 #. js-lingui-explicit-id
 msgid "lesson.finishedElsewhere"
-msgstr "Acabaste esta lição noutro separador."
+msgstr "Acabaste {kind, select, review {esta revisão} test {este teste} other {esta lição}} noutro separador."
 
 #. js-lingui-explicit-id
 msgid "lesson.leave.body"
-msgstr "As respostas desta lição perdem-se."
+msgstr "As respostas {kind, select, review {desta revisão} test {deste teste} other {desta lição}} perdem-se."
 
 #. js-lingui-explicit-id
 msgid "lesson.leave.confirm"
@@ -488,15 +492,15 @@ msgstr "Sair"
 
 #. js-lingui-explicit-id
 msgid "lesson.leave.stay"
-msgstr "Continuar a lição"
+msgstr "Continuar {kind, select, review {a revisão} test {o teste} other {a lição}}"
 
 #. js-lingui-explicit-id
 msgid "lesson.leave.title"
-msgstr "Sair da lição?"
+msgstr "Sair {kind, select, review {da revisão} test {do teste} other {da lição}}?"
 
 #. js-lingui-explicit-id
 msgid "lesson.moved"
-msgstr "Avançaste nesta lição noutro separador. Continuas a partir daí."
+msgstr "Avançaste {kind, select, review {nesta revisão} test {neste teste} other {nesta lição}} noutro separador. Continuas a partir daí."
 
 #. js-lingui-explicit-id
 msgid "lesson.repeat"
@@ -728,7 +732,7 @@ msgstr "{hours, plural, =0 {} other {# h }}{minutes} min"
 
 #. js-lingui-explicit-id
 msgid "progress.empty"
-msgstr "Quando começares a estudar, vês aqui o tempo, as lições feitas e as palavras treinadas."
+msgstr "Quando começares a estudar, vês aqui o tempo, as lições feitas e as palavras aprendidas."
 
 #. js-lingui-explicit-id
 msgid "progress.goalLine"
@@ -736,7 +740,7 @@ msgstr "A linha tracejada é o teu objetivo: {goal} min por dia."
 
 #. js-lingui-explicit-id
 msgid "progress.lesson"
-msgstr "Progresso da lição"
+msgstr "Progresso {kind, select, review {da revisão} test {do teste} other {da lição}}"
 
 #. js-lingui-explicit-id
 msgid "progress.lessons"
@@ -908,7 +912,7 @@ msgstr "Saltar este exercício"
 
 #. js-lingui-explicit-id
 msgid "sound.skipAll"
-msgstr "Saltar todos os que precisam de som nesta lição"
+msgstr "Saltar todos os que precisam de som"
 
 #. js-lingui-explicit-id
 msgid "speaking.again"

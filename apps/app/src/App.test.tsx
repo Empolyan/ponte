@@ -152,7 +152,7 @@ describe('navegação', () => {
       const done = progressWith(['l1', 'l2', 'l3', 'l4']);
       const { router } = await renderApp(origin, storageWith(done));
       await userEvent.click(await screen.findByRole('link', { name: /^(Começar|Continuar)$/ }));
-      await userEvent.click(await screen.findByRole('link', { name: 'Fechar a lição' }));
+      await userEvent.click(await screen.findByRole('link', { name: 'Fechar a revisão' }));
       await screen.findByRole('navigation', { name: 'Navegação principal' });
       expect(router.state.location.pathname).toBe('/');
       // No APK, o Início fecha a app em vez de voltar à lição.

@@ -248,7 +248,7 @@ describe('ouvir', () => {
     ).toBeVisible();
     expect(screen.queryByRole('textbox')).toBeNull();
     expect(report().item).toBe('t-u01.ex.dictation');
-    await press('Saltar todos os que precisam de som nesta lição');
+    await press('Saltar todos os que precisam de som');
     await choose('un');
     await press('Verificar');
     await press('Continuar');

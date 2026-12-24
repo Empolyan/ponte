@@ -19,7 +19,8 @@ import { usePathLabels } from '../course/usePathLabels.ts';
 interface LessonSummaryProps {
   session: Session;
   plan: SessionPlan;
-  unit: Unit;
+  /** `null` se a sessão juntar várias unidades. */
+  unit: Unit | null;
   isSaved: boolean;
   onRestart: () => void;
 }
@@ -61,7 +62,7 @@ export function LessonSummary({ session, plan, unit, isSaved, onRestart }: Lesso
   return (
     <div className="px-gutter flex flex-1 flex-col pt-8 pb-[max(var(--spacing-gutter),env(safe-area-inset-bottom))] sm:flex-none sm:pt-14">
       <h1 className="text-title font-strong">{titles[plan.kind]}</h1>
-      <TargetText as="p" size="word" text={unit.title} />
+      {unit && <TargetText as="p" size="word" text={unit.title} />}
       {total > 0 ? (
         <p className="text-title mt-2">
           {i18n._('summary.score', { right: correct + almost, total })}
