@@ -1,8 +1,9 @@
 import { useLingui } from '@lingui/react';
-import type { Side } from '@ponte/core';
+import { plainText, type Side } from '@ponte/core';
 import type { ReactNode } from 'react';
 import { Label, RadioButton, RadioField, RadioGroup } from 'react-aria-components';
 import { useCourseLanguage } from './courseLanguage.ts';
+import { textWidth } from './fitText.ts';
 import { Icon } from './Icon.tsx';
 import { TargetText } from './TargetText.tsx';
 
@@ -24,6 +25,10 @@ interface ChoiceGroupProps {
   correctIds?: readonly string[];
 }
 
+/** Em rem. A coluna máxima deixa caber duas num telemóvel de 360 px. */
+const OPTION_PADDING = 4.25;
+const MAX_COLUMN = 9.75;
+
 const states = {
   idle: 'border-outline data-hovered:border-ink data-selected:border-ink data-selected:ring-ink data-selected:ring-2',
   muted: 'border-rule',
@@ -42,8 +47,10 @@ export function ChoiceGroup({
 }: ChoiceGroupProps) {
   const { i18n } = useLingui();
   const { source } = useCourseLanguage();
-  // Respostas curtas ficam lado a lado; frases ficam uma por linha.
-  const isShort = options.every(({ text }) => text.length <= 12);
+  // Duas ou quatro respostas curtas ficam lado a lado, sem buracos; as outras, uma por linha.
+  const widest = Math.max(...options.map(({ text }) => textWidth(plainText(text))));
+  const column = widest * (side === 'target' ? 2.75 : 1.75) + OPTION_PADDING;
+  const isShort = (options.length === 2 || options.length === 4) && column <= MAX_COLUMN;
 
   const stateOf = (id: string): keyof typeof states => {
     if (!correctIds) return 'idle';
@@ -60,7 +67,12 @@ export function ChoiceGroup({
     >
       <Label className={isLabelHidden ? 'sr-only' : 'font-strong'}>{label}</Label>
       <div
-        className={`grid gap-3 ${isShort ? 'grid-cols-[repeat(auto-fit,minmax(min(100%,7.5rem),1fr))]' : ''}`}
+        className="grid gap-3"
+        style={
+          isShort
+            ? { gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${column}rem), 1fr))` }
+            : { gridTemplateColumns: 'minmax(0, 1fr)' }
+        }
       >
         {options.map(({ id, text }) => {
           const state = stateOf(id);
@@ -68,7 +80,9 @@ export function ChoiceGroup({
             <RadioField key={id} value={id} className="grid">
               <RadioButton
                 className={`rounded-control relative flex items-center border-2 ring-inset transition-colors data-focus-visible:outline-2 data-focus-visible:outline-offset-3 ${
-                  isShort ? 'min-h-20 justify-center px-10 py-2' : 'min-h-14 py-3 pr-12 pl-4'
+                  isShort
+                    ? 'min-h-20 justify-center px-[min(2rem,10cqi)] py-2'
+                    : 'min-h-14 py-3 pr-[min(3rem,40px,14cqi)] pl-[min(1rem,5cqi)]'
                 } ${correctIds ? '' : 'cursor-pointer'} ${states[state]}`}
               >
                 {side === 'target' ? (

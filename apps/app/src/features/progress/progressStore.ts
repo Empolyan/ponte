@@ -2,6 +2,7 @@ import {
   emptyProgress,
   readProgress,
   recordSession,
+  resumeSession,
   type Progress,
   type Session,
   type SessionPlan,
@@ -79,10 +80,15 @@ export function createProgressStore(storage: StorageAdapter, courseId: string) {
     return read.status === 'empty' ? emptyProgress(courseId) : read.status;
   }
 
-  const isAhead = (progress: Progress, { session, plan, known }: Entry) => {
+  /** Outro separador já ia mais à frente nesta lição? `stored` é a sessão que lá está guardada. */
+  const isAhead = (progress: Progress, stored: unknown, { session, plan, known }: Entry) => {
     const recorded = progress.lessons[plan.id]?.recorded;
     if (!recorded) return false;
-    if (recorded.startedAt !== session.startedAt) return recorded.startedAt > session.startedAt;
+    if (recorded.startedAt !== session.startedAt) {
+      if (recorded.startedAt > session.startedAt) return true;
+      // Abriu a lição de novo aqui, mas entretanto ela avançou no outro e ainda dá para retomar.
+      return known === 0 && resumeSession(stored, plan, { now: 0, seed: 0 }).isResumed;
+    }
     return recorded.entries > known;
   };
 
@@ -114,7 +120,7 @@ export function createProgressStore(storage: StorageAdapter, courseId: string) {
         const written: Record<string, unknown> = {};
         for (const entry of batch) {
           const key = sessionKey(entry.plan.id);
-          if (isAhead(next, entry)) {
+          if (isAhead(next, values[key], entry)) {
             moved.add(entry.plan.id);
             sessions.set(entry.plan.id, values[key]);
             continue;
@@ -199,9 +205,10 @@ export function createProgressStore(storage: StorageAdapter, courseId: string) {
     hasMoved: async (session: Session, plan: SessionPlan): Promise<boolean> => {
       await refresh();
       if (pending.length > 0 || state.problem) return false;
-      if (!isAhead(saved, { session, plan, known: session.log.length })) return false;
       try {
-        sessions.set(plan.id, await storage.read(sessionKey(plan.id)));
+        const stored = await storage.read(sessionKey(plan.id));
+        if (!isAhead(saved, stored, { session, plan, known: session.log.length })) return false;
+        sessions.set(plan.id, stored);
         return true;
       } catch {
         return false;

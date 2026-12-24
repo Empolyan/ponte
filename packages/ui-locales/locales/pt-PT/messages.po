@@ -991,6 +991,10 @@ msgid "summary.restart"
 msgstr "Repetir a lição"
 
 #. js-lingui-explicit-id
+msgid "summary.restartReview"
+msgstr "Repetir a revisão"
+
+#. js-lingui-explicit-id
 msgid "summary.restartTest"
 msgstr "Repetir o teste"
 

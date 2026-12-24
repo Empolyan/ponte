@@ -19,6 +19,9 @@ function getClass(): RecogniserClass | undefined {
   return (scope.SpeechRecognition ?? scope.webkitSpeechRecognition) as RecogniserClass | undefined;
 }
 
+/** Há browsers que ficam à espera sem dizer nada. */
+const MAX_LISTENING = 15_000;
+
 /** O browser só diz que não sabe a língua depois de tentar. */
 let isLanguageMissing = false;
 
@@ -57,7 +60,12 @@ export function recognise(locale: string): {
   recogniser.lang = locale;
   recogniser.maxAlternatives = 5;
   let isStopped = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
   const result = new Promise<RecognitionResult>((resolve) => {
+    timer = setTimeout(() => {
+      resolve({ problem: 'failed' });
+      recogniser.abort();
+    }, MAX_LISTENING);
     recogniser.onresult = ({ results }) => {
       const [first] = Array.from(results);
       resolve({ transcripts: Array.from(first ?? [], ({ transcript }) => transcript) });
@@ -78,7 +86,9 @@ export function recognise(locale: string): {
     }
   });
   return {
-    result,
+    result: result.finally(() => {
+      clearTimeout(timer);
+    }),
     stop: () => {
       isStopped = true;
       recogniser.abort();

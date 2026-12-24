@@ -37,11 +37,16 @@ export function LessonSummary({ session, plan, unit, isSaved, onRestart }: Lesso
     review: i18n._('summary.review'),
     test: isFailed ? i18n._('summary.testFailed') : i18n._('summary.testPassed'),
   };
+  const restartLabels = {
+    lesson: i18n._('summary.restart'),
+    review: i18n._('summary.restartReview'),
+    test: i18n._('summary.restartTest'),
+  };
   // Só conta o que a pessoa saltou: falar onde não há reconhecimento de voz não é escolha dela.
   const skipped = countSkipped(session, plan);
   const restart = (
     <Button variant={isFailed ? 'primary' : 'secondary'} onPress={onRestart}>
-      {plan.kind === 'test' ? i18n._('summary.restartTest') : i18n._('summary.restart')}
+      {restartLabels[plan.kind]}
     </Button>
   );
 

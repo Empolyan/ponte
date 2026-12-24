@@ -1,18 +1,19 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { fakeVoice, sequence, walkLesson } from './unit.ts';
 
 const screens = [
   './',
   './review',
   './grammar',
-  './grammar/demo.g.un-o',
+  './grammar/a1-u01.g.letras',
   './words',
-  './words/demo.v.casa',
+  './words/a1-u01.v.a-fi',
   './progress',
   './settings',
   './about',
   './design',
-  './lesson',
+  './lesson/a1-u01.l1',
   './nada',
 ];
 
@@ -37,44 +38,6 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await expect(heading(page), path).toBeVisible();
       await expectNoViolations(page);
     }
-  });
-
-  test(`lição completa sem falhas em tema ${colorScheme}`, async ({ page }) => {
-    test.slow();
-    await page.emulateMedia({ colorScheme });
-    await page.goto('./');
-    await page.getByRole('link', { name: 'Continuar' }).click();
-    await expect(heading(page, 'Escolhe o artigo certo.')).toBeFocused();
-    await expect(page).toHaveTitle('Lição · Ponte');
-
-    await page.getByRole('radio', { name: 'o', exact: true }).press('Space');
-    await page.getByRole('button', { name: 'Verificar' }).click();
-    await expect(page.getByText('Ainda não.')).toBeVisible();
-    await expectNoViolations(page);
-
-    await page.getByRole('link', { name: 'Fechar a lição' }).click();
-    await expect(page.getByRole('alertdialog')).toBeVisible();
-    await expectNoViolations(page);
-    await page.keyboard.press('Escape');
-    await expect(page.getByRole('alertdialog')).toBeHidden();
-    // O «Voltar» do telemóvel faz a mesma pergunta.
-    await page.goBack();
-    await page.getByRole('button', { name: 'Continuar a lição' }).click();
-
-    await page.getByRole('button', { name: 'Continuar', exact: true }).click();
-    await expect(heading(page, 'Escreve em romeno.')).toBeFocused();
-    await page.getByRole('textbox').pressSequentially('Am un frate si o sor');
-    await page.getByRole('button', { name: 'ă' }).click();
-    await page.keyboard.press('Enter');
-    await expect(page.getByText('Quase certo.')).toBeVisible();
-    await expectNoViolations(page);
-
-    await page.getByRole('button', { name: 'Continuar', exact: true }).click();
-    await expect(page.getByText('0 de 2 certas')).toBeVisible();
-    await expectNoViolations(page);
-    await page.getByRole('link', { name: 'Voltar ao início' }).click();
-    await expect(page.getByRole('link', { name: 'Continuar' })).toBeVisible();
-    await expect(page).toHaveTitle('Início · Ponte');
   });
 }
 
@@ -109,16 +72,6 @@ for (const width of [320, 390, 768, 1280]) {
         await expect(heading(page)).toBeVisible();
         await check(path);
       }
-      await page.goto('./lesson');
-      await page.getByRole('radio', { name: 'o', exact: true }).press('Space');
-      await page.getByRole('button', { name: 'Verificar' }).click();
-      await check('resposta errada');
-      await page.getByRole('button', { name: 'Continuar', exact: true }).click();
-      await page.getByRole('textbox').fill('Am un frate si o sora');
-      await page.getByRole('button', { name: 'Verificar' }).click();
-      await check('quase certo');
-      await page.getByRole('button', { name: 'Continuar', exact: true }).click();
-      await check('resumo');
     });
   }
 }
@@ -175,7 +128,12 @@ test('sem IndexedDB, a app abre com os valores de origem', async ({ page }) => {
 });
 
 test('a navegação não tapa o fim do conteúdo', async ({ page }) => {
+  const [lesson] = sequence;
+  if (!lesson) throw new Error('Unit without lessons');
+  await page.goto(`./lesson/${lesson.id}`);
+  await walkLesson(page, lesson, { until: 5 });
   await page.goto('./words');
+  await expect(page.getByRole('searchbox')).toBeVisible();
   await page.evaluate(() => {
     window.scrollTo(0, document.body.scrollHeight);
   });
@@ -188,9 +146,14 @@ test('a navegação não tapa o fim do conteúdo', async ({ page }) => {
 });
 
 test('«Continuar» fica à vista num ecrã baixo e não salta', async ({ page }) => {
+  const lesson = sequence[0];
+  if (!lesson) throw new Error('Unit without lessons');
+  await fakeVoice(page);
   await page.setViewportSize({ width: 360, height: 640 });
-  await page.goto('./lesson');
-  await page.getByRole('radio', { name: 'o', exact: true }).press('Space');
+  await page.goto(`./lesson/${lesson.id}`);
+  // O passo seguinte às primeiras palavras é uma escolha.
+  await walkLesson(page, lesson, { until: 1 });
+  await page.getByRole('radio').first().press('Space');
   await page.getByRole('button', { name: 'Verificar' }).click();
   const next = page.getByRole('button', { name: 'Continuar', exact: true });
   await expect(next).toBeInViewport({ ratio: 1 });
@@ -200,7 +163,4 @@ test('«Continuar» fica à vista num ecrã baixo e não salta', async ({ page }
   await page.waitForTimeout(2500);
   const after = await next.boundingBox();
   expect(Math.abs((after?.y ?? 0) - (before?.y ?? 0))).toBeLessThan(1);
-  // A explicação não fica tapada pelo botão.
-  const reason = await page.getByText('é masculino, por isso leva').boundingBox();
-  expect((reason?.y ?? 0) + (reason?.height ?? 0)).toBeLessThanOrEqual(before?.y ?? 0);
 });

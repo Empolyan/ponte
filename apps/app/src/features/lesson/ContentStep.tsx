@@ -94,7 +94,7 @@ function VocabList({ items }: { items: readonly VocabItem[] }) {
       {items.map((item) => (
         <li key={item.id} className="border-rule @container border-b pt-4 pb-5">
           <TargetText as="h2" size="form" text={item.marks?.target ?? item.target} />
-          <p lang={source} className="text-title font-strong">
+          <p lang={source} className="text-title font-strong mt-1">
             {item.translations.join(', ')}
           </p>
           <ListenButtons text={item.target} whenMissing="hide" />

@@ -80,7 +80,9 @@ export function PairBoard({ targets, sources, pairs, onFinish }: PairBoardProps)
         side === 'target' ? language.target.code : language.source,
         i18n.locale,
       )}
-      className="flex min-w-0 flex-col gap-2"
+      // As duas colunas partilham as linhas, para ficarem alinhadas.
+      style={{ gridRow: `span ${texts.length}` }}
+      className="grid min-w-0 gap-y-2 @min-[16rem]:grid-rows-subgrid"
     >
       {texts.map((text) => {
         const isDone = done.some((match) => match[side] === text);
@@ -88,7 +90,7 @@ export function PairBoard({ targets, sources, pairs, onFinish }: PairBoardProps)
         const isSelected = chosen?.side === side && chosen.text === text;
         const state = isDone ? 'done' : isWrong ? 'wrong' : isSelected ? 'selected' : 'idle';
         return (
-          <li key={text} className="flex flex-1">
+          <li key={text} className="flex">
             <button
               type="button"
               aria-pressed={isSelected}
@@ -123,7 +125,7 @@ export function PairBoard({ targets, sources, pairs, onFinish }: PairBoardProps)
 
   return (
     <div className="@container">
-      <div className="grid gap-x-3 gap-y-6 @min-[16rem]:grid-cols-2">
+      <div className="grid gap-x-3 gap-y-6 @min-[16rem]:grid-cols-2 @min-[16rem]:gap-y-2">
         {column('target', targets)}
         {column('source', sources)}
       </div>

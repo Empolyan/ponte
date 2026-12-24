@@ -77,7 +77,7 @@ export function Speaking({ exercise }: { exercise: ExerciseOf<'speaking'> }) {
       </div>
       {field && <WrittenAnswer field={field} />}
       {!field && needsConsent && (
-        <section className="border-ink my-auto flex flex-col gap-3 border-t-2 pt-4">
+        <section className="border-ink my-auto flex flex-col gap-3 border-t-2 pt-4 sm:mt-6">
           <h2 className="font-strong">{i18n._('speaking.consent.title')}</h2>
           <p>{i18n._('speaking.consent.body')}</p>
           <p className="text-note text-ink-soft">{i18n._('speaking.consent.later')}</p>
