@@ -112,12 +112,12 @@ Palavras-chave: _bună_ «olá», _bună ziua_ «bom dia, boa tarde», _bună di
 **Gramática ensinada**
 
 - Alfabeto e letras _ă, â, î, ș, ț_. _Ă_ lembra o «a» final de «casa»; _â_ e _î_ são o mesmo som, próximo do «e» de «de», mas sem nunca o engolir; _ș_ é o «ch» de «chá» e _ț_ é «ts». Quase tudo se lê como se escreve.
-- _Ce, ci_ soam «tch» e _ge, gi_ soam «dj»; com _h_ no meio (_che, chi, ghe, ghi_), voltam aos sons de «quê» e «gue».
+- _Ce, ci_ soam «tch» e _ge, gi_ soam «dj»; com _h_ no meio (_che, chi, ghe, ghi_), voltam aos sons de «quê» e «guê».
 - _A fi_ no singular: _sunt, ești, este_. Um só verbo para «ser» e «estar», e o pronome omite-se como em português.
 
 **Fica para depois:** o plural de _a fi_ e a forma curta _e_ (unidade 2); verbos com pronome: _mă numesc_ e _îmi pare rău_ aprendem-se como frases inteiras.
 
-**Pronúncia e falsos amigos:** _Este_ e _ești_ começam por «ie» e _eu_ soa «ieu». Em _seara_ e _noapte_, _ea_ e _oa_ dizem-se numa só sílaba. _Da_ é «sim»; não é o «da» português («de» + «a»).
+**Pronúncia e falsos amigos:** _Este_ e _ești_ começam por «iê» e _eu_ soa «iêu». Em _seara_ e _noapte_, _ea_ e _oa_ dizem-se numa só sílaba. _Da_ é «sim»; não é o «da» português («de» + «a»).
 
 **Recicla:** nada; é a primeira unidade.
 
@@ -2120,9 +2120,9 @@ Um português parte em vantagem: já tem, ou quase, vários sons romenos que sã
 | _a, e, o_ sem acento                    | mantêm o som                   | o português fecha-os          | O _a_ fica aberto: _banană_. _Telefon_ não soa «t'l'fon» e o _o_ não passa a «u».                                                                             |
 | _l_                                     | sempre claro                   | «l» de «lá», nunca o de «mal» | _Cal, alb_ e o artigo _-ul_ não levam o «l» grave do fim de palavra português.                                                                                |
 | vogal com _n_ ou _m_                    | vogal oral e consoante         | o português nasala a vogal    | Em _un, când, am_, ouve-se mesmo o _n_ ou o _m_.                                                                                                              |
-| _e-_ em _el, ei, ele, ești, este, eram_ | «ie»                           | «ie» de «Vietname»            | Só em pronomes pessoais e em formas de _a fi_: _elev_ não leva «i». _Eu_ soa «ieu» e _ea_ soa «ia».                                                           |
+| _e-_ em _el, ei, ele, ești, este, eram_ | «iê»                           | «ie» de «Vietname»            | Só em pronomes pessoais e em formas de _a fi_: _elev_ não leva «i». _Eu_ soa «iêu» e _ea_ soa «ia».                                                           |
 | _ea, oa_                                | uma só sílaba                  | parecido com «ia» e «ua»      | _Seară, soare_: a força fica no _a_.                                                                                                                          |
-| _ei, ou_                                | «êi», «ô-u»                    | não existem assim em Lisboa   | _Trei_ não soa «trâi» e em _nou, birou_ ouve-se o _u_.                                                                                                        |
+| _ei, ou_                                | «êi», «ô-u»                    | não existem assim em Lisboa   | _Trei_ não soa «trăi» e em _nou, birou_ ouve-se o _u_.                                                                                                        |
 | _eau, iau_                              | uma só sílaba                  | parecido com «iau» de «miau»  | _Vreau, beau, iau_.                                                                                                                                           |
 
 **Por nível.** A1: sons isolados, _ă_ e _â/î_, _-i_ final e ditongos. A2: trocas de som na conjugação e nos plurais. B1: ligação entre palavras com pronomes e hífen (_l-am, mi-a, s-a_). B2: acento que muda o tempo (_cântă_, «canta», com força no início; _cântă_, «cantou», com força no fim), ênfase e entoação.

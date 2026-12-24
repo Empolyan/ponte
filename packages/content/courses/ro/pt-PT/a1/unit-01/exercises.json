@@ -80,32 +80,19 @@
   },
   {
     "id": "a1-u01.ex.004",
-    "type": "multipleChoice",
+    "type": "wordBank",
     "trains": {
       "vocab": ["a1-u01.v.imi-pare-bine"],
       "grammar": []
     },
-    "prompt": "A Ioana acabou de te dizer o nome dela. Queres responder que é um prazer conhecê-la.",
-    "promptSide": "source",
-    "optionsSide": "target",
-    "options": [
-      {
-        "id": "a",
-        "text": "Pa, Ioana!",
-        "correct": false
-      },
-      {
-        "id": "b",
-        "text": "Mă numesc Ioana!",
-        "correct": false
-      },
-      {
-        "id": "c",
-        "text": "Îmi pare bine, Ioana!",
-        "correct": true
-      }
+    "prompt": "Prazer, Ioana!",
+    "bank": ["pare", "mă", "Ioana", "bine", "numesc", "îmi", "pa"],
+    "answers": [
+      ["îmi", "pare", "bine", "Ioana"],
+      ["Ioana", "îmi", "pare", "bine"]
     ],
-    "explanation": "[[Îmi pare bine]] é o nosso «prazer». [[Pa]] é uma despedida."
+    "explanation": "[[Îmi pare bine]] é o nosso «prazer». [[Mă numesc]] serve para dizeres o teu nome, e [[pa]] é uma despedida.",
+    "sentence": "Îmi pare bine, Ioana!"
   },
   {
     "id": "a1-u01.ex.005",
@@ -173,7 +160,7 @@
         "correct": true
       }
     ],
-    "explanation": "[[Ș]] é o «ch» de «chá», e a força do nome está no início: «CHTÊ-fan», com o «n» bem dito. Sem a vírgula, [[s]] lê-se como em «sol». [[Timișoara]] também tem [[ș]], mas no meio."
+    "explanation": "[[Ștefan]] começa pelo «ch» de «chá» e acaba num «n» que se ouve bem. Sem a vírgula, [[s]] lê-se como em «sol». [[Timișoara]] também tem [[ș]], mas no meio."
   },
   {
     "id": "a1-u01.ex.007",
@@ -546,29 +533,39 @@
     "id": "a1-u01.ex.019",
     "type": "fillBlanks",
     "trains": {
-      "vocab": ["a1-u01.v.cu-placere", "a1-u01.v.multumesc"],
+      "vocab": ["a1-u01.v.cu-placere", "a1-u01.v.multumesc", "a1-u01.v.la-revedere"],
       "grammar": ["a1-u01.g.ce-ci"]
     },
-    "template": "— Mulțumesc!\n— Cu {1}!",
-    "translation": "— Obrigada!\n— De nada!",
+    "template": "— Mulțumesc!\n— Cu {1}! La {2}!",
+    "translation": "— Obrigada!\n— De nada! Adeus!",
     "blanks": [
       {
         "answers": ["plăcere", "drag"]
+      },
+      {
+        "answers": ["revedere"]
       }
     ],
-    "explanation": "A resposta a [[mulțumesc]] é [[cu plăcere]]. O som «tch» escreve-se só com [[c]] antes de [[e]]."
+    "explanation": "A [[mulțumesc]] responde-se [[cu plăcere]], com o som «tch» escrito só com [[c]]. [[La revedere]] é a despedida que serve com qualquer pessoa."
   },
   {
     "id": "a1-u01.ex.020",
-    "type": "translation",
+    "type": "fillBlanks",
     "trains": {
-      "vocab": ["a1-u01.v.buna-dimineata"],
+      "vocab": ["a1-u01.v.buna-dimineata", "a1-u01.v.buna-seara"],
       "grammar": []
     },
-    "direction": "targetToSource",
-    "prompt": "Bună dimineața, Elena!",
-    "answers": ["Bom dia, Elena!"],
-    "explanation": "[[Bună dimineața]] é o «bom dia» que se diz de manhã."
+    "template": "Bună {1}, Elena!\nBună {2}, Elena!",
+    "translation": "Bom dia, Elena! (às 7 da manhã)\nBoa noite, Elena! (à chegada)",
+    "blanks": [
+      {
+        "answers": ["dimineața"]
+      },
+      {
+        "answers": ["seara"]
+      }
+    ],
+    "explanation": "De manhã cedo diz-se [[bună dimineața]]. À noite, quando chegas, diz-se [[bună seara]]."
   },
   {
     "id": "a1-u01.ex.021",
@@ -1253,56 +1250,45 @@
   },
   {
     "id": "a1-u01.ex.047",
-    "type": "multipleChoice",
+    "type": "fillBlanks",
     "trains": {
-      "vocab": ["a1-u01.v.noapte-buna"],
+      "vocab": ["a1-u01.v.noapte-buna", "a1-u01.v.pa", "a1-u01.v.multumesc", "a1-u01.v.cu-placere"],
       "grammar": []
     },
-    "prompt": "Já é tarde e um amigo vai dormir. O que lhe dizes?",
-    "promptSide": "source",
-    "optionsSide": "target",
-    "options": [
+    "template": "— Mulțumesc, Rita! {1}!\n— Cu plăcere! {2} bună!",
+    "translation": "— Obrigado, Rita! Tchau!\n— De nada! Boa noite! (antes de dormir)",
+    "blanks": [
       {
-        "id": "a",
-        "text": "Cu plăcere!",
-        "correct": false
+        "answers": ["Pa"],
+        "hint": "duas letras"
       },
       {
-        "id": "b",
-        "text": "Noapte bună!",
-        "correct": true
-      },
-      {
-        "id": "c",
-        "text": "Îmi pare rău!",
-        "correct": false
-      },
-      {
-        "id": "d",
-        "text": "Scuze!",
-        "correct": false
+        "answers": ["Noapte"]
       }
     ],
-    "explanation": "[[Noapte bună]] é o «boa noite» de quem se vai deitar."
+    "explanation": "Entre amigos, «tchau» é [[pa]]. Antes de dormir, «boa noite» é [[noapte bună]]; [[bună seara]] é para a chegada."
   },
   {
     "id": "a1-u01.ex.048",
     "type": "fillBlanks",
     "trains": {
-      "vocab": ["a1-u01.v.a-fi", "a1-u01.v.eu", "a1-u01.v.tu", "a1-u01.v.scuze"],
+      "vocab": ["a1-u01.v.scuze", "a1-u01.v.a-fi", "a1-u01.v.eu", "a1-u01.v.tu"],
       "grammar": ["a1-u01.g.a-fi"]
     },
-    "template": "— Scuze, tu {1} Mihai?\n— Nu, eu {2} Vlad.",
+    "template": "— {1}, tu {2} Mihai?\n— Nu, {3} sunt Vlad.",
     "translation": "— Desculpa, tu és o Mihai?\n— Não, eu sou o Vlad.",
     "blanks": [
+      {
+        "answers": ["Scuze", "Scuză-mă", "Mă scuzi", "Iartă-mă", "Pardon"]
+      },
       {
         "answers": ["ești"]
       },
       {
-        "answers": ["sunt"]
+        "answers": ["eu"]
       }
     ],
-    "explanation": "[[Tu ești]], [[eu sunt]]."
+    "explanation": "[[Scuze]] também serve para chamar a atenção. Aqui, [[tu]] e [[eu]] marcam o contraste: [[tu ești]], [[eu sunt]]."
   },
   {
     "id": "a1-u01.ex.049",
@@ -1849,7 +1835,7 @@
       "source": "Olá, Ștefan! Chamo-me Gheorghe."
     },
     "alternatives": [],
-    "explanation": "[[Ștefan]] começa pelo «ch» de «chá». [[Gheorghe]] começa pelo «g» de «gato» e tem só duas sílabas: quase «GUIOR-guê»."
+    "explanation": "[[Ștefan]] começa pelo «ch» de «chá». [[Gheorghe]] começa pelo «g» de «gato» e tem só duas sílabas."
   },
   {
     "id": "a1-u01.ex.070",
@@ -1863,7 +1849,7 @@
       "source": "Como estás, Georgiana?"
     },
     "alternatives": [],
-    "explanation": "[[Ce]] soa «tchê» e [[faci]] soa quase «fatch». [[Georgiana]] começa por «djor»."
+    "explanation": "[[Ce]] e [[faci]] têm o «tch» de «tchau». [[Georgiana]] começa pelo «dj» de «jazz»."
   },
   {
     "id": "a1-u01.ex.071",
