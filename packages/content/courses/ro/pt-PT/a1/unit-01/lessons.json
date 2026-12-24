@@ -3,7 +3,7 @@
     "id": "a1-u01.l1",
     "title": "As primeiras palavras",
     "goal": "Dizer olá, o teu nome e «prazer», e responder com sim, não e obrigado.",
-    "minutes": 7,
+    "minutes": 8,
     "steps": [
       {
         "id": "a1-u01.l1.s01",
@@ -49,6 +49,11 @@
         "id": "a1-u01.l1.s09",
         "type": "exercise",
         "exercise": "a1-u01.ex.006"
+      },
+      {
+        "id": "a1-u01.l1.s16",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.067"
       },
       {
         "id": "a1-u01.l1.s10",

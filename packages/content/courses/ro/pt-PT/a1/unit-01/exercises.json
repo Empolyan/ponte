@@ -1097,7 +1097,6 @@
       "vocab": [
         "a1-u01.v.imi-pare-rau",
         "a1-u01.v.imi-pare-bine",
-        "a1-u01.v.a-fi",
         "a1-u01.v.bine",
         "a1-u01.v.ce-mai-faci",
         "a1-u01.v.cum-te-numesti"
@@ -1114,8 +1113,8 @@
         "source": "prazer"
       },
       {
-        "target": "sunt bine",
-        "source": "estou bem"
+        "target": "bine",
+        "source": "bem"
       },
       {
         "target": "ce mai faci?",
@@ -1814,5 +1813,61 @@
     "prompt": "Boa noite, Ana! (a Ana vai dormir)",
     "answers": ["Noapte bună, Ana!", "Ana, noapte bună!"],
     "explanation": "Antes de dormir diz-se [[noapte bună]]. [[Bună seara]] é para quando se chega."
+  },
+  {
+    "id": "a1-u01.ex.067",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u01.v.ma-numesc"],
+      "grammar": ["a1-u01.g.letras"]
+    },
+    "template": "{1} numesc Rita.",
+    "translation": "Chamo-me Rita.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ma",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Mă",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Mâ",
+        "correct": false
+      }
+    ],
+    "explanation": "Escreve-se [[mă]], com a letra que soa como o «a» final de «casa». [[Â]] é outro som, mais perto do «e» de «de»."
+  },
+  {
+    "id": "a1-u01.ex.068",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u01.v.noapte-buna"],
+      "grammar": ["a1-u01.g.letras"]
+    },
+    "template": "Noapte {1}, Mihai!",
+    "translation": "Boa noite, Mihai! (antes de dormir)",
+    "options": [
+      {
+        "id": "a",
+        "text": "bunâ",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "buna",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "bună",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Bună]] acaba em [[ă]]. No fim da palavra nunca se escreve [[â]]."
   }
 ]
