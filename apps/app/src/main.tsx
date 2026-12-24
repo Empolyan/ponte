@@ -2,15 +2,31 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import './design/theme.css';
+import { applyTheme } from './design/theme.ts';
+import { loadPreferences } from './features/preferences/preferences.ts';
+import { warmUpVoices } from './features/speech/speech.ts';
 import { activateLocale, DEFAULT_LOCALE } from './i18n/index.ts';
 import { createAppRouter } from './router.ts';
+import { createIndexedDbStorage } from './storage/indexedDbStorage.ts';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Missing #root element');
 
-await activateLocale(DEFAULT_LOCALE);
+warmUpVoices();
+const storage = createIndexedDbStorage('ponte');
+// O tema aplica-se antes de haver qualquer coisa no ecrã, para não piscar.
+const loading = loadPreferences(storage).then((loaded) => {
+  applyTheme(loaded.theme);
+  return loaded;
+});
+const [preferences] = await Promise.all([loading, activateLocale(DEFAULT_LOCALE)]);
+
 createRoot(container).render(
   <StrictMode>
-    <App router={createAppRouter({ basepath: import.meta.env.BASE_URL })} />
+    <App
+      router={createAppRouter({ basepath: import.meta.env.BASE_URL })}
+      storage={storage}
+      preferences={preferences}
+    />
   </StrictMode>,
 );

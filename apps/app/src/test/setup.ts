@@ -13,3 +13,6 @@ beforeAll(async () => {
   });
 });
 afterEach(cleanup);
+
+// O jsdom não desenha páginas, por isso não sabe deslizar.
+Element.prototype.scrollIntoView = () => undefined;

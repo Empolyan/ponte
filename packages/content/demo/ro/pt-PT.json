@@ -1,0 +1,485 @@
+{
+  "courseId": "ro-pt-pt",
+  "targetLanguage": "ro",
+  "sourceLanguage": "pt-PT",
+  "level": "A1",
+  "streakDays": 4,
+  "units": [
+    {
+      "id": "demo.u01",
+      "title": "Bună!",
+      "translation": "Olá!",
+      "lessons": 4,
+      "lessonsDone": 4
+    },
+    {
+      "id": "demo.u02",
+      "title": "De unde ești?",
+      "translation": "De onde és?",
+      "lessons": 5,
+      "lessonsDone": 5
+    },
+    {
+      "id": "demo.u03",
+      "title": "[O] familie",
+      "translation": "Uma família",
+      "lessons": 5,
+      "lessonsDone": 2
+    },
+    {
+      "id": "demo.u04",
+      "title": "Câți ani ai?",
+      "translation": "Quantos anos tens?",
+      "lessons": 5,
+      "lessonsDone": 0
+    },
+    {
+      "id": "demo.u05",
+      "title": "Acasă",
+      "translation": "Em casa",
+      "lessons": 5,
+      "lessonsDone": 0
+    },
+    {
+      "id": "demo.u06",
+      "title": "[O] zi obișnuită",
+      "translation": "Um dia normal",
+      "lessons": 5,
+      "lessonsDone": 0
+    }
+  ],
+  "nextLesson": {
+    "unit": "demo.u03",
+    "number": 3,
+    "minutes": 6
+  },
+  "dueWords": 12,
+  "vocab": [
+    {
+      "item": {
+        "id": "demo.v.animal",
+        "target": "animal",
+        "translations": ["animal"],
+        "partOfSpeech": "noun",
+        "gender": "neuter",
+        "forms": {
+          "plural": "animale",
+          "definite": "animalul"
+        },
+        "missingForms": [],
+        "examples": [
+          {
+            "target": "Am un animal.",
+            "source": "Tenho um animal."
+          }
+        ],
+        "notes": [],
+        "sources": []
+      },
+      "unitNumber": 3,
+      "state": "new",
+      "headword": "animal",
+      "forms": [
+        {
+          "form": "singular",
+          "target": "[un] animal",
+          "source": "um animal"
+        },
+        {
+          "form": "plural",
+          "target": "animal[e]",
+          "source": "animais"
+        },
+        {
+          "form": "definite",
+          "target": "animal[ul]",
+          "source": "o animal"
+        }
+      ],
+      "example": "Am [un] animal."
+    },
+    {
+      "item": {
+        "id": "demo.v.casa",
+        "target": "casă",
+        "translations": ["casa"],
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "forms": {
+          "plural": "case",
+          "definite": "casa"
+        },
+        "missingForms": [],
+        "examples": [
+          {
+            "target": "Am o casă.",
+            "source": "Tenho uma casa."
+          }
+        ],
+        "notes": [],
+        "sources": []
+      },
+      "unitNumber": 5,
+      "state": "learning",
+      "headword": "cas[ă]",
+      "forms": [
+        {
+          "form": "singular",
+          "target": "[o] cas[ă]",
+          "source": "uma casa"
+        },
+        {
+          "form": "plural",
+          "target": "cas[e]",
+          "source": "casas"
+        },
+        {
+          "form": "definite",
+          "target": "cas[a]",
+          "source": "a casa"
+        }
+      ],
+      "example": "Am [o] cas[ă]."
+    },
+    {
+      "item": {
+        "id": "demo.v.copil",
+        "target": "copil",
+        "translations": ["criança", "filho"],
+        "partOfSpeech": "noun",
+        "gender": "masculine",
+        "forms": {
+          "plural": "copii",
+          "definite": "copilul"
+        },
+        "missingForms": [],
+        "examples": [
+          {
+            "target": "Au un copil.",
+            "source": "Têm um filho."
+          }
+        ],
+        "notes": [],
+        "sources": []
+      },
+      "unitNumber": 3,
+      "state": "learning",
+      "headword": "copi[l]",
+      "forms": [
+        {
+          "form": "singular",
+          "target": "[un] copi[l]",
+          "source": "uma criança"
+        },
+        {
+          "form": "plural",
+          "target": "copi[i]",
+          "source": "crianças"
+        },
+        {
+          "form": "definite",
+          "target": "copi[lul]",
+          "source": "a criança"
+        }
+      ],
+      "example": "Au [un] copi[l]."
+    },
+    {
+      "item": {
+        "id": "demo.v.familie",
+        "target": "familie",
+        "translations": ["família"],
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "forms": {
+          "plural": "familii",
+          "definite": "familia"
+        },
+        "missingForms": [],
+        "examples": [
+          {
+            "target": "Am o familie mare.",
+            "source": "Tenho uma família grande."
+          }
+        ],
+        "notes": [],
+        "sources": []
+      },
+      "unitNumber": 3,
+      "state": "learning",
+      "headword": "famili[e]",
+      "forms": [
+        {
+          "form": "singular",
+          "target": "[o] famili[e]",
+          "source": "uma família"
+        },
+        {
+          "form": "plural",
+          "target": "famili[i]",
+          "source": "famílias"
+        },
+        {
+          "form": "definite",
+          "target": "famili[a]",
+          "source": "a família"
+        }
+      ],
+      "example": "Am [o] famili[e] mare."
+    },
+    {
+      "item": {
+        "id": "demo.v.frate",
+        "target": "frate",
+        "translations": ["irmão"],
+        "partOfSpeech": "noun",
+        "gender": "masculine",
+        "forms": {
+          "plural": "frați",
+          "definite": "fratele"
+        },
+        "missingForms": [],
+        "examples": [
+          {
+            "target": "Am un frate.",
+            "source": "Tenho um irmão."
+          }
+        ],
+        "notes": [],
+        "sources": []
+      },
+      "unitNumber": 3,
+      "state": "known",
+      "headword": "fra[te]",
+      "forms": [
+        {
+          "form": "singular",
+          "target": "[un] fra[te]",
+          "source": "um irmão"
+        },
+        {
+          "form": "plural",
+          "target": "fra[ți]",
+          "source": "irmãos"
+        },
+        {
+          "form": "definite",
+          "target": "fra[tele]",
+          "source": "o irmão"
+        }
+      ],
+      "example": "Am [un] fra[te]."
+    },
+    {
+      "item": {
+        "id": "demo.v.mama",
+        "target": "mamă",
+        "translations": ["mãe"],
+        "partOfSpeech": "noun",
+        "gender": "feminine",
+        "forms": {
+          "plural": "mame",
+          "definite": "mama"
+        },
+        "missingForms": [],
+        "examples": [
+          {
+            "target": "Ana este mamă.",
+            "source": "A Ana é mãe."
+          }
+        ],
+        "notes": [],
+        "sources": []
+      },
+      "unitNumber": 3,
+      "state": "known",
+      "headword": "mam[ă]",
+      "forms": [
+        {
+          "form": "singular",
+          "target": "[o] mam[ă]",
+          "source": "uma mãe"
+        },
+        {
+          "form": "plural",
+          "target": "mam[e]",
+          "source": "mães"
+        },
+        {
+          "form": "definite",
+          "target": "mam[a]",
+          "source": "a mãe"
+        }
+      ],
+      "example": "Ana este mam[ă]."
+    }
+  ],
+  "grammar": [
+    {
+      "unitNumber": 1,
+      "note": {
+        "id": "demo.g.a-fi",
+        "title": "[[A fi]]: «ser» e «estar»",
+        "summary": "Em romeno, [[a fi]] vale por «ser» e por «estar».",
+        "explanation": [
+          "No singular: [[sunt]], [[ești]], [[este]]. No dia a dia, ouve-se também [[e]] em vez de [[este]].",
+          "O pronome costuma ficar de fora, porque o verbo já mostra a pessoa."
+        ],
+        "comparison": "O romeno usa o mesmo verbo onde o português separa «ser» de «estar»: [[sunt]] é «sou» e «estou».",
+        "tables": [
+          {
+            "caption": "[[A fi]] no singular",
+            "headers": ["Romeno", "Português"],
+            "rows": [
+              ["[[eu sunt]]", "eu sou ou estou"],
+              ["[[tu ești]]", "tu és ou estás"],
+              ["[[el este, ea este]]", "ele é ou está, ela é ou está"]
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "target": "Sunt acasă.",
+            "source": "Estou em casa."
+          },
+          {
+            "target": "Ea este Ana.",
+            "source": "Ela é a Ana."
+          }
+        ],
+        "commonMistakes": [
+          {
+            "wrong": "Tu este Ana.",
+            "right": "Tu ești Ana.",
+            "why": "Com [[tu]], a forma é [[ești]]."
+          }
+        ]
+      }
+    },
+    {
+      "unitNumber": 3,
+      "note": {
+        "id": "demo.g.un-o",
+        "title": "Um e uma: [[un]], [[o]]",
+        "summary": "Antes do nome, usa [[un]] no masculino e no neutro e [[o]] no feminino.",
+        "explanation": [
+          "O romeno tem três géneros: masculino, feminino e neutro.",
+          "No singular, o neutro comporta-se como o masculino: [[un animal]]."
+        ],
+        "comparison": "[[Un]] e [[o]] usam-se como «um» e «uma». Cuidado: em romeno, [[o]] quer dizer «uma», e não «o».",
+        "tables": [
+          {
+            "caption": "Artigo indefinido no singular",
+            "headers": ["Género", "Romeno", "Português"],
+            "rows": [
+              ["Masculino", "[[un frate]]", "um irmão"],
+              ["Feminino", "[[o soră]]", "uma irmã"],
+              ["Neutro", "[[un animal]]", "um animal"]
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "target": "Am un frate și o soră.",
+            "source": "Tenho um irmão e uma irmã."
+          }
+        ],
+        "commonMistakes": [
+          {
+            "wrong": "o frate",
+            "right": "un frate",
+            "why": "[[Frate]] é masculino, por isso leva [[un]]."
+          }
+        ]
+      }
+    },
+    {
+      "unitNumber": 3,
+      "note": {
+        "id": "demo.g.a-avea",
+        "title": "[[A avea]]: «ter»",
+        "summary": "[[A avea]] significa «ter» e tem uma forma diferente para cada pessoa.",
+        "explanation": [
+          "As formas são curtas: [[am]], [[ai]], [[are]], [[avem]], [[aveți]], [[au]]."
+        ],
+        "comparison": "Tal como em português, o pronome pode ficar de fora: [[Am o soră]], «Tenho uma irmã».",
+        "tables": [
+          {
+            "caption": "[[A avea]] no presente",
+            "headers": ["Romeno", "Português"],
+            "rows": [
+              ["[[eu am]]", "eu tenho"],
+              ["[[tu ai]]", "tu tens"],
+              ["[[el are, ea are]]", "ele tem, ela tem"],
+              ["[[noi avem]]", "nós temos"],
+              ["[[voi aveți]]", "vocês têm"],
+              ["[[ei au, ele au]]", "eles têm, elas têm"]
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "target": "Ai un frate?",
+            "source": "Tens um irmão?"
+          }
+        ],
+        "commonMistakes": [
+          {
+            "wrong": "Ea am un frate.",
+            "right": "Ea are un frate.",
+            "why": "Com [[ea]], a forma é [[are]]."
+          }
+        ]
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "demo.ex.001",
+      "type": "chooseForm",
+      "trains": {
+        "vocab": ["demo.v.frate"],
+        "grammar": ["demo.g.un-o"]
+      },
+      "explanation": "[[Frate]] é masculino, por isso leva [[un]].",
+      "template": "{1} frate",
+      "translation": "um irmão",
+      "options": [
+        {
+          "id": "un",
+          "text": "un",
+          "correct": true
+        },
+        {
+          "id": "o",
+          "text": "o",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "demo.ex.002",
+      "type": "translation",
+      "trains": {
+        "vocab": ["demo.v.frate"],
+        "grammar": ["demo.g.un-o", "demo.g.a-avea"]
+      },
+      "explanation": "[[Frate]] é masculino e leva [[un]]. [[Soră]] é feminino e leva [[o]].",
+      "direction": "sourceToTarget",
+      "prompt": "Tenho um irmão e uma irmã.",
+      "answers": [
+        "Am un frate și o soră.",
+        "Eu am un frate și o soră.",
+        "Am o soră și un frate.",
+        "Eu am o soră și un frate."
+      ]
+    }
+  ],
+  "progress": {
+    "minutesByDay": [0, 12, 0, 15, 18, 9, 14],
+    "dailyGoalMinutes": 15,
+    "totalMinutes": 96,
+    "wordsLearned": 58,
+    "accuracy": 0.86
+  }
+}

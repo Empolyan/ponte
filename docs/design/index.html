@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ponte: três direções</title>
+    <meta
+      name="claude:search"
+      content="Comparação de três direções visuais para a Ponte, uma app para aprender romeno em português: Ponto, Linha e Palavra. Mostra imagens lado a lado e permite abrir e experimentar cada maqueta."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#ffffff, #14161a);
+        --ink: light-dark(#14161a, #f1f2f3);
+        --soft: light-dark(#50565e, #b0b6bd);
+        --line: light-dark(#c9cdd2, #3b4048);
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          1rem/1.5 system-ui,
+          sans-serif;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        border-bottom: 1px solid var(--line);
+        padding-inline: 0.5rem;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        min-height: 2.75rem;
+        padding: 0 0.7rem;
+        cursor: pointer;
+      }
+      nav button[aria-pressed='true'] {
+        font-weight: 700;
+        box-shadow: inset 0 -3px var(--ink);
+      }
+      :focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: -3px;
+      }
+      main {
+        width: 100%;
+        max-width: 77rem;
+        margin: 0 auto;
+        padding: 1.5rem 1rem 3rem;
+      }
+      h1 {
+        font-size: 2rem;
+        line-height: 1.1;
+        margin: 0 0 0.5rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+        gap: 2.5rem 2rem;
+        margin-top: 2rem;
+      }
+      h2 {
+        font-size: 1.5rem;
+        margin: 0.75rem 0 0.25rem;
+      }
+      p {
+        margin: 0 0 0.6rem;
+        max-width: 60ch;
+      }
+      .soft {
+        color: var(--soft);
+      }
+      .pics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+      }
+      img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border: 1px solid var(--line);
+      }
+      article button {
+        border: 2px solid currentColor;
+        font-weight: 600;
+        margin-top: 0.25rem;
+      }
+      iframe {
+        flex: 1;
+        width: 100%;
+        min-height: 80dvh;
+        border: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Direções">
+      <button data-ver="" aria-pressed="true">Comparar</button>
+      <button data-ver="ponto" aria-pressed="false">Ponto</button>
+      <button data-ver="linha" aria-pressed="false">Linha</button>
+      <button data-ver="palavra" aria-pressed="false">Palavra</button>
+    </nav>
+    <main>
+      <h1>Três direções para a Ponte</h1>
+      <p>Os ecrãs e os textos são os mesmos. Muda a forma de os mostrar.</p>
+      <div class="grid">
+        <article>
+          <div class="pics">
+            <img
+              src="previews/ponto-inicio.png"
+              width="390"
+              height="844"
+              alt="Ponto: ecrã inicial"
+            />
+            <img
+              src="previews/ponto-errado.png"
+              width="390"
+              height="844"
+              alt="Ponto: resposta errada"
+            />
+          </div>
+          <h2>Ponto</h2>
+          <p>
+            Cada unidade tem um motivo geométrico, entre o bordado e o azulejo. Preenche-se com as
+            lições.
+          </p>
+          <p class="soft">
+            A favor: a mais calorosa e decorativa. Contra: percurso mais longo e 52 motivos por
+            desenhar.
+          </p>
+          <button data-ver="ponto">Experimentar Ponto</button>
+        </article>
+        <article>
+          <div class="pics">
+            <img
+              src="previews/linha-inicio.png"
+              width="390"
+              height="844"
+              alt="Linha: ecrã inicial"
+            />
+            <img
+              src="previews/linha-errado.png"
+              width="390"
+              height="844"
+              alt="Linha: resposta errada"
+            />
+          </div>
+          <h2>Linha</h2>
+          <p>O curso é uma viagem com paragens. A mesma linha acompanha o percurso e a lição.</p>
+          <p class="soft">
+            A favor: vê-se logo onde estás e o que falta. Contra: a linha ocupa largura e as frases
+            partem mais cedo.
+          </p>
+          <button data-ver="linha">Experimentar Linha</button>
+        </article>
+        <article>
+          <div class="pics">
+            <img
+              src="previews/palavra-inicio.png"
+              width="390"
+              height="844"
+              alt="Palavra: ecrã inicial"
+            />
+            <img
+              src="previews/palavra-vocabulario.png"
+              width="390"
+              height="844"
+              alt="Palavra: ficha de uma palavra"
+            />
+          </div>
+          <h2>Palavra</h2>
+          <p>
+            A palavra romena é a imagem. O azul marca as partes que mudam, como o artigo e a
+            terminação.
+          </p>
+          <p class="soft">
+            A favor: o próprio desenho ensina gramática. Contra: a mais sóbria, e as palavras longas
+            pedem letra menor.
+          </p>
+          <button data-ver="palavra">Experimentar Palavra</button>
+        </article>
+      </div>
+    </main>
+    <iframe hidden></iframe>
+    <script>
+      {
+        const frame = document.querySelector('iframe');
+        const main = document.querySelector('main');
+        const tabs = document.querySelectorAll('nav button');
+        const show = (id) => {
+          main.hidden = Boolean(id);
+          frame.hidden = !id;
+          if (id) {
+            frame.title = `Maqueta ${id}`;
+            frame.src = `${id}/index.html`;
+          }
+          for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.ver === id));
+          scrollTo(0, 0);
+        };
+        for (const button of document.querySelectorAll('[data-ver]'))
+          button.addEventListener('click', () => show(button.dataset.ver));
+      }
+    </script>
+  </body>
+</html>

@@ -4,14 +4,42 @@
 | ---- | -------------------------- | ----------- |
 | 0    | Fundações                  | Aprovada    |
 | 1    | Currículo e guia           | Aprovada    |
-| 2    | Design                     | Em curso    |
-| 3    | Fatia vertical (unidade 1) | Por começar |
+| 2    | Design                     | Aprovada    |
+| 3    | Fatia vertical (unidade 1) | Em curso    |
 | 4    | A1 completo                | Por começar |
 | 5    | Áudio                      | Por começar |
 | 6    | A2 completo                | Por começar |
 | 7    | B1 completo                | Por começar |
 | 8    | B2 completo                | Por começar |
 | 9    | Polimento final            | Por começar |
+
+## Fase 2 — Design (aprovada)
+
+**Feito**
+
+- Três direções visuais em `design/`. O dono do produto escolheu a **Palavra** (ADR-008).
+- Sistema de design na app: letras, cores, temas claro e escuro, ícone e componentes. Vê-se em `/design`.
+- Navegação e ecrãs: Início, lição de exemplo, Rever, Gramática, Palavras, Progresso, Definições e Sobre.
+- Preferências guardadas no dispositivo: tema, objetivo diário e velocidade do áudio.
+- «Ouvir» com a voz romena do dispositivo, se existir. Nunca lê romeno com outra voz.
+- Romeno de exemplo revisto (`content-audit/demo.md`). App percorrida pelo `tester`, com os erros corrigidos.
+
+**Provisório**
+
+- Unidades, palavras, notas, revisões e progresso são dados de exemplo (ADR-009). A lição não guarda o resultado.
+
+**Para as próximas fases**
+
+- Fase 3: marcar a azul os artigos nas respostas escritas (as respostas ainda não têm marcas) e explicar que sinal falta, em vez de só mostrar a palavra. Guardar a lição a meio.
+- Por testar: telemóvel real com o teclado aberto, iPhone, leitor de ecrã e som.
+
+**Como testar**
+
+1. Em `/ponte/`, toca em «Continuar». Escolhe _o_: deve aparecer «Ainda não.» e a explicação.
+2. Na frase seguinte, escreve _Am un frate si o soră._ Deve aparecer «Quase certo.», com a vírgula do _ș_ em destaque.
+3. Em «Palavras», procura «casa» e abre a ficha. O azul marca só o que muda.
+4. Em «Definições», muda o tema e o objetivo. Fecha e volta a abrir: devem ficar.
+5. Ativa o modo de avião e abre a app. Deve funcionar na mesma.
 
 ## Fase 1 — Currículo e guia (aprovada)
 

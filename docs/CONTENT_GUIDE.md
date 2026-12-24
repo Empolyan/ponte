@@ -86,7 +86,9 @@ Exemplo de erro típico: _Am 20 ani_ → _Am 20 **de** ani_. De 20 a 100, o rome
 
 Construções úteis ainda não ensinadas podem aparecer como **expressão fixa**, sem análise. Assinala-o no texto: «Por agora, aprende a frase inteira.»
 
-Marcação permitida nas explicações: `**negrito**`, `*itálico*` e `[[texto em romeno]]`. No curso, o romeno vai sempre dentro de `[[ ]]`, para receber a pronúncia certa.
+Marcação permitida nas explicações, títulos de notas e tabelas: `**negrito**`, `*itálico*` e `[[texto em romeno]]`. No curso, o romeno vai sempre dentro de `[[ ]]`, para receber a pronúncia certa.
+
+Nas palavras em destaque, `[ ]` marca o que muda: `[o] cas[ă]`, `cas[e]`, `cas[a]`. Fica por marcar só o que é igual em todas as formas mostradas: `fra[te]`, `fra[ți]`, `fra[tele]`. Nos títulos das unidades marca-se só o artigo: `[O] familie`.
 
 ## 6. Exercícios
 

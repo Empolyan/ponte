@@ -36,7 +36,7 @@ export type VocabItem = z.infer<typeof vocabItemSchema>;
 
 export const grammarNoteSchema = z.strictObject({
   id: idSchema,
-  title: textSchema,
+  title: richTextSchema,
   summary: richTextSchema,
   explanation: z.array(richTextSchema).min(1),
   /** Comparação com a língua de origem. */
@@ -44,9 +44,9 @@ export const grammarNoteSchema = z.strictObject({
   tables: z.array(
     z
       .strictObject({
-        caption: textSchema,
-        headers: z.array(textSchema).min(2),
-        rows: z.array(z.array(textSchema)).min(1),
+        caption: richTextSchema,
+        headers: z.array(richTextSchema).min(2),
+        rows: z.array(z.array(richTextSchema)).min(1),
       })
       .refine(({ headers, rows }) => rows.every((row) => row.length === headers.length), {
         path: ['rows'],

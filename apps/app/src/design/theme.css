@@ -1,25 +1,116 @@
 @import 'tailwindcss';
 
-/* Tokens provisórios: a paleta e a tipografia definitivas são escolhidas na Fase 2. */
-:root {
-  color-scheme: light dark;
-  --surface: light-dark(#f7f6f3, #15191d);
-  --surface-raised: light-dark(#ffffff, #1f252b);
-  --text: light-dark(#1b2226, #eef1f2);
-  --text-muted: light-dark(#55626a, #a9b5bb);
-  --line: light-dark(#dcdad3, #343d45);
-  --brand: light-dark(#1d4e5f, #8cc7d9);
-  --on-brand: light-dark(#ffffff, #10222a);
+/*
+ * Sistema de design «Palavra» (ADR-008).
+ * - O romeno (língua-alvo) fala em Ysabeau; a língua de origem em Commissioner.
+ * - `mark` só pinta o que muda na palavra e a ação principal. Em mais lado nenhum.
+ * - Sem atributo segue o sistema; `data-theme="light|dark"` no <html> força o tema.
+ */
+@font-face {
+  font-family: 'Ysabeau';
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('./fonts/ysabeau.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Commissioner';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./fonts/commissioner.woff2') format('woff2');
 }
 
-@theme inline {
-  --color-surface: var(--surface);
-  --color-surface-raised: var(--surface-raised);
-  --color-text: var(--text);
-  --color-text-muted: var(--text-muted);
-  --color-line: var(--line);
-  --color-brand: var(--brand);
-  --color-on-brand: var(--on-brand);
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@theme static {
+  /* Sem as escalas de origem do Tailwind: só existe o que está aqui. */
+  --color-*: initial;
+  --font-*: initial;
+  --font-weight-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --color-paper: light-dark(#f3f5f6, #101417);
+  --color-ink: light-dark(#14181b, #edf1f2);
+  --color-ink-soft: light-dark(#535c62, #a3aeb4);
+  /* `rule` separa; `outline` delimita controlos (3:1). */
+  --color-rule: light-dark(#cbd2d6, #323b40);
+  --color-outline: light-dark(#747e85, #77838a);
+  --color-mark: light-dark(#1f3fe0, #8ea4ff);
+  --color-mark-pressed: light-dark(#1730b4, #b0bfff);
+  --color-on-mark: light-dark(#ffffff, #0c1126);
+  --color-correct: light-dark(#0b6340, #7cd4a9);
+  --color-correct-soft: light-dark(#ddede5, #152b22);
+  --color-almost: light-dark(#7a4f00, #ebc062);
+  --color-almost-soft: light-dark(#f3e7c9, #2c240f);
+  --color-wrong: light-dark(#a3261f, #f79c91);
+  --color-wrong-soft: light-dark(#f5dfdc, #351c1a);
+
+  --font-source: 'Commissioner', sans-serif;
+  --font-target: 'Ysabeau', sans-serif;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-strong: 600;
+  --font-weight-mark: 700;
+
+  /* Língua de origem */
+  --text-heading: 2rem;
+  --text-heading--line-height: 1.2;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.3;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.45;
+  --text-note: 0.9375rem;
+  --text-note--line-height: 1.45;
+
+  /* Língua-alvo. As três maiores usam-se só através de `TargetText`. */
+  --text-target-index: 1.75rem;
+  --text-target-phrase: 2.375rem;
+  --text-target-option: 2.75rem;
+  --text-target-form: 3.5rem;
+  --text-target-word: 11.5rem;
+  --text-target-title: 13rem;
+  --text-target-hero: 19rem;
+  --leading-target: 1.12;
+
+  --spacing-gutter: min(1.5rem, 6.5vw);
+  --spacing-touch: 3rem;
+  --container-lesson: 45rem;
+  --container-book: 72rem;
+  --radius-control: 0.25rem;
+
+  --ease-calm: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --default-transition-duration: 140ms;
+  --default-transition-timing-function: var(--ease-calm);
+  --animate-rise: rise 240ms var(--ease-calm);
+  --animate-enter: enter 240ms var(--ease-calm);
+  --animate-wave: wave 600ms ease-in-out infinite alternate;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(0.12em);
+    }
+  }
+  @keyframes wave {
+    to {
+      opacity: 0.2;
+    }
+  }
 }
 
 @layer base {
@@ -27,18 +118,47 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-surface text-text min-h-dvh font-sans antialiased;
+    @apply bg-paper text-ink font-source text-body font-normal min-h-dvh;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
   :focus-visible {
-    outline: 3px solid var(--brand);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
   }
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
     ::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* O fio: linha pontilhada de um índice. O que está feito passa a traço cheio. */
+@utility thread {
+  height: 3px;
+  background:
+    linear-gradient(var(--color-ink), var(--color-ink)) left / var(--thread-done, 0%) 100% no-repeat,
+    radial-gradient(circle, var(--color-outline) 1.1px, transparent 1.5px) left center / 8px 3px
+      repeat-x;
+}
+
+/* Palavra gigante: o tamanho sai da largura disponível. `--fit` é a largura da linha em em. */
+@utility target-fit {
+  font-size: min(var(--fit-max), var(--fit-max-width), calc(100cqi / var(--fit)));
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  /* Os diacríticos de cima e de baixo saem da linha: este espaço evita que toquem no resto. */
+  padding-block: 0.1em 0.14em;
+}
+
+/* Textos médios: crescem com a letra do sistema até a palavra mais longa encher a linha. */
+@utility target-flow {
+  font-size: min(var(--fit-max), calc(var(--fit-room) / var(--fit)));
+  line-height: var(--leading-target);
 }
