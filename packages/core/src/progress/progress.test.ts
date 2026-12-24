@@ -177,11 +177,11 @@ describe('lições abertas', () => {
     ]);
   });
 
-  it('o teste só fica feito quando passa', () => {
+  it('o teste só fica feito quando passa, mas falhar não tranca o que vem a seguir', () => {
     const answers = (...ids: string[]) => ids.map(option);
     let progress = record(empty, 't.test', answers('un', 'o', 'o', 'o', 'un'));
     expect(progress.lessons['t.test']).toMatchObject({ doneAt: null, bestScore: 0.4, runs: 1 });
-    expect(states(progress, ['t.test', 'l.3'])).toEqual(['open', 'locked']);
+    expect(states(progress, ['t.test', 'l.3'])).toEqual(['open', 'open']);
     progress = record(progress, 't.test', answers('un', 'un', 'un', 'un', 'o'), T0 + DAY);
     expect(states(progress, ['t.test', 'l.3'])).toEqual(['done', 'open']);
   });

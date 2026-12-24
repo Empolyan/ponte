@@ -47,3 +47,14 @@
 ## ADR-012 — APK com Capacitor
 
 2026-12-24. **Decisão:** o APK usa a mesma app, compilada com a base `/`, id `io.github.empolyan.ponte`, sem permissões além das necessárias. O WebView do Android não tem síntese de voz, por isso o som usa um plugin gratuito. O CI compila o APK e deixa-o como artefacto; a publicação numa Release só acontece com a aprovação do dono do produto.
+
+## ADR-013 — Regras do motor de lições
+
+2026-12-24. **Decisão:**
+
+- «Quase certo» é só para sinais em falta (e hífen trocado por espaço em romeno). Uma gralha é erro, porque em romeno uma letra muda a forma da palavra. «Quase» conta como acerto na nota.
+- Um exercício errado volta no fim da lição, até 3 vezes ao todo. No teste não se repete.
+- Ouvir e falar podem saltar-se: não conta como erro nem como treino.
+- Só a primeira resposta de cada sessão entra no registo que o FSRS vai usar.
+- A lição seguinte abre quando se chega ao fim da anterior. Chumbar no teste não tranca a unidade seguinte.
+- Até 7 dias de pausa não apagam a sequência de dias.

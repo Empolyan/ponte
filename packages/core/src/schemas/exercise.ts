@@ -23,9 +23,14 @@ const optionsSchema = z
   )
   .refine((options) => hasUniqueValues(options.map((option) => option.text)), 'opções repetidas');
 
+/** Indica se um texto está na língua-alvo ou na língua de origem. */
+const sideSchema = z.enum(['target', 'source']);
+
 const questionSchema = z.strictObject({
   id: idSchema,
   question: textSchema,
+  questionSide: sideSchema.default('source'),
+  optionsSide: sideSchema.default('source'),
   options: optionsSchema,
 });
 
@@ -38,9 +43,6 @@ const base = {
   /** Explicação curta mostrada quando a resposta falha. */
   explanation: richTextSchema,
 };
-
-/** Indica se um texto está na língua-alvo ou na língua de origem. */
-const sideSchema = z.enum(['target', 'source']);
 
 const multipleChoice = z.strictObject({
   ...base,

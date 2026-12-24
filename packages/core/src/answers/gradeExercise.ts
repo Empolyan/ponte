@@ -40,7 +40,7 @@ export interface FieldGrade {
   /** Resposta certa mais próxima. */
   answer: string;
   /** Língua de `given` e `answer`. `null` se o conteúdo não a indicar (compreensão oral). */
-  side: Side | null;
+  side: Side;
   /** Palavras com sinais em falta, quando `result` é `almost`. */
   words: WordIssue[];
 }
@@ -100,7 +100,7 @@ export function gradeExercise(
       const { options } = responseTo(exercise.type, response);
       return overall(
         exercise.questions.map((question) =>
-          gradeChoice(question.options, options[question.id], null),
+          gradeChoice(question.options, options[question.id], question.optionsSide),
         ),
       );
     }
@@ -173,7 +173,7 @@ function responseTo<T extends SupportedExerciseType>(type: T, response: Exercise
 function gradeChoice(
   options: readonly { id: string; text: string; correct: boolean }[],
   chosenId: string | undefined,
-  side: Side | null,
+  side: Side,
 ): FieldGrade {
   const chosen = options.find(({ id }) => id === chosenId);
   const given = chosen?.text ?? '';
