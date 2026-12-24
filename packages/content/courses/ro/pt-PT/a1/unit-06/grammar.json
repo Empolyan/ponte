@@ -1,0 +1,152 @@
+[
+  {
+    "id": "a1-u06.g.dias",
+    "title": "[[Luni]] já é «na segunda-feira»",
+    "summary": "O nome do dia, sozinho, também diz quando: [[luni]] é «segunda-feira» e «na segunda-feira».",
+    "explanation": [
+      "Não ponhas nada antes do dia, nem preposição nem artigo: [[Luni sunt la Cluj]].",
+      "O dia pode vir no início ou no fim da frase: [[Marți sunt acasă]], [[Sunt acasă marți]].",
+      "Isto serve para um dia certo. «Às segundas», todas as semanas, diz-se com outra forma, que fica para mais tarde."
+    ],
+    "comparison": "Nós dizemos «**na** terça» e «**no** sábado». O romeno faz como nós quando encurtamos: «terça estou em casa».",
+    "tables": [
+      {
+        "caption": "Uma palavra, dois usos",
+        "headers": ["Em português", "Em romeno"],
+        "rows": [
+          ["Hoje é **segunda-feira**.", "[[Astăzi este luni.]]"],
+          ["**Na segunda-feira** estou em Cluj.", "[[Luni sunt la Cluj.]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Vineri sunt la Timișoara.",
+        "source": "Na sexta-feira estou em Timișoara."
+      },
+      {
+        "target": "Nu suntem acasă joi.",
+        "source": "Não estamos em casa na quinta-feira."
+      },
+      {
+        "target": "Astăzi este marți.",
+        "source": "Hoje é terça-feira."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "În marți sunt la Porto.",
+        "right": "Marți sunt la Porto.",
+        "why": "«N**a** terça-feira» pede uma preposição em português. Em romeno, o dia vem sozinho."
+      }
+    ]
+  },
+  {
+    "id": "a1-u06.g.verbos-a",
+    "title": "[[Ascult]] e [[lucrez]]: os verbos em «-a»",
+    "summary": "Quase todos os verbos em «-a» seguem um de **dois modelos** no presente: uns fazem como [[ascult]], outros metem [[-ez]], como [[lucrez]].",
+    "explanation": [
+      "O infinitivo não diz qual é o modelo: [[a asculta]] faz [[ascult]], mas [[a lucra]] faz [[lucrez]]. Aprende cada verbo já com a forma de [[eu]].",
+      "Com [[noi]] e [[voi]], as terminações são as mesmas nos dois: [[ascultăm]], [[lucrăm]]; [[ascultați]], [[lucrați]].",
+      "[[El]] e [[ei]] têm a mesma forma: [[el lucrează]], [[ei lucrează]]. O resto da frase mostra de quem se fala.",
+      "Só há um presente. [[Lucrez]] é «trabalho» e também «estou a trabalhar»."
+    ],
+    "comparison": "Os nossos verbos em «-ar» seguem quase todos o mesmo modelo. Em romeno são dois, e não há uma regra segura para adivinhar qual é. Em troca, «ele trabalha» e «eles trabalham» dizem-se com a mesma palavra: [[lucrează]].",
+    "tables": [
+      {
+        "caption": "Os dois modelos",
+        "headers": ["Pessoa", "[[a asculta]]", "[[a lucra]]"],
+        "rows": [
+          ["[[eu]]", "[[ascult]]", "[[lucrez]]"],
+          ["[[tu]]", "[[asculți]]", "[[lucrezi]]"],
+          ["[[el]], [[ea]]", "[[ascultă]]", "[[lucrează]]"],
+          ["[[noi]]", "[[ascultăm]]", "[[lucrăm]]"],
+          ["[[voi]], [[dumneavoastră]]", "[[ascultați]]", "[[lucrați]]"],
+          ["[[ei]], [[ele]]", "[[ascultă]]", "[[lucrează]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Ascult muzică la birou.",
+        "source": "Ouço música no escritório."
+      },
+      {
+        "target": "Unde lucrați?",
+        "source": "Onde trabalha a senhora?"
+      },
+      {
+        "target": "Lucrăm sâmbătă.",
+        "source": "Trabalhamos no sábado."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Eu lucru la Cluj.",
+        "right": "Eu lucrez la Cluj.",
+        "why": "[[Lucru]] existe, mas quer dizer «coisa». O verbo é do modelo com [[-ez]]."
+      },
+      {
+        "wrong": "Ei lucrez acasă.",
+        "right": "Ei lucrează acasă.",
+        "why": "«Eles trabalham» usa a forma de [[el]], e não a de [[eu]]."
+      },
+      {
+        "wrong": "Sunt a lucra.",
+        "right": "Lucrez.",
+        "why": "O romeno não tem «estar a»: o presente chega para «estou a trabalhar»."
+      }
+    ]
+  },
+  {
+    "id": "a1-u06.g.verbos-esc",
+    "title": "[[Vorbesc]], [[vorbești]], [[vorbește]]: os verbos em «-i»",
+    "summary": "Muitos verbos em «-i» fazem o presente em [[-esc]], [[-ești]], [[-ește]], [[-im]], [[-iți]], [[-esc]].",
+    "explanation": [
+      "[[Vorbesc românește]] e [[locuiesc la Lisabona]] já sabias de cor. Com estas terminações passas a falar de toda a gente: [[vorbești]], [[locuim]].",
+      "Aqui, [[ei]] tem a forma de [[eu]]: [[eu citesc]], [[ei citesc]]. Nos verbos em «-a» era ao contrário: [[ei]] tinha a forma de [[el]].",
+      "Nem todos os verbos em «-i» são assim. Os outros chegam mais tarde."
+    ],
+    "comparison": "Em português, «falo» e «falam» não se confundem. Em romeno, [[vorbesc]] serve para os dois. Se houver dúvida, junta o pronome ou o nome: [[ei vorbesc]].",
+    "tables": [
+      {
+        "caption": "Dois verbos com [[-esc]]",
+        "headers": ["Pessoa", "[[a vorbi]]", "[[a locui]]"],
+        "rows": [
+          ["[[eu]]", "[[vorbesc]]", "[[locuiesc]]"],
+          ["[[tu]]", "[[vorbești]]", "[[locuiești]]"],
+          ["[[el]], [[ea]]", "[[vorbește]]", "[[locuiește]]"],
+          ["[[noi]]", "[[vorbim]]", "[[locuim]]"],
+          ["[[voi]], [[dumneavoastră]]", "[[vorbiți]]", "[[locuiți]]"],
+          ["[[ei]], [[ele]]", "[[vorbesc]]", "[[locuiesc]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Voi vorbiți foarte bine românește!",
+        "source": "Vocês falam muito bem romeno!"
+      },
+      {
+        "target": "Irina citește o carte.",
+        "source": "A Irina está a ler um livro."
+      },
+      {
+        "target": "Nu locuim la București.",
+        "source": "Não moramos em Bucareste."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Ei vorbește românește.",
+        "right": "Ei vorbesc românește.",
+        "why": "«Eles falam» tem a mesma forma que «eu falo», e não a de «ele fala»."
+      },
+      {
+        "wrong": "Eu vorbez portugheză.",
+        "right": "Eu vorbesc portugheză.",
+        "why": "[[-ez]] é só dos verbos em «-a». [[A vorbi]] acaba em «-i» e leva [[-esc]]."
+      }
+    ]
+  }
+]

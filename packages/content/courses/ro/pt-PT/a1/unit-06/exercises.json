@@ -1,0 +1,2141 @@
+[
+  {
+    "id": "a1-u06.ex.001",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u06.v.zi", "a1-u06.v.astazi", "a1-u05.v.bun"],
+      "grammar": []
+    },
+    "prompt": "Astăzi este o zi bună.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hoje estou bem.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "É uma boa semana.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Hoje é um bom dia.",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Zi]] é «dia» e, em romeno, é feminino: [[o zi bună]]. [[Săptămână]] seria «semana»."
+  },
+  {
+    "id": "a1-u06.ex.002",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.luni",
+        "a1-u06.v.marti",
+        "a1-u06.v.miercuri",
+        "a1-u06.v.joi",
+        "a1-u06.v.vineri",
+        "a1-u06.v.saptamana"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "luni",
+        "source": "segunda-feira"
+      },
+      {
+        "target": "marți",
+        "source": "terça-feira"
+      },
+      {
+        "target": "miercuri",
+        "source": "quarta-feira"
+      },
+      {
+        "target": "joi",
+        "source": "quinta-feira"
+      },
+      {
+        "target": "vineri",
+        "source": "sexta-feira"
+      },
+      {
+        "target": "săptămână",
+        "source": "semana"
+      }
+    ],
+    "explanation": "Pensa nos astros: Lua, Marte, Mercúrio, Júpiter e Vénus, por esta ordem, de segunda a sexta."
+  },
+  {
+    "id": "a1-u06.ex.003",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u06.v.miercuri"],
+      "grammar": ["a1-u06.g.dias"]
+    },
+    "template": "{1} sunt la Iași.",
+    "translation": "Na quarta-feira estou em Iași.",
+    "options": [
+      {
+        "id": "a",
+        "text": "În miercuri",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Miercuri",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "La miercuri",
+        "correct": false
+      }
+    ],
+    "explanation": "«N**a** quarta-feira» tem preposição e artigo. Em romeno, o dia não leva nem uma coisa nem outra."
+  },
+  {
+    "id": "a1-u06.ex.004",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u06.v.astazi", "a1-u06.v.joi", "a1-u05.v.acasa"],
+      "grammar": ["a1-u06.g.dias"]
+    },
+    "prompt": "Hoje é quinta-feira e estou em casa.",
+    "bank": ["în", "este", "astăzi", "joi", "sunt", "vineri", "și", "ești", "acasă"],
+    "answers": [
+      ["astăzi", "este", "joi", "și", "sunt", "acasă"],
+      ["este", "joi", "astăzi", "și", "sunt", "acasă"],
+      ["sunt", "acasă", "și", "astăzi", "este", "joi"],
+      ["sunt", "acasă", "și", "este", "joi", "astăzi"]
+    ],
+    "sentence": "Astăzi este joi și sunt acasă.",
+    "explanation": "«É» é [[este]] e «estou» é [[sunt]]. [[În]] sobra: nem o dia nem [[acasă]] precisam dele."
+  },
+  {
+    "id": "a1-u06.ex.005",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u06.v.luni", "a1-u06.v.marti", "a1-u06.v.miercuri", "a1-u06.v.vineri"],
+      "grammar": ["a1-u06.g.dias"]
+    },
+    "transcript": [
+      {
+        "target": "Unde ești luni?",
+        "source": "Onde estás na segunda-feira?"
+      },
+      {
+        "target": "Luni sunt la Cluj. Marți și miercuri sunt la Brașov.",
+        "source": "Na segunda-feira estou em Cluj. Na terça e na quarta-feira estou em Brașov."
+      },
+      {
+        "target": "Și vineri?",
+        "source": "E na sexta-feira?"
+      },
+      {
+        "target": "Vineri sunt acasă!",
+        "source": "Na sexta-feira estou em casa!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u06.ex.005.q1",
+        "question": "Em que dia está em Cluj?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Na terça-feira",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Na segunda-feira",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Na sexta-feira",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u06.ex.005.q2",
+        "question": "Onde está na quarta-feira?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Em casa",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Em Cluj",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Em Brașov",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "Em Cluj está só na segunda: [[luni]]. [[Marți și miercuri]], terça e quarta, são passadas em Brașov."
+  },
+  {
+    "id": "a1-u06.ex.006",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u06.v.marti", "a1-u06.v.miercuri", "a1-u06.v.vineri"],
+      "grammar": []
+    },
+    "template": "luni, {1}, {2}, joi, {3}",
+    "translation": "segunda-feira, terça-feira, quarta-feira, quinta-feira, sexta-feira",
+    "blanks": [
+      {
+        "answers": ["marți"]
+      },
+      {
+        "answers": ["miercuri"]
+      },
+      {
+        "answers": ["vineri"]
+      }
+    ],
+    "explanation": "Terça é o dia de Marte, quarta o de Mercúrio e sexta o de Vénus. Todos acabam em [[-i]], mesmo que mal se ouça."
+  },
+  {
+    "id": "a1-u06.ex.007",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u06.v.zi", "a1-u06.v.astazi", "a1-u02.v.ce"],
+      "grammar": ["a1-u02.g.perguntas"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Que dia é hoje?",
+    "answers": [
+      "Ce zi este astăzi?",
+      "Ce zi( este| e|-i| avem) (astăzi|azi)?",
+      "(Astăzi|Azi) ce zi (este|e)?",
+      "În ce zi suntem( astăzi| azi|)?"
+    ],
+    "explanation": "«Que dia» é [[ce zi]]. Primeiro vem a pergunta, depois o verbo e, no fim, «hoje»."
+  },
+  {
+    "id": "a1-u06.ex.008",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.luni",
+        "a1-u06.v.marti",
+        "a1-u06.v.miercuri",
+        "a1-u06.v.joi",
+        "a1-u06.v.vineri"
+      ],
+      "grammar": []
+    },
+    "prompt": "luni: Cluj\nmarți: Cluj\nmiercuri: acasă\njoi: Brașov\nvineri: acasă",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Na quinta-feira está em Brașov.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Na terça-feira está em casa.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Na sexta-feira está em Cluj.",
+        "correct": false
+      }
+    ],
+    "explanation": "É uma agenda. Em casa está na quarta, [[miercuri]], e na sexta, [[vineri]]; em Cluj, na segunda e na terça."
+  },
+  {
+    "id": "a1-u06.ex.009",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u06.v.vineri", "a1-u05.v.acasa"],
+      "grammar": ["a1-u06.g.dias"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Na sexta-feira estamos em casa.",
+    "answers": [
+      "Vineri suntem acasă.",
+      "Vineri (noi )suntem acasă.",
+      "(Noi )suntem acasă vineri.",
+      "Noi vineri suntem acasă."
+    ],
+    "explanation": "Basta o nome do dia, sem nada que traduza o «na». [[Acasă]] também já traz o «em»."
+  },
+  {
+    "id": "a1-u06.ex.010",
+    "type": "speaking",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.luni",
+        "a1-u06.v.marti",
+        "a1-u06.v.miercuri",
+        "a1-u06.v.joi",
+        "a1-u06.v.vineri"
+      ],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "luni, marți, miercuri, joi, vineri",
+      "source": "segunda, terça, quarta, quinta, sexta"
+    },
+    "alternatives": [],
+    "explanation": "O [[i]] final é só um sopro: [[luni]] e [[marți]] têm uma sílaba. Só em [[joi]] ele se ouve bem."
+  },
+  {
+    "id": "a1-u06.ex.011",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u06.v.sambata", "a1-u06.v.duminica"],
+      "grammar": ["a1-u06.g.dias"]
+    },
+    "prompt": "Sâmbătă și duminică suntem la Brașov.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Na sexta-feira e no sábado estamos em Brașov.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "No sábado e no domingo estamos em Brașov.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "No sábado e no domingo estou em Brașov.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Sâmbătă]] é «sábado» e [[duminică]] é «domingo». [[Suntem]] é «estamos»; «estou» seria [[sunt]]."
+  },
+  {
+    "id": "a1-u06.ex.012",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u06.v.a-lucra"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "template": "Raluca {1} la Porto.",
+    "translation": "A Raluca trabalha no Porto.",
+    "options": [
+      {
+        "id": "a",
+        "text": "lucrez",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "lucrează",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "lucrezi",
+        "correct": false
+      }
+    ],
+    "explanation": "Fala-se da Raluca, por isso a forma é a de [[ea]]. [[Lucrez]] é para [[eu]] e [[lucrezi]] para [[tu]]."
+  },
+  {
+    "id": "a1-u06.ex.013",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u06.v.a-asculta"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "lemma": "a asculta",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["ascult"]
+      },
+      {
+        "label": "tu",
+        "answers": ["asculți"]
+      },
+      {
+        "label": "el",
+        "answers": ["ascultă"]
+      },
+      {
+        "label": "noi",
+        "answers": ["ascultăm"]
+      }
+    ],
+    "explanation": "Este verbo não mete [[-ez]]: com [[eu]], acaba na consoante. Com [[tu]], o [[t]] passa a [[ț]]."
+  },
+  {
+    "id": "a1-u06.ex.014",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u06.v.a-lucra", "a1-u06.v.birou"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "template": "Eu {1} la birou, dar ei {2} acasă.",
+    "translation": "Eu trabalho no escritório, mas eles trabalham em casa.",
+    "blanks": [
+      {
+        "answers": ["lucrez", "muncesc"]
+      },
+      {
+        "answers": ["lucrează", "muncesc"]
+      }
+    ],
+    "explanation": "«Trabalho» leva [[-ez]]. «Eles trabalham» tem a mesma forma que «ele trabalha», em [[-ează]]."
+  },
+  {
+    "id": "a1-u06.ex.015",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u06.v.a-lucra", "a1-u06.v.de-luni-pana-vineri"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "prompt": "Trabalhamos de segunda a sexta-feira.",
+    "bank": ["joi", "de", "lucrez", "luni", "până", "lucrăm", "vineri", "din"],
+    "answers": [
+      ["lucrăm", "de", "luni", "până", "vineri"],
+      ["de", "luni", "până", "vineri", "lucrăm"]
+    ],
+    "sentence": "Lucrăm de luni până vineri.",
+    "explanation": "Com «nós», os verbos em «-a» acabam em [[-ăm]]. O nosso «de… a…» é [[de]]… [[până]]…: [[din]] sobra."
+  },
+  {
+    "id": "a1-u06.ex.016",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u06.v.a-asculta", "a1-u06.v.muzica"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Estou a ouvir música.",
+    "answers": ["Ascult muzică.", "(Eu )ascult (muzică|muzica|niște muzică)."],
+    "explanation": "Não traduzas o «estou a»: o romeno só tem um presente. [[A asculta]] não leva [[-ez]]."
+  },
+  {
+    "id": "a1-u06.ex.017",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.a-lucra",
+        "a1-u06.v.a-asculta",
+        "a1-u06.v.muzica",
+        "a1-u06.v.de-luni-pana-vineri"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Unde lucrați?",
+        "source": "Onde trabalha a senhora?"
+      },
+      {
+        "target": "Lucrez la Timișoara, de luni până joi.",
+        "source": "Trabalho em Timișoara, de segunda a quinta-feira."
+      },
+      {
+        "target": "Și vineri?",
+        "source": "E na sexta-feira?"
+      },
+      {
+        "target": "Vineri lucrez acasă și ascult muzică.",
+        "source": "Na sexta-feira trabalho em casa e ouço música."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u06.ex.017.q1",
+        "question": "Em que dias trabalha em Timișoara?",
+        "options": [
+          {
+            "id": "a",
+            "text": "De segunda a sexta-feira",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "De segunda a quinta-feira",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Só na quinta-feira",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u06.ex.017.q2",
+        "question": "O que faz na sexta-feira?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Trabalha em casa",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Não trabalha",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Trabalha no escritório",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Până joi]] é «até quinta». Na sexta também trabalha, mas [[acasă]]."
+  },
+  {
+    "id": "a1-u06.ex.018",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u06.v.a-asculta", "a1-u06.v.muzica", "a1-u06.v.birou"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Ascultați muzică la birou?",
+    "answers": [
+      "Ouve música no escritório?",
+      "(O senhor |A senhora |Você |)(ouve|escuta|está a ouvir|está a escutar) música no escritório?",
+      "(Vocês |Os senhores |As senhoras |)(ouvem|escutam|estão a ouvir|estão a escutar) música no escritório?"
+    ],
+    "explanation": "[[-ați]] é a forma de [[voi]] e de [[dumneavoastră]]: pode ser «ouvem» ou, com cortesia, «ouve». «Ouves» seria [[asculți]]."
+  },
+  {
+    "id": "a1-u06.ex.019",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u06.v.a-lucra", "a1-u06.v.sambata", "a1-u06.v.duminica"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Ei lucrează sâmbătă, dar duminică sunt acasă.",
+      "source": "Eles trabalham no sábado, mas no domingo estão em casa."
+    },
+    "alternatives": [],
+    "explanation": "[[Lucrează]] tem [[ea]] numa só sílaba e acaba em [[ă]]. Em [[sâmbătă]], a primeira vogal é [[â]] e as outras duas são [[ă]]."
+  },
+  {
+    "id": "a1-u06.ex.020",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u06.v.a-lucra", "a1-u06.v.birou", "a1-u06.v.a-asculta", "a1-u06.v.muzica"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Lucrez la birou și ascult muzică.",
+      "source": "Trabalho no escritório e ouço música."
+    },
+    "alternatives": [],
+    "explanation": "Em [[birou]], a força está no fim. [[Ascult]] acaba mesmo em «lt»: não juntes nenhuma vogal."
+  },
+  {
+    "id": "a1-u06.ex.021",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u06.v.a-invata"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "template": "Sofia {1} acasă.",
+    "translation": "A Sofia está a estudar em casa.",
+    "options": [
+      {
+        "id": "a",
+        "text": "învăț",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "înveți",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "învață",
+        "correct": true
+      }
+    ],
+    "explanation": "Fala-se da Sofia: a forma acaba em [[-ă]], como [[ascultă]]. [[Învăț]] é para [[eu]] e [[înveți]] para [[tu]]."
+  },
+  {
+    "id": "a1-u06.ex.022",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u06.v.lectie", "a1-u03.v.doi"],
+      "grammar": []
+    },
+    "prompt": "Astăzi am două lecții.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hoje tenho duas palavras.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Hoje tenho duas aulas.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Hoje tenho dois livros.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Lecții]] é o plural de [[lecție]], «aula». «Palavras» seria [[cuvinte]] e «livros» seria [[cărți]]."
+  },
+  {
+    "id": "a1-u06.ex.023",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.a-invata",
+        "a1-u06.v.a-dansa",
+        "a1-u06.v.a-lucra",
+        "a1-u06.v.a-asculta",
+        "a1-u06.v.cuvant",
+        "a1-u06.v.lectie"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "a învăța",
+        "source": "aprender"
+      },
+      {
+        "target": "a dansa",
+        "source": "dançar"
+      },
+      {
+        "target": "a lucra",
+        "source": "trabalhar"
+      },
+      {
+        "target": "a asculta",
+        "source": "ouvir"
+      },
+      {
+        "target": "cuvânt",
+        "source": "palavra"
+      },
+      {
+        "target": "lecție",
+        "source": "aula"
+      }
+    ],
+    "explanation": "[[A lucra]] não é «lucrar» e [[lecție]] é mais vezes «aula» do que «lição». [[Cuvânt]] não se parece com «palavra»: decora-o."
+  },
+  {
+    "id": "a1-u06.ex.024",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u06.v.a-invata"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "lemma": "a învăța",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["învăț"]
+      },
+      {
+        "label": "tu",
+        "answers": ["înveți"]
+      },
+      {
+        "label": "ea",
+        "answers": ["învață"]
+      },
+      {
+        "label": "voi",
+        "answers": ["învățați"]
+      }
+    ],
+    "explanation": "Repara na segunda vogal: [[ă]] com [[eu]] e [[voi]], [[e]] com [[tu]] e [[a]] com [[ea]]."
+  },
+  {
+    "id": "a1-u06.ex.025",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u06.v.a-asculta", "a1-u06.v.radio", "a1-u06.v.in-fiecare-zi"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "template": "— Ce {1}, Andrei?\n— Radio. {2} radio în fiecare zi!",
+    "translation": "— O que estás a ouvir, Andrei?\n— Rádio. Ouço rádio todos os dias!",
+    "blanks": [
+      {
+        "answers": ["asculți"]
+      },
+      {
+        "answers": ["Ascult"]
+      }
+    ],
+    "explanation": "A pergunta é para [[tu]]: o [[t]] passa a [[ț]] e junta-se um [[i]]. A resposta é de [[eu]], sem terminação nenhuma."
+  },
+  {
+    "id": "a1-u06.ex.026",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u06.v.a-invata", "a1-u06.v.cuvant", "a1-u06.v.in-fiecare-zi"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Aprendo cinco palavras todos os dias.",
+    "answers": [
+      "Învăț cinci cuvinte în fiecare zi.",
+      "(Eu )învăț (cinci|5) cuvinte (în fiecare zi|zilnic|pe zi).",
+      "(În fiecare zi|Zilnic) (eu )învăț (cinci|5) cuvinte."
+    ],
+    "explanation": "No plural, [[cuvânt]] passa a [[cuvinte]]. Em «todos os dias», o romeno usa o singular: [[zi]]."
+  },
+  {
+    "id": "a1-u06.ex.027",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u06.v.a-dansa", "a1-u05.v.foarte", "a1-u01.v.bine"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "prompt": "O Vlad e a Ana dançam muito bem.",
+    "bank": ["dansez", "Ana", "foarte", "dansează", "și", "bună", "Vlad", "bine", "dansăm"],
+    "answers": [
+      ["Vlad", "și", "Ana", "dansează", "foarte", "bine"],
+      ["Ana", "și", "Vlad", "dansează", "foarte", "bine"]
+    ],
+    "sentence": "Vlad și Ana dansează foarte bine.",
+    "explanation": "São duas pessoas, mas a forma é a mesma de «ela dança». [[Bună]] é «boa»; «bem» é [[bine]]."
+  },
+  {
+    "id": "a1-u06.ex.028",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.a-invata",
+        "a1-u06.v.lectie",
+        "a1-u06.v.radio",
+        "a1-u06.v.cuvant",
+        "a1-u06.v.a-asculta"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Rita, înveți românește?",
+        "source": "Rita, estás a aprender romeno?"
+      },
+      {
+        "target": "Da. Am o lecție marți și o lecție joi.",
+        "source": "Sim. Tenho uma aula na terça e uma aula na quinta-feira."
+      },
+      {
+        "target": "Și acasă?",
+        "source": "E em casa?"
+      },
+      {
+        "target": "Acasă ascult radio și învăț cuvinte.",
+        "source": "Em casa ouço rádio e aprendo palavras."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u06.ex.028.q1",
+        "question": "Quantas aulas tem por semana?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Uma",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Duas",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Três",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u06.ex.028.q2",
+        "question": "O que faz em casa?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ouve rádio e dança",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Ouve rádio e aprende palavras",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Fala romeno com a família",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "Há uma aula [[marți]] e outra [[joi]]: são duas. Em casa, [[învăț cuvinte]] é «aprendo palavras»."
+  },
+  {
+    "id": "a1-u06.ex.029",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u06.v.a-dansa", "a1-u06.v.a-asculta", "a1-u06.v.sambata", "a1-u06.v.duminica"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Sâmbătă dansăm, duminică ascultăm muzică.",
+    "answers": [
+      "No sábado dançamos, no domingo ouvimos música.",
+      "(No sábado|Sábado) (dançamos|vamos dançar)(,| e) (no domingo|domingo) (ouvimos|escutamos|vamos ouvir) música."
+    ],
+    "explanation": "[[-ăm]] é a terminação de «nós». Os dias não têm preposição em romeno, mas em português sim: «no sábado»."
+  },
+  {
+    "id": "a1-u06.ex.030",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u06.v.a-invata", "a1-u06.v.cuvant", "a1-u06.v.in-fiecare-zi"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Învățăm zece cuvinte în fiecare zi.",
+      "source": "Aprendemos dez palavras todos os dias."
+    },
+    "alternatives": ["Învățăm (zece|10) cuvinte în fiecare zi."],
+    "explanation": "No início da palavra escreve-se [[î]]: [[învățăm]], [[în]]. O mesmo som, no meio, é [[â]], como em [[cuvânt]]."
+  },
+  {
+    "id": "a1-u06.ex.031",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u06.v.a-locui", "a1-u02.v.ei"],
+      "grammar": []
+    },
+    "prompt": "Ei locuiesc la Cluj.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ele mora em Cluj.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Eu moro em Cluj.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Eles moram em Cluj.",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Ei]] é «eles». [[Locuiesc]] também serve para «eu moro», mas aqui o pronome tira a dúvida. «Ele» seria [[el]]."
+  },
+  {
+    "id": "a1-u06.ex.032",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u06.v.a-locui"],
+      "grammar": ["a1-u06.g.verbos-esc"]
+    },
+    "template": "Irina {1} la Iași.",
+    "translation": "A Irina mora em Iași.",
+    "options": [
+      {
+        "id": "a",
+        "text": "locuiesc",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "locuiește",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "locuiești",
+        "correct": false
+      }
+    ],
+    "explanation": "Fala-se de uma só pessoa. [[-esc]] é para [[eu]] e para [[ei]]; [[-ești]] é para [[tu]]."
+  },
+  {
+    "id": "a1-u06.ex.033",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u06.v.a-vorbi"],
+      "grammar": ["a1-u06.g.verbos-esc"]
+    },
+    "lemma": "a vorbi",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "tu",
+        "answers": ["vorbești"]
+      },
+      {
+        "label": "el",
+        "answers": ["vorbește"]
+      },
+      {
+        "label": "noi",
+        "answers": ["vorbim"]
+      },
+      {
+        "label": "voi",
+        "answers": ["vorbiți"]
+      },
+      {
+        "label": "ei",
+        "answers": ["vorbesc"]
+      }
+    ],
+    "explanation": "[[Noi]] e [[voi]] não levam [[-esc]]: acabam em [[-im]] e [[-iți]]. [[Ei]] volta à forma que já sabias para [[eu]]."
+  },
+  {
+    "id": "a1-u06.ex.034",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.romana",
+        "a1-u06.v.engleza",
+        "a1-u06.v.franceza",
+        "a1-u06.v.putin",
+        "a1-u02.v.romanca",
+        "a1-u02.v.limba"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "română",
+        "source": "romeno (língua)"
+      },
+      {
+        "target": "româncă",
+        "source": "romena"
+      },
+      {
+        "target": "engleză",
+        "source": "inglês (língua)"
+      },
+      {
+        "target": "franceză",
+        "source": "francês (língua)"
+      },
+      {
+        "target": "limbă",
+        "source": "língua"
+      },
+      {
+        "target": "puțin",
+        "source": "pouco"
+      }
+    ],
+    "explanation": "As línguas são femininas e acabam em [[ă]]. Não troques [[română]], a língua, por [[româncă]], a mulher."
+  },
+  {
+    "id": "a1-u06.ex.035",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.a-vorbi",
+        "a1-u06.v.a-citi",
+        "a1-u06.v.romana",
+        "a1-u06.v.engleza",
+        "a1-u06.v.franceza"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Andrei, ce limbi vorbești?",
+        "source": "Andrei, que línguas falas?"
+      },
+      {
+        "target": "Română și engleză. Citesc în franceză, dar nu vorbesc.",
+        "source": "Romeno e inglês. Leio em francês, mas não falo."
+      },
+      {
+        "target": "Eu vorbesc franceză, dar nu citesc bine.",
+        "source": "Eu falo francês, mas não leio bem."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u06.ex.035.q1",
+        "question": "Que línguas fala o Andrei?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Romeno e inglês",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Romeno e francês",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Inglês e francês",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u06.ex.035.q2",
+        "question": "O que faz o Andrei em francês?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fala",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Lê",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Fala e lê",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "O Andrei só lê em francês: [[citesc]], mas [[nu vorbesc]]. Quem fala francês é a outra pessoa."
+  },
+  {
+    "id": "a1-u06.ex.036",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u06.v.franceza", "a1-u06.v.engleza", "a1-u06.v.romana"],
+      "grammar": []
+    },
+    "template": "— Vorbești {1}, Ana?\n— Nu. Vorbesc {2} și {3}.",
+    "translation": "— Falas francês, Ana?\n— Não. Falo inglês e romeno.",
+    "blanks": [
+      {
+        "answers": ["franceză", "franceza", "franțuzește", "limba franceză"]
+      },
+      {
+        "answers": ["engleză", "engleza", "englezește", "limba engleză"]
+      },
+      {
+        "answers": ["română", "româna", "românește", "limba română"]
+      }
+    ],
+    "explanation": "Os nomes das línguas acabam em [[ă]] e não levam artigo aqui, tal como em «falo inglês»."
+  },
+  {
+    "id": "a1-u06.ex.037",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u06.v.a-vorbi", "a1-u06.v.putin"],
+      "grammar": ["a1-u06.g.verbos-esc"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Falo um pouco de romeno.",
+    "answers": [
+      "Vorbesc puțin românește.",
+      "(Eu )vorbesc (puțin|un pic) românește.",
+      "(Eu )vorbesc (puțin|puțină|un pic de|puțin limba) română."
+    ],
+    "explanation": "[[Puțin]] é «pouco» e «um pouco». Não traduzas o «de»: [[puțin românește]]."
+  },
+  {
+    "id": "a1-u06.ex.038",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u06.v.a-vorbi", "a1-u02.v.limba", "a1-u02.v.dumneavoastra"],
+      "grammar": ["a1-u06.g.verbos-esc"]
+    },
+    "prompt": "Que línguas fala a senhora?",
+    "bank": ["ce", "limbă", "dumneavoastră", "limbi", "vorbește", "vorbiți", "cine"],
+    "answers": [
+      ["ce", "limbi", "vorbiți", "dumneavoastră"],
+      ["dumneavoastră", "ce", "limbi", "vorbiți"],
+      ["ce", "limbi", "vorbiți"]
+    ],
+    "sentence": "Ce limbi vorbiți dumneavoastră?",
+    "explanation": "[[Dumneavoastră]] pede a forma de [[voi]]: não é [[vorbește]]. [[Limbi]] é o plural de [[limbă]]."
+  },
+  {
+    "id": "a1-u06.ex.039",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u06.v.a-citi"],
+      "grammar": ["a1-u06.g.verbos-esc"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Citim un ziar portughez.",
+    "answers": [
+      "Estamos a ler um jornal português.",
+      "(Nós )(estamos a ler|lemos) um jornal português."
+    ],
+    "explanation": "[[A citi]] é «ler», não «citar», e [[-im]] é a terminação de «nós». «Lemos» e «estamos a ler» servem os dois."
+  },
+  {
+    "id": "a1-u06.ex.040",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u06.v.a-locui", "a1-u06.v.a-lucra", "a1-u02.v.unde"],
+      "grammar": ["a1-u06.g.verbos-esc", "a1-u06.g.verbos-a"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Onde moras e onde trabalhas?",
+    "answers": [
+      "Unde locuiești și unde lucrezi?",
+      "(Tu )unde (locuiești|stai|trăiești) și unde (lucrezi|muncești)?",
+      "Unde (locuiești|stai|trăiești) tu și unde (lucrezi|muncești)?"
+    ],
+    "explanation": "Com [[tu]], cada modelo tem o seu fim: [[-ești]] nos verbos com [[-esc]] e [[-ezi]] nos verbos com [[-ez]]."
+  },
+  {
+    "id": "a1-u06.ex.041",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u06.v.a-locui", "a1-u06.v.a-vorbi"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Locuim la Lisabona și vorbim portugheză.",
+      "source": "Moramos em Lisboa e falamos português."
+    },
+    "alternatives": [],
+    "explanation": "Em [[locuim]] e [[vorbim]], a força está no [[i]] e o «m» diz-se com os lábios fechados, sem vogal nasal."
+  },
+  {
+    "id": "a1-u06.ex.042",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u06.v.si-eu"],
+      "grammar": []
+    },
+    "prompt": "Um colega diz-te que está a aprender romeno. Tu também estás. O que respondes?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Eu și!",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Și tu!",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Și eu!",
+        "correct": true
+      }
+    ],
+    "explanation": "«Eu também» diz-se pela ordem contrária: primeiro [[și]], depois a pessoa. [[Și tu]] seria «tu também»."
+  },
+  {
+    "id": "a1-u06.ex.043",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u06.v.singur", "a1-u06.v.a-locui"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "template": "Elena nu locuiește {1}.",
+    "translation": "A Elena não mora sozinha.",
+    "options": [
+      {
+        "id": "a",
+        "text": "singur",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "singură",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "singuri",
+        "correct": false
+      }
+    ],
+    "explanation": "Fala-se de uma mulher: o adjetivo leva [[ă]], como [[bună]]. [[Singur]] é para um homem e [[singuri]] para vários."
+  },
+  {
+    "id": "a1-u06.ex.044",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.a-lucra",
+        "a1-u06.v.a-asculta",
+        "a1-u06.v.a-invata",
+        "a1-u06.v.joi",
+        "a1-u06.v.vineri",
+        "a1-u06.v.sambata",
+        "a1-u06.v.duminica"
+      ],
+      "grammar": []
+    },
+    "prompt": "Lucrez de luni până joi.\nVineri sunt acasă.\nSâmbătă ascult muzică.\nDuminică învăț portugheză.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trabalha de segunda a sexta-feira.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "No domingo ouve música.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "No domingo estuda português.",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Până joi]] é «até quinta»: na sexta já está em casa. Ouvir música é no sábado, [[sâmbătă]]."
+  },
+  {
+    "id": "a1-u06.ex.045",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.a-lucra",
+        "a1-u06.v.lectie",
+        "a1-u06.v.a-citi",
+        "a1-u06.v.miercuri",
+        "a1-u06.v.joi",
+        "a1-u06.v.vineri"
+      ],
+      "grammar": []
+    },
+    "template": "miercuri: {1} la birou\njoi: am o {2} de engleză\nvineri: {3} o carte",
+    "translation": "quarta-feira: trabalho no escritório\nquinta-feira: tenho uma aula de inglês\nsexta-feira: leio um livro",
+    "blanks": [
+      {
+        "answers": ["lucrez", "muncesc"]
+      },
+      {
+        "answers": ["lecție", "oră"]
+      },
+      {
+        "answers": ["citesc"]
+      }
+    ],
+    "explanation": "Cada verbo com o seu modelo: [[a lucra]] mete [[-ez]] e [[a citi]] mete [[-esc]]. «Aula» é [[lecție]]."
+  },
+  {
+    "id": "a1-u06.ex.046",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u06.v.mereu", "a1-u06.v.birou"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Estás sempre no escritório!",
+    "answers": [
+      "Ești mereu la birou!",
+      "(Tu )(ești|stai) (mereu|întotdeauna|tot timpul) la birou!",
+      "(Mereu|Întotdeauna) (ești|stai) la birou!"
+    ],
+    "explanation": "«Sempre» é [[mereu]] e vem normalmente logo depois do verbo. «No escritório» é [[la birou]], sem artigo."
+  },
+  {
+    "id": "a1-u06.ex.047",
+    "type": "wordBank",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.si-eu",
+        "a1-u06.v.a-locui",
+        "a1-u06.v.singur",
+        "a1-u06.v.a-citi",
+        "a1-u06.v.in-fiecare-zi"
+      ],
+      "grammar": ["a1-u06.g.verbos-esc"]
+    },
+    "prompt": "Eu também moro sozinho e leio todos os dias.",
+    "bank": [
+      "citesc",
+      "fiecare",
+      "în",
+      "eu",
+      "zile",
+      "singură",
+      "zi",
+      "și",
+      "locuiesc",
+      "singur",
+      "și",
+      "citește"
+    ],
+    "answers": [
+      ["și", "eu", "locuiesc", "singur", "și", "citesc", "în", "fiecare", "zi"],
+      ["și", "eu", "locuiesc", "singur", "și", "în", "fiecare", "zi", "citesc"],
+      ["și", "eu", "citesc", "în", "fiecare", "zi", "și", "locuiesc", "singur"]
+    ],
+    "sentence": "Și eu locuiesc singur și citesc în fiecare zi.",
+    "explanation": "O primeiro [[și]] é «também»; o segundo é «e». Quem fala é um homem, por isso [[singur]], e «todos os dias» usa o singular [[zi]]."
+  },
+  {
+    "id": "a1-u06.ex.048",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.obisnuit",
+        "a1-u06.v.a-invata",
+        "a1-u06.v.mereu",
+        "a1-u06.v.a-citi",
+        "a1-u06.v.a-dansa",
+        "a1-u06.v.si-eu"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Vlad, astăzi lucrezi?",
+        "source": "Vlad, hoje trabalhas?"
+      },
+      {
+        "target": "Nu, este o zi obișnuită: învăț și citesc.",
+        "source": "Não, é um dia normal: estudo e leio."
+      },
+      {
+        "target": "Citești mereu!",
+        "source": "Estás sempre a ler!"
+      },
+      {
+        "target": "Nu mereu: sâmbătă dansez!",
+        "source": "Nem sempre: no sábado vou dançar!"
+      },
+      {
+        "target": "Și eu!",
+        "source": "Eu também!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u06.ex.048.q1",
+        "question": "O que faz hoje o Vlad?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Estuda e lê",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Trabalha no escritório",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Vai dançar",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u06.ex.048.q2",
+        "question": "O que fazem os dois no sábado?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Leem",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Dançam",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Estudam",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[O zi obișnuită]] é «um dia normal»: hoje o Vlad estuda e lê. [[Și eu]] responde a [[sâmbătă dansez]]: dançam os dois."
+  },
+  {
+    "id": "a1-u06.ex.049",
+    "type": "translation",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.sambata",
+        "a1-u06.v.duminica",
+        "a1-u06.v.a-invata",
+        "a1-u06.v.romana",
+        "a1-u06.v.a-asculta",
+        "a1-u06.v.a-citi"
+      ],
+      "grammar": ["a1-u06.g.dias"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "No sábado estudo romeno. No domingo ouço música e leio.",
+    "answers": [
+      "Sâmbătă învăț română. Duminică ascult muzică și citesc.",
+      "Sâmbătă (eu )(învăț|studiez) (română|româna|limba română|românește). Duminică (ascult muzică și citesc|citesc și ascult muzică).",
+      "Învăț (română|româna|limba română|românește) sâmbătă. (Ascult muzică și citesc|Citesc și ascult muzică) duminică."
+    ],
+    "explanation": "Os dias vêm sozinhos, sem «no». Cada verbo acaba à sua maneira com [[eu]]: [[învăț]], [[ascult]], [[citesc]]."
+  },
+  {
+    "id": "a1-u06.ex.050",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u06.v.obisnuit", "a1-u06.v.saptamana"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Avem o săptămână obișnuită.",
+      "source": "Temos uma semana normal."
+    },
+    "alternatives": [],
+    "explanation": "[[Obișnuită]] tem [[ș]] e acaba em [[ă]], porque concorda com [[săptămână]], que é feminino."
+  },
+  {
+    "id": "a1-u06.ex.051",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u06.v.si-eu", "a1-u06.v.a-locui", "a1-u06.v.singur"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Și eu locuiesc singur.",
+      "source": "Eu também moro sozinho."
+    },
+    "alternatives": ["Și eu locuiesc singură."],
+    "explanation": "[[Și]] soa «chi». Se fores mulher, diz [[singură]], com o [[ă]] final bem ouvido."
+  },
+  {
+    "id": "a1-u06.ex.052",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u06.v.saptamana", "a1-u04.v.an", "a1-u04.v.cincizeci"],
+      "grammar": ["a1-u04.g.numeros-de"]
+    },
+    "prompt": "Um ano tem cinquenta e duas semanas.",
+    "bank": [
+      "două",
+      "are",
+      "an",
+      "cincizeci",
+      "săptămână",
+      "și",
+      "săptămâni",
+      "un",
+      "doi",
+      "de",
+      "o"
+    ],
+    "answers": [["un", "an", "are", "cincizeci", "și", "două", "de", "săptămâni"]],
+    "sentence": "Un an are cincizeci și două de săptămâni.",
+    "explanation": "[[Săptămână]] é feminino, por isso [[două]] e não [[doi]]. A partir de vinte, entra [[de]] antes do nome."
+  },
+  {
+    "id": "a1-u06.ex.053",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u06.v.a-lucra", "a1-u06.v.sambata"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "prompt": "Queres saber se uma amiga trabalha no sábado. O que lhe perguntas?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lucrați sâmbătă?",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Lucrezi sâmbătă?",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Lucrez sâmbătă?",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Lucrezi duminică?",
+        "correct": false
+      }
+    ],
+    "explanation": "A uma amiga perguntas com [[tu]]: [[lucrezi]]. [[Lucrați]] é para várias pessoas ou para a cortesia. [[Duminică]] é «domingo»."
+  },
+  {
+    "id": "a1-u06.ex.054",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u06.v.a-citi"],
+      "grammar": ["a1-u06.g.verbos-esc"]
+    },
+    "lemma": "a citi",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["citesc"]
+      },
+      {
+        "label": "tu",
+        "answers": ["citești"]
+      },
+      {
+        "label": "ea",
+        "answers": ["citește"]
+      },
+      {
+        "label": "noi",
+        "answers": ["citim"]
+      },
+      {
+        "label": "voi",
+        "answers": ["citiți"]
+      },
+      {
+        "label": "ele",
+        "answers": ["citesc"]
+      }
+    ],
+    "explanation": "A primeira e a última forma são iguais. [[Tu]] e [[ea]] levam [[ș]]: [[-ești]], [[-ește]]."
+  },
+  {
+    "id": "a1-u06.ex.055",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u06.v.a-citi", "a1-u06.v.a-asculta", "a1-u06.v.a-invata"],
+      "grammar": ["a1-u06.g.verbos-a", "a1-u06.g.verbos-esc"]
+    },
+    "template": "Ana {1} un ziar, Radu {2} radio și ei {3} cuvinte.",
+    "translation": "A Ana lê um jornal, o Radu ouve rádio e eles aprendem palavras.",
+    "blanks": [
+      {
+        "answers": ["citește"]
+      },
+      {
+        "answers": ["ascultă"]
+      },
+      {
+        "answers": ["învață"]
+      }
+    ],
+    "explanation": "[[A citi]] é em «-i»: com [[ea]], [[-ește]]. Nos verbos em «-a», [[ei]] tem a mesma forma que [[el]], em [[-ă]]."
+  },
+  {
+    "id": "a1-u06.ex.056",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.a-locui",
+        "a1-u06.v.a-lucra",
+        "a1-u06.v.radio",
+        "a1-u06.v.de-luni-pana-vineri"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Bună ziua! Unde locuiți?",
+        "source": "Boa tarde! Onde mora o senhor?"
+      },
+      {
+        "target": "Locuiesc la Timișoara.",
+        "source": "Moro em Timișoara."
+      },
+      {
+        "target": "Și lucrați la birou?",
+        "source": "E trabalha no escritório?"
+      },
+      {
+        "target": "Nu, lucrez la radio, de luni până vineri.",
+        "source": "Não, trabalho na rádio, de segunda a sexta-feira."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u06.ex.056.q1",
+        "question": "Onde mora?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Em Cluj",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Em Timișoara",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Em Bucareste",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u06.ex.056.q2",
+        "question": "Onde trabalha?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Na rádio",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "No escritório",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Em casa",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "À pergunta sobre o escritório responde [[nu]]: [[lucrez la radio]]. [[Locuiesc]] diz onde mora."
+  },
+  {
+    "id": "a1-u06.ex.057",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u06.v.in-fiecare-zi", "a1-u06.v.a-asculta", "a1-u06.v.radio", "a1-u05.v.acasa"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Todos os dias ouço rádio em casa.",
+    "answers": [
+      "În fiecare zi ascult radio acasă.",
+      "(În fiecare zi|Zilnic) (eu )ascult (radio|radioul|la radio) acasă.",
+      "(Eu )ascult (radio|radioul|la radio) acasă (în fiecare zi|zilnic).",
+      "(Eu )ascult (în fiecare zi|zilnic) (radio|radioul) acasă.",
+      "Acasă (eu )ascult (radio|radioul) (în fiecare zi|zilnic).",
+      "(În fiecare zi|Zilnic) acasă ascult (radio|radioul)."
+    ],
+    "explanation": "Em «todos os dias», o romeno diz «em cada dia», no singular. «Ouço» é [[ascult]], sem [[-ez]], e «em casa» é [[acasă]]."
+  },
+  {
+    "id": "a1-u06.ex.058",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u06.v.a-vorbi"],
+      "grammar": ["a1-u06.g.verbos-esc"]
+    },
+    "template": "Ei {1} foarte bine românește.",
+    "translation": "Eles falam muito bem romeno.",
+    "options": [
+      {
+        "id": "a",
+        "text": "vorbește",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "vorbim",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "vorbesc",
+        "correct": true
+      }
+    ],
+    "explanation": "Nos verbos com [[-esc]], [[ei]] tem a mesma forma que [[eu]]. [[Vorbește]] é para uma só pessoa."
+  },
+  {
+    "id": "a1-u06.ex.059",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u06.v.duminica", "a1-u06.v.a-lucra", "a1-u06.v.a-citi", "a1-u06.v.a-dansa"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Duminică nu lucrez. Citesc și dansez.",
+    "answers": [
+      "No domingo não trabalho. Leio e danço.",
+      "(No domingo|Domingo) (eu )não (trabalho|vou trabalhar). (Leio e danço|Vou ler e dançar|Vou ler e vou dançar).",
+      "(Eu )não (trabalho|vou trabalhar) (no domingo|domingo). (Leio e danço|Vou ler e dançar|Vou ler e vou dançar)."
+    ],
+    "explanation": "[[Lucrez]] é «trabalho», não «lucro», e [[citesc]] é «leio», não «cito»."
+  },
+  {
+    "id": "a1-u06.ex.060",
+    "type": "wordBank",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.astazi",
+        "a1-u06.v.zi",
+        "a1-u06.v.obisnuit",
+        "a1-u06.v.a-lucra",
+        "a1-u06.v.birou"
+      ],
+      "grammar": []
+    },
+    "prompt": "Hoje é um dia normal: trabalho no escritório.",
+    "bank": [
+      "lucru",
+      "la",
+      "este",
+      "un",
+      "astăzi",
+      "obișnuit",
+      "lucrez",
+      "o",
+      "obișnuită",
+      "zi",
+      "birou"
+    ],
+    "answers": [
+      ["astăzi", "este", "o", "zi", "obișnuită", "lucrez", "la", "birou"],
+      ["este", "o", "zi", "obișnuită", "astăzi", "lucrez", "la", "birou"]
+    ],
+    "sentence": "Astăzi este o zi obișnuită: lucrez la birou.",
+    "explanation": "[[Zi]] é feminino, por isso [[o]] e [[obișnuită]]. [[Lucru]] é «coisa»; «trabalho», do verbo, é [[lucrez]]."
+  },
+  {
+    "id": "a1-u06.ex.061",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.lectie",
+        "a1-u06.v.marti",
+        "a1-u06.v.joi",
+        "a1-u06.v.romana",
+        "a1-u06.v.a-vorbi"
+      ],
+      "grammar": []
+    },
+    "prompt": "Lecții de română:\nmarți și joi.\nProfesoară: Elena.\nVorbim și citim.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "As aulas são na terça e na quinta-feira.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "As aulas são de terça a quinta-feira.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "As aulas são todos os dias.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Marți și joi]] são só dois dias. «De terça a quinta» seria [[de marți până joi]]."
+  },
+  {
+    "id": "a1-u06.ex.062",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u06.v.a-lucra", "a1-u06.v.de-luni-pana-vineri"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Raluca și Tiago lucrează de luni până vineri.",
+      "source": "A Raluca e o Tiago trabalham de segunda a sexta-feira."
+    },
+    "alternatives": [],
+    "explanation": "[[Lucrează]] acaba em [[ă]] e [[până]] tem [[â]] no meio e [[ă]] no fim. Em [[vineri]], o [[i]] final escreve-se, mas mal se ouve."
+  },
+  {
+    "id": "a1-u06.ex.063",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u06.v.sambata"],
+      "grammar": ["a1-u06.g.dias"]
+    },
+    "template": "{1} sunt la Cluj.",
+    "translation": "No sábado estou em Cluj.",
+    "options": [
+      {
+        "id": "a",
+        "text": "În sâmbătă",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Sâmbătă",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "La sâmbătă",
+        "correct": false
+      }
+    ],
+    "explanation": "O dia vem sozinho: aqui o romeno não tem nada que corresponda ao nosso «no»."
+  },
+  {
+    "id": "a1-u06.ex.064",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.joi",
+        "a1-u06.v.duminica",
+        "a1-u06.v.marti",
+        "a1-u06.v.saptamana",
+        "a1-u06.v.astazi",
+        "a1-u06.v.cuvant"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "joi",
+        "source": "quinta-feira"
+      },
+      {
+        "target": "duminică",
+        "source": "domingo"
+      },
+      {
+        "target": "marți",
+        "source": "terça-feira"
+      },
+      {
+        "target": "săptămână",
+        "source": "semana"
+      },
+      {
+        "target": "astăzi",
+        "source": "hoje"
+      },
+      {
+        "target": "cuvânt",
+        "source": "palavra"
+      }
+    ],
+    "explanation": "[[Marți]] é o dia de Marte, a terça, e [[joi]] o de Júpiter, a quinta. [[Săptămână]] é a semana inteira."
+  },
+  {
+    "id": "a1-u06.ex.065",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u06.v.a-lucra"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "template": "Unde {1} voi?",
+    "translation": "Onde trabalham vocês?",
+    "options": [
+      {
+        "id": "a",
+        "text": "lucrează",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "lucrăm",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "lucrați",
+        "correct": true
+      }
+    ],
+    "explanation": "«Vocês trabalham» e «eles trabalham» são iguais em português, mas não em romeno: [[lucrează]] é para [[ei]] e [[lucrăm]] para [[noi]]."
+  },
+  {
+    "id": "a1-u06.ex.066",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u06.v.a-locui", "a1-u06.v.a-vorbi", "a1-u06.v.engleza"],
+      "grammar": ["a1-u06.g.verbos-esc"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Moro em Brașov e falo inglês.",
+    "answers": [
+      "Locuiesc la Brașov și vorbesc engleză.",
+      "(Eu )(locuiesc|stau|trăiesc) (la|în) Brașov și vorbesc (engleză|engleza|limba engleză|englezește)."
+    ],
+    "explanation": "São dois verbos em «-i» e os dois levam [[-esc]] com [[eu]]. «Em Brașov» tanto pode ser [[la Brașov]] como [[în Brașov]]."
+  },
+  {
+    "id": "a1-u06.ex.067",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u06.v.a-invata"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "lemma": "a învăța",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["învăț"]
+      },
+      {
+        "label": "tu",
+        "answers": ["înveți"]
+      },
+      {
+        "label": "ei",
+        "answers": ["învață"]
+      },
+      {
+        "label": "noi",
+        "answers": ["învățăm"]
+      }
+    ],
+    "explanation": "[[Ei]] tem a forma de [[el]]: [[învață]]. Com [[tu]], a vogal do meio passa a [[e]]."
+  },
+  {
+    "id": "a1-u06.ex.068",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u06.v.a-lucra", "a1-u06.v.vineri", "a1-u06.v.a-asculta", "a1-u06.v.a-citi"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "transcript": [
+      {
+        "target": "Mihai, vineri lucrezi?",
+        "source": "Mihai, na sexta-feira trabalhas?"
+      },
+      {
+        "target": "Nu, vineri sunt acasă.",
+        "source": "Não, na sexta-feira estou em casa."
+      },
+      {
+        "target": "Și înveți?",
+        "source": "E estudas?"
+      },
+      {
+        "target": "Nu, ascult muzică și citesc.",
+        "source": "Não, ouço música e leio."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u06.ex.068.q1",
+        "question": "Onde está o Mihai na sexta-feira?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No escritório",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Em casa",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Numa aula",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u06.ex.068.q2",
+        "question": "O que faz nesse dia?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Trabalha e estuda",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Ouve música e lê",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Estuda e ouve música",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "Responde [[nu]] às duas perguntas: não trabalha nem estuda. O que faz vem no fim: [[ascult muzică și citesc]]."
+  },
+  {
+    "id": "a1-u06.ex.069",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u06.v.a-citi"],
+      "grammar": ["a1-u06.g.verbos-esc"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Ce citești, Andrei?",
+    "answers": [
+      "O que estás a ler, Andrei?",
+      "(O que|Que) (estás a ler|lês|é que estás a ler|é que lês)( tu|), Andrei?",
+      "Andrei, (o que|que) (estás a ler|lês|é que estás a ler|é que lês)?",
+      "(Estás a ler|Lês) o quê, Andrei?"
+    ],
+    "explanation": "[[Citești]] é a forma de [[tu]]: «lês» ou «estás a ler». Não é «citar»."
+  },
+  {
+    "id": "a1-u06.ex.070",
+    "type": "wordBank",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.a-lucra",
+        "a1-u06.v.de-luni-pana-vineri",
+        "a1-u06.v.a-invata",
+        "a1-u06.v.in-fiecare-zi"
+      ],
+      "grammar": []
+    },
+    "prompt": "Trabalho de segunda a sexta-feira, mas estudo todos os dias.",
+    "bank": [
+      "fiecare",
+      "în",
+      "lucrează",
+      "de",
+      "învăț",
+      "zile",
+      "zi",
+      "luni",
+      "până",
+      "lucrez",
+      "vineri",
+      "dar"
+    ],
+    "answers": [
+      ["lucrez", "de", "luni", "până", "vineri", "dar", "învăț", "în", "fiecare", "zi"],
+      ["lucrez", "de", "luni", "până", "vineri", "dar", "în", "fiecare", "zi", "învăț"],
+      ["de", "luni", "până", "vineri", "lucrez", "dar", "învăț", "în", "fiecare", "zi"],
+      ["de", "luni", "până", "vineri", "lucrez", "dar", "în", "fiecare", "zi", "învăț"]
+    ],
+    "sentence": "Lucrez de luni până vineri, dar învăț în fiecare zi.",
+    "explanation": "[[Lucrează]] é para [[el]] ou [[ei]]. «Todos os dias» é [[în fiecare zi]], no singular: [[zile]] sobra."
+  },
+  {
+    "id": "a1-u06.ex.071",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.luni",
+        "a1-u06.v.miercuri",
+        "a1-u06.v.joi",
+        "a1-u06.v.vineri",
+        "a1-u06.v.lectie"
+      ],
+      "grammar": []
+    },
+    "prompt": "luni: birou\nmarți: birou\nmiercuri: lecție de engleză\njoi: birou\nvineri: acasă",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Na quarta-feira está no escritório.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "A aula é na quinta-feira.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Na sexta-feira não vai ao escritório.",
+        "correct": true
+      }
+    ],
+    "explanation": "A aula é na quarta, [[miercuri]], e na quinta, [[joi]], está no escritório. Na sexta fica em casa."
+  },
+  {
+    "id": "a1-u06.ex.072",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u06.v.singur", "a1-u06.v.si-eu", "a1-u06.v.a-locui"],
+      "grammar": ["a1-u06.g.verbos-esc"]
+    },
+    "template": "— Bogdan, {1} singur?\n— Da. Tu?\n— {2} eu!",
+    "translation": "— Bogdan, moras sozinho?\n— Sim. E tu?\n— Eu também!",
+    "blanks": [
+      {
+        "answers": ["locuiești", "stai", "trăiești"]
+      },
+      {
+        "answers": ["Și"]
+      }
+    ],
+    "explanation": "Com [[tu]], os verbos deste modelo acabam em [[-ești]]. «Eu também» é [[și eu]], por esta ordem."
+  },
+  {
+    "id": "a1-u06.ex.073",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u06.v.a-asculta", "a1-u06.v.muzica", "a1-u02.v.ei"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Eles estão a ouvir música portuguesa.",
+    "answers": [
+      "Ei ascultă muzică portugheză.",
+      "(Ei )ascultă (muzică|muzica) (portugheză|din Portugalia)."
+    ],
+    "explanation": "Só há um presente: [[ascultă]]. Com [[ei]] usa-se a mesma forma que com [[el]]."
+  },
+  {
+    "id": "a1-u06.ex.074",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u06.v.vineri", "a1-u06.v.lectie", "a1-u06.v.romana"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Vineri avem o lecție de română.",
+      "source": "Na sexta-feira temos uma aula de romeno."
+    },
+    "alternatives": [],
+    "explanation": "[[Lecție]] escreve-se com [[ț]] e acaba em «ê». [[Română]] tem [[â]] no meio e [[ă]] no fim."
+  }
+]
