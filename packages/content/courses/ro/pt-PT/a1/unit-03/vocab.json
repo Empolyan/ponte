@@ -22,6 +22,10 @@
       {
         "kind": "falseFriend",
         "text": "[[O]] é «**uma**», não o nosso artigo «o»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O «n» ouve-se mesmo, como em [[sunt]]: o [[u]] não fica nasal, ao contrário do nosso «um»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/un"]
@@ -44,14 +48,18 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Mihai este frate cu Ana.",
-        "source": "O Mihai é irmão da Ana."
+        "target": "Radu este frate cu Andrei.",
+        "source": "O Radu é irmão do Andrei."
       }
     ],
     "notes": [
       {
         "kind": "falseFriend",
         "text": "Não é «frade»: [[frate]] é «irmão»."
+      },
+      {
+        "kind": "usage",
+        "text": "Tal como em [[coleg cu]], és irmão [[cu]] alguém: à letra, «irmão com o Andrei»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/frate"]
@@ -74,11 +82,16 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Ana este soră cu Mihai.",
-        "source": "A Ana é irmã do Mihai."
+        "target": "Ioana este soră cu Vlad.",
+        "source": "A Ioana é irmã do Vlad."
       }
     ],
-    "notes": [],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[ă]] final ouve-se sempre, fechado como o «a» final de «casa»: «SÔ-ră»."
+      }
+    ],
     "sources": ["https://dexonline.ro/definitie/sor%C4%83"]
   },
   {
@@ -109,6 +122,10 @@
       {
         "kind": "usage",
         "text": "Na negativa, [[nu am]] ouve-se muitas vezes [[n-am]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Am]] e [[avem]] acabam num «m» bem fechado, sem vogal nasal: [[avem]] soa «a-VÊM» e não rima com o nosso «também». [[Aveți]] tem duas sílabas, quase «a-VÊTS», com um «i» final muito leve."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/avea"]
@@ -147,11 +164,19 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Am o familie la Iași.",
-        "source": "Tenho uma família em Iași."
+        "target": "Suntem o familie.",
+        "source": "Somos uma família."
+      },
+      {
+        "target": "Am familie la Iași.",
+        "source": "Tenho família em Iași."
       }
     ],
     "notes": [
+      {
+        "kind": "usage",
+        "text": "Para dizer que tens parentes num sítio, não leva artigo, como em português: [[Am familie la Iași]]."
+      },
       {
         "kind": "pronunciation",
         "text": "São quatro sílabas: «fa-MI-li-ê»."
@@ -184,7 +209,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "São duas sílabas: «CÂI-nê»."
+        "text": "São duas sílabas, com a força na primeira: «CÂI-nê». O [[â]] é quase o «e» de «de» e junta-se logo a um «i» breve."
       }
     ],
     "sources": [
@@ -265,8 +290,8 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Vlad este un copil.",
-        "source": "O Vlad é uma criança."
+        "target": "Sofia este un copil.",
+        "source": "A Sofia é uma criança."
       },
       {
         "target": "Avem un copil.",
@@ -280,7 +305,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "A força está no fim: «co-PIL»."
+        "text": "A força está no fim: «cô-PIL»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/copil", "https://en.wiktionary.org/wiki/copil"]
@@ -341,8 +366,8 @@
         "source": "A Sofia é uma rapariga."
       },
       {
-        "target": "Ioana are o fată.",
-        "source": "A Ioana tem uma filha."
+        "target": "Radu are o fată.",
+        "source": "O Radu tem uma filha."
       }
     ],
     "notes": [
@@ -366,7 +391,12 @@
         "source": "zero, um, dois"
       }
     ],
-    "notes": [],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Escreve-se como em português, mas diz-se «ZÊ-rô»: em romeno, o [[o]] sem força continua a ser «ô» e nunca passa a «u»."
+      }
+    ],
     "sources": ["https://dexonline.ro/definitie/zero"]
   },
   {
@@ -429,7 +459,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "Soa «trêi», nunca «trâi»."
+        "text": "Soa «trêi». Em Lisboa, o nosso «ei» soa quase «ăi»; aqui é mesmo «êi»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/trei", "https://en.wiktionary.org/wiki/trei"]
@@ -610,7 +640,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "São três sílabas: «so-TSI-ê»."
+        "text": "São três sílabas: «sô-TSI-ê»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/so%C8%9Bie"]
@@ -747,7 +777,12 @@
         "source": "oito, nove"
       }
     ],
-    "notes": [],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São duas sílabas: «NÔ-uă»."
+      }
+    ],
     "sources": ["https://dexonline.ro/definitie/nou%C4%83"]
   },
   {
@@ -774,7 +809,7 @@
   {
     "id": "a1-u03.v.om",
     "target": "om",
-    "translations": ["homem", "pessoa"],
+    "translations": ["pessoa", "homem"],
     "partOfSpeech": "noun",
     "gender": "masculine",
     "forms": {
@@ -796,7 +831,11 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "Pode ser «homem» ou «pessoa»: depende da frase."
+        "text": "É sobretudo «pessoa», seja homem ou mulher. Também pode querer dizer «homem»: depende da frase."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Soa «ôm», com o «m» bem fechado: a vogal não fica nasal, ao contrário do nosso «som»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/om"]
@@ -819,14 +858,18 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "un om și o femeie",
-        "source": "um homem e uma mulher"
+        "target": "o femeie și un copil",
+        "source": "uma mulher e uma criança"
       }
     ],
     "notes": [
       {
         "kind": "usage",
         "text": "É «mulher» em geral. A mulher de alguém é [[soție]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São três sílabas, com a força no meio: «fê-MÊ-iê»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/femeie"]

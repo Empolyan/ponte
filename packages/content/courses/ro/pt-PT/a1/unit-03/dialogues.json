@@ -26,7 +26,7 @@
       {
         "id": "a1-u03.d.parque.l2",
         "speaker": "cristina",
-        "target": "Da, am un băiat. El este Matei. Dumneavoastră?",
+        "target": "Da, am un băiat. El este Matei. Și dumneavoastră?",
         "source": "Sim, tenho um filho. Ele é o Matei. E o senhor?"
       },
       {
@@ -60,7 +60,7 @@
       {
         "id": "a1-u03.d.colegas.l1",
         "speaker": "ioana",
-        "target": "Pedro, ai o familie la Lisabona?",
+        "target": "Pedro, ai familie la Lisabona?",
         "source": "Pedro, tens família em Lisboa?"
       },
       {
@@ -72,8 +72,8 @@
       {
         "id": "a1-u03.d.colegas.l3",
         "speaker": "ioana",
-        "target": "Și la București?",
-        "source": "E em Bucareste?"
+        "target": "Și la Brașov?",
+        "source": "E em Brașov?"
       },
       {
         "id": "a1-u03.d.colegas.l4",

@@ -309,7 +309,7 @@
   {
     "id": "a1-u03.l5",
     "title": "De seis a dez",
-    "goal": "Contar até dez e perceber um número de telefone.",
+    "goal": "Contar até dez, perceber um número de telefone e falar de pessoas.",
     "minutes": 9,
     "steps": [
       {
@@ -356,7 +356,7 @@
         "id": "a1-u03.l5.s08",
         "type": "tip",
         "title": "Números de telemóvel",
-        "body": "Os telemóveis romenos começam por 07, por isso vais ouvir muitas vezes [[zero, șapte]] no início. Se não perceberes, diz [[Scuze?]] e a pessoa repete."
+        "body": "Os telemóveis romenos começam por 07, por isso vais ouvir muitas vezes [[zero, șapte]] no início. Se não tiveres a certeza do que ouviste, faz como o Bogdan: diz [[Scuze]] e repete os algarismos em tom de pergunta."
       },
       {
         "id": "a1-u03.l5.s09",
@@ -364,14 +364,14 @@
         "items": ["a1-u03.v.om", "a1-u03.v.femeie"]
       },
       {
-        "id": "a1-u03.l5.s10",
-        "type": "exercise",
-        "exercise": "a1-u03.ex.045"
-      },
-      {
         "id": "a1-u03.l5.s11",
         "type": "exercise",
         "exercise": "a1-u03.ex.046"
+      },
+      {
+        "id": "a1-u03.l5.s10",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.045"
       },
       {
         "id": "a1-u03.l5.s12",

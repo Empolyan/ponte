@@ -32,19 +32,19 @@
     "Elena",
     "Gheorghe",
     "Ioana",
+    "Ion",
     "Irina",
     "Maria",
     "Marta",
     "Matei",
-    "Mihai",
     "Nuno",
     "Pedro",
     "Radu",
     "Rita",
+    "Sanda",
     "Sofia",
     "Tiago",
     "Vlad",
-    "București",
     "Brașov",
     "Cluj",
     "Iași",
@@ -59,7 +59,7 @@
     "id": "a1-u03.rev",
     "title": "Revisão",
     "goal": "Juntar tudo: a família, o que tens e os números até dez.",
-    "minutes": 9,
+    "minutes": 10,
     "steps": [
       {
         "id": "a1-u03.rev.s01",
@@ -95,6 +95,11 @@
         "id": "a1-u03.rev.s07",
         "type": "exercise",
         "exercise": "a1-u03.ex.056"
+      },
+      {
+        "id": "a1-u03.rev.s11",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.073"
       },
       {
         "id": "a1-u03.rev.s08",

@@ -6,7 +6,7 @@
     "explanation": [
       "Muda com a pessoa, por isso podes deixar cair o pronome, como em português: [[Am un frate]].",
       "Para perguntar, muda só a entoação: [[Ai o soră?]] Com cortesia, usa a forma do plural: [[Aveți o soră?]]",
-      "Para negar, [[nu]] vem antes do verbo: [[Nu am un frate]]. Nas conversas, [[nu am]] encurta-se em [[n-am]]."
+      "Para negar, [[nu]] vem antes do verbo: [[Nu am un frate, am o soră]]. Nas conversas, [[nu am]] encurta-se em [[n-am]]."
     ],
     "comparison": "Usa-se quase como o nosso «ter». Atenção a «vocês **têm**»: em romeno é [[voi aveți]], e [[au]] fica só para «eles» e «elas».",
     "tables": [
@@ -56,7 +56,7 @@
     "summary": "O romeno tem masculino, feminino e **neutro**. No singular só há dois artigos: [[un]] para o masculino e o neutro, [[o]] para o feminino.",
     "explanation": [
       "[[Un frate]] é masculino, [[o soră]] é feminino e [[un animal]] é neutro.",
-      "No singular, o neutro é igual ao masculino. A diferença só aparece no plural, que vês na próxima unidade. O neutro é sobretudo para coisas.",
+      "No singular, o neutro comporta-se como o masculino e leva [[un]]. A diferença só aparece no plural, que vês na próxima unidade. O neutro é quase só para coisas; [[animal]] é uma das raras exceções.",
       "O fim da palavra ajuda: quase todas as que acabam em [[ă]] são femininas, e as que acabam em consoante levam [[un]]. As que acabam em [[e]] aprendem-se com o artigo: [[un frate]], mas [[o familie]]."
     ],
     "comparison": "[[Un]] parece «um», mas [[o]] engana: é «**uma**». E o género pode não ser o nosso: [[o pisică]] é «um gato» ou «uma gata».",
@@ -67,7 +67,7 @@
         "rows": [
           ["masculino", "[[un]]", "[[un frate]], [[un câine]]"],
           ["feminino", "[[o]]", "[[o soră]], [[o pisică]]"],
-          ["neutro", "[[un]]", "[[un animal]], [[un număr]]"]
+          ["neutro", "[[un]]", "[[un animal]]"]
         ]
       }
     ],
@@ -113,11 +113,11 @@
         "caption": "De 0 a 10",
         "headers": ["Número", "Romeno", "Soa"],
         "rows": [
-          ["0", "[[zero]]", "«ZÊ-ro»"],
-          ["1", "[[unu]]", "«U-nu»"],
+          ["0", "[[zero]]", "«ZÊ-rô», com «ô» no fim e não «u»"],
+          ["1", "[[unu]]", "tal como se escreve"],
           ["2", "[[doi]]", "«dôi», como «dois» sem o «s»"],
           ["3", "[[trei]]", "«trêi»"],
-          ["4", "[[patru]]", "«PA-tru»"],
+          ["4", "[[patru]]", "tal como se escreve"],
           ["5", "[[cinci]]", "«tchintch»"],
           ["6", "[[șase]]", "«CHA-sê»"],
           ["7", "[[șapte]]", "«CHAP-tê»"],

@@ -173,7 +173,7 @@ Palavras-chave: _familie_ «família», _mamă_ «mãe», _tată_ «pai», _frat
 
 **Fica para depois:** plural (unidade 4); _mama mea_, «a minha mãe», e os outros possessivos (A2, unidade 2).
 
-**Pronúncia e falsos amigos:** _Mamă, soră, fată_: o _ă_ final é fechado e não se engole. Em _trei_, _ei_ soa «êi», não «âi». Falso amigo: _frate_ é «irmão», não «frade».
+**Pronúncia e falsos amigos:** _Mamă, soră, fată_: o _ă_ final é fechado e não se engole. Em _trei_, _ei_ soa «êi», não «ăi» como em Lisboa. Falso amigo: _frate_ é «irmão», não «frade».
 
 **Recicla:**
 
