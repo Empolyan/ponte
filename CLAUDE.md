@@ -12,6 +12,8 @@ App gratuita (PWA, uso não comercial) para aprender romeno até ao B2 com expli
 - `pnpm validate:content`: só o conteúdo
 - `pnpm audit:privacy`: segredos e dados pessoais nos ficheiros e no histórico (corre também antes de cada push)
 - `pnpm --filter @ponte/app i18n:extract`: atualiza o catálogo de traduções
+- `pnpm --filter @ponte/app build:android`: prepara a web para o APK, que é compilado no CI (`android.yml`)
+- `pnpm --filter @ponte/tools android:icons`: ícone e ecrã de arranque do Android
 - `pnpm --filter @ponte/app icons`: gera os ícones a partir de `public/icon.svg`
 
 ## Onde está cada coisa

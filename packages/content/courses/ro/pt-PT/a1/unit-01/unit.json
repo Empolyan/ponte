@@ -29,7 +29,6 @@
     "Ana",
     "Andrei",
     "Anghel",
-    "Brâncuși",
     "Cezar",
     "Ciprian",
     "Constanța",
@@ -38,7 +37,6 @@
     "Enache",
     "Georgiana",
     "Gheorghe",
-    "Ghiță",
     "Gina",
     "Ioana",
     "Lopes",
@@ -58,7 +56,9 @@
     "e",
     "îți",
     "mersi",
-    "salut"
+    "salut",
+    "ea",
+    "oa"
   ],
   "review": {
     "id": "a1-u01.rev",

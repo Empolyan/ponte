@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Exercise, Unit } from '@ponte/core';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { isVariant } from './text.ts';
 import { validateContent } from './validate.ts';
 
 const contentRoot = fileURLToPath(new URL('../../../packages/content', import.meta.url));
@@ -297,6 +298,18 @@ describe.each<[string, RegExp, Change, Change]>([
     },
   ],
   [
+    'palavra mostrada numa nota serve para explicar, mas não para exercícios',
+    /ex-1: a palavra "masă" ainda não foi ensinada/,
+    (u) => {
+      firstNote(u).explanation = ['Também [[masă]].'];
+      setExercise(u, { ...translation(1), answers: ['masă'] } as Exercise);
+    },
+    (u) => {
+      firstNote(u).explanation = ['Também [[masă]].'];
+      setExercise(u, chooseForm('casăle', 'Como em [[masă]].'));
+    },
+  ],
+  [
     'extraWords que não serve para nada',
     /extraWords: "casă" não é preciso/,
     (u) => u.extraWords.push('casă'),
@@ -368,4 +381,9 @@ describe.each<[string, RegExp, Change, Change]>([
   it('passa com conteúdo certo', () => {
     expect(messagesAfter(right)).toBe('');
   });
+});
+
+it('uma palavra curta que só difere nos sinais conta como variante', () => {
+  expect(isVariant('ma', 'mă')).toBe(true);
+  expect(isVariant('pa', 'mă')).toBe(false);
 });

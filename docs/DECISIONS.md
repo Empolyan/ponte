@@ -46,7 +46,7 @@
 
 ## ADR-012 — APK com Capacitor
 
-2026-12-24. **Decisão:** o APK usa a mesma app, compilada com a base `/`, id `io.github.empolyan.ponte`, sem permissões além das necessárias. O WebView do Android não tem síntese de voz, por isso o som usa um plugin gratuito. O CI compila o APK e deixa-o como artefacto; a publicação numa Release só acontece com a aprovação do dono do produto.
+2026-12-24. **Decisão:** o APK usa a mesma app, compilada com a base `/`, id `io.github.empolyan.ponte`, sem permissões além das necessárias. O WebView do Android não tem síntese de voz, por isso o som usa um plugin gratuito. O CI compila o APK e deixa-o como artefacto; a publicação numa Release só acontece com a aprovação do dono do produto. Mínimo: Android 8. A app só pede `INTERNET`, para o servidor local do Capacitor. Sem chave de assinatura própria, cada APK leva uma chave de teste diferente e não atualiza o anterior; por isso, o workflow recusa publicar sem ela.
 
 ## ADR-013 — Regras do motor de lições
 

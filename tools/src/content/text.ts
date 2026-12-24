@@ -65,10 +65,13 @@ const isOneEditApart = (a: string, b: string) => {
   ].some(([fromA = 0, fromB = 0]) => a.slice(start + fromA) === b.slice(start + fromB));
 };
 
+const withoutSigns = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '');
+
 /** Indica se `word` parece uma forma (certa ou inventada) de `reference`. */
 export function isVariant(word: string, reference: string): boolean {
   const shortest = Math.min(word.length, reference.length);
   return (
+    withoutSigns(word) === withoutSigns(reference) ||
     commonPrefix(word, reference) >= Math.max(2, Math.ceil(shortest / 2)) ||
     (shortest >= 3 && isOneEditApart(word, reference))
   );

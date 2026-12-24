@@ -23,6 +23,8 @@ interface Extra {
  */
 export function createCoverage(locale: string, report: Report) {
   const taught = new Set<string>();
+  /** Sons e formas que uma nota já dada mostrou (ex.: `ce`, `ghi`): só servem para explicar. */
+  const explained = new Set<string>();
   const items = new Map<string, string[]>();
   const allExtras: Extra[] = [];
   let extras: Extra[] = [];
@@ -46,7 +48,9 @@ export function createCoverage(locale: string, report: Report) {
   }
 
   const checkRich = (text: string, place: Place, allowed?: (word: string) => boolean) => {
-    for (const part of targetParts(text)) check(part, place, allowed);
+    for (const part of targetParts(text)) {
+      check(part, place, (word) => explained.has(word) || (allowed?.(word) ?? false));
+    }
   };
 
   return {
@@ -87,6 +91,7 @@ export function createCoverage(locale: string, report: Report) {
           .flatMap((part) => tokenize(part, locale)),
       );
       const allowed = (word: string) => shownByNote.has(word);
+      for (const word of shownByNote) explained.add(word);
       const place = { file, id: note.id };
       for (const example of note.examples) check(example.target, place, allowed);
       // `wrong` fica de fora: é um erro de propósito.

@@ -105,7 +105,11 @@ Nas palavras em destaque, `[ ]` marca o que muda: `[o] cas[ă]`, `cas[e]`, `cas[
 - Não repitas a mesma frase em exercícios seguidos.
 - `explanation` diz porque é que a resposta é aquela, em uma ou duas frases.
 
-Todas as palavras romenas dos exercícios, exemplos e diálogos têm de já ter sido ensinadas. As exceções são nomes próprios e expressões fixas ainda por explicar: declara-as em `extraWords`, no `unit.json`. O validador recusa as outras.
+Todas as palavras romenas dos exercícios, exemplos e diálogos têm de já ter sido ensinadas. As exceções são nomes próprios e expressões fixas ainda por explicar: declara-as em `extraWords`, no `unit.json`. O validador recusa as outras, menos nestes casos:
+
+- respostas aceites além da primeira, porque só o aluno as escreve;
+- alternativas erradas parecidas com uma palavra já ensinada (`casăle`, `Ma`);
+- formas e sons que uma nota de gramática já mostrou (`[[ghe]]`), mas só dentro de explicações.
 
 ## 7. Tamanho
 
