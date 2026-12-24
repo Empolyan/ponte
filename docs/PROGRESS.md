@@ -4,8 +4,8 @@
 | ---- | -------------------------- | ----------- |
 | 0    | Fundações                  | Aprovada    |
 | 1    | Currículo e guia           | Aprovada    |
-| 2    | Design                     | Por aprovar |
-| 3    | Fatia vertical (unidade 1) | Por começar |
+| 2    | Design                     | Aprovada    |
+| 3    | Fatia vertical (unidade 1) | Em curso    |
 | 4    | A1 completo                | Por começar |
 | 5    | Áudio                      | Por começar |
 | 6    | A2 completo                | Por começar |
@@ -13,7 +13,7 @@
 | 8    | B2 completo                | Por começar |
 | 9    | Polimento final            | Por começar |
 
-## Fase 2 — Design (à espera de aprovação)
+## Fase 2 — Design (aprovada)
 
 **Feito**
 
@@ -27,10 +27,6 @@
 **Provisório**
 
 - Unidades, palavras, notas, revisões e progresso são dados de exemplo (ADR-009). A lição não guarda o resultado.
-
-**Falta**
-
-- [ ] Aprovação do dono do produto. Só depois começa a Fase 3.
 
 **Para as próximas fases**
 
