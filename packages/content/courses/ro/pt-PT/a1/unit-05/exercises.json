@@ -26,7 +26,7 @@
         "correct": false
       }
     ],
-    "explanation": "[[Camere]] lembra «camas», mas são divisões da casa. [[Avem]] é «temos»; «têm» seria [[au]]."
+    "explanation": "[[Camere]] lembra «camas», mas são divisões da casa. [[Avem]] é «temos»; «têm» seria [[au]] ou [[aveți]]."
   },
   {
     "id": "a1-u05.ex.002",
@@ -39,7 +39,7 @@
     "bank": ["camere", "am", "casă", "un", "o", "patru", "avem", "cameră", "cu"],
     "answers": [["am", "o", "casă", "cu", "patru", "camere"]],
     "sentence": "Am o casă cu patru camere.",
-    "explanation": "[[Casă]] é feminino e leva [[o]]. Depois de [[patru]], o nome vai para o plural: [[cameră]] passa a [[camere]]."
+    "explanation": "[[Casă]] é feminino e leva [[o]]. Depois de [[patru]], o nome vai para o plural: [[cameră]] passa a [[camere]]. [[Avem]] seria «temos»."
   },
   {
     "id": "a1-u05.ex.003",
@@ -109,7 +109,7 @@
         "correct": false
       }
     ],
-    "explanation": "Nós dizemos «n**a** cozinha», com o artigo lá dentro. Em romeno, depois de [[în]], o nome sozinho fica sem artigo."
+    "explanation": "Nós dizemos «n**a** cozinha», com o artigo lá dentro. Em romeno, depois de [[în]], o nome sozinho fica sem artigo; [[bucătăria]] já o tem, colado ao fim."
   },
   {
     "id": "a1-u05.ex.005",
@@ -175,7 +175,7 @@
       "Suntem acasă, în sufragerie.",
       "(Noi )suntem acasă, în (sufragerie|living|camera de zi|salon)."
     ],
-    "explanation": "«Em casa» é uma só palavra, sem nada antes. Já «na sala» pede [[în]], e o nome fica sem artigo."
+    "explanation": "[[Suntem]] é «estamos»; [[sunt]] seria «estou» ou «estão». «Em casa» é uma só palavra, sem nada antes. Já «na sala» pede [[în]], e o nome fica sem artigo."
   },
   {
     "id": "a1-u05.ex.008",
@@ -521,7 +521,7 @@
         "answers": ["ferestre", "două ferestre"]
       }
     ],
-    "explanation": "[[Dulap]] é neutro e junta [[-uri]]. Em [[mese]], o [[a]] passa a [[e]]; em [[ferestre]], [[ea]] passa a [[e]]."
+    "explanation": "[[Dulap]] é neutro e junta [[-uri]]; [[ușă]] faz o plural em [[-i]]. Em [[mese]], o [[a]] passa a [[e]]; em [[ferestre]], [[ea]] passa a [[e]]."
   },
   {
     "id": "a1-u05.ex.019",
@@ -719,7 +719,7 @@
       "(Sunt|Există) (două|2) căni pe masă.",
       "(Două|2) căni sunt pe masă."
     ],
-    "explanation": "As canecas estão em cima da mesa: [[pe masă]]. São duas, por isso [[sunt]], e o plural de [[cană]] é [[căni]]."
+    "explanation": "As canecas estão em cima da mesa: [[pe masă]], sem artigo. São duas, por isso [[sunt]]. [[Cană]] é feminino: pede [[două]] e faz o plural em [[căni]]."
   },
   {
     "id": "a1-u05.ex.027",
@@ -824,7 +824,7 @@
       "(Eu )não estou em Iași(,|, mas) estou (aqui|cá) na cozinha.",
       "(Eles |Elas |)não estão em Iași(,|, mas) estão (aqui|cá) na cozinha."
     ],
-    "explanation": "[[Aici]] é «aqui». [[La]] serve para a cidade e [[în]] para dentro da cozinha; em português, os dois valem por «em»."
+    "explanation": "[[Nu sunt]] é «não estou» ou «não estão», e [[aici]] é «aqui». [[La]] serve para a cidade e [[în]] para dentro da cozinha; em português, os dois valem por «em»."
   },
   {
     "id": "a1-u05.ex.030",
@@ -837,7 +837,7 @@
       "target": "Matei este aici, lângă fereastră.",
       "source": "O Matei está aqui, ao lado da janela."
     },
-    "alternatives": ["Matei (este|e) aici, lângă fereastră."],
+    "alternatives": [],
     "explanation": "[[Lângă]] tem [[â]] no meio e [[ă]] no fim. Em [[fereastră]], escreve-se [[ea]], que se ouve como uma só sílaba."
   },
   {
@@ -1103,7 +1103,7 @@
       },
       {
         "id": "b",
-        "text": "nouă",
+        "text": "noue",
         "correct": false
       },
       {
@@ -1112,7 +1112,7 @@
         "correct": false
       }
     ],
-    "explanation": "O nome está no plural e, no plural, este adjetivo tem uma só forma. [[Nouă]] é do feminino singular."
+    "explanation": "O nome está no plural e, no plural, este adjetivo tem uma só forma: [[noi]]. Não ganha [[-e]], ao contrário de [[bune]]."
   },
   {
     "id": "a1-u05.ex.041",
@@ -1211,7 +1211,7 @@
         "correct": false
       }
     ],
-    "explanation": "Nova é a casa de banho, [[baie nouă]]; a cozinha é grande, [[mare]]. Nos anúncios, os artigos caem, como em português."
+    "explanation": "Nova é a casa de banho, [[baie nouă]]; a cozinha é grande, [[mare]]. Nos anúncios, os artigos caem, como em português, e com cidades tanto se diz [[în Brașov]] como [[la Brașov]]."
   },
   {
     "id": "a1-u05.ex.045",
@@ -1318,7 +1318,7 @@
       ],
       "grammar": []
     },
-    "prompt": "Am o garsonieră mică, dar modernă.\nLângă fereastră este o masă veche.\nNu am televizor.",
+    "prompt": "Am o garsonieră nouă și modernă.\nLângă fereastră este o masă veche.\nNu am televizor.",
     "promptSide": "target",
     "optionsSide": "source",
     "options": [
@@ -1389,7 +1389,7 @@
       ["Vlad", "are", "un", "pat", "bun", "și", "două", "scaune", "vechi"]
     ],
     "sentence": "Vlad are două scaune vechi și un pat bun.",
-    "explanation": "[[Scaun]] e [[pat]] são neutros: no singular pedem a forma do masculino, [[bun]]. [[Veche]] é só para o feminino singular."
+    "explanation": "[[Scaun]] e [[pat]] são neutros: no singular pedem o masculino, [[bun]]; no plural, o feminino, [[două]]. [[Veche]] é só para o feminino singular."
   },
   {
     "id": "a1-u05.ex.050",
@@ -1409,9 +1409,10 @@
     "prompt": "Tenho um estúdio pequeno. Tenho uma cama nova e dois armários. Não tenho televisão.",
     "answers": [
       "Am o garsonieră mică. Am un pat nou și două dulapuri. Nu am televizor.",
-      "(Eu )am (o garsonieră mică|un studio mic). Am (un pat nou și două dulapuri|două dulapuri și un pat nou). (Nu am|N-am) (televizor|un televizor)."
+      "(Eu )am (o garsonieră mică|un studio mic). Am (un pat nou și două dulapuri|două dulapuri și un pat nou). (Nu am|N-am) (televizor|un televizor).",
+      "(Eu )am (o garsonieră mică|un studio mic). Am (un pat nou și 2 dulapuri|2 dulapuri și un pat nou). (Nu am|N-am) (televizor|un televizor)."
     ],
-    "explanation": "Cada adjetivo segue o seu nome: [[garsonieră mică]], mas [[pat nou]]. «Não tenho televisão» também não leva artigo: [[nu am televizor]]."
+    "explanation": "[[Garsonieră]] é feminino: [[mică]]. [[Pat]] e [[dulap]] são neutros: [[un pat nou]], mas [[două dulapuri]]. Em [[nu am televizor]], o artigo não faz falta."
   },
   {
     "id": "a1-u05.ex.051",
@@ -1439,7 +1440,7 @@
       "source": "É um estúdio pequeno, mas moderno."
     },
     "alternatives": ["E o garsonieră mică, dar modernă."],
-    "explanation": "Em [[garsonieră]], a força está no último [[e]] e não se engole nenhuma vogal. Em [[modernă]], ouve-se bem o [[r]]."
+    "explanation": "Em [[garsonieră]], a força está no [[e]] e não se engole nenhuma vogal. Em [[modernă]], ouve-se bem o [[r]]."
   },
   {
     "id": "a1-u05.ex.053",
@@ -1457,7 +1458,7 @@
       ["două", "scaune", "din", "bucătărie", "sunt", "în", "sufragerie"]
     ],
     "sentence": "În sufragerie sunt două scaune din bucătărie.",
-    "explanation": "[[Din]] diz de onde são as cadeiras e [[în]] diz onde estão agora. Nenhum dos dois pede artigo aqui."
+    "explanation": "Duas cadeiras pedem [[sunt]] e, como [[scaun]] é neutro, [[două]]. [[Din]] diz de onde são as cadeiras e [[în]] diz onde estão agora."
   },
   {
     "id": "a1-u05.ex.054",
@@ -1531,7 +1532,7 @@
         "answers": ["uși", "două uși"]
       }
     ],
-    "explanation": "Em [[căni]] e [[lămpi]], o [[a]] passa a [[ă]]. As palavras em [[-ea]], como [[canapea]], fazem o plural em [[-ele]]."
+    "explanation": "[[Cană]], [[lampă]] e [[ușă]] fazem o plural em [[-i]]; nas duas primeiras, o [[a]] passa a [[ă]]. As palavras em [[-ea]], como [[canapea]], fazem o plural em [[-ele]]."
   },
   {
     "id": "a1-u05.ex.057",
@@ -1645,11 +1646,11 @@
     "prompt": "Sub scaun este un câine mic.",
     "answers": [
       "Debaixo da cadeira há um cão pequeno.",
-      "(Debaixo|Por baixo) da cadeira (há|está) um (cão pequeno|pequeno cão|cãozinho).",
-      "(Há|Está) um (cão pequeno|pequeno cão|cãozinho) (debaixo|por baixo) da cadeira.",
-      "Um cão pequeno está (debaixo|por baixo) da cadeira."
+      "(Debaixo da|Por baixo da|Sob a) cadeira (há|está) um (cão pequeno|pequeno cão|cãozinho).",
+      "(Há|Está) um (cão pequeno|pequeno cão|cãozinho) (debaixo da|por baixo da|sob a) cadeira.",
+      "Um (cão pequeno|pequeno cão|cãozinho) está (debaixo da|por baixo da|sob a) cadeira."
     ],
-    "explanation": "[[Sub]] é «debaixo de». [[Este]] seguido de uma coisa ou de um animal vale muitas vezes por «há»."
+    "explanation": "[[Sub]] é «debaixo de». Quando a frase começa pelo lugar, [[este]] vale muitas vezes por «há»."
   },
   {
     "id": "a1-u05.ex.060",
@@ -1734,7 +1735,7 @@
       "(Eu )sunt aici, (în|la) bucătărie. Pe masă (este|e|există|se află) o cană veche.",
       "(Eu )sunt aici, (în|la) bucătărie. (Este|E|Există) o cană veche pe masă."
     ],
-    "explanation": "«Em» muda conforme o lugar: [[în]] para dentro da cozinha, [[pe]] para cima da mesa. [[Cană]] é feminino: [[veche]]."
+    "explanation": "«Em» muda conforme o lugar: [[în]] para dentro da cozinha, [[pe]] para cima da mesa. Os dois nomes ficam sem artigo. [[Cană]] é feminino: [[veche]]."
   },
   {
     "id": "a1-u05.ex.063",
@@ -1863,7 +1864,7 @@
       "(În|La) bucătărie (este|e|există|se află) o masă mare.",
       "(Este|E|Există) o masă mare în bucătărie."
     ],
-    "explanation": "É uma só mesa: [[este]]. O adjetivo vem depois do nome, e [[mare]] é igual no feminino."
+    "explanation": "É uma só mesa: [[este]]. «Na cozinha» é [[în bucătărie]], sem artigo. [[Mare]] vem depois do nome e é igual no feminino."
   },
   {
     "id": "a1-u05.ex.068",
@@ -2019,10 +2020,12 @@
     "prompt": "Sub pat sunt două genți vechi.",
     "answers": [
       "Debaixo da cama há duas malas velhas.",
-      "(Debaixo|Por baixo) da cama (há|estão) duas (malas|bolsas|carteiras) (velhas|antigas).",
-      "(Debaixo|Por baixo) da cama (há|estão) dois sacos (velhos|antigos).",
-      "(Há|Estão) duas (malas|bolsas|carteiras) (velhas|antigas) (debaixo|por baixo) da cama.",
-      "(Há|Estão) dois sacos (velhos|antigos) (debaixo|por baixo) da cama."
+      "(Debaixo da|Por baixo da|Sob a) cama (há|estão) duas (malas|bolsas|carteiras) (velhas|antigas).",
+      "(Debaixo da|Por baixo da|Sob a) cama (há|estão) dois sacos (velhos|antigos).",
+      "(Há|Estão) duas (malas|bolsas|carteiras) (velhas|antigas) (debaixo da|por baixo da|sob a) cama.",
+      "(Há|Estão) dois sacos (velhos|antigos) (debaixo da|por baixo da|sob a) cama.",
+      "Duas (malas|bolsas|carteiras) (velhas|antigas) estão (debaixo da|por baixo da|sob a) cama.",
+      "Dois sacos (velhos|antigos) estão (debaixo da|por baixo da|sob a) cama."
     ],
     "explanation": "[[Sub pat]] é «debaixo da cama» e [[genți]] é o plural de [[geantă]]. [[Sunt]] vale aqui por «há»."
   },

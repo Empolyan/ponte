@@ -218,9 +218,9 @@ Palavras-chave: _an_ «ano», _carte_ «livro», _caiet_ «caderno», _pix_ «es
 **Objetivos**
 
 - Consigo descrever a minha casa e dizer o que há em cada divisão. (Falar)
-- Consigo perguntar onde está uma coisa e responder: _Pe masă este o cană._ (Interagir)
+- Consigo perguntar onde está alguém e dizer onde está uma pessoa ou uma coisa: _Pe masă este o cană._ (Interagir)
 - Consigo perceber um anúncio curto de apartamento. (Ler)
-- Consigo descrever o meu quarto em quatro frases. (Escrever)
+- Consigo descrever o meu quarto em três ou quatro frases. (Escrever)
 
 **Vocabulário.** Divisões, móveis e descrição da casa.
 

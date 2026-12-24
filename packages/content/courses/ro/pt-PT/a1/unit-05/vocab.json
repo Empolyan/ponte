@@ -112,7 +112,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "É «em» quando se está dentro de um espaço. O nome sozinho que vem a seguir não leva artigo: «no quarto» é [[în cameră]]."
+        "text": "É «em» quando se está dentro de um espaço. O nome sozinho que vem a seguir não leva artigo: «no quarto» é [[în cameră]], e não [[în camera]]. Em romeno, o artigo definido cola-se ao fim da palavra: é a forma que as fichas mostram como «com artigo definido»."
       },
       {
         "kind": "usage",
@@ -213,7 +213,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "É a sala de uma casa, de jantar ou de estar. Nos anúncios também vais encontrar [[living]]."
+        "text": "No dia a dia é a sala de uma casa, de estar e de jantar, embora os dicionários só digam «sala de jantar». Nos anúncios e nas casas novas também vais encontrar [[living]]."
       },
       {
         "kind": "pronunciation",
@@ -235,8 +235,8 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Sunt acasă.",
-        "source": "Estou em casa."
+        "target": "Bogdan nu este acasă.",
+        "source": "O Bogdan não está em casa."
       }
     ],
     "notes": [
@@ -332,7 +332,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "São duas sílabas, com a força na primeira: «SCA-un». O «n» ouve-se bem."
+        "text": "São duas sílabas, com a força na primeira: «SCA-un». O «s» é o de «sol» e o «n» ouve-se bem."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/scaun"]
@@ -385,8 +385,8 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "În sufragerie sunt două uși.",
-        "source": "Na sala há duas portas."
+        "target": "În bucătărie sunt două uși.",
+        "source": "Na cozinha há duas portas."
       }
     ],
     "notes": [
@@ -426,7 +426,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "A força está em [[ea]], que se diz de uma só vez: «fê-REAS-tră»."
+        "text": "A força está em [[ea]], que se diz de uma só vez: «fê-REAS-tră», com o «s» de «sol»."
       }
     ],
     "sources": [
@@ -460,6 +460,10 @@
       {
         "kind": "falseFriend",
         "text": "Não é a lâmpada: [[lampă]] é o candeeiro. A lâmpada diz-se [[bec]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O «m» ouve-se, com os lábios fechados, e o [[a]] não fica nasal: «LAM-pă»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/lamp%C4%83", "https://dexonline.ro/definitie/bec"]
@@ -522,7 +526,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "Ouve-se bem o «n»: «LÂN-gă»."
+        "text": "O [[â]] soa como o «e» de «de», e o «n» ouve-se bem: «LÂN-gă»."
       }
     ],
     "sources": [
@@ -745,7 +749,7 @@
       },
       {
         "kind": "usage",
-        "text": "[[Nouă]] também é «nove» e [[noi]] também é «nós». A frase mostra qual é."
+        "text": "[[Nouă]] também é «nove» e [[noi]] também é «nós». Para a idade das pessoas («ele é novo») usa-se outra palavra."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/nou", "https://en.wiktionary.org/wiki/nou"]

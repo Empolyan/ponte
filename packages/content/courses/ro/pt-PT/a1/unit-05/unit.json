@@ -12,7 +12,7 @@
     {
       "id": "a1-u05.o2",
       "skill": "interaction",
-      "text": "Consigo perguntar onde está alguém ou alguma coisa e responder."
+      "text": "Consigo perguntar onde está alguém e dizer onde está uma pessoa ou uma coisa."
     },
     {
       "id": "a1-u05.o3",
@@ -22,7 +22,7 @@
     {
       "id": "a1-u05.o4",
       "skill": "writing",
-      "text": "Consigo descrever o meu quarto em quatro frases."
+      "text": "Consigo descrever o meu quarto em três ou quatro frases."
     }
   ],
   "extraWords": [

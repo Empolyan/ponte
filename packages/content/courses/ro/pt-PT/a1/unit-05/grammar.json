@@ -54,7 +54,7 @@
       "[[În]] é para dentro de um espaço: [[în bucătărie]], [[în dulap]]. [[Pe]] é para cima de uma coisa: [[pe masă]], [[pe scaun]].",
       "[[Sub]] é «debaixo de» e [[lângă]] é «ao lado de». Já trazem o «de» incluído: [[sub pat]], [[lângă ușă]].",
       "[[La]] indica um ponto ou uma cidade: [[la ușă]], [[la Cluj]]. [[Din]] diz de onde uma pessoa ou uma coisa é: [[un student din Iași]], [[un scaun din bucătărie]].",
-      "Se o nome vier acompanhado, como em «na mesa da cozinha», o artigo volta a aparecer. Isso fica para mais tarde."
+      "Em romeno, o artigo definido cola-se ao fim do nome: [[masa]], [[dulapul]]. Depois destas palavras só aparece se o nome vier acompanhado, como em «na mesa da cozinha». Isso fica para mais tarde."
     ],
     "comparison": "Em português, o artigo esconde-se na preposição: «n**a** mesa», «d**a** cozinha». Em romeno, [[pe masă]] e [[din bucătărie]] não têm artigo nenhum.",
     "tables": [
@@ -89,7 +89,7 @@
       {
         "wrong": "Pe masa este un ziar.",
         "right": "Pe masă este un ziar.",
-        "why": "«N**a** mesa» leva artigo em português. Em romeno, depois de [[pe]], o nome sozinho fica [[masă]], com [[ă]]."
+        "why": "[[Masa]], com [[a]] no fim, já quer dizer «**a** mesa». Depois de [[pe]], o nome sozinho fica sem artigo: [[masă]], com [[ă]]."
       },
       {
         "wrong": "Sub de pat este o geantă.",
