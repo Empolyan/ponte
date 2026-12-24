@@ -8,6 +8,7 @@ export * from './schemas/demo.ts';
 export * from './language/marks.ts';
 export * from './answers/gradeText.ts';
 export * from './answers/gradeWritten.ts';
+export { expandVariants } from './answers/variants.ts';
 export * from './answers/gradeExercise.ts';
 export { planSession, type SessionKind, type SessionPlan } from './session/plan.ts';
 export {

@@ -99,11 +99,14 @@ Nas palavras em destaque, `[ ]` marca o que muda: `[o] cas[ă]`, `cas[e]`, `cas[
 - Cada exercício treina o que declara em `trains`, e esses itens já foram apresentados num passo anterior.
 - Começa por reconhecer (escolher, associar), passa a completar e só depois a produzir (traduzir, ditado).
 - **Aceita todas as respostas certas razoáveis.** «Estou em casa» → _Sunt acasă_ e _Eu sunt acasă_.
+- Para juntar variantes numa só linha, usa parênteses: `(Eu )chamo-me Rita.` vale com e sem «Eu»; `Como (se chama|é que se chama)( o senhor| a senhora|)?` escolhe entre várias. Não há parênteses dentro de parênteses. A primeira resposta é a que a app mostra, por isso escreve-se sem variantes. Lê todas as combinações: nenhuma pode ser errada.
 - Não listes respostas sem diacríticos (_Sunt acasa_). O motor de exercícios trata-as como «quase certo».
 - **As erradas têm de ser mesmo erradas.** Em «Ea ___ studentă», com _este_ como resposta, _e_ não pode ser alternativa errada, porque também está certo. _Sunt_ e _ești_ podem.
 - As alternativas erradas devem ser erros plausíveis, não absurdos.
 - Não repitas a mesma frase em exercícios seguidos.
 - `explanation` diz porque é que a resposta é aquela, em uma ou duas frases.
+
+Um exercício não pode contradizer o resto do curso. Se o curso traduz «filha» por _fată_, essa resposta tem de ser aceite em todo o lado, e _fată_ não pode ser a alternativa errada. O validador confirma-o. Quando a tradução depende da situação, põe o contexto no enunciado, entre parênteses: «Boa noite! (à chegada)».
 
 Todas as palavras romenas dos exercícios, exemplos e diálogos têm de já ter sido ensinadas. As exceções são nomes próprios e expressões fixas ainda por explicar: declara-as em `extraWords`, no `unit.json`. O validador recusa as outras, menos nestes casos:
 

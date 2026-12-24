@@ -1,4 +1,5 @@
 import type { LanguageConfig } from '../schemas/language.ts';
+import { expandVariants } from './variants.ts';
 
 export type AnswerResult = 'correct' | 'almost' | 'wrong';
 export type LetterSign = LanguageConfig['specialCharacters'][number]['sign'];
@@ -62,7 +63,7 @@ const MAX_COMPARED = 500;
 /**
  * Avalia uma resposta escrita. Ignora maiúsculas, espaços a mais e pontuação. «Quase certo» é só para
  * sinais em falta: um sinal errado ou a mais, ou uma gralha, é erro, porque pode ser outra forma da
- * palavra (`prietenul`, `prietenii`).
+ * palavra (`prietenul`, `prietenii`). As respostas podem ter variantes: ver `expandVariants`.
  */
 export function gradeWritten(
   input: string,
@@ -71,7 +72,9 @@ export function gradeWritten(
 ): WrittenGrade {
   const rules = rulesOf(language);
   const given = readAtoms(input, rules);
-  const candidates = answers.map((answer) => ({ answer, atoms: readAtoms(answer, rules) }));
+  const candidates = answers
+    .flatMap(expandVariants)
+    .map((answer) => ({ answer, atoms: readAtoms(answer, rules) }));
 
   let best: { answer: string; words: WordIssue[]; count: number } | undefined;
   for (const { answer, atoms } of given.length > 0 ? candidates : []) {

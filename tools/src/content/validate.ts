@@ -16,13 +16,10 @@ import {
   type VocabItem,
 } from '@ponte/core';
 import type { z } from 'zod';
-import {
-  addTranslations,
-  checkWordBank,
-  checkWrongOptions,
-  type Translations,
-} from './alternatives.ts';
+import { checkWordBank, checkWrongOptions } from './alternatives.ts';
+import { checkAgainstCourse, checkGrading } from './consistency.ts';
 import { createCoverage, noteRichTexts, type Coverage } from './coverage.ts';
+import { createKnown, type Known } from './known.ts';
 import { hasBrokenMarkup, normalise } from './text.ts';
 
 export interface Issue {
@@ -96,7 +93,10 @@ export function validateContent(root: string): Issue[] {
     const ids = new Map<string, string>();
     const introduced: Introduced = { vocab: new Set(), grammar: new Set() };
     const coverage = createCoverage(language.code, report);
-    const known: Translations = new Map();
+    const known = createKnown(language.code, course.sourceLanguage);
+    const languages = { target: language, source: course.sourceLanguage };
+    /** Tudo o que há para confrontar com as traduções do curso, depois de o ler todo. */
+    const checked: { file: string; exercise: Exercise }[] = [];
 
     for (const { level, units, hasExam } of course.levels) {
       const levelPath = `${base}/${level.toLowerCase()}`;
@@ -109,7 +109,10 @@ export function validateContent(root: string): Issue[] {
         checkUniqueIds(unitPath, unitIds(unit), ids, report);
         checkIdPrefix(unitPath, unit, `${level.toLowerCase()}-u${folder.slice(-2)}`, report);
         coverage.startUnit(`${unitPath}/unit.json`, unit);
-        addTranslations(known, unit, language.code);
+        known.addUnit(unit);
+        checked.push(
+          ...unit.exercises.map((exercise) => ({ file: `${unitPath}/exercises.json`, exercise })),
+        );
         checkUnit(unitPath, unit, language, introduced, coverage, report);
         checkMarkup(unitPath, unit, report);
         checkAlternatives(unitPath, unit, language, known, report);
@@ -133,12 +136,18 @@ export function validateContent(root: string): Issue[] {
         for (const exercise of exercises) {
           checkTrains(examFile, exercise, introduced, report);
           coverage.exercise(exercise, examFile);
+          checked.push({ file: examFile, exercise });
           checkWrongOptions(examFile, exercise, language.code, report);
           checkWordBank(examFile, exercise, known, language.code, report);
           checkRichText(examFile, exercise.id, [exercise.explanation], report);
         }
         checkAudio(examFile, exam, join(root, base, 'audio'), report);
       }
+    }
+    // Uma unidade pode ensinar mais tarde outra tradução: os exercícios antigos também a aceitam.
+    for (const { file, exercise } of checked) {
+      checkGrading(file, exercise, languages, report);
+      checkAgainstCourse(file, exercise, known, languages, report);
     }
     coverage.reportUnusedExtras();
   }
@@ -343,7 +352,7 @@ function checkAlternatives(
   file: string,
   unit: Unit,
   language: LanguageConfig,
-  known: Translations,
+  known: Known,
   report: Report,
 ) {
   for (const exercise of unit.exercises) {

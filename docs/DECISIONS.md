@@ -79,3 +79,7 @@
 - «Aprendida» quer dizer que a palavra aguenta 21 dias ou mais sem rever. Um erro volta a «a aprender».
 - A sessão só usa exercícios já vistos. Ficam de fora os testes, para não os gastar, e os de falar, que não medem a memória. Se não houver nenhum para uma palavra, gera-se um: escrevê-la a partir da tradução, com a primeira letra e o número de letras.
 - O progresso passou à versão 2, que diz o que cada sessão somou. É o que permite juntar dois dispositivos sem contar a dobrar. A versão 1 converte-se ao ler.
+
+## ADR-018 — Nenhuma resposta certa dada como errada
+
+2026-12-24. Não há revisor humano, e recusar uma resposta certa é o erro que mais desanima. **Decisão:** o validador corre o próprio motor da app sobre todas as respostas aceites e alternativas erradas, e confronta cada exercício com as traduções que o curso dá noutros sítios (vocabulário, exemplos, diálogos, exercícios). As respostas aceites podem juntar variantes numa linha, com `( | )`, para as listas serem completas e fáceis de rever.

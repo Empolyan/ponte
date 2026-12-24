@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { hasVariants, isValidPattern } from '../answers/variants.ts';
 import { idSchema, phraseSchema, richTextSchema, textSchema } from './common.ts';
 
 /** Marca de lacuna em `template`: `{1}`, `{2}`… pela ordem de `blanks`. */
@@ -6,10 +7,20 @@ export const BLANK_PATTERN = /\{(\d+)\}/g;
 
 const hasUniqueValues = (values: readonly string[]) => new Set(values).size === values.length;
 
+/** Resposta aceite. Pode juntar variantes, como em `(Eu )chamo-me Rita.`: ver `expandVariants`. */
+const acceptedSchema = textSchema.refine(
+  isValidPattern,
+  'variantes mal escritas: ( ) à volta do que é opcional, | para escolher, sem grupos dentro de grupos',
+);
+
 const answersSchema = z
-  .array(textSchema)
+  .array(acceptedSchema)
   .min(1, 'falta pelo menos uma resposta correta')
-  .refine(hasUniqueValues, 'respostas repetidas');
+  .refine(hasUniqueValues, 'respostas repetidas')
+  .refine(
+    ([first = '']) => !hasVariants(first),
+    'a primeira resposta é a que se mostra: escreve-a sem variantes',
+  );
 
 const optionsSchema = z
   .array(z.strictObject({ id: idSchema, text: textSchema, correct: z.boolean() }))
@@ -106,7 +117,7 @@ const dictation = z.strictObject({
   type: z.literal('dictation'),
   phrase: phraseSchema,
   /** Outras grafias aceites além de `phrase.target`. */
-  alternatives: z.array(textSchema),
+  alternatives: z.array(acceptedSchema),
 });
 
 const listening = z.strictObject({
@@ -174,7 +185,7 @@ const speaking = z.strictObject({
   type: z.literal('speaking'),
   phrase: phraseSchema,
   /** Transcrições aceites além de `phrase.target`. */
-  alternatives: z.array(textSchema),
+  alternatives: z.array(acceptedSchema),
 });
 
 export const exerciseSchema = z.discriminatedUnion('type', [

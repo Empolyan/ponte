@@ -124,6 +124,39 @@ const wordBank = (bank: string[], answers: string[][], prompt = 'Uma casa.'): Ex
   answers,
   sentence: 'O casă.',
 });
+const toSource = (prompt: string, answers: string[]) =>
+  ({ ...translation(1), direction: 'targetToSource', prompt, answers }) as Exercise;
+const options = (right: string, wrong: string) => [
+  { id: 'a', text: right, correct: true },
+  { id: 'b', text: wrong, correct: false },
+];
+const choice = (right: string, wrong: string): Exercise => ({
+  ...base(),
+  type: 'multipleChoice',
+  prompt: 'O casă.',
+  promptSide: 'target',
+  optionsSide: 'source',
+  options: options(right, wrong),
+});
+const article = (right: string, wrong: string): Exercise => ({
+  ...base(),
+  type: 'chooseForm',
+  template: '{1} casă.',
+  translation: 'Uma casa.',
+  options: options(right, wrong),
+});
+const blank = (answers: string[]): Exercise => ({
+  ...base(),
+  type: 'fillBlanks',
+  template: 'O {1}.',
+  translation: 'Uma casa.',
+  blanks: [{ answers }],
+});
+const pairs = (...list: [target: string, source: string][]): Exercise => ({
+  ...base(),
+  type: 'matchPairs',
+  pairs: list.map(([target, source]) => ({ target, source })),
+});
 function addStep(unit: Unit, step: Unit['review']['steps'][number]) {
   unit.lessons[1]?.steps.push(step);
 }
@@ -270,7 +303,7 @@ describe.each<[string, RegExp, Change, Change]>([
       setExercise(u, { ...translation(1), answers: ['pâine'] } as Exercise);
     },
     (u) => {
-      setExercise(u, { ...translation(1), answers: ['O casă.'] } as Exercise);
+      setExercise(u, { ...translation(1), prompt: 'Uma casa.', answers: ['O casă.'] } as Exercise);
     },
   ],
   [
@@ -288,6 +321,7 @@ describe.each<[string, RegExp, Change, Change]>([
     (u) => (firstWord(u).examples = [{ target: 'Casă mare.', source: 'Casa grande.' }]),
     (u) => {
       firstWord(u).target = 'casă mare';
+      firstWord(u).translations = ['casa grande'];
       firstWord(u).examples = [{ target: 'Casă mare.', source: 'Casa grande.' }];
     },
   ],
@@ -418,6 +452,88 @@ describe.each<[string, RegExp, Change, Change]>([
           ],
         ),
       );
+    },
+  ],
+  [
+    'resposta certa que o motor não aceita',
+    /ex-1: a app daria errado a "o ca să", que está em respostas certas/,
+    (u) => {
+      setExercise(u, wordBank(['o', 'ca', 'să'], [['o', 'ca', 'să']]));
+    },
+    (u) => {
+      setExercise(u, wordBank(['o', 'casă'], [['o', 'casă']]));
+    },
+  ],
+  [
+    'tradução que recusa uma frase ensinada no curso',
+    /ex-1: não aceita "O casă\.", que a1-u01\.v-1 dá como tradução de "Uma casa\."/,
+    (u) => {
+      setExercise(u, { ...translation(1), prompt: 'Uma casa.', answers: ['Casa.'] } as Exercise);
+    },
+    (u) => {
+      const answers = ['Casa.', '(O )casă.'];
+      setExercise(u, { ...translation(1), prompt: 'Uma casa.', answers } as Exercise);
+    },
+  ],
+  [
+    'tradução para a língua de origem que recusa a do curso',
+    /ex-1: não aceita "Uma casa\.", que a1-u01\.v-1 dá como tradução de "O casă\."/,
+    (u) => {
+      setExercise(u, toSource('O casă.', ['A casa.']));
+    },
+    (u) => {
+      setExercise(u, toSource('O casă.', ['Uma casa.']));
+    },
+  ],
+  [
+    'contexto entre parênteses separa duas traduções',
+    /ex-1: não aceita "O casă\."/,
+    (u) => {
+      setExercise(u, { ...translation(1), prompt: 'Uma casa.', answers: ['Case.'] } as Exercise);
+    },
+    (u) => {
+      const prompt = 'Uma casa. (à letra)';
+      setExercise(u, { ...translation(1), prompt, answers: ['Case.'] } as Exercise);
+    },
+  ],
+  [
+    'opção errada que o curso dá como tradução certa',
+    /ex-1: a opção "Uma casa\." está como errada, mas a1-u01\.v-1 dá-a como tradução/,
+    (u) => {
+      setExercise(u, choice('A casa.', 'Uma casa.'));
+    },
+    (u) => {
+      setExercise(u, choice('Uma casa.', 'A casa.'));
+    },
+  ],
+  [
+    'forma errada que dá uma frase certa do curso',
+    /ex-1: "o casă\." está como errada, mas a1-u01\.v-1 dá-a como tradução de "Uma casa\."/,
+    (u) => {
+      setExercise(u, article('case', 'o'));
+    },
+    (u) => {
+      setExercise(u, article('o', 'case'));
+    },
+  ],
+  [
+    'lacuna que recusa a palavra ensinada no curso',
+    /ex-1: não aceita "casă" nas lacunas, mas a1-u01\.v-1 traduz "Uma casa\." por "O casă\."/,
+    (u) => {
+      setExercise(u, blank(['case']));
+    },
+    (u) => {
+      setExercise(u, blank(['casă']));
+    },
+  ],
+  [
+    'pares que se podem trocar',
+    /ex-1: "casă" também serve para "casa" \(a1-u01\.v-1\)/,
+    (u) => {
+      setExercise(u, pairs(['casă', 'lar'], ['case', 'casa'], ['casa', 'a casa']));
+    },
+    (u) => {
+      setExercise(u, pairs(['casă', 'casa'], ['case', 'casas'], ['casa', 'a casa']));
     },
   ],
   [
