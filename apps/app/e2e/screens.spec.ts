@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { expectNothingCut, expectNoViolations, waitForOffline } from './checks.ts';
 import { fakeVoice, sequence, walkLesson } from './unit.ts';
 
 const screens = [
@@ -14,20 +14,13 @@ const screens = [
   './about',
   './design',
   './lesson/a1-u01.l1',
+  // Sem nada para rever, passa para «Rever».
+  './lesson/daily-review',
   './nada',
 ];
 
 const heading = (page: Page, name?: string) =>
   page.getByRole('heading', { level: 1, ...(name && { name }) });
-
-async function expectNoViolations(page: Page) {
-  // As animações de entrada mudam a opacidade: o contraste mede-se no fim.
-  await page.evaluate(() =>
-    Promise.allSettled(document.getAnimations().map((animation) => animation.finished)),
-  );
-  const { violations } = await new AxeBuilder({ page }).analyze();
-  expect(violations).toEqual([]);
-}
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`acessibilidade: ecrãs sem falhas em tema ${colorScheme}`, async ({ page }) => {
@@ -36,49 +29,23 @@ for (const colorScheme of ['light', 'dark'] as const) {
     for (const path of screens) {
       await page.goto(path);
       await expect(heading(page), path).toBeVisible();
-      await expectNoViolations(page);
+      await expectNoViolations(page, path);
     }
   });
 }
 
-for (const width of [320, 390, 768, 1280]) {
-  for (const fontSize of ['100%', '200%']) {
-    test(`nada cortado a ${width} px com letra a ${fontSize}`, async ({ page }) => {
-      test.slow();
-      await page.setViewportSize({ width, height: 700 });
-      const check = async (name: string) => {
-        await page.addStyleTag({ content: `html { font-size: ${fontSize} }` });
-        const problems = await page.evaluate(() => {
-          const { clientWidth } = document.documentElement;
-          const found: string[] = [];
-          for (const element of document.querySelectorAll<HTMLElement>('body *')) {
-            // Só para leitores de ecrã, ou tabelas que deslizam sozinhas.
-            if (element.closest('.sr-only, svg, table')) continue;
-            const { left, right, width: size, height } = element.getBoundingClientRect();
-            if (size === 0 || height === 0) continue;
-            const label = `${element.tagName} ${element.textContent.slice(0, 30)}`;
-            if (right > clientWidth + 1 || left < -1) found.push(`fora do ecrã: ${label}`);
-            const isTarget = element.matches('a, button, label:has(input)');
-            if (isTarget && (height < 43.5 || size < 43.5)) {
-              found.push(`alvo pequeno (${Math.round(size)}×${Math.round(height)}): ${label}`);
-            }
-          }
-          return found;
-        });
-        expect(problems, name).toEqual([]);
-      };
-      for (const path of screens) {
-        await page.goto(path);
-        await expect(heading(page)).toBeVisible();
-        await check(path);
-      }
-    });
+test('nada cortado nos ecrãs, em todos os tamanhos', async ({ page }, { project }) => {
+  test.skip(project.name === 'desktop', 'O tamanho do ecrã já vem do próprio teste.');
+  test.slow();
+  for (const path of screens) {
+    await page.goto(path);
+    await expect(heading(page)).toBeVisible();
+    await expectNothingCut(page, path);
   }
-}
+});
 
 test('todos os ecrãs funcionam sem internet', async ({ page, context }) => {
-  await page.goto('./about');
-  await expect(page.getByText('já funciona sem internet')).toBeVisible();
+  await waitForOffline(page);
   await context.setOffline(true);
   for (const path of screens) {
     await page.goto(path);

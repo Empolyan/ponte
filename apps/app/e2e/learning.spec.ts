@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { expectNothingCut, expectNoViolations, waitForOffline } from './checks.ts';
 import { fakeVoice, sequence, walkLesson, type Outcome } from './unit.ts';
 
 // Cada teste faz a unidade quase toda: em paralelo demora uma fração do tempo.
@@ -12,18 +12,12 @@ if (!first) throw new Error('Unit without lessons');
 const outcomes: readonly Outcome[] = ['right', 'almost', 'wrong'];
 const mixed = (index: number) => outcomes[index % outcomes.length] ?? 'right';
 
-async function expectNoViolations(page: Page, name: string) {
-  await page.evaluate(() =>
-    Promise.allSettled(document.getAnimations().map((animation) => animation.finished)),
-  );
-  const { violations } = await new AxeBuilder({ page }).analyze();
-  expect(violations, name).toEqual([]);
-}
-
 for (const colorScheme of ['light', 'dark'] as const) {
-  test(`unidade completa, sem falhas de acessibilidade, em tema ${colorScheme}`, async ({
-    page,
+  test(`unidade completa, sem falhas de acessibilidade, em tema ${colorScheme}`, async ({ page }, {
+    project,
   }) => {
+    // Um tema em cada tamanho de ecrã: o contraste não depende da largura.
+    test.skip((project.name === 'desktop') !== (colorScheme === 'dark'));
     test.setTimeout(300_000);
     await fakeVoice(page);
     await page.emulateMedia({ colorScheme });
@@ -55,14 +49,16 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await page.goBack();
     await expect(page).toHaveURL(/ponte\/$/);
 
-    await expect(page.getByText('Chegaste ao fim da unidade 1.')).toBeVisible();
-    await expect(page.getByText('6 de 6')).toBeVisible();
+    // Passou à unidade seguinte; esta fica feita e recolhida.
+    await expect(page.getByText('Unidade 2', { exact: true })).toBeVisible();
+    await expect(page.getByRole('img', { name: 'feita' }).first()).toBeVisible();
     for (const path of ['./', './review', './words', './grammar', './progress']) {
       await page.goto(path);
       await expect(heading(page)).toBeVisible();
       await expectNoViolations(page, path);
     }
     await expect(page.getByText('Lições feitas').locator('..')).toContainText('4');
+    await expect(page.getByText(/^1 de \d+ unidades feitas$/)).toBeVisible();
   });
 }
 
@@ -86,8 +82,7 @@ test('fechar a meio, recarregar e retomar no mesmo sítio', async ({ page }) => 
 
 test('sem internet, faz-se uma lição inteira e fica guardada', async ({ page, context }) => {
   await fakeVoice(page);
-  await page.goto('./about');
-  await expect(page.getByText('já funciona sem internet')).toBeVisible();
+  await waitForOffline(page);
   await context.setOffline(true);
   await page.goto('./');
   await page.getByRole('link', { name: 'Começar' }).click();
@@ -146,51 +141,16 @@ test('com pouco espaço guardado, avisa e deixa estudar', async ({ page }) => {
   await expect(page.getByText('Não é possível guardar o progresso')).toHaveCount(0);
 });
 
-const sizes = [
-  ...[320, 390, 768, 1280].map((width) => ({ width, height: 700 })),
-  // Telemóvel com o teclado aberto.
-  { width: 360, height: 400 },
-];
-for (const { width, height } of sizes) {
-  for (const fontSize of ['100%', '200%']) {
-    test(`lições: nada cortado a ${width} × ${height} com letra a ${fontSize}`, async ({ page }, {
-      project,
-    }) => {
-      test.skip(project.name === 'desktop', 'O tamanho do ecrã já vem do próprio teste.');
-      test.setTimeout(300_000);
-      await fakeVoice(page);
-      await page.addInitScript((size) => {
-        addEventListener('DOMContentLoaded', () => {
-          document.documentElement.style.fontSize = size;
-        });
-      }, fontSize);
-      await page.setViewportSize({ width, height });
-      const onScreen = async (name: string) => {
-        const problems = await page.evaluate(() => {
-          const { clientWidth } = document.documentElement;
-          const found: string[] = [];
-          for (const element of document.querySelectorAll<HTMLElement>('body *')) {
-            if (element.closest('.sr-only, svg, table')) continue;
-            const { left, right, width: size, height: tall } = element.getBoundingClientRect();
-            if (size === 0 || tall === 0) continue;
-            const label = `${element.tagName} ${element.textContent.slice(0, 30)}`;
-            if (right > clientWidth + 1 || left < -1) found.push(`fora do ecrã: ${label}`);
-            if (element.scrollWidth > element.clientWidth + 1 && element.matches('button, label')) {
-              found.push(`texto cortado: ${label}`);
-            }
-            const isTarget = element.matches('a, button, label:has(input)');
-            if (isTarget && (tall < 43.5 || size < 43.5)) found.push(`alvo pequeno: ${label}`);
-          }
-          return found;
-        });
-        expect(problems, name).toEqual([]);
-      };
-      for (const lesson of sequence) {
-        await page.goto(`./lesson/${lesson.id}`);
-        await walkLesson(page, lesson, { outcome: mixed, onScreen });
-        await expect(page.getByText(/à primeira/)).toBeVisible();
-        await onScreen(`${lesson.id} resumo`);
-      }
-    });
-  }
+// Um teste por lição, para correrem ao mesmo tempo. Em cada ecrã, veem-se todos os tamanhos.
+for (const lesson of sequence) {
+  test(`nada cortado em ${lesson.id}`, async ({ page }, { project }) => {
+    test.skip(project.name === 'desktop', 'O tamanho do ecrã já vem do próprio teste.');
+    test.setTimeout(300_000);
+    await fakeVoice(page);
+    await page.goto(`./lesson/${lesson.id}`);
+    const onScreen = (name: string) => expectNothingCut(page, name);
+    await walkLesson(page, lesson, { outcome: mixed, onScreen });
+    await expect(page.getByText(/à primeira/)).toBeVisible();
+    await onScreen(`${lesson.id} resumo`);
+  });
 }

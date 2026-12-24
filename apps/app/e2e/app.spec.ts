@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { waitForOffline } from './checks.ts';
 
 test('funciona sem internet depois da primeira visita', async ({ page, context }) => {
-  await page.goto('./about');
-  await expect(page.getByText('já funciona sem internet')).toBeVisible();
+  await waitForOffline(page);
 
   await context.setOffline(true);
   await page.goto('./');
