@@ -5,6 +5,7 @@ import {
   courseSchema,
   findForbiddenCharacters,
   languageConfigSchema,
+  plainText,
   levelExamSchema,
   registrySchema,
   unitSchema,
@@ -15,6 +16,14 @@ import {
   type VocabItem,
 } from '@ponte/core';
 import type { z } from 'zod';
+import {
+  addTranslations,
+  checkWordBank,
+  checkWrongOptions,
+  type Translations,
+} from './alternatives.ts';
+import { createCoverage, noteRichTexts, type Coverage } from './coverage.ts';
+import { hasBrokenMarkup, normalise } from './text.ts';
 
 export interface Issue {
   file: string;
@@ -86,6 +95,8 @@ export function validateContent(root: string): Issue[] {
     // Os ids são únicos em todo o curso; vocabulário e gramática acumulam-se de unidade em unidade.
     const ids = new Map<string, string>();
     const introduced: Introduced = { vocab: new Set(), grammar: new Set() };
+    const coverage = createCoverage(language.code, report);
+    const known: Translations = new Map();
 
     for (const { level, units, hasExam } of course.levels) {
       const levelPath = `${base}/${level.toLowerCase()}`;
@@ -96,7 +107,11 @@ export function validateContent(root: string): Issue[] {
         const unit = parse(unitPath, unitSchema, data);
         if (!unit) continue;
         checkUniqueIds(unitPath, unitIds(unit), ids, report);
-        checkUnit(unitPath, unit, language, introduced, report);
+        coverage.startUnit(`${unitPath}/unit.json`, unit);
+        addTranslations(known, unit, language.code);
+        checkUnit(unitPath, unit, language, introduced, coverage, report);
+        checkMarkup(unitPath, unit, report);
+        checkAlternatives(unitPath, unit, language, known, report);
         checkAudio(unitPath, unit, join(root, base, 'audio'), report);
       }
       if (hasExam) {
@@ -113,10 +128,18 @@ export function validateContent(root: string): Issue[] {
           ids,
           report,
         );
-        for (const exercise of exercises) checkCoverage(examFile, exercise, introduced, report);
+        coverage.startExam();
+        for (const exercise of exercises) {
+          checkTrains(examFile, exercise, introduced, report);
+          coverage.exercise(exercise, examFile);
+          checkWrongOptions(examFile, exercise, language.code, report);
+          checkWordBank(examFile, exercise, known, language.code, report);
+          checkRichText(examFile, exercise.id, [exercise.explanation], report);
+        }
         checkAudio(examFile, exam, join(root, base, 'audio'), report);
       }
     }
+    coverage.reportUnusedExtras();
   }
   return issues;
 }
@@ -180,7 +203,7 @@ function checkUniqueIds(file: string, found: string[], ids: Map<string, string>,
   }
 }
 
-function checkCoverage(file: string, exercise: Exercise, introduced: Introduced, report: Report) {
+function checkTrains(file: string, exercise: Exercise, introduced: Introduced, report: Report) {
   for (const kind of ['vocab', 'grammar'] as const) {
     for (const id of exercise.trains[kind]) {
       if (!introduced[kind].has(id)) {
@@ -195,6 +218,7 @@ function checkUnit(
   unit: Unit,
   language: LanguageConfig,
   introduced: Introduced,
+  coverage: Coverage,
   report: Report,
 ) {
   for (const [kind, [min, max]] of Object.entries(UNIT_LIMITS)) {
@@ -206,6 +230,9 @@ function checkUnit(
   for (const item of unit.vocab) checkForms(file, item, language, report);
 
   const exercises = new Map(unit.exercises.map((exercise) => [exercise.id, exercise]));
+  const vocab = new Map(unit.vocab.map((item) => [item.id, item]));
+  const grammar = new Map(unit.grammar.map((note) => [note.id, note]));
+  const dialogues = new Map(unit.dialogues.map((dialogue) => [dialogue.id, dialogue]));
   const unused = {
     vocab: new Set(unit.vocab.map((v) => v.id)),
     grammar: new Set(unit.grammar.map((g) => g.id)),
@@ -220,7 +247,9 @@ function checkUnit(
   const useExercise = (id: string, where: string) => {
     use('exercise', id, where);
     const exercise = exercises.get(id);
-    if (exercise) checkCoverage(file, exercise, introduced, report);
+    if (!exercise) return;
+    checkTrains(file, exercise, introduced, report);
+    coverage.exercise(exercise, `${file}/exercises.json`);
   };
 
   const walk = (lesson: Lesson) => {
@@ -230,11 +259,22 @@ function checkUnit(
           use('vocab', id, step.id, introduced.vocab.has(id));
           introduced.vocab.add(id);
         }
+        // Só depois de juntar todas: as palavras do mesmo passo aparecem juntas.
+        const items = step.items.flatMap((id) => vocab.get(id) ?? []);
+        coverage.teach(items, `${file}/vocab.json`);
       } else if (step.type === 'grammar') {
         use('grammar', step.note, step.id, introduced.grammar.has(step.note));
         introduced.grammar.add(step.note);
-      } else if (step.type === 'dialogue') use('dialogue', step.dialogue, step.id);
-      else if (step.type === 'exercise') useExercise(step.exercise, step.id);
+        const note = grammar.get(step.note);
+        if (note) coverage.grammar(note, `${file}/grammar.json`);
+      } else if (step.type === 'dialogue') {
+        use('dialogue', step.dialogue, step.id);
+        for (const line of dialogues.get(step.dialogue)?.lines ?? []) {
+          coverage.check(line.target, { file: `${file}/dialogues.json`, id: line.id });
+        }
+      } else if (step.type === 'tip') {
+        coverage.checkRich(step.body, { file: `${file}/lessons.json`, id: step.id });
+      } else useExercise(step.exercise, step.id);
     }
   };
   unit.lessons.forEach(walk);
@@ -246,7 +286,76 @@ function checkUnit(
   }
 }
 
+function checkRichText(file: string, id: string, texts: string[], report: Report) {
+  for (const text of texts) {
+    if (hasBrokenMarkup(text)) {
+      report(
+        file,
+        `${id}: marcação mal fechada ou dentro de outra em "${text}". ` +
+          'Fecha cada [[ ]], ** e * sem os pôr uns dentro dos outros',
+      );
+    }
+  }
+}
+
+function checkMarkup(file: string, unit: Unit, report: Report) {
+  for (const item of unit.vocab) {
+    const texts = item.notes.map((note) => note.text);
+    checkRichText(`${file}/vocab.json`, item.id, texts, report);
+  }
+  for (const note of unit.grammar) {
+    checkRichText(`${file}/grammar.json`, note.id, noteRichTexts(note), report);
+  }
+  for (const exercise of unit.exercises) {
+    checkRichText(`${file}/exercises.json`, exercise.id, [exercise.explanation], report);
+  }
+  for (const step of [...unit.lessons, unit.review].flatMap((lesson) => lesson.steps)) {
+    if (step.type === 'tip') checkRichText(`${file}/lessons.json`, step.id, [step.body], report);
+  }
+}
+
+function checkAlternatives(
+  file: string,
+  unit: Unit,
+  language: LanguageConfig,
+  known: Translations,
+  report: Report,
+) {
+  for (const exercise of unit.exercises) {
+    checkWrongOptions(`${file}/exercises.json`, exercise, language.code, report);
+    checkWordBank(`${file}/exercises.json`, exercise, known, language.code, report);
+  }
+  for (const note of unit.grammar) {
+    for (const { wrong, right } of note.commonMistakes) {
+      if (normalise(wrong, language.code) === normalise(right, language.code)) {
+        report(
+          `${file}/grammar.json`,
+          `${note.id}: em commonMistakes, "${wrong}" e "${right}" são iguais. Corrige "wrong"`,
+        );
+      }
+    }
+  }
+}
+
+function checkMarks(file: string, item: VocabItem, report: Report) {
+  for (const [key, marked] of Object.entries(item.marks ?? {})) {
+    const value = key === 'target' ? item.target : item.forms[key];
+    if (value === undefined) {
+      report(
+        file,
+        `${item.id}: marks.${key} não corresponde a nada. Usa "target" ou uma chave de "forms"`,
+      );
+    } else if (plainText(marked) !== value) {
+      report(
+        file,
+        `${item.id}: marks.${key} é "${marked}", mas sem as marcas tem de dar "${value}"`,
+      );
+    }
+  }
+}
+
 function checkForms(file: string, item: VocabItem, language: LanguageConfig, report: Report) {
+  checkMarks(file, item, report);
   if (item.partOfSpeech === 'noun' && language.genders.length > 0 && !item.gender) {
     report(file, `${item.id}: falta o género`);
   }

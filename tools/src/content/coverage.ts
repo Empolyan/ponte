@@ -1,0 +1,140 @@
+import type { Exercise, GrammarNote, Unit, VocabItem } from '@ponte/core';
+import { exerciseTexts } from './exercise-texts.ts';
+import { isVariant, targetParts, tokenize } from './text.ts';
+
+type Report = (file: string, message: string) => void;
+
+/** Onde está o texto, para a mensagem de erro. */
+export interface Place {
+  file: string;
+  id: string;
+}
+
+interface Extra {
+  text: string;
+  file: string;
+  words: string[];
+  used: boolean;
+}
+
+/**
+ * Cobertura de palavras: acompanha o que já foi ensinado, pela ordem do curso, e recusa
+ * qualquer outra palavra na língua-alvo que não esteja em `extraWords`.
+ */
+export function createCoverage(locale: string, report: Report) {
+  const taught = new Set<string>();
+  const items = new Map<string, string[]>();
+  const allExtras: Extra[] = [];
+  let extras: Extra[] = [];
+
+  const wordsOf = (item: VocabItem) =>
+    [item.target, ...Object.values(item.forms)].flatMap((text) => tokenize(text, locale));
+
+  function check(text: string, place: Place, allowed: (word: string) => boolean = () => false) {
+    for (const word of new Set(tokenize(text, locale))) {
+      if (taught.has(word)) continue;
+      const matches = extras.filter((extra) => extra.words.includes(word));
+      for (const extra of matches) extra.used = true;
+      if (matches.length > 0 || allowed(word)) continue;
+      report(
+        place.file,
+        `${place.id}: a palavra "${word}" ainda não foi ensinada (em "${text}"). ` +
+          'Ensina-a antes (vocabulário, forma em "forms" ou expressão), muda o texto ou, ' +
+          'se for um nome próprio ou uma expressão fixa, junta-a a "extraWords" no unit.json',
+      );
+    }
+  }
+
+  const checkRich = (text: string, place: Place, allowed?: (word: string) => boolean) => {
+    for (const part of targetParts(text)) check(part, place, allowed);
+  };
+
+  return {
+    check,
+    checkRich,
+
+    startUnit(file: string, unit: Unit) {
+      extras = unit.extraWords.map((text) => ({
+        text,
+        file,
+        words: tokenize(text, locale),
+        used: false,
+      }));
+      allExtras.push(...extras);
+      for (const item of unit.vocab) items.set(item.id, wordsOf(item));
+    },
+
+    /** O exame de nível não tem `extraWords`: valem os das unidades anteriores. */
+    startExam() {
+      extras = allExtras;
+    },
+
+    /** As palavras de um passo: aparecem juntas, por isso os exemplos podem usar qualquer uma. */
+    teach(step: readonly VocabItem[], file: string) {
+      for (const item of step) for (const word of wordsOf(item)) taught.add(word);
+      for (const item of step) {
+        const place = { file, id: item.id };
+        for (const example of item.examples) check(example.target, place);
+        for (const note of item.notes) checkRich(note.text, place);
+      }
+    },
+
+    /** Uma nota pode mostrar as formas que ela própria apresenta entre `[[ ]]`. */
+    grammar(note: GrammarNote, file: string) {
+      const shownByNote = new Set(
+        noteRichTexts(note)
+          .flatMap(targetParts)
+          .flatMap((part) => tokenize(part, locale)),
+      );
+      const allowed = (word: string) => shownByNote.has(word);
+      const place = { file, id: note.id };
+      for (const example of note.examples) check(example.target, place, allowed);
+      // `wrong` fica de fora: é um erro de propósito.
+      for (const mistake of note.commonMistakes) check(mistake.right, place, allowed);
+    },
+
+    exercise(exercise: Exercise, file: string) {
+      const texts = exerciseTexts(exercise);
+      const references = [
+        ...texts.filter(({ use }) => use === 'shown').flatMap(({ text }) => tokenize(text, locale)),
+        ...exercise.trains.vocab.flatMap((id) => items.get(id) ?? []),
+      ];
+      const tolerated = new Set<string>();
+      const allowedWrong = (word: string) => {
+        const isAllowed = references.some((reference) => isVariant(word, reference));
+        if (isAllowed) tolerated.add(word);
+        return isAllowed;
+      };
+      const place = { file, id: exercise.id };
+      for (const { text, use } of texts) {
+        if (use === 'shown') check(text, place);
+        else if (use === 'wrong') check(text, place, allowedWrong);
+        else check(text, place, () => true);
+      }
+      // A explicação pode citar a forma errada que está a explicar.
+      checkRich(exercise.explanation, place, (word) => tolerated.has(word));
+    },
+
+    /** Chamar no fim do curso: cada entrada de `extraWords` tem de ter servido para alguma coisa. */
+    reportUnusedExtras() {
+      for (const { file, text, used } of allExtras) {
+        if (used) continue;
+        report(
+          file,
+          `extraWords: "${text}" não é preciso (não aparece na unidade ou já foi ensinado). Apaga-o`,
+        );
+      }
+    },
+  };
+}
+
+export type Coverage = ReturnType<typeof createCoverage>;
+
+export const noteRichTexts = (note: GrammarNote): string[] => [
+  note.title,
+  note.summary,
+  ...note.explanation,
+  note.comparison,
+  ...note.tables.flatMap((table) => [table.caption, ...table.headers, ...table.rows.flat()]),
+  ...note.commonMistakes.map((mistake) => mistake.why),
+];
