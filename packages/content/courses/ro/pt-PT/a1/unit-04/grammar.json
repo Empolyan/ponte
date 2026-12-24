@@ -1,0 +1,159 @@
+[
+  {
+    "id": "a1-u04.g.plural",
+    "title": "O plural de pessoas e coisas: [[frați]], [[fete]], [[cărți]]",
+    "summary": "No plural, os masculinos acabam em [[-i]]. Os femininos acabam em [[-e]] ou em [[-i]].",
+    "explanation": [
+      "Masculinos: [[un an]], [[doi ani]]; [[un frate]], [[doi frați]].",
+      "Femininos: [[o fată]], [[două fete]]; [[o carte]], [[două cărți]]. O dicionário e as listas de palavras dizem qual é a terminação.",
+      "Muitas vezes, o meio da palavra também muda. O [[t]] antes de [[i]] passa a [[ț]], e o [[a]] pode passar a [[e]] ou a [[ă]]. Aprende cada palavra já com o plural.",
+      "«Dois» é [[doi]] com masculinos e «duas» é [[două]] com femininos."
+    ],
+    "comparison": "O nosso [[-s]] não existe em romeno: o plural está na vogal final. E esse [[-i]] quase não se ouve: [[ani]] é uma só sílaba. «Duas» e «dois», pelo contrário, funcionam como em português.",
+    "tables": [
+      {
+        "caption": "Singular e plural",
+        "headers": ["Singular", "Plural", "Em português"],
+        "rows": [
+          ["[[un an]]", "[[doi ani]]", "anos"],
+          ["[[un frate]]", "[[doi frați]]", "irmãos"],
+          ["[[un băiat]]", "[[doi băieți]]", "rapazes"],
+          ["[[un copil]]", "[[doi copii]]", "crianças, filhos"],
+          ["[[un om]]", "[[doi oameni]]", "pessoas"],
+          ["[[o fată]]", "[[două fete]]", "raparigas"],
+          ["[[o soră]]", "[[două surori]]", "irmãs"],
+          ["[[o carte]]", "[[două cărți]]", "livros"],
+          ["[[o cheie]]", "[[două chei]]", "chaves"],
+          ["[[o geantă]]", "[[două genți]]", "malas"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Am doi frați și două surori.",
+        "source": "Tenho dois irmãos e duas irmãs."
+      },
+      {
+        "target": "Ai copii?",
+        "source": "Tens filhos?"
+      },
+      {
+        "target": "Avem trei cărți.",
+        "source": "Temos três livros."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Am doi frate.",
+        "right": "Am doi frați.",
+        "why": "Depois de [[doi]], o nome vai para o plural: [[frate]] faz [[frați]]."
+      },
+      {
+        "wrong": "Am doi cărți.",
+        "right": "Am două cărți.",
+        "why": "Nós dizemos «dois livros», mas [[carte]] é feminino e pede [[două]]."
+      }
+    ]
+  },
+  {
+    "id": "a1-u04.g.neutro",
+    "title": "O plural dos neutros: [[un caiet]], [[două caiete]]",
+    "summary": "Os neutros são masculinos no singular e **femininos no plural**: [[un caiet]], mas [[două caiete]].",
+    "explanation": [
+      "No plural, acabam em [[-e]] ou em [[-uri]]: [[două pahare]], [[două pixuri]]. É preciso aprender a terminação com cada palavra.",
+      "Como no plural são femininos, pedem [[două]] e [[câte]]: [[Câte bilete aveți?]]",
+      "Alguns mudam também no meio: [[un număr]], [[două numere]]; [[un telefon]], [[două telefoane]]."
+    ],
+    "comparison": "O português não tem nada igual. O truque é decorar sempre o par inteiro: [[un ceas]], [[două ceasuri]].",
+    "tables": [
+      {
+        "caption": "Neutros que já conheces ou vais conhecer",
+        "headers": ["Singular", "Plural", "Em português"],
+        "rows": [
+          ["[[un caiet]]", "[[două caiete]]", "cadernos"],
+          ["[[un pahar]]", "[[două pahare]]", "copos"],
+          ["[[un bilet]]", "[[două bilete]]", "bilhetes"],
+          ["[[un animal]]", "[[două animale]]", "animais"],
+          ["[[un telefon]]", "[[două telefoane]]", "telemóveis"],
+          ["[[un pix]]", "[[două pixuri]]", "esferográficas"],
+          ["[[un ceas]]", "[[două ceasuri]]", "relógios"],
+          ["[[un lucru]]", "[[două lucruri]]", "coisas"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Am două caiete.",
+        "source": "Tenho dois cadernos."
+      },
+      {
+        "target": "Două bilete, vă rog!",
+        "source": "Dois bilhetes, por favor!"
+      },
+      {
+        "target": "Câte pixuri ai?",
+        "source": "Quantas esferográficas tens?"
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Am doi caiete.",
+        "right": "Am două caiete.",
+        "why": "No singular é [[un caiet]], mas no plural o neutro passa a feminino."
+      },
+      {
+        "wrong": "Câți bilete aveți?",
+        "right": "Câte bilete aveți?",
+        "why": "«Quantos bilhetes» leva-nos para [[câți]], mas um neutro no plural pede [[câte]]."
+      }
+    ]
+  },
+  {
+    "id": "a1-u04.g.numeros-de",
+    "title": "Números até cem, e o [[de]] a partir de vinte",
+    "summary": "Até dezanove, o número vem logo antes do nome: [[nouăsprezece ani]]. De vinte a cem, entra [[de]]: [[douăzeci de ani]].",
+    "explanation": [
+      "De onze a dezanove, junta-se [[-sprezece]] à unidade: [[unsprezece]], [[treisprezece]].",
+      "As dezenas acabam em [[-zeci]]: [[treizeci]], [[patruzeci]]. A unidade liga-se com [[și]]: [[treizeci și patru]].",
+      "O [[de]] aparece sempre que há um nome a seguir a um número de vinte a cem: [[treizeci și patru de ani]], [[o sută de cărți]]. Sem nome, não há [[de]]: [[Am treizeci și patru]].",
+      "[[Doi]] e [[două]] continuam a concordar dentro dos números maiores: [[douăzeci și doi de ani]], [[douăzeci și două de cărți]]."
+    ],
+    "comparison": "Em português só fazemos isto com «milhão»: «um milhão **de** pessoas». O romeno faz o mesmo logo a partir de vinte.",
+    "tables": [
+      {
+        "caption": "Com e sem [[de]]",
+        "headers": ["Número", "Sem [[de]]", "Com [[de]]"],
+        "rows": [
+          ["de 1 a 19", "[[doi ani]], [[nouăsprezece ani]]", "—"],
+          ["de 20 a 100", "—", "[[douăzeci de ani]], [[o sută de ani]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Am nouăsprezece ani.",
+        "source": "Tenho dezanove anos."
+      },
+      {
+        "target": "Am treizeci și patru de ani.",
+        "source": "Tenho trinta e quatro anos."
+      },
+      {
+        "target": "Avem douăzeci și două de cărți.",
+        "source": "Temos vinte e dois livros."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Am douăzeci ani.",
+        "right": "Am douăzeci de ani.",
+        "why": "A partir de vinte, falta o [[de]] entre o número e o nome."
+      },
+      {
+        "wrong": "Am nouăsprezece de ani.",
+        "right": "Am nouăsprezece ani.",
+        "why": "Até dezanove não há [[de]]."
+      }
+    ]
+  }
+]

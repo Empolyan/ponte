@@ -1,0 +1,752 @@
+[
+  {
+    "id": "a1-u04.v.an",
+    "target": "an",
+    "translations": ["ano"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "ani",
+      "definite": "anul"
+    },
+    "marks": {
+      "target": "an",
+      "plural": "an[i]",
+      "definite": "an[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am zece ani.",
+        "source": "Tenho dez anos."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Em [[ani]], o [[i]] mal se ouve: é uma só sílaba."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/an"]
+  },
+  {
+    "id": "a1-u04.v.cat",
+    "target": "cât",
+    "translations": ["quanto", "quanta", "quantos", "quantas"],
+    "partOfSpeech": "determiner",
+    "forms": {
+      "feminine": "câtă",
+      "masculine-plural": "câți",
+      "feminine-plural": "câte"
+    },
+    "marks": {
+      "target": "câ[t]",
+      "feminine": "câ[tă]",
+      "masculine-plural": "câ[ți]",
+      "feminine-plural": "câ[te]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Câți ani ai?",
+        "source": "Quantos anos tens?"
+      },
+      {
+        "target": "Câte pisici aveți?",
+        "source": "Quantos gatos têm vocês?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Concorda com o nome, como em português: [[câți ani]] é masculino e [[câte pisici]] é feminino."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/c%C3%A2t",
+      "https://dexonline.ro/definitie/c%C3%A2%C8%9Bi"
+    ]
+  },
+  {
+    "id": "a1-u04.v.unsprezece",
+    "target": "unsprezece",
+    "translations": ["onze"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Vlad are unsprezece ani.",
+        "source": "O Vlad tem onze anos."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início: «UN-spre-zê-tchê»."
+      },
+      {
+        "kind": "register",
+        "text": "Nas conversas ouves formas curtas: [[unșpe]], [[doișpe]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/unsprezece"]
+  },
+  {
+    "id": "a1-u04.v.doisprezece",
+    "target": "doisprezece",
+    "translations": ["doze"],
+    "partOfSpeech": "numeral",
+    "forms": {
+      "feminine": "douăsprezece"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am doisprezece ani.",
+        "source": "Tenho doze anos."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Tem feminino, como [[doi]]: [[douăsprezece pisici]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/doisprezece"]
+  },
+  {
+    "id": "a1-u04.v.treisprezece",
+    "target": "treisprezece",
+    "translations": ["treze"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Are treisprezece ani.",
+        "source": "Tem treze anos."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/treisprezece"]
+  },
+  {
+    "id": "a1-u04.v.paisprezece",
+    "target": "paisprezece",
+    "translations": ["catorze"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ea are paisprezece ani.",
+        "source": "Ela tem catorze anos."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Começa por [[pai-]], e não por [[patru]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/paisprezece"]
+  },
+  {
+    "id": "a1-u04.v.carte",
+    "target": "carte",
+    "translations": ["livro"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "cărți",
+      "definite": "cartea"
+    },
+    "marks": {
+      "target": "c[arte]",
+      "plural": "c[ărți]",
+      "definite": "c[artea]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am o carte.",
+        "source": "Tenho um livro."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não é «carta»: [[carte]] é «livro». Uma carta de correio é [[scrisoare]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/carte", "https://dexonline.ro/definitie/scrisoare"]
+  },
+  {
+    "id": "a1-u04.v.cheie",
+    "target": "cheie",
+    "translations": ["chave"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "chei",
+      "definite": "cheia"
+    },
+    "marks": {
+      "target": "chei[e]",
+      "plural": "chei",
+      "definite": "chei[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ai o cheie?",
+        "source": "Tens uma chave?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "[[Che]] soa «quê»: «QUÊ-iê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/cheie", "https://en.wiktionary.org/wiki/cheie"]
+  },
+  {
+    "id": "a1-u04.v.geanta",
+    "target": "geantă",
+    "translations": ["mala", "saco"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "genți",
+      "definite": "geanta"
+    },
+    "marks": {
+      "target": "ge[antă]",
+      "plural": "ge[nți]",
+      "definite": "ge[anta]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Marta are o geantă.",
+        "source": "A Marta tem uma mala."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É a mala de mão, a tiracolo ou de trabalho."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Começa pelo som de «jazz»: «DJAN-tă»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/geant%C4%83"]
+  },
+  {
+    "id": "a1-u04.v.cincisprezece",
+    "target": "cincisprezece",
+    "translations": ["quinze"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ana are cincisprezece ani.",
+        "source": "A Ana tem quinze anos."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Dito depressa, soa quase «TCHIN-spre-zê-tchê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/cincisprezece"]
+  },
+  {
+    "id": "a1-u04.v.saisprezece",
+    "target": "șaisprezece",
+    "translations": ["dezasseis"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Are șaisprezece ani.",
+        "source": "Tem dezasseis anos."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Começa por [[șai-]], e não por [[șase]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C8%99aisprezece"]
+  },
+  {
+    "id": "a1-u04.v.saptesprezece",
+    "target": "șaptesprezece",
+    "translations": ["dezassete"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am șaptesprezece ani.",
+        "source": "Tenho dezassete anos."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/%C8%99aptesprezece"]
+  },
+  {
+    "id": "a1-u04.v.caiet",
+    "target": "caiet",
+    "translations": ["caderno"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "caiete",
+      "definite": "caietul"
+    },
+    "marks": {
+      "target": "caiet",
+      "plural": "caiet[e]",
+      "definite": "caiet[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am un caiet.",
+        "source": "Tenho um caderno."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/caiet"]
+  },
+  {
+    "id": "a1-u04.v.pix",
+    "target": "pix",
+    "translations": ["esferográfica", "caneta"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "pixuri",
+      "definite": "pixul"
+    },
+    "marks": {
+      "target": "pix",
+      "plural": "pix[uri]",
+      "definite": "pix[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ai un pix, te rog?",
+        "source": "Tens uma esferográfica, por favor?"
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/pix"]
+  },
+  {
+    "id": "a1-u04.v.lucru",
+    "target": "lucru",
+    "translations": ["coisa"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "lucruri",
+      "definite": "lucrul"
+    },
+    "marks": {
+      "target": "lucru",
+      "plural": "lucru[ri]",
+      "definite": "lucru[l]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Este un lucru.",
+        "source": "É uma coisa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não tem nada a ver com «lucro»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/lucru"]
+  },
+  {
+    "id": "a1-u04.v.bilet",
+    "target": "bilet",
+    "translations": ["bilhete"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "bilete",
+      "definite": "biletul"
+    },
+    "marks": {
+      "target": "bilet",
+      "plural": "bilet[e]",
+      "definite": "bilet[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Un bilet, vă rog!",
+        "source": "Um bilhete, por favor!"
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/bilet"]
+  },
+  {
+    "id": "a1-u04.v.ceas",
+    "target": "ceas",
+    "translations": ["relógio"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "ceasuri",
+      "definite": "ceasul"
+    },
+    "marks": {
+      "target": "ceas",
+      "plural": "ceas[uri]",
+      "definite": "ceas[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Mihai are un ceas.",
+        "source": "O Mihai tem um relógio."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "É uma só sílaba: quase «tchás»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ceas", "https://en.wiktionary.org/wiki/ceas"]
+  },
+  {
+    "id": "a1-u04.v.pahar",
+    "target": "pahar",
+    "translations": ["copo"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "pahare",
+      "definite": "paharul"
+    },
+    "marks": {
+      "target": "pahar",
+      "plural": "pahar[e]",
+      "definite": "pahar[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Un pahar, te rog!",
+        "source": "Um copo, por favor!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim, e o [[h]] sopra-se: «pa-HAR»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pahar"]
+  },
+  {
+    "id": "a1-u04.v.optsprezece",
+    "target": "optsprezece",
+    "translations": ["dezoito"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Raluca are optsprezece ani.",
+        "source": "A Raluca tem dezoito anos."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/optsprezece"]
+  },
+  {
+    "id": "a1-u04.v.nouasprezece",
+    "target": "nouăsprezece",
+    "translations": ["dezanove"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Radu are nouăsprezece ani.",
+        "source": "O Radu tem dezanove anos."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/nou%C4%83sprezece"]
+  },
+  {
+    "id": "a1-u04.v.douazeci",
+    "target": "douăzeci",
+    "translations": ["vinte"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am douăzeci de ani.",
+        "source": "Tenho vinte anos."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "À letra, «duas dezenas». As outras dezenas fazem-se da mesma maneira."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Aqui a força está no fim: «do-uă-ZÊTCH»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/dou%C4%83zeci"]
+  },
+  {
+    "id": "a1-u04.v.treizeci",
+    "target": "treizeci",
+    "translations": ["trinta"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Elena are treizeci de ani.",
+        "source": "A Elena tem trinta anos."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/treizeci"]
+  },
+  {
+    "id": "a1-u04.v.patruzeci",
+    "target": "patruzeci",
+    "translations": ["quarenta"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am patruzeci de ani.",
+        "source": "Tenho quarenta anos."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/patruzeci"]
+  },
+  {
+    "id": "a1-u04.v.cincizeci",
+    "target": "cincizeci",
+    "translations": ["cinquenta"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Maria are cincizeci de ani.",
+        "source": "A Maria tem cinquenta anos."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/cincizeci"]
+  },
+  {
+    "id": "a1-u04.v.telefon",
+    "target": "telefon",
+    "translations": ["telefone", "telemóvel"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "telefoane",
+      "definite": "telefonul"
+    },
+    "marks": {
+      "target": "telefo[n]",
+      "plural": "telefo[ane]",
+      "definite": "telefo[nul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ai un telefon?",
+        "source": "Tens um telemóvel?"
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/telefon"]
+  },
+  {
+    "id": "a1-u04.v.calculator",
+    "target": "calculator",
+    "translations": ["computador"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "calculatoare",
+      "definite": "calculatorul"
+    },
+    "marks": {
+      "target": "calculato[r]",
+      "plural": "calculato[are]",
+      "definite": "calculato[rul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am un calculator.",
+        "source": "Tenho um computador."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Lembra «calculadora», mas no dia a dia é «computador»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/calculator"]
+  },
+  {
+    "id": "a1-u04.v.ziar",
+    "target": "ziar",
+    "translations": ["jornal"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "ziare",
+      "definite": "ziarul"
+    },
+    "marks": {
+      "target": "ziar",
+      "plural": "ziar[e]",
+      "definite": "ziar[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Un ziar, vă rog!",
+        "source": "Um jornal, por favor!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São duas sílabas: «zi-AR»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ziar"]
+  },
+  {
+    "id": "a1-u04.v.saizeci",
+    "target": "șaizeci",
+    "translations": ["sessenta"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Are șaizeci de ani.",
+        "source": "Tem sessenta anos."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Tal como [[șaisprezece]], começa por [[șai-]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C8%99aizeci"]
+  },
+  {
+    "id": "a1-u04.v.saptezeci",
+    "target": "șaptezeci",
+    "translations": ["setenta"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "șaptezeci de cărți",
+        "source": "setenta livros"
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/%C8%99aptezeci"]
+  },
+  {
+    "id": "a1-u04.v.optzeci",
+    "target": "optzeci",
+    "translations": ["oitenta"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "optzeci de bilete",
+        "source": "oitenta bilhetes"
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/optzeci"]
+  },
+  {
+    "id": "a1-u04.v.nouazeci",
+    "target": "nouăzeci",
+    "translations": ["noventa"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "nouăzeci de ziare",
+        "source": "noventa jornais"
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/nou%C4%83zeci"]
+  },
+  {
+    "id": "a1-u04.v.o-suta",
+    "target": "o sută",
+    "translations": ["cem"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "o sută de ani",
+        "source": "cem anos"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Leva [[o]], porque é «uma centena». Por agora ficamos por aqui: os números acima de cem vêm mais tarde."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/sut%C4%83"]
+  }
+]
