@@ -20,7 +20,7 @@ const translation = (n: number): Exercise => ({
   id: `ex-${n}`,
   type: 'translation',
   direction: 'sourceToTarget',
-  trains: { vocab: ['v-1'], grammar: [] },
+  trains: { vocab: ['v-1'], grammar: n === 3 ? ['g-1'] : [] },
   explanation: 'explicação',
   prompt: 'casa',
   answers: ['casă'],
@@ -226,6 +226,13 @@ describe('validateContent', () => {
       'vocabulário usado antes de ser introduzido',
       (u) => u.lessons.reverse(),
       /treina "a1-u01\.v-1", que ainda não foi introduzido/,
+    ],
+    [
+      'nota sem exercício para a revisão diária',
+      (u) => {
+        for (const { trains } of u.exercises) trains.grammar = [];
+      },
+      /g-1: falta um exercício sem som/,
     ],
     [
       'exercícios que nunca aparecem',

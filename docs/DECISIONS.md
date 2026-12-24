@@ -70,3 +70,12 @@
 ## ADR-016 — Entregas da Fase 4
 
 2026-12-24. O A1 sai em quatro entregas: unidades 2 a 4 com a revisão diária e exportar/importar; 5 a 7; 8 a 10; 11 e 12 com o exame de nível. As unidades de uma entrega escrevem-se por ordem, porque cada uma só pode usar o que as anteriores ensinaram.
+
+## ADR-017 — Como funciona a revisão diária
+
+2026-12-24. **Decisão:**
+
+- Usa-se só o modelo de memória FSRS-6 do `ts-fsrs`, em dias inteiros. Cada dia local conta como uma revisão por item: manda a primeira resposta; falhar metade das vezes ou mais conta como esquecimento.
+- «Aprendida» quer dizer que a palavra aguenta 21 dias ou mais sem rever. Um erro volta a «a aprender».
+- A sessão só usa exercícios já vistos. Ficam de fora os testes, para não os gastar, e os de falar, que não medem a memória. Se não houver nenhum para uma palavra, gera-se um: escrevê-la a partir da tradução, com a primeira letra e o número de letras.
+- O progresso passou à versão 2, que diz o que cada sessão somou. É o que permite juntar dois dispositivos sem contar a dobrar. A versão 1 converte-se ao ler.

@@ -292,6 +292,20 @@ function checkUnit(
   walk(unit.review);
   for (const id of unit.test.exercises) useExercise(id, unit.test.id);
 
+  // A revisão diária só usa exercícios de lições e revisões, e a pessoa pode não ter voz.
+  const inTest = new Set(unit.test.exercises);
+  for (const note of unit.grammar) {
+    const isReviewed = unit.exercises.some(
+      (exercise) =>
+        !inTest.has(exercise.id) &&
+        !SOUND_TYPES.has(exercise.type) &&
+        exercise.trains.grammar.includes(note.id),
+    );
+    if (!isReviewed) {
+      report(file, `${note.id}: falta um exercício sem som, fora do teste, que treine esta nota`);
+    }
+  }
+
   for (const [kind, ids] of Object.entries(unused)) {
     for (const id of ids) report(file, `${kind} "${id}" nunca aparece numa lição`);
   }
@@ -364,6 +378,8 @@ function checkMarks(file: string, item: VocabItem, report: Report) {
     }
   }
 }
+
+const SOUND_TYPES: ReadonlySet<string> = new Set(['dictation', 'listening', 'speaking']);
 
 function checkForms(file: string, item: VocabItem, language: LanguageConfig, report: Report) {
   checkMarks(file, item, report);
