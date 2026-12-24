@@ -23,7 +23,7 @@ const heading = (page: Page, name?: string) =>
 async function expectNoViolations(page: Page) {
   // As animações de entrada mudam a opacidade: o contraste mede-se no fim.
   await page.evaluate(() =>
-    Promise.all(document.getAnimations().map((animation) => animation.finished)),
+    Promise.allSettled(document.getAnimations().map((animation) => animation.finished)),
   );
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations).toEqual([]);
@@ -166,4 +166,13 @@ test('«Continuar» fica à vista num ecrã baixo e não salta', async ({ page }
   await page.waitForTimeout(2500);
   const after = await next.boundingBox();
   expect(Math.abs((after?.y ?? 0) - (before?.y ?? 0))).toBeLessThan(1);
+});
+
+test('mudar uma definição num separador muda logo o outro', async ({ page, context }) => {
+  const other = await context.newPage();
+  for (const tab of [page, other]) await tab.goto('./settings');
+  await expect(other.getByRole('radio', { name: 'Sistema' })).toBeChecked();
+  await page.getByText('Escuro', { exact: true }).click();
+  await expect(other.getByRole('radio', { name: 'Escuro' })).toBeChecked();
+  await expect(other.locator('html')).toHaveAttribute('data-theme', 'dark');
 });

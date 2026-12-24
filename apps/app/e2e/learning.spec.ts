@@ -14,7 +14,7 @@ const mixed = (index: number) => outcomes[index % outcomes.length] ?? 'right';
 
 async function expectNoViolations(page: Page, name: string) {
   await page.evaluate(() =>
-    Promise.all(document.getAnimations().map((animation) => animation.finished)),
+    Promise.allSettled(document.getAnimations().map((animation) => animation.finished)),
   );
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations, name).toEqual([]);

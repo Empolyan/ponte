@@ -59,7 +59,10 @@ describe('Definições', () => {
 
   it('o que se muda num separador chega aos outros, sem apagar o resto', async () => {
     const storage = createMemoryStorage();
-    const [one, other] = [await renderApp('/settings', storage), await renderApp('/settings', storage)];
+    const [one, other] = [
+      await renderApp('/settings', storage),
+      await renderApp('/settings', storage),
+    ];
     const here = within(one.container);
     const there = within(other.container);
     await userEvent.click(await here.findByRole('radio', { name: 'Escuro' }));

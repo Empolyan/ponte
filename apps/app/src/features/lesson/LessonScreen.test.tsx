@@ -125,7 +125,10 @@ describe('guardar e retomar', () => {
     // A conta não cresce: o que falhou volta à parte.
     expect(screen.getByText('A rever o que falhou')).toBeVisible();
     expect(screen.queryByText(/^\d+ de \d+$/)).toBeNull();
-    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuetext', 'A rever o que falhou');
+    expect(screen.getByRole('progressbar')).toHaveAttribute(
+      'aria-valuetext',
+      'A rever o que falhou',
+    );
     await answer('un');
     await press('Continuar');
     expect(screen.getByText('1 de 2 certas à primeira')).toBeVisible();
