@@ -5,15 +5,15 @@
 | 0    | Fundações                  | Aprovada    |
 | 1    | Currículo e guia           | Aprovada    |
 | 2    | Design                     | Aprovada    |
-| 3    | Fatia vertical (unidade 1) | Por aprovar |
-| 4    | A1 completo                | Por começar |
+| 3    | Fatia vertical (unidade 1) | Aprovada    |
+| 4    | A1 completo                | Em curso    |
 | 5    | Áudio                      | Por começar |
 | 6    | A2 completo                | Por começar |
 | 7    | B1 completo                | Por começar |
 | 8    | B2 completo                | Por começar |
 | 9    | Polimento final            | Por começar |
 
-## Fase 3 — Fatia vertical (à espera de aprovação)
+## Fase 3 — Fatia vertical (aprovada)
 
 **Feito**
 
@@ -26,7 +26,6 @@
 
 **Falta**
 
-- [ ] Aprovação do dono do produto. Só depois começa a Fase 4.
 - [ ] Chave de assinatura do APK, criada pelo dono do produto. Sem ela, cada APK novo obriga a desinstalar o anterior e perde-se o progresso.
 
 **Para as próximas fases**
