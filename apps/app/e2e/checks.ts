@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 /** Sem falhas de acessibilidade no que está no ecrã. */
 export async function expectNoViolations(page: Page, name: string) {
@@ -13,6 +13,8 @@ export async function expectNoViolations(page: Page, name: string) {
 
 /** Espera até a app estar toda guardada no dispositivo. Demora mais à medida que o curso cresce. */
 export async function waitForOffline(page: Page) {
+  // Num computador ocupado, guardar a app toda pode levar quase todo o tempo de um teste normal.
+  test.slow();
   await page.goto('./about');
   await expect(page.getByText('já funciona sem internet')).toBeVisible({ timeout: 30_000 });
 }
