@@ -19,6 +19,8 @@
     "@capacitor/android": "catalog:",
     "@capacitor/app": "catalog:",
     "@capacitor/core": "catalog:",
+    "@capacitor/filesystem": "catalog:",
+    "@capacitor/share": "catalog:",
     "@lingui/core": "catalog:",
     "@lingui/react": "catalog:",
     "@ponte/content": "workspace:*",

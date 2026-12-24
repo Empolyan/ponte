@@ -11,6 +11,8 @@ catalog:
   '@capacitor/app': ^9.0.3
   '@capacitor/cli': ^9.2.1
   '@capacitor/core': ^9.2.1
+  '@capacitor/filesystem': ^9.0.0
+  '@capacitor/share': ^9.0.3
   '@eslint/js': ^10.0.1
   '@lingui/core': ^6.13.0
   '@lingui/react': ^6.13.0
