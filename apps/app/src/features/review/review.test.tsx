@@ -113,7 +113,8 @@ describe('o que há para rever', () => {
 
     await open('/', storageOf(progress));
     expect(await reviewLink()).toHaveAttribute('href', '/lesson/daily-review');
-    expect(screen.getByText('3 palavras para rever')).toBeVisible();
+    // A mesma conta nos dois ecrãs.
+    expect(screen.getByText('3 palavras e 1 nota para rever')).toBeVisible();
     // A lição nova continua a ser o destaque.
     expect(screen.getByRole('link', { name: 'Continuar' })).toHaveAttribute(
       'href',
@@ -293,6 +294,28 @@ describe('fazer a revisão', () => {
     await press('Rever mais');
     expect(screen.getByRole('progressbar').getAttribute('aria-valuetext')).toMatch(/^0 de [1-9]/);
     expect(screen.queryByText('Revisão terminada')).toBeNull();
+  });
+
+  it('«Rever mais» deixado a meio não é uma dívida: o dia continua feito e retoma-se ali', async () => {
+    const storage = storageOf(studied(['t-u01.l1', 't-u01.l2'], 1));
+    const { unmount } = await open('/lesson/daily-review', storage);
+    await screen.findByRole('progressbar');
+    for (let i = 0; i < 4; i++) await answer();
+    await press('Rever mais');
+    await answer();
+    const position = screen.getByRole('progressbar').getAttribute('aria-valuetext') ?? '';
+    expect(position).toMatch(/^1 de /);
+    await userEvent.click(screen.getByRole('link', { name: 'Fechar a revisão' }));
+    expect(await screen.findByText('Revisão de hoje feita')).toBeVisible();
+    expect(screen.queryByText('Revisão a meio')).toBeNull();
+    unmount();
+
+    await open('/review', storage);
+    expect(await screen.findByText('Revisão de hoje feita')).toBeVisible();
+    expect(screen.getByRole('main')).not.toHaveTextContent(/a meio|Falta/);
+    await userEvent.click(screen.getByRole('link', { name: 'Rever mais' }));
+    expect(await screen.findByText('Continuas onde ficaste.')).toBeVisible();
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuetext', position);
   });
 
   it('com planos diferentes em dois separadores, o atrasado passa para o plano do outro', async () => {

@@ -23,10 +23,14 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme });
     await seed(page, entriesOf(progress));
     await page.goto('./');
-    await expect(page.getByText(/^\d+ palavras para rever$/)).toBeVisible();
+    const toReview = page.getByText(/^\d+ palavras?.* para rever$/);
+    await expect(toReview).toBeVisible();
+    const count = await toReview.textContent();
     await expect(page.getByRole('link', { name: 'Repetir o teste' })).toBeVisible();
     await expectNoViolations(page, 'Início');
     await page.getByRole('navigation').getByRole('link', { name: 'Rever' }).click();
+    // A mesma conta nos dois ecrãs.
+    await expect(page.getByText(`${count ?? ''} hoje`)).toBeVisible();
     await expect(page.getByText(`${total} exercícios, cerca de`)).toBeVisible();
     await expectNoViolations(page, 'Rever');
 

@@ -1,6 +1,5 @@
 import {
   DAILY_REVIEW_ID,
-  dayOf,
   dueItems,
   planDailyReview,
   restoreDailyReview,
@@ -63,7 +62,7 @@ export interface TodayReview {
   isReviewed: boolean;
   /** Ficam coisas em dia por rever, além das desta sessão. */
   hasMore: boolean;
-  /** Dá para «Rever mais». */
+  /** Dá para «Rever mais»: retoma o que ficou a meio ou começa outra. */
   hasExtra: boolean;
   /** Notas em dia que agora não se conseguem treinar neste dispositivo. */
   waiting: readonly GrammarNote[];
@@ -86,10 +85,10 @@ export function describeReview({ saved, timeZone, ...input }: TodayInput): Today
   const { units, progress, agenda, languages } = input;
   const { plan, due, covered, waiting } = prepareReview(input);
   const { today, now } = agenda;
-  const recorded = progress.lessons[DAILY_REVIEW_ID]?.recorded;
-  const isReviewed =
-    recorded !== undefined && recorded.isFinished && dayOf(recorded.startedAt, timeZone) === today;
+  const isReviewed = progress.reviewedOn === today;
   const restored = restoreDailyReview(saved, { units, languages, now, timeZone });
+  // Com a revisão de hoje feita, o que se começar a mais é um extra: deixá-lo a meio não é uma dívida.
+  const isStarted = restored !== null && !isReviewed;
   const isReady = plan !== null && due > 0 && !isReviewed;
 
   let exercises = plan?.steps.length ?? 0;
@@ -108,14 +107,14 @@ export function describeReview({ saved, timeZone, ...input }: TodayInput): Today
   const items = dueItems(agenda).filter(({ id }) => trained.has(id));
   const words = items.filter(({ id }) => vocab.has(id)).length;
   return {
-    status: restored ? 'started' : isReady ? 'ready' : agenda.items.size > 0 ? 'done' : 'empty',
+    status: isStarted ? 'started' : isReady ? 'ready' : agenda.items.size > 0 ? 'done' : 'empty',
     words,
     notes: items.length - words,
     exercises,
     minutes: Math.max(1, Math.round((exercises * SECONDS_PER_EXERCISE) / 60)),
     isReviewed,
     hasMore: isReady ? due > covered : due > 0,
-    hasExtra: plan !== null,
+    hasExtra: plan !== null || restored !== null,
     waiting: units.flatMap(({ grammar }) => grammar).filter(({ id }) => waiting.includes(id)),
     forecast: reviewForecast(agenda, FORECAST_DAYS + 1).slice(1),
   };
