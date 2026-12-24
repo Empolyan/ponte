@@ -565,7 +565,7 @@
         "answers": ["seara"]
       }
     ],
-    "explanation": "De manhã cedo diz-se [[bună dimineața]]. À noite, quando chegas, diz-se [[bună seara]]."
+    "explanation": "De manhã cedo diz-se [[bună dimineața]]; à noite, quando chegas, [[bună seara]]. As duas acabam em [[a]], sem sinal."
   },
   {
     "id": "a1-u01.ex.021",
@@ -1279,7 +1279,15 @@
     "translation": "— Desculpa, tu és o Mihai?\n— Não, eu sou o Vlad.",
     "blanks": [
       {
-        "answers": ["Scuze", "Scuză-mă", "Mă scuzi", "Iartă-mă", "Pardon"]
+        "answers": [
+          "Scuze",
+          "Scuză-mă",
+          "Mă scuzi",
+          "Iartă-mă",
+          "Pardon",
+          "Nu te supăra",
+          "Mă ierți"
+        ]
       },
       {
         "answers": ["ești"]

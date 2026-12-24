@@ -726,7 +726,7 @@
       "(Noi )suntem din Lisabona. (Voi|Și voi|Dar voi|Iar voi) de unde sunteți?",
       "(Noi )suntem din Lisabona. De unde sunteți voi?"
     ],
-    "explanation": "Cada pronome tem a sua forma: [[noi suntem]], [[voi sunteți]]. «E vocês» diz-se só [[voi]], tal como «e tu» é [[tu]]."
+    "explanation": "Cada pronome tem a sua forma: [[noi suntem]], [[voi sunteți]]. Para «e vocês» basta [[voi]], tal como [[tu]] para «e tu»."
   },
   {
     "id": "a1-u02.ex.030",
@@ -1002,7 +1002,7 @@
       ["este", "profesoară", "și", "eu", "sunt", "studentă"]
     ],
     "sentence": "Ea este profesoară și eu sunt studentă.",
-    "explanation": "São duas mulheres, por isso as duas palavras acabam em [[ă]]: [[profesoară]] e [[studentă]]."
+    "explanation": "[[Ea]] pede [[este]] e [[eu]] pede [[sunt]]. São duas mulheres, por isso [[profesoară]] e [[studentă]] acabam em [[ă]]."
   },
   {
     "id": "a1-u02.ex.038",
@@ -1042,7 +1042,7 @@
       "source": "Chamo-me Tiago e sou engenheiro."
     },
     "alternatives": [],
-    "explanation": "Em [[inginer]], o [[g]] soa como em «jazz» e a força está no fim."
+    "explanation": "Em [[inginer]], o [[g]] soa «dj», como em «jazz» e a força está no fim."
   },
   {
     "id": "a1-u02.ex.041",
