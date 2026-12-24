@@ -6,7 +6,7 @@ import { WordsScreen } from '../../../features/words/WordsScreen.tsx';
 const searchSchema = z.object({
   q: z.string().optional().catch(undefined),
   unit: z.int().optional().catch(undefined),
-  state: z.enum(['new', 'learning', 'known']).optional().catch(undefined),
+  state: z.enum(['new', 'learning']).optional().catch(undefined),
 });
 
 export const Route = createFileRoute('/_app/words/')({

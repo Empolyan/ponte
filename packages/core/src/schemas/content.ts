@@ -3,6 +3,7 @@ import {
   audioPathSchema,
   cefrLevelSchema,
   idSchema,
+  markedTextSchema,
   phraseSchema,
   richTextSchema,
   textSchema,
@@ -19,6 +20,11 @@ export const vocabItemSchema = z.strictObject({
   gender: idSchema.optional(),
   /** Formas flexionadas; as chaves são declaradas em `forms` na configuração da língua. */
   forms: z.record(idSchema, textSchema),
+  /**
+   * Como mostrar a palavra e as formas, com as partes que mudam entre `[ ]`. As chaves são `target`
+   * ou uma chave de `forms`; sem as marcas, o texto tem de ser igual ao do campo.
+   */
+  marks: z.record(idSchema, markedTextSchema).optional(),
   /** Formas obrigatórias que esta palavra não tem (ex.: substantivo sem plural). */
   missingForms: z.array(idSchema),
   examples: z.array(phraseSchema).min(1),
@@ -105,7 +111,9 @@ const passingScoreSchema = z.number().min(0.5).max(1);
 
 export const unitSchema = z.strictObject({
   id: idSchema,
-  title: textSchema,
+  /** Título na língua-alvo; marca-se só o artigo: `[O] familie`. */
+  title: markedTextSchema,
+  titleTranslation: textSchema,
   description: textSchema,
   objectives: z
     .array(
@@ -121,6 +129,11 @@ export const unitSchema = z.strictObject({
   grammar: z.array(grammarNoteSchema).min(1),
   dialogues: z.array(dialogueSchema),
   exercises: z.array(exerciseSchema).min(1),
+  /**
+   * Palavras na língua-alvo que aparecem sem serem vocabulário: nomes próprios e expressões fixas
+   * ainda por explicar. O validador recusa qualquer outra palavra que não tenha sido ensinada.
+   */
+  extraWords: z.array(textSchema),
   lessons: z.array(lessonSchema).min(4).max(6),
   review: lessonSchema,
   test: z.strictObject({

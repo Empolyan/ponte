@@ -1,0 +1,1958 @@
+[
+  {
+    "id": "a1-u01.ex.001",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u01.v.buna", "a1-u01.v.ma-numesc"],
+      "grammar": []
+    },
+    "prompt": "Bună! Mă numesc Mihai.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Adeus! Chamo-me Mihai.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Olá! Chamo-me Mihai.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Olá, Mihai! Como estás?",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Bună]] é «olá» e [[mă numesc]] é «chamo-me»."
+  },
+  {
+    "id": "a1-u01.ex.002",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u01.v.buna", "a1-u01.v.ma-numesc"],
+      "grammar": []
+    },
+    "prompt": "Olá! Chamo-me Rita.",
+    "bank": ["numesc", "Ana", "bună", "mă", "Rita"],
+    "answers": [["bună", "mă", "numesc", "Rita"]],
+    "explanation": "Em romeno, [[mă]] vem antes do verbo: [[mă numesc]], à letra «me chamo».",
+    "sentence": "Bună! Mă numesc Rita."
+  },
+  {
+    "id": "a1-u01.ex.003",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u01.v.buna",
+        "a1-u01.v.ma-numesc",
+        "a1-u01.v.imi-pare-bine",
+        "a1-u01.v.multumesc",
+        "a1-u01.v.pa"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "bună",
+        "source": "olá"
+      },
+      {
+        "target": "mă numesc",
+        "source": "chamo-me"
+      },
+      {
+        "target": "îmi pare bine",
+        "source": "prazer"
+      },
+      {
+        "target": "mulțumesc",
+        "source": "obrigado"
+      },
+      {
+        "target": "pa",
+        "source": "tchau"
+      }
+    ],
+    "explanation": "[[Bună]] é para a chegada e [[pa]] para a despedida. [[Îmi pare bine]] diz-se quando conheces alguém."
+  },
+  {
+    "id": "a1-u01.ex.004",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u01.v.imi-pare-bine"],
+      "grammar": []
+    },
+    "prompt": "A Ioana acabou de te dizer o nome dela. Queres responder que é um prazer conhecê-la.",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pa, Ioana!",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Mă numesc Ioana!",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Îmi pare bine, Ioana!",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Îmi pare bine]] é o nosso «prazer». [[Pa]] é uma despedida."
+  },
+  {
+    "id": "a1-u01.ex.005",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u01.v.multumesc"],
+      "grammar": ["a1-u01.g.letras"]
+    },
+    "prompt": "Em qual destas palavras se ouve o som «ts»?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "bună",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "mulțumesc",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "pa",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "mă numesc",
+        "correct": false
+      }
+    ],
+    "explanation": "O som «ts» escreve-se [[ț]], com uma vírgula por baixo: [[mulțumesc]]."
+  },
+  {
+    "id": "a1-u01.ex.006",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": [],
+      "grammar": ["a1-u01.g.letras"]
+    },
+    "prompt": "Qual destes nomes começa pelo som «ch» de «chá»?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sofia",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Constanța",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Timișoara",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Ștefan",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Ș]] é o «ch» de «chá», e a força do nome está no início: «CHTÊ-fan», com o «n» bem dito. Sem a vírgula, [[s]] lê-se como em «sol». [[Timișoara]] também tem [[ș]], mas no meio."
+  },
+  {
+    "id": "a1-u01.ex.007",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u01.v.buna", "a1-u01.v.ma-numesc"],
+      "grammar": ["a1-u01.g.letras"]
+    },
+    "template": "{1}! {2} numesc Rita.",
+    "translation": "Olá! Chamo-me Rita.",
+    "blanks": [
+      {
+        "answers": ["Bună", "Salut"],
+        "hint": "acaba em ă"
+      },
+      {
+        "answers": ["Mă"],
+        "hint": "tem um ă"
+      }
+    ],
+    "explanation": "[[Bună]] e [[mă]] escrevem-se com [[ă]], a letra que soa como o «a» final de «casa»."
+  },
+  {
+    "id": "a1-u01.ex.008",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u01.v.nu", "a1-u01.v.multumesc"],
+      "grammar": []
+    },
+    "prompt": "Nu, mulțumesc.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sim, obrigado.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Não, obrigado.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Não, prazer.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Nu]] é «não» e [[da]] é «sim»."
+  },
+  {
+    "id": "a1-u01.ex.009",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u01.v.buna", "a1-u01.v.ma-numesc", "a1-u01.v.imi-pare-bine"],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Bună! Mă numesc Ștefan.",
+        "source": "Olá! Chamo-me Ștefan."
+      },
+      {
+        "target": "Îmi pare bine, Ștefan!",
+        "source": "Prazer, Ștefan!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u01.ex.009.q1",
+        "question": "O que estão a fazer estas pessoas?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A despedir-se",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "A conhecer-se",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "A agradecer",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u01.ex.009.q2",
+        "question": "Que nome ouves?",
+        "optionsSide": "target",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ștefan",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Mihai",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Vlad",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Mă numesc]] apresenta alguém e [[îmi pare bine]] é a resposta de quem o acaba de conhecer."
+  },
+  {
+    "id": "a1-u01.ex.010",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u01.v.nu", "a1-u01.v.multumesc"],
+      "grammar": ["a1-u01.g.letras"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Não, obrigada.",
+    "answers": ["Nu, mulțumesc.", "Nu, mersi.", "Nu, îți mulțumesc.", "Nu, vă mulțumesc."],
+    "explanation": "[[Mulțumesc]] serve para «obrigado» e «obrigada». Não te esqueças da vírgula no [[ț]]."
+  },
+  {
+    "id": "a1-u01.ex.011",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u01.v.buna", "a1-u01.v.imi-pare-bine"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Bună! Îmi pare bine!",
+      "source": "Olá! Prazer!"
+    },
+    "alternatives": [],
+    "explanation": "O [[î]] é um som próximo do «e» de «de». Já o [[e]] final de [[pare]] e de [[bine]] soa «ê»."
+  },
+  {
+    "id": "a1-u01.ex.012",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": ["a1-u01.v.buna-dimineata", "a1-u01.v.buna-ziua", "a1-u01.v.buna-seara"],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "bună dimineața",
+        "source": "às 7 da manhã"
+      },
+      {
+        "target": "bună ziua",
+        "source": "às 3 da tarde"
+      },
+      {
+        "target": "bună seara",
+        "source": "às 9 da noite"
+      }
+    ],
+    "explanation": "[[Bună dimineața]] é para a manhã, [[bună ziua]] para o dia e [[bună seara]] para o fim da tarde e a noite."
+  },
+  {
+    "id": "a1-u01.ex.013",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u01.v.buna-ziua"],
+      "grammar": []
+    },
+    "prompt": "São 3 da tarde. Entras numa farmácia e cumprimentas a farmacêutica.",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bună ziua!",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Bună seara!",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Bună dimineața!",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Pa!",
+        "correct": false
+      }
+    ],
+    "explanation": "Durante o dia, com quem não conheces, usa [[bună ziua]]. Vale por «bom dia» e «boa tarde»."
+  },
+  {
+    "id": "a1-u01.ex.014",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u01.v.buna-seara"],
+      "grammar": []
+    },
+    "prompt": "São 9 da noite. Chegas a casa de um amigo e cumprimentas a mãe dele.",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Noapte bună!",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "La revedere!",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Bună seara!",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Bună dimineața!",
+        "correct": false
+      }
+    ],
+    "explanation": "À chegada, «boa noite» é [[bună seara]]. [[Noapte bună]] só serve para te despedires."
+  },
+  {
+    "id": "a1-u01.ex.015",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u01.v.buna-seara",
+        "a1-u01.v.noapte-buna",
+        "a1-u01.v.la-revedere",
+        "a1-u01.v.cu-placere",
+        "a1-u01.v.multumesc"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "noapte bună",
+        "source": "boa noite (antes de dormir)"
+      },
+      {
+        "target": "bună seara",
+        "source": "boa noite (à chegada)"
+      },
+      {
+        "target": "mulțumesc",
+        "source": "obrigado"
+      },
+      {
+        "target": "cu plăcere",
+        "source": "de nada"
+      },
+      {
+        "target": "la revedere",
+        "source": "adeus"
+      }
+    ],
+    "explanation": "[[Bună seara]] abre a conversa e [[noapte bună]] fecha a noite. A [[mulțumesc]] responde-se [[cu plăcere]]."
+  },
+  {
+    "id": "a1-u01.ex.016",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": [],
+      "grammar": ["a1-u01.g.ce-ci"]
+    },
+    "prompt": "Em qual destes nomes se ouve o som «tch» de «tchau»?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Enache",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Lucia",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Constanța",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Nichita",
+        "correct": false
+      }
+    ],
+    "explanation": "Em [[Lucia]], o [[c]] está antes de [[i]] e soa «tch». Em [[Enache]] e [[Nichita]], o [[h]] dá o som de «quê» e «qui»."
+  },
+  {
+    "id": "a1-u01.ex.017",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": [],
+      "grammar": ["a1-u01.g.ce-ci"]
+    },
+    "prompt": "Qual destes nomes começa pelo som «g» de «gato»?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Georgiana",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Gina",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Gheorghe",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Cezar",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Gh]] soa sempre como o «g» de «gato». Sem o [[h]], [[ge]] e [[gi]] começam por «dj», e [[ce]] por «tch»."
+  },
+  {
+    "id": "a1-u01.ex.018",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [],
+      "grammar": ["a1-u01.g.ce-ci", "a1-u01.g.letras"]
+    },
+    "pairs": [
+      {
+        "target": "Cezar",
+        "source": "«tch» de «tchau»"
+      },
+      {
+        "target": "Nichita",
+        "source": "«qu» de «quilo»"
+      },
+      {
+        "target": "Gina",
+        "source": "«dj» de «jazz»"
+      },
+      {
+        "target": "Anghel",
+        "source": "«gu» de «guerra»"
+      },
+      {
+        "target": "Ștefan",
+        "source": "«ch» de «chá»"
+      }
+    ],
+    "explanation": "Sem [[h]], [[ce]] soa «tchê» e [[gi]] soa «dji». Com [[h]], [[chi]] e [[ghe]] soam quase «qui» e «guê». O nosso «ch» escreve-se [[ș]]."
+  },
+  {
+    "id": "a1-u01.ex.019",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u01.v.cu-placere", "a1-u01.v.multumesc"],
+      "grammar": ["a1-u01.g.ce-ci"]
+    },
+    "template": "— Mulțumesc!\n— Cu {1}!",
+    "translation": "— Obrigada!\n— De nada!",
+    "blanks": [
+      {
+        "answers": ["plăcere", "drag"]
+      }
+    ],
+    "explanation": "A resposta a [[mulțumesc]] é [[cu plăcere]]. O som «tch» escreve-se só com [[c]] antes de [[e]]."
+  },
+  {
+    "id": "a1-u01.ex.020",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u01.v.buna-dimineata"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Bună dimineața, Elena!",
+    "answers": ["Bom dia, Elena!"],
+    "explanation": "[[Bună dimineața]] é o «bom dia» que se diz de manhã."
+  },
+  {
+    "id": "a1-u01.ex.021",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u01.v.buna-ziua"],
+      "grammar": ["a1-u01.g.letras"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Boa tarde! (são 3 da tarde e entras numa loja)",
+    "answers": ["Bună ziua!"],
+    "explanation": "Para «boa tarde», o romeno usa [[bună ziua]], o mesmo cumprimento que vale para grande parte do dia."
+  },
+  {
+    "id": "a1-u01.ex.022",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u01.v.buna-seara"],
+      "grammar": ["a1-u01.g.letras"]
+    },
+    "phrase": {
+      "target": "Bună seara, Ana!",
+      "source": "Boa noite, Ana!"
+    },
+    "alternatives": [],
+    "explanation": "[[Bună]] acaba em [[ă]] e [[seara]] em [[a]]. Em [[seara]], [[ea]] é uma só sílaba."
+  },
+  {
+    "id": "a1-u01.ex.023",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u01.v.buna-ziua",
+        "a1-u01.v.multumesc",
+        "a1-u01.v.cu-placere",
+        "a1-u01.v.la-revedere"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Bună ziua!",
+        "source": "Boa tarde!"
+      },
+      {
+        "target": "Bună ziua!",
+        "source": "Boa tarde!"
+      },
+      {
+        "target": "Mulțumesc!",
+        "source": "Obrigado!"
+      },
+      {
+        "target": "Cu plăcere! La revedere!",
+        "source": "De nada! Adeus!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u01.ex.023.q1",
+        "question": "Em que altura se passa a conversa?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Durante o dia",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "À noite, à chegada",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "À noite, antes de dormir",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u01.ex.023.q2",
+        "question": "O que se ouve logo depois do agradecimento?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Boa noite",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Prazer",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "De nada",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Bună ziua]] diz-se durante o dia. A [[mulțumesc]] responde-se [[cu plăcere]]."
+  },
+  {
+    "id": "a1-u01.ex.024",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u01.v.tu", "a1-u01.v.cum-te-numesti"],
+      "grammar": []
+    },
+    "prompt": "Tu cum te numești?",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Eu chamo-me como tu.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Como se chama ela?",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "E tu, como te chamas?",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Cum]] é «como» e [[te numești]] é «te chamas»."
+  },
+  {
+    "id": "a1-u01.ex.025",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u01.v.tu", "a1-u01.v.cum-te-numesti"],
+      "grammar": []
+    },
+    "prompt": "E tu, como te chamas?",
+    "bank": ["numești", "mă", "cum", "numesc", "tu", "te"],
+    "answers": [
+      ["tu", "cum", "te", "numești"],
+      ["cum", "te", "numești", "tu"]
+    ],
+    "explanation": "«E tu» traduz-se com [[tu]]: sem ele, perguntas só «como te chamas?». Com [[tu]], usa [[te numești]].",
+    "sentence": "Tu cum te numești?"
+  },
+  {
+    "id": "a1-u01.ex.026",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u01.v.eu", "a1-u01.v.tu", "a1-u01.v.cum-te-numesti", "a1-u01.v.ma-numesc"],
+      "grammar": []
+    },
+    "template": "Eu mă {1} Vlad. Tu cum te {2}?",
+    "translation": "Eu chamo-me Vlad. E tu, como te chamas?",
+    "blanks": [
+      {
+        "answers": ["numesc"]
+      },
+      {
+        "answers": ["numești"]
+      }
+    ],
+    "explanation": "A terminação muda com a pessoa: [[eu mă numesc]], [[tu te numești]]."
+  },
+  {
+    "id": "a1-u01.ex.027",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u01.v.cum-va-numiti", "a1-u01.v.cum-te-numesti"],
+      "grammar": []
+    },
+    "prompt": "Numa receção, queres saber o nome de uma senhora que não conheces. Trata-a com cortesia.",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cum te numești?",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Cum vă numiți?",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Mă numesc Elena.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Vă]] é a forma de cortesia. [[Cum te numești?]] trata a senhora por «tu»."
+  },
+  {
+    "id": "a1-u01.ex.028",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u01.v.te-rog"],
+      "grammar": []
+    },
+    "template": "Da, {1} rog, Ana!",
+    "translation": "Sim, por favor, Ana! (a Ana é tua amiga)",
+    "options": [
+      {
+        "id": "a",
+        "text": "vă",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "te",
+        "correct": true
+      }
+    ],
+    "explanation": "Tratas uma amiga por «tu», por isso é [[te rog]]."
+  },
+  {
+    "id": "a1-u01.ex.029",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u01.v.cum-va-numiti", "a1-u01.v.va-rog"],
+      "grammar": ["a1-u01.g.letras"]
+    },
+    "template": "Cum {1} numiți, {2} rog?",
+    "translation": "Como se chama, por favor? (a um senhor)",
+    "blanks": [
+      {
+        "answers": ["vă"]
+      },
+      {
+        "answers": ["vă"]
+      }
+    ],
+    "explanation": "[[Numiți]] pede [[vă]], e o «por favor» que combina é [[vă rog]]."
+  },
+  {
+    "id": "a1-u01.ex.030",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u01.v.cum-va-numiti", "a1-u01.v.va-rog", "a1-u01.v.ma-numesc"],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Bună ziua! Cum vă numiți, vă rog?",
+        "source": "Bom dia! Como se chama, por favor?"
+      },
+      {
+        "target": "Mă numesc Elena Radu.",
+        "source": "Chamo-me Elena Radu."
+      },
+      {
+        "target": "Mulțumesc!",
+        "source": "Obrigado!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u01.ex.030.q1",
+        "question": "Como é que a primeira pessoa trata a outra?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Por tu",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Com cortesia",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "a1-u01.ex.030.q2",
+        "question": "Como se chama a pessoa que responde?",
+        "optionsSide": "target",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ana Radu",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Ioana Radu",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Elena Radu",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Cum vă numiți]] e [[vă rog]] mostram tratamento de cortesia."
+  },
+  {
+    "id": "a1-u01.ex.031",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u01.v.cum-te-numesti"],
+      "grammar": ["a1-u01.g.letras"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Como te chamas?",
+    "answers": ["Cum te numești?", "Tu cum te numești?", "Cum te numești tu?", "Cum te cheamă?"],
+    "explanation": "«Como te chamas?» é [[cum te numești?]] O som «ch» escreve-se [[ș]]."
+  },
+  {
+    "id": "a1-u01.ex.032",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u01.v.cum-va-numiti", "a1-u01.v.va-rog"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Cum vă numiți, vă rog?",
+    "answers": [
+      "Como se chama, por favor?",
+      "Como se chama, se faz favor?",
+      "Como é que se chama, por favor?",
+      "Como é que se chama, se faz favor?",
+      "Qual é o seu nome, por favor?",
+      "Qual é o seu nome, se faz favor?",
+      "Como se chama o senhor, por favor?",
+      "Como se chama o senhor, se faz favor?",
+      "Como se chama a senhora, por favor?",
+      "Como se chama a senhora, se faz favor?",
+      "Como é que o senhor se chama, por favor?",
+      "Como é que o senhor se chama, se faz favor?",
+      "Como é que a senhora se chama, por favor?",
+      "Como é que a senhora se chama, se faz favor?",
+      "O senhor como se chama, por favor?",
+      "O senhor como se chama, se faz favor?",
+      "A senhora como se chama, por favor?",
+      "A senhora como se chama, se faz favor?",
+      "Como se chamam, por favor?",
+      "Como se chamam, se faz favor?",
+      "Como é que se chamam, por favor?",
+      "Como é que se chamam, se faz favor?",
+      "Como se chamam os senhores, por favor?",
+      "Como se chamam os senhores, se faz favor?",
+      "Como se chamam as senhoras, por favor?",
+      "Como se chamam as senhoras, se faz favor?",
+      "Quais são os vossos nomes, por favor?",
+      "Quais são os vossos nomes, se faz favor?",
+      "Como se chamam vocês, por favor?",
+      "Como se chamam vocês, se faz favor?",
+      "Por favor, como se chama?",
+      "Por favor, como é que se chama?",
+      "Por favor, qual é o seu nome?",
+      "Por favor, como se chamam?",
+      "Se faz favor, como se chama?",
+      "Se faz favor, como é que se chama?",
+      "Se faz favor, qual é o seu nome?",
+      "Se faz favor, como se chamam?",
+      "Qual o seu nome, por favor?",
+      "Como se chamam vocês, faz favor?",
+      "Quais são os vossos nomes, faz favor?",
+      "Por favor, como é o seu nome?",
+      "Como é o seu nome, por favor?",
+      "Como é que se chama o senhor, por favor?",
+      "Como é que se chama a senhora, por favor?",
+      "Por favor, qual o seu nome?",
+      "Qual o seu nome, se faz favor?",
+      "Como é o seu nome, se faz favor?",
+      "Como é que se chama o senhor, se faz favor?",
+      "Como é que se chama a senhora, se faz favor?",
+      "Se faz favor, qual o seu nome?",
+      "Como se chama, faz favor?",
+      "Como é que se chama, faz favor?",
+      "Qual é o seu nome, faz favor?",
+      "Qual o seu nome, faz favor?",
+      "Como é o seu nome, faz favor?",
+      "Como se chama o senhor, faz favor?",
+      "Como se chama a senhora, faz favor?",
+      "Como é que se chama o senhor, faz favor?",
+      "Como é que se chama a senhora, faz favor?",
+      "Como é que o senhor se chama, faz favor?",
+      "Como é que a senhora se chama, faz favor?",
+      "O senhor como se chama, faz favor?",
+      "A senhora como se chama, faz favor?",
+      "Como se chamam, faz favor?",
+      "Como é que se chamam, faz favor?",
+      "Como se chamam os senhores, faz favor?",
+      "Como se chamam as senhoras, faz favor?",
+      "Faz favor, como se chama?",
+      "Faz favor, como é que se chama?",
+      "Faz favor, qual é o seu nome?",
+      "Faz favor, qual o seu nome?",
+      "Faz favor, como se chamam?"
+    ],
+    "explanation": "[[Vă]] indica cortesia, por isso em português usamos a 3.ª pessoa: «como se chama?»."
+  },
+  {
+    "id": "a1-u01.ex.033",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u01.v.va-rog", "a1-u01.v.da"],
+      "grammar": ["a1-u01.g.letras"]
+    },
+    "phrase": {
+      "target": "Da, vă rog.",
+      "source": "Sim, por favor."
+    },
+    "alternatives": [],
+    "explanation": "[[Vă]] escreve-se com [[ă]]. [[Da]] tem um «a» aberto, sem sinal."
+  },
+  {
+    "id": "a1-u01.ex.034",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u01.v.ce-mai-faci"],
+      "grammar": ["a1-u01.g.ce-ci"]
+    },
+    "prompt": "Bună, Ana! Ce mai faci?",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Olá, Ana! Como estás?",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Olá, Ana! Como te chamas?",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Adeus, Ana! Obrigado.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Ce mai faci?]] é a forma habitual de perguntar «como estás?» a um amigo."
+  },
+  {
+    "id": "a1-u01.ex.035",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u01.v.a-fi", "a1-u01.v.eu"],
+      "grammar": ["a1-u01.g.a-fi"]
+    },
+    "template": "Eu {1} Andrei.",
+    "translation": "Eu sou o Andrei.",
+    "options": [
+      {
+        "id": "a",
+        "text": "ești",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "sunt",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "este",
+        "correct": false
+      }
+    ],
+    "explanation": "Com [[eu]], o verbo é [[sunt]]."
+  },
+  {
+    "id": "a1-u01.ex.036",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u01.v.a-fi", "a1-u01.v.tu"],
+      "grammar": ["a1-u01.g.a-fi"]
+    },
+    "template": "Tu {1} Rita?",
+    "translation": "Tu és a Rita?",
+    "options": [
+      {
+        "id": "a",
+        "text": "este",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "sunt",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "ești",
+        "correct": true
+      }
+    ],
+    "explanation": "Com [[tu]], o verbo é [[ești]]."
+  },
+  {
+    "id": "a1-u01.ex.037",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u01.v.a-fi", "a1-u01.v.bine"],
+      "grammar": ["a1-u01.g.a-fi"]
+    },
+    "template": "Maria {1} bine.",
+    "translation": "A Maria está bem.",
+    "options": [
+      {
+        "id": "a",
+        "text": "este",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "ești",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "sunt",
+        "correct": false
+      }
+    ],
+    "explanation": "Para falar da Maria, usa [[este]]. Vale por «é» e por «está»."
+  },
+  {
+    "id": "a1-u01.ex.038",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u01.v.scuze"],
+      "grammar": []
+    },
+    "prompt": "Pisas o pé a alguém no autocarro. O que dizes?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cu plăcere!",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Îmi pare bine!",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Scuze!",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Mulțumesc!",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Scuze!]] é o pedido de desculpa rápido do dia a dia. [[Îmi pare bine]] é «prazer»."
+  },
+  {
+    "id": "a1-u01.ex.039",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u01.v.imi-pare-rau",
+        "a1-u01.v.imi-pare-bine",
+        "a1-u01.v.bine",
+        "a1-u01.v.ce-mai-faci",
+        "a1-u01.v.cum-te-numesti"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "îmi pare rău",
+        "source": "lamento"
+      },
+      {
+        "target": "îmi pare bine",
+        "source": "prazer"
+      },
+      {
+        "target": "bine",
+        "source": "bem"
+      },
+      {
+        "target": "ce mai faci?",
+        "source": "como estás?"
+      },
+      {
+        "target": "cum te numești?",
+        "source": "como te chamas?"
+      }
+    ],
+    "explanation": "[[Rău]] é «mal» e [[bine]] é «bem». É a última palavra que distingue «lamento» de «prazer»."
+  },
+  {
+    "id": "a1-u01.ex.040",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u01.v.a-fi"],
+      "grammar": ["a1-u01.g.a-fi"]
+    },
+    "lemma": "a fi",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["sunt"]
+      },
+      {
+        "label": "tu",
+        "answers": ["ești"]
+      },
+      {
+        "label": "Maria",
+        "answers": ["este", "e"]
+      }
+    ],
+    "explanation": "No singular: [[eu sunt]], [[tu ești]], [[Maria este]]."
+  },
+  {
+    "id": "a1-u01.ex.041",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u01.v.a-fi", "a1-u01.v.bine", "a1-u01.v.multumesc"],
+      "grammar": ["a1-u01.g.a-fi"]
+    },
+    "prompt": "Estou bem, obrigado.",
+    "bank": ["mulțumesc", "este", "bine", "ești", "sunt"],
+    "answers": [
+      ["sunt", "bine", "mulțumesc"],
+      ["mulțumesc", "sunt", "bine"],
+      ["bine", "mulțumesc"],
+      ["mulțumesc", "bine"]
+    ],
+    "explanation": "«Estou» é [[sunt]]. À pergunta [[ce mai faci?]], o mais comum é responder só [[bine, mulțumesc]].",
+    "sentence": "Sunt bine, mulțumesc."
+  },
+  {
+    "id": "a1-u01.ex.042",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u01.v.a-fi", "a1-u01.v.bine"],
+      "grammar": ["a1-u01.g.a-fi"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "A Maria está bem.",
+    "answers": ["Maria este bine.", "Maria e bine."],
+    "explanation": "«Está» é [[este]], e antes do nome não há artigo."
+  },
+  {
+    "id": "a1-u01.ex.043",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u01.v.scuze", "a1-u01.v.a-fi"],
+      "grammar": ["a1-u01.g.a-fi"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Scuze, ești Vlad?",
+    "answers": [
+      "Desculpa, és o Vlad?",
+      "Desculpa, és Vlad?",
+      "Desculpa, tu és o Vlad?",
+      "Desculpa, tu és Vlad?",
+      "Desculpa, és tu o Vlad?",
+      "Peço desculpa, és o Vlad?",
+      "Peço desculpa, és Vlad?",
+      "Peço desculpa, tu és o Vlad?",
+      "Peço desculpa, tu és Vlad?",
+      "Peço desculpa, és tu o Vlad?",
+      "Desculpa-me, és o Vlad?",
+      "Desculpa-me, és Vlad?",
+      "Desculpa-me, tu és o Vlad?",
+      "Desculpa-me, tu és Vlad?",
+      "Desculpa-me, és tu o Vlad?",
+      "Desculpa lá, és o Vlad?",
+      "Desculpa lá, és Vlad?",
+      "Desculpa lá, tu és o Vlad?",
+      "Desculpa lá, tu és Vlad?",
+      "Desculpa lá, és tu o Vlad?"
+    ],
+    "explanation": "[[Ești]] já diz que falas com «tu». Em português juntamos o artigo: «és o Vlad?»."
+  },
+  {
+    "id": "a1-u01.ex.044",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u01.v.a-fi", "a1-u01.v.bine", "a1-u01.v.multumesc"],
+      "grammar": ["a1-u01.g.a-fi"]
+    },
+    "phrase": {
+      "target": "Sunt bine, mulțumesc!",
+      "source": "Estou bem, obrigado!"
+    },
+    "alternatives": [],
+    "explanation": "Em [[sunt]], ouve-se mesmo o «n»: o [[u]] não fica nasal. Em [[ț]], junta «t» e «s»."
+  },
+  {
+    "id": "a1-u01.ex.045",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u01.v.te-rog",
+        "a1-u01.v.va-rog",
+        "a1-u01.v.pa",
+        "a1-u01.v.nu",
+        "a1-u01.v.la-revedere",
+        "a1-u01.v.cu-placere"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "te rog",
+        "source": "por favor (a um amigo)"
+      },
+      {
+        "target": "vă rog",
+        "source": "por favor (a um desconhecido)"
+      },
+      {
+        "target": "pa",
+        "source": "tchau"
+      },
+      {
+        "target": "nu",
+        "source": "não"
+      },
+      {
+        "target": "la revedere",
+        "source": "adeus"
+      },
+      {
+        "target": "cu plăcere",
+        "source": "de nada"
+      }
+    ],
+    "explanation": "[[Te]] é para quem tratas por «tu» e [[vă]] é a forma de cortesia. [[Pa]] é informal; [[la revedere]] serve com todos."
+  },
+  {
+    "id": "a1-u01.ex.046",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u01.v.buna", "a1-u01.v.ce-mai-faci"],
+      "grammar": []
+    },
+    "prompt": "Olá, Ana! Como estás?",
+    "bank": ["mai", "te", "Ana", "faci", "bună", "ce", "numești"],
+    "answers": [
+      ["bună", "Ana", "ce", "mai", "faci"],
+      ["bună", "ce", "mai", "faci", "Ana"],
+      ["Ana", "bună", "ce", "mai", "faci"]
+    ],
+    "explanation": "«Como estás?» diz-se [[ce mai faci?]], sempre por esta ordem.",
+    "sentence": "Bună, Ana! Ce mai faci?"
+  },
+  {
+    "id": "a1-u01.ex.047",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u01.v.noapte-buna"],
+      "grammar": []
+    },
+    "prompt": "Já é tarde e um amigo vai dormir. O que lhe dizes?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cu plăcere!",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Noapte bună!",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Îmi pare rău!",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Scuze!",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Noapte bună]] é o «boa noite» de quem se vai deitar."
+  },
+  {
+    "id": "a1-u01.ex.048",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u01.v.a-fi", "a1-u01.v.eu", "a1-u01.v.tu", "a1-u01.v.scuze"],
+      "grammar": ["a1-u01.g.a-fi"]
+    },
+    "template": "— Scuze, tu {1} Mihai?\n— Nu, eu {2} Vlad.",
+    "translation": "— Desculpa, tu és o Mihai?\n— Não, eu sou o Vlad.",
+    "blanks": [
+      {
+        "answers": ["ești"]
+      },
+      {
+        "answers": ["sunt"]
+      }
+    ],
+    "explanation": "[[Tu ești]], [[eu sunt]]."
+  },
+  {
+    "id": "a1-u01.ex.049",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": [],
+      "grammar": ["a1-u01.g.ce-ci"]
+    },
+    "prompt": "Em qual destes nomes o «g» soa «dj», como em «jazz»?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gheorghe",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Anghel",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Olga",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Georgiana",
+        "correct": true
+      }
+    ],
+    "explanation": "[[G]] antes de [[e]] ou [[i]] soa «dj». Com [[h]] ou antes de [[a]], soa como em «gato»."
+  },
+  {
+    "id": "a1-u01.ex.050",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u01.v.imi-pare-bine"],
+      "grammar": ["a1-u01.g.letras"]
+    },
+    "phrase": {
+      "target": "Îmi pare bine, Ștefan!",
+      "source": "Prazer, Ștefan!"
+    },
+    "alternatives": [],
+    "explanation": "No início da palavra escreve-se [[î]], nunca [[â]]. O som «ch» é [[ș]]."
+  },
+  {
+    "id": "a1-u01.ex.051",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u01.v.ce-mai-faci", "a1-u01.v.bine", "a1-u01.v.buna"],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Bună, Ioana! Ce mai faci?",
+        "source": "Olá, Ioana! Como estás?"
+      },
+      {
+        "target": "Bine, mulțumesc! Tu?",
+        "source": "Bem, obrigada! E tu?"
+      },
+      {
+        "target": "Sunt bine.",
+        "source": "Estou bem."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u01.ex.051.q1",
+        "question": "Como está a Ioana?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Está bem",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Está mal",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Não responde",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u01.ex.051.q2",
+        "question": "Como se tratam estas pessoas?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Com cortesia, por «o senhor» e «a senhora»",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Por tu",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Ce mai faci?]] e [[tu]] mostram que se tratam por «tu». [[Bine]] é «bem»."
+  },
+  {
+    "id": "a1-u01.ex.052",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u01.v.imi-pare-rau"],
+      "grammar": []
+    },
+    "prompt": "Lamento, Ana.",
+    "bank": ["pare", "bine", "rău", "Ana", "îmi"],
+    "answers": [
+      ["îmi", "pare", "rău", "Ana"],
+      ["Ana", "îmi", "pare", "rău"]
+    ],
+    "explanation": "[[Rău]] é «mal». Com [[bine]], dizias «prazer, Ana».",
+    "sentence": "Îmi pare rău, Ana."
+  },
+  {
+    "id": "a1-u01.ex.053",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u01.v.buna-seara", "a1-u01.v.ma-numesc"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Bună seara! Mă numesc Elena.",
+    "answers": [
+      "Boa noite! Chamo-me Elena.",
+      "Boa noite! Eu chamo-me Elena.",
+      "Boa noite! O meu nome é Elena.",
+      "Boa tarde! Chamo-me Elena.",
+      "Boa tarde! Eu chamo-me Elena.",
+      "Boa tarde! O meu nome é Elena."
+    ],
+    "explanation": "[[Bună seara]] é o «boa noite» de quem chega."
+  },
+  {
+    "id": "a1-u01.ex.054",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u01.v.da", "a1-u01.v.te-rog"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Sim, por favor. (a um amigo)",
+    "answers": ["Da, te rog."],
+    "explanation": "A um amigo dizes [[te rog]]. [[Vă rog]] é a forma de cortesia."
+  },
+  {
+    "id": "a1-u01.ex.055",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u01.v.buna-seara"],
+      "grammar": []
+    },
+    "prompt": "São 8 da noite. Entras num restaurante e cumprimentas o empregado.",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bună dimineața!",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Noapte bună!",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Bună seara!",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "La revedere!",
+        "correct": false
+      }
+    ],
+    "explanation": "À chegada, «boa noite» é [[bună seara]]."
+  },
+  {
+    "id": "a1-u01.ex.056",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u01.v.imi-pare-rau"],
+      "grammar": []
+    },
+    "prompt": "Îmi pare rău.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Prazer.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Lamento.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "De nada.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Estou bem.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Rău]] é «mal»: [[îmi pare rău]] mostra pena."
+  },
+  {
+    "id": "a1-u01.ex.057",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u01.v.ce-mai-faci",
+        "a1-u01.v.cum-te-numesti",
+        "a1-u01.v.cum-va-numiti",
+        "a1-u01.v.imi-pare-bine",
+        "a1-u01.v.scuze"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "ce mai faci?",
+        "source": "como estás?"
+      },
+      {
+        "target": "cum te numești?",
+        "source": "como te chamas?"
+      },
+      {
+        "target": "cum vă numiți?",
+        "source": "como se chama?"
+      },
+      {
+        "target": "îmi pare bine",
+        "source": "prazer"
+      },
+      {
+        "target": "scuze",
+        "source": "desculpa"
+      }
+    ],
+    "explanation": "[[Te numești]] é para «tu» e [[vă numiți]] é a forma de cortesia."
+  },
+  {
+    "id": "a1-u01.ex.058",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": [],
+      "grammar": ["a1-u01.g.ce-ci"]
+    },
+    "prompt": "Em qual destes nomes se ouve o som «qu» de «quilo»?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mircea",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Cezar",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Ciprian",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Chivu",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Chi]] lê-se quase como «qui». Sem [[h]], [[ce]] e [[ci]] soam «tchê» e «tchi»."
+  },
+  {
+    "id": "a1-u01.ex.059",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u01.v.a-fi", "a1-u01.v.tu", "a1-u01.v.bine"],
+      "grammar": ["a1-u01.g.a-fi"]
+    },
+    "template": "Tu {1} bine?",
+    "translation": "Tu estás bem?",
+    "options": [
+      {
+        "id": "a",
+        "text": "sunt",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "ești",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "este",
+        "correct": false
+      }
+    ],
+    "explanation": "Com [[tu]], o verbo é [[ești]]."
+  },
+  {
+    "id": "a1-u01.ex.060",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u01.v.a-fi", "a1-u01.v.bine", "a1-u01.v.da"],
+      "grammar": ["a1-u01.g.a-fi"]
+    },
+    "template": "— Elena {1} bine?\n— Da, {2} bine.",
+    "translation": "— A Elena está bem?\n— Sim, está bem.",
+    "blanks": [
+      {
+        "answers": ["este", "e"]
+      },
+      {
+        "answers": ["este", "e"]
+      }
+    ],
+    "explanation": "Para «ele» e «ela», a forma é [[este]]."
+  },
+  {
+    "id": "a1-u01.ex.061",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u01.v.cum-va-numiti", "a1-u01.v.va-rog"],
+      "grammar": []
+    },
+    "prompt": "Como se chama, por favor? (a um senhor)",
+    "bank": ["numiți", "vă", "te", "cum", "rog", "vă", "numești"],
+    "answers": [
+      ["cum", "vă", "numiți", "vă", "rog"],
+      ["vă", "rog", "cum", "vă", "numiți"]
+    ],
+    "explanation": "Com um senhor usas a cortesia nos dois sítios: [[vă numiți]] e [[vă rog]].",
+    "sentence": "Cum vă numiți, vă rog?"
+  },
+  {
+    "id": "a1-u01.ex.062",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u01.v.a-fi", "a1-u01.v.bine"],
+      "grammar": ["a1-u01.g.a-fi", "a1-u01.g.letras"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Estás bem?",
+    "answers": ["Ești bine?", "Tu ești bine?", "Ești tu bine?"],
+    "explanation": "«Estás» é [[ești]]. O pronome [[tu]] é opcional."
+  },
+  {
+    "id": "a1-u01.ex.063",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u01.v.da", "a1-u01.v.a-fi"],
+      "grammar": ["a1-u01.g.a-fi"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Da, este Mihai.",
+    "answers": ["Sim, é o Mihai.", "Sim, é Mihai.", "Sim, ele é o Mihai.", "Sim, ele é Mihai."],
+    "explanation": "[[Este]] é o verbo: «é». Não é o nosso «este»."
+  },
+  {
+    "id": "a1-u01.ex.064",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u01.v.buna-ziua", "a1-u01.v.ma-numesc"],
+      "grammar": ["a1-u01.g.letras"]
+    },
+    "template": "{1} ziua! {2} numesc Ana.",
+    "translation": "Boa tarde! Chamo-me Ana.",
+    "blanks": [
+      {
+        "answers": ["Bună"]
+      },
+      {
+        "answers": ["Mă"]
+      }
+    ],
+    "explanation": "[[Bună]] e [[mă]] escrevem-se com [[ă]]."
+  },
+  {
+    "id": "a1-u01.ex.065",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u01.v.buna-dimineata", "a1-u01.v.cum-va-numiti", "a1-u01.v.ma-numesc"],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Bună dimineața! Cum vă numiți?",
+        "source": "Bom dia! Como se chama?"
+      },
+      {
+        "target": "Bună dimineața! Mă numesc Maria Lopes.",
+        "source": "Bom dia! Chamo-me Maria Lopes."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u01.ex.065.q1",
+        "question": "Em que altura do dia estão?",
+        "options": [
+          {
+            "id": "a",
+            "text": "À noite",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "De manhã",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Ao fim da tarde",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u01.ex.065.q2",
+        "question": "O que quer saber a primeira pessoa?",
+        "options": [
+          {
+            "id": "a",
+            "text": "O nome da outra",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Se a outra está bem",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Se a outra é romena",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Bună dimineața]] diz-se de manhã. [[Cum vă numiți?]] pergunta o nome com cortesia."
+  },
+  {
+    "id": "a1-u01.ex.066",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u01.v.noapte-buna"],
+      "grammar": ["a1-u01.g.letras"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Boa noite, Ana! (a Ana vai dormir)",
+    "answers": ["Noapte bună, Ana!", "Ana, noapte bună!"],
+    "explanation": "Antes de dormir diz-se [[noapte bună]]. [[Bună seara]] é para quando se chega."
+  },
+  {
+    "id": "a1-u01.ex.067",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u01.v.ma-numesc"],
+      "grammar": ["a1-u01.g.letras"]
+    },
+    "template": "{1} numesc Vlad.",
+    "translation": "Chamo-me Vlad.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ma",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Mă",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Mâ",
+        "correct": false
+      }
+    ],
+    "explanation": "Escreve-se [[mă]], com a letra que soa como o «a» final de «casa». [[Â]] é outro som, mais perto do «e» de «de»."
+  },
+  {
+    "id": "a1-u01.ex.068",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u01.v.noapte-buna"],
+      "grammar": ["a1-u01.g.letras"]
+    },
+    "template": "Noapte {1}, Mihai!",
+    "translation": "Boa noite, Mihai! (antes de dormir)",
+    "options": [
+      {
+        "id": "a",
+        "text": "bunâ",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "buna",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "bună",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Bună]] acaba em [[ă]]. No fim da palavra nunca se escreve [[â]]."
+  },
+  {
+    "id": "a1-u01.ex.069",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u01.v.buna", "a1-u01.v.ma-numesc"],
+      "grammar": ["a1-u01.g.letras", "a1-u01.g.ce-ci"]
+    },
+    "phrase": {
+      "target": "Bună, Ștefan! Mă numesc Gheorghe.",
+      "source": "Olá, Ștefan! Chamo-me Gheorghe."
+    },
+    "alternatives": [],
+    "explanation": "[[Ștefan]] começa pelo «ch» de «chá». [[Gheorghe]] começa pelo «g» de «gato» e tem só duas sílabas: quase «GUIOR-guê»."
+  },
+  {
+    "id": "a1-u01.ex.070",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u01.v.ce-mai-faci"],
+      "grammar": ["a1-u01.g.ce-ci"]
+    },
+    "phrase": {
+      "target": "Ce mai faci, Georgiana?",
+      "source": "Como estás, Georgiana?"
+    },
+    "alternatives": [],
+    "explanation": "[[Ce]] soa «tchê» e [[faci]] soa quase «fatch». [[Georgiana]] começa por «djor»."
+  },
+  {
+    "id": "a1-u01.ex.071",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u01.v.cu-placere"],
+      "grammar": ["a1-u01.g.letras", "a1-u01.g.ce-ci"]
+    },
+    "phrase": {
+      "target": "Cu plăcere, Nichita!",
+      "source": "De nada, Nichita!"
+    },
+    "alternatives": [],
+    "explanation": "Em [[plăcere]], o som «tch» escreve-se só com [[c]]. Em [[Nichita]], o som «qui» precisa do [[h]]."
+  }
+]

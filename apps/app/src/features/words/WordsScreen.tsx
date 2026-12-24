@@ -1,15 +1,17 @@
 import { useLingui } from '@lingui/react';
-import { plainText } from '@ponte/core';
 import { useNavigate } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Button } from '../../components/Button.tsx';
 import { Page } from '../../components/Page.tsx';
 import { SegmentedControl } from '../../components/SegmentedControl.tsx';
 import { TextField } from '../../components/TextField.tsx';
-import { useDemo } from '../demo/content.ts';
+import { useCourseLanguage } from '../../components/courseLanguage.ts';
+import { EmptyState } from '../../components/EmptyState.tsx';
+import { learnedIds } from '../course/learned.ts';
+import { useOpenUnits, useProgress } from '../progress/progress.ts';
 import { matches } from '../search/matches.ts';
 import { ScreenHeader } from '../shell/ScreenHeader.tsx';
-import { useWordLabels, type Word } from './labels.ts';
+import { useWordLabels, WORD_STATES, wordState, type Word } from './labels.ts';
 import { WordRow } from './WordRow.tsx';
 
 export interface WordFilters {
@@ -18,11 +20,11 @@ export interface WordFilters {
   state?: Word['state'] | undefined;
 }
 
-const STATES = ['new', 'learning', 'known'] as const;
-
 export function WordsScreen({ filters }: { filters: WordFilters }) {
   const { i18n } = useLingui();
-  const { demo, language } = useDemo();
+  const language = useCourseLanguage();
+  const open = useOpenUnits();
+  const progress = useProgress();
   const { states } = useWordLabels();
   const navigate = useNavigate();
   // O texto vive aqui e é copiado para o endereço, que muda tarde de mais para mandar no campo.
@@ -37,23 +39,41 @@ export function WordsScreen({ filters }: { filters: WordFilters }) {
       resetScroll: false,
     });
 
-  const units = [...new Set(demo.vocab.map(({ unitNumber }) => unitNumber))].sort((a, b) => a - b);
-  const words = demo.vocab
+  // Só o que já apareceu nas lições.
+  const seen = useMemo(() => {
+    const ids = learnedIds(open, progress, language);
+    return open.flatMap(({ ref, unit: { vocab } }): Word[] =>
+      vocab
+        .filter(({ id }) => ids.has(id))
+        .map((item) => ({ item, unitNumber: ref.number, state: wordState(progress, item.id) })),
+    );
+  }, [open, progress, language]);
+  const units = [...new Set(seen.map(({ unitNumber }) => unitNumber))];
+  const words = seen
     .filter(
-      ({ item, unitNumber, state: wordState, forms }) =>
-        (unit === undefined || unitNumber === unit) &&
-        (state === undefined || wordState === state) &&
+      (word) =>
+        (unit === undefined || word.unitNumber === unit) &&
+        (state === undefined || word.state === state) &&
         matches(query, [
-          item.target,
-          ...item.translations,
-          ...forms.flatMap(({ target, source }) => [plainText(target), source]),
+          word.item.target,
+          ...word.item.translations,
+          ...Object.values(word.item.forms),
         ]),
     )
-    .sort((a, b) => a.item.target.localeCompare(b.item.target, language.code));
+    .sort((a, b) => a.item.target.localeCompare(b.item.target, language.target.code));
+
+  if (seen.length === 0) {
+    return (
+      <Page>
+        <ScreenHeader title={i18n._('nav.words')} />
+        <EmptyState text={i18n._('words.empty')} />
+      </Page>
+    );
+  }
 
   return (
     <Page>
-      <ScreenHeader title={i18n._('nav.words')} isDemo />
+      <ScreenHeader title={i18n._('nav.words')} />
       <TextField
         kind="search"
         label={i18n._('words.search')}
@@ -64,17 +84,19 @@ export function WordsScreen({ filters }: { filters: WordFilters }) {
         }}
       />
       <div className="flex flex-wrap gap-x-10 gap-y-4">
-        <SegmentedControl
-          label={i18n._('words.unit')}
-          value={unit === undefined ? 'all' : String(unit)}
-          onChange={(id) => {
-            setFilters({ unit: id === 'all' ? undefined : Number(id) });
-          }}
-          options={[
-            { id: 'all', label: i18n._('words.all') },
-            ...units.map((number) => ({ id: String(number), label: String(number) })),
-          ]}
-        />
+        {units.length > 1 && (
+          <SegmentedControl
+            label={i18n._('words.unit')}
+            value={unit === undefined ? 'all' : String(unit)}
+            onChange={(id) => {
+              setFilters({ unit: id === 'all' ? undefined : Number(id) });
+            }}
+            options={[
+              { id: 'all', label: i18n._('words.all') },
+              ...units.map((number) => ({ id: String(number), label: String(number) })),
+            ]}
+          />
+        )}
         <SegmentedControl
           label={i18n._('words.state')}
           value={state ?? 'all'}
@@ -83,7 +105,7 @@ export function WordsScreen({ filters }: { filters: WordFilters }) {
           }}
           options={[
             { id: 'all', label: i18n._('words.all') },
-            ...STATES.map((id) => ({ id, label: states[id] })),
+            ...WORD_STATES.map((id) => ({ id, label: states[id] })),
           ]}
         />
       </div>

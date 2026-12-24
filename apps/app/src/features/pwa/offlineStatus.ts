@@ -1,9 +1,12 @@
+import { Capacitor } from '@capacitor/core';
 import { useSyncExternalStore } from 'react';
 
 export type OfflineStatus = 'checking' | 'ready' | 'failed' | 'unsupported';
 
-const supported = 'serviceWorker' in navigator;
-let status: OfflineStatus = supported ? 'checking' : 'unsupported';
+// No APK a app vem toda no dispositivo: não há service worker por que esperar.
+const isNative = Capacitor.isNativePlatform();
+const supported = !isNative && 'serviceWorker' in navigator;
+let status: OfflineStatus = isNative ? 'ready' : supported ? 'checking' : 'unsupported';
 const listeners = new Set<() => void>();
 
 function setStatus(next: OfflineStatus) {

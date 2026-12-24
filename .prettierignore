@@ -1,5 +1,7 @@
 pnpm-lock.yaml
 **/dist/
+**/dist-android/
+apps/app/android/
 **/*.gen.ts
 **/playwright-report/
 **/test-results/

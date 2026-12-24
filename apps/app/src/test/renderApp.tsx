@@ -9,6 +9,7 @@ import { createMemoryStorage } from '../storage/memoryStorage.ts';
 export async function renderApp(path: string, storage = createMemoryStorage()) {
   const router = createAppRouter({
     basepath: '/',
+    storage,
     history: createMemoryHistory({ initialEntries: [path] }),
   });
   const preferences = await loadPreferences(storage);

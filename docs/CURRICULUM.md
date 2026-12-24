@@ -107,7 +107,7 @@ São estimativas nossas, não medições. As lições contam 7,5 minutos cada, o
 
 **Vocabulário.** Cumprimentos, despedidas e cortesia; apresentar-se pelo nome.
 
-Palavras-chave: _bună_ «olá», _bună ziua_ «bom dia, boa tarde», _bună dimineața_ «bom dia (de manhã)», _bună seara_ «boa noite (à chegada)», _noapte bună_ «boa noite (à despedida)», _la revedere_ «adeus», _pa_ «chau, adeus (informal)», _mulțumesc_ «obrigado, obrigada», _cu plăcere_ «de nada», _te rog_ «por favor (tu)», _vă rog_ «por favor (formal)», _scuze_ «desculpa», _îmi pare rău_ «lamento, peço desculpa», _da_ «sim», _nu_ «não», _eu_ «eu», _tu_ «tu», _a fi_ «ser, estar».
+Palavras-chave: _bună_ «olá», _bună ziua_ «bom dia, boa tarde», _bună dimineața_ «bom dia (de manhã)», _bună seara_ «boa noite (à chegada)», _noapte bună_ «boa noite (à despedida)», _la revedere_ «adeus», _pa_ «tchau, adeus (informal)», _mulțumesc_ «obrigado, obrigada», _cu plăcere_ «de nada», _te rog_ «por favor (tu)», _vă rog_ «por favor (formal)», _scuze_ «desculpa», _îmi pare rău_ «lamento, peço desculpa», _da_ «sim», _nu_ «não», _eu_ «eu», _tu_ «tu», _a fi_ «ser, estar».
 
 **Gramática ensinada**
 

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado a partir de public/icon.svg pelo script android:icons de tools. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="768"
+    android:viewportHeight="768">
+    <group
+        android:translateX="246"
+        android:translateY="560"
+        android:scaleX=".53"
+        android:scaleY=".53">
+        <path
+            android:fillColor="#f3f5f6"
+            android:pathData="M379 11Q327 11 302-24Q276-59 277-123L278-283Q279-304 276-319Q272-334 263-343Q254-351 239-351Q224-351 209-344Q195-337 184-320Q174-304 171-279L42-293Q49-326 69-353Q90-379 120-398Q151-417 188-427Q224-437 262-437Q340-437 375-401Q409-365 408-304L407-104Q407-92 412-86Q418-79 426-79Q434-79 442-82Q449-84 457-89L486-30Q468-13 441-1Q413 11 379 11ZM153 11Q97 11 65-19Q32-48 32-96Q32-128 47-152Q61-176 93-193Q124-210 174-221L338-261L343-203L213-161Q189-154 179-142Q168-130 168-116Q168-101 179-92Q189-83 207-83Q229-83 260-97Q290-112 327-132L336-87Q292-43 247-16Q202 11 153 11Z" />
+        <path
+            android:fillColor="#8ea4ff"
+            android:pathData="M235-493Q174-493 134-538Q93-583 81-665L153-676Q159-640 182-620Q204-599 235-599Q268-599 290-620Q312-640 318-676L392-665Q379-583 339-538Q298-493 235-493Z" />
+    </group>
+</vector>

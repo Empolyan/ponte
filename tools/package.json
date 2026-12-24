@@ -6,6 +6,7 @@
   "license": "SEE LICENSE IN ../LICENSE",
   "scripts": {
     "typecheck": "tsc -p .",
+    "android:icons": "tsx src/android-icons.ts",
     "validate:content": "tsx src/validate-content.ts",
     "audit:privacy": "tsx src/audit-privacy.ts"
   },

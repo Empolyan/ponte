@@ -8,7 +8,7 @@ export interface WordForm {
   label: string;
   /** `[o] cas[ă]`: o que vem marcado e separado por espaço fica na coluna do artigo. */
   target: string;
-  source: string;
+  source?: string;
 }
 
 function splitArticle(target: string) {
@@ -43,9 +43,11 @@ export function WordForms({ forms }: { forms: readonly WordForm[] }) {
               )}
               <TargetText text={word} size="inherit" />
             </span>
-            <span lang={source} className="ml-auto">
-              {translation}
-            </span>
+            {translation && (
+              <span lang={source} className="ml-auto">
+                {translation}
+              </span>
+            )}
           </dd>
         </div>
       ))}

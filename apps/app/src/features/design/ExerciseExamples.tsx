@@ -1,18 +1,28 @@
 import { useLingui } from '@lingui/react';
-import { gradeText, type Demo, type LanguageConfig, type TextGrade } from '@ponte/core';
+import {
+  gradeWritten,
+  type Demo,
+  type Dialogue,
+  type Exercise,
+  type FieldGrade,
+  type WrittenGrade,
+} from '@ponte/core';
 import { useState } from 'react';
 import { Button } from '../../components/Button.tsx';
 import { ChoiceGroup } from '../../components/ChoiceGroup.tsx';
+import { useCourseLanguage } from '../../components/courseLanguage.ts';
+import { DialogueLines } from '../../components/DialogueLines.tsx';
 import { Feedback } from '../../components/Feedback.tsx';
-import { MissingSigns } from '../../components/MissingSigns.tsx';
+import { FieldResults } from '../../components/FieldResults.tsx';
+import { MissingMarks } from '../../components/MissingMarks.tsx';
+import { PairBoard } from '../../components/PairBoard.tsx';
+import { PieceBoard } from '../../components/PieceBoard.tsx';
 import { TargetText } from '../../components/TargetText.tsx';
 import { TextField } from '../../components/TextField.tsx';
-
-type Exercise = Demo['exercises'][number];
-type ExerciseOf<T extends Exercise['type']> = Extract<Exercise, { type: T }>;
+import { useSpeech } from '../speech/speech.ts';
 
 const findExercise = <T extends Exercise['type']>(demo: Demo, type: T) =>
-  demo.exercises.find((entry): entry is ExerciseOf<T> => entry.type === type);
+  demo.exercises.find((entry): entry is Extract<Exercise, { type: T }> => entry.type === type);
 
 export function ChoiceExample({ demo }: { demo: Demo }) {
   const { i18n } = useLingui();
@@ -37,7 +47,7 @@ export function ChoiceExample({ demo }: { demo: Demo }) {
         {exercise.translation}
       </p>
       <ChoiceGroup
-        label={i18n._('exercise.chooseArticle')}
+        label={i18n._('exercise.chooseForm')}
         options={exercise.options.map(({ id, text }) => ({ id, text: `[${text}]` }))}
         value={choice}
         onChange={setChoice}
@@ -72,16 +82,16 @@ export function ChoiceExample({ demo }: { demo: Demo }) {
   );
 }
 
-export function WritingExample({ demo, language }: { demo: Demo; language: LanguageConfig }) {
+export function WritingExample({ demo }: { demo: Demo }) {
   const { i18n } = useLingui();
+  const { target } = useCourseLanguage();
   const [text, setText] = useState('');
-  const [grade, setGrade] = useState<TextGrade | null>(null);
+  const [grade, setGrade] = useState<WrittenGrade | null>(null);
   const exercise = findExercise(demo, 'translation');
   if (!exercise) return null;
 
   const check = () => {
-    const [first, ...others] = exercise.answers;
-    if (first && text.trim()) setGrade(gradeText(text, [first, ...others], language));
+    if (text.trim()) setGrade(gradeWritten(text, exercise.answers, { target }));
   };
   return (
     <div className="flex flex-col gap-4">
@@ -103,10 +113,9 @@ export function WritingExample({ demo, language }: { demo: Demo; language: Langu
         {i18n._('action.check')}
       </Button>
       <Feedback result={grade?.result ?? null} {...(grade && { answer: grade.answer })}>
-        {grade?.result === 'almost' &&
-          grade.words.map((word) => (
-            <MissingSigns key={word} label={i18n._('feedback.missingSigns')} word={word} />
-          ))}
+        {grade?.words.map((issue, index) => (
+          <MissingMarks key={index} issue={issue} side="target" />
+        ))}
       </Feedback>
     </div>
   );
@@ -114,16 +123,22 @@ export function WritingExample({ demo, language }: { demo: Demo; language: Langu
 
 export function FeedbackExamples({ demo }: { demo: Demo }) {
   const { i18n } = useLingui();
+  const { target } = useCourseLanguage();
   const explanation = findExercise(demo, 'chooseForm')?.explanation ?? '';
   const answer = findExercise(demo, 'translation')?.answers[0] ?? '';
-  const signed = answer.split(' ').find((word) => word !== word.normalize('NFD')) ?? answer;
+  // A mesma frase sem sinais, para mostrar o «quase».
+  const { words } = gradeWritten(answer.normalize('NFD').replace(/\p{M}/gu, ''), [answer], {
+    target,
+  });
   const frate = demo.vocab.find(({ item }) => item.id === 'demo.v.frate');
   const next = <Button variant="secondary">{i18n._('action.continue')}</Button>;
   return (
     <>
       <Feedback result="correct" explanation={explanation} actions={next} />
       <Feedback result="almost" answer={answer} actions={next}>
-        <MissingSigns label={i18n._('feedback.missingSigns')} word={signed} />
+        {words.slice(0, 1).map((issue, index) => (
+          <MissingMarks key={index} issue={issue} side="target" />
+        ))}
         <Button variant="sound">{i18n._('action.listen')}</Button>
         <Button variant="sound" isSlow>
           {i18n._('action.listenSlow')}
@@ -137,4 +152,65 @@ export function FeedbackExamples({ demo }: { demo: Demo }) {
       />
     </>
   );
+}
+
+export function PieceExample({ demo }: { demo: Demo }) {
+  const [order, setOrder] = useState<readonly number[]>([0, 1]);
+  const pieces = (findExercise(demo, 'translation')?.answers[0] ?? '').split(' ');
+  return <PieceBoard pieces={pieces} order={order} onChange={setOrder} />;
+}
+
+export function PairExample({ demo }: { demo: Demo }) {
+  const pairs = demo.vocab.slice(0, 4).map(({ item }) => ({
+    target: item.target,
+    source: item.translations[0] ?? '',
+  }));
+  return (
+    <PairBoard
+      targets={pairs.map(({ target }) => target)}
+      sources={pairs.map(({ source }) => source).reverse()}
+      pairs={pairs}
+      onFinish={() => undefined}
+    />
+  );
+}
+
+export function FieldResultsExample({ demo }: { demo: Demo }) {
+  const { i18n } = useLingui();
+  const [first, second, third] = demo.vocab.map(({ item }) => item);
+  if (!first || !second || !third) return null;
+  const field = (result: FieldGrade['result'], given: string, answer: string): FieldGrade => ({
+    result,
+    given,
+    answer,
+    side: 'target',
+    words: [],
+  });
+  return (
+    <FieldResults
+      label={i18n._('feedback.fields')}
+      rows={[
+        { label: first.translations[0], field: field('correct', first.target, first.target) },
+        { label: second.translations[0], field: field('almost', 'casa', second.target) },
+        { label: third.translations[0], field: field('wrong', '', third.target) },
+      ]}
+    />
+  );
+}
+
+export function DialogueExample({ demo }: { demo: Demo }) {
+  const speech = useSpeech();
+  const phrases = demo.vocab.slice(0, 3).flatMap(({ item }) => item.examples.slice(0, 1));
+  const dialogue: Pick<Dialogue, 'speakers' | 'lines'> = {
+    speakers: [
+      { id: 'a', name: 'Ana' },
+      { id: 'b', name: 'Mihai' },
+    ],
+    lines: phrases.map((phrase, index) => ({
+      ...phrase,
+      id: `demo.l${index}`,
+      speaker: index % 2 === 0 ? 'a' : 'b',
+    })),
+  };
+  return <DialogueLines dialogue={dialogue} hasTranslation speech={speech} />;
 }

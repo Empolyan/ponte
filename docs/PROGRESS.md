@@ -5,13 +5,43 @@
 | 0    | Fundações                  | Aprovada    |
 | 1    | Currículo e guia           | Aprovada    |
 | 2    | Design                     | Aprovada    |
-| 3    | Fatia vertical (unidade 1) | Em curso    |
-| 4    | A1 completo                | Por começar |
+| 3    | Fatia vertical (unidade 1) | Aprovada    |
+| 4    | A1 completo                | Em curso    |
 | 5    | Áudio                      | Por começar |
 | 6    | A2 completo                | Por começar |
 | 7    | B1 completo                | Por começar |
 | 8    | B2 completo                | Por começar |
 | 9    | Polimento final            | Por começar |
+
+## Fase 3 — Fatia vertical (aprovada)
+
+**Feito**
+
+- Unidade 1 do A1, «Bună!»: 24 palavras, 4 lições, 3 notas, 3 diálogos, 71 exercícios, revisão e teste. Revista em duas passagens (`content-audit/a1-u01.md`).
+- Motor de lições: os dez tipos de exercício do A1, «quase certo» com o sinal que falta, repetição dos errados, retoma a meio e progresso guardado (ADR-011, 013 e 014).
+- App ligada à unidade e ao progresso verdadeiros. Os dados de exemplo só servem o ecrã `/design`.
+- Validador: palavras por ensinar, marcas, alternativas e marcação de texto.
+- APK Android compilado no CI e guardado como artefacto (ADR-012).
+- Unidade feita do princípio ao fim pelo `tester`, com os erros corrigidos.
+
+**Falta**
+
+- [ ] Chave de assinatura do APK, criada pelo dono do produto. Sem ela, cada APK novo obriga a desinstalar o anterior e perde-se o progresso.
+
+**Para as próximas fases**
+
+- O validador deve exigir que os ids comecem pelo da unidade (`a1-u01.`): a app conta com isso.
+- `course.json` não diz quantas unidades terá cada nível; o exame de nível ainda não está no motor; `inflection` não diz em que língua está cada rótulo.
+- Lições 1 e 2: muita fonética seguida e pares repetidos. Variar mais nas próximas unidades.
+- Por testar: telemóvel real com o teclado aberto, iPhone, leitor de ecrã, voz romena e microfone verdadeiros, APK instalado.
+
+**Como testar**
+
+1. No Início, começa a lição 1. Erra uma resposta de propósito: ela volta no fim da lição.
+2. Escreve uma palavra sem um sinal (_Buna_): deve dizer «Quase certo.» e que sinal falta.
+3. Fecha a meio e volta a abrir: a lição retoma no mesmo sítio.
+4. Acaba as 4 lições, a revisão e o teste. Vê depois Palavras, Gramática e Progresso.
+5. Ativa o modo de avião e faz uma lição.
 
 ## Fase 2 — Design (aprovada)
 

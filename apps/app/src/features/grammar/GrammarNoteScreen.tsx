@@ -1,93 +1,100 @@
 import { useLingui } from '@lingui/react';
-import type { Demo, GrammarNote } from '@ponte/core';
+import type { GrammarNote } from '@ponte/core';
 import { useId, type ReactNode } from 'react';
 import { BackBar } from '../../components/BackBar.tsx';
 import { Chip } from '../../components/Chip.tsx';
-import { useCourseLanguage } from '../../components/courseLanguage.ts';
 import { Icon } from '../../components/Icon.tsx';
+import { PhraseLine } from '../../components/PhraseLine.tsx';
 import { plainRichText, targetParts } from '../../components/plainRichText.ts';
 import { RichText } from '../../components/RichText.tsx';
 import { TargetText } from '../../components/TargetText.tsx';
 import { IconLink } from '../../components/TextLink.tsx';
 import { useScreenTitle } from '../shell/screenTitle.ts';
 
-export function GrammarNoteScreen({ entry }: { entry: Demo['grammar'][number] }) {
+export function GrammarNoteScreen({ note, unitNumber }: { note: GrammarNote; unitNumber: number }) {
   const { i18n } = useLingui();
-  const { source } = useCourseLanguage();
-  const { note, unitNumber } = entry;
   useScreenTitle(plainRichText(note.title));
-  const words = targetParts(note.title).join(', ');
 
   return (
     <>
       <BackBar back={<IconLink to="/grammar" icon="back" aria-label={i18n._('grammar.back')} />}>
         <Chip>{i18n._('unit.number', { number: unitNumber })}</Chip>
       </BackBar>
-      <article className="max-w-lesson px-gutter mx-auto flex w-full flex-col gap-8 pb-10 lg:pb-16">
-        <header className="flex flex-col gap-3">
-          {/* A palavra é a imagem do ecrã; o título a seguir já a diz. */}
-          {words && (
-            <div aria-hidden>
-              <TargetText as="p" size="word" text={words} />
-            </div>
-          )}
-          <h1 className="text-heading font-strong">
-            <RichText text={note.title} isStrong />
-          </h1>
-          <p className="text-title">
-            <RichText text={note.summary} />
-          </p>
-          {note.explanation.map((paragraph) => (
-            <p key={paragraph}>
-              <RichText text={paragraph} />
-            </p>
-          ))}
-        </header>
-        {note.tables.map((table) => (
-          <NoteTable key={table.caption} table={table} />
-        ))}
-        <Section title={i18n._('grammar.comparison')}>
-          <p>
-            <RichText text={note.comparison} />
-          </p>
-        </Section>
-        <Section title={i18n._('grammar.examples')}>
-          <ul className="flex flex-col gap-4">
-            {note.examples.map(({ target, source: meaning }) => (
-              <li key={target}>
-                <TargetText as="p" size="phrase" text={target} />
-                <p lang={source}>{meaning}</p>
-              </li>
-            ))}
-          </ul>
-        </Section>
-        <Section title={i18n._('grammar.mistakes')}>
-          <ul className="flex flex-col gap-6">
-            {note.commonMistakes.map(({ wrong, right, why }) => (
-              <li key={wrong} className="flex flex-col gap-1">
-                <p className="@container flex items-center gap-2">
-                  <span className="text-wrong">
-                    <Icon name="wrong" label={i18n._('grammar.wrong')} />
-                  </span>
-                  <span className="text-ink-soft">
-                    <TargetText size="index" text={wrong} />
-                  </span>
-                </p>
-                <p className="@container flex items-center gap-2">
-                  <span className="text-correct">
-                    <Icon name="correct" label={i18n._('grammar.right')} />
-                  </span>
-                  <TargetText size="index" text={right} />
-                </p>
-                <p className="mt-1">
-                  <RichText text={why} />
-                </p>
-              </li>
-            ))}
-          </ul>
-        </Section>
+      <article className="max-w-lesson px-gutter @container mx-auto w-full pb-10 lg:pb-16">
+        <GrammarNoteBody note={note} />
       </article>
     </>
+  );
+}
+
+/** A nota toda, igual na referência e dentro de uma lição. */
+export function GrammarNoteBody({ note }: { note: GrammarNote }) {
+  const { i18n } = useLingui();
+  const words = targetParts(note.title).join(', ');
+  return (
+    <div className="flex flex-col gap-8">
+      <header className="flex flex-col gap-3">
+        {/* A palavra é a imagem do ecrã; o título a seguir já a diz. */}
+        {words && (
+          <div aria-hidden>
+            <TargetText as="p" size="word" text={words} />
+          </div>
+        )}
+        <h1 className="text-heading font-strong">
+          <RichText text={note.title} isStrong />
+        </h1>
+        <p className="text-title">
+          <RichText text={note.summary} />
+        </p>
+        {note.explanation.map((paragraph) => (
+          <p key={paragraph}>
+            <RichText text={paragraph} />
+          </p>
+        ))}
+      </header>
+      {note.tables.map((table) => (
+        <NoteTable key={table.caption} table={table} />
+      ))}
+      <Section title={i18n._('grammar.comparison')}>
+        <p>
+          <RichText text={note.comparison} />
+        </p>
+      </Section>
+      <Section title={i18n._('grammar.examples')}>
+        <ul className="flex flex-col gap-4">
+          {note.examples.map(({ target, source: meaning }) => (
+            <li key={target}>
+              <PhraseLine phrase={{ target, source: meaning }} />
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section title={i18n._('grammar.mistakes')}>
+        <ul className="flex flex-col gap-6">
+          {note.commonMistakes.map(({ wrong, right, why }) => (
+            <li key={wrong} className="flex flex-col gap-1">
+              <p className="@container flex items-center gap-2">
+                <span className="text-wrong">
+                  <Icon name="wrong" label={i18n._('grammar.wrong')} />
+                </span>
+                <span className="text-ink-soft">
+                  <TargetText size="index" text={wrong} />
+                </span>
+              </p>
+              <p className="@container flex items-center gap-2">
+                <span className="text-correct">
+                  <Icon name="correct" label={i18n._('grammar.right')} />
+                </span>
+                <TargetText size="index" text={right} />
+              </p>
+              <p className="mt-1">
+                <RichText text={why} />
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </div>
   );
 }
 

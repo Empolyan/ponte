@@ -1,0 +1,84 @@
+import { useLingui } from '@lingui/react';
+import type { SupportedExercise } from '@ponte/core';
+import { createContext, use, useState, type ReactNode } from 'react';
+import { Button } from '../../../components/Button.tsx';
+import { useCourseLanguage } from '../../../components/courseLanguage.ts';
+import { languageName } from '../../../i18n/index.ts';
+import { useVoice } from '../../speech/speech.ts';
+import { ReportLink } from '../ReportLink.tsx';
+import { exerciseText } from '../reportText.ts';
+import { useStep } from '../step.ts';
+
+const GateContext = createContext<() => void>(() => undefined);
+
+interface SoundGateProps {
+  exercise: SupportedExercise;
+  instruction: string;
+  children: ReactNode;
+}
+
+/**
+ * À frente dos exercícios de ouvir. Sem voz na língua-alvo, ou se a pessoa agora não puder ouvir,
+ * explica e deixa saltar este exercício ou todos os que precisam de som.
+ */
+export function SoundGate({ exercise, instruction, children }: SoundGateProps) {
+  const { i18n } = useLingui();
+  const { target } = useCourseLanguage();
+  const { grade, skip, skipSound } = useStep();
+  const { status } = useVoice();
+  const [isQuiet, setIsQuiet] = useState(false);
+  const isMissing = status === 'missing';
+
+  if (grade || (!isMissing && !isQuiet)) {
+    return (
+      <GateContext
+        value={() => {
+          setIsQuiet(true);
+        }}
+      >
+        {children}
+      </GateContext>
+    );
+  }
+  const language = languageName(target.code, i18n.locale);
+  return (
+    <div className="px-gutter flex flex-1 flex-col gap-8 pt-6 pb-[max(var(--spacing-gutter),env(safe-area-inset-bottom))] sm:flex-none sm:pt-12">
+      <h1 className="font-strong">{instruction}</h1>
+      <div role="status" className="my-auto flex flex-col gap-3">
+        <p className="text-title font-strong">
+          {isMissing ? i18n._('sound.missing.title') : i18n._('sound.quiet.title')}
+        </p>
+        <p>{isMissing ? i18n._('sound.missing.body', { language }) : i18n._('sound.quiet.body')}</p>
+      </div>
+      <div className="flex flex-col items-center gap-2">
+        <Button autoFocus={isQuiet} onPress={skip}>
+          {i18n._('sound.skip')}
+        </Button>
+        <Button variant="quiet" onPress={skipSound}>
+          {i18n._('sound.skipAll')}
+        </Button>
+        {!isMissing && (
+          <Button
+            variant="quiet"
+            onPress={() => {
+              setIsQuiet(false);
+            }}
+          >
+            {i18n._('sound.back')}
+          </Button>
+        )}
+        <ReportLink id={exercise.id} text={exerciseText(exercise)} />
+      </div>
+    </div>
+  );
+}
+
+/** «Agora não posso ouvir», ao fundo de um exercício de ouvir. */
+export function CannotListen() {
+  const { i18n } = useLingui();
+  return (
+    <Button variant="quiet" onPress={use(GateContext)}>
+      {i18n._('sound.cannot')}
+    </Button>
+  );
+}

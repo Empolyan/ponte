@@ -88,7 +88,11 @@ Construções úteis ainda não ensinadas podem aparecer como **expressão fixa*
 
 Marcação permitida nas explicações, títulos de notas e tabelas: `**negrito**`, `*itálico*` e `[[texto em romeno]]`. No curso, o romeno vai sempre dentro de `[[ ]]`, para receber a pronúncia certa.
 
-Nas palavras em destaque, `[ ]` marca o que muda: `[o] cas[ă]`, `cas[e]`, `cas[a]`. Fica por marcar só o que é igual em todas as formas mostradas: `fra[te]`, `fra[ți]`, `fra[tele]`. Nos títulos das unidades marca-se só o artigo: `[O] familie`.
+Nas palavras em destaque, `[ ]` marca o que muda: `[o] cas[ă]`, `cas[e]`, `cas[a]`. Fica por marcar só o que é igual em todas as formas mostradas: `fra[te]`, `fra[ți]`, `fra[tele]`. Nos títulos das unidades marca-se só o artigo: `[O] familie`. Nas palavras, as marcas vão no campo `marks`, com as chaves `target` ou o nome da forma:
+
+```json
+"marks": { "target": "cas[ă]", "plural": "cas[e]", "definite": "cas[a]" }
+```
 
 ## 6. Exercícios
 
@@ -100,6 +104,12 @@ Nas palavras em destaque, `[ ]` marca o que muda: `[o] cas[ă]`, `cas[e]`, `cas[
 - As alternativas erradas devem ser erros plausíveis, não absurdos.
 - Não repitas a mesma frase em exercícios seguidos.
 - `explanation` diz porque é que a resposta é aquela, em uma ou duas frases.
+
+Todas as palavras romenas dos exercícios, exemplos e diálogos têm de já ter sido ensinadas. As exceções são nomes próprios e expressões fixas ainda por explicar: declara-as em `extraWords`, no `unit.json`. O validador recusa as outras, menos nestes casos:
+
+- respostas aceites além da primeira, porque só o aluno as escreve;
+- alternativas erradas parecidas com uma palavra já ensinada (`casăle`, `Ma`);
+- formas e sons que uma nota de gramática já mostrou (`[[ghe]]`), mas só dentro de explicações.
 
 ## 7. Tamanho
 

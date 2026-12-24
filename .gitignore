@@ -1,5 +1,10 @@
 node_modules/
 dist/
+dist-android/
+
+# APK e outros pacotes compilados
+*.apk
+*.aab
 coverage/
 playwright-report/
 test-results/

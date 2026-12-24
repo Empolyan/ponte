@@ -1,8 +1,12 @@
+import languageData from '@ponte/content/languages/ro.json';
+import { gradeWritten, languageConfigSchema } from '@ponte/core';
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { renderInCourse } from '../test/renderInCourse.tsx';
 import { Feedback } from './Feedback.tsx';
-import { MissingSigns } from './MissingSigns.tsx';
+import { MissingMarks } from './MissingMarks.tsx';
+
+const target = languageConfigSchema.parse(languageData);
 
 describe('Feedback', () => {
   it('a zona anunciada já existe, vazia, antes da resposta', () => {
@@ -29,13 +33,35 @@ describe('Feedback', () => {
     expect(screen.getByText('Frate')).toHaveAttribute('lang', 'ro');
   });
 
-  it('no quase certo, lê a palavra inteira e destaca só as letras com sinal', () => {
-    renderInCourse(
-      <Feedback result="almost">
-        <MissingSigns label="Faltam sinais:" word="și" />
-      </Feedback>,
-    );
+  it('no quase certo, diz que sinal falta e destaca só esse', () => {
+    const [issue] = gradeWritten('mulțumesc si', ['mulțumesc și'], { target }).words;
+    if (!issue) throw new Error('sem palavras');
+    renderInCourse(<MissingMarks issue={issue} side="target" />);
+    expect(screen.getByText('Falta a vírgula por baixo do «s».')).toBeVisible();
     expect(screen.getByText('și')).toBeInTheDocument();
     expect(screen.getByText('ș').parentElement).toHaveAttribute('data-base', 's');
+  });
+
+  it('não destaca os sinais que a pessoa pôs', () => {
+    const [issue] = gradeWritten('manâncă', ['mănâncă'], { target }).words;
+    if (!issue) throw new Error('sem palavras');
+    const { container } = renderInCourse(<MissingMarks issue={issue} side="target" />);
+    expect(screen.getByText('Falta o arco por cima do «a».')).toBeVisible();
+    expect(container.querySelectorAll('[data-base]')).toHaveLength(1);
+  });
+
+  it('explica acentos portugueses e o hífen romeno', () => {
+    const [accent] = gradeWritten('Ola', ['Olá'], { source: 'pt-PT' }).words;
+    const [hyphen] = gradeWritten('mi e foame', ['Mi-e foame'], { target }).words;
+    if (!accent || !hyphen) throw new Error('sem palavras');
+    renderInCourse(
+      <>
+        <MissingMarks issue={accent} side="source" />
+        <MissingMarks issue={hyphen} side="target" />
+      </>,
+    );
+    expect(screen.getByText('Falta o acento agudo no «a».')).toBeVisible();
+    expect(screen.getByText('Olá').parentElement).toHaveAttribute('lang', 'pt-PT');
+    expect(screen.getByText('Falta o hífen depois de «Mi».')).toBeVisible();
   });
 });

@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Exercise, Unit } from '@ponte/core';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { isVariant } from './text.ts';
 import { validateContent } from './validate.ts';
 
 const contentRoot = fileURLToPath(new URL('../../../packages/content', import.meta.url));
@@ -42,6 +43,8 @@ function makeUnit(): Unit {
   return {
     id: 'u-1',
     title: 'unidade',
+    titleTranslation: 'unidade',
+    extraWords: ['o'],
     description: 'descrição',
     objectives: [
       { id: 'o-1', skill: 'reading', text: 'consigo ler' },
@@ -93,6 +96,56 @@ function firstWord(unit: Unit) {
   if (!word) throw new Error('a unidade não tem vocabulário');
   return word;
 }
+
+function setExercise(unit: Unit, exercise: Exercise) {
+  unit.exercises = unit.exercises.map((other) => (other.id === exercise.id ? exercise : other));
+}
+const base = (id = 'ex-1') => ({
+  id,
+  trains: { vocab: ['v-1'], grammar: [] },
+  explanation: 'explicação',
+});
+const chooseForm = (wrong: string, explanation = 'explicação'): Exercise => ({
+  ...base(),
+  explanation,
+  type: 'chooseForm',
+  template: 'O {1}.',
+  translation: 'Uma casa.',
+  options: [
+    { id: 'a', text: 'casă', correct: true },
+    { id: 'b', text: wrong, correct: false },
+  ],
+});
+const wordBank = (bank: string[], answers: string[][], prompt = 'Uma casa.'): Exercise => ({
+  ...base(),
+  type: 'wordBank',
+  prompt,
+  bank,
+  answers,
+  sentence: 'O casă.',
+});
+function addStep(unit: Unit, step: Unit['review']['steps'][number]) {
+  unit.lessons[1]?.steps.push(step);
+}
+function addDialogue(unit: Unit, line: string) {
+  unit.dialogues = [
+    {
+      id: 'd-1',
+      title: 'diálogo',
+      speakers: [{ id: 's', name: 'Ana' }],
+      lines: [
+        { id: 'd-1-1', speaker: 's', target: 'Casă.', source: 'Casa.' },
+        { id: 'd-1-2', speaker: 's', target: line, source: 'Fala.' },
+      ],
+    },
+  ];
+  addStep(unit, { id: 'st-d-1', type: 'dialogue', dialogue: 'd-1' });
+}
+const firstNote = (unit: Unit) => {
+  const [note] = unit.grammar;
+  if (!note) throw new Error('a unidade não tem gramática');
+  return note;
+};
 
 function writeUnit(unit: Unit) {
   const { vocab, grammar, dialogues, exercises, lessons, ...main } = unit;
@@ -165,4 +218,201 @@ describe('validateContent', () => {
     writeUnit(unit);
     expect(messages().join('\n')).toMatch(expected);
   });
+});
+
+type Change = (unit: Unit) => void;
+const messagesAfter = (change: Change) => {
+  const unit = makeUnit();
+  change(unit);
+  writeUnit(unit);
+  return messages().join('\n');
+};
+
+/** Cada regra: o conteúdo errado dá o erro, o conteúdo certo passa sem nenhum. */
+describe.each<[string, RegExp, Change, Change]>([
+  [
+    'palavra por ensinar num exercício',
+    /ex-1: a palavra "pâine" ainda não foi ensinada/,
+    (u) => {
+      setExercise(u, { ...translation(1), answers: ['pâine'] } as Exercise);
+    },
+    (u) => {
+      setExercise(u, { ...translation(1), answers: ['O casă.'] } as Exercise);
+    },
+  ],
+  [
+    'palavra só ensinada depois do passo',
+    /st-t-1: a palavra "case" ainda não foi ensinada/,
+    (u) =>
+      u.lessons[0]?.steps.unshift({ id: 'st-t-1', type: 'tip', title: 'dica', body: '[[case]]' }),
+    (u) => {
+      addStep(u, { id: 'st-t-1', type: 'tip', title: 'dica', body: '[[case]] e [[-le]], [[ă]]' });
+    },
+  ],
+  [
+    'palavra por ensinar num exemplo (os exemplos podem usar a própria)',
+    /v-1: a palavra "mare" ainda não foi ensinada/,
+    (u) => (firstWord(u).examples = [{ target: 'Casă mare.', source: 'Casa grande.' }]),
+    (u) => {
+      firstWord(u).target = 'casă mare';
+      firstWord(u).examples = [{ target: 'Casă mare.', source: 'Casa grande.' }];
+    },
+  ],
+  [
+    'palavra por ensinar num diálogo',
+    /d-1-2: a palavra "ana" ainda não foi ensinada/,
+    (u) => {
+      addDialogue(u, 'Ana, o casă.');
+    },
+    (u) => {
+      addDialogue(u, 'Ana, o casă.');
+      u.extraWords.push('Ana');
+    },
+  ],
+  [
+    'resposta mostrada com palavra por ensinar (as outras aceites são livres)',
+    /a palavra "locuință" ainda não foi ensinada/,
+    (u) => {
+      setExercise(u, { ...translation(1), answers: ['locuință', 'casă'] } as Exercise);
+    },
+    (u) => {
+      setExercise(u, { ...translation(1), answers: ['casă', 'locuință'] } as Exercise);
+    },
+  ],
+  [
+    'alternativa errada que não é forma de uma palavra ensinada',
+    /a palavra "pâine" ainda não foi ensinada/,
+    (u) => {
+      setExercise(u, chooseForm('pâine'));
+    },
+    (u) => {
+      setExercise(u, chooseForm('casăle', 'Não se diz [[casăle]].'));
+    },
+  ],
+  [
+    'forma por ensinar fora da nota de gramática que a mostra',
+    /g-1: a palavra "masă" ainda não foi ensinada/,
+    (u) => (firstNote(u).examples = [{ target: 'O masă.', source: 'Uma mesa.' }]),
+    (u) => {
+      firstNote(u).explanation = ['Também [[o masă]].'];
+      firstNote(u).examples = [{ target: 'O masă.', source: 'Uma mesa.' }];
+    },
+  ],
+  [
+    'palavra mostrada numa nota serve para explicar, mas não para exercícios',
+    /ex-1: a palavra "masă" ainda não foi ensinada/,
+    (u) => {
+      firstNote(u).explanation = ['Também [[masă]].'];
+      setExercise(u, { ...translation(1), answers: ['masă'] } as Exercise);
+    },
+    (u) => {
+      firstNote(u).explanation = ['Também [[masă]].'];
+      setExercise(u, chooseForm('casăle', 'Como em [[masă]].'));
+    },
+  ],
+  [
+    'extraWords que não serve para nada',
+    /extraWords: "casă" não é preciso/,
+    (u) => u.extraWords.push('casă'),
+    (u) => {
+      u.extraWords.push('Ana');
+      addDialogue(u, 'Ana!');
+    },
+  ],
+  [
+    'marks com uma chave que não existe',
+    /v-1: marks\.participle não corresponde a nada/,
+    (u) => (firstWord(u).marks = { participle: 'cas[ă]' }),
+    (u) => (firstWord(u).marks = { target: 'cas[ă]', plural: 'cas[e]' }),
+  ],
+  [
+    'marks que mudam o texto',
+    /v-1: marks\.plural é "cas\[a\]", mas sem as marcas tem de dar "case"/,
+    (u) => (firstWord(u).marks = { plural: 'cas[a]' }),
+    (u) => (firstWord(u).marks = { definite: 'cas[a]' }),
+  ],
+  [
+    'opção errada igual à certa',
+    /ex-1: a opção errada "Casă!" \(b\) é igual a uma certa/,
+    (u) => {
+      setExercise(u, chooseForm('Casă!'));
+    },
+    (u) => {
+      setExercise(u, chooseForm('casa'));
+    },
+  ],
+  [
+    'erro comum igual à forma certa',
+    /g-1: em commonMistakes, "O casă!" e "o casă" são iguais/,
+    (u) => (firstNote(u).commonMistakes = [{ wrong: 'O casă!', right: 'o casă', why: 'x' }]),
+    (u) => (firstNote(u).commonMistakes = [{ wrong: 'un casă', right: 'o casă', why: 'x' }]),
+  ],
+  [
+    'banco de palavras que forma uma resposta por listar',
+    /ex-1: as peças também formam "Casă o casă\."/,
+    (u) => {
+      firstWord(u).examples = [{ target: 'Casă o casă.', source: 'Uma casa.' }];
+      setExercise(u, wordBank(['o', 'casă', 'Casă'], [['o', 'casă']]));
+    },
+    (u) => {
+      firstWord(u).examples = [{ target: 'O casă.', source: 'Uma casa.' }];
+      setExercise(u, wordBank(['o', 'casă', 'case'], [['o', 'casă']]));
+    },
+  ],
+  [
+    'frase do banco de palavras diferente da primeira resposta',
+    /ex-1: sentence é "O casă\.", mas tem de ter as palavras da primeira resposta: "casă o"/,
+    (u) => {
+      setExercise(
+        u,
+        wordBank(
+          ['o', 'casă'],
+          [
+            ['casă', 'o'],
+            ['o', 'casă'],
+          ],
+        ),
+      );
+    },
+    (u) => {
+      setExercise(
+        u,
+        wordBank(
+          ['o', 'casă'],
+          [
+            ['o', 'casă'],
+            ['casă', 'o'],
+          ],
+        ),
+      );
+    },
+  ],
+  [
+    'marcação mal fechada',
+    /st-t-1: marcação mal fechada/,
+    (u) => {
+      addStep(u, { id: 'st-t-1', type: 'tip', title: 'dica', body: 'Uma [[casă] e **isto' });
+    },
+    (u) => {
+      addStep(u, { id: 'st-t-1', type: 'tip', title: 'd', body: '**Uma** *casa*: [[casă]]' });
+    },
+  ],
+  [
+    'marcação dentro de outra',
+    /g-1: marcação mal fechada ou dentro de outra/,
+    (u) => (firstNote(u).summary = '**Diz [[casă]]**'),
+    (u) => (firstNote(u).summary = 'Diz [[cas[ă]!]]'),
+  ],
+])('regra: %s', (_name, expected, wrong, right) => {
+  it('falha com conteúdo errado', () => {
+    expect(messagesAfter(wrong)).toMatch(expected);
+  });
+  it('passa com conteúdo certo', () => {
+    expect(messagesAfter(right)).toBe('');
+  });
+});
+
+it('uma palavra curta que só difere nos sinais conta como variante', () => {
+  expect(isVariant('ma', 'mă')).toBe(true);
+  expect(isVariant('pa', 'mă')).toBe(false);
 });

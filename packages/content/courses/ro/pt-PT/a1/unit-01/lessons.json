@@ -1,0 +1,374 @@
+[
+  {
+    "id": "a1-u01.l1",
+    "title": "As primeiras palavras",
+    "goal": "Dizer olá, o teu nome e «prazer», e responder com sim, não e obrigado.",
+    "minutes": 9,
+    "steps": [
+      {
+        "id": "a1-u01.l1.s01",
+        "type": "vocab",
+        "items": ["a1-u01.v.buna", "a1-u01.v.ma-numesc"]
+      },
+      {
+        "id": "a1-u01.l1.s02",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.001"
+      },
+      {
+        "id": "a1-u01.l1.s03",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.002"
+      },
+      {
+        "id": "a1-u01.l1.s04",
+        "type": "vocab",
+        "items": ["a1-u01.v.imi-pare-bine", "a1-u01.v.multumesc", "a1-u01.v.pa"]
+      },
+      {
+        "id": "a1-u01.l1.s05",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.003"
+      },
+      {
+        "id": "a1-u01.l1.s06",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.004"
+      },
+      {
+        "id": "a1-u01.l1.s07",
+        "type": "grammar",
+        "note": "a1-u01.g.letras"
+      },
+      {
+        "id": "a1-u01.l1.s08",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.005"
+      },
+      {
+        "id": "a1-u01.l1.s09",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.006"
+      },
+      {
+        "id": "a1-u01.l1.s17",
+        "type": "tip",
+        "title": "Um «e» e um «h» que se ouvem",
+        "body": "O [[e]] do fim soa «ê», mesmo sem força: em [[îmi pare bine]], lê «PA-rê» e «BI-nê». Nunca é o nosso «e» de «de», porque esse é o som de [[â]] e [[î]]. O [[h]] também se diz: é um sopro, como no inglês «house». [[Mihai]] soa «mi-HAI»."
+      },
+      {
+        "id": "a1-u01.l1.s16",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.067"
+      },
+      {
+        "id": "a1-u01.l1.s10",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.007"
+      },
+      {
+        "id": "a1-u01.l1.s11",
+        "type": "vocab",
+        "items": ["a1-u01.v.da", "a1-u01.v.nu"]
+      },
+      {
+        "id": "a1-u01.l1.s12",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.008"
+      },
+      {
+        "id": "a1-u01.l1.s13",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.009"
+      },
+      {
+        "id": "a1-u01.l1.s14",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.010"
+      },
+      {
+        "id": "a1-u01.l1.s15",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.011"
+      }
+    ]
+  },
+  {
+    "id": "a1-u01.l2",
+    "title": "A qualquer hora do dia",
+    "goal": "Cumprimentar e despedir-te de manhã, à tarde e à noite.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u01.l2.s01",
+        "type": "vocab",
+        "items": ["a1-u01.v.buna-dimineata", "a1-u01.v.buna-ziua", "a1-u01.v.buna-seara"]
+      },
+      {
+        "id": "a1-u01.l2.s02",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.012"
+      },
+      {
+        "id": "a1-u01.l2.s03",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.013"
+      },
+      {
+        "id": "a1-u01.l2.s04",
+        "type": "vocab",
+        "items": ["a1-u01.v.noapte-buna", "a1-u01.v.la-revedere", "a1-u01.v.cu-placere"]
+      },
+      {
+        "id": "a1-u01.l2.s05",
+        "type": "tip",
+        "title": "Duas vogais, uma sílaba",
+        "body": "Em [[seara]] e [[dimineața]], [[ea]] diz-se de uma só vez: um «e» muito breve que escorrega para o «a». [[Seara]] tem duas sílabas, enquanto a nossa «seara» tem três. Com [[oa]] é igual: em [[noapte]], ouve-se um «o» muito breve, logo seguido de «a»."
+      },
+      {
+        "id": "a1-u01.l2.s06",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.014"
+      },
+      {
+        "id": "a1-u01.l2.s07",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.015"
+      },
+      {
+        "id": "a1-u01.l2.s08",
+        "type": "grammar",
+        "note": "a1-u01.g.ce-ci"
+      },
+      {
+        "id": "a1-u01.l2.s17",
+        "type": "tip",
+        "title": "Quando vem outra vogal a seguir",
+        "body": "Em [[ce]], [[ge]], [[che]] e [[ghe]], o [[e]] ouve-se bem. Mas, se vier logo outra vogal, muitas vezes as duas dizem-se de uma só vez e o [[e]] mal se nota. [[Georgiana]] começa por «djor» e [[Gheorghe]] soa quase «GUIOR-guê». Em [[Mă cheamă Rita]], [[cheamă]] soa quase «QUIÁ-ma»."
+      },
+      {
+        "id": "a1-u01.l2.s09",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.016"
+      },
+      {
+        "id": "a1-u01.l2.s10",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.017"
+      },
+      {
+        "id": "a1-u01.l2.s11",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.018"
+      },
+      {
+        "id": "a1-u01.l2.s12",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.019"
+      },
+      {
+        "id": "a1-u01.l2.s13",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.020"
+      },
+      {
+        "id": "a1-u01.l2.s14",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.021"
+      },
+      {
+        "id": "a1-u01.l2.s15",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.022"
+      },
+      {
+        "id": "a1-u01.l2.s16",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.023"
+      }
+    ]
+  },
+  {
+    "id": "a1-u01.l3",
+    "title": "E tu, como te chamas?",
+    "goal": "Perguntar o nome a um colega e a uma pessoa que não conheces.",
+    "minutes": 9,
+    "steps": [
+      {
+        "id": "a1-u01.l3.s01",
+        "type": "vocab",
+        "items": ["a1-u01.v.eu", "a1-u01.v.tu", "a1-u01.v.cum-te-numesti"]
+      },
+      {
+        "id": "a1-u01.l3.s02",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.024"
+      },
+      {
+        "id": "a1-u01.l3.s03",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.025"
+      },
+      {
+        "id": "a1-u01.l3.s04",
+        "type": "tip",
+        "title": "Um i que quase não se ouve",
+        "body": "No fim de [[numești]], o [[i]] não faz sílaba: é só um sopro depois da consoante. Lê quase «nu-MÊCHT» e acaba com um «i» muito leve. Acontece em muitas palavras que acabam em consoante mais [[i]]."
+      },
+      {
+        "id": "a1-u01.l3.s05",
+        "type": "dialogue",
+        "dialogue": "a1-u01.d.curso"
+      },
+      {
+        "id": "a1-u01.l3.s06",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.026"
+      },
+      {
+        "id": "a1-u01.l3.s17",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.069"
+      },
+      {
+        "id": "a1-u01.l3.s07",
+        "type": "vocab",
+        "items": ["a1-u01.v.cum-va-numiti", "a1-u01.v.te-rog", "a1-u01.v.va-rog"]
+      },
+      {
+        "id": "a1-u01.l3.s08",
+        "type": "tip",
+        "title": "Por tu ou com cortesia?",
+        "body": "[[Te]] é para quem tratas por «tu». [[Vă]] é para «o senhor» e «a senhora», e também para várias pessoas. Escolhe um e mantém-no: [[Cum te numești?]] combina com [[te rog]], e [[Cum vă numiți?]] combina com [[vă rog]]. Em [[rog]], o [[r]] faz-se com a ponta da língua, como em «caro», e não na garganta."
+      },
+      {
+        "id": "a1-u01.l3.s09",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.027"
+      },
+      {
+        "id": "a1-u01.l3.s10",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.028"
+      },
+      {
+        "id": "a1-u01.l3.s11",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.029"
+      },
+      {
+        "id": "a1-u01.l3.s12",
+        "type": "dialogue",
+        "dialogue": "a1-u01.d.hotel"
+      },
+      {
+        "id": "a1-u01.l3.s13",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.030"
+      },
+      {
+        "id": "a1-u01.l3.s14",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.031"
+      },
+      {
+        "id": "a1-u01.l3.s15",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.032"
+      },
+      {
+        "id": "a1-u01.l3.s16",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.033"
+      }
+    ]
+  },
+  {
+    "id": "a1-u01.l4",
+    "title": "Como estás?",
+    "goal": "Perguntar como alguém está, responder e pedir desculpa.",
+    "minutes": 8,
+    "steps": [
+      {
+        "id": "a1-u01.l4.s01",
+        "type": "vocab",
+        "items": ["a1-u01.v.bine", "a1-u01.v.ce-mai-faci"]
+      },
+      {
+        "id": "a1-u01.l4.s02",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.034"
+      },
+      {
+        "id": "a1-u01.l4.s03",
+        "type": "vocab",
+        "items": ["a1-u01.v.a-fi"]
+      },
+      {
+        "id": "a1-u01.l4.s04",
+        "type": "grammar",
+        "note": "a1-u01.g.a-fi"
+      },
+      {
+        "id": "a1-u01.l4.s05",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.035"
+      },
+      {
+        "id": "a1-u01.l4.s06",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.036"
+      },
+      {
+        "id": "a1-u01.l4.s07",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.037"
+      },
+      {
+        "id": "a1-u01.l4.s08",
+        "type": "vocab",
+        "items": ["a1-u01.v.scuze", "a1-u01.v.imi-pare-rau"]
+      },
+      {
+        "id": "a1-u01.l4.s09",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.038"
+      },
+      {
+        "id": "a1-u01.l4.s10",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.039"
+      },
+      {
+        "id": "a1-u01.l4.s11",
+        "type": "dialogue",
+        "dialogue": "a1-u01.d.amigos"
+      },
+      {
+        "id": "a1-u01.l4.s12",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.040"
+      },
+      {
+        "id": "a1-u01.l4.s13",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.041"
+      },
+      {
+        "id": "a1-u01.l4.s14",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.042"
+      },
+      {
+        "id": "a1-u01.l4.s15",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.043"
+      },
+      {
+        "id": "a1-u01.l4.s16",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.044"
+      }
+    ]
+  }
+]

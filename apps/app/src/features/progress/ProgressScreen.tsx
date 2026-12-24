@@ -1,44 +1,67 @@
 import { useLingui } from '@lingui/react';
+import { minutesByDay } from '@ponte/core';
 import type { ReactNode } from 'react';
 import { Page } from '../../components/Page.tsx';
-import { useDemo } from '../demo/content.ts';
+import { EmptyState } from '../../components/EmptyState.tsx';
+import { useOpenUnits, useProgress, useToday } from './progress.ts';
 import { usePreferences } from '../preferences/preferences.ts';
 import { ScreenHeader } from '../shell/ScreenHeader.tsx';
 
 export function ProgressScreen() {
   const { i18n } = useLingui();
-  const { demo } = useDemo();
-  const { progress } = demo;
+  const progress = useProgress();
+  const today = useToday();
+  const open = useOpenUnits();
   const goal = usePreferences().preferences.dailyGoalMinutes;
-  const total = progress.minutesByDay.reduce((sum, minutes) => sum + minutes, 0);
+  const week = minutesByDay(progress, today, 7);
+  const total = week.reduce((sum, minutes) => sum + minutes, 0);
+  const studied = Object.values(progress.seconds).reduce((sum, seconds) => sum + seconds, 0);
+  const totalMinutes = studied > 0 ? Math.max(1, Math.round(studied / 60)) : 0;
+  const words = open.flatMap(({ unit }) => unit.vocab).filter(({ id }) => progress.answers[id]);
+  // A mesma conta dos resumos: por exercício, à primeira.
+  const { total: answered, right } = progress.exercises;
+  // A revisão e o teste não são lições.
+  const lessonsDone = open
+    .flatMap(({ unit }) => unit.lessons)
+    .filter(({ id }) => (progress.lessons[id]?.doneAt ?? null) !== null);
+  const format = new Intl.NumberFormat(i18n.locale);
+
+  if (Object.keys(progress.lessons).length === 0) {
+    return (
+      <Page>
+        <ScreenHeader title={i18n._('nav.progress')} />
+        <EmptyState text={i18n._('progress.empty')} />
+      </Page>
+    );
+  }
   return (
     <Page>
-      <ScreenHeader title={i18n._('nav.progress')} isDemo />
+      <ScreenHeader title={i18n._('nav.progress')} />
       <section className="flex flex-col gap-2">
         <h2 className="text-title font-strong">{i18n._('progress.week')}</h2>
         <p>
           {i18n._('progress.weekSummary', {
             total,
             goal,
-            days: progress.minutesByDay.filter((minutes) => minutes >= goal).length,
+            days: week.filter((minutes) => minutes >= goal).length,
           })}
         </p>
-        <WeekChart minutesByDay={progress.minutesByDay} goal={goal} />
+        <WeekChart minutesByDay={week} goal={goal} />
       </section>
       <dl className="border-ink mt-2 border-t-2">
         <Stat label={i18n._('progress.totalTime')}>
           {i18n._('progress.duration', {
-            hours: Math.floor(progress.totalMinutes / 60),
-            minutes: progress.totalMinutes % 60,
+            hours: Math.floor(totalMinutes / 60),
+            minutes: totalMinutes % 60,
           })}
         </Stat>
-        <Stat label={i18n._('progress.words')}>
-          {new Intl.NumberFormat(i18n.locale).format(progress.wordsLearned)}
-        </Stat>
-        <Stat label={i18n._('progress.accuracy')}>
-          {new Intl.NumberFormat(i18n.locale, { style: 'percent' }).format(progress.accuracy)}
-        </Stat>
-        <Stat label={i18n._('progress.level')}>{demo.level}</Stat>
+        <Stat label={i18n._('progress.lessons')}>{format.format(lessonsDone.length)}</Stat>
+        <Stat label={i18n._('progress.words')}>{format.format(words.length)}</Stat>
+        {answered > 0 && (
+          <Stat label={i18n._('progress.accuracy')}>
+            {new Intl.NumberFormat(i18n.locale, { style: 'percent' }).format(right / answered)}
+          </Stat>
+        )}
       </dl>
     </Page>
   );

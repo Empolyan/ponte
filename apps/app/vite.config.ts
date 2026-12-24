@@ -19,8 +19,13 @@ const spaFallback = (): Plugin => ({
   },
 });
 
+/** `vite build --mode android`: a app vai dentro do APK, servida na raiz e sem service worker. */
 export default defineConfig(({ mode }) => ({
-  base: loadEnv(mode, join(import.meta.dirname, '../..')).VITE_BASE_PATH ?? '/ponte/',
+  base:
+    mode === 'android'
+      ? '/'
+      : (loadEnv(mode, join(import.meta.dirname, '../..')).VITE_BASE_PATH ?? '/ponte/'),
+  build: { outDir: mode === 'android' ? 'dist-android' : 'dist' },
   envDir: '../..',
   define: { __APP_VERSION__: JSON.stringify(packageJson.version) },
   plugins: [
@@ -29,6 +34,8 @@ export default defineConfig(({ mode }) => ({
     lingui({ cwd: import.meta.dirname }),
     tailwindcss(),
     VitePWA({
+      // No APK quem atualiza a app é um APK novo: sem service worker nem aviso de versão nova.
+      disable: mode === 'android',
       // "prompt": nunca recarrega a app a meio de uma lição.
       registerType: 'prompt',
       manifest: {

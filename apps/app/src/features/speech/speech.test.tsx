@@ -1,38 +1,18 @@
 import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it } from 'vitest';
+import { installSpeech, removeSpeech, voice, type FakeSynth } from '../../test/fakeSpeech.ts';
 import { renderApp } from '../../test/renderApp.tsx';
 
-const voice = (lang: string, localService = true) =>
-  ({ lang, localService, voiceURI: `${lang}-${String(localService)}` }) as SpeechSynthesisVoice;
-
-class FakeSynth extends EventTarget {
-  voices: SpeechSynthesisVoice[] = [];
-  spoken: SpeechSynthesisUtterance[] = [];
-  getVoices = () => this.voices;
-  cancel = vi.fn();
-  speak = (utterance: SpeechSynthesisUtterance) => this.spoken.push(utterance);
-}
 let synth: FakeSynth;
-
 beforeEach(() => {
-  synth = new FakeSynth();
-  vi.stubGlobal('speechSynthesis', synth);
-  vi.stubGlobal(
-    'SpeechSynthesisUtterance',
-    class {
-      constructor(readonly text: string) {}
-    },
-  );
+  synth = installSpeech();
 });
-afterEach(() => {
-  vi.unstubAllGlobals();
-  vi.stubGlobal('scrollTo', () => undefined);
-});
+afterEach(removeSpeech);
 
 async function openWord() {
-  await renderApp('/words/demo.v.casa');
-  return screen.findByRole('button', { name: 'Ouvir' });
+  await renderApp('/words/a1-u01.v.buna');
+  return screen.findByRole('button', { name: 'Ouvir', description: '' });
 }
 
 it('espera pela voz romena e lê a palavra com ela', async () => {
@@ -48,8 +28,8 @@ it('espera pela voz romena e lê a palavra com ela', async () => {
   await userEvent.click(listen);
   await userEvent.click(screen.getByRole('button', { name: 'Ouvir devagar' }));
   expect(synth.spoken).toMatchObject([
-    { text: 'casă', lang: 'ro_RO', rate: 1 },
-    { text: 'casă', lang: 'ro_RO', rate: 0.6 },
+    { text: 'bună', lang: 'ro_RO', rate: 1 },
+    { text: 'bună', lang: 'ro_RO', rate: 0.6 },
   ]);
 });
 

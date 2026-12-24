@@ -1,20 +1,44 @@
 import { useLingui } from '@lingui/react';
-import type { Demo, PartOfSpeech, VocabItem } from '@ponte/core';
+import type { PartOfSpeech, Progress, VocabItem } from '@ponte/core';
 
-export type Word = Demo['vocab'][number];
+/** «Aprendida» chega com a repetição espaçada, que é quem o pode dizer (Fase 4). */
+export const WORD_STATES = ['new', 'learning'] as const;
+export type WordState = (typeof WORD_STATES)[number];
+
+/** Nova: já apareceu mas ainda não se treinou. */
+export const wordState = ({ answers }: Progress, id: string): WordState =>
+  answers[id] ? 'learning' : 'new';
+
+export interface Word {
+  item: VocabItem;
+  unitNumber: number;
+  state: WordState;
+}
 
 /** Nomes de estados, formas e classes, na língua da interface. */
 export function useWordLabels() {
   const { i18n } = useLingui();
-  const states: Record<Word['state'], string> = {
+  const states: Record<WordState, string> = {
     new: i18n._('word.new'),
     learning: i18n._('word.learning'),
-    known: i18n._('word.known'),
   };
-  const forms: Record<Word['forms'][number]['form'], string> = {
+  // As formas e os géneros são declarados por cada língua: sem nome aqui, simplesmente não aparecem.
+  const forms: Partial<Record<string, string>> = {
     singular: i18n._('form.singular'),
     plural: i18n._('form.plural'),
     definite: i18n._('form.definite'),
+    'definite-plural': i18n._('form.definitePlural'),
+    'genitive-dative': i18n._('form.genitiveDative'),
+    feminine: i18n._('form.feminine'),
+    'masculine-plural': i18n._('form.masculinePlural'),
+    'feminine-plural': i18n._('form.femininePlural'),
+    'present-1sg': i18n._('form.present1sg'),
+    'present-2sg': i18n._('form.present2sg'),
+    'present-3sg': i18n._('form.present3sg'),
+    'present-1pl': i18n._('form.present1pl'),
+    'present-2pl': i18n._('form.present2pl'),
+    'present-3pl': i18n._('form.present3pl'),
+    participle: i18n._('form.participle'),
   };
   const partsOfSpeech: Record<PartOfSpeech, string> = {
     noun: i18n._('pos.noun'),
@@ -29,7 +53,6 @@ export function useWordLabels() {
     interjection: i18n._('pos.interjection'),
     expression: i18n._('pos.expression'),
   };
-  // Os géneros são declarados por cada língua: um sem nome aqui simplesmente não aparece.
   const genders: Partial<Record<string, string>> = {
     masculine: i18n._('gender.masculine'),
     feminine: i18n._('gender.feminine'),
@@ -37,5 +60,11 @@ export function useWordLabels() {
   };
   const grammar = ({ partOfSpeech, gender }: VocabItem) =>
     [partsOfSpeech[partOfSpeech], gender && genders[gender]].filter(Boolean).join(' ');
-  return { states, forms, grammar };
+  const notes: Record<VocabItem['notes'][number]['kind'], string> = {
+    falseFriend: i18n._('note.falseFriend'),
+    register: i18n._('note.register'),
+    usage: i18n._('note.usage'),
+    pronunciation: i18n._('note.pronunciation'),
+  };
+  return { states, forms, grammar, notes };
 }

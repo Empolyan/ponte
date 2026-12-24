@@ -1,0 +1,280 @@
+import { describe, expect, it } from 'vitest';
+import { exerciseSchema } from '../schemas/exercise.ts';
+import { base, languages } from '../testing/fixtures.ts';
+import {
+  fillTemplate,
+  gradeExercise,
+  isSupportedExercise,
+  joinPieces,
+  recapExercise,
+  type ExerciseResponse,
+  type SupportedExercise,
+} from './gradeExercise.ts';
+
+const make = (data: Record<string, unknown>): SupportedExercise => {
+  const exercise = exerciseSchema.parse({ ...base, id: 'e', ...data });
+  if (!isSupportedExercise(exercise)) throw new Error('tipo não suportado');
+  return exercise;
+};
+const grade = (exercise: SupportedExercise, response: ExerciseResponse) =>
+  gradeExercise(exercise, response, languages);
+const results = (exercise: SupportedExercise, response: ExerciseResponse) => {
+  const { result, fields } = grade(exercise, response);
+  return [result, ...fields.map((field) => field.result)];
+};
+
+const options = [
+  { id: 'a', text: 'un', correct: true },
+  { id: 'b', text: 'o', correct: false },
+  { id: 'c', text: 'unul', correct: true },
+];
+
+describe('escolher', () => {
+  const chooseForm = make({
+    type: 'chooseForm',
+    template: '{1} frate',
+    translation: 'um irmão',
+    options,
+  });
+
+  it('aceita qualquer opção certa', () => {
+    expect(grade(chooseForm, { type: 'chooseForm', option: 'c' })).toEqual({
+      result: 'correct',
+      fields: [{ result: 'correct', given: 'unul', answer: 'unul', side: 'target', words: [] }],
+    });
+  });
+
+  it('erra com uma opção errada ou desconhecida', () => {
+    expect(grade(chooseForm, { type: 'chooseForm', option: 'b' }).fields[0]).toMatchObject({
+      result: 'wrong',
+      given: 'o',
+      answer: 'un',
+    });
+    expect(results(chooseForm, { type: 'chooseForm', option: 'z' })).toEqual(['wrong', 'wrong']);
+  });
+
+  it('escolha múltipla diz a língua das opções', () => {
+    const exercise = make({
+      type: 'multipleChoice',
+      prompt: 'Bună!',
+      promptSide: 'target',
+      optionsSide: 'source',
+      options: [
+        { id: 'a', text: 'Olá!', correct: true },
+        { id: 'b', text: 'Adeus!', correct: false },
+      ],
+    });
+    expect(grade(exercise, { type: 'multipleChoice', option: 'a' }).fields[0]?.side).toBe('source');
+    expect(recapExercise(exercise)).toEqual([
+      { text: 'Bună!', side: 'target' },
+      { text: 'Olá!', side: 'source' },
+    ]);
+  });
+});
+
+describe('tradução', () => {
+  it('para a língua-alvo usa as regras dessa língua', () => {
+    const exercise = make({
+      type: 'translation',
+      direction: 'sourceToTarget',
+      prompt: 'Uma irmã.',
+      answers: ['O soră.'],
+    });
+    const { result, fields } = grade(exercise, { type: 'translation', text: 'o sora' });
+    expect(result).toBe('almost');
+    expect(fields[0]).toMatchObject({ side: 'target', words: [{ word: 'soră' }] });
+    expect(recapExercise(exercise)[0]).toEqual({ text: 'O soră.', side: 'target' });
+  });
+
+  it('para a língua de origem aceita hífen trocado por espaço', () => {
+    const exercise = make({
+      type: 'translation',
+      direction: 'targetToSource',
+      prompt: 'Mă numesc Ana.',
+      answers: ['Chamo-me Ana.'],
+    });
+    expect(results(exercise, { type: 'translation', text: 'chamo me ana' })[0]).toBe('correct');
+    expect(grade(exercise, { type: 'translation', text: '' }).fields[0]?.side).toBe('source');
+  });
+});
+
+describe('banco de palavras', () => {
+  const exercise = make({
+    type: 'wordBank',
+    prompt: 'A mãe está em casa?',
+    bank: ['Mama', 'este', 'acasă', 'acasa', '?', 'este acasă'],
+    answers: [
+      ['Mama', 'este', 'acasă', '?'],
+      ['este', 'acasă', 'Mama', '?'],
+    ],
+    sentence: 'Mama este acasă?',
+  });
+  const order = (...pieces: string[]) => grade(exercise, { type: 'wordBank', pieces });
+
+  it('aceita qualquer ordem listada, com ou sem pontuação', () => {
+    expect(order('Mama', 'este', 'acasă', '?').result).toBe('correct');
+    expect(order('este', 'acasă', 'Mama').result).toBe('correct');
+    expect(order('Mama', 'este acasă').result).toBe('correct');
+  });
+
+  it('uma peça parecida é uma escolha errada, não um sinal em falta', () => {
+    expect(order('Mama', 'este', 'acasa', '?')).toEqual({
+      result: 'wrong',
+      fields: [
+        {
+          result: 'wrong',
+          given: 'Mama este acasa?',
+          answer: 'Mama este acasă?',
+          side: 'target',
+          words: [],
+        },
+      ],
+    });
+    expect(order().result).toBe('wrong');
+  });
+
+  it('junta as peças como uma frase', () => {
+    expect(joinPieces(['Dă', '-mi', 'pâinea', ',', 'te', 'rog', '!'])).toBe(
+      'Dă-mi pâinea, te rog!',
+    );
+  });
+});
+
+describe('vários campos', () => {
+  const blanks = make({
+    type: 'fillBlanks',
+    template: '{1} un frate și {2} soră.',
+    translation: 'Tenho um irmão e uma irmã.',
+    blanks: [{ answers: ['Am', 'Eu am'] }, { answers: ['o'] }],
+  });
+
+  it('lacunas: um resultado por campo e o pior como global', () => {
+    expect(results(blanks, { type: 'fillBlanks', texts: ['eu am', 'un'] })).toEqual([
+      'wrong',
+      'correct',
+      'wrong',
+    ]);
+    expect(results(blanks, { type: 'fillBlanks', texts: ['am'] })).toEqual([
+      'wrong',
+      'correct',
+      'wrong',
+    ]);
+    expect(recapExercise(blanks)[0]?.text).toBe('Am un frate și o soră.');
+  });
+
+  it('conjugação: «quase» se só faltarem sinais', () => {
+    const exercise = make({
+      type: 'inflection',
+      lemma: 'a cânta',
+      instruction: 'Presente',
+      cells: [
+        { label: 'eu', answers: ['cânt'] },
+        { label: 'el', answers: ['cântă'] },
+      ],
+    });
+    expect(results(exercise, { type: 'inflection', texts: ['cânt', 'canta'] })).toEqual([
+      'almost',
+      'correct',
+      'almost',
+    ]);
+  });
+
+  it('compreensão oral: um campo por pergunta', () => {
+    const question = (id: string) => ({ id, question: id, options });
+    const exercise = make({
+      type: 'listening',
+      transcript: [{ target: 'Un frate.', source: 'Um irmão.' }],
+      questions: [question('q1'), question('q2')],
+    });
+    expect(results(exercise, { type: 'listening', options: { q1: 'a' } })).toEqual([
+      'wrong',
+      'correct',
+      'wrong',
+    ]);
+    expect(results(exercise, { type: 'listening', options: { q1: 'a', q2: 'c' } })[0]).toBe(
+      'correct',
+    );
+  });
+
+  it('preenche a frase sem interpretar o texto', () => {
+    expect(fillTemplate('{1} și {2}', ['$1', '{1}'])).toBe('$1 și {1}');
+    expect(fillTemplate('{1} și {2}', ['a'])).toBe('a și {2}');
+  });
+});
+
+describe('associar pares', () => {
+  const pairs = [
+    { target: 'frate', source: 'irmão' },
+    { target: 'soră', source: 'irmã' },
+    { target: 'mamă', source: 'mãe' },
+  ];
+  const exercise = make({ type: 'matchPairs', pairs });
+
+  it('conta a primeira tentativa de cada palavra', () => {
+    expect(results(exercise, { type: 'matchPairs', matches: pairs })).toEqual([
+      'correct',
+      'correct',
+      'correct',
+      'correct',
+    ]);
+    const matches = [{ target: 'frate', source: 'irmã' }, ...pairs];
+    const { result, fields } = grade(exercise, { type: 'matchPairs', matches });
+    expect(result).toBe('wrong');
+    expect(fields.map((field) => field.result)).toEqual(['wrong', 'correct', 'correct']);
+    expect(fields[0]).toMatchObject({ given: 'irmã', answer: 'irmão', side: 'source' });
+  });
+
+  it('um par por ligar está errado', () => {
+    expect(results(exercise, { type: 'matchPairs', matches: pairs.slice(1) })[1]).toBe('wrong');
+  });
+});
+
+describe('ditado e fala', () => {
+  const phrase = { target: 'Mi-e foame.', source: 'Tenho fome.' };
+
+  it('ditado: aceita as outras grafias e exige o hífen', () => {
+    const exercise = make({ type: 'dictation', phrase, alternatives: ['Mie foame.'] });
+    expect(results(exercise, { type: 'dictation', text: 'mie foame' })[0]).toBe('correct');
+    const strict = make({ type: 'dictation', phrase, alternatives: [] });
+    expect(results(strict, { type: 'dictation', text: 'mi e foame' })[0]).toBe('almost');
+  });
+
+  it('fala: fica com a melhor das transcrições', () => {
+    const exercise = make({ type: 'speaking', phrase, alternatives: [] });
+    const say = (...transcripts: string[]) => grade(exercise, { type: 'speaking', transcripts });
+    expect(say('mie sete', 'mie foame')).toMatchObject({
+      result: 'correct',
+      fields: [{ given: 'mie foame' }],
+    });
+    expect(say('mie sete', 'nimic').fields[0]).toMatchObject({
+      result: 'wrong',
+      given: 'mie sete',
+    });
+    expect(say().result).toBe('wrong');
+  });
+});
+
+describe('tipos por suportar e respostas trocadas', () => {
+  it('leitura e escrita livre são do B1', () => {
+    const writing = exerciseSchema.parse({
+      ...base,
+      id: 'e',
+      type: 'freeWriting',
+      prompt: 'Escreve.',
+      minWords: 1,
+      maxWords: 9,
+      modelAnswer: { target: 'Bună!', source: 'Olá!' },
+      checklist: ['Um', 'Dois'],
+    });
+    expect(isSupportedExercise(writing)).toBe(false);
+  });
+
+  it('uma resposta de outro tipo é um erro de programação', () => {
+    const exercise = make({
+      type: 'dictation',
+      phrase: { target: 'Da.', source: 'Sim.' },
+      alternatives: [],
+    });
+    expect(() => grade(exercise, { type: 'speaking', transcripts: ['da'] })).toThrow(TypeError);
+  });
+});

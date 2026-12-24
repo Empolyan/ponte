@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ponte</string>
+    <string name="title_activity_main">Ponte</string>
+    <string name="package_name">io.github.empolyan.ponte</string>
+    <string name="custom_url_scheme">io.github.empolyan.ponte</string>
+</resources>

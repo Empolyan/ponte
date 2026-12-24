@@ -3,7 +3,7 @@ import { createContext, use } from 'react';
 
 export interface CourseLanguage {
   /** Configuração da língua que se aprende. */
-  target: Pick<LanguageConfig, 'code' | 'direction' | 'specialCharacters'>;
+  target: LanguageConfig;
   /** Código da língua das explicações. */
   source: string;
 }
