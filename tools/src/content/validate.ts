@@ -107,6 +107,7 @@ export function validateContent(root: string): Issue[] {
         const unit = parse(unitPath, unitSchema, data);
         if (!unit) continue;
         checkUniqueIds(unitPath, unitIds(unit), ids, report);
+        checkIdPrefix(unitPath, unit, `${level.toLowerCase()}-u${folder.slice(-2)}`, report);
         coverage.startUnit(`${unitPath}/unit.json`, unit);
         addTranslations(known, unit, language.code);
         checkUnit(unitPath, unit, language, introduced, coverage, report);
@@ -200,6 +201,16 @@ function checkUniqueIds(file: string, found: string[], ids: Map<string, string>,
     const previous = ids.get(id);
     if (previous !== undefined) report(file, `id repetido: ${id} (já usado em ${previous})`);
     ids.set(id, file);
+  }
+}
+
+/** A app descobre a unidade de um item pelo início do id. */
+function checkIdPrefix(file: string, unit: Unit, expected: string, report: Report) {
+  if (unit.id !== expected)
+    report(file, `o id da unidade é "${unit.id}", mas devia ser "${expected}"`);
+  for (const id of unitIds(unit).slice(1)) {
+    if (!id.startsWith(`${expected}.`))
+      report(file, `o id "${id}" tem de começar por "${expected}."`);
   }
 }
 

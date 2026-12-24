@@ -147,7 +147,16 @@ const firstNote = (unit: Unit) => {
   return note;
 };
 
-function writeUnit(unit: Unit) {
+/** Aqui os ids são curtos; no curso começam pelo da unidade. */
+const withPrefix = (unit: Unit) =>
+  JSON.parse(
+    JSON.stringify(unit)
+      .replace('"u-1"', '"a1-u01"')
+      .replace(/"((?:d|ex|g|l|o|st|t|v)-[^"]+)"/g, '"a1-u01.$1"'),
+  ) as Unit;
+
+function writeUnit(plain: Unit) {
+  const unit = withPrefix(plain);
   const { vocab, grammar, dialogues, exercises, lessons, ...main } = unit;
   write(`${unitPath}/unit.json`, main);
   for (const [name, data] of Object.entries({ vocab, grammar, dialogues, exercises, lessons })) {
@@ -167,7 +176,14 @@ beforeEach(() => {
     title: 'curso',
     description: 'descrição',
     levels: [
-      { level: 'A1', title: 'A1', description: 'nível', units: ['unit-01'], hasExam: false },
+      {
+        level: 'A1',
+        title: 'A1',
+        description: 'nível',
+        units: ['unit-01'],
+        plannedUnits: 1,
+        hasExam: false,
+      },
     ],
   });
 });
@@ -190,8 +206,18 @@ describe('validateContent', () => {
   });
 
   const cases: [string, (unit: Unit) => void, RegExp][] = [
+    [
+      'id da unidade',
+      (u) => (u.id = 'a1-u02'),
+      /o id da unidade é "a1-u02", mas devia ser "a1-u01"/,
+    ],
+    [
+      'ids sem o prefixo da unidade',
+      (u) => (u.test.id = 'teste'),
+      /o id "teste" tem de começar por "a1-u01\."/,
+    ],
     ['cedilhas', (u) => (u.title = 'Bucureşti'), /carácter proibido "ş" \(usa "ș"\)/],
-    ['ids repetidos', (u) => (u.test.id = 'l-1'), /id repetido: l-1/],
+    ['ids repetidos', (u) => (u.test.id = 'l-1'), /id repetido: a1-u01\.l-1/],
     ['textos vazios', (u) => (u.title = ' '), /title: texto vazio/],
     ['áudio em falta', (u) => (firstWord(u).audio = 'a1/x.opus'), /áudio em falta: a1\/x\.opus/],
     ['género em falta', (u) => delete firstWord(u).gender, /v-1: falta o género/],
@@ -199,12 +225,12 @@ describe('validateContent', () => {
     [
       'vocabulário usado antes de ser introduzido',
       (u) => u.lessons.reverse(),
-      /treina "v-1", que ainda não foi introduzido/,
+      /treina "a1-u01\.v-1", que ainda não foi introduzido/,
     ],
     [
       'exercícios que nunca aparecem',
       (u) => u.test.exercises.pop(),
-      /exercise "ex-20" nunca aparece/,
+      /exercise "a1-u01\.ex-20" nunca aparece/,
     ],
     [
       'contagens fora dos limites',

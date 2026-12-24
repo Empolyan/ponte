@@ -62,3 +62,11 @@
 ## ADR-014 — Separadores e microfone
 
 2026-12-24. **Decisão:** cada gravação lê, junta e escreve numa só transação, por isso dois separadores somam-se; na mesma lição, o mais atrasado segue o mais avançado. O reconhecimento de voz só começa com o acordo da pessoa, porque muitos browsers enviam o som para um servidor do fabricante. No APK, os exercícios de falar saltam-se.
+
+## ADR-015 — Revisão espaçada
+
+2026-12-24. **Decisão:** o FSRS (`ts-fsrs`) agenda itens, palavras e notas de gramática, e não exercícios. O estado calcula-se a partir do registo de respostas (ADR-011), que continua a ser a única fonte de verdade: mudar de versão ou de parâmetros não perde nada. «Errado» vale «Again», «quase» vale «Hard» e «certo» vale «Good»; não se pede à pessoa que se avalie. Cada sessão diária junta exercícios já conhecidos que treinem os itens em dia. A app nunca acumula culpa: há um limite por sessão, e o que sobra fica para depois.
+
+## ADR-016 — Entregas da Fase 4
+
+2026-12-24. O A1 sai em quatro entregas: unidades 2 a 4 com a revisão diária e exportar/importar; 5 a 7; 8 a 10; 11 e 12 com o exame de nível. As unidades de uma entrega escrevem-se por ordem, porque cada uma só pode usar o que as anteriores ensinaram.

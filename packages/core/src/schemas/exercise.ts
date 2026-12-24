@@ -121,7 +121,15 @@ const inflection = z.strictObject({
   type: z.literal('inflection'),
   lemma: textSchema,
   instruction: textSchema,
-  cells: z.array(z.strictObject({ label: textSchema, answers: answersSchema })).min(1),
+  cells: z
+    .array(
+      z.strictObject({
+        label: textSchema,
+        labelSide: sideSchema.default('target'),
+        answers: answersSchema,
+      }),
+    )
+    .min(1),
 });
 
 /** Escolher a forma correta (artigo, caso, concordância) numa frase com uma lacuna. */
