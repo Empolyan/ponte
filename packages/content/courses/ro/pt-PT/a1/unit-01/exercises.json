@@ -172,7 +172,7 @@
         "correct": true
       }
     ],
-    "explanation": "[[Ș]] é o «ch» de «chá». Sem a vírgula, [[s]] lê-se como em «sol». [[Timișoara]] também tem [[ș]], mas no meio."
+    "explanation": "[[Ș]] é o «ch» de «chá», e a força do nome está no início: «CHTÊ-fan». Sem a vírgula, [[s]] lê-se como em «sol». [[Timișoara]] também tem [[ș]], mas no meio."
   },
   {
     "id": "a1-u01.ex.007",
@@ -312,7 +312,7 @@
       "source": "Olá! Prazer!"
     },
     "alternatives": [],
-    "explanation": "O [[î]] é um som próximo do «e» de «de». O [[e]] final de [[bine]] ouve-se bem."
+    "explanation": "O [[î]] é um som próximo do «e» de «de». Já o [[e]] final de [[pare]] e de [[bine]] soa «ê»."
   },
   {
     "id": "a1-u01.ex.012",
@@ -335,7 +335,7 @@
         "source": "às 9 da noite"
       }
     ],
-    "explanation": "[[Bună dimineața]] é para a manhã, [[bună ziua]] para o dia e [[bună seara]] para a noite."
+    "explanation": "[[Bună dimineața]] é para a manhã, [[bună ziua]] para o dia e [[bună seara]] para o fim da tarde e a noite."
   },
   {
     "id": "a1-u01.ex.013",
@@ -474,7 +474,7 @@
         "correct": false
       }
     ],
-    "explanation": "[[Ci]] soa «tchi»: [[Lucia]]. Em [[Enache]] e [[Nichita]], o [[h]] dá o som de «quê» e «qui»."
+    "explanation": "Em [[Lucia]], o [[c]] está antes de [[i]] e soa «tch». Em [[Enache]] e [[Nichita]], o [[h]] dá o som de «quê» e «qui»."
   },
   {
     "id": "a1-u01.ex.017",
@@ -508,7 +508,7 @@
         "correct": false
       }
     ],
-    "explanation": "[[Ghe]] lê-se quase como «guê». Sem o [[h]], [[ge]] e [[gi]] soam «dje» e «dji»."
+    "explanation": "[[Gh]] soa sempre como o «g» de «gato». Sem o [[h]], [[ge]] e [[gi]] começam por «dj», e [[ce]] por «tch»."
   },
   {
     "id": "a1-u01.ex.018",
@@ -539,7 +539,7 @@
         "source": "«ch» de «chá»"
       }
     ],
-    "explanation": "Sem [[h]], [[ce]] soa «tche» e [[gi]] soa «dji». Com [[h]], [[chi]] e [[ghe]] soam quase «qui» e «guê». O nosso «ch» escreve-se [[ș]]."
+    "explanation": "Sem [[h]], [[ce]] soa «tchê» e [[gi]] soa «dji». Com [[h]], [[chi]] e [[ghe]] soam quase «qui» e «guê». O nosso «ch» escreve-se [[ș]]."
   },
   {
     "id": "a1-u01.ex.019",
@@ -927,7 +927,39 @@
       "Se faz favor, como se chama?",
       "Se faz favor, como é que se chama?",
       "Se faz favor, qual é o seu nome?",
-      "Se faz favor, como se chamam?"
+      "Se faz favor, como se chamam?",
+      "Qual o seu nome, por favor?",
+      "Como é o seu nome, por favor?",
+      "Como é que se chama o senhor, por favor?",
+      "Como é que se chama a senhora, por favor?",
+      "Por favor, qual o seu nome?",
+      "Qual o seu nome, se faz favor?",
+      "Como é o seu nome, se faz favor?",
+      "Como é que se chama o senhor, se faz favor?",
+      "Como é que se chama a senhora, se faz favor?",
+      "Se faz favor, qual o seu nome?",
+      "Como se chama, faz favor?",
+      "Como é que se chama, faz favor?",
+      "Qual é o seu nome, faz favor?",
+      "Qual o seu nome, faz favor?",
+      "Como é o seu nome, faz favor?",
+      "Como se chama o senhor, faz favor?",
+      "Como se chama a senhora, faz favor?",
+      "Como é que se chama o senhor, faz favor?",
+      "Como é que se chama a senhora, faz favor?",
+      "Como é que o senhor se chama, faz favor?",
+      "Como é que a senhora se chama, faz favor?",
+      "O senhor como se chama, faz favor?",
+      "A senhora como se chama, faz favor?",
+      "Como se chamam, faz favor?",
+      "Como é que se chamam, faz favor?",
+      "Como se chamam os senhores, faz favor?",
+      "Como se chamam as senhoras, faz favor?",
+      "Faz favor, como se chama?",
+      "Faz favor, como é que se chama?",
+      "Faz favor, qual é o seu nome?",
+      "Faz favor, qual o seu nome?",
+      "Faz favor, como se chamam?"
     ],
     "explanation": "[[Vă]] indica cortesia, por isso em português usamos a 3.ª pessoa: «como se chama?»."
   },
@@ -1169,7 +1201,7 @@
       ["bine", "mulțumesc"],
       ["mulțumesc", "bine"]
     ],
-    "explanation": "«Estou» é [[sunt]]. Numa resposta rápida, [[bine, mulțumesc]] também chega."
+    "explanation": "«Estou» é [[sunt]]. À pergunta [[ce mai faci?]], o mais comum é responder só [[bine, mulțumesc]]."
   },
   {
     "id": "a1-u01.ex.042",
@@ -1228,7 +1260,7 @@
       "source": "Estou bem, obrigado!"
     },
     "alternatives": [],
-    "explanation": "Em [[ț]], junta «t» e «s». [[Mulțumesc]] acaba em «sk»."
+    "explanation": "Em [[sunt]], ouve-se mesmo o «n»: o [[u]] não fica nasal. Em [[ț]], junta «t» e «s»."
   },
   {
     "id": "a1-u01.ex.045",
@@ -1615,7 +1647,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Lucia",
+        "text": "Mircea",
         "correct": false
       },
       {
@@ -1630,11 +1662,11 @@
       },
       {
         "id": "d",
-        "text": "Nichita",
+        "text": "Chivu",
         "correct": true
       }
     ],
-    "explanation": "[[Chi]] lê-se quase como «qui». Sem [[h]], [[ce]] e [[ci]] soam «tche» e «tchi»."
+    "explanation": "[[Chi]] lê-se quase como «qui». Sem [[h]], [[ce]] e [[ci]] soam «tchê» e «tchi»."
   },
   {
     "id": "a1-u01.ex.059",
@@ -1823,8 +1855,8 @@
       "vocab": ["a1-u01.v.ma-numesc"],
       "grammar": ["a1-u01.g.letras"]
     },
-    "template": "{1} numesc Rita.",
-    "translation": "Chamo-me Rita.",
+    "template": "{1} numesc Vlad.",
+    "translation": "Chamo-me Vlad.",
     "options": [
       {
         "id": "a",
@@ -1871,5 +1903,47 @@
       }
     ],
     "explanation": "[[Bună]] acaba em [[ă]]. No fim da palavra nunca se escreve [[â]]."
+  },
+  {
+    "id": "a1-u01.ex.069",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u01.v.buna", "a1-u01.v.ma-numesc"],
+      "grammar": ["a1-u01.g.letras", "a1-u01.g.ce-ci"]
+    },
+    "phrase": {
+      "target": "Bună, Ștefan! Mă numesc Gheorghe.",
+      "source": "Olá, Ștefan! Chamo-me Gheorghe."
+    },
+    "alternatives": [],
+    "explanation": "[[Ștefan]] começa pelo «ch» de «chá». [[Gheorghe]] começa pelo «g» de «gato» e tem só duas sílabas: quase «GUIOR-guê»."
+  },
+  {
+    "id": "a1-u01.ex.070",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u01.v.ce-mai-faci"],
+      "grammar": ["a1-u01.g.ce-ci"]
+    },
+    "phrase": {
+      "target": "Ce mai faci, Georgiana?",
+      "source": "Como estás, Georgiana?"
+    },
+    "alternatives": [],
+    "explanation": "[[Ce]] soa «tchê» e [[faci]] soa quase «fatch». [[Georgiana]] começa por «djor»."
+  },
+  {
+    "id": "a1-u01.ex.071",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u01.v.cu-placere"],
+      "grammar": ["a1-u01.g.letras", "a1-u01.g.ce-ci"]
+    },
+    "phrase": {
+      "target": "Cu plăcere, Nichita!",
+      "source": "De nada, Nichita!"
+    },
+    "alternatives": [],
+    "explanation": "Em [[plăcere]], o som «tch» escreve-se só com [[c]]. Em [[Nichita]], o som «qui» precisa do [[h]]."
   }
 ]

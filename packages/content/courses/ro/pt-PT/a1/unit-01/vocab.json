@@ -204,7 +204,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "Serve do meio da manhã até ao fim da tarde. Em romeno, uma só expressão cobre o nosso «bom dia» e o nosso «boa tarde»."
+        "text": "Serve do meio da manhã até ao fim da tarde. Em romeno, uma só expressão cobre o nosso «bom dia» e o nosso «boa tarde». Também serve para te despedires durante o dia."
       },
       {
         "kind": "register",
@@ -372,6 +372,10 @@
       {
         "kind": "usage",
         "text": "Por agora, aprende a frase inteira. Também vais ouvir [[Cum te cheamă?]], que significa o mesmo."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Em [[cum]], ouve-se mesmo o «m», com os lábios fechados. O [[u]] não fica nasal, ao contrário do nosso «um»."
       }
     ],
     "sources": [
@@ -396,6 +400,10 @@
       {
         "kind": "register",
         "text": "É a pergunta para quem tratas por «o senhor» ou «a senhora». Também serve para várias pessoas: «como se chamam?»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Numiți]] tem só duas sílabas, com a força na segunda: quase «nu-MITS», com um «i» final muito leve."
       }
     ],
     "sources": ["https://en.wikibooks.org/wiki/Romanian/Lesson_1"]
@@ -458,10 +466,14 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "O [[e]] final ouve-se bem. Não o engulas, como fazemos no «e» de «noite»."
+        "text": "O [[e]] final ouve-se e soa «ê»: «BI-nê». Não o engulas, como fazemos no «e» de «noite»."
+      },
+      {
+        "kind": "usage",
+        "text": "À pergunta [[Ce mai faci?]], o mais comum é responder só [[Bine, mulțumesc]]."
       }
     ],
-    "sources": ["https://dexonline.ro/definitie/bine"]
+    "sources": ["https://dexonline.ro/definitie/bine", "https://en.wiktionary.org/wiki/bine"]
   },
   {
     "id": "a1-u01.v.ce-mai-faci",
@@ -479,16 +491,17 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "Pergunta-se a quem já conheces e tratas por tu. Por agora, aprende a frase inteira."
+        "text": "Pergunta-se a quem já conheces e tratas por tu. À letra, é qualquer coisa como «que fazes mais?». Por agora, aprende a frase inteira."
       },
       {
         "kind": "pronunciation",
-        "text": "[[Ce]] soa «tche». [[Faci]] soa quase como «fatch», com um «i» final muito leve."
+        "text": "[[Ce]] soa «tchê». [[Faci]] soa quase como «fatch», com um «i» final muito leve."
       }
     ],
     "sources": [
       "https://dexonline.ro/definitie/face",
-      "https://en.wikibooks.org/wiki/Romanian/Lesson_1"
+      "https://en.wikibooks.org/wiki/Romanian/Lesson_1",
+      "https://dexonline.ro/definitie/mai"
     ]
   },
   {
@@ -547,10 +560,10 @@
       },
       {
         "kind": "register",
-        "text": "É descontraído. Num contexto formal, [[îmi pare rău]] é mais seguro."
+        "text": "É a forma curta do dia a dia. Com quem tratas com cortesia, também vais ouvir [[Scuzați-mă]]."
       }
     ],
-    "sources": ["https://dexonline.ro/definitie/scuz%C4%83"]
+    "sources": ["https://dexonline.ro/definitie/scuz%C4%83", "https://dexonline.ro/definitie/scuza"]
   },
   {
     "id": "a1-u01.v.imi-pare-rau",

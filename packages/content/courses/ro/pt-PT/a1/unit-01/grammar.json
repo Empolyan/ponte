@@ -8,14 +8,14 @@
       "[[â]] e [[î]] são **o mesmo som**. Só muda o sítio: [[î]] no início e no fim da palavra, [[â]] no meio.",
       "Para as escrever, usa as teclas por cima do campo de resposta. Se te esqueceres de um sinal, a app avisa-te e conta como «quase certo»."
     ],
-    "comparison": "Em português, os dois «a» de «casa» têm sons diferentes, mas escrevem-se com a mesma letra. Em romeno, quase tudo se lê como se escreve, e as vogais não se engolem: o [[e]] final de [[îmi pare bine]] ouve-se. O [[s]] lê-se como em «sol», também antes de consoante: [[mulțumesc]] acaba em «sk», sem o nosso som «ch» de «pesca».",
+    "comparison": "Em português, os dois «a» de «casa» têm sons diferentes, mas escrevem-se com a mesma letra. Em romeno, quase tudo se lê como se escreve. O [[s]] é sempre o de «sol»: não passa a «z» entre vogais nem a «ch» antes de consoante. Por isso, [[mulțumesc]] acaba em «sk», sem o nosso som «ch» de «pesca».",
     "tables": [
       {
         "caption": "As cinco letras",
         "headers": ["Letra", "Som parecido em português", "Exemplo"],
         "rows": [
           ["[[ă]]", "o «a» final de «casa»", "[[bună]]"],
-          ["[[â]]", "o «e» de «de», mas sem nunca o engolir", "[[Brâncuși]]"],
+          ["[[â]]", "o «e» de «de», mas sem nunca o engolir", "[[România]]"],
           ["[[î]]", "o mesmo som de [[â]]", "[[îmi pare bine]]"],
           ["[[ș]]", "o «ch» de «chá»", "[[Ștefan]]"],
           ["[[ț]]", "o «ts» de «tsunami»", "[[mulțumesc]]"]
@@ -56,7 +56,7 @@
     "explanation": [
       "[[Ce]] e [[ci]] começam pelo som de «tchau». Já o conheces de [[cu plăcere]].",
       "[[Ge]] e [[gi]] começam pelo som de «jazz», com um «d» antes do «j».",
-      "O [[h]] desfaz esse som: [[che]] e [[chi]] leem-se quase como «quê» e «qui», e [[ghe]] e [[ghi]] quase como «guê» e «gui».",
+      "O [[h]] desfaz esse som: [[che]] e [[chi]] leem-se quase como «quê» e «qui», e [[ghe]] e [[ghi]] quase como «guê» e «gui». Sozinho, o [[h]] sopra-se, como em [[Mihai]].",
       "Antes das outras letras não há surpresas: [[c]] como em «casa» e [[g]] como em «gato»."
     ],
     "comparison": "Em português usamos «qu» e «gu» para manter o som em «quilo» e «guitarra». O romeno usa [[ch]] e [[gh]] para o mesmo fim. Por isso, [[ch]] nunca é o nosso «ch» de «chá»: esse som escreve-se [[ș]].",
@@ -65,10 +65,10 @@
         "caption": "Com e sem [[h]]",
         "headers": ["Escreve-se", "Soa", "Nomes romenos"],
         "rows": [
-          ["[[ce]], [[ci]]", "«tche», «tchi»", "[[Cezar]], [[Lucia]]"],
+          ["[[ce]], [[ci]]", "«tchê», «tchi»", "[[Cezar]], [[Ciprian]]"],
           ["[[che]], [[chi]]", "«quê», «qui»", "[[Enache]], [[Nichita]]"],
-          ["[[ge]], [[gi]]", "«dje», «dji»", "[[Georgiana]], [[Gina]]"],
-          ["[[ghe]], [[ghi]]", "«guê», «gui»", "[[Gheorghe]], [[Ghiță]]"]
+          ["[[ge]], [[gi]]", "«djê», «dji»", "[[Angela]], [[Gina]]"],
+          ["[[ghe]], [[ghi]]", "«guê», «gui»", "[[Anghel]], [[Ghiță]]"]
         ]
       }
     ],
@@ -98,7 +98,7 @@
       "O romeno usa o mesmo verbo para dizer quem és e como estás: [[Sunt Rita]] é «sou a Rita» e [[Sunt bine]] é «estou bem».",
       "Podes deixar cair [[eu]] e [[tu]], porque a forma do verbo já mostra de quem falas. Usa-os para dar destaque ou marcar contraste: [[Nu, eu sunt Andrei]].",
       "Para perguntar, basta mudar a entoação, como em português: [[Ești bine?]]",
-      "[[Ești]] e [[este]] começam por um som «ie»: quase «iecht» e «ieste». Nas conversas também vais ouvir [[e]] em vez de [[este]]. Fica para a próxima unidade."
+      "[[Ești]] e [[este]] começam por um som «ie»: quase «iêcht» e «IÊS-tê». Em [[este]], o [[s]] é o de «sol». Nas conversas também vais ouvir [[e]] em vez de [[este]]. Fica para a próxima unidade."
     ],
     "comparison": "Em português tens de escolher entre «sou» e «estou». Em romeno não: é sempre [[sunt]]. Outra diferença: antes do nome de uma pessoa não há artigo. «Sou **a** Rita» é [[Sunt Rita]].",
     "tables": [

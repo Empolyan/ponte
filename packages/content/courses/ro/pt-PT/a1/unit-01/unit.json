@@ -30,6 +30,7 @@
     "Andrei",
     "Anghel",
     "Cezar",
+    "Chivu",
     "Ciprian",
     "Constanța",
     "Duarte",
@@ -43,6 +44,7 @@
     "Lucia",
     "Maria",
     "Mihai",
+    "Mircea",
     "Nichita",
     "Olga",
     "Radu",
@@ -57,6 +59,7 @@
     "îți",
     "mersi",
     "salut",
+    "scuzați-mă",
     "ea",
     "oa"
   ],
@@ -64,7 +67,7 @@
     "id": "a1-u01.rev",
     "title": "Revisão",
     "goal": "Juntar tudo: cumprimentos, nomes, cortesia e o verbo «ser».",
-    "minutes": 7,
+    "minutes": 8,
     "steps": [
       {
         "id": "a1-u01.rev.s01",
@@ -107,6 +110,11 @@
         "exercise": "a1-u01.ex.052"
       },
       {
+        "id": "a1-u01.rev.s11",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.071"
+      },
+      {
         "id": "a1-u01.rev.s09",
         "type": "exercise",
         "exercise": "a1-u01.ex.053"
@@ -115,6 +123,11 @@
         "id": "a1-u01.rev.s10",
         "type": "exercise",
         "exercise": "a1-u01.ex.054"
+      },
+      {
+        "id": "a1-u01.rev.s12",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.070"
       }
     ]
   },

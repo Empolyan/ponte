@@ -3,7 +3,7 @@
     "id": "a1-u01.l1",
     "title": "As primeiras palavras",
     "goal": "Dizer olá, o teu nome e «prazer», e responder com sim, não e obrigado.",
-    "minutes": 8,
+    "minutes": 9,
     "steps": [
       {
         "id": "a1-u01.l1.s01",
@@ -51,6 +51,12 @@
         "exercise": "a1-u01.ex.006"
       },
       {
+        "id": "a1-u01.l1.s17",
+        "type": "tip",
+        "title": "Um «e» e um «h» que se ouvem",
+        "body": "O [[e]] do fim soa «ê», mesmo sem força: em [[îmi pare bine]], lê «PA-rê» e «BI-nê». Nunca é o nosso «e» de «de», porque esse é o som de [[â]] e [[î]]. O [[h]] também se diz: é um sopro, como no inglês «house». [[Mihai]] soa «mi-HAI»."
+      },
+      {
         "id": "a1-u01.l1.s16",
         "type": "exercise",
         "exercise": "a1-u01.ex.067"
@@ -91,7 +97,7 @@
     "id": "a1-u01.l2",
     "title": "A qualquer hora do dia",
     "goal": "Cumprimentar e despedir-te de manhã, à tarde e à noite.",
-    "minutes": 9,
+    "minutes": 10,
     "steps": [
       {
         "id": "a1-u01.l2.s01",
@@ -117,7 +123,7 @@
         "id": "a1-u01.l2.s05",
         "type": "tip",
         "title": "Duas vogais, uma sílaba",
-        "body": "Em [[seara]] e [[dimineața]], [[ea]] diz-se de uma só vez: um «e» muito breve que escorrega para o «a». [[Seara]] tem duas sílabas, enquanto a nossa «seara» tem três. Com [[oa]] é igual: [[noapte]] começa por um «o» muito breve, logo seguido de «a»."
+        "body": "Em [[seara]] e [[dimineața]], [[ea]] diz-se de uma só vez: um «e» muito breve que escorrega para o «a». [[Seara]] tem duas sílabas, enquanto a nossa «seara» tem três. Com [[oa]] é igual: em [[noapte]], ouve-se um «o» muito breve, logo seguido de «a»."
       },
       {
         "id": "a1-u01.l2.s06",
@@ -133,6 +139,12 @@
         "id": "a1-u01.l2.s08",
         "type": "grammar",
         "note": "a1-u01.g.ce-ci"
+      },
+      {
+        "id": "a1-u01.l2.s17",
+        "type": "tip",
+        "title": "Quando vem outra vogal a seguir",
+        "body": "Em [[ce]], [[ge]], [[che]] e [[ghe]], o [[e]] ouve-se bem. Mas, se vier logo outra vogal, muitas vezes as duas dizem-se de uma só vez e o [[e]] mal se nota. [[Georgiana]] começa por «djor» e [[Gheorghe]] soa quase «GUIOR-guê». Em [[Mă cheamă Rita]], [[cheamă]] soa quase «QUIÁ-ma»."
       },
       {
         "id": "a1-u01.l2.s09",
@@ -180,7 +192,7 @@
     "id": "a1-u01.l3",
     "title": "E tu, como te chamas?",
     "goal": "Perguntar o nome a um colega e a uma pessoa que não conheces.",
-    "minutes": 8,
+    "minutes": 9,
     "steps": [
       {
         "id": "a1-u01.l3.s01",
@@ -201,7 +213,7 @@
         "id": "a1-u01.l3.s04",
         "type": "tip",
         "title": "Um i que quase não se ouve",
-        "body": "No fim de [[numești]], o [[i]] não faz sílaba: é só um sopro depois da consoante. Lê quase «numecht» e acaba com um «i» muito leve. Acontece em muitas palavras que acabam em consoante mais [[i]]."
+        "body": "No fim de [[numești]], o [[i]] não faz sílaba: é só um sopro depois da consoante. Lê quase «nu-MÊCHT» e acaba com um «i» muito leve. Acontece em muitas palavras que acabam em consoante mais [[i]]."
       },
       {
         "id": "a1-u01.l3.s05",
@@ -212,6 +224,11 @@
         "id": "a1-u01.l3.s06",
         "type": "exercise",
         "exercise": "a1-u01.ex.026"
+      },
+      {
+        "id": "a1-u01.l3.s17",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.069"
       },
       {
         "id": "a1-u01.l3.s07",
