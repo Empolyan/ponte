@@ -39,3 +39,11 @@
 ## ADR-010 — Tema copiado para o `localStorage`
 
 2026-12-24. As preferências vivem no IndexedDB, através da `StorageAdapter`, mas este responde tarde demais e o ecrã piscava ao abrir com o tema forçado. **Decisão:** `applyTheme` guarda uma cópia do tema no `localStorage`, e o `index.html` lê-a antes do primeiro desenho. A escolha verdadeira continua nas preferências.
+
+## ADR-011 — O que a Fase 3 guarda no dispositivo
+
+2026-12-24. **Decisão:** guardam-se, com versão e validação ao ler, a lição a meio (para retomar), as lições concluídas e o registo das respostas por item treinado. Esse registo é o que o FSRS vai usar na Fase 4, para não se perder o que já foi estudado.
+
+## ADR-012 — APK com Capacitor
+
+2026-12-24. **Decisão:** o APK usa a mesma app, compilada com a base `/`, id `io.github.empolyan.ponte`, sem permissões além das necessárias. O WebView do Android não tem síntese de voz, por isso o som usa um plugin gratuito. O CI compila o APK e deixa-o como artefacto; a publicação numa Release só acontece com a aprovação do dono do produto.

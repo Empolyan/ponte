@@ -3,11 +3,11 @@
   "nativeName": "română",
   "direction": "ltr",
   "specialCharacters": [
-    { "lower": "ă", "upper": "Ă" },
-    { "lower": "â", "upper": "Â" },
-    { "lower": "î", "upper": "Î" },
-    { "lower": "ș", "upper": "Ș" },
-    { "lower": "ț", "upper": "Ț" }
+    { "lower": "ă", "upper": "Ă", "sign": "breve" },
+    { "lower": "â", "upper": "Â", "sign": "circumflex" },
+    { "lower": "î", "upper": "Î", "sign": "circumflex" },
+    { "lower": "ș", "upper": "Ș", "sign": "commaBelow" },
+    { "lower": "ț", "upper": "Ț", "sign": "commaBelow" }
   ],
   "forbiddenCharacters": [
     { "character": "ş", "replacement": "ș" },

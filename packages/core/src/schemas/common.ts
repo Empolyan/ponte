@@ -18,6 +18,14 @@ export const textSchema = z
  */
 export const richTextSchema = textSchema;
 
+/**
+ * Texto na língua-alvo com as partes que mudam entre `[ ]`: `[o] cas[ă]`. Ver `parseMarks`.
+ */
+export const markedTextSchema = textSchema.refine(
+  (value) => /^(?:[^[\]]|\[[^[\]]+\])*$/.test(value),
+  'marcas mal fechadas: usa [ ] à volta do que muda',
+);
+
 /** Etiqueta BCP 47. Ex.: `ro`, `pt-PT`. */
 export const localeSchema = z
   .string()

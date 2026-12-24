@@ -1,10 +1,7 @@
 import { z } from 'zod';
-import { cefrLevelSchema, idSchema, localeSchema, textSchema } from './common.ts';
+import { cefrLevelSchema, idSchema, localeSchema, markedTextSchema, textSchema } from './common.ts';
 import { grammarNoteSchema, vocabItemSchema } from './content.ts';
 import { exerciseSchema } from './exercise.ts';
-
-/** Texto na língua-alvo com as partes que mudam entre `[ ]`. Ver `parseMarks`. */
-const markedTextSchema = textSchema;
 
 /** Dados de exemplo da Fase 2. Saem quando houver unidades e progresso verdadeiros. */
 export const demoSchema = z.strictObject({

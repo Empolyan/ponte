@@ -42,6 +42,8 @@ function makeUnit(): Unit {
   return {
     id: 'u-1',
     title: 'unidade',
+    titleTranslation: 'unidade',
+    extraWords: [],
     description: 'descrição',
     objectives: [
       { id: 'o-1', skill: 'reading', text: 'consigo ler' },

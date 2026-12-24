@@ -24,7 +24,14 @@ export const languageConfigSchema = z.strictObject({
   nativeName: textSchema,
   direction: z.enum(['ltr', 'rtl']),
   /** Teclas mostradas por cima do campo de texto. */
-  specialCharacters: z.array(z.strictObject({ lower: characterSchema, upper: characterSchema })),
+  specialCharacters: z.array(
+    z.strictObject({
+      lower: characterSchema,
+      upper: characterSchema,
+      /** Sinal que distingue a letra: a interface explica qual falta. */
+      sign: z.enum(['breve', 'circumflex', 'commaBelow']),
+    }),
+  ),
   /** Caracteres proibidos no conteúdo, com o substituto correto. */
   forbiddenCharacters: z.array(
     z.strictObject({ character: characterSchema, replacement: characterSchema }),
