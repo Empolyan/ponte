@@ -69,7 +69,12 @@ function makeUnit(): Unit {
       gender: 'feminine',
       forms: { plural: 'case', definite: 'casa' },
       missingForms: [],
-      examples: [{ target: 'O casă.', source: 'Uma casa.' }],
+      // As da lição 2 têm outra frase, porque os exercícios vêm logo a seguir.
+      examples: [
+        n <= 5
+          ? { target: 'O casă.', source: 'Uma casa.' }
+          : { target: 'O casă, o casă.', source: 'Uma casa, uma casa.' },
+      ],
       notes: [],
       sources: [],
     })),
@@ -120,7 +125,7 @@ function addMare(unit: Unit) {
     partOfSpeech: 'adverb',
     gender: undefined,
     forms: {},
-    examples: [{ target: 'Casă mare.', source: 'Casa grande.' }],
+    examples: [{ target: 'O casă mare.', source: 'Uma casa grande.' }],
   });
   const step = unit.lessons[1]?.steps[0];
   if (step?.type === 'vocab') step.items = ['v-6', 'v-7', 'v-8', 'v-11'];
@@ -209,6 +214,13 @@ const pairs = (...list: [target: string, source: string][]): Exercise => ({
   type: 'matchPairs',
   pairs: list.map(([target, source]) => ({ target, source })),
 });
+/** Manda escrever a frase de exemplo das palavras da lição 2. */
+const writeExample = (n: number) =>
+  ({
+    ...translation(n),
+    prompt: 'Uma casa, uma casa!',
+    answers: ['O casă, o casă!'],
+  }) as Exercise;
 function addStep(unit: Unit, step: Unit['review']['steps'][number]) {
   unit.lessons[1]?.steps.push(step);
 }
@@ -680,6 +692,26 @@ describe.each<[string, RegExp, Change, Change]>([
         phrase: { target: 'O casă!', source: 'Uma casa!' },
       } as Exercise);
     },
+  ],
+  [
+    'um exemplo que dá a resposta de um dos exercícios seguintes',
+    /l-2: a1-u01\.ex-1 pede "o casă o casă", que a1-u01\.st-v-2 acabou de mostrar/,
+    (u) => {
+      setExercise(u, writeExample(1));
+    },
+    (u) => {
+      // Reconhecê-la pode ser logo a seguir; escrevê-la, só mais tarde.
+      setExercise(u, toSource('O casă, o casă!', ['Uma casa, uma casa!']));
+      setExercise(u, writeExample(3));
+    },
+  ],
+  [
+    'a primeira lição com o título da unidade',
+    /l-1: o título "Unidade!" repete o da unidade/,
+    (u) => {
+      if (u.lessons[0]) u.lessons[0].title = 'Unidade!';
+    },
+    () => undefined,
   ],
   [
     'marcação mal fechada',
