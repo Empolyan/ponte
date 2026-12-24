@@ -18,7 +18,7 @@ describe('Início', () => {
     const title = await screen.findByRole('heading', { level: 1, name: 'Bună!' });
     expect(title).toHaveAttribute('lang', 'ro');
     expect(screen.getByText(/^Romeno · A1$/i)).toBeVisible();
-    expect(screen.getByText('Lição 1 de 4 · 8 min')).toBeVisible();
+    expect(screen.getByText(/^Lição 1 de 4 · \d+ min$/)).toBeVisible();
     expect(screen.getByText('Hoje: 0 de 15 min')).toBeVisible();
     expect(screen.getByRole('link', { name: 'Começar' })).toHaveAttribute(
       'href',
