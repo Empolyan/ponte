@@ -13,5 +13,10 @@ export function createMemoryStorage(entries: Record<string, unknown> = {}): Stor
       values.delete(key);
       return Promise.resolve();
     },
+    update: (keys, change) => {
+      const writes = change(Object.fromEntries(keys.map((key) => [key, values.get(key)])));
+      for (const [key, value] of Object.entries(writes)) values.set(key, value);
+      return Promise.resolve();
+    },
   };
 }
