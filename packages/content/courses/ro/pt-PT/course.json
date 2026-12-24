@@ -9,7 +9,7 @@
       "level": "A1",
       "title": "Primeiros passos",
       "description": "Apresentar-te, pedir num café e falar do teu dia a dia.",
-      "units": ["unit-01"],
+      "units": ["unit-01", "unit-02"],
       "plannedUnits": 12,
       "hasExam": false
     },
