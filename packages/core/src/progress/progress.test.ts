@@ -147,10 +147,96 @@ describe('readProgress', () => {
     expect(readProgress(undefined)).toEqual({ status: 'empty' });
     expect(readProgress(null)).toEqual({ status: 'empty' });
     expect(readProgress(empty)).toEqual({ status: 'ok', progress: empty });
-    expect(readProgress({ ...empty, version: 2, extra: 1 })).toEqual({ status: 'newer' });
+    expect(readProgress({ ...empty, version: 3, extra: 1 })).toEqual({ status: 'newer' });
     for (const bad of ['x', {}, { ...empty, seconds: { ontem: 3 } }, { ...empty, version: 0 }]) {
       expect(readProgress(bad)).toEqual({ status: 'invalid' });
     }
+  });
+});
+
+describe('versão 1', () => {
+  // Tal como está guardado em dispositivos reais.
+  const v1 = {
+    version: 1,
+    courseId: 'ro-pt-pt',
+    lessons: {
+      'a1-u01.l1': {
+        doneAt: 1_767_643_800,
+        bestScore: 0.9,
+        runs: 2,
+        recorded: { startedAt: 1_767_643_200_000, entries: 20, isFinished: true },
+      },
+    },
+    exercises: { total: 12, right: 11 },
+    seconds: { '2026-01-05': 600, '2026-01-06': 300 },
+    answers: {
+      'a1-u01.v.da': [[1_767_643_300, 3]],
+      'a1-u01.v.nu': [
+        [1_767_643_250, 1],
+        [1_767_729_600, 3],
+      ],
+    },
+  };
+
+  it('migra sem perder nada e sempre da mesma maneira', () => {
+    const read = readProgress(structuredClone(v1));
+    expect(read).toEqual({
+      status: 'ok',
+      progress: {
+        ...v1,
+        version: 2,
+        sessions: { 'v1-1767643250': { seconds: v1.seconds, total: 12, right: 11 } },
+        practiced: {},
+      },
+    });
+    if (read.status !== 'ok') return;
+    expect(progressSchema.parse(read.progress)).toEqual(read.progress);
+    // Estudar mais na versão 1 não muda a chave.
+    const more = { ...v1, answers: { ...v1.answers, 'a1-u01.v.pa': [[1_767_800_000, 2]] } };
+    const again = readProgress(more);
+    expect(again.status === 'ok' && Object.keys(again.progress.sessions)).toEqual([
+      'v1-1767643250',
+    ]);
+  });
+
+  it('migra um progresso vazio, ou só com passos vistos', () => {
+    const none = { ...v1, lessons: {}, exercises: { total: 0, right: 0 }, seconds: {}, answers: {} };
+    expect(readProgress(none)).toEqual({ status: 'ok', progress: empty });
+    const seen = readProgress({ ...none, lessons: v1.lessons, seconds: v1.seconds });
+    expect(seen.status === 'ok' && Object.keys(seen.progress.sessions)).toEqual(['v1-1767643200']);
+  });
+
+  it('continua uma lição que ficou a meio na versão 1', () => {
+    const p = plan('l.1');
+    let session = continueSession(startSession(p, { now: T0, seed: 1 }), p, T0 + 30_000);
+    const { sessions: _, practiced: __, ...half } = recordSession(empty, session, p, timeZone);
+    const migrated = readProgress({ ...half, version: 1 });
+    if (migrated.status !== 'ok') throw new Error(migrated.status);
+    session = answerStep(session, p, option('un'), T0 + 50_000).session;
+    const after = recordSession(migrated.progress, session, p, timeZone);
+    expect(after.seconds).toEqual({ '2026-01-05': 50 });
+    expect(after.sessions[String(T0)]).toEqual({
+      seconds: { '2026-01-05': 20 },
+      total: 1,
+      right: 1,
+    });
+  });
+});
+
+describe('origem dos totais e exercícios recentes', () => {
+  it('cada sessão guarda o que somou', () => {
+    const progress = record(record(empty, 'l.3', [option('un')]), 'l.4', [option('o')], T0 + DAY);
+    expect(progress.sessions).toEqual({
+      [T0]: { seconds: { '2026-01-05': 60 }, total: 1, right: 1 },
+      [T0 + DAY]: { seconds: { '2026-01-06': 60 }, total: 1, right: 0 },
+    });
+  });
+
+  it('esquece os exercícios de há mais de duas semanas', () => {
+    let progress = record(empty, 'l.3', [option('un')]);
+    expect(progress.practiced).toEqual({ 'e.4': T0 / 1000 + 60 });
+    progress = record(progress, 'l.4', [option('un')], T0 + 15 * DAY);
+    expect(Object.keys(progress.practiced)).toEqual(['e.5']);
   });
 });
 

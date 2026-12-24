@@ -3,7 +3,7 @@ import {
   type CourseLanguages,
   type SupportedExercise,
 } from '../answers/gradeExercise.ts';
-import type { Step, Unit } from '../schemas/content.ts';
+import type { Step, Unit, VocabItem } from '../schemas/content.ts';
 import { hashText } from './random.ts';
 
 export type SessionKind = 'lesson' | 'review' | 'test';
@@ -51,16 +51,27 @@ export function planSession(
     return true;
   });
 
-  return {
+  return buildPlan({
     id,
     kind: isTest ? 'test' : id === review.id ? 'review' : 'lesson',
     steps,
     exercises,
     passingScore: isTest ? test.passingScore : null,
-    wordTexts: new Map(
-      unit.vocab.map((item) => [item.id, [item.target, ...Object.values(item.forms)]]),
-    ),
+    vocab: unit.vocab,
     languages,
-    fingerprint: hashText(JSON.stringify([steps, [...exercises.values()]])).toString(36),
+  });
+}
+
+/** Junta as partes de uma sessão. Serve as lições e a revisão diária. */
+export function buildPlan({
+  vocab,
+  ...plan
+}: Omit<SessionPlan, 'wordTexts' | 'fingerprint'> & {
+  vocab: readonly VocabItem[];
+}): SessionPlan {
+  return {
+    ...plan,
+    wordTexts: new Map(vocab.map((item) => [item.id, [item.target, ...Object.values(item.forms)]])),
+    fingerprint: hashText(JSON.stringify([plan.steps, [...plan.exercises.values()]])).toString(36),
   };
 }
