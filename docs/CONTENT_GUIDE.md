@@ -49,6 +49,20 @@ Ortografia do Acordo de 1990, tal como usada em Portugal.
 
 Sem certeza absoluta de um género, plural ou conjugação, consulta o [dexonline.ro](https://dexonline.ro) e regista o endereço em `sources`. Regista só páginas que abriste mesmo. Se a dúvida continuar, troca a palavra.
 
+Para a sílaba forte, abre `https://dexonline.ro/definitie/<palavra>/json`: o apóstrofo vem antes da vogal forte (_prof'esor_). A página normal perde essa marca quando é lida como texto.
+
+### Escrever a pronúncia
+
+As indicações entre « » leem-se à portuguesa, com sílabas separadas por hífen e a forte em maiúsculas: «prô-FÊ-sôr». A mesma escrita vale em todo o curso:
+
+- **«ê» e «ô» sempre**, mesmo sem força. Um português leria «pru-fe-sôr»; em romeno, estas vogais não se fecham nem se engolem.
+- **«a» é sempre aberto**, também no fim. O som do «a» final de «casa» escreve-se com a letra romena: «NU-măr», «QUIÁ-mă».
+- **«ă» e «â»** têm aqui o som romeno, ensinado na unidade 1: «rô-mâ-NI-a».
+- **«tch», «dj», «ch», «ts», «z»** como em «tchau», «jazz», «chá», «tsunami» e «zebra». Entre vogais, um «s» de «sol» fica no início da sílaba: «li-sa-BÔ-na».
+- **«m» e «n»** no fim da sílaba ouvem-se mesmo e não tornam a vogal nasal. Diz-o ao aluno sempre que a leitura portuguesa engane: «um», «também», «som».
+
+Só se escreve a pronúncia quando surpreende um português, no máximo uma vez por palavra.
+
 ## 4. Vocabulário
 
 - Escolhe palavras frequentes e úteis para os objetivos da unidade.
@@ -84,6 +98,8 @@ Uma nota ensina **uma** ideia, por esta ordem:
 
 Exemplo de erro típico: _Am 20 ani_ → _Am 20 **de** ani_. De 20 a 100, o romeno põe _de_ entre o número e o substantivo. Acima de 100, contam os dois últimos algarismos: há _de_ se forem 00 ou de 20 a 99 (_120 **de** ani_), mas não de 01 a 19 (_101 ani, 119 ani_).
 
+Os exemplos e as tabelas usam só palavras já dadas. Se a nota precisa de uma palavra que vem mais à frente na mesma unidade, ou se troca a palavra, ou se muda a nota de sítio.
+
 Construções úteis ainda não ensinadas podem aparecer como **expressão fixa**, sem análise. Assinala-o no texto: «Por agora, aprende a frase inteira.»
 
 Marcação permitida nas explicações, títulos de notas e tabelas: `**negrito**`, `*itálico*` e `[[texto em romeno]]`. No curso, o romeno vai sempre dentro de `[[ ]]`, para receber a pronúncia certa.
@@ -96,7 +112,8 @@ Nas palavras em destaque, `[ ]` marca o que muda: `[o] cas[ă]`, `cas[e]`, `cas[
 
 ## 6. Exercícios
 
-- Cada exercício treina o que declara em `trains`, e esses itens já foram apresentados num passo anterior.
+- Cada exercício treina o que declara em `trains`, e esses itens já foram apresentados num passo anterior. Uma palavra só entra em `trains` se estiver mesmo no exercício: _Suntem din Cluj_ não treina _noi_.
+- Cada palavra pratica-se em pelo menos dois exercícios fora do teste. Sempre que possível, o aluno escreve-a pelo menos uma vez (tradução para romeno, banco de palavras, lacuna).
 - Começa por reconhecer (escolher, associar), passa a completar e só depois a produzir (traduzir, ditado).
 - **Aceita todas as respostas certas razoáveis.** «Estou em casa» → _Sunt acasă_ e _Eu sunt acasă_.
 - Para juntar variantes numa só linha, usa parênteses: `(Eu )chamo-me Rita.` vale com e sem «Eu»; `Como (se chama|é que se chama)( o senhor| a senhora|)?` escolhe entre várias. Não há parênteses dentro de parênteses. A primeira resposta é a que a app mostra, por isso escreve-se sem variantes. Lê todas as combinações: nenhuma pode ser errada.

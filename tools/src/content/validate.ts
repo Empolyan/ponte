@@ -31,6 +31,9 @@ export interface Issue {
 /** Limites por unidade. Máximo de palavras: 6 lições × 8 palavras (docs/CONTENT_GUIDE.md). */
 export const UNIT_LIMITS = { vocab: [10, 48], exercises: [15, 120] } as const;
 
+/** Vezes que uma palavra se pratica na unidade que a ensina, sem contar o teste. */
+export const MIN_PRACTICE = 2;
+
 /** Ficheiros de cada unidade; `unit.json` tem os restantes campos. */
 const UNIT_PARTS = ['vocab', 'grammar', 'dialogues', 'exercises', 'lessons'] as const;
 
@@ -306,8 +309,20 @@ function checkUnit(
   walk(unit.review);
   for (const id of unit.test.exercises) useExercise(id, unit.test.id);
 
-  // A revisão diária só usa exercícios de lições e revisões, e a pessoa pode não ter voz.
   const inTest = new Set(unit.test.exercises);
+  for (const item of unit.vocab) {
+    const count = unit.exercises.filter(
+      ({ id, trains }) => !inTest.has(id) && trains.vocab.includes(item.id),
+    ).length;
+    if (count < MIN_PRACTICE) {
+      report(
+        file,
+        `${item.id}: só ${count} exercício(s) treinam esta palavra fora do teste; ` +
+          `o mínimo é ${MIN_PRACTICE}`,
+      );
+    }
+  }
+  // A revisão diária só usa exercícios de lições e revisões, e a pessoa pode não ter voz.
   for (const note of unit.grammar) {
     const isReviewed = unit.exercises.some(
       (exercise) =>

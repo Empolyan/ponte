@@ -26,6 +26,8 @@ export function createCoverage(locale: string, report: Report) {
   /** Sons e formas que uma nota já dada mostrou (ex.: `ce`, `ghi`): só servem para explicar. */
   const explained = new Set<string>();
   const items = new Map<string, string[]>();
+  /** Palavras desta unidade que ainda vão aparecer num passo de vocabulário. */
+  let upcoming = new Map<string, string>();
   const allExtras: Extra[] = [];
   let extras: Extra[] = [];
 
@@ -66,6 +68,11 @@ export function createCoverage(locale: string, report: Report) {
       }));
       allExtras.push(...extras);
       for (const item of unit.vocab) items.set(item.id, wordsOf(item));
+      upcoming = new Map(
+        unit.vocab
+          .filter(({ target }) => tokenize(target, locale).length === 1)
+          .flatMap((item) => wordsOf(item).map((word) => [word, item.id] as const)),
+      );
     },
 
     /** O exame de nível não tem `extraWords`: valem os das unidades anteriores. */
@@ -93,6 +100,15 @@ export function createCoverage(locale: string, report: Report) {
       const allowed = (word: string) => shownByNote.has(word);
       for (const word of shownByNote) explained.add(word);
       const place = { file, id: note.id };
+      for (const word of shownByNote) {
+        const later = taught.has(word) ? undefined : upcoming.get(word);
+        if (!later) continue;
+        report(
+          file,
+          `${note.id}: mostra "${word}", que só se ensina mais à frente nesta unidade (${later}). ` +
+            'Usa uma palavra já dada, ou passa a nota para depois',
+        );
+      }
       for (const example of note.examples) check(example.target, place, allowed);
       // `wrong` fica de fora: é um erro de propósito.
       for (const mistake of note.commonMistakes) check(mistake.right, place, allowed);

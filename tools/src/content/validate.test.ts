@@ -16,11 +16,13 @@ const write = (file: string, data: unknown) => {
   writeFileSync(join(root, file), JSON.stringify(data));
 };
 const range = (count: number) => Array.from({ length: count }, (_, index) => index + 1);
+/** Todos os exercícios treinam as dez palavras: a unidade mínima só tem oito fora do teste. */
+const allWords = range(10).map((n) => `v-${n}`);
 const translation = (n: number): Exercise => ({
   id: `ex-${n}`,
   type: 'translation',
   direction: 'sourceToTarget',
-  trains: { vocab: ['v-1'], grammar: n === 3 ? ['g-1'] : [] },
+  trains: { vocab: allWords, grammar: n === 3 ? ['g-1'] : [] },
   explanation: 'explicação',
   prompt: 'casa',
   answers: ['casă'],
@@ -29,7 +31,7 @@ const translation = (n: number): Exercise => ({
 const dictation = (n: number): Exercise => ({
   id: `ex-${n}`,
   type: 'dictation',
-  trains: { vocab: ['v-1'], grammar: [] },
+  trains: { vocab: allWords, grammar: [] },
   explanation: 'explicação',
   phrase: { target: 'casă', source: 'casa' },
   alternatives: [],
@@ -108,16 +110,36 @@ function firstWord(unit: Unit) {
   return word;
 }
 
-function secondWord(unit: Unit, target: string, translation: string) {
-  const word = unit.vocab[1];
-  if (!word) throw new Error('a unidade só tem uma palavra');
-  Object.assign(word, {
-    target,
-    translations: [translation],
+/** Junta a palavra `mare`, ensinada na lição 2 e praticada em dois exercícios. */
+function addMare(unit: Unit) {
+  unit.vocab.push({
+    ...firstWord(unit),
+    id: 'v-11',
+    target: 'mare',
+    translations: ['grande'],
     partOfSpeech: 'adverb',
     gender: undefined,
     forms: {},
+    examples: [{ target: 'Casă mare.', source: 'Casa grande.' }],
   });
+  const step = unit.lessons[1]?.steps[0];
+  if (step?.type === 'vocab') step.items = ['v-6', 'v-7', 'v-8', 'v-11'];
+  unit.lessons[2]?.steps.unshift({ id: 'st-v-3', type: 'vocab', items: ['v-9', 'v-10'] });
+  for (const { trains } of unit.exercises) {
+    trains.vocab = trains.vocab.filter((id) => id !== 'v-9' && id !== 'v-10');
+  }
+  for (const n of [1, 3]) {
+    setExercise(unit, {
+      ...translation(n),
+      trains: { vocab: ['v-1', 'v-11'], grammar: n === 3 ? ['g-1'] : [] },
+      prompt: 'casa grande',
+      answers: ['casă mare'],
+    } as Exercise);
+  }
+  for (const n of [6, 7, 8]) {
+    const exercise = n % 2 === 1 ? translation(n) : dictation(n);
+    setExercise(unit, exercise);
+  }
 }
 
 function setExercise(unit: Unit, exercise: Exercise) {
@@ -529,19 +551,41 @@ describe.each<[string, RegExp, Change, Change]>([
   ],
   [
     'palavra em trains que não está no exercício',
-    /ex-1: diz que treina "mare" \(a1-u01\.v-2\), mas a palavra não está no exercício/,
+    /ex-1: diz que treina "mare" \(a1-u01\.v-11\), mas a palavra não está no exercício/,
     (u) => {
-      secondWord(u, 'mare', 'grande');
-      setExercise(u, { ...translation(1), trains: { vocab: ['v-2'], grammar: [] } } as Exercise);
+      addMare(u);
+      setExercise(u, { ...translation(1), trains: { vocab: ['v-11'], grammar: [] } });
     },
     (u) => {
-      secondWord(u, 'mare', 'grande');
-      setExercise(u, {
-        ...translation(1),
-        trains: { vocab: ['v-1', 'v-2'], grammar: [] },
-        prompt: 'casa grande',
-        answers: ['casă mare'],
-      } as Exercise);
+      addMare(u);
+    },
+  ],
+  [
+    'nota que mostra uma palavra por ensinar',
+    /g-1: mostra "mare", que só se ensina mais à frente nesta unidade \(a1-u01\.v-11\)/,
+    (u) => {
+      addMare(u);
+      firstNote(u).explanation = ['Também [[casă mare]].'];
+    },
+    (u) => {
+      addMare(u);
+      firstNote(u).explanation = ['Também [[o casă]].'];
+    },
+  ],
+  [
+    'palavra pouco praticada',
+    /v-10: só 1 exercício\(s\) treinam esta palavra fora do teste; o mínimo é 2/,
+    (u) => {
+      for (const { id, trains } of u.exercises) {
+        if (id !== 'ex-1') trains.vocab = trains.vocab.filter((item) => item !== 'v-10');
+      }
+    },
+    (u) => {
+      for (const { id, trains } of u.exercises) {
+        if (id !== 'ex-1' && id !== 'ex-2') {
+          trains.vocab = trains.vocab.filter((item) => item !== 'v-10');
+        }
+      }
     },
   ],
   [
@@ -590,9 +634,7 @@ describe.each<[string, RegExp, Change, Change]>([
     (u) => {
       moveStep(u, 'st-v-2', 1, 0);
     },
-    (u) => {
-      moveStep(u, 'st-v-2', 1, 2);
-    },
+    () => undefined,
   ],
   [
     'passos a mais sem exercício',
@@ -601,6 +643,10 @@ describe.each<[string, RegExp, Change, Change]>([
       u.lessons[0]?.steps.push(tip());
     },
     (u) => {
+      setExercise(u, {
+        ...translation(7),
+        trains: { vocab: allWords.slice(0, 5), grammar: [] },
+      });
       u.lessons[0]?.steps.push({ id: 'st-ex-7', type: 'exercise', exercise: 'ex-7' }, tip());
       u.lessons[3]?.steps.splice(0, 1, { id: 'st-t-2', type: 'tip', title: 'dica', body: 'x' });
     },
