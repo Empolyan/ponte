@@ -55,3 +55,12 @@ export {
   type DailyReview,
   type ReviewOptions,
 } from './review/dailyReview.ts';
+export {
+  createBackup,
+  MAX_BACKUP_BYTES,
+  readBackup,
+  summarizeProgress,
+  type BackupSummary,
+  type ReadBackup,
+} from './backup/backup.ts';
+export { mergeProgress } from './backup/mergeProgress.ts';
