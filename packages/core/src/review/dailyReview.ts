@@ -56,7 +56,8 @@ interface Candidate {
 
 /**
  * Prepara a revisão diária. Começa pelo item mais em risco e procura o exercício que, com ele, treina
- * mais itens em dia; depois passa ao seguinte que ainda falta.
+ * mais itens em dia; depois passa ao seguinte que ainda falta. De duas em duas revisões, pede que a
+ * palavra se escreva de memória: reconhecê-la é bem mais fácil do que dizê-la.
  */
 export function planDailyReview({
   units,
@@ -164,6 +165,26 @@ function knownExercises(
   });
 }
 
+/** À terceira vez, e daí em diante uma vez sim, outra não: primeiro reconhece-se, depois escreve-se. */
+const isRecallTurn = ({ days }: ItemSchedule) => days >= 2 && days % 2 === 0;
+
+/** A pessoa tem de se lembrar da palavra e pô-la na frase, em vez de a reconhecer. */
+function isRecalled(exercise: SupportedExercise, { target, forms }: VocabItem): boolean {
+  switch (exercise.type) {
+    case 'translation':
+      return exercise.direction === 'sourceToTarget';
+    case 'wordBank':
+    case 'inflection':
+      return true;
+    case 'fillBlanks': {
+      const words = new Set([target, ...Object.values(forms)].map((text) => text.toLowerCase()));
+      return exercise.blanks.some(({ answers: [answer = ''] }) => words.has(answer.toLowerCase()));
+    }
+    default:
+      return false;
+  }
+}
+
 interface ChooseOptions {
   byItem: ReadonlyMap<string, readonly SupportedExercise[]>;
   vocab: ReadonlyMap<string, VocabItem>;
@@ -205,25 +226,33 @@ function choose(
     return (gain * rested) / (1 + repeats / 3);
   };
 
-  for (const { id } of pool) {
+  for (const schedule of pool) {
+    const { id } = schedule;
     if (covered.has(id)) continue;
     if (chosen.length >= limit) {
       chosen = withoutRedundant(chosen);
       if (chosen.length >= limit) break;
     }
     const isFresh = ({ phrase }: Candidate) => !phrases.has(phrase);
-    const scored = (byItem.get(id) ?? [])
-      .map(candidateOf)
-      .filter(isFresh)
-      .map((candidate) => ({
-        candidate,
-        score: scoreOf(candidate),
-        // Em empate, varia de dia para dia, mas é sempre igual no mesmo dia.
-        tie: hashText(`${agenda.today}:${candidate.exercise.id}`),
-      }))
-      .sort((a, b) => b.score - a.score || b.tie - a.tie);
+    const bestOf = (exercises: readonly SupportedExercise[]) =>
+      exercises
+        .map(candidateOf)
+        .filter(isFresh)
+        .map((candidate) => ({
+          candidate,
+          score: scoreOf(candidate),
+          // Em empate, varia de dia para dia, mas é sempre igual no mesmo dia.
+          tie: hashText(`${agenda.today}:${candidate.exercise.id}`),
+        }))
+        .sort((a, b) => b.score - a.score || b.tie - a.tie)[0]?.candidate;
+    const known = byItem.get(id) ?? [];
     const item = vocab.get(id);
-    const best = scored[0]?.candidate ?? (item && candidateOf(recallExercise(item)));
+    const recalled =
+      item && isRecallTurn(schedule)
+        ? (bestOf(known.filter((exercise) => isRecalled(exercise, item))) ??
+          bestOf([recallExercise(item)]))
+        : undefined;
+    const best = recalled ?? bestOf(known) ?? (item && candidateOf(recallExercise(item)));
     // Uma nota cujas frases já apareceram todas nesta sessão fica para a próxima.
     if (!best || !isFresh(best)) continue;
     chosen.push(best);

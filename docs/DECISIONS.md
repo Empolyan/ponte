@@ -78,6 +78,7 @@
 - Usa-se só o modelo de memória FSRS-6 do `ts-fsrs`, em dias inteiros. Cada dia local conta como uma revisão por item: manda a primeira resposta; falhar metade das vezes ou mais conta como esquecimento.
 - «Aprendida» quer dizer que a palavra aguenta 21 dias ou mais sem rever. Um erro volta a «a aprender».
 - A sessão só usa exercícios já vistos. Ficam de fora os testes, para não os gastar, e os de falar, que não medem a memória. Se não houver nenhum para uma palavra, gera-se um: escrevê-la a partir da tradução, com a primeira letra e o número de letras.
+- Uma vez sim, outra não, a revisão pede a palavra escrita de memória, em vez de a reconhecer. Se o curso só tiver exercícios de reconhecer para essa palavra, usa-se o gerado.
 - O progresso passou à versão 2, que diz o que cada sessão somou. É o que permite juntar dois dispositivos sem contar a dobrar. A versão 1 converte-se ao ler.
 
 ## ADR-018 — Nenhuma resposta certa dada como errada

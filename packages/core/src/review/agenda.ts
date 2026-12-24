@@ -38,6 +38,8 @@ export interface ItemSchedule {
   isDue: boolean;
   /** Probabilidade de se lembrar hoje, de 0 a 1. */
   recall: number;
+  /** Dias diferentes em que se treinou. */
+  days: number;
 }
 
 /** Estado de tudo o que já foi treinado, num certo dia. */
@@ -53,6 +55,7 @@ interface Remembered {
   lastAt: number;
   memory: Memory;
   interval: number;
+  days: number;
 }
 
 /** Por lista de respostas. `recordSession` só cria listas novas para os itens treinados. */
@@ -84,12 +87,13 @@ export function buildAgenda(
           interval: 0,
           isDue: true,
           recall: 0,
+          days: 0,
         });
         continue;
       }
       found = remember(past, timeZone, readDay);
     }
-    const { lastDay, lastAt, memory, interval } = found;
+    const { lastDay, lastAt, memory, interval, days } = found;
     const dueDay = addDays(lastDay, interval);
     items.set(id, {
       id,
@@ -100,6 +104,7 @@ export function buildAgenda(
       interval,
       isDue: dueDay <= today,
       recall: model.forgettingCurve(memory, daysBetween(lastDay, today)),
+      days,
     });
   }
   return { now, today, items };
@@ -135,6 +140,7 @@ function remember(list: Answers, timeZone: string, readDay: (at: number) => stri
     lastAt: (ordered.at(-1)?.[0] ?? 0) * 1000,
     memory,
     interval: Math.min(model.nextInterval(memory, DESIRED_RECALL), MAX_INTERVAL),
+    days: days.length,
   };
   cache.set(list, found);
   return found;

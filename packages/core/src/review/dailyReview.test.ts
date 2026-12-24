@@ -177,6 +177,50 @@ describe('escolher os exercícios', () => {
   });
 });
 
+describe('escrever de memória', () => {
+  /** Uma unidade em que as palavras só se reconhecem. */
+  const recognised = {
+    ...u1,
+    exercises: u1.exercises.map((exercise) =>
+      exercise.type === 'translation'
+        ? { ...exercise, direction: 'targetToSource' as const }
+        : exercise,
+    ),
+  };
+  const wordId = 't-u01.v.w0-0';
+  /** O exercício que a revisão escolhe para a palavra, depois de `days` dias de treino. */
+  const exerciseAfter = (days: number, from = u1) => {
+    const at = (day: number) => Math.floor((T0 + day * DAY) / 1000);
+    const progress: Progress = {
+      ...doLessons(['t-u01.l1']),
+      answers: { [wordId]: Array.from({ length: days }, (_, day) => [at(day), 3]) },
+      practiced: {},
+    };
+    const { plan } = review(progress, T0 + 400 * DAY, { units: [from] });
+    const [exercise] = [...(plan?.exercises.values() ?? [])];
+    return exercise;
+  };
+  const isWritten = (days: number, from = u1) => {
+    const exercise = exerciseAfter(days, from);
+    if (!exercise) throw new Error('sem exercício');
+    return exercise.type === 'translation'
+      ? exercise.direction === 'sourceToTarget'
+      : exercise.type === 'fillBlanks';
+  };
+
+  it('uma vez sim, outra não, pede para escrever a palavra', () => {
+    expect([2, 4, 6].map((days) => isWritten(days))).toEqual([true, true, true]);
+    expect(exerciseAfter(2)).toMatchObject({ type: 'translation', direction: 'sourceToTarget' });
+  });
+
+  it('se o curso só a deixa reconhecer, gera o exercício', () => {
+    expect(exerciseAfter(1, recognised)?.id).not.toBe(recallExerciseId(wordId));
+    expect(exerciseAfter(2, recognised)?.id).toBe(recallExerciseId(wordId));
+    expect(exerciseAfter(3, recognised)?.id).not.toBe(recallExerciseId(wordId));
+    expect(exerciseAfter(4, recognised)?.id).toBe(recallExerciseId(wordId));
+  });
+});
+
 describe('sem exercício adequado', () => {
   const progress = doLessons(['t-u01.l1']);
   const now = T0 + 3 * DAY;
