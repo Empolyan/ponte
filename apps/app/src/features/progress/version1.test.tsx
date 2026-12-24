@@ -45,13 +45,15 @@ async function phase3() {
     mistakes: 4,
   });
   const plan = planOf(unit, 'a1-u01.l3', languages);
-  const session = runSession(plan, NOW - 600_000, { until: 5 });
+  // Parou num passo de ler, a meio: daí segue-se sempre com «Continuar».
+  const until = plan.steps.findIndex(({ type }, i) => i > 2 && type !== 'exercise');
+  const session = runSession(plan, NOW - 600_000, { until });
   const progress = recordSession(before, session, plan, timeZone);
-  return { old: asVersion1(progress), session, total: plan.steps.length };
+  return { old: asVersion1(progress), session, until, total: plan.steps.length };
 }
 
 it('abre um progresso da Fase 3 sem perder nada, e retoma a lição a meio', async () => {
-  const { old, session, total } = await phase3();
+  const { old, session, until, total } = await phase3();
   const storage = createMemoryStorage({ [PROGRESS]: old, [SESSION]: session });
   const minutes = (seconds: number) => Math.round(seconds / 60);
   const { seconds, exercises } = old;
@@ -73,10 +75,10 @@ it('abre um progresso da Fase 3 sem perder nada, e retoma a lição a meio', asy
   expect(screen.getByText(`Hoje: ${today} de 15 min`)).toBeVisible();
   await userEvent.click(screen.getByRole('link', { name: 'Retomar' }));
   expect(await screen.findByText('Continuas onde ficaste.')).toBeVisible();
-  expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuetext', `5 de ${total}`);
+  expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuetext', `${until} de ${total}`);
 
   // Ao avançar, grava na versão nova, com tudo o que vinha da antiga.
-  await userEvent.click(screen.getByRole('button', { name: /^(Continuar|Não sei)$/ }));
+  await userEvent.click(screen.getByRole('button', { name: 'Continuar' }));
   await waitFor(async () => {
     expect(await storage.read(PROGRESS)).toMatchObject({ version: 2 });
   });
@@ -87,7 +89,7 @@ it('abre um progresso da Fase 3 sem perder nada, e retoma a lição a meio', asy
   expect(progress.lessons['a1-u01.l2']).toEqual(old.lessons['a1-u01.l2']);
   expect(progress.lessons['a1-u01.l3']?.recorded).toMatchObject({
     startedAt: session.startedAt,
-    entries: 6,
+    entries: until + 1,
   });
   expect(progress.exercises.total).toBeGreaterThanOrEqual(exercises.total);
   for (const [id, answers] of Object.entries(old.answers)) {
