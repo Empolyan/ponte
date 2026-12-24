@@ -10,6 +10,7 @@ import { usePath, type PathItem, type PathUnit } from '../course/path.ts';
 import { usePathLabels } from '../course/usePathLabels.ts';
 import { usePreferences } from '../preferences/preferences.ts';
 import { useProgress, useToday } from '../progress/progress.ts';
+import { ReviewRow } from '../review/ReviewRow.tsx';
 import { useScreenTitle } from '../shell/screenTitle.ts';
 import { LevelPath } from './LevelPath.tsx';
 
@@ -30,6 +31,7 @@ export function HomeScreen() {
         <NextLesson unit={current} {...(next && { next })} />
         <div>
           <div className="lg:border-ink pt-4 lg:border-t-2">
+            <ReviewRow />
             <Today />
           </div>
           {/* O nível em que se está; por baixo, os que já ficaram para trás. */}

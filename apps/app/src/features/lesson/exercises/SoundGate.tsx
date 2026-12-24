@@ -5,8 +5,7 @@ import { Button } from '../../../components/Button.tsx';
 import { useCourseLanguage } from '../../../components/courseLanguage.ts';
 import { languageName } from '../../../i18n/index.ts';
 import { useVoice } from '../../speech/speech.ts';
-import { ReportLink } from '../ReportLink.tsx';
-import { exerciseText } from '../reportText.ts';
+import { ExerciseReportLink } from '../ReportLink.tsx';
 import { useStep } from '../step.ts';
 
 const GateContext = createContext<() => void>(() => undefined);
@@ -67,7 +66,7 @@ export function SoundGate({ exercise, instruction, children }: SoundGateProps) {
             {i18n._('sound.back')}
           </Button>
         )}
-        <ReportLink id={exercise.id} text={exerciseText(exercise)} />
+        <ExerciseReportLink exercise={exercise} />
       </div>
     </div>
   );

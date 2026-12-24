@@ -1,4 +1,5 @@
 import { useLingui } from '@lingui/react';
+import { DAILY_REVIEW_ID } from '@ponte/core';
 import type { QueryClient } from '@tanstack/react-query';
 import { createRootRouteWithContext, Outlet, useLocation, useRouter } from '@tanstack/react-router';
 import { useEffect } from 'react';
@@ -19,7 +20,12 @@ interface RouterContext {
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   loader: async ({ context: { queryClient, progress } }) => {
-    const [{ refs }] = await Promise.all([queryClient.query(courseQuery), progress.load()]);
+    const [{ refs }] = await Promise.all([
+      queryClient.query(courseQuery),
+      progress.load(),
+      // Uma revisão a meio aparece no Início e em «Rever».
+      progress.loadSession(DAILY_REVIEW_ID),
+    ]);
     // As unidades abertas ficam prontas antes do primeiro ecrã.
     const open = openUnitRefs(refs, progress.getState().progress);
     await Promise.all(open.map((ref) => queryClient.query(unitQuery(ref))));
@@ -52,7 +58,9 @@ function RootLayout() {
   useEffect(() => {
     // Ao voltar à app, traz o que se fez noutro separador.
     const refresh = () => {
-      if (document.visibilityState === 'visible') void progress.refresh();
+      if (document.visibilityState !== 'visible') return;
+      void progress.loadSession(DAILY_REVIEW_ID);
+      void progress.refresh();
     };
     document.addEventListener('visibilitychange', refresh);
     return () => {

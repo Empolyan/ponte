@@ -33,3 +33,10 @@ const onReturn = (listener: () => void) => {
 /** Dia de hoje. Muda se a app ficar aberta de um dia para o outro. */
 export const useToday = () =>
   useSyncExternalStore(onReturn, () => dayOf(Date.now(), localTimeZone()));
+
+/** Os dias mudam sempre num quarto de hora certo, em qualquer fuso. */
+const QUARTER = 900_000;
+
+/** Instante atual, arredondado para baixo: o que só depende do dia não precisa de estar a mudar. */
+export const currentQuarter = () => Math.floor(Date.now() / QUARTER) * QUARTER;
+export const useNow = () => useSyncExternalStore(onReturn, currentQuarter);

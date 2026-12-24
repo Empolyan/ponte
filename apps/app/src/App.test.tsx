@@ -83,20 +83,6 @@ describe('Início', () => {
   });
 });
 
-describe('Rever', () => {
-  it('a revisão da unidade abre depois das lições', async () => {
-    const { unmount } = await renderApp('/review');
-    expect(await screen.findByText('Abre quando acabares as 4 lições da unidade.')).toBeVisible();
-    expect(screen.queryByRole('link', { name: 'Começar' })).toBeNull();
-    unmount();
-    await renderApp('/review', storageWith(progressWith(['l1', 'l2', 'l3', 'l4'])));
-    expect(await screen.findByRole('link', { name: 'Começar' })).toHaveAttribute(
-      'href',
-      '/lesson/a1-u01.rev',
-    );
-  });
-});
-
 describe('Progresso', () => {
   it('mostra só números verdadeiros', async () => {
     const today = dayOf(Date.now(), localTimeZone());
@@ -146,13 +132,17 @@ describe('navegação', () => {
     },
   );
 
-  it.each(['/', '/review'])(
+  it.each([
+    ['/', 'Continuar', 'Fechar a lição'],
+    ['/review', 'Começar', 'Fechar a revisão'],
+  ])(
     'depois de sair de uma lição, «Voltar» vai para o ecrã anterior a ela (%s)',
-    async (origin) => {
-      const done = progressWith(['l1', 'l2', 'l3', 'l4']);
+    async (origin, start, close) => {
+      // Uma resposta de há muito tempo: há o que rever.
+      const done = progressWith(['l1'], { answers: { 'a1-u01.v.buna': [[1000, 3]] } });
       const { router } = await renderApp(origin, storageWith(done));
-      await userEvent.click(await screen.findByRole('link', { name: /^(Começar|Continuar)$/ }));
-      await userEvent.click(await screen.findByRole('link', { name: 'Fechar a revisão' }));
+      await userEvent.click(await screen.findByRole('link', { name: start }));
+      await userEvent.click(await screen.findByRole('link', { name: close }));
       await screen.findByRole('navigation', { name: 'Navegação principal' });
       expect(router.state.location.pathname).toBe('/');
       // No APK, o Início fecha a app em vez de voltar à lição.

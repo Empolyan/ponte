@@ -12,6 +12,7 @@ import { Icon } from '../../components/Icon.tsx';
 import { SideText } from '../../components/SideText.tsx';
 import { TargetText } from '../../components/TargetText.tsx';
 import { ButtonLink } from '../../components/TextLink.tsx';
+import { NextReview } from '../review/NextReview.tsx';
 import { canRecognise } from '../speech/recognition.ts';
 import { usePath } from '../course/path.ts';
 import { usePathLabels } from '../course/usePathLabels.ts';
@@ -19,7 +20,7 @@ import { usePathLabels } from '../course/usePathLabels.ts';
 interface LessonSummaryProps {
   session: Session;
   plan: SessionPlan;
-  /** `null` se a sessão juntar várias unidades. */
+  /** `null` na revisão diária. */
   unit: Unit | null;
   isSaved: boolean;
   onRestart: () => void;
@@ -41,7 +42,7 @@ export function LessonSummary({ session, plan, unit, isSaved, onRestart }: Lesso
   };
   const restartLabels = {
     lesson: i18n._('summary.restart'),
-    review: i18n._('summary.restartReview'),
+    review: unit ? i18n._('summary.restartReview') : i18n._('review.more'),
     test: i18n._('summary.restartTest'),
   };
   const following = next?.id === plan.id ? undefined : next;
@@ -86,6 +87,7 @@ export function LessonSummary({ session, plan, unit, isSaved, onRestart }: Lesso
       {skippedSpeaking > 0 && canRecognise() && (
         <p>{i18n._('summary.skippedSpeaking', { count: skippedSpeaking })}</p>
       )}
+      {!unit && <NextReview />}
       <p className="text-note text-ink-soft mt-2">
         {i18n._('summary.time', { minutes: Math.max(1, Math.round(seconds / 60)) })}{' '}
         {isSaved && i18n._('summary.saved')}
