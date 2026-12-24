@@ -1,0 +1,970 @@
+[
+  {
+    "id": "a1-u07.v.oras",
+    "target": "oraș",
+    "translations": ["cidade"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "orașe",
+      "definite": "orașul"
+    },
+    "marks": {
+      "target": "oraș",
+      "plural": "oraș[e]",
+      "definite": "oraș[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Brașov este un oraș vechi.",
+        "source": "Brașov é uma cidade antiga."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim: «ô-RACH»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/ora%C8%99",
+      "https://en.wiktionary.org/wiki/ora%C8%99"
+    ]
+  },
+  {
+    "id": "a1-u07.v.centru",
+    "target": "centru",
+    "translations": ["centro"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "centre",
+      "definite": "centrul"
+    },
+    "marks": {
+      "target": "centru",
+      "plural": "centr[e]",
+      "definite": "centru[l]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Locuiesc în centru.",
+        "source": "Moro no centro."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[c]] soa «tch» e o «n» ouve-se bem: «TCHÊN-tru»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/centru"]
+  },
+  {
+    "id": "a1-u07.v.magazin",
+    "target": "magazin",
+    "translations": ["loja"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "magazine",
+      "definite": "magazinul"
+    },
+    "marks": {
+      "target": "magazin",
+      "plural": "magazin[e]",
+      "definite": "magazin[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Este un magazin mic.",
+        "source": "É uma loja pequena."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim: «ma-ga-ZIN», com o «n» bem dito."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/magazin"]
+  },
+  {
+    "id": "a1-u07.v.spital",
+    "target": "spital",
+    "translations": ["hospital"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "spitale",
+      "definite": "spitalul"
+    },
+    "marks": {
+      "target": "spital",
+      "plural": "spital[e]",
+      "definite": "spital[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Lucrez la spital.",
+        "source": "Trabalho no hospital."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/spital"]
+  },
+  {
+    "id": "a1-u07.v.muzeu",
+    "target": "muzeu",
+    "translations": ["museu"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "muzee",
+      "definite": "muzeul"
+    },
+    "marks": {
+      "target": "muzeu",
+      "plural": "muze[e]",
+      "definite": "muzeu[l]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Astăzi suntem la muzeu.",
+        "source": "Hoje estamos no museu."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/muzeu"]
+  },
+  {
+    "id": "a1-u07.v.parc",
+    "target": "parc",
+    "translations": ["parque"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "parcuri",
+      "definite": "parcul"
+    },
+    "marks": {
+      "target": "parc",
+      "plural": "parc[uri]",
+      "definite": "parc[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem două parcuri mari.",
+        "source": "Temos dois parques grandes."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/parc"]
+  },
+  {
+    "id": "a1-u07.v.aproape",
+    "target": "aproape",
+    "translations": ["perto"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Este foarte aproape.",
+        "source": "É muito perto."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "«Perto de» é [[aproape de]]: [[aproape de parc]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/aproape", "https://en.wiktionary.org/wiki/aproape"]
+  },
+  {
+    "id": "a1-u07.v.departe",
+    "target": "departe",
+    "translations": ["longe"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nu este departe.",
+        "source": "Não é longe."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "«Longe de» é [[departe de]]: [[departe de centru]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/departe", "https://en.wiktionary.org/wiki/departe"]
+  },
+  {
+    "id": "a1-u07.v.strada",
+    "target": "stradă",
+    "translations": ["rua"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "străzi",
+      "definite": "strada"
+    },
+    "marks": {
+      "target": "strad[ă]",
+      "plural": "străz[i]",
+      "definite": "strad[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Locuim pe o stradă mică.",
+        "source": "Moramos numa rua pequena."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não é «estrada»: [[stradă]] é a rua de uma cidade ou de uma aldeia."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/strad%C4%83",
+      "https://en.wiktionary.org/wiki/strad%C4%83"
+    ]
+  },
+  {
+    "id": "a1-u07.v.piata",
+    "target": "piață",
+    "translations": ["praça", "mercado"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "piețe",
+      "definite": "piața"
+    },
+    "marks": {
+      "target": "piaț[ă]",
+      "plural": "pieț[e]",
+      "definite": "piaț[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Cristina este la piață.",
+        "source": "A Cristina está no mercado."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É a praça da cidade e também o mercado de fruta e legumes."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São duas sílabas: «PIA-tsă»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/pia%C8%9B%C4%83",
+      "https://en.wiktionary.org/wiki/pia%C8%9B%C4%83"
+    ]
+  },
+  {
+    "id": "a1-u07.v.gara",
+    "target": "gară",
+    "translations": ["estação de comboios"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "gări",
+      "definite": "gara"
+    },
+    "marks": {
+      "target": "gar[ă]",
+      "plural": "găr[i]",
+      "definite": "gar[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Tiago este la gară.",
+        "source": "O Tiago está na estação de comboios."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/gar%C4%83"]
+  },
+  {
+    "id": "a1-u07.v.farmacie",
+    "target": "farmacie",
+    "translations": ["farmácia"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "farmacii",
+      "definite": "farmacia"
+    },
+    "marks": {
+      "target": "farmaci[e]",
+      "plural": "farmaci[i]",
+      "definite": "farmaci[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Este o farmacie aici?",
+        "source": "Há aqui uma farmácia?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no [[i]]: «far-ma-TCHI-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/farmacie"]
+  },
+  {
+    "id": "a1-u07.v.banca",
+    "target": "bancă",
+    "translations": ["banco"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "bănci",
+      "definite": "banca"
+    },
+    "marks": {
+      "target": "banc[ă]",
+      "plural": "bănc[i]",
+      "definite": "banc[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Sorin lucrează la bancă.",
+        "source": "O Sorin trabalha no banco."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Tal como a nossa palavra, serve para o banco do dinheiro e para o banco do jardim. Em romeno é feminina."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/banc%C4%83"]
+  },
+  {
+    "id": "a1-u07.v.scoala",
+    "target": "școală",
+    "translations": ["escola"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "școli",
+      "definite": "școala"
+    },
+    "marks": {
+      "target": "școal[ă]",
+      "plural": "școl[i]",
+      "definite": "școal[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Astăzi nu avem școală.",
+        "source": "Hoje não temos escola."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Não há «e» nenhum no início, e [[oa]] diz-se de uma só vez: «CHCOA-lă»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/%C8%99coal%C4%83",
+      "https://en.wiktionary.org/wiki/%C8%99coal%C4%83"
+    ]
+  },
+  {
+    "id": "a1-u07.v.universitate",
+    "target": "universitate",
+    "translations": ["universidade"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "universități",
+      "definite": "universitatea"
+    },
+    "marks": {
+      "target": "universitat[e]",
+      "plural": "universităț[i]",
+      "definite": "universitate[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Vlad este la universitate.",
+        "source": "O Vlad está na universidade."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/universitate"]
+  },
+  {
+    "id": "a1-u07.v.cafenea",
+    "target": "cafenea",
+    "translations": ["café (o lugar)"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "cafenele",
+      "definite": "cafeneaua"
+    },
+    "marks": {
+      "target": "cafen[ea]",
+      "plural": "cafen[ele]",
+      "definite": "cafenea[ua]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Irina și Tiago sunt la cafenea.",
+        "source": "A Irina e o Tiago estão no café."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É só o lugar, e não a bebida."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim: «ca-fê-NEA»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/cafenea", "https://en.wiktionary.org/wiki/cafenea"]
+  },
+  {
+    "id": "a1-u07.v.scuzati-ma",
+    "target": "scuzați-mă",
+    "translations": ["desculpe", "com licença"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Scuzați-mă, este o bancă aici?",
+        "source": "Desculpe, há aqui um banco?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "register",
+        "text": "É a forma de cortesia, boa para falar com um desconhecido na rua. A um amigo basta [[scuze]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/scuza"]
+  },
+  {
+    "id": "a1-u07.v.acolo",
+    "target": "acolo",
+    "translations": ["ali", "lá"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Gara este acolo.",
+        "source": "A estação é ali."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no meio, e os dois [[o]] soam «ô»: «a-CÔ-lô»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/acolo", "https://en.wiktionary.org/wiki/acolo"]
+  },
+  {
+    "id": "a1-u07.v.vizavi-de",
+    "target": "vizavi de",
+    "translations": ["em frente de"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Banca este vizavi de școală.",
+        "source": "O banco fica em frente da escola."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Também se usa sozinho, sem [[de]]: [[Banca este vizavi]], «o banco é mesmo em frente»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim: «vi-za-VI»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/vizavi"]
+  },
+  {
+    "id": "a1-u07.v.pod",
+    "target": "pod",
+    "translations": ["ponte"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "poduri",
+      "definite": "podul"
+    },
+    "marks": {
+      "target": "pod",
+      "plural": "pod[uri]",
+      "definite": "pod[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Lângă parc este un pod vechi.",
+        "source": "Ao lado do parque há uma ponte antiga."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/pod", "https://en.wiktionary.org/wiki/pod"]
+  },
+  {
+    "id": "a1-u07.v.colt",
+    "target": "colț",
+    "translations": ["esquina", "canto"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "colțuri",
+      "definite": "colțul"
+    },
+    "marks": {
+      "target": "colț",
+      "plural": "colț[uri]",
+      "definite": "colț[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Farmacia este la colț.",
+        "source": "A farmácia fica na esquina."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Acaba em «lts», sem mais nenhuma vogal: «côlts»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/col%C8%9B"]
+  },
+  {
+    "id": "a1-u07.v.posta",
+    "target": "poștă",
+    "translations": ["correios"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "poște",
+      "definite": "poșta"
+    },
+    "marks": {
+      "target": "poșt[ă]",
+      "plural": "poșt[e]",
+      "definite": "poșt[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Lucrez la poștă.",
+        "source": "Trabalho nos correios."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Em romeno é singular: «os correios são» diz-se [[poșta este]]."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/po%C8%99t%C4%83",
+      "https://en.wiktionary.org/wiki/po%C8%99t%C4%83"
+    ]
+  },
+  {
+    "id": "a1-u07.v.biblioteca",
+    "target": "bibliotecă",
+    "translations": ["biblioteca"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "biblioteci",
+      "definite": "biblioteca"
+    },
+    "marks": {
+      "target": "bibliotec[ă]",
+      "plural": "bibliotec[i]",
+      "definite": "bibliotec[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Citesc la bibliotecă.",
+        "source": "Leio na biblioteca."
+      }
+    ],
+    "notes": [],
+    "sources": [
+      "https://dexonline.ro/definitie/bibliotec%C4%83",
+      "https://en.wiktionary.org/wiki/bibliotec%C4%83"
+    ]
+  },
+  {
+    "id": "a1-u07.v.a-merge",
+    "target": "a merge",
+    "translations": ["ir", "andar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "merg",
+      "present-2sg": "mergi",
+      "present-3sg": "merge",
+      "present-1pl": "mergem",
+      "present-2pl": "mergeți",
+      "present-3pl": "merg"
+    },
+    "marks": {
+      "present-1sg": "merg",
+      "present-2sg": "merg[i]",
+      "present-3sg": "merg[e]",
+      "present-1pl": "merg[em]",
+      "present-2pl": "merg[eți]",
+      "present-3pl": "merg"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Merg la piață.",
+        "source": "Vou ao mercado."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É «ir», a pé ou de outra maneira, e também «andar». [[Mergem?]] é o nosso «vamos?»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/merge",
+      "https://en.wiktionary.org/wiki/merge",
+      "https://en.wiktionary.org/wiki/mergi",
+      "https://en.wiktionary.org/wiki/mergem",
+      "https://en.wiktionary.org/wiki/merge%C8%9Bi"
+    ]
+  },
+  {
+    "id": "a1-u07.v.librarie",
+    "target": "librărie",
+    "translations": ["livraria"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "librării",
+      "definite": "librăria"
+    },
+    "marks": {
+      "target": "librări[e]",
+      "plural": "librări[i]",
+      "definite": "librări[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Librăria este vizavi.",
+        "source": "A livraria é mesmo em frente."
+      }
+    ],
+    "notes": [],
+    "sources": [
+      "https://dexonline.ro/definitie/libr%C4%83rie",
+      "https://en.wiktionary.org/wiki/libr%C4%83rie"
+    ]
+  },
+  {
+    "id": "a1-u07.v.supermarket",
+    "target": "supermarket",
+    "translations": ["supermercado"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "supermarketuri",
+      "definite": "supermarketul"
+    },
+    "marks": {
+      "target": "supermarket",
+      "plural": "supermarket[uri]",
+      "definite": "supermarket[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Lângă gară este un supermarket.",
+        "source": "Ao lado da estação há um supermercado."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/supermarket"]
+  },
+  {
+    "id": "a1-u07.v.a-trece",
+    "target": "a trece",
+    "translations": ["atravessar", "passar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "trec",
+      "present-2sg": "treci",
+      "present-3sg": "trece",
+      "present-1pl": "trecem",
+      "present-2pl": "treceți",
+      "present-3pl": "trec"
+    },
+    "marks": {
+      "present-1sg": "trec",
+      "present-2sg": "trec[i]",
+      "present-3sg": "trec[e]",
+      "present-1pl": "trec[em]",
+      "present-2pl": "trec[eți]",
+      "present-3pl": "trec"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Trecem strada?",
+        "source": "Atravessamos a rua?"
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/trece", "https://en.wiktionary.org/wiki/trece"]
+  },
+  {
+    "id": "a1-u07.v.a-intelege",
+    "target": "a înțelege",
+    "translations": ["perceber", "compreender"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "înțeleg",
+      "present-2sg": "înțelegi",
+      "present-3sg": "înțelege",
+      "present-1pl": "înțelegem",
+      "present-2pl": "înțelegeți",
+      "present-3pl": "înțeleg"
+    },
+    "marks": {
+      "present-1sg": "înțeleg",
+      "present-2sg": "înțeleg[i]",
+      "present-3sg": "înțeleg[e]",
+      "present-1pl": "înțeleg[em]",
+      "present-2pl": "înțeleg[eți]",
+      "present-3pl": "înțeleg"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nu înțeleg.",
+        "source": "Não percebo."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no segundo [[e]]: «ân-tsê-LÊ-djê»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/%C3%AEn%C8%9Belege",
+      "https://en.wiktionary.org/wiki/%C3%AEn%C8%9Beleg",
+      "https://en.wiktionary.org/wiki/%C3%AEn%C8%9Belegi"
+    ]
+  },
+  {
+    "id": "a1-u07.v.la-stanga",
+    "target": "la stânga",
+    "translations": ["à esquerda"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Gara este la stânga.",
+        "source": "A estação fica à esquerda."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Com [[a merge]], diz para onde se vira: [[Mergi la stânga]], «viras à esquerda»."
+      },
+      {
+        "kind": "usage",
+        "text": "[[Stânga]] e [[dreapta]] já trazem o artigo e guardam-no aqui, mesmo depois de [[la]]. São expressões fixas."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/st%C3%A2ng",
+      "https://en.wiktionary.org/wiki/st%C3%A2nga"
+    ]
+  },
+  {
+    "id": "a1-u07.v.la-dreapta",
+    "target": "la dreapta",
+    "translations": ["à direita"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Școala este la dreapta.",
+        "source": "A escola fica à direita."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "[[Ea]] diz-se de uma só vez: «DREAP-ta»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/dreapta", "https://en.wiktionary.org/wiki/dreapta"]
+  },
+  {
+    "id": "a1-u07.v.drept-inainte",
+    "target": "drept înainte",
+    "translations": ["sempre em frente"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Mergem drept înainte.",
+        "source": "Vamos sempre em frente."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Não troques as duas: [[drept înainte]] é «em frente» e [[la dreapta]] é «à direita»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Înainte]] tem quatro sílabas, com a força no [[i]]: «â-na-IN-tê»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/drept",
+      "https://dexonline.ro/definitie/%C3%AEnainte",
+      "https://en.wiktionary.org/wiki/%C3%AEnainte"
+    ]
+  },
+  {
+    "id": "a1-u07.v.bulevard",
+    "target": "bulevard",
+    "translations": ["avenida"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "bulevarde",
+      "definite": "bulevardul"
+    },
+    "marks": {
+      "target": "bulevard",
+      "plural": "bulevard[e]",
+      "definite": "bulevard[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Locuiesc pe un bulevard mare.",
+        "source": "Moro numa avenida grande."
+      }
+    ],
+    "notes": [],
+    "sources": [
+      "https://dexonline.ro/definitie/bulevard",
+      "https://en.wiktionary.org/wiki/bulevard"
+    ]
+  },
+  {
+    "id": "a1-u07.v.metru",
+    "target": "metru",
+    "translations": ["metro (medida)"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "metri",
+      "definite": "metrul"
+    },
+    "marks": {
+      "target": "metru",
+      "plural": "metr[i]",
+      "definite": "metru[l]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Podul are o sută de metri.",
+        "source": "A ponte tem cem metros."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É só a medida. O metro em que se viaja tem outro nome."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/metru"]
+  },
+  {
+    "id": "a1-u07.v.central",
+    "target": "central",
+    "translations": ["central"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "centrală",
+      "masculine-plural": "centrali",
+      "feminine-plural": "centrale"
+    },
+    "marks": {
+      "target": "central",
+      "feminine": "central[ă]",
+      "masculine-plural": "central[i]",
+      "feminine-plural": "central[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem un apartament central.",
+        "source": "Temos um apartamento central."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/central", "https://en.wiktionary.org/wiki/central"]
+  }
+]
