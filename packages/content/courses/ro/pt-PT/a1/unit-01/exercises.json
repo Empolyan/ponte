@@ -266,6 +266,7 @@
       {
         "id": "a1-u01.ex.009.q2",
         "question": "Que nome ouves?",
+        "optionsSide": "target",
         "options": [
           {
             "id": "a",
@@ -845,6 +846,7 @@
       {
         "id": "a1-u01.ex.030.q2",
         "question": "Como se chama a pessoa que responde?",
+        "optionsSide": "target",
         "options": [
           {
             "id": "a",
