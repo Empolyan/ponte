@@ -205,11 +205,6 @@
         "exercise": "a1-u01.ex.024"
       },
       {
-        "id": "a1-u01.l3.s03",
-        "type": "exercise",
-        "exercise": "a1-u01.ex.025"
-      },
-      {
         "id": "a1-u01.l3.s04",
         "type": "tip",
         "title": "Um i que quase não se ouve",
@@ -219,6 +214,11 @@
         "id": "a1-u01.l3.s05",
         "type": "dialogue",
         "dialogue": "a1-u01.d.curso"
+      },
+      {
+        "id": "a1-u01.l3.s03",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.025"
       },
       {
         "id": "a1-u01.l3.s06",
@@ -320,11 +320,6 @@
         "exercise": "a1-u01.ex.036"
       },
       {
-        "id": "a1-u01.l4.s07",
-        "type": "exercise",
-        "exercise": "a1-u01.ex.037"
-      },
-      {
         "id": "a1-u01.l4.s08",
         "type": "vocab",
         "items": ["a1-u01.v.scuze", "a1-u01.v.imi-pare-rau"]
@@ -338,6 +333,11 @@
         "id": "a1-u01.l4.s10",
         "type": "exercise",
         "exercise": "a1-u01.ex.039"
+      },
+      {
+        "id": "a1-u01.l4.s07",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.037"
       },
       {
         "id": "a1-u01.l4.s11",

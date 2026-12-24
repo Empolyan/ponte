@@ -26,6 +26,15 @@ const translation = (n: number): Exercise => ({
   answers: ['casă'],
 });
 
+const dictation = (n: number): Exercise => ({
+  id: `ex-${n}`,
+  type: 'dictation',
+  trains: { vocab: ['v-1'], grammar: [] },
+  explanation: 'explicação',
+  phrase: { target: 'casă', source: 'casa' },
+  alternatives: [],
+});
+
 /** Unidade mínima válida: 10 palavras, 4 lições e 20 exercícios. */
 function makeUnit(): Unit {
   const exerciseStep = (n: number) => ({
@@ -75,14 +84,16 @@ function makeUnit(): Unit {
       },
     ],
     dialogues: [],
-    exercises: range(20).map(translation),
+    exercises: range(20).map((n) => (n % 2 === 1 ? translation(n) : dictation(n))),
     lessons: [
       lesson('l-1', [
         { id: 'st-v-1', type: 'vocab', items: range(5).map((n) => `v-${n}`) },
-        { id: 'st-v-2', type: 'vocab', items: range(5).map((n) => `v-${n + 5}`) },
         { id: 'st-g-1', type: 'grammar', note: 'g-1' },
       ]),
-      lesson('l-2', range(5).map(exerciseStep)),
+      lesson('l-2', [
+        { id: 'st-v-2', type: 'vocab', items: range(5).map((n) => `v-${n + 5}`) },
+        ...range(5).map(exerciseStep),
+      ]),
       lesson('l-3', [exerciseStep(6)]),
       lesson('l-4', [exerciseStep(7)]),
     ],
@@ -124,6 +135,13 @@ const wordBank = (bank: string[], answers: string[][], prompt = 'Uma casa.'): Ex
   answers,
   sentence: 'O casă.',
 });
+const tip = () => ({ id: 'st-t-1', type: 'tip' as const, title: 'dica', body: 'Lê isto.' });
+/** Passa um passo de uma lição para outra. */
+function moveStep(unit: Unit, id: string, from: number, to: number) {
+  const steps = unit.lessons[from]?.steps ?? [];
+  const index = steps.findIndex((step) => step.id === id);
+  unit.lessons[to]?.steps.push(...steps.splice(index, 1));
+}
 const toSource = (prompt: string, answers: string[]) =>
   ({ ...translation(1), direction: 'targetToSource', prompt, answers }) as Exercise;
 const options = (right: string, wrong: string) => [
@@ -272,6 +290,7 @@ describe('validateContent', () => {
       (u) => u.test.exercises.pop(),
       /exercise "a1-u01\.ex-20" nunca aparece/,
     ],
+    ['teste curto de mais', (u) => u.test.exercises.splice(0, 4), /o teste tem 8 exercícios/],
     [
       'contagens fora dos limites',
       (u) => (u.exercises = u.exercises.slice(0, 3)),
@@ -534,6 +553,56 @@ describe.each<[string, RegExp, Change, Change]>([
     },
     (u) => {
       setExercise(u, pairs(['casă', 'casa'], ['case', 'casas'], ['casa', 'a casa']));
+    },
+  ],
+  [
+    'palavras novas a mais numa lição',
+    /l-1: 10 palavras novas; o máximo por lição é 8/,
+    (u) => {
+      moveStep(u, 'st-v-2', 1, 0);
+    },
+    (u) => {
+      moveStep(u, 'st-v-2', 1, 2);
+    },
+  ],
+  [
+    'passos a mais sem exercício',
+    /l-1: 3 passos seguidos sem exercício, até a1-u01\.st-t-1/,
+    (u) => {
+      u.lessons[0]?.steps.push(tip());
+    },
+    (u) => {
+      u.lessons[0]?.steps.push({ id: 'st-ex-7', type: 'exercise', exercise: 'ex-7' }, tip());
+      u.lessons[3]?.steps.splice(0, 1, { id: 'st-t-2', type: 'tip', title: 'dica', body: 'x' });
+    },
+  ],
+  [
+    'exercícios seguidos do mesmo tipo',
+    /l-2: 3 exercícios seguidos do tipo translation, até a1-u01\.ex-3/,
+    (u) => {
+      setExercise(u, translation(2));
+    },
+    (u) => {
+      setExercise(u, translation(2));
+      u.lessons[1]?.steps.splice(2, 0, tip());
+    },
+  ],
+  [
+    'a mesma frase em exercícios seguidos',
+    /l-2: a1-u01\.ex-1 e a1-u01\.ex-2 usam a mesma frase \("o casă"\)/,
+    (u) => {
+      setExercise(u, toSource('O casă.', ['Uma casa.']));
+      setExercise(u, {
+        ...dictation(2),
+        phrase: { target: 'O casă!', source: 'Uma casa!' },
+      } as Exercise);
+    },
+    (u) => {
+      setExercise(u, toSource('O casă.', ['Uma casa.']));
+      setExercise(u, {
+        ...dictation(4),
+        phrase: { target: 'O casă!', source: 'Uma casa!' },
+      } as Exercise);
     },
   ],
   [

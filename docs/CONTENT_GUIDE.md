@@ -125,7 +125,7 @@ Todas as palavras romenas dos exercícios, exemplos e diálogos têm de já ter 
 | Notas de gramática   | 1 a 3 por unidade                     |
 | Teste da unidade     | 10 a 15 exercícios; passa-se com 70 % |
 
-Alterna os passos: nunca mais de dois seguidos sem o aluno fazer alguma coisa.
+Alterna os passos: nunca mais de dois seguidos sem o aluno fazer alguma coisa. Varia os exercícios: nunca mais de dois seguidos do mesmo tipo, nem a mesma frase em dois seguidos. O validador confirma estas regras, as palavras por lição e o tamanho do teste.
 
 ## 8. Ids
 

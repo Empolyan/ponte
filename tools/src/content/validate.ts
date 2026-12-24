@@ -20,6 +20,7 @@ import { checkWordBank, checkWrongOptions } from './alternatives.ts';
 import { checkAgainstCourse, checkGrading } from './consistency.ts';
 import { createCoverage, noteRichTexts, type Coverage } from './coverage.ts';
 import { createKnown, type Known } from './known.ts';
+import { checkRhythm } from './rhythm.ts';
 import { hasBrokenMarkup, normalise } from './text.ts';
 
 export interface Issue {
@@ -114,6 +115,7 @@ export function validateContent(root: string): Issue[] {
           ...unit.exercises.map((exercise) => ({ file: `${unitPath}/exercises.json`, exercise })),
         );
         checkUnit(unitPath, unit, language, introduced, coverage, report);
+        checkRhythm(`${unitPath}/lessons.json`, unit, language.code, report);
         checkMarkup(unitPath, unit, report);
         checkAlternatives(unitPath, unit, language, known, report);
         checkAudio(unitPath, unit, join(root, base, 'audio'), report);
