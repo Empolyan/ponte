@@ -12,6 +12,7 @@ import { createMemoryStorage } from '../../storage/memoryStorage.ts';
 import type { StorageAdapter } from '../../storage/storageAdapter.ts';
 import { makeUnit, word } from '../../test/course.ts';
 import { installSpeech, removeSpeech, type FakeSynth } from '../../test/fakeSpeech.ts';
+import { failedTest, lessonsDone, progressWith } from '../../test/progress.ts';
 import { renderApp } from '../../test/renderApp.tsx';
 import { heading, press } from '../../test/renderLesson.tsx';
 import { DAY, runSession, study, timeZone } from '../../test/study.ts';
@@ -215,7 +216,7 @@ describe('fazer a revisão', () => {
       expect(screen.getByText(`${total - 1} de ${total} certas à primeira`)).toBeVisible();
       expect(screen.getByText('Acertaste quando voltou.')).toBeVisible();
       expect(await screen.findByText(/ficou guardado/)).toBeVisible();
-      expect(screen.getByRole('link', { name: 'A seguir: Lição 2' })).toHaveAttribute(
+      expect(screen.getByRole('link', { name: 'A seguir: Lição 2 da unidade 1' })).toHaveAttribute(
         'href',
         '/lesson/t-u01.l2',
       );
@@ -332,6 +333,46 @@ describe('fazer a revisão', () => {
     const { router } = await open('/lesson/daily-review');
     expect(await screen.findByText(/voltam aqui no dia certo/)).toBeVisible();
     expect(router.state.location.pathname).toBe('/review');
+  });
+});
+
+describe('o que vem a seguir, no resumo', () => {
+  const lessons = ['l1', 'l2', 'l3', 'l4'];
+  const next = () => screen.findByRole('link', { name: /^A seguir/ });
+
+  it('depois da revisão diária, diz de que unidade é a revisão', async () => {
+    // Só a revisão da unidade 1 está por fazer.
+    const progress = { ...studied(['t-u01.l1'], 2), ...lessonsDone('t-u01', lessons) };
+    await open('/lesson/daily-review', storageOf(progress));
+    await screen.findByRole('progressbar');
+    for (let i = 0; i < 4; i++) await answer();
+    expect(heading('Revisão terminada')).toBeInTheDocument();
+    expect(await next()).toHaveAccessibleName('A seguir: Revisão da unidade 1');
+    expect(await next()).toHaveAttribute('href', '/lesson/t-u01.rev');
+  });
+
+  it('com um teste antigo por passar, diz de que unidade é o teste', async () => {
+    const progress = progressWith([], {
+      lessons: {
+        ...lessonsDone('t-u01').lessons,
+        't-u01.test': failedTest,
+        ...lessonsDone('t-u02', [...lessons, 'rev']).lessons,
+      },
+    });
+    await open('/lesson/t-u02.test', storageOf(progress));
+    await userEvent.click(await screen.findByRole('button', { name: 'Começar o teste' }));
+    for (let i = 0; i < 5; i++) await answer();
+    expect(heading('Passaste no teste')).toBeInTheDocument();
+    expect(await next()).toHaveAccessibleName('A seguir: Teste da unidade 1');
+    expect(await next()).toHaveAttribute('href', '/lesson/t-u01.test');
+  });
+
+  it('dentro da mesma unidade, chega dizer o que é', async () => {
+    await open('/lesson/t-u01.rev', storageOf(progressWith([], lessonsDone('t-u01', lessons))));
+    await screen.findByRole('progressbar');
+    for (let i = 0; i < 4; i++) await answer();
+    expect(heading('Revisão terminada')).toBeInTheDocument();
+    expect(await next()).toHaveAccessibleName('A seguir: Teste');
   });
 });
 

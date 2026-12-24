@@ -899,6 +899,18 @@ msgid "path.testFailed"
 msgstr "Teste por passar: {best}"
 
 #. js-lingui-explicit-id
+msgid "path.unitLesson"
+msgstr "Lição {number} da unidade {unit}"
+
+#. js-lingui-explicit-id
+msgid "path.unitReview"
+msgstr "Revisão da unidade {unit}"
+
+#. js-lingui-explicit-id
+msgid "path.unitTest"
+msgstr "Teste da unidade {unit}"
+
+#. js-lingui-explicit-id
 msgid "pieces.bank"
 msgstr "Palavras disponíveis"
 

@@ -29,7 +29,7 @@ interface LessonSummaryProps {
 export function LessonSummary({ session, plan, unit, isSaved, onRestart }: LessonSummaryProps) {
   const { i18n } = useLingui();
   const { next, current } = usePath();
-  const { name } = usePathLabels();
+  const { name, nameInUnit } = usePathLabels();
   const summary = summarizeSession(session, plan);
   const { total, correct, almost, isPassed, toReview, seconds } = summary;
   const percent = (value: number) =>
@@ -46,11 +46,12 @@ export function LessonSummary({ session, plan, unit, isSaved, onRestart }: Lesso
     test: i18n._('summary.restartTest'),
   };
   const following = next?.id === plan.id ? undefined : next;
-  // A primeira lição de uma unidade diz-se pela unidade: «Lição 1» podia ser desta.
+  // `current` é a unidade do que vem a seguir. Se for outra, «Revisão» parecia a que se acabou de fazer.
   const followingName =
-    following?.number === 1 && current
-      ? i18n._('unit.number', { number: current.ref.number })
-      : following && name(following);
+    following &&
+    (current && current.unit.id !== unit?.id
+      ? nameInUnit(following, current.ref.number)
+      : name(following));
   const skippedTypes = typesSkipped(session, plan);
   const skippedSpeaking = skippedTypes.filter((type) => type === 'speaking').length;
   const skippedSound = skippedTypes.length - skippedSpeaking;
@@ -99,7 +100,7 @@ export function LessonSummary({ session, plan, unit, isSaved, onRestart }: Lesso
       <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         {isFailed && <div className="sm:w-64">{restart}</div>}
         {following && (
-          <div className={isFailed ? '' : 'sm:w-64'}>
+          <div className={isFailed ? '' : 'sm:min-w-64'}>
             {/* Um teste por passar não tranca nada: pode seguir-se já para a lição nova. */}
             <ButtonLink
               to="/lesson/$lessonId"
