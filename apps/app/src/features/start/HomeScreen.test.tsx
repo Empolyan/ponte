@@ -112,6 +112,18 @@ it('num nível novo, o anterior fica por baixo, com o que lá falta', async () =
   );
 });
 
+it('o nível seguinte continua à vista, e só se diz em preparação enquanto não tiver unidades', async () => {
+  const options = { units, plannedUnits: 12 };
+  const { unmount } = await renderApp('/', undefined, options);
+  const soon = await screen.findByRole('heading', { name: 'Em preparação' });
+  expect(soon.parentElement).toHaveTextContent('A2Vida quotidiana');
+  unmount();
+  await renderApp('/', undefined, { ...options, inFirstLevel: 3 });
+  const next = await screen.findByRole('heading', { name: 'Níveis seguintes' });
+  expect(next.parentElement).toHaveTextContent('A2Vida quotidiana');
+  expect(screen.queryByRole('heading', { name: 'Em preparação' })).toBeNull();
+});
+
 it('depois de não passar no teste, pode repetir-se ou seguir já para a unidade seguinte', async () => {
   const lessons = lessonsDone('t-u01', ['l1', 'l2', 'l3', 'l4', 'rev']);
   await renderApp('/lesson/t-u01.test', storageWith(progressWith([], lessons)), { units });

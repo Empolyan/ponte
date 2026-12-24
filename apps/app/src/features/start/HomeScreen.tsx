@@ -24,7 +24,8 @@ export function HomeScreen() {
   if (!current) return null;
   const position = course.levels.findIndex(({ level }) => level === current.ref.level);
   const started = course.levels.slice(0, position + 1).reverse();
-  const later = course.levels.slice(position + 1).filter((level) => level.units.length === 0);
+  const later = course.levels.slice(position + 1);
+  const isLaterReady = later.some((level) => level.units.length > 0);
 
   return (
     <div className="max-w-book px-gutter mx-auto w-full pt-5 pb-10 lg:my-auto lg:py-10">
@@ -51,7 +52,9 @@ export function HomeScreen() {
 
       {later.length > 0 && (
         <section className="text-note text-ink-soft mt-10 lg:mt-14">
-          <h2 className="font-strong">{i18n._('home.later')}</h2>
+          <h2 className="font-strong">
+            {isLaterReady ? i18n._('home.nextLevels') : i18n._('home.later')}
+          </h2>
           <ul className="mt-1 lg:grid lg:grid-cols-3 lg:gap-x-8">
             {later.map(({ level, title }) => (
               <li key={level} className="border-rule flex flex-wrap gap-x-3 border-b py-2">

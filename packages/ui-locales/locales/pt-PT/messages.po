@@ -511,6 +511,10 @@ msgid "home.missingUnits"
 msgstr "{count, plural, one {Mais # unidade em preparação} other {Mais # unidades em preparação}}"
 
 #. js-lingui-explicit-id
+msgid "home.nextLevels"
+msgstr "Níveis seguintes"
+
+#. js-lingui-explicit-id
 msgid "home.noReview"
 msgstr "Nada para rever hoje"
 
