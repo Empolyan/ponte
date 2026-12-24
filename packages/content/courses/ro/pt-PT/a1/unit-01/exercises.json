@@ -172,7 +172,7 @@
         "correct": true
       }
     ],
-    "explanation": "[[Ș]] é o «ch» de «chá», e a força do nome está no início: «CHTÊ-fan». Sem a vírgula, [[s]] lê-se como em «sol». [[Timișoara]] também tem [[ș]], mas no meio."
+    "explanation": "[[Ș]] é o «ch» de «chá», e a força do nome está no início: «CHTÊ-fan», com o «n» bem dito. Sem a vírgula, [[s]] lê-se como em «sol». [[Timișoara]] também tem [[ș]], mas no meio."
   },
   {
     "id": "a1-u01.ex.007",
@@ -929,6 +929,9 @@
       "Se faz favor, qual é o seu nome?",
       "Se faz favor, como se chamam?",
       "Qual o seu nome, por favor?",
+      "Como se chamam vocês, faz favor?",
+      "Quais são os vossos nomes, faz favor?",
+      "Por favor, como é o seu nome?",
       "Como é o seu nome, por favor?",
       "Como é que se chama o senhor, por favor?",
       "Como é que se chama a senhora, por favor?",
