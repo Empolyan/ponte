@@ -2,6 +2,9 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { fakeVoice, sequence, walkLesson, type Outcome } from './unit.ts';
 
+// Cada teste faz a unidade quase toda: em paralelo demora uma fração do tempo.
+test.describe.configure({ mode: 'parallel' });
+
 const heading = (page: Page, name?: string | RegExp) =>
   page.getByRole('heading', { level: 1, ...(name && { name }) });
 const [first] = sequence;
