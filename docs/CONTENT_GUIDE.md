@@ -97,6 +97,11 @@ Uma nota ensina **uma** ideia, por esta ordem:
 5. `examples`: frases que o aluno pode usar.
 6. `commonMistakes`: erros que um português faria mesmo.
 
+Na lição, a app mostra o título, o `summary`, as tabelas, os exemplos e os erros típicos. A `explanation` e a `comparison` ficam fechadas e abrem com um toque; na área Gramática está tudo à vista. Por isso:
+
+- o resumo e as tabelas têm de bastar para fazer os exercícios que vêm a seguir;
+- a explicação tem quatro parágrafos curtos, no máximo.
+
 Exemplo de erro típico: _Am 20 ani_ → _Am 20 **de** ani_. De 20 a 100, o romeno põe _de_ entre o número e o substantivo. Acima de 100, contam os dois últimos algarismos: há _de_ se forem 00 ou de 20 a 99 (_120 **de** ani_), mas não de 01 a 19 (_101 ani, 119 ani_).
 
 Os exemplos e as tabelas usam só palavras já dadas. Se a nota precisa de uma palavra que vem mais à frente na mesma unidade, ou se troca a palavra, ou se muda a nota de sítio.

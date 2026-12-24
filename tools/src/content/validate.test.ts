@@ -714,6 +714,16 @@ describe.each<[string, RegExp, Change, Change]>([
     () => undefined,
   ],
   [
+    'uma nota de gramática longa demais',
+    /g-1: a explicação tem 5 parágrafos; o máximo é 4/,
+    (u) => {
+      firstNote(u).explanation = range(5).map((n) => `Parágrafo ${n}.`);
+    },
+    (u) => {
+      firstNote(u).explanation = range(4).map((n) => `Parágrafo ${n}.`);
+    },
+  ],
+  [
     'marcação mal fechada',
     /st-t-1: marcação mal fechada/,
     (u) => {

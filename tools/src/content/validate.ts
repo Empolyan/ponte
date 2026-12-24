@@ -34,6 +34,9 @@ export const UNIT_LIMITS = { vocab: [10, 48], exercises: [15, 120] } as const;
 /** Vezes que uma palavra se pratica na unidade que a ensina, sem contar o teste. */
 export const MIN_PRACTICE = 2;
 
+/** Parágrafos da explicação de uma nota. Mais do que isto, passa-se os olhos. */
+export const MAX_NOTE_PARAGRAPHS = 4;
+
 /** Ficheiros de cada unidade; `unit.json` tem os restantes campos. */
 const UNIT_PARTS = ['vocab', 'grammar', 'dialogues', 'exercises', 'lessons'] as const;
 
@@ -332,6 +335,13 @@ function checkUnit(
     );
     if (!isReviewed) {
       report(file, `${note.id}: falta um exercício sem som, fora do teste, que treine esta nota`);
+    }
+    const { length } = note.explanation;
+    if (length > MAX_NOTE_PARAGRAPHS) {
+      report(
+        file,
+        `${note.id}: a explicação tem ${length} parágrafos; o máximo é ${MAX_NOTE_PARAGRAPHS}`,
+      );
     }
   }
 
