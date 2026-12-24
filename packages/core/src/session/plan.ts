@@ -1,0 +1,66 @@
+import {
+  isSupportedExercise,
+  type CourseLanguages,
+  type SupportedExercise,
+} from '../answers/gradeExercise.ts';
+import type { Step, Unit } from '../schemas/content.ts';
+import { hashText } from './random.ts';
+
+export type SessionKind = 'lesson' | 'review' | 'test';
+
+/** Conteúdo de uma sessão. Não se guarda: volta a fazer-se a partir da unidade. */
+export interface SessionPlan {
+  /** Id da lição, da revisão ou do teste. */
+  id: string;
+  kind: SessionKind;
+  steps: readonly Step[];
+  exercises: ReadonlyMap<string, SupportedExercise>;
+  /** Nota mínima, de 0 a 1. Só nos testes. */
+  passingScore: number | null;
+  /** Textos de cada palavra da unidade, para saber que par de `matchPairs` a treina. */
+  wordTexts: ReadonlyMap<string, readonly string[]>;
+  languages: CourseLanguages;
+  /** Muda quando os passos ou os exercícios mudam. */
+  fingerprint: string;
+}
+
+/**
+ * Prepara uma lição, a revisão ou o teste de uma unidade, pelo id. `null` se o id não existir.
+ * Deixa de fora os exercícios ainda sem suporte.
+ */
+export function planSession(
+  unit: Unit,
+  id: string,
+  languages: CourseLanguages,
+): SessionPlan | null {
+  const { test, review } = unit;
+  const isTest = id === test.id;
+  const lesson = [...unit.lessons, review].find((candidate) => candidate.id === id);
+  if (!isTest && !lesson) return null;
+
+  const all = new Map(unit.exercises.map((exercise) => [exercise.id, exercise]));
+  const exercises = new Map<string, SupportedExercise>();
+  const steps = (
+    lesson?.steps ??
+    test.exercises.map((exercise): Step => ({ id: exercise, type: 'exercise', exercise }))
+  ).filter((step) => {
+    if (step.type !== 'exercise') return true;
+    const exercise = all.get(step.exercise);
+    if (!exercise || !isSupportedExercise(exercise)) return false;
+    exercises.set(exercise.id, exercise);
+    return true;
+  });
+
+  return {
+    id,
+    kind: isTest ? 'test' : id === review.id ? 'review' : 'lesson',
+    steps,
+    exercises,
+    passingScore: isTest ? test.passingScore : null,
+    wordTexts: new Map(
+      unit.vocab.map((item) => [item.id, [item.target, ...Object.values(item.forms)]]),
+    ),
+    languages,
+    fingerprint: hashText(JSON.stringify([steps, [...exercises.values()]])).toString(36),
+  };
+}

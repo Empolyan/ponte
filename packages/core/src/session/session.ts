@@ -1,0 +1,308 @@
+import { z } from 'zod';
+import {
+  gradeExercise,
+  joinPieces,
+  type ExerciseGrade,
+  type ExerciseResponse,
+  type SupportedExercise,
+  type SupportedExerciseType,
+} from '../answers/gradeExercise.ts';
+import type { AnswerResult } from '../answers/gradeWritten.ts';
+import { idSchema } from '../schemas/common.ts';
+import type { Step } from '../schemas/content.ts';
+import type { SessionPlan } from './plan.ts';
+import { shuffle } from './random.ts';
+
+export const answerResultSchema = z.enum(['correct', 'almost', 'wrong']);
+
+const logEntrySchema = z.strictObject({
+  step: idSchema,
+  /** Instante em que o passo acabou, em milissegundos. */
+  at: z.int().nonnegative(),
+  /** Tempo de estudo neste passo. */
+  seconds: z.int().nonnegative(),
+  outcome: z.enum(['seen', 'skipped', ...answerResultSchema.options]),
+  /** Resultado de cada campo do exercício. Vazio nos outros passos. */
+  fields: z.array(answerResultSchema),
+});
+
+/** Sessão a meio, pronta a guardar em JSON. Só se altera com as funções deste ficheiro. */
+export const sessionSchema = z
+  .strictObject({
+    version: z.literal(1),
+    plan: idSchema,
+    fingerprint: z.string(),
+    seed: z.int(),
+    startedAt: z.int().nonnegative(),
+    /** Último instante contado como estudo. */
+    clock: z.int().nonnegative(),
+    /** Ids dos passos, com as repetições no fim. */
+    queue: z.array(idSchema),
+    position: z.int().nonnegative(),
+    /** Um registo por passo feito; o do passo atual só existe depois da resposta. */
+    log: z.array(logEntrySchema),
+  })
+  .refine(
+    ({ queue, position, log }) =>
+      position <= queue.length &&
+      log.length <= queue.length &&
+      (log.length === position || log.length === position + 1) &&
+      log.every(({ step }, i) => step === queue[i]),
+    'a sessão guardada não é coerente',
+  );
+export type Session = z.infer<typeof sessionSchema>;
+
+/** Vezes que um exercício pode aparecer: a primeira e as repetições depois de errar. */
+export const MAX_ATTEMPTS = 3;
+/** Tempo máximo contado num passo: acima disto, a pessoa parou. */
+export const MAX_STEP_SECONDS = 180;
+
+/** «Agora não posso»: exigem som ou voz. */
+const SKIPPABLE: readonly SupportedExerciseType[] = ['dictation', 'listening', 'speaking'];
+
+interface StartOptions {
+  /** Instante atual, em milissegundos. */
+  now: number;
+  /** Número inteiro qualquer, que decide a ordem das alternativas. */
+  seed: number;
+}
+
+export const startSession = (plan: SessionPlan, { now, seed }: StartOptions): Session => ({
+  version: 1,
+  plan: plan.id,
+  fingerprint: plan.fingerprint,
+  seed,
+  startedAt: now,
+  clock: now,
+  queue: plan.steps.map(({ id }) => id),
+  position: 0,
+  log: [],
+});
+
+/**
+ * Retoma uma sessão guardada. Começa uma nova se não houver nenhuma, se já tinha acabado, se estiver
+ * estragada ou se o conteúdo mudou entretanto.
+ */
+export function resumeSession(
+  saved: unknown,
+  plan: SessionPlan,
+  options: StartOptions,
+): { session: Session; isResumed: boolean } {
+  const { data } = sessionSchema.safeParse(saved);
+  if (
+    !data ||
+    data.plan !== plan.id ||
+    data.fingerprint !== plan.fingerprint ||
+    data.queue.some((id) => !plan.steps.some((step) => step.id === id)) ||
+    isFinished(data)
+  ) {
+    return { session: startSession(plan, options), isResumed: false };
+  }
+  // Se já tinha respondido, viu a correção: segue para o passo seguinte.
+  const position = data.log.length;
+  return { session: { ...data, position, clock: options.now }, isResumed: true };
+}
+
+export const isFinished = ({ position, queue }: Session) => position >= queue.length;
+const isAnswered = ({ position, log }: Session) => log.length > position;
+
+export type SessionStep =
+  | { type: 'content'; step: Exclude<Step, { type: 'exercise' }> }
+  | {
+      type: 'exercise';
+      step: Extract<Step, { type: 'exercise' }>;
+      /** Já com as alternativas e as peças baralhadas. */
+      exercise: SupportedExercise;
+      /** As duas colunas de `matchPairs`, baralhadas. `null` nos outros tipos. */
+      columns: { targets: string[]; sources: string[] } | null;
+      /** 1 na primeira vez; mais nas repetições. */
+      attempt: number;
+      isAnswered: boolean;
+      /** Pode usar `skipStep`: exercício de ouvir ou de falar. */
+      canSkip: boolean;
+    };
+
+/** Passo a mostrar, ou `null` se a sessão acabou. */
+export function currentStep(session: Session, plan: SessionPlan): SessionStep | null {
+  const id = session.queue[session.position];
+  const step = plan.steps.find((candidate) => candidate.id === id);
+  if (!step) return null;
+  if (step.type !== 'exercise') return { type: 'content', step };
+  const exercise = plan.exercises.get(step.exercise);
+  if (!exercise) return null;
+  const attempt = session.queue.slice(0, session.position + 1).filter((q) => q === id).length;
+  return {
+    type: 'exercise',
+    step,
+    ...arrange(exercise, `${session.seed}:${step.id}:${attempt}`),
+    attempt,
+    isAnswered: isAnswered(session),
+    canSkip: SKIPPABLE.includes(exercise.type),
+  };
+}
+
+/**
+ * Avalia a resposta ao exercício atual e devolve a sessão já com o registo. Depois de mostrar a
+ * correção, chama `continueSession`. Só a primeira resposta conta.
+ */
+export function answerStep(
+  session: Session,
+  plan: SessionPlan,
+  response: ExerciseResponse,
+  now: number,
+): { session: Session; grade: ExerciseGrade } {
+  const current = currentStep(session, plan);
+  if (current?.type !== 'exercise') throw new Error('o passo atual não é um exercício');
+  const grade = gradeExercise(current.exercise, response, plan.languages);
+  if (current.isAnswered) return { session, grade };
+
+  const logged = log(session, current.step.id, grade.result, now, grade);
+  const isRepeated =
+    grade.result === 'wrong' && plan.kind !== 'test' && current.attempt < MAX_ATTEMPTS;
+  return {
+    session: isRepeated ? { ...logged, queue: [...logged.queue, current.step.id] } : logged,
+    grade,
+  };
+}
+
+/** Passa ao passo seguinte. Num exercício sem resposta, não faz nada. */
+export function continueSession(session: Session, plan: SessionPlan, now: number): Session {
+  const current = currentStep(session, plan);
+  if (!current) return session;
+  if (current.type === 'exercise') {
+    return current.isAnswered ? { ...session, position: session.position + 1 } : session;
+  }
+  return { ...log(session, current.step.id, 'seen', now), position: session.position + 1 };
+}
+
+/** «Agora não posso»: passa à frente sem contar como erro nem como treino. */
+export function skipStep(session: Session, plan: SessionPlan, now: number): Session {
+  const current = currentStep(session, plan);
+  if (current?.type !== 'exercise' || !current.canSkip || current.isAnswered) return session;
+  return { ...log(session, current.step.id, 'skipped', now), position: session.position + 1 };
+}
+
+/** Passos feitos e por fazer. O total cresce com as repetições, mas a fração nunca desce. */
+export const sessionProgress = ({ queue, log: { length } }: Session) => ({
+  done: length,
+  total: queue.length,
+});
+
+export interface SessionSummary {
+  /** Exercícios respondidos, sem os saltados. */
+  total: number;
+  /** Certos, quase certos e errados à primeira. */
+  correct: number;
+  almost: number;
+  wrong: number;
+  /** Saltados sem nunca terem sido respondidos. */
+  skipped: number;
+  /** De 0 a 1, à primeira. «Quase» conta como acerto. `null` se nada foi respondido. */
+  score: number | null;
+  /** Resultado do teste. `null` nas lições, nas revisões e a meio de um teste. */
+  isPassed: boolean | null;
+  toReview: {
+    exercise: SupportedExercise;
+    result: Exclude<AnswerResult, 'correct'>;
+    /** Acertou depois, numa repetição. */
+    isRecovered: boolean;
+  }[];
+  /** Tempo de estudo. */
+  seconds: number;
+}
+
+export function summarizeSession(session: Session, plan: SessionPlan): SessionSummary {
+  const count = { seen: 0, skipped: 0, correct: 0, almost: 0, wrong: 0 };
+  const toReview: SessionSummary['toReview'] = [];
+  for (const { step, outcome } of firstAttempts(session)) {
+    count[outcome]++;
+    if (outcome !== 'almost' && outcome !== 'wrong') continue;
+    const found = plan.steps.find(({ id }) => id === step);
+    const exercise = found?.type === 'exercise' && plan.exercises.get(found.exercise);
+    if (!exercise) continue;
+    const isRecovered =
+      outcome === 'wrong' &&
+      session.log.some((entry) => entry.step === step && isRight(entry.outcome));
+    toReview.push({ exercise, result: outcome, isRecovered });
+  }
+  const { correct, almost, wrong, skipped } = count;
+  const total = correct + almost + wrong;
+  const score = total === 0 ? null : (correct + almost) / total;
+  return {
+    total,
+    correct,
+    almost,
+    wrong,
+    skipped,
+    score,
+    isPassed:
+      plan.passingScore === null || !isFinished(session)
+        ? null
+        : score !== null && score >= plan.passingScore,
+    toReview,
+    seconds: session.log.reduce((sum, { seconds }) => sum + seconds, 0),
+  };
+}
+
+type LogEntry = Session['log'][number];
+
+const isRight = (outcome: LogEntry['outcome']) => outcome === 'correct' || outcome === 'almost';
+
+/** Primeira passagem por cada passo: as repetições vêm logo a seguir ao erro e medem pouco. */
+export const firstAttempts = ({ log: entries }: Session): LogEntry[] =>
+  entries.filter(({ step }, i) => entries.findIndex((entry) => entry.step === step) === i);
+
+function log(
+  session: Session,
+  step: string,
+  outcome: LogEntry['outcome'],
+  now: number,
+  grade?: ExerciseGrade,
+): Session {
+  const elapsed = Math.round((now - session.clock) / 1000);
+  const entry: LogEntry = {
+    step,
+    at: now,
+    seconds: Math.min(Math.max(elapsed, 0), MAX_STEP_SECONDS),
+    outcome,
+    fields: grade?.fields.map(({ result }) => result) ?? [],
+  };
+  return { ...session, clock: now, log: [...session.log, entry] };
+}
+
+/** Baralha o que a pessoa vai escolher, sem deixar a resposta à vista. */
+function arrange(
+  exercise: SupportedExercise,
+  seed: string,
+): { exercise: SupportedExercise; columns: { targets: string[]; sources: string[] } | null } {
+  switch (exercise.type) {
+    case 'multipleChoice':
+    case 'chooseForm':
+      return { exercise: { ...exercise, options: shuffle(exercise.options, seed) }, columns: null };
+    case 'listening': {
+      const questions = exercise.questions.map((question) => ({
+        ...question,
+        options: shuffle(question.options, `${seed}:${question.id}`),
+      }));
+      return { exercise: { ...exercise, questions }, columns: null };
+    }
+    case 'wordBank': {
+      const answers = exercise.answers.map(joinPieces);
+      const bank = shuffle(exercise.bank, seed, (order) =>
+        answers.some((answer) => joinPieces(order).startsWith(answer)),
+      );
+      return { exercise: { ...exercise, bank }, columns: null };
+    }
+    case 'matchPairs': {
+      const pairs = shuffle(exercise.pairs, `${seed}:targets`);
+      const sources = shuffle(
+        pairs.map(({ source }) => source),
+        `${seed}:sources`,
+        (order) => order.every((source, i) => source === pairs[i]?.source),
+      );
+      return { exercise, columns: { targets: pairs.map(({ target }) => target), sources } };
+    }
+    default:
+      return { exercise, columns: null };
+  }
+}
