@@ -48,6 +48,7 @@ export {
   type ItemSchedule,
   type ItemState,
 } from './review/agenda.ts';
+export { recalledVocabId } from './review/recallExercise.ts';
 export {
   DEFAULT_REVIEW_LIMIT,
   planDailyReview,

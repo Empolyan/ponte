@@ -84,3 +84,14 @@
 ## ADR-018 — Nenhuma resposta certa dada como errada
 
 2026-12-24. Não há revisor humano, e recusar uma resposta certa é o erro que mais desanima. **Decisão:** o validador corre o próprio motor da app sobre todas as respostas aceites e alternativas erradas, e confronta cada exercício com as traduções que o curso dá noutros sítios (vocabulário, exemplos, diálogos, exercícios). As respostas aceites podem juntar variantes numa linha, com `( | )`, para as listas serem completas e fáceis de rever.
+
+## ADR-019 — Ecrãs da revisão e cópias do progresso
+
+2026-12-24. **Decisão:**
+
+- A pessoa vê só o que a próxima sessão treina, nunca o total em atraso. Acabada uma sessão, o dia fica feito, mesmo que sobre alguma coisa. A duração estima-se em 40 segundos por exercício.
+- Uma unidade só conta como feita com o teste passado, mas não passar nunca tranca a seguinte.
+- O ficheiro exportado leva o progresso e as definições, e nada sobre a pessoa ou o dispositivo. Importar junta ao que já existe. As definições só se aplicam se a pessoa quiser; o acordo para falar nunca se importa, porque se dá em cada dispositivo.
+- No APK, a cópia sai pelo menu de partilha do Android (`@capacitor/filesystem` e `@capacitor/share`). O `FileProvider` só dá acesso à pasta `exports/` da cache.
+- O lembrete de exportar aparece a partir de 3 dias de estudo, no máximo num dia por mês.
+- No browser, o percurso completo testa-se numa só unidade; as outras têm um teste rápido que mostra cada passo. O tempo não cresce com o conteúdo.
