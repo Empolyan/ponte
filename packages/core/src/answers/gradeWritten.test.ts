@@ -67,7 +67,11 @@ describe('gradeWritten na língua-alvo', () => {
   });
 
   it('mostra a resposta mais parecida; sem semelhança, a principal', () => {
-    const answers = ['Eu am un frate și o soră.', 'Am un frate și o soră.', 'Am o soră și un frate.'];
+    const answers = [
+      'Eu am un frate și o soră.',
+      'Am un frate și o soră.',
+      'Am o soră și un frate.',
+    ];
     expect(inTarget('Am o sora si o frate', ...answers).answer).toBe(answers[2]);
     expect(inTarget('Sunt', 'Eu sunt acasă', 'Sunt acasă').answer).toBe('Sunt acasă');
     expect(inTarget('', ...answers).answer).toBe(answers[0]);
