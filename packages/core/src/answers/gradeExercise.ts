@@ -109,7 +109,7 @@ export function gradeExercise(
       if (exercise.direction === 'sourceToTarget') {
         return overall([inTarget(text, exercise.answers)]);
       }
-      const grade = gradeWritten(text, exercise.answers, { source });
+      const grade = gradeWritten(text, exercise.answers, { source, names: target });
       return overall([{ ...grade, given: text, side: 'source' }]);
     }
     case 'dictation': {

@@ -412,7 +412,7 @@
     "id": "a1-u03.ex.016",
     "type": "inflection",
     "trains": {
-      "vocab": ["a1-u03.v.a-avea", "a1-u02.v.noi", "a1-u02.v.voi", "a1-u02.v.ei"],
+      "vocab": ["a1-u03.v.a-avea"],
       "grammar": ["a1-u03.g.a-avea"]
     },
     "lemma": "a avea",
@@ -471,7 +471,7 @@
     "id": "a1-u03.ex.019",
     "type": "listening",
     "trains": {
-      "vocab": ["a1-u03.v.caine", "a1-u03.v.pisica", "a1-u03.v.a-avea"],
+      "vocab": ["a1-u03.v.caine", "a1-u03.v.a-avea"],
       "grammar": ["a1-u03.g.generos"]
     },
     "transcript": [
@@ -992,7 +992,7 @@
     "id": "a1-u03.ex.038",
     "type": "listening",
     "trains": {
-      "vocab": ["a1-u03.v.mama", "a1-u03.v.bunica", "a1-u03.v.sot", "a1-u03.v.tata"],
+      "vocab": ["a1-u03.v.mama", "a1-u03.v.bunica", "a1-u03.v.tata"],
       "grammar": []
     },
     "transcript": [
@@ -1080,7 +1080,7 @@
     "id": "a1-u03.ex.040",
     "type": "dictation",
     "trains": {
-      "vocab": ["a1-u03.v.bunic", "a1-u03.v.sotie"],
+      "vocab": ["a1-u03.v.bunic"],
       "grammar": []
     },
     "phrase": {
@@ -1119,7 +1119,7 @@
     "id": "a1-u03.ex.042",
     "type": "multipleChoice",
     "trains": {
-      "vocab": ["a1-u03.v.sapte", "a1-u03.v.sase"],
+      "vocab": ["a1-u03.v.sapte"],
       "grammar": []
     },
     "prompt": "șapte",
@@ -1345,7 +1345,7 @@
     "id": "a1-u03.ex.050",
     "type": "multipleChoice",
     "trains": {
-      "vocab": ["a1-u03.v.sotie", "a1-u03.v.femeie"],
+      "vocab": ["a1-u03.v.sotie"],
       "grammar": []
     },
     "prompt": "És casado com a Ana, que é romena. Como dizes que tens uma mulher romena?",
@@ -1458,7 +1458,7 @@
     "id": "a1-u03.ex.054",
     "type": "listening",
     "trains": {
-      "vocab": ["a1-u03.v.mama", "a1-u03.v.frate", "a1-u02.v.inginer"],
+      "vocab": ["a1-u03.v.frate", "a1-u02.v.inginer"],
       "grammar": ["a1-u03.g.a-avea"]
     },
     "transcript": [

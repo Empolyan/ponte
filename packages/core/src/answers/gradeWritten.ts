@@ -37,8 +37,12 @@ export type TargetLanguage = Pick<
   'code' | 'diacriticFolding' | 'forbiddenCharacters' | 'specialCharacters'
 >;
 
-/** Língua em que se escreve: a configuração da língua-alvo, ou o código da língua de origem. */
-export type WritingLanguage = { target: TargetLanguage; isSpoken?: boolean } | { source: string };
+/**
+ * Língua em que se escreve: a configuração da língua-alvo, ou o código da língua de origem. Um texto na
+ * língua de origem pode ter nomes da língua-alvo (`Timișoara`), e `names` diz que letras são essas.
+ */
+export type WritingLanguage =
+  { target: TargetLanguage; isSpoken?: boolean } | { source: string; names?: TargetLanguage };
 
 /** Pedaço de palavra entre espaços, hífenes ou apóstrofos. */
 interface Atom {
@@ -52,6 +56,8 @@ interface Rules {
   replacements: TargetLanguage['forbiddenCharacters'];
   fold: (letter: string) => string;
   signOf: (letter: string) => LetterSign | null;
+  /** Letra que o teclado da pessoa pode não ter: num nome próprio, não se pede. */
+  isForeign: (letter: string) => boolean;
   joiners: 'strict' | 'asSpace' | 'silent';
 }
 
@@ -105,9 +111,11 @@ function rulesOf(language: WritingLanguage): Rules {
   if ('source' in language) {
     return {
       locale: language.source,
-      replacements: [],
+      replacements: language.names?.forbiddenCharacters ?? [],
       fold: (letter) => letter.normalize('NFD').replace(/\p{M}+/gu, ''),
       signOf: () => null,
+      isForeign: (letter) =>
+        language.names?.specialCharacters.some(({ lower }) => lower === letter) ?? false,
       joiners: 'asSpace',
     };
   }
@@ -118,6 +126,7 @@ function rulesOf(language: WritingLanguage): Rules {
     replacements: forbiddenCharacters,
     fold: (letter) => diacriticFolding[letter] ?? letter,
     signOf: (letter) => specialCharacters.find(({ lower }) => lower === letter)?.sign ?? null,
+    isForeign: () => false,
     joiners: language.isSpoken ? 'silent' : 'strict',
   };
 }
@@ -173,7 +182,11 @@ function compare(given: Atom[], expected: Atom[], rules: Rules): WordIssue[] | n
       else if (base !== '' && rest.startsWith(base)) {
         rest = rest.slice(base.length);
         const index = Array.from(word.word).length;
-        word.missing.push({ kind: 'sign', index, letter, base, sign: rules.signOf(letter) });
+        const [initial = raw] = word.word;
+        const isName = initial !== initial.toLocaleLowerCase(rules.locale);
+        if (!(isName && rules.isForeign(letter))) {
+          word.missing.push({ kind: 'sign', index, letter, base, sign: rules.signOf(letter) });
+        }
       } else return null;
       word.word += raw;
     }

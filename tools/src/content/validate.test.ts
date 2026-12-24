@@ -108,6 +108,18 @@ function firstWord(unit: Unit) {
   return word;
 }
 
+function secondWord(unit: Unit, target: string, translation: string) {
+  const word = unit.vocab[1];
+  if (!word) throw new Error('a unidade só tem uma palavra');
+  Object.assign(word, {
+    target,
+    translations: [translation],
+    partOfSpeech: 'adverb',
+    gender: undefined,
+    forms: {},
+  });
+}
+
 function setExercise(unit: Unit, exercise: Exercise) {
   unit.exercises = unit.exercises.map((other) => (other.id === exercise.id ? exercise : other));
 }
@@ -513,6 +525,23 @@ describe.each<[string, RegExp, Change, Change]>([
     (u) => {
       const prompt = 'Uma casa. (à letra)';
       setExercise(u, { ...translation(1), prompt, answers: ['Case.'] } as Exercise);
+    },
+  ],
+  [
+    'palavra em trains que não está no exercício',
+    /ex-1: diz que treina "mare" \(a1-u01\.v-2\), mas a palavra não está no exercício/,
+    (u) => {
+      secondWord(u, 'mare', 'grande');
+      setExercise(u, { ...translation(1), trains: { vocab: ['v-2'], grammar: [] } } as Exercise);
+    },
+    (u) => {
+      secondWord(u, 'mare', 'grande');
+      setExercise(u, {
+        ...translation(1),
+        trains: { vocab: ['v-1', 'v-2'], grammar: [] },
+        prompt: 'casa grande',
+        answers: ['casă mare'],
+      } as Exercise);
     },
   ],
   [

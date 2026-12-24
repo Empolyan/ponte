@@ -508,7 +508,7 @@
     "id": "a1-u02.ex.021",
     "type": "multipleChoice",
     "trains": {
-      "vocab": ["a1-u02.v.noi", "a1-u02.v.voi"],
+      "vocab": ["a1-u02.v.voi"],
       "grammar": []
     },
     "prompt": "Voi sunteți din România?",
@@ -635,7 +635,7 @@
     "id": "a1-u02.ex.025",
     "type": "inflection",
     "trains": {
-      "vocab": ["a1-u01.v.a-fi", "a1-u02.v.noi", "a1-u02.v.voi", "a1-u02.v.ei"],
+      "vocab": ["a1-u01.v.a-fi"],
       "grammar": ["a1-u02.g.a-fi-plural"]
     },
     "lemma": "a fi",
@@ -660,7 +660,7 @@
     "id": "a1-u02.ex.026",
     "type": "multipleChoice",
     "trains": {
-      "vocab": ["a1-u02.v.dumneavoastra"],
+      "vocab": [],
       "grammar": ["a1-u02.g.a-fi-plural"]
     },
     "prompt": "Numa conferência, queres saber de onde é uma senhora que não conheces. O que lhe perguntas?",
@@ -738,7 +738,7 @@
     "id": "a1-u02.ex.030",
     "type": "listening",
     "trains": {
-      "vocab": ["a1-u02.v.voi", "a1-u02.v.noi", "a1-u02.v.si"],
+      "vocab": ["a1-u02.v.voi", "a1-u02.v.si"],
       "grammar": ["a1-u02.g.a-fi-plural"]
     },
     "transcript": [
@@ -992,7 +992,7 @@
     "id": "a1-u02.ex.037",
     "type": "translation",
     "trains": {
-      "vocab": ["a1-u02.v.noi", "a1-u02.v.si", "a1-u02.v.inginer", "a1-u02.v.studenta"],
+      "vocab": ["a1-u02.v.si", "a1-u02.v.inginer", "a1-u02.v.studenta"],
       "grammar": ["a1-u02.g.a-fi-plural"]
     },
     "direction": "targetToSource",
@@ -1383,7 +1383,7 @@
     "id": "a1-u02.ex.052",
     "type": "multipleChoice",
     "trains": {
-      "vocab": ["a1-u02.v.ele", "a1-u02.v.ei"],
+      "vocab": ["a1-u02.v.ele"],
       "grammar": []
     },
     "prompt": "Ele sunt din Timișoara.",
@@ -1480,7 +1480,7 @@
     "id": "a1-u02.ex.056",
     "type": "listening",
     "trains": {
-      "vocab": ["a1-u02.v.vorbesc-romaneste", "a1-u02.v.coleg", "a1-u02.v.roman"],
+      "vocab": ["a1-u02.v.coleg", "a1-u02.v.roman"],
       "grammar": []
     },
     "transcript": [
@@ -1606,7 +1606,7 @@
     "id": "a1-u02.ex.059",
     "type": "dictation",
     "trains": {
-      "vocab": ["a1-u02.v.unde", "a1-u02.v.limba"],
+      "vocab": ["a1-u02.v.unde"],
       "grammar": []
     },
     "phrase": {
@@ -1624,7 +1624,7 @@
     "id": "a1-u02.ex.060",
     "type": "speaking",
     "trains": {
-      "vocab": ["a1-u01.v.ma-numesc", "a1-u02.v.portughez", "a1-u02.v.locuiesc-la"],
+      "vocab": ["a1-u02.v.portughez", "a1-u02.v.locuiesc-la"],
       "grammar": []
     },
     "phrase": {
@@ -1638,7 +1638,7 @@
     "id": "a1-u02.ex.061",
     "type": "multipleChoice",
     "trains": {
-      "vocab": ["a1-u02.v.de-unde-esti", "a1-u02.v.dumneavoastra"],
+      "vocab": ["a1-u02.v.de-unde-esti"],
       "grammar": ["a1-u02.g.a-fi-plural"]
     },
     "prompt": "Queres saber de onde é o teu novo vizinho, um senhor de idade. O que lhe perguntas?",
@@ -1672,7 +1672,7 @@
     "id": "a1-u02.ex.062",
     "type": "chooseForm",
     "trains": {
-      "vocab": ["a1-u02.v.noi", "a1-u02.v.sunt-din"],
+      "vocab": ["a1-u02.v.sunt-din"],
       "grammar": ["a1-u02.g.a-fi-plural"]
     },
     "template": "— De unde sunteți voi?\n— {1} din Portugalia.",
@@ -1877,7 +1877,7 @@
     "id": "a1-u02.ex.069",
     "type": "fillBlanks",
     "trains": {
-      "vocab": ["a1-u02.v.profesoara", "a1-u02.v.roman", "a1-u02.v.si"],
+      "vocab": ["a1-u02.v.profesoara", "a1-u02.v.si"],
       "grammar": ["a1-u02.g.pares"]
     },
     "template": "Elena este {1} {2} Bogdan este student.",
@@ -1937,7 +1937,7 @@
     "id": "a1-u02.ex.072",
     "type": "dictation",
     "trains": {
-      "vocab": ["a1-u02.v.portugheza", "a1-u02.v.coleg"],
+      "vocab": ["a1-u02.v.coleg"],
       "grammar": []
     },
     "phrase": {

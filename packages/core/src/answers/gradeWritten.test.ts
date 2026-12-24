@@ -108,6 +108,29 @@ describe('gradeWritten na língua de origem', () => {
   });
 });
 
+describe('nomes da língua-alvo num texto na língua de origem', () => {
+  const inSourceWithNames = (input: string, ...answers: string[]) =>
+    gradeWritten(input, answers, { source: 'pt-PT', names: target });
+
+  it('os sinais que o teclado português não tem não se pedem num nome', () => {
+    expect(inSourceWithNames('Vivo em Timisoara', 'Vivo em Timișoara.').result).toBe('correct');
+    expect(inSourceWithNames('Sou o Stefan', 'Sou o Ștefan.').result).toBe('correct');
+    // Com cedilha, como sai em alguns teclados.
+    expect(inSourceWithNames('Vivo em Timi\u015foara', 'Vivo em Timișoara.').result).toBe(
+      'correct',
+    );
+  });
+
+  it('o resto do texto continua a pedir os acentos portugueses', () => {
+    expect(inSourceWithNames('A irma do Stefan', 'A irmã do Ștefan.')).toMatchObject({
+      result: 'almost',
+      words: [{ word: 'irmã' }],
+    });
+    expect(inSourceWithNames('a lampada', 'a lâmpada').result).toBe('almost');
+    expect(inSourceWithNames('Sou o Stefam', 'Sou o Ștefan.').result).toBe('wrong');
+  });
+});
+
 describe('gradeWritten com uma transcrição de voz', () => {
   const spoken = (input: string, ...answers: string[]) =>
     gradeWritten(input, answers, { target, isSpoken: true });

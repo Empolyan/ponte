@@ -87,7 +87,7 @@
     "id": "a1-u04.ex.004",
     "type": "chooseForm",
     "trains": {
-      "vocab": ["a1-u04.v.cat", "a1-u04.v.an", "a1-u02.v.dumneavoastra"],
+      "vocab": ["a1-u04.v.cat", "a1-u04.v.an"],
       "grammar": ["a1-u02.g.perguntas"]
     },
     "template": "{1} ani aveți?",
@@ -769,7 +769,7 @@
     "id": "a1-u04.ex.030",
     "type": "fillBlanks",
     "trains": {
-      "vocab": ["a1-u04.v.cat", "a1-u03.v.numar", "a1-u03.v.animal"],
+      "vocab": ["a1-u04.v.cat", "a1-u03.v.animal"],
       "grammar": ["a1-u04.g.neutro"]
     },
     "template": "— {1} animale ai?\n— Am trei animale: un câine și două {2}.",

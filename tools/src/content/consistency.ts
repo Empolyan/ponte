@@ -6,9 +6,11 @@ import {
   type CourseLanguages,
   type Exercise,
   type ExerciseResponse,
+  type VocabItem,
 } from '@ponte/core';
+import { exerciseTexts } from './exercise-texts.ts';
 import type { Known } from './known.ts';
-import { normalise } from './text.ts';
+import { normalise, tokenize } from './text.ts';
 
 type Report = (file: string, message: string) => void;
 
@@ -97,6 +99,34 @@ export function checkGrading(
       expectResult({ type: 'listening', options: right }, true, 'todas as respostas certas');
       break;
     }
+  }
+}
+
+/**
+ * Cada palavra em `trains` tem de estar no exercício: a revisão espaçada dá-a como revista, e o aluno
+ * nem a tinha visto. Conta a palavra, uma das formas ou, nas expressões, metade das palavras.
+ */
+export function checkTrainedWords(
+  file: string,
+  exercise: Exercise,
+  items: ReadonlyMap<string, VocabItem>,
+  locale: string,
+  report: Report,
+) {
+  const present = new Set(exerciseTexts(exercise).flatMap(({ text }) => tokenize(text, locale)));
+  for (const id of exercise.trains.vocab) {
+    const item = items.get(id);
+    if (!item) continue;
+    const isPresent = [item.target, ...Object.values(item.forms)].some((text) => {
+      const words = tokenize(text, locale);
+      return words.filter((word) => present.has(word)).length * 2 >= words.length;
+    });
+    if (isPresent) continue;
+    report(
+      file,
+      `${exercise.id}: diz que treina "${item.target}" (${id}), mas a palavra não está no exercício. ` +
+        'Tira-a de "trains"',
+    );
   }
 }
 

@@ -17,7 +17,7 @@ import {
 } from '@ponte/core';
 import type { z } from 'zod';
 import { checkWordBank, checkWrongOptions } from './alternatives.ts';
-import { checkAgainstCourse, checkGrading } from './consistency.ts';
+import { checkAgainstCourse, checkGrading, checkTrainedWords } from './consistency.ts';
 import { createCoverage, noteRichTexts, type Coverage } from './coverage.ts';
 import { createKnown, type Known } from './known.ts';
 import { checkRhythm } from './rhythm.ts';
@@ -98,6 +98,7 @@ export function validateContent(root: string): Issue[] {
     const languages = { target: language, source: course.sourceLanguage };
     /** Tudo o que há para confrontar com as traduções do curso, depois de o ler todo. */
     const checked: { file: string; exercise: Exercise }[] = [];
+    const items = new Map<string, VocabItem>();
 
     for (const { level, units, hasExam } of course.levels) {
       const levelPath = `${base}/${level.toLowerCase()}`;
@@ -111,6 +112,7 @@ export function validateContent(root: string): Issue[] {
         checkIdPrefix(unitPath, unit, `${level.toLowerCase()}-u${folder.slice(-2)}`, report);
         coverage.startUnit(`${unitPath}/unit.json`, unit);
         known.addUnit(unit);
+        for (const item of unit.vocab) items.set(item.id, item);
         checked.push(
           ...unit.exercises.map((exercise) => ({ file: `${unitPath}/exercises.json`, exercise })),
         );
@@ -149,6 +151,7 @@ export function validateContent(root: string): Issue[] {
     // Uma unidade pode ensinar mais tarde outra tradução: os exercícios antigos também a aceitam.
     for (const { file, exercise } of checked) {
       checkGrading(file, exercise, languages, report);
+      checkTrainedWords(file, exercise, items, language.code, report);
       checkAgainstCourse(file, exercise, known, languages, report);
     }
     coverage.reportUnusedExtras();
