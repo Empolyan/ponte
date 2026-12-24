@@ -328,7 +328,7 @@ msgstr "Não conseguimos ler o progresso guardado neste dispositivo, e a cópia 
 
 #. js-lingui-explicit-id
 msgid "export.newer"
-msgstr "O progresso foi guardado por uma versão mais recente da app. Fecha a app e volta a abri-la com internet, para a atualizares, e exporta depois."
+msgstr "O progresso foi guardado por uma versão mais recente da app. Atualiza a app e exporta depois. Na versão web, basta fechá-la e voltar a abri-la com internet."
 
 #. js-lingui-explicit-id
 msgid "export.shared"
@@ -580,7 +580,7 @@ msgstr "Primeiro, atualiza a app"
 
 #. js-lingui-explicit-id
 msgid "import.deviceNewer.body"
-msgstr "O progresso deste dispositivo foi guardado por uma versão mais recente. Fecha a app, volta a abri-la com internet e importa outra vez. Até lá, não mudou nada."
+msgstr "O progresso deste dispositivo foi guardado por uma versão mais recente da app. Na versão web, basta fechá-la e voltar a abri-la com internet. Depois, importa outra vez. Aqui não mudou nada."
 
 #. js-lingui-explicit-id
 msgid "import.foreign"
@@ -620,7 +620,7 @@ msgstr "Esta cópia vem de uma versão mais recente da app"
 
 #. js-lingui-explicit-id
 msgid "import.newer.body"
-msgstr "Atualiza a app neste dispositivo: fecha-a e volta a abri-la com internet. Depois, importa o ficheiro outra vez."
+msgstr "Atualiza a app neste dispositivo e importa o ficheiro outra vez. Na versão web, basta fechá-la e voltar a abri-la com internet."
 
 #. js-lingui-explicit-id
 msgid "import.noContent"
@@ -1064,7 +1064,7 @@ msgstr "Se tiveres tempo, há mais para rever. Se não, fica para outro dia."
 
 #. js-lingui-explicit-id
 msgid "review.moreEarly"
-msgstr "Se quiseres, adianta já as que estão mais perto de se esquecer."
+msgstr "Se quiseres, adianta já as que estás mais perto de esquecer."
 
 #. js-lingui-explicit-id
 msgid "review.next"
