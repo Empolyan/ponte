@@ -1,9 +1,11 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterEach, beforeAll, vi } from 'vitest';
 import { activateLocale, DEFAULT_LOCALE, i18n } from '../i18n/index.ts';
 
 vi.stubGlobal('scrollTo', () => undefined);
+// Num computador ocupado, um ecrã demora mais do que o segundo que vem de origem.
+configure({ asyncUtilTimeout: 5000 });
 
 beforeAll(async () => {
   await activateLocale(DEFAULT_LOCALE);

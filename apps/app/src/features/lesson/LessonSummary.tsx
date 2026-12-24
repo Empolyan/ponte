@@ -26,7 +26,7 @@ interface LessonSummaryProps {
 
 export function LessonSummary({ session, plan, unit, isSaved, onRestart }: LessonSummaryProps) {
   const { i18n } = useLingui();
-  const { next } = usePath();
+  const { next, current } = usePath();
   const { name } = usePathLabels();
   const summary = summarizeSession(session, plan);
   const { total, correct, almost, isPassed, toReview, seconds } = summary;
@@ -43,6 +43,12 @@ export function LessonSummary({ session, plan, unit, isSaved, onRestart }: Lesso
     review: i18n._('summary.restartReview'),
     test: i18n._('summary.restartTest'),
   };
+  const following = next?.id === plan.id ? undefined : next;
+  // A primeira lição de uma unidade diz-se pela unidade: «Lição 1» podia ser desta.
+  const followingName =
+    following?.number === 1 && current
+      ? i18n._('unit.number', { number: current.ref.number })
+      : following && name(following);
   const skippedTypes = typesSkipped(session, plan);
   const skippedSpeaking = skippedTypes.filter((type) => type === 'speaking').length;
   const skippedSound = skippedTypes.length - skippedSpeaking;
@@ -89,18 +95,20 @@ export function LessonSummary({ session, plan, unit, isSaved, onRestart }: Lesso
       </section>
       <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         {isFailed && <div className="sm:w-64">{restart}</div>}
-        {next && next.id !== plan.id && !isFailed && (
-          <div className="sm:w-64">
-            <ButtonLink to="/lesson/$lessonId" replace params={{ lessonId: next.id }}>
-              {i18n._('summary.next', { name: name(next) })}
+        {following && (
+          <div className={isFailed ? '' : 'sm:w-64'}>
+            {/* Um teste por passar não tranca nada: pode seguir-se já para a lição nova. */}
+            <ButtonLink
+              to="/lesson/$lessonId"
+              replace
+              params={{ lessonId: following.id }}
+              variant={isFailed ? 'secondary' : 'primary'}
+            >
+              {i18n._('summary.next', { name: followingName })}
             </ButtonLink>
           </div>
         )}
-        <ButtonLink
-          to="/"
-          replace
-          variant={(next && next.id !== plan.id) || isFailed ? 'secondary' : 'primary'}
-        >
+        <ButtonLink to="/" replace variant={following || isFailed ? 'secondary' : 'primary'}>
           {i18n._('notFound.back')}
         </ButtonLink>
         {!isFailed && restart}

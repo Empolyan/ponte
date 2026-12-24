@@ -1,6 +1,5 @@
 import { useLingui } from '@lingui/react';
 import { minutesByDay } from '@ponte/core';
-import { Link } from '@tanstack/react-router';
 import { useCourseLanguage } from '../../components/courseLanguage.ts';
 import { Icon } from '../../components/Icon.tsx';
 import { ProgressThread } from '../../components/ProgressThread.tsx';
@@ -12,6 +11,7 @@ import { usePathLabels } from '../course/usePathLabels.ts';
 import { usePreferences } from '../preferences/preferences.ts';
 import { useProgress, useToday } from '../progress/progress.ts';
 import { useScreenTitle } from '../shell/screenTitle.ts';
+import { LevelPath } from './LevelPath.tsx';
 
 export function HomeScreen() {
   const { i18n } = useLingui();
@@ -20,50 +20,44 @@ export function HomeScreen() {
   const { units, current, next } = usePath();
   useScreenTitle(i18n._('nav.home'));
   if (!current) return null;
-  const { level } = current.ref;
-  const laterLevels = course.levels.slice(
-    course.levels.findIndex((entry) => entry.level === level) + 1,
-  );
+  const position = course.levels.findIndex(({ level }) => level === current.ref.level);
+  const started = course.levels.slice(0, position + 1).reverse();
+  const later = course.levels.slice(position + 1).filter((level) => level.units.length === 0);
 
   return (
     <div className="max-w-book px-gutter mx-auto w-full pt-5 pb-10 lg:my-auto lg:py-10">
       <div className="lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-18">
         <NextLesson unit={current} {...(next && { next })} />
         <div>
-          <Today />
-          <section>
-            <h2 className="sr-only">{i18n._('home.path', { level })}</h2>
-            <ol className="border-ink border-t-2">
-              {units.map((unit) => (
-                <UnitRow
-                  key={unit.ref.id}
-                  unit={unit}
-                  isCurrent={unit === current}
-                  {...(next && { next })}
-                />
-              ))}
-              <li className="border-rule grid grid-cols-[1.75rem_minmax(0,1fr)] border-b py-3">
-                <span className="text-note text-ink-soft col-start-2 flex flex-wrap justify-between gap-x-4">
-                  <span>{i18n._('home.nextUnits')}</span>
-                  <span>{i18n._('home.later')}</span>
-                </span>
-              </li>
-            </ol>
-          </section>
+          <div className="lg:border-ink pt-4 lg:border-t-2">
+            <Today />
+          </div>
+          {/* O nível em que se está; por baixo, os que já ficaram para trás. */}
+          {started.map((level) => (
+            <LevelPath
+              key={level.level}
+              level={level}
+              units={units.filter(({ ref }) => ref.level === level.level)}
+              current={current}
+              {...(next && { next })}
+            />
+          ))}
         </div>
       </div>
 
-      <section className="text-note text-ink-soft mt-10 lg:mt-14">
-        <h2 className="font-strong">{i18n._('home.later')}</h2>
-        <ul className="mt-1 lg:grid lg:grid-cols-3 lg:gap-x-8">
-          {laterLevels.map(({ level: later, title }) => (
-            <li key={later} className="border-rule flex flex-wrap gap-x-3 border-b py-2">
-              <span className="font-strong w-7">{later}</span>
-              <span lang={source}>{title}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {later.length > 0 && (
+        <section className="text-note text-ink-soft mt-10 lg:mt-14">
+          <h2 className="font-strong">{i18n._('home.later')}</h2>
+          <ul className="mt-1 lg:grid lg:grid-cols-3 lg:gap-x-8">
+            {later.map(({ level, title }) => (
+              <li key={level} className="border-rule flex flex-wrap gap-x-3 border-b py-2">
+                <span className="font-strong w-7">{level}</span>
+                <span lang={source}>{title}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
@@ -84,7 +78,8 @@ function NextLesson({ unit: { ref, unit }, next }: { unit: PathUnit; next?: Path
         ? i18n._('action.continue')
         : i18n._('action.start');
   return (
-    <section className="lg:self-center">
+    // Ao lado de um índice comprido, a ação principal fica sempre à vista.
+    <section className="lg:top-10 lg:self-start [@media(min-height:44rem)]:lg:sticky">
       <p className="text-note flex flex-wrap justify-between gap-x-4">
         <strong className="font-strong">{i18n._('unit.number', { number: ref.number })}</strong>
         {next && (
@@ -148,104 +143,12 @@ function Today() {
   const [minutes = 0] = minutesByDay(useProgress(), useToday(), 1);
   const isMet = minutes >= goal;
   return (
-    <section className="lg:border-ink mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 py-5 lg:mt-0 lg:border-t-2">
+    <section className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-3 pb-5">
       <p>
         {isMet ? i18n._('home.todayDone', { minutes }) : i18n._('home.today', { minutes, goal })}
       </p>
       <ProgressThread value={minutes} max={goal} />
       {isMet && <Icon name="correct" size="small" />}
     </section>
-  );
-}
-
-function UnitRow({
-  unit: { ref, unit, items },
-  isCurrent,
-  next,
-}: {
-  unit: PathUnit;
-  isCurrent: boolean;
-  next?: PathItem;
-}) {
-  const { i18n } = useLingui();
-  const { source } = useCourseLanguage();
-  const done = items.filter(({ state }) => state === 'done').length;
-  return (
-    <li className="border-rule border-b">
-      <details open={isCurrent}>
-        <summary className="hover:bg-rule/40 grid cursor-pointer list-none grid-cols-[1.75rem_minmax(0,1fr)] items-baseline py-3 [&::-webkit-details-marker]:hidden">
-          <span className="text-note font-strong tabular-nums" aria-hidden>
-            {ref.number}
-          </span>
-          <span className="@container flex flex-wrap items-baseline gap-x-2">
-            <TargetText text={unit.title} size="index" isStrong={isCurrent} />{' '}
-            <ProgressThread value={done} max={items.length} />
-            <span className="text-note font-strong">
-              {i18n._('progress.count', { value: done, max: items.length })}
-            </span>
-          </span>{' '}
-          <span lang={source} className="text-note text-ink-soft col-start-2">
-            {unit.titleTranslation}
-          </span>
-        </summary>
-        <ol className="ml-7 pb-2">
-          {items.map((item) => (
-            <LessonRow key={item.id} item={item} isNext={item === next} />
-          ))}
-        </ol>
-      </details>
-    </li>
-  );
-}
-
-function LessonRow({ item, isNext }: { item: PathItem; isNext: boolean }) {
-  const { i18n } = useLingui();
-  const { source } = useCourseLanguage();
-  const { name } = usePathLabels();
-  const { state, minutes, isStarted, kind, title } = item;
-  const content = (
-    <>
-      <span className="min-w-0 flex-[1_1_9rem]">
-        {kind === 'lesson' ? (
-          <>
-            <span className="text-note text-ink-soft tabular-nums">{item.number}</span>{' '}
-            <span lang={source} className={isNext ? 'font-strong' : ''}>
-              {title}
-            </span>
-          </>
-        ) : (
-          <span className={isNext ? 'font-strong' : ''}>{name(item)}</span>
-        )}
-      </span>{' '}
-      <span className="text-note text-ink-soft flex items-center gap-2">
-        {isStarted
-          ? i18n._('path.started')
-          : state !== 'done' && minutes && i18n._('home.minutes', { minutes })}
-        {state === 'done' && (
-          <span className="text-ink">
-            <Icon name="correct" size="small" label={i18n._('path.done')} />
-          </span>
-        )}
-        {state === 'locked' && <Icon name="lock" size="small" label={i18n._('path.locked')} />}
-      </span>
-    </>
-  );
-  const row =
-    'border-rule flex min-h-touch flex-wrap items-center justify-between gap-x-3 border-t py-2';
-  return (
-    <li>
-      {state === 'locked' ? (
-        <div className={`${row} text-ink-soft`}>{content}</div>
-      ) : (
-        <Link
-          to="/lesson/$lessonId"
-          params={{ lessonId: item.id }}
-          {...(isNext && { 'aria-current': 'step' as const })}
-          className={`${row} hover:bg-rule/40`}
-        >
-          {content}
-        </Link>
-      )}
-    </li>
   );
 }

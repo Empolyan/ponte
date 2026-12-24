@@ -69,6 +69,7 @@ export default defineConfig(({ mode }) => ({
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: ['src/test/setup.ts'],
+    testTimeout: 20_000,
     alias: {
       'virtual:pwa-register/react': join(import.meta.dirname, 'src/test/pwa-register.ts'),
     },

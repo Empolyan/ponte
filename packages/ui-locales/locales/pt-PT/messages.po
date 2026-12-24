@@ -427,8 +427,8 @@ msgid "home.minutes"
 msgstr "{minutes} min"
 
 #. js-lingui-explicit-id
-msgid "home.nextUnits"
-msgstr "As próximas unidades"
+msgid "home.missingUnits"
+msgstr "{count, plural, one {Mais # unidade em preparação} other {Mais # unidades em preparação}}"
 
 #. js-lingui-explicit-id
 msgid "home.path"
@@ -623,12 +623,20 @@ msgid "path.done"
 msgstr "feita"
 
 #. js-lingui-explicit-id
+msgid "path.failed"
+msgstr "Por passar"
+
+#. js-lingui-explicit-id
 msgid "path.lesson"
 msgstr "Lição {number}"
 
 #. js-lingui-explicit-id
 msgid "path.locked"
 msgstr "ainda fechada"
+
+#. js-lingui-explicit-id
+msgid "path.resumeTest"
+msgstr "Retomar o teste"
 
 #. js-lingui-explicit-id
 msgid "path.review"
@@ -641,6 +649,10 @@ msgstr "A meio"
 #. js-lingui-explicit-id
 msgid "path.test"
 msgstr "Teste"
+
+#. js-lingui-explicit-id
+msgid "path.testFailed"
+msgstr "Teste por passar: {best}"
 
 #. js-lingui-explicit-id
 msgid "pieces.bank"

@@ -1,10 +1,12 @@
+import course from '@ponte/content/courses/ro/pt-PT/course.json';
 import { dayOf } from '@ponte/core';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { handleBackButton } from './features/native/backButton.ts';
 import { localTimeZone } from './features/progress/progressStore.ts';
-import { progressWith, storageWith } from './test/progress.ts';
+import { makeUnit } from './test/course.ts';
+import { failedTest, lessonsDone, progressWith, storageWith, WHOLE_UNIT } from './test/progress.ts';
 import { renderApp } from './test/renderApp.tsx';
 
 const path = () => screen.getByRole('heading', { name: 'Percurso do A1' }).parentElement;
@@ -15,23 +17,38 @@ const lessonLinks = () =>
 
 describe('Início', () => {
   it('no primeiro dia, só a primeira lição está aberta', async () => {
-    await renderApp('/');
-    const title = await screen.findByRole('heading', { level: 1, name: 'Bună!' });
+    await renderApp('/', undefined, { units: [makeUnit(1)], plannedUnits: 3 });
+    const title = await screen.findByRole('heading', { level: 1, name: 'Titlu 1' });
     expect(title).toHaveAttribute('lang', 'ro');
     expect(screen.getByText(/^Romeno · A1$/i)).toBeVisible();
-    expect(screen.getByText(/^Lição 1 de 4 · \d+ min$/)).toBeVisible();
+    expect(screen.getByText('Lição 1 de 4 · 5 min')).toBeVisible();
     expect(screen.getByText('Hoje: 0 de 15 min')).toBeVisible();
     expect(screen.getByRole('link', { name: 'Começar' })).toHaveAttribute(
       'href',
-      '/lesson/a1-u01.l1',
+      '/lesson/t-u01.l1',
     );
     expect(lessonLinks()).toEqual(['l1']);
     expect(
       within(path() ?? document.body).getAllByRole('img', { name: 'ainda fechada' }),
     ).toHaveLength(5);
-    expect(path()).toHaveTextContent('As próximas unidadesEm preparação');
+    expect(path()).toHaveTextContent('Mais 2 unidades em preparação');
     const later = screen.getByRole('heading', { name: 'Em preparação' }).parentElement;
-    for (const level of ['A2', 'B1', 'B2']) expect(later).toHaveTextContent(level);
+    expect(later).toHaveTextContent('A2Vida quotidiana');
+  });
+
+  it('o curso verdadeiro abre na primeira unidade e diz quantas faltam', async () => {
+    await renderApp('/');
+    expect(await screen.findByRole('link', { name: 'Começar' })).toHaveAttribute(
+      'href',
+      '/lesson/a1-u01.l1',
+    );
+    expect(lessonLinks()).toEqual(['l1']);
+    const [level] = course.levels;
+    const rows = within(path() ?? document.body).getAllByRole('listitem');
+    const units = rows.filter((row) => row.parentElement === rows[0]?.parentElement);
+    const missing = (level?.plannedUnits ?? 0) - (level?.units.length ?? 0);
+    expect(units).toHaveLength((level?.units.length ?? 0) + (missing > 0 ? 1 : 0));
+    if (missing > 0) expect(units.at(-1)).toHaveTextContent(String(missing));
   });
 
   it('com progresso, abre a lição seguinte e conta os dias e os minutos de hoje', async () => {
@@ -47,24 +64,22 @@ describe('Início', () => {
     expect(screen.getByText('Hoje: 6 de 15 min')).toBeVisible();
   });
 
-  it('com o teste por passar, diz a nota e deixa repetir', async () => {
-    const progress = progressWith(['l1', 'l2', 'l3', 'l4', 'rev', 'test']);
-    const test = progress.lessons['a1-u01.test'];
-    if (!test) throw new Error('sem teste');
-    progress.lessons['a1-u01.test'] = { ...test, doneAt: null, bestScore: 0.6 };
-    await renderApp('/', storageWith(progress));
+  it('com o teste por passar e mais nada para fazer, é ele o destaque', async () => {
+    const progress = progressWith([], lessonsDone('t-u01'));
+    progress.lessons['t-u01.test'] = failedTest;
+    await renderApp('/', storageWith(progress), { units: [makeUnit(1)] });
     expect(await screen.findByRole('link', { name: 'Repetir o teste' })).toHaveAttribute(
       'href',
-      '/lesson/a1-u01.test',
+      '/lesson/t-u01.test',
     );
     expect(screen.getByText(/é 60\s?%, e passa-se com 70\s?%/)).toBeVisible();
   });
 
-  it('com a unidade toda feita, diz que a próxima está em preparação', async () => {
-    const all = ['l1', 'l2', 'l3', 'l4', 'rev', 'test'];
-    await renderApp('/', storageWith(progressWith(all)));
+  it('com tudo o que há feito, diz que a unidade seguinte está em preparação', async () => {
+    const progress = progressWith([], lessonsDone('t-u01'));
+    await renderApp('/', storageWith(progress), { units: [makeUnit(1)] });
     expect(await screen.findByText(/Chegaste ao fim da unidade 1/)).toBeVisible();
-    expect(lessonLinks()).toEqual(all);
+    expect(lessonLinks()).toEqual(WHOLE_UNIT);
   });
 });
 
