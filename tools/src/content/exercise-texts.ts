@@ -67,5 +67,6 @@ export function exerciseTexts(exercise: Exercise): TargetText[] {
   }
 }
 
-const fill = (template: string, values: readonly string[]) =>
+/** Preenche as lacunas `{1}`, `{2}`… de uma frase. */
+export const fill = (template: string, values: readonly string[]) =>
   template.replace(BLANK_PATTERN, (_match, number: string) => values[Number(number) - 1] ?? '');

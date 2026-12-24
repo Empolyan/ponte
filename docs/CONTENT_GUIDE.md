@@ -153,7 +153,7 @@ Alterna os passos: nunca mais de dois seguidos sem o aluno fazer alguma coisa. V
 ## 9. Revisão
 
 1. Quem escreve corre `pnpm validate:content`.
-2. O `revisor-romeno`, que nunca é quem escreveu, procura erros de romeno, de português, de respostas em falta e de progressão.
+2. O `revisor-romeno`, que nunca é quem escreveu, procura erros de romeno, de português, de respostas em falta e de progressão. `pnpm answers <pasta da unidade>` dá-lhe todas as respostas aceites, com as variantes já abertas, para as ler uma a uma.
 3. O relatório fica em `docs/content-audit/<unidade>.md`.
 4. Quem escreveu corrige, ou justifica com uma fonte.
 5. A unidade só entra em `main` sem erros por resolver.

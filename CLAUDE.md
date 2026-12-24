@@ -10,6 +10,7 @@ App gratuita (PWA, uso não comercial) para aprender romeno até ao B2 com expli
 - `pnpm check`: lint, formatação, tipos, testes e conteúdo
 - `pnpm test:e2e`: build + Playwright com axe (mobile e desktop)
 - `pnpm validate:content`: só o conteúdo
+- `pnpm answers <pasta da unidade>`: todas as respostas que a app aceita, para as rever uma a uma
 - `pnpm audit:privacy`: segredos e dados pessoais nos ficheiros e no histórico (corre também antes de cada push)
 - `pnpm --filter @ponte/app i18n:extract`: atualiza o catálogo de traduções
 - `pnpm --filter @ponte/app build:android`: prepara a web para o APK, que é compilado no CI (`android.yml`)

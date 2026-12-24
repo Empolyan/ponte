@@ -277,7 +277,8 @@ afterEach(() => {
 });
 
 describe('validateContent', () => {
-  it('aceita o conteúdo real do repositório', () => {
+  // Demora mais a cada unidade; com a máquina ocupada, os 5 segundos do Vitest não chegam.
+  it('aceita o conteúdo real do repositório', { timeout: 60_000 }, () => {
     expect(validateContent(contentRoot)).toEqual([]);
   });
 
