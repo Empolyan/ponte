@@ -103,6 +103,42 @@ msgid "app.name"
 msgstr "Ponte"
 
 #. js-lingui-explicit-id
+msgid "backup.body"
+msgstr "Só existe neste dispositivo. Exporta-o para um ficheiro para teres uma cópia, ou para o juntares noutro dispositivo."
+
+#. js-lingui-explicit-id
+msgid "backup.export"
+msgstr "Exportar"
+
+#. js-lingui-explicit-id
+msgid "backup.fileName"
+msgstr "ponte-progresso-{date}.json"
+
+#. js-lingui-explicit-id
+msgid "backup.import"
+msgstr "Importar"
+
+#. js-lingui-explicit-id
+msgid "backup.last"
+msgstr "Última cópia feita aqui: {day}."
+
+#. js-lingui-explicit-id
+msgid "backup.never"
+msgstr "Ainda não fizeste nenhuma cópia neste dispositivo."
+
+#. js-lingui-explicit-id
+msgid "backup.nothing"
+msgstr "Ainda não há progresso neste dispositivo. Se tiveres uma cópia, importa-a."
+
+#. js-lingui-explicit-id
+msgid "backup.shareTitle"
+msgstr "Guardar a cópia do progresso"
+
+#. js-lingui-explicit-id
+msgid "backup.title"
+msgstr "O teu progresso"
+
+#. js-lingui-explicit-id
 msgid "choice.correct"
 msgstr "certa"
 
@@ -265,6 +301,34 @@ msgstr "Escreve em {language}."
 #. js-lingui-explicit-id
 msgid "exercise.yourAnswer"
 msgstr "A tua resposta"
+
+#. js-lingui-explicit-id
+msgid "export.done"
+msgstr "Cópia criada"
+
+#. js-lingui-explicit-id
+msgid "export.downloaded"
+msgstr "Procura «{name}» nas transferências e guarda-o também fora deste dispositivo."
+
+#. js-lingui-explicit-id
+msgid "export.failed"
+msgstr "Não foi possível exportar"
+
+#. js-lingui-explicit-id
+msgid "export.failed.body"
+msgstr "Tenta outra vez. Se continuar, vê se há espaço livre neste dispositivo."
+
+#. js-lingui-explicit-id
+msgid "export.invalid"
+msgstr "Não conseguimos ler o progresso guardado neste dispositivo, e a cópia sairia vazia."
+
+#. js-lingui-explicit-id
+msgid "export.newer"
+msgstr "O progresso foi guardado por uma versão mais recente da app. Fecha a app e volta a abri-la com internet, para a atualizares, e exporta depois."
+
+#. js-lingui-explicit-id
+msgid "export.shared"
+msgstr "O ficheiro chama-se «{name}». Para o usares noutro dispositivo, importa-o lá, nas Definições."
 
 #. js-lingui-explicit-id
 msgid "feedback.almost"
@@ -485,6 +549,138 @@ msgstr "{items} para rever"
 #. js-lingui-explicit-id
 msgid "home.unitDone"
 msgstr "Chegaste ao fim da unidade {number}. A próxima está em preparação. Até lá, podes repetir qualquer lição."
+
+#. js-lingui-explicit-id
+msgid "import.body"
+msgstr "Junta-se ao que já tens neste dispositivo. Nada se perde."
+
+#. js-lingui-explicit-id
+msgid "import.cancel"
+msgstr "Cancelar"
+
+#. js-lingui-explicit-id
+msgid "import.confirm"
+msgstr "Juntar"
+
+#. js-lingui-explicit-id
+msgid "import.deviceInvalid"
+msgstr "Não conseguimos ler o progresso deste dispositivo"
+
+#. js-lingui-explicit-id
+msgid "import.deviceInvalid.body"
+msgstr "Por isso não juntámos nada. Se quiseres, ficas com o progresso do ficheiro. O antigo não se apaga: fica guardado à parte neste dispositivo."
+
+#. js-lingui-explicit-id
+msgid "import.deviceNewer"
+msgstr "Primeiro, atualiza a app"
+
+#. js-lingui-explicit-id
+msgid "import.deviceNewer.body"
+msgstr "O progresso deste dispositivo foi guardado por uma versão mais recente. Fecha a app, volta a abri-la com internet e importa outra vez. Até lá, não mudou nada."
+
+#. js-lingui-explicit-id
+msgid "import.foreign"
+msgstr "Este ficheiro não é uma cópia do Ponte"
+
+#. js-lingui-explicit-id
+msgid "import.foreign.body"
+msgstr "Escolhe o ficheiro que a app criou ao exportar. O nome começa por «ponte-progresso»."
+
+#. js-lingui-explicit-id
+msgid "import.goal"
+msgstr "Objetivo: {goal} min por dia"
+
+#. js-lingui-explicit-id
+msgid "import.invalid"
+msgstr "Esta cópia está incompleta ou estragada"
+
+#. js-lingui-explicit-id
+msgid "import.invalid.body"
+msgstr "Exporta outra vez no dispositivo de onde veio e importa o ficheiro novo. Aqui não mudou nada."
+
+#. js-lingui-explicit-id
+msgid "import.joined"
+msgstr "Progresso juntado"
+
+#. js-lingui-explicit-id
+msgid "import.lastDay"
+msgstr "Último dia de estudo"
+
+#. js-lingui-explicit-id
+msgid "import.madeOn"
+msgstr "Cópia feita a {day}"
+
+#. js-lingui-explicit-id
+msgid "import.newer"
+msgstr "Esta cópia vem de uma versão mais recente da app"
+
+#. js-lingui-explicit-id
+msgid "import.newer.body"
+msgstr "Atualiza a app neste dispositivo: fecha-a e volta a abri-la com internet. Depois, importa o ficheiro outra vez."
+
+#. js-lingui-explicit-id
+msgid "import.noNews"
+msgstr "Já tinhas tudo o que está neste ficheiro"
+
+#. js-lingui-explicit-id
+msgid "import.notSaved"
+msgstr "Não foi possível guardar neste dispositivo"
+
+#. js-lingui-explicit-id
+msgid "import.notSaved.body"
+msgstr "Não mudou nada. Vê se há espaço livre e se não estás numa janela privada, e tenta outra vez."
+
+#. js-lingui-explicit-id
+msgid "import.otherCourse"
+msgstr "Esta cópia é de outro curso"
+
+#. js-lingui-explicit-id
+msgid "import.otherCourse.body"
+msgstr "Aqui só se pode juntar progresso de {language}. Escolhe uma cópia deste curso."
+
+#. js-lingui-explicit-id
+msgid "import.preferences"
+msgstr "Usar também as definições do ficheiro"
+
+#. js-lingui-explicit-id
+msgid "import.reading"
+msgstr "Um momento…"
+
+#. js-lingui-explicit-id
+msgid "import.replace"
+msgstr "Ficar com o do ficheiro"
+
+#. js-lingui-explicit-id
+msgid "import.speed"
+msgstr "Velocidade do áudio: {speed}"
+
+#. js-lingui-explicit-id
+msgid "import.theme"
+msgstr "Tema: {theme}"
+
+#. js-lingui-explicit-id
+msgid "import.title"
+msgstr "Juntar este progresso?"
+
+#. js-lingui-explicit-id
+msgid "import.tooLarge"
+msgstr "Este ficheiro é demasiado grande para ser uma cópia do Ponte"
+
+#. js-lingui-explicit-id
+msgid "import.total"
+msgstr "Tens {lessons, plural, one {# lição feita} other {# lições feitas}} e {words, plural, one {# palavra treinada} other {# palavras treinadas}} neste dispositivo."
+
+#. js-lingui-explicit-id
+msgid "import.unreadable"
+msgstr "Não foi possível abrir o ficheiro"
+
+#. js-lingui-explicit-id
+msgid "import.unreadable.body"
+msgstr "Se estiver na nuvem, transfere-o primeiro para este dispositivo. Depois, escolhe-o outra vez."
+
+#. js-lingui-explicit-id
+msgid "import.words"
+msgstr "Palavras treinadas"
 
 #. js-lingui-explicit-id
 msgid "keys.label"
@@ -803,6 +999,18 @@ msgid "progress.weekSummary"
 msgstr "{days, plural, =0 {{total} min no total.} one {{total} min no total. Cumpriste o objetivo de {goal} min em # dia.} other {{total} min no total. Cumpriste o objetivo de {goal} min em # dias.}}"
 
 #. js-lingui-explicit-id
+msgid "reminder.body"
+msgstr "O teu progresso só existe neste dispositivo e pode perder-se. Guarda uma cópia num ficheiro."
+
+#. js-lingui-explicit-id
+msgid "reminder.dismiss"
+msgstr "Agora não"
+
+#. js-lingui-explicit-id
+msgid "reminder.export"
+msgstr "Guardar uma cópia"
+
+#. js-lingui-explicit-id
 msgid "report.title"
 msgstr "[Conteúdo] {id}"
 
@@ -909,14 +1117,6 @@ msgstr "Percebi"
 #. js-lingui-explicit-id
 msgid "settings.about"
 msgstr "Sobre o Ponte"
-
-#. js-lingui-explicit-id
-msgid "settings.backup"
-msgstr "Exportar e importar progresso"
-
-#. js-lingui-explicit-id
-msgid "settings.backup.body"
-msgstr "Vais poder guardar o teu progresso num ficheiro."
 
 #. js-lingui-explicit-id
 msgid "settings.goal"

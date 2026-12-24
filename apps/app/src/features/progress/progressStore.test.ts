@@ -1,6 +1,7 @@
 import {
   answerStep,
   continueSession,
+  emptyProgress,
   planSession,
   startSession,
   type ExerciseResponse,
@@ -97,6 +98,50 @@ describe('createProgressStore', () => {
     const written = update.mock.calls[0]?.[1]({ [KEY]: old }) ?? {};
     const copy = Object.entries(written).find(([key]) => key.startsWith(`${KEY}:old:`));
     expect(copy?.[1]).toBe(old);
+  });
+
+  it('importar junta numa só transação, depois de gravar o que estava à espera', async () => {
+    const storage = createMemoryStorage();
+    const [l1, l2] = [planOf('t-u01.l1'), planOf('t-u01.l2')];
+    const other = createProgressStore(createMemoryStorage(), COURSE);
+    await other.record(answered(l2, T0 + 1000), l2, 0);
+    const imported = other.getState().progress;
+
+    const store = createProgressStore(storage, COURSE);
+    const update = vi.spyOn(storage, 'update');
+    // A lição ainda está a gravar quando se importa.
+    const recording = store.record(answered(l1), l1, 0);
+    expect(await store.importProgress(imported)).toEqual({ status: 'joined', hasNews: true });
+    await recording;
+    expect(update.mock.calls.map(([keys]) => keys)).toEqual([
+      [KEY, `session:${COURSE}:t-u01.l1`],
+      [KEY],
+    ]);
+    const { progress } = store.getState();
+    expect(Object.keys(progress.lessons)).toEqual(['t-u01.l1', 't-u01.l2']);
+    expect(await storage.read(KEY)).toEqual(progress);
+    expect(await store.importProgress(imported)).toEqual({ status: 'joined', hasNews: false });
+  });
+
+  it.each([
+    ['newer', { version: 99 }],
+    ['invalid', { version: 1, lessons: 'x' }],
+  ])('importar não toca num progresso que não se consegue ler: %s', async (status, old) => {
+    const storage = createMemoryStorage({ [KEY]: old });
+    const store = createProgressStore(storage, COURSE);
+    expect(await store.importProgress(emptyProgress(COURSE))).toEqual({ status });
+    expect(await storage.read(KEY)).toBe(old);
+    expect(store.getState().problem).toBe(status);
+  });
+
+  it('importar falha sem perder o que ainda não se conseguiu gravar', async () => {
+    const storage = createMemoryStorage();
+    vi.spyOn(storage, 'update').mockRejectedValue(new Error('full'));
+    const store = createProgressStore(storage, COURSE);
+    const plan = planOf('t-u01.l1');
+    await store.record(answered(plan), plan, 0);
+    expect(await store.importProgress(emptyProgress(COURSE))).toEqual({ status: 'failed' });
+    expect(store.getState().progress.lessons['t-u01.l1']).toBeDefined();
   });
 
   it('não espera para sempre por um armazenamento que não responde', async () => {

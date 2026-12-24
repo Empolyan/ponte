@@ -1,5 +1,6 @@
 import {
   emptyProgress,
+  mergeProgress,
   readProgress,
   recordSession,
   resumeSession,
@@ -39,6 +40,9 @@ const canResumeWith =
   (plan: SessionPlan): CanResume =>
   (saved) =>
     resumeSession(saved, plan, { now: 0, seed: 0 }).isResumed;
+
+/** Resultado de juntar um progresso importado. Se não der, nada mudou neste dispositivo. */
+export type ImportResult = { status: 'joined'; hasNews: boolean } | { status: SaveProblem };
 
 /** Há browsers em que o IndexedDB fica sem responder. A app não espera mais do que isto. */
 const MAX_WAIT = 1000;
@@ -235,6 +239,38 @@ export function createProgressStore(storage: StorageAdapter, courseId: string) {
       } catch {
         return false;
       }
+    },
+
+    /**
+     * Junta um progresso importado ao que está guardado: lê, junta e grava numa só transação, depois
+     * de gravar tudo o que estava à espera. Nunca escreve por cima do que não consegue ler.
+     */
+    importProgress: async (imported: Progress): Promise<ImportResult> => {
+      await flush();
+      return enqueue(async (): Promise<ImportResult> => {
+        if (pending.length > 0) return { status: state.problem ?? 'failed' };
+        let current: Progress | 'newer' | 'invalid' = saved;
+        let joined = saved;
+        try {
+          await storage.update([progressKey], (values) => {
+            current = parse(values[progressKey]);
+            if (typeof current === 'string') return {};
+            joined = mergeProgress(current, imported);
+            return { [progressKey]: joined };
+          });
+        } catch {
+          publish('failed');
+          return { status: 'failed' };
+        }
+        const result = current as Progress | 'newer' | 'invalid';
+        if (typeof result === 'string') {
+          publish(result);
+          return { status: result };
+        }
+        saved = joined;
+        publish(null);
+        return { status: 'joined', hasNews: joined !== result };
+      });
     },
 
     /** Decisão da pessoa: começa do zero. O que lá estava fica guardado à parte, não se apaga. */

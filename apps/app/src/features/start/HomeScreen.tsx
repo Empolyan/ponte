@@ -5,6 +5,7 @@ import { Icon } from '../../components/Icon.tsx';
 import { ProgressThread } from '../../components/ProgressThread.tsx';
 import { TargetText } from '../../components/TargetText.tsx';
 import { ButtonLink } from '../../components/TextLink.tsx';
+import { BackupReminder } from '../backup/BackupReminder.tsx';
 import { useCourse } from '../course/content.ts';
 import { usePath, type PathItem, type PathUnit } from '../course/path.ts';
 import { usePathLabels } from '../course/usePathLabels.ts';
@@ -33,6 +34,7 @@ export function HomeScreen() {
           <div className="lg:border-ink pt-4 lg:border-t-2">
             <ReviewRow />
             <Today />
+            <BackupReminder />
           </div>
           {/* O nível em que se está; por baixo, os que já ficaram para trás. */}
           {started.map((level) => (

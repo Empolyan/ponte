@@ -12,9 +12,12 @@ import { SaveNotice } from '../features/progress/SaveNotice.tsx';
 import { UpdatePrompt } from '../features/pwa/UpdatePrompt.tsx';
 import { AppShell } from '../features/shell/AppShell.tsx';
 import { focusHeadingOnNavigation } from '../features/shell/screenTitle.ts';
+import type { StorageAdapter } from '../storage/storageAdapter.ts';
+import { StorageContext } from '../storage/storageContext.ts';
 
 interface RouterContext {
   queryClient: QueryClient;
+  storage: StorageAdapter;
   progress: ProgressStore;
 }
 
@@ -51,7 +54,7 @@ function Pending() {
 
 function RootLayout() {
   const { language } = useCourse();
-  const { progress } = Route.useRouteContext();
+  const { progress, storage } = Route.useRouteContext();
   const router = useRouter();
   const isLesson = useLocation({ select: ({ pathname }) => pathname.startsWith('/lesson/') });
   useEffect(() => focusHeadingOnNavigation(router), [router]);
@@ -68,13 +71,15 @@ function RootLayout() {
     };
   }, [progress]);
   return (
-    <ProgressContext value={progress}>
-      <CourseLanguageContext value={language}>
-        {/* A meio de uma lição, o aviso espera (ADR-004). */}
-        <UpdatePrompt isPaused={isLesson} />
-        <SaveNotice />
-        <Outlet />
-      </CourseLanguageContext>
-    </ProgressContext>
+    <StorageContext value={storage}>
+      <ProgressContext value={progress}>
+        <CourseLanguageContext value={language}>
+          {/* A meio de uma lição, o aviso espera (ADR-004). */}
+          <UpdatePrompt isPaused={isLesson} />
+          <SaveNotice />
+          <Outlet />
+        </CourseLanguageContext>
+      </ProgressContext>
+    </StorageContext>
   );
 }
