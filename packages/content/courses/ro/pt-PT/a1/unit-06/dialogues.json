@@ -86,8 +86,8 @@
       {
         "id": "a1-u06.d.escola.l5",
         "speaker": "funcionaria",
-        "target": "Avem lecții marți și joi.",
-        "source": "Temos aulas na terça e na quinta-feira."
+        "target": "Avem o lecție marți și o lecție joi.",
+        "source": "Temos uma aula na terça-feira e outra na quinta-feira."
       },
       {
         "id": "a1-u06.d.escola.l6",
@@ -114,7 +114,7 @@
       {
         "id": "a1-u06.d.gato.l1",
         "speaker": "ana",
-        "target": "Ioana, lucrezi mereu acasă?",
+        "target": "Ioana, lucrezi mereu de acasă?",
         "source": "Ioana, trabalhas sempre em casa?"
       },
       {
@@ -132,8 +132,8 @@
       {
         "id": "a1-u06.d.gato.l4",
         "speaker": "ioana",
-        "target": "Eu nu sunt singură: lucrez cu o pisică pe calculator!",
-        "source": "Eu não estou sozinha: trabalho com um gato em cima do computador!"
+        "target": "Eu nu sunt singură: lucrez cu o pisică pe birou!",
+        "source": "Eu não estou sozinha: trabalho com um gato em cima da secretária!"
       }
     ]
   }

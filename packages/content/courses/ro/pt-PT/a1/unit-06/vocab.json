@@ -17,8 +17,8 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "O săptămână are șapte zile.",
-        "source": "Uma semana tem sete dias."
+        "target": "Avem două zile la Brașov.",
+        "source": "Temos dois dias em Brașov."
       }
     ],
     "notes": [
@@ -47,14 +47,14 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Două săptămâni au paisprezece zile.",
-        "source": "Duas semanas têm catorze dias."
+        "target": "O săptămână are șapte zile.",
+        "source": "Uma semana tem sete dias."
       }
     ],
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "A força está no [[â]]: «săp-tă-MÂ-nă»."
+        "text": "A força está no [[â]], que soa como o «e» de «de»: «săp-tă-MÂ-nă»."
       }
     ],
     "sources": [
@@ -120,7 +120,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "É uma só sílaba: «lun», com um «i» final muito leve."
+        "text": "É uma só sílaba: «lun», com o «n» bem dito e um «i» final muito leve."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/luni"]
@@ -276,7 +276,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "Ouve-se bem o «m» e a vogal não fica nasal: «SÂM-bă-tă»."
+        "text": "O [[â]] soa como o «e» de «de», sem ficar nasal, e o «m» ouve-se bem: «SÂM-bă-tă»."
       }
     ],
     "sources": [
@@ -389,6 +389,10 @@
       {
         "kind": "falseFriend",
         "text": "Não é «lucrar»: [[a lucra]] é «trabalhar»."
+      },
+      {
+        "kind": "usage",
+        "text": "No teletrabalho ouve-se sobretudo [[lucrez de acasă]], «trabalho a partir de casa»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/lucra", "https://en.wiktionary.org/wiki/lucrez"]
@@ -548,6 +552,10 @@
       {
         "kind": "usage",
         "text": "No plural, o [[â]] passa a [[i]]: [[un cuvânt]], [[două cuvinte]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim. O [[â]] soa como o «e» de «de», e o «n» ouve-se bem: «cu-VÂNT»."
       }
     ],
     "sources": [
@@ -744,6 +752,10 @@
       {
         "kind": "usage",
         "text": "Já conhecias [[locuiesc la]]. Com cidades também se usa [[în]]: [[locuiesc în Cluj]]."
+      },
+      {
+        "kind": "usage",
+        "text": "O [[i]] do fim mantém-se antes de [[-esc]]: [[locuiesc]]. Com [[noi]] e [[voi]] fica um só: [[locuim]], [[locuiți]]."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/locui"]
@@ -866,7 +878,12 @@
         "source": "Não falo francês."
       }
     ],
-    "notes": [],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[c]] antes de [[e]] soa «tch» e o «n» ouve-se: «fran-TCHÊ-ză»."
+      }
+    ],
     "sources": ["https://dexonline.ro/definitie/francez%C4%83"]
   },
   {
@@ -886,6 +903,10 @@
       {
         "kind": "usage",
         "text": "Também é «um pouco»: [[Vorbesc puțin românește]] é o que vais dizer muitas vezes na Roménia."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim e o «n» ouve-se bem: «pu-TSIN»."
       }
     ],
     "sources": [
@@ -909,7 +930,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "[[Și]] antes de uma pessoa vale por «também»: [[și tu]], «tu também»; [[și Ana]], «a Ana também»."
+        "text": "Além de «e», [[și]] quer dizer «também». Nesse caso vem antes da pessoa: [[și tu]], «tu também»; [[și Ana]], «a Ana também»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/%C8%99i"]

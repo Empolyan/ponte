@@ -96,7 +96,7 @@
         "correct": false
       }
     ],
-    "explanation": "«N**a** quarta-feira» tem preposição e artigo. Em romeno, o dia não leva nem uma coisa nem outra."
+    "explanation": "«N**a** quarta-feira» tem preposição e artigo. Em romeno, para dizer em que dia, o nome vem sozinho."
   },
   {
     "id": "a1-u06.ex.004",
@@ -222,7 +222,8 @@
       "Ce zi este astăzi?",
       "Ce zi( este| e|-i| avem) (astăzi|azi)?",
       "(Astăzi|Azi) ce zi (este|e)?",
-      "În ce zi suntem( astăzi| azi|)?"
+      "În ce zi suntem( astăzi| azi|)?",
+      "(Astăzi|Azi) ce zi avem?"
     ],
     "explanation": "«Que dia» é [[ce zi]]. Primeiro vem a pergunta, depois o verbo e, no fim, «hoje»."
   },
@@ -276,7 +277,7 @@
       "(Noi )suntem acasă vineri.",
       "Noi vineri suntem acasă."
     ],
-    "explanation": "Basta o nome do dia, sem nada que traduza o «na». [[Acasă]] também já traz o «em»."
+    "explanation": "Basta o nome do dia, sem nada que traduza o «na», e [[acasă]] já traz o «em». «Estamos» é [[suntem]]; [[sunt]] seria «estou»."
   },
   {
     "id": "a1-u06.ex.010",
@@ -382,7 +383,7 @@
         "answers": ["ascultăm"]
       }
     ],
-    "explanation": "Este verbo não mete [[-ez]]: com [[eu]], acaba na consoante. Com [[tu]], o [[t]] passa a [[ț]]."
+    "explanation": "Este verbo não mete [[-ez]]: com [[eu]], acaba na consoante. Com [[tu]], o [[t]] passa a [[ț]]; com [[el]] junta-se [[-ă]] e com [[noi]], [[-ăm]]."
   },
   {
     "id": "a1-u06.ex.014",
@@ -417,7 +418,7 @@
       ["de", "luni", "până", "vineri", "lucrăm"]
     ],
     "sentence": "Lucrăm de luni până vineri.",
-    "explanation": "Com «nós», os verbos em «-a» acabam em [[-ăm]]. O nosso «de… a…» é [[de]]… [[până]]…: [[din]] sobra."
+    "explanation": "Com «nós», estes verbos acabam em [[-ăm]]. O nosso «de… a…» é [[de]]… [[până]]…: [[din]] sobra."
   },
   {
     "id": "a1-u06.ex.016",
@@ -648,7 +649,7 @@
         "source": "aula"
       }
     ],
-    "explanation": "[[A lucra]] não é «lucrar» e [[lecție]] é mais vezes «aula» do que «lição». [[Cuvânt]] não se parece com «palavra»: decora-o."
+    "explanation": "[[A lucra]] não é «lucrar». [[Lecție]] é «aula» e também «lição». [[Cuvânt]] não se parece com «palavra»: decora-o."
   },
   {
     "id": "a1-u06.ex.024",
@@ -710,9 +711,10 @@
     "answers": [
       "Învăț cinci cuvinte în fiecare zi.",
       "(Eu )învăț (cinci|5) cuvinte (în fiecare zi|zilnic|pe zi).",
-      "(În fiecare zi|Zilnic) (eu )învăț (cinci|5) cuvinte."
+      "(În fiecare zi|Zilnic) (eu )învăț (cinci|5) cuvinte.",
+      "(Eu )învăț (în fiecare zi|zilnic) (cinci|5) cuvinte."
     ],
-    "explanation": "No plural, [[cuvânt]] passa a [[cuvinte]]. Em «todos os dias», o romeno usa o singular: [[zi]]."
+    "explanation": "«Aprendo» é [[învăț]], sem [[-ez]]. No plural, [[cuvânt]] passa a [[cuvinte]]. Em «todos os dias», o romeno usa o singular: [[zi]]."
   },
   {
     "id": "a1-u06.ex.027",
@@ -764,7 +766,7 @@
     "questions": [
       {
         "id": "a1-u06.ex.028.q1",
-        "question": "Quantas aulas tem por semana?",
+        "question": "Quantas aulas tem a Rita?",
         "options": [
           {
             "id": "a",
@@ -818,9 +820,9 @@
     "prompt": "Sâmbătă dansăm, duminică ascultăm muzică.",
     "answers": [
       "No sábado dançamos, no domingo ouvimos música.",
-      "(No sábado|Sábado) (dançamos|vamos dançar)(,| e) (no domingo|domingo) (ouvimos|escutamos|vamos ouvir) música."
+      "(No sábado|Sábado) (dançamos|vamos dançar)(,| e) (no domingo|domingo) (ouvimos|escutamos|vamos ouvir|vamos escutar) música."
     ],
-    "explanation": "[[-ăm]] é a terminação de «nós». Os dias não têm preposição em romeno, mas em português sim: «no sábado»."
+    "explanation": "[[-ăm]] é a terminação de «nós» nos verbos em «-a». O dia vem sem preposição: [[sâmbătă]] é «no sábado». «Aos sábados» diz-se sobretudo [[sâmbăta]]."
   },
   {
     "id": "a1-u06.ex.030",
@@ -924,7 +926,7 @@
         "answers": ["vorbesc"]
       }
     ],
-    "explanation": "[[Noi]] e [[voi]] não levam [[-esc]]: acabam em [[-im]] e [[-iți]]. [[Ei]] volta à forma que já sabias para [[eu]]."
+    "explanation": "[[Tu]] leva [[-ești]] e [[el]] leva [[-ește]]. [[Noi]] e [[voi]] não levam [[-esc]]: acabam em [[-im]] e [[-iți]]. [[Ei]] volta à forma que já sabias para [[eu]]."
   },
   {
     "id": "a1-u06.ex.034",
@@ -1061,7 +1063,7 @@
         "answers": ["română", "româna", "românește", "limba română"]
       }
     ],
-    "explanation": "Os nomes das línguas acabam em [[ă]] e não levam artigo aqui, tal como em «falo inglês»."
+    "explanation": "Os nomes das línguas acabam em [[ă]]. Aqui vêm sem artigo, como em «falo inglês»; com artigo, [[franceza]], também está certo."
   },
   {
     "id": "a1-u06.ex.037",
@@ -1075,9 +1077,11 @@
     "answers": [
       "Vorbesc puțin românește.",
       "(Eu )vorbesc (puțin|un pic) românește.",
-      "(Eu )vorbesc (puțin|puțină|un pic de|puțin limba) română."
+      "(Eu )vorbesc (puțin|puțină|un pic de|puțin limba) română.",
+      "(Eu )vorbesc românește (puțin|un pic).",
+      "(Eu )vorbesc (puțin|un pic) româna."
     ],
-    "explanation": "[[Puțin]] é «pouco» e «um pouco». Não traduzas o «de»: [[puțin românește]]."
+    "explanation": "[[Puțin]] é «pouco» e «um pouco», e o «de» não se traduz. Com [[a vorbi]], a língua pode ser [[românește]] ou [[română]]."
   },
   {
     "id": "a1-u06.ex.038",
@@ -1262,7 +1266,7 @@
         "answers": ["citesc"]
       }
     ],
-    "explanation": "Cada verbo com o seu modelo: [[a lucra]] mete [[-ez]] e [[a citi]] mete [[-esc]]. «Aula» é [[lecție]]."
+    "explanation": "Os dois verbos estão na forma de [[eu]]: [[a lucra]] mete [[-ez]] e [[a citi]] mete [[-esc]]. «Aula» é [[lecție]]; [[lecții]] seria «aulas»."
   },
   {
     "id": "a1-u06.ex.046",
@@ -1276,9 +1280,12 @@
     "answers": [
       "Ești mereu la birou!",
       "(Tu )(ești|stai) (mereu|întotdeauna|tot timpul) la birou!",
-      "(Mereu|Întotdeauna) (ești|stai) la birou!"
+      "(Mereu|Întotdeauna) (ești|stai) la birou!",
+      "(Tu )(ești|stai) la birou (mereu|tot timpul|întotdeauna)!",
+      "Tu (mereu|întotdeauna) (ești|stai) la birou!",
+      "Tot timpul (ești|stai) la birou!"
     ],
-    "explanation": "«Sempre» é [[mereu]] e vem normalmente logo depois do verbo. «No escritório» é [[la birou]], sem artigo."
+    "explanation": "«Estás» é [[ești]]; [[este]] seria «está». «Sempre» é [[mereu]] e vem normalmente logo depois do verbo. «No escritório» é [[la birou]], sem artigo."
   },
   {
     "id": "a1-u06.ex.047",
@@ -1311,10 +1318,11 @@
     "answers": [
       ["și", "eu", "locuiesc", "singur", "și", "citesc", "în", "fiecare", "zi"],
       ["și", "eu", "locuiesc", "singur", "și", "în", "fiecare", "zi", "citesc"],
-      ["și", "eu", "citesc", "în", "fiecare", "zi", "și", "locuiesc", "singur"]
+      ["și", "eu", "citesc", "în", "fiecare", "zi", "și", "locuiesc", "singur"],
+      ["locuiesc", "și", "eu", "singur", "și", "citesc", "în", "fiecare", "zi"]
     ],
     "sentence": "Și eu locuiesc singur și citesc în fiecare zi.",
-    "explanation": "O primeiro [[și]] é «também»; o segundo é «e». Quem fala é um homem, por isso [[singur]], e «todos os dias» usa o singular [[zi]]."
+    "explanation": "O primeiro [[și]] é «também»; o segundo é «e». Quem fala é um homem: [[singur]]. [[Citește]] seria «lê», e «todos os dias» usa o singular [[zi]]."
   },
   {
     "id": "a1-u06.ex.048",
@@ -1416,7 +1424,8 @@
     "prompt": "No sábado estudo romeno. No domingo ouço música e leio.",
     "answers": [
       "Sâmbătă învăț română. Duminică ascult muzică și citesc.",
-      "Sâmbătă (eu )(învăț|studiez) (română|româna|limba română|românește). Duminică (ascult muzică și citesc|citesc și ascult muzică).",
+      "Sâmbătă (eu )învăț (română|româna|limba română|românește). Duminică (ascult muzică și citesc|citesc și ascult muzică).",
+      "Sâmbătă (eu )studiez (română|româna|limba română). Duminică (ascult muzică și citesc|citesc și ascult muzică).",
       "Învăț (română|româna|limba română|românește) sâmbătă. (Ascult muzică și citesc|Citesc și ascult muzică) duminică."
     ],
     "explanation": "Os dias vêm sozinhos, sem «no». Cada verbo acaba à sua maneira com [[eu]]: [[învăț]], [[ascult]], [[citesc]]."
@@ -1472,7 +1481,7 @@
     ],
     "answers": [["un", "an", "are", "cincizeci", "și", "două", "de", "săptămâni"]],
     "sentence": "Un an are cincizeci și două de săptămâni.",
-    "explanation": "[[Săptămână]] é feminino, por isso [[două]] e não [[doi]]. A partir de vinte, entra [[de]] antes do nome."
+    "explanation": "[[Săptămână]] é feminino, por isso [[două]] e não [[doi]], e no plural faz [[săptămâni]]. A partir de vinte, entra [[de]] antes do nome."
   },
   {
     "id": "a1-u06.ex.053",
@@ -1543,7 +1552,7 @@
         "answers": ["citesc"]
       }
     ],
-    "explanation": "A primeira e a última forma são iguais. [[Tu]] e [[ea]] levam [[ș]]: [[-ești]], [[-ește]]."
+    "explanation": "A primeira e a última forma são iguais. [[Tu]] e [[ea]] levam [[ș]]: [[-ești]], [[-ește]]. [[Noi]] e [[voi]] acabam em [[-im]] e [[-iți]]."
   },
   {
     "id": "a1-u06.ex.055",
@@ -1658,7 +1667,8 @@
       "(Eu )ascult (radio|radioul|la radio) acasă (în fiecare zi|zilnic).",
       "(Eu )ascult (în fiecare zi|zilnic) (radio|radioul) acasă.",
       "Acasă (eu )ascult (radio|radioul) (în fiecare zi|zilnic).",
-      "(În fiecare zi|Zilnic) acasă ascult (radio|radioul)."
+      "(În fiecare zi|Zilnic) acasă ascult (radio|radioul).",
+      "(Eu )ascult (radio|radioul) (în fiecare zi|zilnic) acasă."
     ],
     "explanation": "Em «todos os dias», o romeno diz «em cada dia», no singular. «Ouço» é [[ascult]], sem [[-ez]], e «em casa» é [[acasă]]."
   },
@@ -1704,7 +1714,7 @@
       "(No domingo|Domingo) (eu )não (trabalho|vou trabalhar). (Leio e danço|Vou ler e dançar|Vou ler e vou dançar).",
       "(Eu )não (trabalho|vou trabalhar) (no domingo|domingo). (Leio e danço|Vou ler e dançar|Vou ler e vou dançar)."
     ],
-    "explanation": "[[Lucrez]] é «trabalho», não «lucro», e [[citesc]] é «leio», não «cito»."
+    "explanation": "[[Lucrez]] é «trabalho», não «lucro», e [[citesc]] é «leio», não «cito». [[Duminică]], sem artigo, é um domingo certo."
   },
   {
     "id": "a1-u06.ex.060",
@@ -1900,7 +1910,7 @@
       "Locuiesc la Brașov și vorbesc engleză.",
       "(Eu )(locuiesc|stau|trăiesc) (la|în) Brașov și vorbesc (engleză|engleza|limba engleză|englezește)."
     ],
-    "explanation": "São dois verbos em «-i» e os dois levam [[-esc]] com [[eu]]. «Em Brașov» tanto pode ser [[la Brașov]] como [[în Brașov]]."
+    "explanation": "Com [[eu]], os dois verbos levam [[-esc]]. O nome da língua acaba em [[ă]]: [[engleză]]. «Em Brașov» tanto pode ser [[la Brașov]] como [[în Brașov]]."
   },
   {
     "id": "a1-u06.ex.067",
@@ -2122,7 +2132,7 @@
       "Ei ascultă muzică portugheză.",
       "(Ei )ascultă (muzică|muzica) (portugheză|din Portugalia)."
     ],
-    "explanation": "Só há um presente: [[ascultă]]. Com [[ei]] usa-se a mesma forma que com [[el]]."
+    "explanation": "Só há um presente, e com [[ei]] a forma é a mesma de [[el]]: [[ascultă]]. [[Muzică]] é feminino: pede [[portugheză]]."
   },
   {
     "id": "a1-u06.ex.074",
