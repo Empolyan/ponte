@@ -207,6 +207,10 @@ msgid "design.progress"
 msgstr "Progresso"
 
 #. js-lingui-explicit-id
+msgid "design.review"
+msgstr "Revisão e números"
+
+#. js-lingui-explicit-id
 msgid "design.target"
 msgstr "Texto romeno"
 
