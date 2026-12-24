@@ -1,0 +1,164 @@
+[
+  {
+    "id": "a1-u05.d.apartamento",
+    "title": "Um apartamento para três",
+    "speakers": [
+      {
+        "id": "ioana",
+        "name": "Ioana"
+      },
+      {
+        "id": "vlad",
+        "name": "Vlad"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u05.d.apartamento.l1",
+        "speaker": "ioana",
+        "target": "Bună, Vlad! Ești acasă?",
+        "source": "Olá, Vlad! Estás em casa?"
+      },
+      {
+        "id": "a1-u05.d.apartamento.l2",
+        "speaker": "vlad",
+        "target": "Da, sunt în bucătărie. Avem un apartament, eu și doi colegi.",
+        "source": "Sim, estou na cozinha. Temos um apartamento, eu e dois colegas."
+      },
+      {
+        "id": "a1-u05.d.apartamento.l3",
+        "speaker": "ioana",
+        "target": "Câte camere are?",
+        "source": "Quantas divisões tem?"
+      },
+      {
+        "id": "a1-u05.d.apartamento.l4",
+        "speaker": "vlad",
+        "target": "Trei camere, o bucătărie și o baie.",
+        "source": "Três divisões, uma cozinha e uma casa de banho."
+      },
+      {
+        "id": "a1-u05.d.apartamento.l5",
+        "speaker": "ioana",
+        "target": "Trei băieți și o baie?",
+        "source": "Três rapazes e uma casa de banho?"
+      }
+    ]
+  },
+  {
+    "id": "a1-u05.d.pufi",
+    "title": "Onde está o gato?",
+    "speakers": [
+      {
+        "id": "matei",
+        "name": "Matei"
+      },
+      {
+        "id": "cristina",
+        "name": "Cristina"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u05.d.pufi.l1",
+        "speaker": "matei",
+        "target": "Unde este Pufi? Nu este în cameră.",
+        "source": "Onde está o Pufi? Não está no quarto."
+      },
+      {
+        "id": "a1-u05.d.pufi.l2",
+        "speaker": "cristina",
+        "target": "Este sub pat?",
+        "source": "Está debaixo da cama?"
+      },
+      {
+        "id": "a1-u05.d.pufi.l3",
+        "speaker": "matei",
+        "target": "Nu. Nu este sub pat și nu este pe canapea.",
+        "source": "Não. Não está debaixo da cama e não está no sofá."
+      },
+      {
+        "id": "a1-u05.d.pufi.l4",
+        "speaker": "cristina",
+        "target": "Și în bucătărie, sub masă?",
+        "source": "E na cozinha, debaixo da mesa?"
+      },
+      {
+        "id": "a1-u05.d.pufi.l5",
+        "speaker": "matei",
+        "target": "Nu este în bucătărie…",
+        "source": "Não está na cozinha…"
+      },
+      {
+        "id": "a1-u05.d.pufi.l6",
+        "speaker": "cristina",
+        "target": "Matei! Pufi este aici, în dulap!",
+        "source": "Matei! O Pufi está aqui, no armário!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u05.d.anuncio",
+    "title": "Um anúncio em Cluj",
+    "speakers": [
+      {
+        "id": "rita",
+        "name": "Rita"
+      },
+      {
+        "id": "agente",
+        "name": "Agente"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u05.d.anuncio.l1",
+        "speaker": "rita",
+        "target": "Bună ziua! Aveți o garsonieră la Cluj?",
+        "source": "Boa tarde! Tem um estúdio em Cluj?"
+      },
+      {
+        "id": "a1-u05.d.anuncio.l2",
+        "speaker": "agente",
+        "target": "Da, avem o garsonieră nouă și modernă.",
+        "source": "Sim, temos um estúdio novo e moderno."
+      },
+      {
+        "id": "a1-u05.d.anuncio.l3",
+        "speaker": "rita",
+        "target": "Este mare?",
+        "source": "É grande?"
+      },
+      {
+        "id": "a1-u05.d.anuncio.l4",
+        "speaker": "agente",
+        "target": "Nu este foarte mare, dar are două ferestre mari.",
+        "source": "Não é muito grande, mas tem duas janelas grandes."
+      },
+      {
+        "id": "a1-u05.d.anuncio.l5",
+        "speaker": "rita",
+        "target": "Este mobilată?",
+        "source": "Está mobilado?"
+      },
+      {
+        "id": "a1-u05.d.anuncio.l6",
+        "speaker": "agente",
+        "target": "Da. Are un pat, o masă, două scaune și un televizor.",
+        "source": "Sim. Tem uma cama, uma mesa, duas cadeiras e uma televisão."
+      },
+      {
+        "id": "a1-u05.d.anuncio.l7",
+        "speaker": "rita",
+        "target": "Și o canapea?",
+        "source": "E um sofá?"
+      },
+      {
+        "id": "a1-u05.d.anuncio.l8",
+        "speaker": "agente",
+        "target": "Nu, îmi pare rău.",
+        "source": "Não, lamento."
+      }
+    ]
+  }
+]

@@ -1,0 +1,403 @@
+[
+  {
+    "id": "a1-u05.l1",
+    "title": "Que divisões há?",
+    "goal": "Dizer que divisões tem a tua casa e se estás em casa.",
+    "minutes": 9,
+    "steps": [
+      {
+        "id": "a1-u05.l1.s01",
+        "type": "vocab",
+        "items": ["a1-u05.v.casa", "a1-u05.v.apartament", "a1-u05.v.camera"]
+      },
+      {
+        "id": "a1-u05.l1.s02",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.001"
+      },
+      {
+        "id": "a1-u05.l1.s03",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.002"
+      },
+      {
+        "id": "a1-u05.l1.s04",
+        "type": "vocab",
+        "items": ["a1-u05.v.in", "a1-u05.v.bucatarie", "a1-u05.v.baie", "a1-u05.v.sufragerie"]
+      },
+      {
+        "id": "a1-u05.l1.s05",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.003"
+      },
+      {
+        "id": "a1-u05.l1.s06",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.004"
+      },
+      {
+        "id": "a1-u05.l1.s07",
+        "type": "tip",
+        "title": "As contas dos anúncios",
+        "body": "[[Un apartament cu două camere]] é o nosso T1: uma sala e um quarto. Na Roménia, a sala também entra na conta; em Portugal, contam só os quartos. A cozinha e a casa de banho ficam de fora nos dois países."
+      },
+      {
+        "id": "a1-u05.l1.s08",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.005"
+      },
+      {
+        "id": "a1-u05.l1.s09",
+        "type": "vocab",
+        "items": ["a1-u05.v.acasa"]
+      },
+      {
+        "id": "a1-u05.l1.s10",
+        "type": "dialogue",
+        "dialogue": "a1-u05.d.apartamento"
+      },
+      {
+        "id": "a1-u05.l1.s11",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.006"
+      },
+      {
+        "id": "a1-u05.l1.s12",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.007"
+      },
+      {
+        "id": "a1-u05.l1.s13",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.008"
+      },
+      {
+        "id": "a1-u05.l1.s14",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.009"
+      },
+      {
+        "id": "a1-u05.l1.s15",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.010"
+      }
+    ]
+  },
+  {
+    "id": "a1-u05.l2",
+    "title": "O que há em casa?",
+    "goal": "Dizer que móveis há em cada divisão.",
+    "minutes": 9,
+    "steps": [
+      {
+        "id": "a1-u05.l2.s01",
+        "type": "vocab",
+        "items": ["a1-u05.v.pat", "a1-u05.v.masa", "a1-u05.v.scaun"]
+      },
+      {
+        "id": "a1-u05.l2.s02",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.011"
+      },
+      {
+        "id": "a1-u05.l2.s03",
+        "type": "grammar",
+        "note": "a1-u05.g.ha"
+      },
+      {
+        "id": "a1-u05.l2.s04",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.012"
+      },
+      {
+        "id": "a1-u05.l2.s05",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.013"
+      },
+      {
+        "id": "a1-u05.l2.s06",
+        "type": "vocab",
+        "items": ["a1-u05.v.dulap", "a1-u05.v.usa", "a1-u05.v.fereastra", "a1-u05.v.lampa"]
+      },
+      {
+        "id": "a1-u05.l2.s07",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.014"
+      },
+      {
+        "id": "a1-u05.l2.s08",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.015"
+      },
+      {
+        "id": "a1-u05.l2.s09",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.016"
+      },
+      {
+        "id": "a1-u05.l2.s10",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.017"
+      },
+      {
+        "id": "a1-u05.l2.s11",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.018"
+      },
+      {
+        "id": "a1-u05.l2.s12",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.019"
+      },
+      {
+        "id": "a1-u05.l2.s13",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.020"
+      }
+    ]
+  },
+  {
+    "id": "a1-u05.l3",
+    "title": "Onde está o Pufi?",
+    "goal": "Dizer onde está uma pessoa, um gato ou uma coisa.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u05.l3.s01",
+        "type": "vocab",
+        "items": ["a1-u05.v.pe", "a1-u05.v.sub", "a1-u05.v.langa"]
+      },
+      {
+        "id": "a1-u05.l3.s02",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.021"
+      },
+      {
+        "id": "a1-u05.l3.s03",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.022"
+      },
+      {
+        "id": "a1-u05.l3.s04",
+        "type": "vocab",
+        "items": ["a1-u05.v.la", "a1-u05.v.din", "a1-u05.v.aici"]
+      },
+      {
+        "id": "a1-u05.l3.s05",
+        "type": "grammar",
+        "note": "a1-u05.g.lugar"
+      },
+      {
+        "id": "a1-u05.l3.s06",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.023"
+      },
+      {
+        "id": "a1-u05.l3.s07",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.024"
+      },
+      {
+        "id": "a1-u05.l3.s08",
+        "type": "vocab",
+        "items": ["a1-u05.v.cana", "a1-u05.v.canapea"]
+      },
+      {
+        "id": "a1-u05.l3.s09",
+        "type": "dialogue",
+        "dialogue": "a1-u05.d.pufi"
+      },
+      {
+        "id": "a1-u05.l3.s10",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.025"
+      },
+      {
+        "id": "a1-u05.l3.s11",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.026"
+      },
+      {
+        "id": "a1-u05.l3.s12",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.027"
+      },
+      {
+        "id": "a1-u05.l3.s13",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.028"
+      },
+      {
+        "id": "a1-u05.l3.s14",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.029"
+      },
+      {
+        "id": "a1-u05.l3.s15",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.030"
+      },
+      {
+        "id": "a1-u05.l3.s16",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.031"
+      }
+    ]
+  },
+  {
+    "id": "a1-u05.l4",
+    "title": "Grande ou pequena?",
+    "goal": "Descrever uma casa e o que há nela, com o adjetivo certo.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u05.l4.s01",
+        "type": "vocab",
+        "items": ["a1-u05.v.mare", "a1-u05.v.mic", "a1-u05.v.nou"]
+      },
+      {
+        "id": "a1-u05.l4.s02",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.032"
+      },
+      {
+        "id": "a1-u05.l4.s03",
+        "type": "vocab",
+        "items": ["a1-u05.v.vechi", "a1-u05.v.bun"]
+      },
+      {
+        "id": "a1-u05.l4.s04",
+        "type": "grammar",
+        "note": "a1-u05.g.adjetivo"
+      },
+      {
+        "id": "a1-u05.l4.s05",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.033"
+      },
+      {
+        "id": "a1-u05.l4.s06",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.034"
+      },
+      {
+        "id": "a1-u05.l4.s07",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.035"
+      },
+      {
+        "id": "a1-u05.l4.s08",
+        "type": "vocab",
+        "items": ["a1-u05.v.foarte", "a1-u05.v.dar"]
+      },
+      {
+        "id": "a1-u05.l4.s09",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.036"
+      },
+      {
+        "id": "a1-u05.l4.s10",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.037"
+      },
+      {
+        "id": "a1-u05.l4.s11",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.038"
+      },
+      {
+        "id": "a1-u05.l4.s12",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.039"
+      },
+      {
+        "id": "a1-u05.l4.s13",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.040"
+      },
+      {
+        "id": "a1-u05.l4.s14",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.041"
+      },
+      {
+        "id": "a1-u05.l4.s15",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.042"
+      }
+    ]
+  },
+  {
+    "id": "a1-u05.l5",
+    "title": "Um estúdio em Cluj",
+    "goal": "Perceber um anúncio curto e descrever um quarto.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u05.l5.s01",
+        "type": "vocab",
+        "items": [
+          "a1-u05.v.garsoniera",
+          "a1-u05.v.mobilat",
+          "a1-u05.v.modern",
+          "a1-u05.v.televizor"
+        ]
+      },
+      {
+        "id": "a1-u05.l5.s02",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.043"
+      },
+      {
+        "id": "a1-u05.l5.s03",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.044"
+      },
+      {
+        "id": "a1-u05.l5.s04",
+        "type": "dialogue",
+        "dialogue": "a1-u05.d.anuncio"
+      },
+      {
+        "id": "a1-u05.l5.s05",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.045"
+      },
+      {
+        "id": "a1-u05.l5.s06",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.046"
+      },
+      {
+        "id": "a1-u05.l5.s07",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.047"
+      },
+      {
+        "id": "a1-u05.l5.s08",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.048"
+      },
+      {
+        "id": "a1-u05.l5.s09",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.049"
+      },
+      {
+        "id": "a1-u05.l5.s10",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.050"
+      },
+      {
+        "id": "a1-u05.l5.s11",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.051"
+      },
+      {
+        "id": "a1-u05.l5.s12",
+        "type": "exercise",
+        "exercise": "a1-u05.ex.052"
+      }
+    ]
+  }
+]

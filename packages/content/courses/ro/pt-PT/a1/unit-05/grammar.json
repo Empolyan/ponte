@@ -1,0 +1,156 @@
+[
+  {
+    "id": "a1-u05.g.ha",
+    "title": "«Há» com [[este]] e [[sunt]]",
+    "summary": "Para dizer que há alguma coisa, usa-se o verbo [[a fi]]: [[este]] para uma coisa, [[sunt]] para várias.",
+    "explanation": [
+      "Muitas vezes o lugar vem primeiro: [[În cameră este o masă]]. Também se diz [[Este o masă în cameră]].",
+      "O verbo concorda com aquilo que há. Uma cama: [[În cameră este un pat]]. Duas camas: [[În cameră sunt două paturi]].",
+      "Para negar, põe [[nu]] antes do verbo: [[În cameră nu sunt scaune]]. Nas conversas, [[este]] encurta-se muitas vezes em [[e]]: [[În cameră e un pat]]."
+    ],
+    "comparison": "O nosso «há» não muda: «há uma cama», «há duas camas». O romeno faz como nós em «está uma cama» e «estão duas camas».",
+    "tables": [
+      {
+        "caption": "Uma coisa ou várias",
+        "headers": ["O que há", "Verbo", "Exemplo"],
+        "rows": [
+          ["uma coisa", "[[este]] ou [[e]]", "[[În sufragerie este un scaun.]]"],
+          ["várias coisas", "[[sunt]]", "[[În sufragerie sunt două scaune.]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "În sufragerie este o masă.",
+        "source": "Na sala há uma mesa."
+      },
+      {
+        "target": "În cameră sunt trei scaune.",
+        "source": "No quarto há três cadeiras."
+      },
+      {
+        "target": "Câte paturi sunt în apartament?",
+        "source": "Quantas camas há no apartamento?"
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "În sufragerie este două mese.",
+        "right": "În sufragerie sunt două mese.",
+        "why": "«Há» serve para uma mesa e para duas. Em romeno, duas mesas pedem [[sunt]]."
+      },
+      {
+        "wrong": "Câte paturi este?",
+        "right": "Câte paturi sunt?",
+        "why": "Na pergunta também: [[câte paturi]] é plural, por isso o verbo vai para o plural."
+      }
+    ]
+  },
+  {
+    "id": "a1-u05.g.lugar",
+    "title": "Dizer onde: [[în]], [[pe]], [[sub]], [[lângă]]",
+    "summary": "Depois destas palavras, o nome de uma coisa ou de uma divisão da casa, quando está **sozinho**, não leva artigo definido: «na mesa» é [[pe masă]].",
+    "explanation": [
+      "[[În]] é para dentro de um espaço: [[în bucătărie]], [[în dulap]]. [[Pe]] é para cima de uma coisa: [[pe masă]], [[pe scaun]].",
+      "[[Sub]] é «debaixo de» e [[lângă]] é «ao lado de». Já trazem o «de» incluído: [[sub pat]], [[lângă ușă]].",
+      "[[La]] indica um ponto ou uma cidade: [[la ușă]], [[la Cluj]]. [[Din]] diz de onde uma pessoa ou uma coisa é: [[un student din Iași]], [[un scaun din bucătărie]].",
+      "Se o nome vier acompanhado, como em «na mesa da cozinha», o artigo volta a aparecer. Isso fica para mais tarde."
+    ],
+    "comparison": "Em português, o artigo esconde-se na preposição: «n**a** mesa», «d**a** cozinha». Em romeno, [[pe masă]] e [[din bucătărie]] não têm artigo nenhum.",
+    "tables": [
+      {
+        "caption": "Seis palavras para lugares",
+        "headers": ["Romeno", "Português", "Exemplo"],
+        "rows": [
+          ["[[în]]", "em, dentro de", "[[în dulap]], «no armário»"],
+          ["[[pe]]", "em, em cima de", "[[pe scaun]], «na cadeira»"],
+          ["[[sub]]", "debaixo de", "[[sub masă]], «debaixo da mesa»"],
+          ["[[lângă]]", "ao lado de", "[[lângă pat]], «ao lado da cama»"],
+          ["[[la]]", "em, a", "[[la fereastră]], «à janela»"],
+          ["[[din]]", "de", "[[din Brașov]], «de Brașov»"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Pe pat sunt două cărți.",
+        "source": "Em cima da cama há dois livros."
+      },
+      {
+        "target": "Mihai este la fereastră.",
+        "source": "O Mihai está à janela."
+      },
+      {
+        "target": "Lângă ușă este un dulap.",
+        "source": "Ao lado da porta há um armário."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Pe masa este un ziar.",
+        "right": "Pe masă este un ziar.",
+        "why": "«N**a** mesa» leva artigo em português. Em romeno, depois de [[pe]], o nome sozinho fica [[masă]], com [[ă]]."
+      },
+      {
+        "wrong": "Sub de pat este o geantă.",
+        "right": "Sub pat este o geantă.",
+        "why": "Nós dizemos «debaixo **de**». [[Sub]] já diz tudo e vem logo antes do nome."
+      }
+    ]
+  },
+  {
+    "id": "a1-u05.g.adjetivo",
+    "title": "O adjetivo: [[bun]], [[bună]], [[buni]], [[bune]]",
+    "summary": "O adjetivo vem normalmente depois do nome e concorda com ele. Pode ter até **quatro formas**.",
+    "explanation": [
+      "[[Bun]] tem as quatro: [[un pat bun]], [[o masă bună]], [[doi profesori buni]], [[două mese bune]].",
+      "Outros repetem formas. [[Mic]] e [[nou]] têm uma só no plural: [[mici]], [[noi]]. [[Vechi]] só é diferente no feminino singular: [[veche]]. [[Mare]] tem duas: [[mare]] no singular e [[mari]] no plural.",
+      "Os neutros seguem a regra do costume: masculino no singular e feminino no plural. [[Un scaun bun]], mas [[două scaune bune]]."
+    ],
+    "comparison": "Tal como em português, o adjetivo concorda em género e número. A surpresa são os neutros: «dois copos bons» é [[două pahare bune]], com a forma feminina.",
+    "tables": [
+      {
+        "caption": "Cinco adjetivos",
+        "headers": [
+          "Masculino e neutro",
+          "Feminino",
+          "Plural masculino",
+          "Plural feminino e neutro"
+        ],
+        "rows": [
+          ["[[bun]]", "[[bună]]", "[[buni]]", "[[bune]]"],
+          ["[[mic]]", "[[mică]]", "[[mici]]", "[[mici]]"],
+          ["[[nou]]", "[[nouă]]", "[[noi]]", "[[noi]]"],
+          ["[[vechi]]", "[[veche]]", "[[vechi]]", "[[vechi]]"],
+          ["[[mare]]", "[[mare]]", "[[mari]]", "[[mari]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Avem o sufragerie mare.",
+        "source": "Temos uma sala grande."
+      },
+      {
+        "target": "Rita are două telefoane vechi.",
+        "source": "A Rita tem dois telemóveis velhos."
+      },
+      {
+        "target": "Elena și Pedro sunt profesori buni.",
+        "source": "A Elena e o Pedro são bons professores."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Am două caiete buni.",
+        "right": "Am două caiete bune.",
+        "why": "«Dois cadernos bons» é masculino em português. Em romeno, um neutro no plural pede a forma feminina."
+      },
+      {
+        "wrong": "Ai o geantă mic?",
+        "right": "Ai o geantă mică?",
+        "why": "[[Geantă]] é feminino, por isso o adjetivo também ganha [[ă]]."
+      }
+    ]
+  }
+]
