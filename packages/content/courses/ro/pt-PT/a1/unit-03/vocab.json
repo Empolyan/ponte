@@ -37,9 +37,9 @@
       "definite": "fratele"
     },
     "marks": {
-      "target": "fra[te]",
-      "plural": "fra[ți]",
-      "definite": "fra[tele]"
+      "target": "frat[e]",
+      "plural": "fraț[i]",
+      "definite": "frate[le]"
     },
     "missingForms": [],
     "examples": [
@@ -67,9 +67,9 @@
       "definite": "sora"
     },
     "marks": {
-      "target": "s[oră]",
-      "plural": "s[urori]",
-      "definite": "s[ora]"
+      "target": "sor[ă]",
+      "plural": "suror[i]",
+      "definite": "sor[a]"
     },
     "missingForms": [],
     "examples": [
@@ -172,7 +172,7 @@
     "marks": {
       "target": "câin[e]",
       "plural": "câin[i]",
-      "definite": "câin[ele]"
+      "definite": "câine[le]"
     },
     "missingForms": [],
     "examples": [
@@ -258,9 +258,9 @@
       "definite": "copilul"
     },
     "marks": {
-      "target": "copi[l]",
+      "target": "copil",
       "plural": "copi[i]",
-      "definite": "copi[lul]"
+      "definite": "copil[ul]"
     },
     "missingForms": [],
     "examples": [
@@ -296,9 +296,9 @@
       "definite": "băiatul"
     },
     "marks": {
-      "target": "băi[at]",
-      "plural": "băi[eți]",
-      "definite": "băi[atul]"
+      "target": "băiat",
+      "plural": "băieț[i]",
+      "definite": "băiat[ul]"
     },
     "missingForms": [],
     "examples": [
@@ -330,9 +330,9 @@
       "definite": "fata"
     },
     "marks": {
-      "target": "f[ată]",
-      "plural": "f[ete]",
-      "definite": "f[ata]"
+      "target": "fat[ă]",
+      "plural": "fet[e]",
+      "definite": "fat[a]"
     },
     "missingForms": [],
     "examples": [
@@ -482,9 +482,9 @@
       "definite": "numărul"
     },
     "marks": {
-      "target": "num[ăr]",
-      "plural": "num[ere]",
-      "definite": "num[ărul]"
+      "target": "număr",
+      "plural": "numer[e]",
+      "definite": "număr[ul]"
     },
     "missingForms": [],
     "examples": [
@@ -537,9 +537,9 @@
       "definite": "tatăl"
     },
     "marks": {
-      "target": "ta[tă]",
-      "plural": "ta[ți]",
-      "definite": "ta[tăl]"
+      "target": "tat[ă]",
+      "plural": "taț[i]",
+      "definite": "tată[l]"
     },
     "missingForms": [],
     "examples": [
@@ -782,9 +782,9 @@
       "definite": "omul"
     },
     "marks": {
-      "target": "o[m]",
-      "plural": "o[ameni]",
-      "definite": "o[mul]"
+      "target": "om",
+      "plural": "oamen[i]",
+      "definite": "om[ul]"
     },
     "missingForms": [],
     "examples": [

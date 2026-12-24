@@ -1957,5 +1957,34 @@
       "Noi avem o pisică și un fiu."
     ],
     "explanation": "«Temos» é [[avem]]. «Um gato» é [[o pisică]]."
+  },
+  {
+    "id": "a1-u03.ex.072",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u03.v.sase", "a1-u03.v.sapte", "a1-u03.v.noua", "a1-u03.v.zero"],
+      "grammar": ["a1-u03.g.numeros"]
+    },
+    "explanation": "Um número de telefone diz-se algarismo a algarismo. [[Șase]] é 6 e [[șapte]] é 7.",
+    "prompt": "zero, șapte, șase, nouă",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "0 6 7 9",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "0 7 6 9",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "0 7 6 10",
+        "correct": false
+      }
+    ]
   }
 ]

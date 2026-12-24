@@ -88,7 +88,7 @@ Construções úteis ainda não ensinadas podem aparecer como **expressão fixa*
 
 Marcação permitida nas explicações, títulos de notas e tabelas: `**negrito**`, `*itálico*` e `[[texto em romeno]]`. No curso, o romeno vai sempre dentro de `[[ ]]`, para receber a pronúncia certa.
 
-Nas palavras em destaque, `[ ]` marca o que muda: `[o] cas[ă]`, `cas[e]`, `cas[a]`. Fica por marcar só o que é igual em todas as formas mostradas: `fra[te]`, `fra[ți]`, `fra[tele]`. Nos títulos das unidades marca-se só o artigo: `[O] familie`. Nas palavras, as marcas vão no campo `marks`, com as chaves `target` ou o nome da forma:
+Nas palavras em destaque, `[ ]` marca o que muda: `[o] cas[ă]`, `cas[e]`, `cas[a]`. Marca-se só o artigo e a terminação, mesmo quando o meio da palavra também muda: `frat[e]`, `fraț[i]`, `frate[le]`; `sor[ă]`, `suror[i]`, `sor[a]`. Se quase tudo ficar marcado, a cor deixa de ensinar. A mudança no meio explica-se numa nota, quando surpreende. Nos títulos das unidades marca-se só o artigo: `[O] familie`. Nas palavras, as marcas vão no campo `marks`, com as chaves `target` ou o nome da forma:
 
 ```json
 "marks": { "target": "cas[ă]", "plural": "cas[e]", "definite": "cas[a]" }

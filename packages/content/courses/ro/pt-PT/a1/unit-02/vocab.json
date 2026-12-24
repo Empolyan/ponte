@@ -96,9 +96,9 @@
       "definite": "țara"
     },
     "marks": {
-      "target": "ț[ară]",
-      "plural": "ț[ări]",
-      "definite": "ț[ara]"
+      "target": "țar[ă]",
+      "plural": "țăr[i]",
+      "definite": "țar[a]"
     },
     "missingForms": [],
     "examples": [
@@ -440,9 +440,9 @@
       "definite": "studentul"
     },
     "marks": {
-      "target": "studen[t]",
-      "plural": "studen[ți]",
-      "definite": "studen[tul]"
+      "target": "student",
+      "plural": "studenț[i]",
+      "definite": "student[ul]"
     },
     "missingForms": [],
     "examples": [

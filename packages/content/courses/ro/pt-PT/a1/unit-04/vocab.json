@@ -40,10 +40,10 @@
       "feminine-plural": "câte"
     },
     "marks": {
-      "target": "câ[t]",
-      "feminine": "câ[tă]",
-      "masculine-plural": "câ[ți]",
-      "feminine-plural": "câ[te]"
+      "target": "cât",
+      "feminine": "cât[ă]",
+      "masculine-plural": "câț[i]",
+      "feminine-plural": "cât[e]"
     },
     "missingForms": [],
     "examples": [
@@ -163,9 +163,9 @@
       "definite": "cartea"
     },
     "marks": {
-      "target": "c[arte]",
-      "plural": "c[ărți]",
-      "definite": "c[artea]"
+      "target": "cart[e]",
+      "plural": "cărț[i]",
+      "definite": "carte[a]"
     },
     "missingForms": [],
     "examples": [
@@ -223,9 +223,9 @@
       "definite": "geanta"
     },
     "marks": {
-      "target": "ge[antă]",
-      "plural": "ge[nți]",
-      "definite": "ge[anta]"
+      "target": "geant[ă]",
+      "plural": "genț[i]",
+      "definite": "geant[a]"
     },
     "missingForms": [],
     "examples": [
@@ -585,9 +585,9 @@
       "definite": "telefonul"
     },
     "marks": {
-      "target": "telefo[n]",
-      "plural": "telefo[ane]",
-      "definite": "telefo[nul]"
+      "target": "telefon",
+      "plural": "telefoan[e]",
+      "definite": "telefon[ul]"
     },
     "missingForms": [],
     "examples": [
@@ -610,9 +610,9 @@
       "definite": "calculatorul"
     },
     "marks": {
-      "target": "calculato[r]",
-      "plural": "calculato[are]",
-      "definite": "calculato[rul]"
+      "target": "calculator",
+      "plural": "calculatoar[e]",
+      "definite": "calculator[ul]"
     },
     "missingForms": [],
     "examples": [

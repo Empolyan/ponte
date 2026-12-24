@@ -338,6 +338,11 @@
         "note": "a1-u03.g.numeros"
       },
       {
+        "id": "a1-u03.l5.s15",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.072"
+      },
+      {
         "id": "a1-u03.l5.s06",
         "type": "dialogue",
         "dialogue": "a1-u03.d.numero"
