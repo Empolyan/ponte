@@ -250,7 +250,7 @@
       "vocab": ["a1-u02.v.roman", "a1-u02.v.romanca"],
       "grammar": []
     },
-    "prompt": "A Ioana é de Brașov. O que podes dizer dela?",
+    "prompt": "A Ioana é de Brașov, na Roménia. O que podes dizer dela?",
     "promptSide": "source",
     "optionsSide": "target",
     "options": [
@@ -387,7 +387,7 @@
         "answers": ["portughez"]
       }
     ],
-    "explanation": "O primeiro [[nu]] responde à pergunta e o segundo nega o verbo."
+    "explanation": "O segundo [[nu]] nega o verbo. Quem responde é um homem, por isso é [[portughez]], sem [[ă]] no fim."
   },
   {
     "id": "a1-u02.ex.016",
@@ -486,7 +486,7 @@
       "target": "El este român, ea este portugheză.",
       "source": "Ele é romeno, ela é portuguesa."
     },
-    "alternatives": ["El (este|e) român, ea (este|e) portugheză."],
+    "alternatives": [],
     "explanation": "[[Român]] tem [[â]] no meio e [[portugheză]] acaba em [[ă]]. Aqui, o som «gu» escreve-se [[gh]]."
   },
   {
@@ -1027,7 +1027,7 @@
       "target": "Eu sunt profesoară și el este doctor.",
       "source": "Eu sou professora e ele é médico."
     },
-    "alternatives": ["Eu sunt profesoară și el (este|e) doctor."],
+    "alternatives": [],
     "explanation": "Escreve [[oa]] em [[profesoară]] e [[ș]] em [[și]]."
   },
   {
@@ -1539,7 +1539,7 @@
       "target": "Unde este Elena? Este la București.",
       "source": "Onde está a Elena? Está em Bucareste."
     },
-    "alternatives": ["Unde (este|e) Elena? (Este|E) la București."],
+    "alternatives": [],
     "explanation": "[[București]] escreve-se com [[ș]] e acaba num [[i]] que mal se ouve."
   },
   {
@@ -1867,7 +1867,7 @@
       "target": "Rita este colegă cu Andrei.",
       "source": "A Rita é colega do Andrei."
     },
-    "alternatives": ["Rita e colegă cu Andrei."],
+    "alternatives": [],
     "explanation": "Uma mulher é [[colegă]], com [[ă]] no fim."
   },
   {

@@ -113,10 +113,9 @@
     "title": "Números até cem, e o [[de]] a partir de vinte",
     "summary": "Até dezanove, o número vem logo antes do nome: [[nouăsprezece ani]]. De vinte a cem, entra [[de]]: [[douăzeci de ani]].",
     "explanation": [
-      "De onze a dezanove, junta-se [[-sprezece]] à unidade: [[unsprezece]], [[treisprezece]].",
-      "As dezenas acabam em [[-zeci]]: [[douăzeci]], [[treizeci]]. A unidade liga-se com [[și]]: [[treizeci și patru]].",
-      "O [[de]] aparece sempre que há um nome a seguir a um número de vinte a cem: [[treizeci și patru de ani]], [[o sută de cărți]] («cem livros»). Sem nome, não há [[de]]: [[Am treizeci și patru]].",
-      "Num número maior, a última parte concorda com o nome: [[douăzeci și doi de ani]], mas [[douăzeci și două de cărți]]. Se o número acabar em «um», usa-se [[unu]], e não [[un]]; só os femininos pedem [[una]]: [[treizeci și una de cărți]]. A segunda tabela junta os casos, com os neutros."
+      "As dezenas acabam em [[-zeci]], e a unidade liga-se com [[și]]: [[treizeci și patru]].",
+      "O [[de]] só aparece se houver um nome a seguir: [[treizeci și patru de ani]], mas [[Am treizeci și patru]].",
+      "Num número maior, a última parte concorda com o nome. Se acabar em «um», usa-se [[unu]], e não [[un]]; só os femininos pedem [[una]]."
     ],
     "comparison": "Em português fazemos isto com «milhão» e «dezena»: «um milhão **de** pessoas», «duas dezenas **de** anos». O romeno faz o mesmo com todos os números de vinte a cem.",
     "tables": [
@@ -125,7 +124,7 @@
         "headers": ["Número", "Sem [[de]]", "Com [[de]]"],
         "rows": [
           ["de 1 a 19", "[[doi ani]], [[nouăsprezece ani]]", "—"],
-          ["de 20 a 100", "—", "[[douăzeci de ani]], [[o sută de ani]]"]
+          ["de 20 a 100", "—", "[[douăzeci de ani]], [[treizeci și doi de ani]]"]
         ]
       },
       {

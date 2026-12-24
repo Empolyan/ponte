@@ -16,7 +16,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "A força está no [[i]]: «rô-mâ-NI-a»."
+        "text": "A força está no [[i]]: «rô-mâ-NI-a». O «â» soa como o «e» de «de», e não como em «câmara»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/rom%C3%A2nia"]
@@ -111,6 +111,10 @@
       {
         "kind": "usage",
         "text": "Vem do latim «terra», como a nossa «terra», mas hoje quer dizer sobretudo «país»."
+      },
+      {
+        "kind": "usage",
+        "text": "[[Țara]] já é «o país»: em romeno, o artigo cola-se ao fim da palavra. As fichas mostram essa forma, mas por agora basta reconhecê-la."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/%C8%9Bar%C4%83"]
@@ -161,7 +165,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "A força está no [[â]]: «rô-MÂN», com o «n» bem dito."
+        "text": "A força está no [[â]]: «rô-MÂN», com o «n» bem dito. O «â» soa como o «e» de «de»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/rom%C3%A2n"]
@@ -349,7 +353,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "Soa «iêi». Em Lisboa, o nosso «ei» soa quase «ăi»; aqui é mesmo «êi»."
+        "text": "Soa «iêi», com o «ê» de «vê». Não é o «ei» que se ouve em Lisboa."
       },
       {
         "kind": "usage",
@@ -753,7 +757,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "[[Românește]] tem a força perto do fim: «rô-mâ-NÊCH-tê»."
+        "text": "[[Românește]] tem a força perto do fim: «rô-mâ-NÊCH-tê», com o «â» de [[român]]."
       }
     ],
     "sources": [
