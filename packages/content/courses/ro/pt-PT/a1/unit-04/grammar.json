@@ -9,7 +9,7 @@
       "Muitas vezes, o meio da palavra também muda. O [[t]] antes de [[i]] passa a [[ț]], e o [[a]] pode passar a [[e]] ou a [[ă]]. Aprende cada palavra já com o plural.",
       "«Dois» é [[doi]] com masculinos e «duas» é [[două]] com femininos."
     ],
-    "comparison": "O nosso «-s» não existe em romeno: o plural está na vogal final. Depois de uma consoante, esse [[-i]] quase não se ouve: [[ani]] é uma só sílaba. «Duas» e «dois», pelo contrário, funcionam como em português.",
+    "comparison": "O nosso «-s» não existe em romeno: o plural está na vogal final. Depois de uma consoante, o [[-i]] final quase não se ouve: [[ani]] é uma só sílaba. «Duas» e «dois», pelo contrário, funcionam como em português.",
     "tables": [
       {
         "caption": "Singular e plural",
@@ -116,8 +116,7 @@
       "De onze a dezanove, junta-se [[-sprezece]] à unidade: [[unsprezece]], [[treisprezece]].",
       "As dezenas acabam em [[-zeci]]: [[douăzeci]], [[treizeci]]. A unidade liga-se com [[și]]: [[treizeci și patru]].",
       "O [[de]] aparece sempre que há um nome a seguir a um número de vinte a cem: [[treizeci și patru de ani]], [[o sută de cărți]] («cem livros»). Sem nome, não há [[de]]: [[Am treizeci și patru]].",
-      "[[Doi]] e [[două]] continuam a concordar dentro dos números maiores: [[douăzeci și doi de ani]], [[douăzeci și două de cărți]].",
-      "Se o número acabar em «um», usa-se [[unu]], e não [[un]]: [[treizeci și unu de ani]]. Com femininos é [[una]]: [[treizeci și una de cărți]]."
+      "Num número maior, a última parte concorda com o nome: [[douăzeci și doi de ani]], mas [[douăzeci și două de cărți]]. Se o número acabar em «um», usa-se [[unu]], e não [[un]]; só os femininos pedem [[una]]: [[treizeci și una de cărți]]. A segunda tabela junta os casos, com os neutros."
     ],
     "comparison": "Em português fazemos isto com «milhão» e «dezena»: «um milhão **de** pessoas», «duas dezenas **de** anos». O romeno faz o mesmo com todos os números de vinte a cem.",
     "tables": [
@@ -127,6 +126,14 @@
         "rows": [
           ["de 1 a 19", "[[doi ani]], [[nouăsprezece ani]]", "—"],
           ["de 20 a 100", "—", "[[douăzeci de ani]], [[o sută de ani]]"]
+        ]
+      },
+      {
+        "caption": "«Um» e «dois» dentro de um número maior",
+        "headers": ["Número", "Masculino: [[ani]]", "Feminino: [[cărți]]", "Neutro: [[caiete]]"],
+        "rows": [
+          ["21", "[[unu]]", "[[una]]", "[[unu]]"],
+          ["22", "[[doi]]", "[[două]]", "[[două]]"]
         ]
       }
     ],

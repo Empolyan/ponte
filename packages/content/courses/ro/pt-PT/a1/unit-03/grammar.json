@@ -114,10 +114,10 @@
         "headers": ["Número", "Romeno", "Soa"],
         "rows": [
           ["0", "[[zero]]", "«ZÊ-rô», com «ô» no fim e não «u»"],
-          ["1", "[[unu]]", "tal como se escreve"],
+          ["1", "[[unu]]", "«U-nu»"],
           ["2", "[[doi]]", "«dôi», como «dois» sem o «s»"],
           ["3", "[[trei]]", "«trêi»"],
-          ["4", "[[patru]]", "tal como se escreve"],
+          ["4", "[[patru]]", "«PA-tru»"],
           ["5", "[[cinci]]", "«tchintch»"],
           ["6", "[[șase]]", "«CHA-sê»"],
           ["7", "[[șapte]]", "«CHAP-tê»"],

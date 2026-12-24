@@ -207,13 +207,16 @@
     "translation": "A Daria tem 11 anos, o Victor tem 12 e o Tudor tem 13.",
     "blanks": [
       {
-        "answers": ["unsprezece", "unșpe"]
+        "answers": ["unsprezece", "unșpe"],
+        "hint": "por extenso"
       },
       {
-        "answers": ["doisprezece", "(doisprezece|doișpe)( ani)"]
+        "answers": ["doisprezece", "(doisprezece|doișpe)( ani)"],
+        "hint": "por extenso"
       },
       {
-        "answers": ["treisprezece", "(treisprezece|treișpe)( ani)"]
+        "answers": ["treisprezece", "(treisprezece|treișpe)( ani)"],
+        "hint": "por extenso"
       }
     ],
     "explanation": "Junta [[-sprezece]] à unidade: [[unsprezece]], [[doisprezece]], [[treisprezece]]. Escrevem-se numa só palavra."
@@ -415,13 +418,16 @@
     "translation": "— Tem filhos?\n— Sim, três. A Mara tem 15 anos, o Filip tem 16 e a Alina tem 17.",
     "blanks": [
       {
-        "answers": ["cincisprezece", "cinșpe"]
+        "answers": ["cincisprezece", "cinșpe"],
+        "hint": "por extenso"
       },
       {
-        "answers": ["șaisprezece", "(șaisprezece|șaișpe)( ani)"]
+        "answers": ["șaisprezece", "(șaisprezece|șaișpe)( ani)"],
+        "hint": "por extenso"
       },
       {
-        "answers": ["șaptesprezece", "(șaptesprezece|șapteșpe|șaptișpe)( ani)"]
+        "answers": ["șaptesprezece", "(șaptesprezece|șapteșpe|șaptișpe)( ani)"],
+        "hint": "por extenso"
       }
     ],
     "explanation": "15 é [[cincisprezece]], 16 é [[șaisprezece]] e 17 é [[șaptesprezece]]. Escrevem-se numa só palavra."
@@ -788,10 +794,12 @@
     "translation": "A Raluca tem 19 anos e o Vlad tem 18.",
     "blanks": [
       {
-        "answers": ["nouăsprezece", "nouășpe"]
+        "answers": ["nouăsprezece", "nouășpe"],
+        "hint": "por extenso"
       },
       {
-        "answers": ["optsprezece", "(optsprezece|optișpe|opșpe)( ani)"]
+        "answers": ["optsprezece", "(optsprezece|optișpe|optâșpe|opșpe)( ani)"],
+        "hint": "por extenso"
       }
     ],
     "explanation": "19 é [[nouă]] mais [[-sprezece]] e 18 é [[opt]] mais [[-sprezece]]: [[nouăsprezece]], [[optsprezece]]."
@@ -1312,13 +1320,16 @@
     "translation": "um relógio: 90 lei\numa mala: 80 lei\num livro: 70 lei",
     "blanks": [
       {
-        "answers": ["nouăzeci"]
+        "answers": ["nouăzeci"],
+        "hint": "por extenso"
       },
       {
-        "answers": ["optzeci"]
+        "answers": ["optzeci"],
+        "hint": "por extenso"
       },
       {
-        "answers": ["șaptezeci"]
+        "answers": ["șaptezeci"],
+        "hint": "por extenso"
       }
     ],
     "explanation": "As dezenas juntam [[-zeci]] à unidade: [[nouăzeci]], [[optzeci]], [[șaptezeci]]."
@@ -1912,7 +1923,7 @@
         "correct": false
       }
     ],
-    "explanation": "[[Caiet]] é neutro e no plural pede o feminino, mesmo dentro de um número maior: [[douăzeci și două de caiete]]."
+    "explanation": "[[Caiet]] é neutro e no plural pede [[două]], mesmo dentro de um número maior: [[douăzeci și două de caiete]]."
   },
   {
     "id": "a1-u04.ex.077",

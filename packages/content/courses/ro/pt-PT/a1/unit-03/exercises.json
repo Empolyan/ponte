@@ -1889,7 +1889,7 @@
       "grammar": []
     },
     "template": "{1}, {2}, {3}, {4}, {5}, cinci…",
-    "translation": "Dez, nove, oito, sete, seis, cinco… (a contar para o Ano Novo)",
+    "translation": "Dez, nove, oito, sete, seis, cinco… (contagem decrescente para o Ano Novo)",
     "blanks": [
       {
         "answers": ["Zece"]
