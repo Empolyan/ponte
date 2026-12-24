@@ -59,7 +59,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "Concorda com o nome, como em português: [[câți ani]] é masculino e [[câte pisici]] é feminino."
+        "text": "Concorda com o nome, como em português: [[câți ani]] é masculino e [[câte pisici]] é feminino. Para contar, só precisas destas duas formas do plural. [[Cât]] e [[câtă]] servem para o que não se conta e voltam mais tarde."
       }
     ],
     "sources": [
@@ -76,18 +76,18 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Vlad are unsprezece ani.",
-        "source": "O Vlad tem onze anos."
+        "target": "Matei are unsprezece ani.",
+        "source": "O Matei tem onze anos."
       }
     ],
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "A força está no início: «UN-spre-zê-tchê»."
+        "text": "A força está no início: «UN-sprê-zê-tchê». O «n» ouve-se bem e o «u» não fica nasal."
       },
       {
         "kind": "register",
-        "text": "Nas conversas ouves formas curtas: [[unșpe]], [[doișpe]]."
+        "text": "Nas conversas ouves formas curtas: [[unșpe]], [[doișpe]]. A escrever, usa a forma completa."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/unsprezece"]
@@ -237,11 +237,11 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "É a mala de mão, a tiracolo ou de trabalho."
+        "text": "É a mala de mão, a tiracolo ou de trabalho. A mala de viagem é [[valiză]]."
       },
       {
         "kind": "pronunciation",
-        "text": "Começa pelo som de «jazz»: «DJAN-tă»."
+        "text": "Começa pelo som de «jazz»: «DJAN-tă», com o «n» bem dito."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/geant%C4%83"]
@@ -255,14 +255,14 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Ana are cincisprezece ani.",
-        "source": "A Ana tem quinze anos."
+        "target": "Am cincisprezece ani.",
+        "source": "Tenho quinze anos."
       }
     ],
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "Dito depressa, soa quase «TCHIN-spre-zê-tchê»."
+        "text": "Dito depressa, soa quase «TCHIN-sprê-zê-tchê», com o «n» bem dito."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/cincisprezece"]
@@ -366,20 +366,20 @@
     },
     "marks": {
       "target": "lucru",
-      "plural": "lucru[ri]",
+      "plural": "lucr[uri]",
       "definite": "lucru[l]"
     },
     "missingForms": [],
     "examples": [
       {
-        "target": "Este un lucru.",
-        "source": "É uma coisa."
+        "target": "un lucru, două lucruri",
+        "source": "uma coisa, duas coisas"
       }
     ],
     "notes": [
       {
         "kind": "falseFriend",
-        "text": "Não tem nada a ver com «lucro»."
+        "text": "Não é «lucro»: [[lucru]] é «coisa»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/lucru"]
@@ -434,7 +434,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "É uma só sílaba: quase «tchás»."
+        "text": "É uma só sílaba: quase «tchas», com o «s» de «sol»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/ceas", "https://en.wiktionary.org/wiki/ceas"]
@@ -478,8 +478,8 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Raluca are optsprezece ani.",
-        "source": "A Raluca tem dezoito anos."
+        "target": "Are optsprezece ani.",
+        "source": "Tem dezoito anos."
       }
     ],
     "notes": [],
@@ -494,8 +494,8 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Radu are nouăsprezece ani.",
-        "source": "O Radu tem dezanove anos."
+        "target": "Are nouăsprezece ani.",
+        "source": "Tem dezanove anos."
       }
     ],
     "notes": [],
@@ -521,7 +521,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "Aqui a força está no fim: «do-uă-ZÊTCH»."
+        "text": "Aqui a força está no fim: «dô-uă-ZÊTCH»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/dou%C4%83zeci"]
@@ -535,8 +535,8 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Elena are treizeci de ani.",
-        "source": "A Elena tem trinta anos."
+        "target": "Ioana are treizeci de ani.",
+        "source": "A Ioana tem trinta anos."
       }
     ],
     "notes": [],
@@ -567,11 +567,16 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Maria are cincizeci de ani.",
-        "source": "A Maria tem cinquenta anos."
+        "target": "Are cincizeci de ani.",
+        "source": "Tem cinquenta anos."
       }
     ],
-    "notes": [],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Dito depressa, soa quase «tchin-ZÊTCH», com o «n» bem dito."
+      }
+    ],
     "sources": ["https://dexonline.ro/definitie/cincizeci"]
   },
   {
@@ -596,7 +601,12 @@
         "source": "Tens um telemóvel?"
       }
     ],
-    "notes": [],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Hoje é quase sempre o telemóvel."
+      }
+    ],
     "sources": ["https://dexonline.ro/definitie/telefon"]
   },
   {
@@ -623,8 +633,8 @@
     ],
     "notes": [
       {
-        "kind": "falseFriend",
-        "text": "Lembra «calculadora», mas no dia a dia é «computador»."
+        "kind": "usage",
+        "text": "No dia a dia é o computador. A máquina de calcular tem o mesmo nome, e um portátil é [[laptop]]."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/calculator"]

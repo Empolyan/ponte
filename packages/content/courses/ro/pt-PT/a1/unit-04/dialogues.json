@@ -1,7 +1,7 @@
 [
   {
     "id": "a1-u04.d.irmaos",
-    "title": "O Matei e a irmã",
+    "title": "O Matei e a Sofia",
     "speakers": [
       {
         "id": "bogdan",
@@ -40,8 +40,8 @@
       {
         "id": "a1-u04.d.irmaos.l5",
         "speaker": "bogdan",
-        "target": "Și aveți un câine?",
-        "source": "E têm um cão?"
+        "target": "Și ai o pisică?",
+        "source": "E tens um gato?"
       },
       {
         "id": "a1-u04.d.irmaos.l6",
@@ -60,8 +60,8 @@
         "name": "Rececionista"
       },
       {
-        "id": "nuno",
-        "name": "Nuno"
+        "id": "sorin",
+        "name": "Sorin"
       }
     ],
     "lines": [
@@ -73,7 +73,7 @@
       },
       {
         "id": "a1-u04.d.inscricao.l2",
-        "speaker": "nuno",
+        "speaker": "sorin",
         "target": "Patruzeci și opt de ani.",
         "source": "Quarenta e oito anos."
       },
@@ -85,9 +85,9 @@
       },
       {
         "id": "a1-u04.d.inscricao.l4",
-        "speaker": "nuno",
-        "target": "Da, doi. Andrei are nouăsprezece ani și Irina are douăzeci de ani.",
-        "source": "Sim, dois. O Andrei tem dezanove anos e a Irina tem vinte anos."
+        "speaker": "sorin",
+        "target": "Da, doi. Ilinca are nouăsprezece ani și Dan are douăzeci de ani.",
+        "source": "Sim, dois. A Ilinca tem dezanove anos e o Dan tem vinte anos."
       },
       {
         "id": "a1-u04.d.inscricao.l5",
@@ -138,8 +138,8 @@
       {
         "id": "a1-u04.d.aeroporto.l5",
         "speaker": "funcionaria",
-        "target": "Mulțumesc. Aveți un bilet?",
-        "source": "Obrigada. Tem um bilhete?"
+        "target": "Mulțumesc. Aveți bilet?",
+        "source": "Obrigada. Tem bilhete?"
       },
       {
         "id": "a1-u04.d.aeroporto.l6",

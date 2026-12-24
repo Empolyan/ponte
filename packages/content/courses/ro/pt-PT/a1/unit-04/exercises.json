@@ -35,10 +35,10 @@
       "vocab": ["a1-u04.v.an", "a1-u03.v.a-avea", "a1-u03.v.sapte"],
       "grammar": []
     },
-    "prompt": "O Vlad tem sete anos.",
-    "bank": ["Vlad", "are", "ai", "ani", "șapte", "an"],
-    "answers": [["Vlad", "are", "șapte", "ani"]],
-    "sentence": "Vlad are șapte ani.",
+    "prompt": "O Luca tem sete anos.",
+    "bank": ["Luca", "are", "ai", "ani", "șapte", "an"],
+    "answers": [["Luca", "are", "șapte", "ani"]],
+    "sentence": "Luca are șapte ani.",
     "explanation": "«Tem» é [[are]]. Depois de sete, o nome vai para o plural: [[ani]]."
   },
   {
@@ -120,7 +120,12 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Quantos anos tem a Sofia?",
-    "answers": ["Câți ani are Sofia?", "Sofia câți ani are?", "Ce vârstă are Sofia?"],
+    "answers": [
+      "Câți ani are Sofia?",
+      "Sofia câți ani are?",
+      "Ce vârstă are Sofia?",
+      "Sofia ce vârstă are?"
+    ],
     "explanation": "Primeiro [[câți ani]], depois o verbo [[are]] e o nome sem artigo."
   },
   {
@@ -132,18 +137,18 @@
     },
     "transcript": [
       {
-        "target": "Ai frați, Elena?",
-        "source": "Tens irmãos, Elena?"
+        "target": "Ai frați, Daria?",
+        "source": "Tens irmãos, Daria?"
       },
       {
-        "target": "Da, doi. Mihai are treisprezece ani și Vlad are doisprezece ani.",
-        "source": "Sim, dois. O Mihai tem treze anos e o Vlad tem doze."
+        "target": "Da, doi. Tudor are treisprezece ani și Victor are doisprezece ani.",
+        "source": "Sim, dois. O Tudor tem treze anos e o Victor tem doze."
       }
     ],
     "questions": [
       {
         "id": "a1-u04.ex.006.q1",
-        "question": "Que idade tem o Mihai?",
+        "question": "Que idade tem o Tudor?",
         "options": [
           {
             "id": "a",
@@ -164,7 +169,7 @@
       },
       {
         "id": "a1-u04.ex.006.q2",
-        "question": "E o Vlad?",
+        "question": "E o Victor?",
         "options": [
           {
             "id": "a",
@@ -188,80 +193,64 @@
   },
   {
     "id": "a1-u04.ex.007",
-    "type": "dictation",
+    "type": "fillBlanks",
     "trains": {
-      "vocab": ["a1-u04.v.unsprezece", "a1-u03.v.a-avea", "a1-u04.v.an"],
+      "vocab": [
+        "a1-u04.v.unsprezece",
+        "a1-u04.v.doisprezece",
+        "a1-u04.v.treisprezece",
+        "a1-u03.v.a-avea"
+      ],
       "grammar": []
     },
-    "phrase": {
-      "target": "Ana are unsprezece ani.",
-      "source": "A Ana tem onze anos."
-    },
-    "alternatives": ["Ana are 11 ani.", "Ana are unșpe ani."],
-    "explanation": "[[Unsprezece]] é [[un]] mais [[-sprezece]], tudo junto."
+    "template": "Daria are {1} ani, Victor are {2} și Tudor are {3}.",
+    "translation": "A Daria tem 11 anos, o Victor tem 12 e o Tudor tem 13.",
+    "blanks": [
+      {
+        "answers": ["unsprezece", "unșpe"]
+      },
+      {
+        "answers": ["doisprezece", "(doisprezece|doișpe)( ani)"]
+      },
+      {
+        "answers": ["treisprezece", "(treisprezece|treișpe)( ani)"]
+      }
+    ],
+    "explanation": "Junta [[-sprezece]] à unidade: [[unsprezece]], [[doisprezece]], [[treisprezece]]. Escrevem-se numa só palavra."
   },
   {
     "id": "a1-u04.ex.008",
     "type": "translation",
     "trains": {
-      "vocab": ["a1-u04.v.an", "a1-u03.v.a-avea", "a1-u03.v.pisica", "a1-u04.v.paisprezece"],
+      "vocab": ["a1-u04.v.paisprezece", "a1-u04.v.an", "a1-u03.v.a-avea", "a1-u03.v.pisica"],
       "grammar": []
     },
-    "direction": "targetToSource",
-    "prompt": "Am o pisică. Are paisprezece ani.",
+    "direction": "sourceToTarget",
+    "prompt": "Tenho um gato. Tem catorze anos. (escreve o número por extenso)",
     "answers": [
-      "Tenho um gato. Tem catorze anos.",
-      "Tenho um gato. Tem quatorze anos.",
-      "Tenho um gato. Tem 14 anos.",
-      "Tenho um gato. Ele tem catorze anos.",
-      "Tenho um gato. Ele tem quatorze anos.",
-      "Tenho um gato. Ele tem 14 anos.",
-      "Tenho um gato. Ela tem catorze anos.",
-      "Tenho um gato. Ela tem quatorze anos.",
-      "Tenho um gato. Ela tem 14 anos.",
-      "Tenho uma gata. Tem catorze anos.",
-      "Tenho uma gata. Tem quatorze anos.",
-      "Tenho uma gata. Tem 14 anos.",
-      "Tenho uma gata. Ele tem catorze anos.",
-      "Tenho uma gata. Ele tem quatorze anos.",
-      "Tenho uma gata. Ele tem 14 anos.",
-      "Tenho uma gata. Ela tem catorze anos.",
-      "Tenho uma gata. Ela tem quatorze anos.",
-      "Tenho uma gata. Ela tem 14 anos.",
-      "Eu tenho um gato. Tem catorze anos.",
-      "Eu tenho um gato. Tem quatorze anos.",
-      "Eu tenho um gato. Tem 14 anos.",
-      "Eu tenho um gato. Ele tem catorze anos.",
-      "Eu tenho um gato. Ele tem quatorze anos.",
-      "Eu tenho um gato. Ele tem 14 anos.",
-      "Eu tenho um gato. Ela tem catorze anos.",
-      "Eu tenho um gato. Ela tem quatorze anos.",
-      "Eu tenho um gato. Ela tem 14 anos.",
-      "Eu tenho uma gata. Tem catorze anos.",
-      "Eu tenho uma gata. Tem quatorze anos.",
-      "Eu tenho uma gata. Tem 14 anos.",
-      "Eu tenho uma gata. Ele tem catorze anos.",
-      "Eu tenho uma gata. Ele tem quatorze anos.",
-      "Eu tenho uma gata. Ele tem 14 anos.",
-      "Eu tenho uma gata. Ela tem catorze anos.",
-      "Eu tenho uma gata. Ela tem quatorze anos.",
-      "Eu tenho uma gata. Ela tem 14 anos."
+      "Am o pisică. Are paisprezece ani.",
+      "(Eu )am o pisică. (Ea are|Are) paisprezece ani."
     ],
-    "explanation": "[[Paisprezece]] é 14. [[Are]] é «tem»."
+    "explanation": "14 é [[paisprezece]], que não começa por [[patru]]. [[Pisică]] é feminino e leva [[o]]."
   },
   {
     "id": "a1-u04.ex.009",
     "type": "speaking",
     "trains": {
-      "vocab": ["a1-u04.v.doisprezece", "a1-u04.v.treisprezece"],
+      "vocab": [
+        "a1-u04.v.unsprezece",
+        "a1-u04.v.doisprezece",
+        "a1-u04.v.treisprezece",
+        "a1-u04.v.paisprezece"
+      ],
       "grammar": []
     },
     "phrase": {
       "target": "unsprezece, doisprezece, treisprezece, paisprezece",
       "source": "onze, doze, treze, catorze"
     },
-    "alternatives": ["11 12 13 14", "11121314"],
-    "explanation": "A força está sempre no início: «UN», «DOI», «TREI», «PAI»."
+    "alternatives": ["(unsprezece|11) (doisprezece|12) (treisprezece|13) (paisprezece|14)"],
+    "explanation": "A força está sempre no início: «UN», «DÔI», «TRÊI», «PAI»."
   },
   {
     "id": "a1-u04.ex.010",
@@ -290,7 +279,7 @@
         "correct": false
       }
     ],
-    "explanation": "[[Carte]] é «livro». Parece «carta», mas não é."
+    "explanation": "[[Carte]] é «livro». Parece «carta», mas a carta de correio é [[scrisoare]]."
   },
   {
     "id": "a1-u04.ex.011",
@@ -304,15 +293,15 @@
     "cells": [
       {
         "label": "un frate, doi…",
-        "answers": ["frați"]
+        "answers": ["frați", "doi frați"]
       },
       {
         "label": "o fată, două…",
-        "answers": ["fete"]
+        "answers": ["fete", "două fete"]
       },
       {
         "label": "o carte, două…",
-        "answers": ["cărți"]
+        "answers": ["cărți", "două cărți"]
       }
     ],
     "explanation": "Em [[frați]] e [[cărți]], o [[t]] passa a [[ț]]. Em [[fete]] e [[cărți]], a vogal do meio também muda."
@@ -365,14 +354,7 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Tens irmãos?",
-    "answers": [
-      "Ai frați?",
-      "Tu ai frați?",
-      "Ai frați și surori?",
-      "Ai frați sau surori?",
-      "Tu ai frați și surori?",
-      "Tu ai frați sau surori?"
-    ],
+    "answers": ["Ai frați?", "(Tu )ai frați( și surori| sau surori|)?"],
     "explanation": "O plural de [[frate]] é [[frați]]. Não precisas de artigo, tal como em português."
   },
   {
@@ -415,26 +397,34 @@
         "source": "7"
       }
     ],
-    "explanation": "[[Șaisprezece]] perde o «se» de [[șase]]."
+    "explanation": "Em [[șaisprezece]], [[șase]] encurta-se em [[șai-]]."
   },
   {
     "id": "a1-u04.ex.016",
     "type": "fillBlanks",
     "trains": {
-      "vocab": ["a1-u04.v.cincisprezece", "a1-u04.v.saptesprezece", "a1-u03.v.copil"],
+      "vocab": [
+        "a1-u04.v.cincisprezece",
+        "a1-u04.v.saisprezece",
+        "a1-u04.v.saptesprezece",
+        "a1-u03.v.copil"
+      ],
       "grammar": []
     },
-    "template": "— Aveți copii?\n— Da, doi. Ana are {1} ani și Radu are {2}.",
-    "translation": "— Tem filhos?\n— Sim, dois. A Ana tem 15 anos e o Radu tem 17.",
+    "template": "— Aveți copii?\n— Da, trei. Mara are {1} ani, Filip are {2} și Alina are {3}.",
+    "translation": "— Tem filhos?\n— Sim, três. A Mara tem 15 anos, o Filip tem 16 e a Alina tem 17.",
     "blanks": [
       {
         "answers": ["cincisprezece", "cinșpe"]
       },
       {
-        "answers": ["șaptesprezece", "șapteșpe"]
+        "answers": ["șaisprezece", "(șaisprezece|șaișpe)( ani)"]
+      },
+      {
+        "answers": ["șaptesprezece", "(șaptesprezece|șapteșpe|șaptișpe)( ani)"]
       }
     ],
-    "explanation": "15 é [[cincisprezece]] e 17 é [[șaptesprezece]]. Escrevem-se numa só palavra."
+    "explanation": "15 é [[cincisprezece]], 16 é [[șaisprezece]] e 17 é [[șaptesprezece]]. Escrevem-se numa só palavra."
   },
   {
     "id": "a1-u04.ex.017",
@@ -447,17 +437,9 @@
     "prompt": "Câte genți ai?",
     "answers": [
       "Quantas malas tens?",
-      "Quantas malas tens tu?",
-      "Quantas malas é que tens?",
-      "Quantas bolsas tens?",
-      "Quantas bolsas tens tu?",
-      "Quantas bolsas é que tens?",
-      "Quantas carteiras tens?",
-      "Quantas carteiras tens tu?",
-      "Quantas carteiras é que tens?",
-      "Quantos sacos tens?",
-      "Quantos sacos tens tu?",
-      "Quantos sacos é que tens?"
+      "Quantas (malas|bolsas|carteiras) (tens|tens tu|é que tens|é que tu tens)?",
+      "Quantos sacos (tens|tens tu|é que tens|é que tu tens)?",
+      "(Tu )tens (quantas malas|quantas bolsas|quantas carteiras|quantos sacos)?"
     ],
     "explanation": "[[Genți]] é o plural de [[geantă]]. [[Câte]] é «quantas»."
   },
@@ -470,7 +452,11 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Quantos filhos têm vocês?",
-    "answers": ["Câți copii aveți?", "Câți copii aveți voi?", "Voi câți copii aveți?"],
+    "answers": [
+      "Câți copii aveți?",
+      "Câți (copii|băieți) aveți( voi)?",
+      "Voi câți (copii|băieți) aveți?"
+    ],
     "explanation": "[[Copil]] é masculino e faz [[copii]] no plural, por isso [[câți]]."
   },
   {
@@ -484,7 +470,7 @@
       "target": "Avem trei cărți și două chei.",
       "source": "Temos três livros e duas chaves."
     },
-    "alternatives": ["Avem 3 cărți și 2 chei."],
+    "alternatives": ["Avem (trei|3) cărți și (două|2) chei."],
     "explanation": "O plural de [[carte]] tem [[ă]] e [[ț]]: [[cărți]]."
   },
   {
@@ -498,7 +484,7 @@
       "target": "Am doi frați și două surori.",
       "source": "Tenho dois irmãos e duas irmãs."
     },
-    "alternatives": ["Am 2 frați și 2 surori."],
+    "alternatives": ["Am (doi|2) frați și (două|2) surori."],
     "explanation": "[[Frați]] é uma só sílaba: o [[i]] final mal se ouve."
   },
   {
@@ -584,15 +570,15 @@
     "cells": [
       {
         "label": "un caiet, două…",
-        "answers": ["caiete"]
+        "answers": ["caiete", "două caiete"]
       },
       {
         "label": "un pahar, două…",
-        "answers": ["pahare"]
+        "answers": ["pahare", "două pahare"]
       },
       {
         "label": "un pix, două…",
-        "answers": ["pixuri"]
+        "answers": ["pixuri", "două pixuri"]
       }
     ],
     "explanation": "[[Caiet]] e [[pahar]] juntam [[-e]]. [[Pix]] junta [[-uri]]."
@@ -740,12 +726,7 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Três bilhetes, por favor! (na bilheteira)",
-    "answers": [
-      "Trei bilete, vă rog!",
-      "3 bilete, vă rog!",
-      "Vă rog, trei bilete!",
-      "Vă rog, 3 bilete!"
-    ],
+    "answers": ["Trei bilete, vă rog!", "3 bilete, vă rog!", "Vă rog, (trei|3) bilete!"],
     "explanation": "O plural de [[bilet]] é [[bilete]]. Na bilheteira usa-se a cortesia: [[vă rog]]."
   },
   {
@@ -759,9 +740,7 @@
     "prompt": "Am trei lucruri: un caiet, un pix și un ceas.",
     "answers": [
       "Tenho três coisas: um caderno, uma esferográfica e um relógio.",
-      "Tenho três coisas: um caderno, uma caneta e um relógio.",
-      "Eu tenho três coisas: um caderno, uma esferográfica e um relógio.",
-      "Eu tenho três coisas: um caderno, uma caneta e um relógio."
+      "(Eu )tenho (três|3) coisas: um caderno, uma (esferográfica|caneta) e um relógio."
     ],
     "explanation": "[[Lucruri]] é o plural de [[lucru]]: «coisas»."
   },
@@ -769,7 +748,7 @@
     "id": "a1-u04.ex.030",
     "type": "fillBlanks",
     "trains": {
-      "vocab": ["a1-u04.v.cat", "a1-u03.v.animal"],
+      "vocab": ["a1-u04.v.cat", "a1-u03.v.animal", "a1-u03.v.pisica"],
       "grammar": ["a1-u04.g.neutro"]
     },
     "template": "— {1} animale ai?\n— Am trei animale: un câine și două {2}.",
@@ -796,44 +775,26 @@
       "source": "Dois bilhetes, por favor!"
     },
     "alternatives": ["2 bilete, vă rog!"],
-    "explanation": "[[Două]] tem duas sílabas: «DO-uă»."
+    "explanation": "[[Două]] tem duas sílabas: «DÔ-uă»."
   },
   {
     "id": "a1-u04.ex.032",
-    "type": "translation",
+    "type": "fillBlanks",
     "trains": {
-      "vocab": ["a1-u04.v.optsprezece", "a1-u03.v.fata"],
+      "vocab": ["a1-u04.v.nouasprezece", "a1-u04.v.optsprezece", "a1-u03.v.a-avea"],
       "grammar": []
     },
-    "direction": "targetToSource",
-    "prompt": "Avem o fată. Are optsprezece ani.",
-    "answers": [
-      "Temos uma filha. Tem dezoito anos.",
-      "Temos uma filha. Tem 18 anos.",
-      "Temos uma filha. Ela tem dezoito anos.",
-      "Temos uma filha. Ela tem 18 anos.",
-      "Temos uma rapariga. Tem dezoito anos.",
-      "Temos uma rapariga. Tem 18 anos.",
-      "Temos uma rapariga. Ela tem dezoito anos.",
-      "Temos uma rapariga. Ela tem 18 anos.",
-      "Temos uma menina. Tem dezoito anos.",
-      "Temos uma menina. Tem 18 anos.",
-      "Temos uma menina. Ela tem dezoito anos.",
-      "Temos uma menina. Ela tem 18 anos.",
-      "Nós temos uma filha. Tem dezoito anos.",
-      "Nós temos uma filha. Tem 18 anos.",
-      "Nós temos uma filha. Ela tem dezoito anos.",
-      "Nós temos uma filha. Ela tem 18 anos.",
-      "Nós temos uma rapariga. Tem dezoito anos.",
-      "Nós temos uma rapariga. Tem 18 anos.",
-      "Nós temos uma rapariga. Ela tem dezoito anos.",
-      "Nós temos uma rapariga. Ela tem 18 anos.",
-      "Nós temos uma menina. Tem dezoito anos.",
-      "Nós temos uma menina. Tem 18 anos.",
-      "Nós temos uma menina. Ela tem dezoito anos.",
-      "Nós temos uma menina. Ela tem 18 anos."
+    "template": "Raluca are {1} ani și Vlad are {2}.",
+    "translation": "A Raluca tem 19 anos e o Vlad tem 18.",
+    "blanks": [
+      {
+        "answers": ["nouăsprezece", "nouășpe"]
+      },
+      {
+        "answers": ["optsprezece", "(optsprezece|optișpe|opșpe)( ani)"]
+      }
     ],
-    "explanation": "[[Optsprezece]] é [[opt]] mais [[-sprezece]]: 18."
+    "explanation": "19 é [[nouă]] mais [[-sprezece]] e 18 é [[opt]] mais [[-sprezece]]: [[nouăsprezece]], [[optsprezece]]."
   },
   {
     "id": "a1-u04.ex.033",
@@ -956,20 +917,20 @@
     "id": "a1-u04.ex.037",
     "type": "fillBlanks",
     "trains": {
-      "vocab": ["a1-u04.v.patruzeci", "a1-u04.v.cat", "a1-u04.v.an"],
+      "vocab": ["a1-u04.v.patruzeci", "a1-u04.v.an"],
       "grammar": ["a1-u04.g.numeros-de"]
     },
-    "template": "— Câți {1} aveți?\n— Patruzeci și doi {2} ani.",
-    "translation": "— Que idade tem?\n— Quarenta e dois anos.",
+    "template": "— Câți ani aveți?\n— {1} și doi {2} ani.",
+    "translation": "— Que idade tem?\n— 42 anos.",
     "blanks": [
       {
-        "answers": ["ani"]
+        "answers": ["Patruzeci"]
       },
       {
         "answers": ["de"]
       }
     ],
-    "explanation": "«Quantos» pede o plural [[ani]]. Com 42, falta sempre o [[de]]."
+    "explanation": "40 é [[patruzeci]]. Com 42, o [[de]] é obrigatório: [[patruzeci și doi de ani]]."
   },
   {
     "id": "a1-u04.ex.038",
@@ -979,8 +940,8 @@
       "grammar": ["a1-u04.g.numeros-de"]
     },
     "direction": "sourceToTarget",
-    "prompt": "O Andrei tem vinte anos.",
-    "answers": ["Andrei are douăzeci de ani.", "Andrei are 20 de ani."],
+    "prompt": "A Irina tem vinte anos.",
+    "answers": ["Irina are douăzeci de ani.", "Irina are 20 de ani."],
     "explanation": "Com vinte, não te esqueças do [[de]]: [[douăzeci de ani]]."
   },
   {
@@ -1065,21 +1026,7 @@
     "prompt": "Am un frate. Nu are cincizeci de ani, are patruzeci.",
     "answers": [
       "Tenho um irmão. Não tem cinquenta anos, tem quarenta.",
-      "Tenho um irmão. Não tem cinquenta anos, tem 40.",
-      "Tenho um irmão. Não tem 50 anos, tem quarenta.",
-      "Tenho um irmão. Não tem 50 anos, tem 40.",
-      "Tenho um irmão. Ele não tem cinquenta anos, tem quarenta.",
-      "Tenho um irmão. Ele não tem cinquenta anos, tem 40.",
-      "Tenho um irmão. Ele não tem 50 anos, tem quarenta.",
-      "Tenho um irmão. Ele não tem 50 anos, tem 40.",
-      "Eu tenho um irmão. Não tem cinquenta anos, tem quarenta.",
-      "Eu tenho um irmão. Não tem cinquenta anos, tem 40.",
-      "Eu tenho um irmão. Não tem 50 anos, tem quarenta.",
-      "Eu tenho um irmão. Não tem 50 anos, tem 40.",
-      "Eu tenho um irmão. Ele não tem cinquenta anos, tem quarenta.",
-      "Eu tenho um irmão. Ele não tem cinquenta anos, tem 40.",
-      "Eu tenho um irmão. Ele não tem 50 anos, tem quarenta.",
-      "Eu tenho um irmão. Ele não tem 50 anos, tem 40."
+      "(Eu )tenho um irmão. (Ele não|Não) tem (cinquenta|50) anos, tem (quarenta|40)( anos)."
     ],
     "explanation": "Sem [[ani]] a seguir, não há [[de]]: [[are patruzeci]]."
   },
@@ -1129,7 +1076,7 @@
       },
       {
         "id": "b",
-        "text": "Tem uma calculadora?",
+        "text": "Tem um telemóvel?",
         "correct": false
       },
       {
@@ -1138,7 +1085,7 @@
         "correct": true
       }
     ],
-    "explanation": "[[Calculator]] é «computador»."
+    "explanation": "[[Calculator]] é, no dia a dia, o computador. A máquina de calcular tem o mesmo nome."
   },
   {
     "id": "a1-u04.ex.044",
@@ -1209,13 +1156,13 @@
     "id": "a1-u04.ex.046",
     "type": "listening",
     "trains": {
-      "vocab": ["a1-u04.v.carte", "a1-u04.v.optzeci", "a1-u01.v.va-rog"],
+      "vocab": ["a1-u04.v.bilet", "a1-u04.v.optzeci", "a1-u01.v.va-rog"],
       "grammar": ["a1-u04.g.numeros-de"]
     },
     "transcript": [
       {
-        "target": "Două cărți, vă rog.",
-        "source": "Dois livros, por favor."
+        "target": "Două bilete, vă rog.",
+        "source": "Dois bilhetes, por favor."
       },
       {
         "target": "Optzeci și șase de lei.",
@@ -1233,7 +1180,7 @@
     "questions": [
       {
         "id": "a1-u04.ex.046.q1",
-        "question": "Quanto custam os livros?",
+        "question": "Quanto custam os bilhetes?",
         "options": [
           {
             "id": "a",
@@ -1299,12 +1246,7 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Tenho dois computadores.",
-    "answers": [
-      "Am două calculatoare.",
-      "Am 2 calculatoare.",
-      "Eu am două calculatoare.",
-      "Eu am 2 calculatoare."
-    ],
+    "answers": ["Am două calculatoare.", "(Eu )am (două|2) (calculatoare|computere)."],
     "explanation": "[[Calculator]] é neutro: no plural é [[calculatoare]] e pede [[două]]."
   },
   {
@@ -1351,28 +1293,35 @@
         ]
       }
     ],
-    "explanation": "[[Nouăzeci și unu]] é 91, [[șaptezeci]] é 70 e [[treizeci și opt]] é 38."
+    "explanation": "Os números de telefone também se dizem aos pares. [[Nouăzeci și unu]] é 91, [[șaptezeci]] é 70 e [[treizeci și opt]] é 38."
   },
   {
     "id": "a1-u04.ex.051",
-    "type": "translation",
+    "type": "fillBlanks",
     "trains": {
-      "vocab": ["a1-u04.v.ziar", "a1-u04.v.saptezeci"],
+      "vocab": [
+        "a1-u04.v.nouazeci",
+        "a1-u04.v.optzeci",
+        "a1-u04.v.saptezeci",
+        "a1-u04.v.ceas",
+        "a1-u04.v.geanta"
+      ],
       "grammar": ["a1-u04.g.numeros-de"]
     },
-    "direction": "targetToSource",
-    "prompt": "Avem șaptezeci de lei și un ziar.",
-    "answers": [
-      "Temos setenta lei e um jornal.",
-      "Temos setenta leus e um jornal.",
-      "Temos 70 lei e um jornal.",
-      "Temos 70 leus e um jornal.",
-      "Nós temos setenta lei e um jornal.",
-      "Nós temos setenta leus e um jornal.",
-      "Nós temos 70 lei e um jornal.",
-      "Nós temos 70 leus e um jornal."
+    "template": "un ceas: {1} de lei\no geantă: {2} de lei\no carte: {3} de lei",
+    "translation": "um relógio: 90 lei\numa mala: 80 lei\num livro: 70 lei",
+    "blanks": [
+      {
+        "answers": ["nouăzeci"]
+      },
+      {
+        "answers": ["optzeci"]
+      },
+      {
+        "answers": ["șaptezeci"]
+      }
     ],
-    "explanation": "[[Șaptezeci]] é 70. O [[de]] não se traduz: «setenta lei»."
+    "explanation": "As dezenas juntam [[-zeci]] à unidade: [[nouăzeci]], [[optzeci]], [[șaptezeci]]."
   },
   {
     "id": "a1-u04.ex.052",
@@ -1454,15 +1403,15 @@
     "cells": [
       {
         "label": "un om, trei…",
-        "answers": ["oameni"]
+        "answers": ["oameni", "trei oameni"]
       },
       {
         "label": "un copil, trei…",
-        "answers": ["copii"]
+        "answers": ["copii", "trei copii"]
       },
       {
         "label": "o soră, trei…",
-        "answers": ["surori"]
+        "answers": ["surori", "trei surori"]
       }
     ],
     "explanation": "São três plurais especiais e muito usados. [[Oameni]] é «pessoas»."
@@ -1471,7 +1420,7 @@
     "id": "a1-u04.ex.056",
     "type": "listening",
     "trains": {
-      "vocab": ["a1-u04.v.cat", "a1-u04.v.bilet", "a1-u03.v.copil"],
+      "vocab": ["a1-u04.v.cat", "a1-u04.v.bilet", "a1-u04.v.saisprezece", "a1-u03.v.copil"],
       "grammar": ["a1-u04.g.neutro"]
     },
     "transcript": [
@@ -1480,12 +1429,12 @@
         "source": "Boa noite! Quantos bilhetes, por favor?"
       },
       {
-        "target": "Patru bilete: doi copii, o mamă și un tată.",
-        "source": "Quatro bilhetes: duas crianças, uma mãe e um pai."
+        "target": "Patru bilete. Avem doi copii.",
+        "source": "Quatro bilhetes. Temos dois filhos."
       },
       {
-        "target": "Câți ani au ei?",
-        "source": "Quantos anos têm eles?"
+        "target": "Și câți ani au?",
+        "source": "E quantos anos têm?"
       },
       {
         "target": "Șase și șaisprezece.",
@@ -1516,7 +1465,7 @@
       },
       {
         "id": "a1-u04.ex.056.q2",
-        "question": "Que idade têm as crianças?",
+        "question": "Que idade têm os filhos?",
         "options": [
           {
             "id": "a",
@@ -1552,45 +1501,42 @@
   },
   {
     "id": "a1-u04.ex.058",
-    "type": "matchPairs",
+    "type": "inflection",
     "trains": {
       "vocab": [
-        "a1-u04.v.carte",
         "a1-u04.v.cheie",
         "a1-u04.v.geanta",
-        "a1-u04.v.calculator",
-        "a1-u04.v.ziar",
-        "a1-u04.v.lucru"
+        "a1-u04.v.lucru",
+        "a1-u04.v.ceas",
+        "a1-u04.v.ziar"
       ],
-      "grammar": []
+      "grammar": ["a1-u04.g.plural", "a1-u04.g.neutro"]
     },
-    "pairs": [
+    "lemma": "cheie, geantă, lucru, ceas, ziar",
+    "instruction": "Escreve o plural de cada palavra.",
+    "cells": [
       {
-        "target": "cărți",
-        "source": "livros"
+        "label": "o cheie, două…",
+        "answers": ["chei", "două chei"]
       },
       {
-        "target": "chei",
-        "source": "chaves"
+        "label": "o geantă, două…",
+        "answers": ["genți", "două genți"]
       },
       {
-        "target": "genți",
-        "source": "malas"
+        "label": "un lucru, două…",
+        "answers": ["lucruri", "două lucruri"]
       },
       {
-        "target": "calculatoare",
-        "source": "computadores"
+        "label": "un ceas, două…",
+        "answers": ["ceasuri", "două ceasuri"]
       },
       {
-        "target": "ziare",
-        "source": "jornais"
-      },
-      {
-        "target": "lucruri",
-        "source": "coisas"
+        "label": "un ziar, două…",
+        "answers": ["ziare", "două ziare"]
       }
     ],
-    "explanation": "Os singulares são [[carte]], [[cheie]], [[geantă]], [[calculator]], [[ziar]] e [[lucru]]."
+    "explanation": "[[Lucru]] e [[ceas]] fazem o plural em [[-uri]], e [[ziar]] junta [[-e]]. Em [[genți]], o [[t]] passa a [[ț]]."
   },
   {
     "id": "a1-u04.ex.059",
@@ -1622,54 +1568,9 @@
     "prompt": "Ela é engenheira e tem cinquenta anos.",
     "answers": [
       "Ea este ingineră și are cincizeci de ani.",
-      "Ea este ingineră și are 50 de ani.",
-      "Ea este inginer și are cincizeci de ani.",
-      "Ea este inginer și are 50 de ani.",
-      "Ea e ingineră și are cincizeci de ani.",
-      "Ea e ingineră și are 50 de ani.",
-      "Ea e inginer și are cincizeci de ani.",
-      "Ea e inginer și are 50 de ani.",
-      "Este ingineră și are cincizeci de ani.",
-      "Este ingineră și are 50 de ani.",
-      "Este inginer și are cincizeci de ani.",
-      "Este inginer și are 50 de ani.",
-      "E ingineră și are cincizeci de ani.",
-      "E ingineră și are 50 de ani.",
-      "E inginer și are cincizeci de ani.",
-      "E inginer și are 50 de ani."
+      "(Ea )(este|e) (ingineră|inginer) și are (cincizeci|50) de ani."
     ],
     "explanation": "[[Cincizeci]] é 50 e pede [[de]] antes de [[ani]]."
-  },
-  {
-    "id": "a1-u04.ex.061",
-    "type": "translation",
-    "trains": {
-      "vocab": ["a1-u03.v.om", "a1-u03.v.doi", "a1-u04.v.pix"],
-      "grammar": ["a1-u04.g.neutro"]
-    },
-    "direction": "targetToSource",
-    "prompt": "Doi oameni au un pix și două caiete.",
-    "answers": [
-      "Duas pessoas têm uma esferográfica e dois cadernos.",
-      "Duas pessoas têm uma caneta e dois cadernos.",
-      "Dois homens têm uma esferográfica e dois cadernos.",
-      "Dois homens têm uma caneta e dois cadernos."
-    ],
-    "explanation": "[[Oameni]] é o plural de [[om]]: «pessoas» ou «homens»."
-  },
-  {
-    "id": "a1-u04.ex.062",
-    "type": "dictation",
-    "trains": {
-      "vocab": ["a1-u04.v.geanta", "a1-u03.v.doi"],
-      "grammar": ["a1-u04.g.plural"]
-    },
-    "phrase": {
-      "target": "Elena are două genți și un ceas.",
-      "source": "A Elena tem duas malas e um relógio."
-    },
-    "alternatives": ["Elena are 2 genți și un ceas."],
-    "explanation": "O plural de [[geantă]] é [[genți]], com [[ț]]."
   },
   {
     "id": "a1-u04.ex.063",
@@ -1699,7 +1600,7 @@
       },
       {
         "id": "d",
-        "text": "Câte cărți ai?",
+        "text": "Câți copii ai?",
         "correct": false
       }
     ],
@@ -1731,7 +1632,7 @@
         "correct": false
       }
     ],
-    "explanation": "Com 33, falta [[de]] antes de [[ani]]."
+    "explanation": "Com 33, é preciso [[de]] antes de [[ani]]."
   },
   {
     "id": "a1-u04.ex.065",
@@ -1745,15 +1646,15 @@
     "cells": [
       {
         "label": "o carte, două…",
-        "answers": ["cărți"]
+        "answers": ["cărți", "două cărți"]
       },
       {
         "label": "un bilet, două…",
-        "answers": ["bilete"]
+        "answers": ["bilete", "două bilete"]
       },
       {
         "label": "un frate, doi…",
-        "answers": ["frați"]
+        "answers": ["frați", "doi frați"]
       }
     ],
     "explanation": "[[Cărți]] e [[frați]] acabam em [[-i]]. [[Bilet]] é neutro e junta [[-e]]."
@@ -1830,7 +1731,7 @@
         ]
       }
     ],
-    "explanation": "[[Șaptezeci și opt]] é 78. Com «pt» é sempre sete."
+    "explanation": "[[Șaptezeci și opt]] é 78. Não confundas [[șaptezeci]], 70, com [[șaizeci]], 60."
   },
   {
     "id": "a1-u04.ex.068",
@@ -1857,14 +1758,7 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Tenho dezanove anos.",
-    "answers": [
-      "Am nouăsprezece ani.",
-      "Am 19 ani.",
-      "Am nouășpe ani.",
-      "Eu am nouăsprezece ani.",
-      "Eu am 19 ani.",
-      "Eu am nouășpe ani."
-    ],
+    "answers": ["Am nouăsprezece ani.", "(Eu )am (nouăsprezece|19|nouășpe) ani."],
     "explanation": "Até dezanove não há [[de]]: [[nouăsprezece ani]]."
   },
   {
@@ -1920,14 +1814,9 @@
     "prompt": "Câți copii au ei?",
     "answers": [
       "Quantos filhos têm eles?",
-      "Quantos filhos têm?",
-      "Quantos filhos eles têm?",
-      "Quantos filhos é que eles têm?",
-      "Quantos filhos é que têm?",
-      "Quantas crianças têm eles?",
-      "Quantas crianças têm?",
-      "Quantas crianças é que eles têm?",
-      "Eles têm quantos filhos?"
+      "Quantos (filhos|miúdos) (têm eles|têm|eles têm|é que eles têm|é que têm)?",
+      "Quantas crianças (têm eles|têm|eles têm|é que eles têm|é que têm)?",
+      "(Eles )têm (quantos filhos|quantos miúdos|quantas crianças)?"
     ],
     "explanation": "[[Copii]] é o plural de [[copil]]. [[Au]] é a forma de [[ei]]."
   },
@@ -1961,9 +1850,7 @@
     "prompt": "O Vlad tem dois telemóveis.",
     "answers": [
       "Vlad are două telefoane.",
-      "Vlad are două telefoane mobile.",
-      "Vlad are 2 telefoane.",
-      "Vlad are 2 telefoane mobile."
+      "Vlad are (două|2) (telefoane|telefoane mobile|mobile)."
     ],
     "explanation": "[[Telefon]] é neutro: [[două telefoane]]."
   },
@@ -1980,5 +1867,69 @@
     },
     "alternatives": ["Ea are 45 de ani."],
     "explanation": "É 45: dezena, [[și]], unidade, [[de]]."
+  },
+  {
+    "id": "a1-u04.ex.075",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u04.v.doisprezece", "a1-u04.v.carte"],
+      "grammar": ["a1-u04.g.plural"]
+    },
+    "template": "Avem {1} cărți.",
+    "translation": "Temos doze livros.",
+    "options": [
+      {
+        "id": "a",
+        "text": "doisprezece",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "douăsprezece",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Carte]] é feminino. Tal como «dois» passa a [[două]], «doze» passa a [[douăsprezece]]."
+  },
+  {
+    "id": "a1-u04.ex.076",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u04.v.douazeci", "a1-u04.v.caiet"],
+      "grammar": ["a1-u04.g.numeros-de", "a1-u04.g.neutro"]
+    },
+    "template": "Am douăzeci și {1} de caiete.",
+    "translation": "Tenho vinte e dois cadernos.",
+    "options": [
+      {
+        "id": "a",
+        "text": "două",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "doi",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Caiet]] é neutro e no plural pede o feminino, mesmo dentro de um número maior: [[douăzeci și două de caiete]]."
+  },
+  {
+    "id": "a1-u04.ex.077",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u04.v.douazeci", "a1-u04.v.saizeci", "a1-u04.v.optzeci"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "douăzeci și patru, șaizeci și trei, optzeci",
+      "source": "vinte e quatro, sessenta e três, oitenta"
+    },
+    "alternatives": [
+      "(douăzeci și patru|24), (șaizeci și trei|63), (optzeci|80)",
+      "24-63-80",
+      "246380"
+    ],
+    "explanation": "É um número de telefone dito aos pares: 24, 63, 80. Podes responder com palavras ou com algarismos."
   }
 ]

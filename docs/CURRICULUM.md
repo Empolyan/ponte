@@ -188,7 +188,7 @@ Palavras-chave: _familie_ «família», _mamă_ «mãe», _tată_ «pai», _frat
 
 - Consigo perguntar e dizer a idade: _Câți ani ai? Am 34 de ani._ (Interagir)
 - Consigo dizer quantos objetos tenho: _Am două caiete._ (Falar)
-- Consigo anotar um preço ou um número de telefone até 100. (Ouvir)
+- Consigo anotar um preço até 100 e um número de telefone dito aos pares. (Ouvir)
 - Consigo reconhecer singular e plural numa lista de objetos. (Ler)
 
 **Vocabulário.** Idade, números de 11 a 100 e objetos do dia a dia.

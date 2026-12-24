@@ -9,7 +9,7 @@
       "Muitas vezes, o meio da palavra também muda. O [[t]] antes de [[i]] passa a [[ț]], e o [[a]] pode passar a [[e]] ou a [[ă]]. Aprende cada palavra já com o plural.",
       "«Dois» é [[doi]] com masculinos e «duas» é [[două]] com femininos."
     ],
-    "comparison": "O nosso [[-s]] não existe em romeno: o plural está na vogal final. E esse [[-i]] quase não se ouve: [[ani]] é uma só sílaba. «Duas» e «dois», pelo contrário, funcionam como em português.",
+    "comparison": "O nosso «-s» não existe em romeno: o plural está na vogal final. Depois de uma consoante, esse [[-i]] quase não se ouve: [[ani]] é uma só sílaba. «Duas» e «dois», pelo contrário, funcionam como em português.",
     "tables": [
       {
         "caption": "Singular e plural",
@@ -24,7 +24,8 @@
           ["[[o soră]]", "[[două surori]]", "irmãs"],
           ["[[o carte]]", "[[două cărți]]", "livros"],
           ["[[o cheie]]", "[[două chei]]", "chaves"],
-          ["[[o geantă]]", "[[două genți]]", "malas"]
+          ["[[o geantă]]", "[[două genți]]", "malas"],
+          ["[[o pisică]]", "[[două pisici]]", "gatos"]
         ]
       }
     ],
@@ -60,21 +61,20 @@
     "title": "O plural dos neutros: [[un caiet]], [[două caiete]]",
     "summary": "Os neutros são masculinos no singular e **femininos no plural**: [[un caiet]], mas [[două caiete]].",
     "explanation": [
-      "No plural, acabam em [[-e]] ou em [[-uri]]: [[două pahare]], [[două pixuri]]. É preciso aprender a terminação com cada palavra.",
-      "Como no plural são femininos, pedem [[două]] e [[câte]]: [[Câte bilete aveți?]]",
-      "Alguns mudam também no meio: [[un număr]], [[două numere]]; [[un telefon]], [[două telefoane]]."
+      "No plural, quase todos acabam em [[-e]] ou em [[-uri]]: [[două pahare]], [[două pixuri]]. É preciso aprender a terminação com cada palavra.",
+      "Como no plural são femininos, pedem [[două]], [[douăsprezece]] e [[câte]]: [[Câte bilete aveți?]]",
+      "Alguns mudam também no meio: [[un număr]], [[două numere]]."
     ],
     "comparison": "O português não tem nada igual. O truque é decorar sempre o par inteiro: [[un ceas]], [[două ceasuri]].",
     "tables": [
       {
-        "caption": "Neutros que já conheces ou vais conhecer",
+        "caption": "Neutros que já conheces",
         "headers": ["Singular", "Plural", "Em português"],
         "rows": [
           ["[[un caiet]]", "[[două caiete]]", "cadernos"],
           ["[[un pahar]]", "[[două pahare]]", "copos"],
           ["[[un bilet]]", "[[două bilete]]", "bilhetes"],
           ["[[un animal]]", "[[două animale]]", "animais"],
-          ["[[un telefon]]", "[[două telefoane]]", "telemóveis"],
           ["[[un pix]]", "[[două pixuri]]", "esferográficas"],
           ["[[un ceas]]", "[[două ceasuri]]", "relógios"],
           ["[[un lucru]]", "[[două lucruri]]", "coisas"]
@@ -114,11 +114,12 @@
     "summary": "Até dezanove, o número vem logo antes do nome: [[nouăsprezece ani]]. De vinte a cem, entra [[de]]: [[douăzeci de ani]].",
     "explanation": [
       "De onze a dezanove, junta-se [[-sprezece]] à unidade: [[unsprezece]], [[treisprezece]].",
-      "As dezenas acabam em [[-zeci]]: [[treizeci]], [[patruzeci]]. A unidade liga-se com [[și]]: [[treizeci și patru]].",
-      "O [[de]] aparece sempre que há um nome a seguir a um número de vinte a cem: [[treizeci și patru de ani]], [[o sută de cărți]]. Sem nome, não há [[de]]: [[Am treizeci și patru]].",
-      "[[Doi]] e [[două]] continuam a concordar dentro dos números maiores: [[douăzeci și doi de ani]], [[douăzeci și două de cărți]]."
+      "As dezenas acabam em [[-zeci]]: [[douăzeci]], [[treizeci]]. A unidade liga-se com [[și]]: [[treizeci și patru]].",
+      "O [[de]] aparece sempre que há um nome a seguir a um número de vinte a cem: [[treizeci și patru de ani]], [[o sută de cărți]] («cem livros»). Sem nome, não há [[de]]: [[Am treizeci și patru]].",
+      "[[Doi]] e [[două]] continuam a concordar dentro dos números maiores: [[douăzeci și doi de ani]], [[douăzeci și două de cărți]].",
+      "Se o número acabar em «um», usa-se [[unu]], e não [[un]]: [[treizeci și unu de ani]]. Com femininos é [[una]]: [[treizeci și una de cărți]]."
     ],
-    "comparison": "Em português só fazemos isto com «milhão»: «um milhão **de** pessoas». O romeno faz o mesmo logo a partir de vinte.",
+    "comparison": "Em português fazemos isto com «milhão» e «dezena»: «um milhão **de** pessoas», «duas dezenas **de** anos». O romeno faz o mesmo com todos os números de vinte a cem.",
     "tables": [
       {
         "caption": "Com e sem [[de]]",
@@ -147,7 +148,7 @@
       {
         "wrong": "Am douăzeci ani.",
         "right": "Am douăzeci de ani.",
-        "why": "A partir de vinte, falta o [[de]] entre o número e o nome."
+        "why": "A partir de vinte, é preciso [[de]] entre o número e o nome."
       },
       {
         "wrong": "Am nouăsprezece de ani.",

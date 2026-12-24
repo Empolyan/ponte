@@ -100,14 +100,19 @@
         "note": "a1-u04.g.plural"
       },
       {
+        "id": "a1-u04.l2.s05",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.012"
+      },
+      {
         "id": "a1-u04.l2.s04",
         "type": "exercise",
         "exercise": "a1-u04.ex.011"
       },
       {
-        "id": "a1-u04.l2.s05",
+        "id": "a1-u04.l2.s15",
         "type": "exercise",
-        "exercise": "a1-u04.ex.012"
+        "exercise": "a1-u04.ex.075"
       },
       {
         "id": "a1-u04.l2.s06",
@@ -138,11 +143,6 @@
         "id": "a1-u04.l2.s11",
         "type": "exercise",
         "exercise": "a1-u04.ex.017"
-      },
-      {
-        "id": "a1-u04.l2.s12",
-        "type": "exercise",
-        "exercise": "a1-u04.ex.018"
       },
       {
         "id": "a1-u04.l2.s13",
@@ -188,14 +188,14 @@
         "note": "a1-u04.g.neutro"
       },
       {
-        "id": "a1-u04.l3.s06",
-        "type": "exercise",
-        "exercise": "a1-u04.ex.023"
-      },
-      {
         "id": "a1-u04.l3.s07",
         "type": "exercise",
         "exercise": "a1-u04.ex.024"
+      },
+      {
+        "id": "a1-u04.l3.s06",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.023"
       },
       {
         "id": "a1-u04.l3.s08",
@@ -296,6 +296,11 @@
         "exercise": "a1-u04.ex.037"
       },
       {
+        "id": "a1-u04.l4.s17",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.076"
+      },
+      {
         "id": "a1-u04.l4.s12",
         "type": "exercise",
         "exercise": "a1-u04.ex.038"
@@ -306,19 +311,9 @@
         "exercise": "a1-u04.ex.039"
       },
       {
-        "id": "a1-u04.l4.s14",
-        "type": "exercise",
-        "exercise": "a1-u04.ex.040"
-      },
-      {
         "id": "a1-u04.l4.s15",
         "type": "exercise",
         "exercise": "a1-u04.ex.041"
-      },
-      {
-        "id": "a1-u04.l4.s16",
-        "type": "exercise",
-        "exercise": "a1-u04.ex.042"
       }
     ]
   },
@@ -362,7 +357,7 @@
         "id": "a1-u04.l5.s07",
         "type": "tip",
         "title": "A moeda romena",
-        "body": "Na Roménia paga-se em [[lei]]. Uma só moeda é [[un leu]]. O [[de]] também entra nos preços: [[cinci lei]], mas [[cincizeci de lei]]."
+        "body": "Na Roménia paga-se em [[lei]]. No singular diz-se [[un leu]]. O [[de]] também entra nos preços: [[cinci lei]], mas [[cincizeci de lei]]."
       },
       {
         "id": "a1-u04.l5.s08",

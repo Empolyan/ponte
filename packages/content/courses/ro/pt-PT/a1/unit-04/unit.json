@@ -17,7 +17,7 @@
     {
       "id": "a1-u04.o3",
       "skill": "listening",
-      "text": "Consigo anotar um preço ou um número de telefone até 100."
+      "text": "Consigo anotar um preço até 100 e um número de telefone dito aos pares."
     },
     {
       "id": "a1-u04.o4",
@@ -26,11 +26,17 @@
     }
   ],
   "extraWords": [
+    "Alina",
     "Ana",
-    "Andrei",
     "Cristina",
-    "Elena",
+    "Dan",
+    "Daria",
+    "Filip",
+    "Ilinca",
+    "Ioana",
     "Irina",
+    "Luca",
+    "Mara",
     "Maria",
     "Marta",
     "Matei",
@@ -39,10 +45,14 @@
     "Raluca",
     "Rita",
     "Sofia",
+    "Tudor",
+    "Victor",
     "Vlad",
     "lei",
     "leu",
     "scrisoare",
+    "valiză",
+    "laptop",
     "unșpe",
     "doișpe",
     "oa"
@@ -51,7 +61,7 @@
     "id": "a1-u04.rev",
     "title": "Revisão",
     "goal": "Juntar tudo: idades, plurais e números até cem.",
-    "minutes": 9,
+    "minutes": 10,
     "steps": [
       {
         "id": "a1-u04.rev.s01",
@@ -69,9 +79,19 @@
         "exercise": "a1-u04.ex.055"
       },
       {
+        "id": "a1-u04.rev.s11",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.018"
+      },
+      {
         "id": "a1-u04.rev.s04",
         "type": "exercise",
         "exercise": "a1-u04.ex.056"
+      },
+      {
+        "id": "a1-u04.rev.s06",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.058"
       },
       {
         "id": "a1-u04.rev.s05",
@@ -79,9 +99,9 @@
         "exercise": "a1-u04.ex.057"
       },
       {
-        "id": "a1-u04.rev.s06",
+        "id": "a1-u04.rev.s12",
         "type": "exercise",
-        "exercise": "a1-u04.ex.058"
+        "exercise": "a1-u04.ex.040"
       },
       {
         "id": "a1-u04.rev.s07",
@@ -94,14 +114,14 @@
         "exercise": "a1-u04.ex.060"
       },
       {
-        "id": "a1-u04.rev.s09",
+        "id": "a1-u04.rev.s13",
         "type": "exercise",
-        "exercise": "a1-u04.ex.061"
+        "exercise": "a1-u04.ex.077"
       },
       {
-        "id": "a1-u04.rev.s10",
+        "id": "a1-u04.rev.s14",
         "type": "exercise",
-        "exercise": "a1-u04.ex.062"
+        "exercise": "a1-u04.ex.042"
       }
     ]
   },
