@@ -61,6 +61,25 @@ test('o tema guardado aplica-se antes do primeiro desenho', async ({ page }) => 
   await page.getByText('Escuro', { exact: true }).click();
   await page.getByText('20', { exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  // Recarregar antes de ficar guardado testava outra coisa.
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          new Promise((resolve) => {
+            const request = indexedDB.open('ponte');
+            request.onsuccess = () => {
+              const db = request.result;
+              const saved = db.transaction('values').objectStore('values').get('preferences');
+              saved.onsuccess = () => {
+                db.close();
+                resolve(JSON.stringify(saved.result));
+              };
+            };
+          }),
+      ),
+    )
+    .toMatch(/"dailyGoalMinutes":20/);
 
   await page.addInitScript(() => {
     new MutationObserver((_, observer) => {

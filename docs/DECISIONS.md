@@ -112,3 +112,10 @@
 - No fim, mostra o resultado de cada parte e as unidades com mais palavras e notas falhadas.
 - Abre quando se chega ao fim do nível e fica fora da sequência do curso: não tranca o nível seguinte. Os exercícios não entram na revisão diária, mas as respostas contam para a memória das palavras.
 - No A1, a parte de ler usa `multipleChoice` com o texto no enunciado. O tipo `reading` só chega no B1.
+
+## ADR-022 — Escrever dentro da frase
+
+2026-12-25. Num telemóvel, com o teclado aberto, a frase por completar e os campos por baixo não cabiam no ecrã ao mesmo tempo. **Decisão:**
+
+- Nos exercícios de completar, a lacuna é o próprio campo e cresce com o que se escreve. A letra desce com o comprimento da frase e não muda ao verificar. As conjugações mantêm um campo por forma, porque são tabelas.
+- O que se escreveu e ainda não se verificou guarda-se em `sessionStorage`, só para o exercício que está no ecrã. É uma exceção ao `StorageAdapter`, como a cópia do tema (ADR-010): não é progresso, e perde-se ao fechar o separador.
