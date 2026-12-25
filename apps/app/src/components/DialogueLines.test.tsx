@@ -12,7 +12,7 @@ it('assinala a fala que está a tocar, também com um ícone com nome', async ()
   synth.endsAlone = false;
   await renderLesson(testUnit({ id: 's.d', type: 'dialogue', dialogue: 't-u01.d.a' }));
   const lines = screen.getAllByRole('listitem');
-  await userEvent.click(within(lines[1] as HTMLElement).getByRole('button', { name: 'Ouvir' }));
+  await userEvent.click(within(lines[1] as HTMLElement).getByRole('button', { name: /^Ouvir / }));
   expect(lines[1]).toHaveAttribute('aria-current', 'true');
   expect(within(lines[1] as HTMLElement).getByRole('img', { name: 'a tocar' })).toBeVisible();
   expect(lines[0]).not.toHaveAttribute('aria-current');
