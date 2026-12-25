@@ -1,6 +1,8 @@
-import { useLingui } from '@lingui/react';
-import type { Side, WordIssue } from '@ponte/core';
+import { Trans } from '@lingui/react';
+import type { MissingMark, Side, WordIssue } from '@ponte/core';
+import { Fragment, type ReactNode } from 'react';
 import { useCourseLanguage } from './courseLanguage.ts';
+import { SideText } from './SideText.tsx';
 
 /** Letra sem o sinal, para a sobrepor à letra completa. O «i» perde o ponto. */
 function withoutSign(character: string) {
@@ -8,54 +10,73 @@ function withoutSign(character: string) {
   return base === 'i' ? 'ı' : base;
 }
 
-/** Frases como «Falta a vírgula por baixo do «s»», uma por cada sinal diferente. */
-function useMarkMessages() {
-  const { i18n } = useLingui();
-  const describe = (sign: string, letter: string, base: string, count: number) => {
-    const values = { base, letter, count };
-    switch (sign) {
-      case '\u0326':
-        return i18n._('mark.commaBelow', values);
-      case '\u0306':
-        return i18n._('mark.breve', values);
-      case '\u0302':
-        return i18n._('mark.circumflex', values);
-      case '\u0301':
-        return i18n._('mark.acute', values);
-      case '\u0300':
-        return i18n._('mark.grave', values);
-      case '\u0303':
-        return i18n._('mark.tilde', values);
-      case '\u0327':
-        return i18n._('mark.cedilla', values);
-      default:
-        return i18n._('mark.other', values);
-    }
-  };
-  return ({ word, missing }: WordIssue): string[] => {
-    const signs = new Map<string, { letter: string; base: string; sign: string; count: number }>();
-    const messages: string[] = [];
-    for (const mark of missing) {
-      if (mark.kind === 'joiner') {
-        const before = Array.from(word).slice(0, mark.index).join('');
-        messages.push(
-          mark.letter === '-'
-            ? i18n._('mark.hyphen', { before })
-            : i18n._('mark.apostrophe', { before }),
-        );
-        continue;
-      }
-      // O nome do sinal sai do próprio Unicode, por isso serve às duas línguas do curso.
-      const sign = Array.from(mark.letter.normalize('NFD'))[1] ?? '';
-      const key = sign + mark.base;
-      const count = (signs.get(key)?.count ?? 0) + 1;
-      signs.set(key, { letter: mark.letter, base: mark.base, sign, count });
-    }
-    const named = [...signs.values()].map(({ sign, letter, base, count }) =>
-      describe(sign, letter, base, count),
+/** Quantas vezes falta o sinal a cada letra diferente. */
+function countLetters(missing: readonly MissingMark[]) {
+  const letters = new Map<string, { letter: string; base: string; count: number }>();
+  for (const mark of missing) {
+    if (mark.kind === 'joiner') continue;
+    const { letter, base } = mark;
+    letters.set(letter, { letter, base, count: (letters.get(letter)?.count ?? 0) + 1 });
+  }
+  return [...letters.values()];
+}
+
+/** «Falta o arco por cima do «a»: «ă».» O nome do sinal sai do Unicode: serve às duas línguas do curso. */
+function LetterMessage({
+  sign,
+  ...values
+}: {
+  sign: string | undefined;
+  base: ReactNode;
+  letter: ReactNode;
+  count: number;
+}) {
+  switch (sign) {
+    case '\u0326':
+      return <Trans id="mark.commaBelow" values={values} />;
+    case '\u0306':
+      return <Trans id="mark.breve" values={values} />;
+    case '\u0302':
+      return <Trans id="mark.circumflex" values={values} />;
+    case '\u0301':
+      return <Trans id="mark.acute" values={values} />;
+    case '\u0300':
+      return <Trans id="mark.grave" values={values} />;
+    case '\u0303':
+      return <Trans id="mark.tilde" values={values} />;
+    case '\u0327':
+      return <Trans id="mark.cedilla" values={values} />;
+    default:
+      return <Trans id="mark.other" values={values} />;
+  }
+}
+
+/** O que falta, por palavras: uma frase por letra diferente e uma por cada hífen ou apóstrofo. */
+function Messages({ issue: { word, missing }, side }: { issue: WordIssue; side: Side }) {
+  const textOf = (text: string) => <SideText text={text} side={side} />;
+  const letters = countLetters(missing).map(({ letter, base, count }) => (
+    <LetterMessage
+      sign={letter.normalize('NFD')[1]}
+      base={textOf(base)}
+      letter={textOf(letter)}
+      count={count}
+    />
+  ));
+  const joiners = missing.flatMap(({ kind, index, letter }) => {
+    if (kind !== 'joiner') return [];
+    const values = { before: textOf(Array.from(word).slice(0, index).join('')) };
+    return letter === '-' ? (
+      <Trans id="mark.hyphen" values={values} />
+    ) : (
+      <Trans id="mark.apostrophe" values={values} />
     );
-    return [...named, ...messages];
-  };
+  });
+  return [...letters, ...joiners].map((message, index) => (
+    <Fragment key={index}>
+      {index > 0 && ' '}
+      {message}
+    </Fragment>
+  ));
 }
 
 interface MissingMarksProps {
@@ -71,7 +92,6 @@ interface MissingMarksProps {
  */
 export function MissingMarks({ issue, side, isStacked = false }: MissingMarksProps) {
   const { target, source } = useCourseLanguage();
-  const messages = useMarkMessages()(issue);
   const { word, missing } = issue;
   const isTarget = side === 'target';
   return (
@@ -82,7 +102,9 @@ export function MissingMarks({ issue, side, isStacked = false }: MissingMarksPro
           : 'flex flex-wrap items-center justify-between gap-x-4 sm:justify-start sm:gap-x-12'
       }`}
     >
-      <p className={isStacked ? '' : 'flex-[1_1_8rem] sm:flex-initial'}>{messages.join(' ')}</p>
+      <p className={isStacked ? '' : 'flex-[1_1_8rem] sm:flex-initial'}>
+        <Messages issue={issue} side={side} />
+      </p>
       <p
         lang={isTarget ? target.code : source}
         {...(isTarget && { dir: target.direction })}

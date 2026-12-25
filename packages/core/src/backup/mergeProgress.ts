@@ -27,6 +27,7 @@ export function mergeProgress(current: Progress, imported: Progress): Progress {
     answers: mergeRecords(current.answers, imported.answers, mergeAnswers),
     sessions,
     practiced: recentlyPracticed(mergeRecords(current.practiced, imported.practiced, Math.max)),
+    reviewedOn: latest(current.reviewedOn, imported.reviewedOn),
   };
   return isSame(current, merged) ? current : merged;
 }
@@ -56,6 +57,10 @@ const earliest = (a: number | null, b: number | null) =>
   a === null || b === null ? (a ?? b) : Math.min(a, b);
 const best = (a: number | null, b: number | null) =>
   a === null || b === null ? (a ?? b) : Math.max(a, b);
+
+/** Dias no formato `2026-01-05`: a ordem do texto é a do calendário. */
+const latest = (a: string | null, b: string | null) =>
+  a === null || b === null ? (a ?? b) : a > b ? a : b;
 
 const mergeLesson = (a: LessonProgress, b: LessonProgress): LessonProgress => ({
   doneAt: earliest(a.doneAt, b.doneAt),

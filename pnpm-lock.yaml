@@ -201,6 +201,12 @@ catalogs:
     '@capacitor/core':
       specifier: ^9.2.1
       version: 9.2.1
+    '@capacitor/filesystem':
+      specifier: ^9.0.0
+      version: 9.0.0
+    '@capacitor/share':
+      specifier: ^9.0.3
+      version: 9.0.3
     '@eslint/js':
       specifier: ^10.0.1
       version: 10.0.1
@@ -359,6 +365,12 @@ importers:
       '@capacitor/core':
         specifier: 'catalog:'
         version: 9.2.1
+      '@capacitor/filesystem':
+        specifier: 'catalog:'
+        version: 9.0.0(@capacitor/core@9.2.1)
+      '@capacitor/share':
+        specifier: 'catalog:'
+        version: 9.0.3(@capacitor/core@9.2.1)
       '@lingui/core':
         specifier: 'catalog:'
         version: 6.13.0(@babel/core@7.29.21(supports-color@7.2.0))
@@ -1054,6 +1066,19 @@ packages:
 
   '@capacitor/core@9.2.1':
     resolution: {integrity: sha512-yckk7ImcP0zO3Ic9bK1SMx32YN8l86Hkfd69a5jBYtwPjfjjsEWrk37vukJLw/15jrUyKkbSvEZ5IHxbXPO8+w==}
+
+  '@capacitor/filesystem@9.0.0':
+    resolution: {integrity: sha512-+vyUuzuWFpBAhzOUF1AbfX4BqnUhRZBRrIDyYsBMjwoW9Y9PgJ/4RXDVQTm8pADasdvpGV6qF9jMJgSV+/GXCg==}
+    peerDependencies:
+      '@capacitor/core': '>=9.0.0'
+
+  '@capacitor/share@9.0.3':
+    resolution: {integrity: sha512-0vpyFfZob0f0dLu2ZnDkVwBb926eqMPg6hrHM2/fJ32XpVMO90PXJZt6QHOjtmU1c8RjM2hSjzLIMlHBi1n0EA==}
+    peerDependencies:
+      '@capacitor/core': '>=9.0.0'
+
+  '@capacitor/synapse@1.0.4':
+    resolution: {integrity: sha512-/C1FUo8/OkKuAT4nCIu/34ny9siNHr9qtFezu4kxm6GY1wNFxrCFWjfYx5C1tUhVGz3fxBABegupkpjXvjCHrw==}
 
   '@colors/colors@1.5.0':
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
@@ -5189,6 +5214,17 @@ snapshots:
   '@capacitor/core@9.2.1':
     dependencies:
       tslib: 2.9.1
+
+  '@capacitor/filesystem@9.0.0(@capacitor/core@9.2.1)':
+    dependencies:
+      '@capacitor/core': 9.2.1
+      '@capacitor/synapse': 1.0.4
+
+  '@capacitor/share@9.0.3(@capacitor/core@9.2.1)':
+    dependencies:
+      '@capacitor/core': 9.2.1
+
+  '@capacitor/synapse@1.0.4': {}
 
   '@colors/colors@1.5.0':
     optional: true

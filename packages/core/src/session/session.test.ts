@@ -90,7 +90,9 @@ describe('percorrer uma lição', () => {
       skipped: 0,
       score: 1,
       isPassed: null,
-      toReview: [{ exercise: { id: 'e.dict' }, result: 'almost', isRecovered: false }],
+      toReview: [
+        { exercise: { id: 'e.dict' }, result: 'almost', fields: ['almost'], isRecovered: false },
+      ],
     });
   });
 

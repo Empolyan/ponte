@@ -232,6 +232,16 @@ describe('juntar', () => {
     expect(Object.keys(both.sessions)).toHaveLength(Object.keys(phone.sessions).length + 2);
   });
 
+  it('fica com o último dia em que se fez a revisão', () => {
+    const on = (reviewedOn: string | null) => ({ ...base, reviewedOn });
+    const merged = (a: string | null, b: string | null) => mergeProgress(on(a), on(b)).reviewedOn;
+    expect(merged(null, null)).toBeNull();
+    expect(merged('2026-01-06', null)).toBe('2026-01-06');
+    expect(merged(null, '2026-01-06')).toBe('2026-01-06');
+    expect(merged('2026-01-06', '2026-01-08')).toBe('2026-01-08');
+    expect(merged('2026-01-08', '2026-01-06')).toBe('2026-01-08');
+  });
+
   it('recusa juntar cursos diferentes', () => {
     expect(() => mergeProgress(base, emptyProgress('it-pt-pt'))).toThrow('cursos diferentes');
   });

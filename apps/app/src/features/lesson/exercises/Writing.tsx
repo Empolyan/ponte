@@ -1,6 +1,8 @@
 import { useLingui } from '@lingui/react';
 import { useState } from 'react';
 import { useCourseLanguage } from '../../../components/courseLanguage.ts';
+import { parseLetterHint } from '../../../components/parseLetterHint.ts';
+import { LetterHint, LetterHintText } from '../../../components/LetterHint.tsx';
 import { SideText } from '../../../components/SideText.tsx';
 import { TextField } from '../../../components/TextField.tsx';
 import { baseLanguage, languageName } from '../../../i18n/index.ts';
@@ -49,6 +51,48 @@ export function Translation({ exercise }: { exercise: ExerciseOf<'translation'> 
             {...(!isTarget && { lang: source })}
             maxLength={MAX_LENGTH}
             label={i18n._('exercise.yourAnswer')}
+            value={text}
+            onChange={setText}
+          />
+        </div>
+      )}
+    </ExerciseFrame>
+  );
+}
+
+/** Uma palavra que a revisão pede sem haver exercício no curso: escrevê-la, com a pista das letras. */
+export function Recall({ exercise }: { exercise: ExerciseOf<'fillBlanks'> }) {
+  const { i18n } = useLingui();
+  const { target, source } = useCourseLanguage();
+  const { grade } = useStep();
+  const [text, setText] = useState('');
+  const { type, translation, blanks } = exercise;
+  const field = grade?.fields[0];
+  const hint = parseLetterHint(blanks[0]?.hint ?? '');
+  return (
+    <ExerciseFrame
+      exercise={exercise}
+      instruction={i18n._('exercise.writeIn', {
+        language: languageName(target.code, i18n.locale),
+      })}
+      response={text.trim() ? { type, texts: [text] } : null}
+      blank={{ type, texts: [''] }}
+      answer={field ? { text: field.answer, side: 'target' } : null}
+      listen={field?.answer ?? null}
+    >
+      <p lang={source} className="text-title mt-2">
+        {translation}
+      </p>
+      {field ? (
+        <WrittenAnswer field={field} />
+      ) : (
+        <div className="flex flex-col gap-6 pt-4">
+          {hint && <LetterHint words={hint} />}
+          <TextField
+            isTarget
+            maxLength={MAX_LENGTH}
+            label={i18n._('exercise.yourAnswer')}
+            {...(hint && { description: <LetterHintText words={hint} /> })}
             value={text}
             onChange={setText}
           />

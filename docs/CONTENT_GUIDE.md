@@ -58,7 +58,7 @@ As indicações entre « » leem-se à portuguesa, com sílabas separadas por h�
 - **«ê» e «ô» sempre**, mesmo sem força. Um português leria «pru-fe-sôr»; em romeno, estas vogais não se fecham nem se engolem.
 - **«a» é sempre aberto**, também no fim. O som do «a» final de «casa» escreve-se com a letra romena: «NU-măr», «QUIÁ-mă».
 - **«ea» e «oa»** ficam juntos, numa só sílaba, com o som ensinado na unidade 1: «prô-fê-SOA-ră».
-- **«ă» e «â»** têm aqui o som romeno, ensinado na unidade 1: «rô-mâ-NI-a».
+- **«ă» e «â»** têm aqui o som romeno, ensinado na unidade 1: «rô-mâ-NI-a». Um português lê o «â» como em «câmara»: na mesma nota, lembra-lhe que soa como o «e» de «de».
 - **«tch», «dj», «ch», «ts», «z»** como em «tchau», «jazz», «chá», «tsunami» e «zebra». Entre vogais, um «s» de «sol» fica no início da sílaba: «li-sa-BÔ-na».
 - **«m» e «n»** no fim da sílaba ouvem-se mesmo e não tornam a vogal nasal. Diz-o ao aluno sempre que a leitura portuguesa engane: «um», «também», «som».
 
@@ -97,6 +97,11 @@ Uma nota ensina **uma** ideia, por esta ordem:
 5. `examples`: frases que o aluno pode usar.
 6. `commonMistakes`: erros que um português faria mesmo.
 
+Na lição, a app mostra o título, o `summary`, as tabelas, os exemplos e os erros típicos. A `explanation` e a `comparison` ficam fechadas e abrem com um toque; na área Gramática está tudo à vista. Por isso:
+
+- o resumo e as tabelas têm de bastar para fazer os exercícios que vêm a seguir;
+- a explicação tem quatro parágrafos curtos, no máximo.
+
 Exemplo de erro típico: _Am 20 ani_ → _Am 20 **de** ani_. De 20 a 100, o romeno põe _de_ entre o número e o substantivo. Acima de 100, contam os dois últimos algarismos: há _de_ se forem 00 ou de 20 a 99 (_120 **de** ani_), mas não de 01 a 19 (_101 ani, 119 ani_).
 
 Os exemplos e as tabelas usam só palavras já dadas. Se a nota precisa de uma palavra que vem mais à frente na mesma unidade, ou se troca a palavra, ou se muda a nota de sítio.
@@ -118,11 +123,13 @@ Nas palavras em destaque, `[ ]` marca o que muda: `[o] cas[ă]`, `cas[e]`, `cas[
 - Começa por reconhecer (escolher, associar), passa a completar e só depois a produzir (traduzir, ditado).
 - **Aceita todas as respostas certas razoáveis.** «Estou em casa» → _Sunt acasă_ e _Eu sunt acasă_.
 - Para juntar variantes numa só linha, usa parênteses: `(Eu )chamo-me Rita.` vale com e sem «Eu»; `Como (se chama|é que se chama)( o senhor| a senhora|)?` escolhe entre várias. Não há parênteses dentro de parênteses. A primeira resposta é a que a app mostra, por isso escreve-se sem variantes. Lê todas as combinações: nenhuma pode ser errada.
+- Num ditado escreve-se o que se ouve: em `alternatives` só entram outras grafias do mesmo som, como os algarismos, e nunca outra palavra (_e_ por _este_).
 - Não listes respostas sem diacríticos (_Sunt acasa_). O motor de exercícios trata-as como «quase certo».
 - **As erradas têm de ser mesmo erradas.** Em «Ea ___ studentă», com _este_ como resposta, _e_ não pode ser alternativa errada, porque também está certo. _Sunt_ e _ești_ podem.
 - As alternativas erradas devem ser erros plausíveis, não absurdos.
 - Não repitas a mesma frase em exercícios seguidos.
-- `explanation` diz porque é que a resposta é aquela, em uma ou duas frases.
+- Um exemplo não pode ser a frase que um dos dois exercícios seguintes manda escrever ou montar: o aluno copia-a em vez de se lembrar. Reconhecê-la, pode: é um bom primeiro passo.
+- `explanation` diz porque é que a resposta é aquela, em uma ou duas frases. Se há mais do que uma coisa a falhar (o verbo e o género, por exemplo), fala de todas.
 
 Um exercício não pode contradizer o resto do curso. Se o curso traduz «filha» por _fată_, essa resposta tem de ser aceite em todo o lado, e _fată_ não pode ser a alternativa errada. O validador confirma-o. Quando a tradução depende da situação, põe o contexto no enunciado, entre parênteses: «Boa noite! (à chegada)».
 
@@ -153,7 +160,7 @@ Alterna os passos: nunca mais de dois seguidos sem o aluno fazer alguma coisa. V
 ## 9. Revisão
 
 1. Quem escreve corre `pnpm validate:content`.
-2. O `revisor-romeno`, que nunca é quem escreveu, procura erros de romeno, de português, de respostas em falta e de progressão.
+2. O `revisor-romeno`, que nunca é quem escreveu, procura erros de romeno, de português, de respostas em falta e de progressão. `pnpm answers <pasta da unidade>` dá-lhe todas as respostas aceites, com as variantes já abertas, para as ler uma a uma.
 3. O relatório fica em `docs/content-audit/<unidade>.md`.
 4. Quem escreveu corrige, ou justifica com uma fonte.
 5. A unidade só entra em `main` sem erros por resolver.

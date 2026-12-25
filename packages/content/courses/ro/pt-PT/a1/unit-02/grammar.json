@@ -133,8 +133,8 @@
         "source": "Onde está a Elena?"
       },
       {
-        "target": "Nu sunt student.",
-        "source": "Não sou estudante universitário."
+        "target": "Nu, nu sunt student.",
+        "source": "Não, não sou estudante universitário."
       }
     ],
     "commonMistakes": [

@@ -1,0 +1,40 @@
+import { currentStep, planSession, startSession, unitSequence } from '@ponte/core';
+import { screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { courseQuery, unitQuery } from '../course/content.ts';
+import { createAppRouter } from '../../router.ts';
+import { createMemoryStorage } from '../../storage/memoryStorage.ts';
+import { renderSteps } from '../../test/renderSteps.tsx';
+import { languages } from '../../test/unit.ts';
+
+const { queryClient } = createAppRouter({
+  basepath: '/',
+  storage: createMemoryStorage(),
+}).options.context;
+const { refs } = await queryClient.query(courseQuery);
+
+/**
+ * O percurso completo, no browser, faz-se só numa unidade. Nas outras, basta mostrar cada passo: um
+ * tipo sem componente, um id sem tradução ou um texto que rebente aparecem aqui.
+ */
+describe('todos os passos do curso se mostram', () => {
+  it.each(refs)('$id', async (ref) => {
+    const unit = await queryClient.query(unitQuery(ref));
+    for (const id of unitSequence(unit)) {
+      const plan = planSession(unit, id, languages);
+      if (!plan) throw new Error(id);
+      const session = startSession(plan, { now: 0, seed: 1 });
+      const steps = plan.steps.map((_, position) => currentStep({ ...session, position }, plan));
+      const { unmount } = renderSteps(steps, unit);
+      const shown = screen.getAllByTestId('step');
+      expect(shown).toHaveLength(steps.length);
+      for (const [i, step] of shown.entries()) {
+        const name = plan.steps[i]?.id;
+        expect(step.querySelectorAll('h1'), name).toHaveLength(1);
+        // A marcação do conteúdo nunca chega ao ecrã.
+        expect(step.textContent, name).not.toMatch(/\[\[|\]\]|\*\*|\{\d+\}/);
+      }
+      unmount();
+    }
+  });
+});

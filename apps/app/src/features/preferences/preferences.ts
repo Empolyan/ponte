@@ -59,6 +59,28 @@ export async function savePreferences(storage: StorageAdapter, change: Partial<P
   }
 }
 
+/**
+ * O que se aproveita das definições de um ficheiro. Um valor estragado ignora-se. `speaking` fica de
+ * fora: é um acordo sobre a voz da pessoa, que se dá em cada dispositivo.
+ */
+const importedSchema = z
+  .object({
+    theme: z.enum(THEMES).optional().catch(undefined),
+    dailyGoalMinutes: z.literal(DAILY_GOALS).optional().catch(undefined),
+    audioSpeed: z.enum(AUDIO_SPEEDS).optional().catch(undefined),
+  })
+  .catch({});
+
+/** Definições de um ficheiro que mudavam alguma coisa aqui. */
+export function changedPreferences(current: Preferences, imported: unknown): Partial<Preferences> {
+  const { theme, dailyGoalMinutes, audioSpeed } = importedSchema.parse(imported);
+  return {
+    ...(theme && theme !== current.theme && { theme }),
+    ...(dailyGoalMinutes && dailyGoalMinutes !== current.dailyGoalMinutes && { dailyGoalMinutes }),
+    ...(audioSpeed && audioSpeed !== current.audioSpeed && { audioSpeed }),
+  };
+}
+
 /** Avisa quando outro separador muda as preferências. */
 export const watchPreferences = (storage: StorageAdapter, listener: () => void) =>
   storage.watch(KEY, listener);

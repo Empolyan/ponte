@@ -138,7 +138,46 @@ describe('escolher os exercícios', () => {
       ({ trains }) => trains.grammar.length === 0,
     );
     expect(free.length).toBeGreaterThan(5);
-    expect(free.filter(({ id }) => before.has(id)).length).toBeLessThan(free.length / 2);
+    expect(free.filter(({ id }) => before.has(id))).toEqual([]);
+  });
+
+  it('na primeira revisão volta a frase da lição; depois, só ao fim de uma semana', () => {
+    const phrase = u1.exercises.find(
+      ({ id, type, trains }) =>
+        type === 'translation' && trains.grammar.length === 0 && !u1.test.exercises.includes(id),
+    );
+    if (!phrase) throw new Error('sem frase');
+    // As palavras desta frase não têm mais nenhuma.
+    const single = { ...u1, exercises: [phrase] };
+    const planAt = (progress: Progress, day: number) => {
+      const { plan } = review(progress, T0 + day * DAY, { units: [single], isExtra: true });
+      if (!plan) throw new Error('sem plano');
+      return plan;
+    };
+    const lesson = doLesson(emptyProgress('c'), 't-u01.l1', T0);
+    const first = planAt(lesson, 1);
+    expect([...first.exercises.keys()]).toContain(phrase.id);
+
+    const session = runSession(first, T0 + DAY, () => false);
+    const after = recordSession(lesson, session, first, timeZone);
+    const second = [...planAt(after, 2).exercises.keys()];
+    expect(second).not.toContain(phrase.id);
+    expect(second).toEqual(expect.arrayContaining(phrase.trains.vocab.map(recallExerciseId)));
+    expect([...planAt(after, 9).exercises.keys()]).toContain(phrase.id);
+  });
+
+  it('tem no máximo dois exercícios de associar pares', () => {
+    const onlyPairs = {
+      ...u1,
+      exercises: u1.exercises.filter(
+        ({ type, trains }) => type === 'matchPairs' || trains.grammar.length > 0,
+      ),
+    };
+    const later = T0 + 10 * DAY;
+    const { plan, covered, due } = review(progress, later, { units: [onlyPairs], limit: 30 });
+    expect(typesOf(plan).filter((type) => type === 'matchPairs')).toHaveLength(2);
+    // As outras palavras treinam-se na mesma, com o exercício gerado.
+    expect(covered).toBe(due);
   });
 
   it('sem nada em dia não há plano; «rever mais» adianta sem estragar a agenda', () => {
@@ -310,6 +349,20 @@ describe('fazer e guardar a revisão', () => {
     expect(after.exercises.total).toBeGreaterThan(progress.exercises.total);
     expect(lessonStates(units.flatMap(unitSequence), after)).toEqual(states);
     expect(readProgress(JSON.parse(JSON.stringify(after))).status).toBe('ok');
+  });
+
+  it('a revisão do dia fica feita, mesmo que se comece outra a seguir', () => {
+    expect(progress.reviewedOn).toBeNull();
+    const done = recordSession(progress, runSession(plan, now), plan, timeZone);
+    expect(done.reviewedOn).toBe('2026-01-08');
+
+    const extra = review(done, now + 600_000, { isExtra: true }).plan;
+    if (!extra) throw new Error('sem plano');
+    const started = startSession(extra, { now: now + 600_000, seed: 1 });
+    expect(recordSession(done, started, extra, timeZone).reviewedOn).toBe('2026-01-08');
+    // Começar não chega, e uma lição não é uma revisão.
+    expect(recordSession(progress, started, extra, timeZone).reviewedOn).toBeNull();
+    expect(doLesson(progress, 't-u02.l1', now).reviewedOn).toBeNull();
   });
 
   it('retoma a meio, mesmo com o progresso já gravado', () => {

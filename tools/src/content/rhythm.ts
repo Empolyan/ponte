@@ -12,6 +12,8 @@ export const RHYTHM = {
   passiveSteps: 2,
   /** Exercícios seguidos do mesmo tipo. */
   sameType: 2,
+  /** Exercícios depois de um exemplo que não podem mandar escrever essa mesma frase. */
+  afterExample: 2,
   test: [10, 15],
 } as const;
 
@@ -28,10 +30,53 @@ const phrasesOf = (exercise: Exercise, locale: string) =>
         .map((text) => normalise(text, locale))
         .filter((text) => text.includes(' '));
 
+/** A pessoa escreve ou monta a frase inteira. Reconhecer a do exemplo é um bom primeiro passo. */
+const isProduced = (exercise: Exercise) =>
+  exercise.type === 'wordBank' ||
+  exercise.type === 'dictation' ||
+  (exercise.type === 'translation' && exercise.direction === 'sourceToTarget');
+
 /** Uma lição alterna aprender e fazer, varia os exercícios e não repete a mesma frase a seguir. */
 export function checkRhythm(file: string, unit: Unit, locale: string, report: Report) {
   const exercises = new Map(unit.exercises.map((exercise) => [exercise.id, exercise]));
   const taught = new Set<string>();
+  const vocab = new Map(unit.vocab.map((item) => [item.id, item]));
+  const grammar = new Map(unit.grammar.map((note) => [note.id, note]));
+
+  const examplesOf = (step: Lesson['steps'][number]) => {
+    const list =
+      step.type === 'vocab'
+        ? step.items.flatMap((item) => vocab.get(item)?.examples ?? [])
+        : step.type === 'grammar'
+          ? (grammar.get(step.note)?.examples ?? [])
+          : [];
+    return list.map(({ target }) => normalise(target, locale));
+  };
+
+  /** Quem acabou de ler a frase copia-a, em vez de se lembrar dela. */
+  const checkExamples = ({ id, steps }: Lesson) => {
+    /** Frases acabadas de mostrar, com o passo onde apareceram. */
+    const shown = new Map<string, string>();
+    let count = 0;
+    for (const step of steps) {
+      const exercise = step.type === 'exercise' ? exercises.get(step.exercise) : undefined;
+      if (!exercise) {
+        if (count > 0) shown.clear();
+        count = 0;
+        for (const phrase of examplesOf(step)) shown.set(phrase, step.id);
+        continue;
+      }
+      count++;
+      if (count > RHYTHM.afterExample || !isProduced(exercise)) continue;
+      const phrase = phrasesOf(exercise, locale).find((text) => shown.has(text));
+      if (phrase === undefined) continue;
+      report(
+        file,
+        `${id}: ${exercise.id} pede "${phrase}", que ${shown.get(phrase) ?? ''} acabou de mostrar. ` +
+          'Muda o exemplo ou afasta o exercício',
+      );
+    }
+  };
 
   const checkExercises = (id: string, list: readonly Exercise[]) => {
     list.forEach((exercise, index) => {
@@ -84,6 +129,12 @@ export function checkRhythm(file: string, unit: Unit, locale: string, report: Re
   };
 
   [...unit.lessons, unit.review].forEach(checkLesson);
+  unit.lessons.forEach(checkExamples);
+  // No Início aparecem um a seguir ao outro.
+  const [first] = unit.lessons;
+  if (first && normalise(first.title, locale) === normalise(unit.titleTranslation, locale)) {
+    report(file, `${first.id}: o título "${first.title}" repete o da unidade`);
+  }
   const { id, exercises: ids } = unit.test;
   checkExercises(
     id,

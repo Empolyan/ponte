@@ -3,6 +3,7 @@ import { BackBar } from '../../components/BackBar.tsx';
 import { Page } from '../../components/Page.tsx';
 import { SegmentedControl } from '../../components/SegmentedControl.tsx';
 import { IconLink, TextLink } from '../../components/TextLink.tsx';
+import { BackupSection } from '../backup/BackupSection.tsx';
 import { DAILY_GOALS, usePreferences } from '../preferences/preferences.ts';
 import { ScreenHeader } from '../shell/ScreenHeader.tsx';
 import { canRecognise } from '../speech/recognition.ts';
@@ -14,7 +15,6 @@ export function SettingsScreen() {
   const later = [
     { title: i18n._('settings.language'), body: i18n._('settings.language.body') },
     { title: i18n._('settings.reminders'), body: i18n._('settings.reminders.body') },
-    { title: i18n._('settings.backup'), body: i18n._('settings.backup.body') },
   ];
   return (
     <>
@@ -63,6 +63,7 @@ export function SettingsScreen() {
             <p className="text-note text-ink-soft">{i18n._('speaking.consent.body')}</p>
           </div>
         )}
+        <BackupSection />
         <section className="mt-2">
           <h2 className="text-title font-strong mb-2">{i18n._('settings.later')}</h2>
           <ul className="border-ink border-t-2">

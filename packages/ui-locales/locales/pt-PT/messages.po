@@ -103,6 +103,42 @@ msgid "app.name"
 msgstr "Ponte"
 
 #. js-lingui-explicit-id
+msgid "backup.body"
+msgstr "Só existe neste dispositivo. Exporta-o para um ficheiro para teres uma cópia, ou para o juntares noutro dispositivo."
+
+#. js-lingui-explicit-id
+msgid "backup.export"
+msgstr "Exportar"
+
+#. js-lingui-explicit-id
+msgid "backup.fileName"
+msgstr "ponte-progresso-{date}.json"
+
+#. js-lingui-explicit-id
+msgid "backup.import"
+msgstr "Importar"
+
+#. js-lingui-explicit-id
+msgid "backup.last"
+msgstr "Última cópia feita aqui: {day}."
+
+#. js-lingui-explicit-id
+msgid "backup.never"
+msgstr "Ainda não fizeste nenhuma cópia neste dispositivo."
+
+#. js-lingui-explicit-id
+msgid "backup.nothing"
+msgstr "Ainda não há progresso neste dispositivo. Se tiveres uma cópia, importa-a."
+
+#. js-lingui-explicit-id
+msgid "backup.shareTitle"
+msgstr "Guardar a cópia do progresso"
+
+#. js-lingui-explicit-id
+msgid "backup.title"
+msgstr "O teu progresso"
+
+#. js-lingui-explicit-id
 msgid "choice.correct"
 msgstr "certa"
 
@@ -169,6 +205,10 @@ msgstr "Banco de palavras"
 #. js-lingui-explicit-id
 msgid "design.progress"
 msgstr "Progresso"
+
+#. js-lingui-explicit-id
+msgid "design.review"
+msgstr "Revisão e números"
 
 #. js-lingui-explicit-id
 msgid "design.target"
@@ -265,6 +305,34 @@ msgstr "Escreve em {language}."
 #. js-lingui-explicit-id
 msgid "exercise.yourAnswer"
 msgstr "A tua resposta"
+
+#. js-lingui-explicit-id
+msgid "export.done"
+msgstr "Cópia criada"
+
+#. js-lingui-explicit-id
+msgid "export.downloaded"
+msgstr "Procura «{name}» nas transferências e guarda-o também fora deste dispositivo."
+
+#. js-lingui-explicit-id
+msgid "export.failed"
+msgstr "Não foi possível exportar"
+
+#. js-lingui-explicit-id
+msgid "export.failed.body"
+msgstr "Tenta outra vez. Se continuar, vê se há espaço livre neste dispositivo."
+
+#. js-lingui-explicit-id
+msgid "export.invalid"
+msgstr "Não conseguimos ler o progresso guardado neste dispositivo, e a cópia sairia vazia."
+
+#. js-lingui-explicit-id
+msgid "export.newer"
+msgstr "O progresso foi guardado por uma versão mais recente da app. Atualiza a app e exporta depois. Na versão web, basta fechá-la e voltar a abri-la com internet."
+
+#. js-lingui-explicit-id
+msgid "export.shared"
+msgstr "O ficheiro chama-se «{name}». Para o usares noutro dispositivo, importa-o lá, nas Definições."
 
 #. js-lingui-explicit-id
 msgid "feedback.almost"
@@ -395,6 +463,10 @@ msgid "grammar.examples"
 msgstr "Exemplos"
 
 #. js-lingui-explicit-id
+msgid "grammar.fullExplanation"
+msgstr "Ver a explicação completa"
+
+#. js-lingui-explicit-id
 msgid "grammar.mistakes"
 msgstr "Erros típicos"
 
@@ -409,6 +481,18 @@ msgstr "Procurar na gramática"
 #. js-lingui-explicit-id
 msgid "grammar.wrong"
 msgstr "Errado:"
+
+#. js-lingui-explicit-id
+msgid "hint.letters"
+msgstr "{count, plural, one {e só tem essa letra.} other {e tem # letras.}}"
+
+#. js-lingui-explicit-id
+msgid "hint.word"
+msgstr "Pista: começa por"
+
+#. js-lingui-explicit-id
+msgid "hint.wordNumber"
+msgstr "{number}.ª palavra: começa por"
 
 #. js-lingui-explicit-id
 msgid "home.later"
@@ -427,12 +511,28 @@ msgid "home.minutes"
 msgstr "{minutes} min"
 
 #. js-lingui-explicit-id
-msgid "home.nextUnits"
-msgstr "As próximas unidades"
+msgid "home.missingUnits"
+msgstr "{count, plural, one {Mais # unidade em preparação} other {Mais # unidades em preparação}}"
+
+#. js-lingui-explicit-id
+msgid "home.nextLevels"
+msgstr "Níveis seguintes"
+
+#. js-lingui-explicit-id
+msgid "home.noReview"
+msgstr "Nada para rever hoje"
 
 #. js-lingui-explicit-id
 msgid "home.path"
 msgstr "Percurso do {level}"
+
+#. js-lingui-explicit-id
+msgid "home.reviewed"
+msgstr "Revisão de hoje feita"
+
+#. js-lingui-explicit-id
+msgid "home.reviewStarted"
+msgstr "Revisão a meio"
 
 #. js-lingui-explicit-id
 msgid "home.streak"
@@ -455,8 +555,152 @@ msgid "home.todayDone"
 msgstr "Objetivo de hoje cumprido: {minutes} min"
 
 #. js-lingui-explicit-id
+msgid "home.toReview"
+msgstr "{items} para rever"
+
+#. js-lingui-explicit-id
 msgid "home.unitDone"
 msgstr "Chegaste ao fim da unidade {number}. A próxima está em preparação. Até lá, podes repetir qualquer lição."
+
+#. js-lingui-explicit-id
+msgid "import.body"
+msgstr "Junta-se ao que já tens neste dispositivo: as lições e as respostas dos dois ficam guardadas."
+
+#. js-lingui-explicit-id
+msgid "import.cancel"
+msgstr "Cancelar"
+
+#. js-lingui-explicit-id
+msgid "import.confirm"
+msgstr "Juntar"
+
+#. js-lingui-explicit-id
+msgid "import.deviceInvalid"
+msgstr "Não conseguimos ler o progresso deste dispositivo"
+
+#. js-lingui-explicit-id
+msgid "import.deviceInvalid.body"
+msgstr "Por isso não juntámos nada. Se quiseres, ficas com o progresso do ficheiro. O antigo não se apaga: fica guardado à parte neste dispositivo."
+
+#. js-lingui-explicit-id
+msgid "import.deviceNewer"
+msgstr "Primeiro, atualiza a app"
+
+#. js-lingui-explicit-id
+msgid "import.deviceNewer.body"
+msgstr "O progresso deste dispositivo foi guardado por uma versão mais recente da app. Na versão web, basta fechá-la e voltar a abri-la com internet. Depois, importa outra vez. Aqui não mudou nada."
+
+#. js-lingui-explicit-id
+msgid "import.foreign"
+msgstr "Este ficheiro não é uma cópia do Ponte"
+
+#. js-lingui-explicit-id
+msgid "import.foreign.body"
+msgstr "Escolhe o ficheiro que a app criou ao exportar. O nome começa por «ponte-progresso»."
+
+#. js-lingui-explicit-id
+msgid "import.goal"
+msgstr "Objetivo: {goal} min por dia"
+
+#. js-lingui-explicit-id
+msgid "import.invalid"
+msgstr "Esta cópia está incompleta ou estragada"
+
+#. js-lingui-explicit-id
+msgid "import.invalid.body"
+msgstr "Exporta outra vez no dispositivo de onde veio e importa o ficheiro novo. Aqui não mudou nada."
+
+#. js-lingui-explicit-id
+msgid "import.joined"
+msgstr "Progresso juntado"
+
+#. js-lingui-explicit-id
+msgid "import.lastDay"
+msgstr "Último dia de estudo"
+
+#. js-lingui-explicit-id
+msgid "import.madeOn"
+msgstr "Cópia feita a {day}"
+
+#. js-lingui-explicit-id
+msgid "import.newer"
+msgstr "Esta cópia vem de uma versão mais recente da app"
+
+#. js-lingui-explicit-id
+msgid "import.newer.body"
+msgstr "Atualiza a app neste dispositivo e importa o ficheiro outra vez. Na versão web, basta fechá-la e voltar a abri-la com internet."
+
+#. js-lingui-explicit-id
+msgid "import.noContent"
+msgstr "Faltam partes do curso neste dispositivo"
+
+#. js-lingui-explicit-id
+msgid "import.noContent.body"
+msgstr "Liga-te à internet, espera um pouco e importa outra vez. Aqui não mudou nada."
+
+#. js-lingui-explicit-id
+msgid "import.noNews"
+msgstr "Já tinhas tudo o que está neste ficheiro"
+
+#. js-lingui-explicit-id
+msgid "import.notSaved"
+msgstr "Não foi possível guardar neste dispositivo"
+
+#. js-lingui-explicit-id
+msgid "import.notSaved.body"
+msgstr "Não mudou nada. Vê se há espaço livre e se não estás numa janela privada, e tenta outra vez."
+
+#. js-lingui-explicit-id
+msgid "import.otherCourse"
+msgstr "Esta cópia é de outro curso"
+
+#. js-lingui-explicit-id
+msgid "import.otherCourse.body"
+msgstr "Aqui só se pode juntar progresso de {language}. Escolhe uma cópia deste curso."
+
+#. js-lingui-explicit-id
+msgid "import.preferences"
+msgstr "Usar também as definições do ficheiro"
+
+#. js-lingui-explicit-id
+msgid "import.reading"
+msgstr "Um momento…"
+
+#. js-lingui-explicit-id
+msgid "import.replace"
+msgstr "Ficar com o do ficheiro"
+
+#. js-lingui-explicit-id
+msgid "import.speed"
+msgstr "Velocidade do áudio: {speed}"
+
+#. js-lingui-explicit-id
+msgid "import.theme"
+msgstr "Tema: {theme}"
+
+#. js-lingui-explicit-id
+msgid "import.title"
+msgstr "Juntar este progresso?"
+
+#. js-lingui-explicit-id
+msgid "import.tooLarge"
+msgstr "Este ficheiro é demasiado grande para ser uma cópia do Ponte"
+
+#. js-lingui-explicit-id
+msgid "import.total"
+msgstr "Tens {lessons, plural, one {# lição feita} other {# lições feitas}} e {words, plural, one {# palavra treinada} other {# palavras treinadas}} neste dispositivo."
+
+#. js-lingui-explicit-id
+msgid "import.unreadable"
+msgstr "Não foi possível abrir o ficheiro"
+
+#. js-lingui-explicit-id
+msgid "import.unreadable.body"
+msgstr "Se estiver na nuvem, transfere-o primeiro para este dispositivo. Depois, escolhe-o outra vez."
+
+#. js-lingui-explicit-id
+msgid "import.words"
+msgstr "Palavras treinadas"
 
 #. js-lingui-explicit-id
 msgid "keys.label"
@@ -468,19 +712,23 @@ msgstr "Maiúsculas"
 
 #. js-lingui-explicit-id
 msgid "lesson.changed"
-msgstr "Esta lição foi corrigida desde a última vez, por isso recomeça do princípio. O que já fizeste continua guardado."
+msgstr "{kind, select, review {Esta revisão foi corrigida} test {Este teste foi corrigido} other {Esta lição foi corrigida}} desde a última vez, por isso recomeça do princípio. O que já fizeste continua guardado."
 
 #. js-lingui-explicit-id
 msgid "lesson.close"
-msgstr "Fechar a lição"
+msgstr "{kind, select, review {Fechar a revisão} test {Fechar o teste} other {Fechar a lição}}"
+
+#. js-lingui-explicit-id
+msgid "lesson.elsewhere"
+msgstr "{kind, select, review {Esta revisão ficou} test {Este teste ficou} other {Esta lição ficou}} a meio noutro dispositivo. Aqui recomeça do princípio, e o que já fizeste continua guardado."
 
 #. js-lingui-explicit-id
 msgid "lesson.finishedElsewhere"
-msgstr "Acabaste esta lição noutro separador."
+msgstr "Acabaste {kind, select, review {esta revisão} test {este teste} other {esta lição}} noutro separador."
 
 #. js-lingui-explicit-id
 msgid "lesson.leave.body"
-msgstr "As respostas desta lição perdem-se."
+msgstr "As respostas {kind, select, review {desta revisão} test {deste teste} other {desta lição}} perdem-se."
 
 #. js-lingui-explicit-id
 msgid "lesson.leave.confirm"
@@ -488,15 +736,15 @@ msgstr "Sair"
 
 #. js-lingui-explicit-id
 msgid "lesson.leave.stay"
-msgstr "Continuar a lição"
+msgstr "Continuar {kind, select, review {a revisão} test {o teste} other {a lição}}"
 
 #. js-lingui-explicit-id
 msgid "lesson.leave.title"
-msgstr "Sair da lição?"
+msgstr "Sair {kind, select, review {da revisão} test {do teste} other {da lição}}?"
 
 #. js-lingui-explicit-id
 msgid "lesson.moved"
-msgstr "Avançaste nesta lição noutro separador. Continuas a partir daí."
+msgstr "Avançaste {kind, select, review {nesta revisão} test {neste teste} other {nesta lição}} noutro separador. Continuas a partir daí."
 
 #. js-lingui-explicit-id
 msgid "lesson.repeat"
@@ -516,7 +764,7 @@ msgstr "O que se ouve"
 
 #. js-lingui-explicit-id
 msgid "mark.acute"
-msgstr "{count, plural, one {Falta o acento agudo no «{base}».} other {Faltam # acentos agudos no «{base}».}}"
+msgstr "{count, plural, one {Falta o acento agudo no «{base}»: «{letter}».} other {Faltam # acentos agudos no «{base}»: «{letter}».}}"
 
 #. js-lingui-explicit-id
 msgid "mark.apostrophe"
@@ -524,23 +772,23 @@ msgstr "Falta o apóstrofo depois de «{before}»."
 
 #. js-lingui-explicit-id
 msgid "mark.breve"
-msgstr "{count, plural, one {Falta o arco por cima do «{base}».} other {Faltam # arcos por cima do «{base}».}}"
+msgstr "{count, plural, one {Falta o arco por cima do «{base}»: «{letter}».} other {Faltam # arcos por cima do «{base}»: «{letter}».}}"
 
 #. js-lingui-explicit-id
 msgid "mark.cedilla"
-msgstr "{count, plural, one {Falta a cedilha no «{base}».} other {Faltam # cedilhas no «{base}».}}"
+msgstr "{count, plural, one {Falta a cedilha no «{base}»: «{letter}».} other {Faltam # cedilhas no «{base}»: «{letter}».}}"
 
 #. js-lingui-explicit-id
 msgid "mark.circumflex"
-msgstr "{count, plural, one {Falta o acento circunflexo no «{base}».} other {Faltam # acentos circunflexos no «{base}».}}"
+msgstr "{count, plural, one {Falta o acento circunflexo no «{base}»: «{letter}».} other {Faltam # acentos circunflexos no «{base}»: «{letter}».}}"
 
 #. js-lingui-explicit-id
 msgid "mark.commaBelow"
-msgstr "{count, plural, one {Falta a vírgula por baixo do «{base}».} other {Faltam # vírgulas por baixo do «{base}».}}"
+msgstr "{count, plural, one {Falta a vírgula por baixo do «{base}»: «{letter}».} other {Faltam # vírgulas por baixo do «{base}»: «{letter}».}}"
 
 #. js-lingui-explicit-id
 msgid "mark.grave"
-msgstr "{count, plural, one {Falta o acento grave no «{base}».} other {Faltam # acentos graves no «{base}».}}"
+msgstr "{count, plural, one {Falta o acento grave no «{base}»: «{letter}».} other {Faltam # acentos graves no «{base}»: «{letter}».}}"
 
 #. js-lingui-explicit-id
 msgid "mark.hyphen"
@@ -552,7 +800,7 @@ msgstr "{count, plural, one {Falta um sinal: «{letter}» em vez de «{base}».}
 
 #. js-lingui-explicit-id
 msgid "mark.tilde"
-msgstr "{count, plural, one {Falta o til no «{base}».} other {Faltam # tis no «{base}».}}"
+msgstr "{count, plural, one {Falta o til no «{base}»: «{letter}».} other {Faltam # tis no «{base}»: «{letter}».}}"
 
 #. js-lingui-explicit-id
 msgid "nav.about"
@@ -623,12 +871,20 @@ msgid "path.done"
 msgstr "feita"
 
 #. js-lingui-explicit-id
+msgid "path.failed"
+msgstr "Por passar"
+
+#. js-lingui-explicit-id
 msgid "path.lesson"
 msgstr "Lição {number}"
 
 #. js-lingui-explicit-id
 msgid "path.locked"
 msgstr "ainda fechada"
+
+#. js-lingui-explicit-id
+msgid "path.resumeTest"
+msgstr "Retomar o teste"
 
 #. js-lingui-explicit-id
 msgid "path.review"
@@ -641,6 +897,22 @@ msgstr "A meio"
 #. js-lingui-explicit-id
 msgid "path.test"
 msgstr "Teste"
+
+#. js-lingui-explicit-id
+msgid "path.testFailed"
+msgstr "Teste por passar: {best}"
+
+#. js-lingui-explicit-id
+msgid "path.unitLesson"
+msgstr "Lição {number} da unidade {unit}"
+
+#. js-lingui-explicit-id
+msgid "path.unitReview"
+msgstr "Revisão da unidade {unit}"
+
+#. js-lingui-explicit-id
+msgid "path.unitTest"
+msgstr "Teste da unidade {unit}"
 
 #. js-lingui-explicit-id
 msgid "pieces.bank"
@@ -716,15 +988,27 @@ msgstr "{hours, plural, =0 {} other {# h }}{minutes} min"
 
 #. js-lingui-explicit-id
 msgid "progress.empty"
-msgstr "Quando começares a estudar, vês aqui o tempo, as lições feitas e as palavras treinadas."
+msgstr "Quando começares a estudar, vês aqui o tempo, as lições feitas e as palavras aprendidas."
 
 #. js-lingui-explicit-id
 msgid "progress.goalLine"
 msgstr "A linha tracejada é o teu objetivo: {goal} min por dia."
 
 #. js-lingui-explicit-id
+msgid "progress.learned"
+msgstr "Palavras aprendidas"
+
+#. js-lingui-explicit-id
+msgid "progress.learnedNote"
+msgstr "Uma palavra conta como aprendida quando já podes passar {days} dias ou mais sem a rever."
+
+#. js-lingui-explicit-id
+msgid "progress.learning"
+msgstr "Palavras a aprender"
+
+#. js-lingui-explicit-id
 msgid "progress.lesson"
-msgstr "Progresso da lição"
+msgstr "Progresso {kind, select, review {da revisão} test {do teste} other {da lição}}"
 
 #. js-lingui-explicit-id
 msgid "progress.lessons"
@@ -735,6 +1019,10 @@ msgid "progress.totalTime"
 msgstr "Tempo total"
 
 #. js-lingui-explicit-id
+msgid "progress.units"
+msgstr "{count, plural, one {{done} de # unidade feita} other {{done} de # unidades feitas}}"
+
+#. js-lingui-explicit-id
 msgid "progress.week"
 msgstr "Últimos 7 dias"
 
@@ -743,32 +1031,92 @@ msgid "progress.weekSummary"
 msgstr "{days, plural, =0 {{total} min no total.} one {{total} min no total. Cumpriste o objetivo de {goal} min em # dia.} other {{total} min no total. Cumpriste o objetivo de {goal} min em # dias.}}"
 
 #. js-lingui-explicit-id
-msgid "progress.words"
-msgstr "Palavras treinadas"
+msgid "reminder.body"
+msgstr "O teu progresso só existe neste dispositivo e pode perder-se. Guarda uma cópia num ficheiro."
+
+#. js-lingui-explicit-id
+msgid "reminder.dismiss"
+msgstr "Agora não"
+
+#. js-lingui-explicit-id
+msgid "reminder.export"
+msgstr "Guardar uma cópia"
 
 #. js-lingui-explicit-id
 msgid "report.title"
 msgstr "[Conteúdo] {id}"
 
 #. js-lingui-explicit-id
-msgid "review.again"
-msgstr "Repetir"
+msgid "review.done"
+msgstr "Revisão de hoje feita"
 
 #. js-lingui-explicit-id
-msgid "review.later"
-msgstr "Mais tarde"
+msgid "review.empty"
+msgstr "As palavras que treinares nas lições voltam aqui no dia certo, para não as esqueceres."
 
 #. js-lingui-explicit-id
-msgid "review.later.body"
-msgstr "A revisão diária ainda está em preparação: cada palavra vai voltar no dia certo para não a esqueceres. As tuas respostas já ficam guardadas para isso."
+msgid "review.enough"
+msgstr "Há mais por rever, mas isto chega por hoje."
 
 #. js-lingui-explicit-id
-msgid "review.locked"
-msgstr "{count, plural, one {Abre quando acabares a lição da unidade.} other {Abre quando acabares as # lições da unidade.}}"
+msgid "review.forecast"
+msgstr "Próximos dias"
 
 #. js-lingui-explicit-id
-msgid "review.unit"
-msgstr "Revisão da unidade {number}"
+msgid "review.forecast.note"
+msgstr "Palavras e notas que voltam em cada dia. Muda à medida que estudas."
+
+#. js-lingui-explicit-id
+msgid "review.left"
+msgstr "{count, plural, one {Falta # exercício} other {Faltam # exercícios}}, cerca de {minutes} min."
+
+#. js-lingui-explicit-id
+msgid "review.length"
+msgstr "{count, plural, one {# exercício} other {# exercícios}}, cerca de {minutes} min."
+
+#. js-lingui-explicit-id
+msgid "review.more"
+msgstr "Rever mais"
+
+#. js-lingui-explicit-id
+msgid "review.moreDue"
+msgstr "Se tiveres tempo, há mais para rever. Se não, fica para outro dia."
+
+#. js-lingui-explicit-id
+msgid "review.moreEarly"
+msgstr "Se quiseres, adianta já as que estás mais perto de esquecer."
+
+#. js-lingui-explicit-id
+msgid "review.next"
+msgstr "As próximas palavras voltam {when}."
+
+#. js-lingui-explicit-id
+msgid "review.notes"
+msgstr "{count, plural, one {# nota} other {# notas}}"
+
+#. js-lingui-explicit-id
+msgid "review.nothing"
+msgstr "Hoje não há nada para rever"
+
+#. js-lingui-explicit-id
+msgid "review.started"
+msgstr "Ficaste a meio da revisão"
+
+#. js-lingui-explicit-id
+msgid "review.today"
+msgstr "{items} para rever hoje"
+
+#. js-lingui-explicit-id
+msgid "review.waiting"
+msgstr "{count, plural, one {Há uma nota de gramática à espera de outros exercícios. Entretanto, podes relê-la:} other {Há # notas de gramática à espera de outros exercícios. Entretanto, podes relê-las:}}"
+
+#. js-lingui-explicit-id
+msgid "review.waitingSound"
+msgstr "{count, plural, one {Uma nota de gramática fica à espera: por agora só se treina a ouvir, e este dispositivo não tem uma voz em {language}. Entretanto, podes relê-la:} other {# notas de gramática ficam à espera: por agora só se treinam a ouvir, e este dispositivo não tem uma voz em {language}. Entretanto, podes relê-las:}}"
+
+#. js-lingui-explicit-id
+msgid "review.words"
+msgstr "{count, plural, one {# palavra} other {# palavras}}"
 
 #. js-lingui-explicit-id
 msgid "save.failed"
@@ -801,14 +1149,6 @@ msgstr "Percebi"
 #. js-lingui-explicit-id
 msgid "settings.about"
 msgstr "Sobre o Ponte"
-
-#. js-lingui-explicit-id
-msgid "settings.backup"
-msgstr "Exportar e importar progresso"
-
-#. js-lingui-explicit-id
-msgid "settings.backup.body"
-msgstr "Vais poder guardar o teu progresso num ficheiro."
 
 #. js-lingui-explicit-id
 msgid "settings.goal"
@@ -896,7 +1236,7 @@ msgstr "Saltar este exercício"
 
 #. js-lingui-explicit-id
 msgid "sound.skipAll"
-msgstr "Saltar todos os que precisam de som nesta lição"
+msgstr "Saltar todos os que precisam de som"
 
 #. js-lingui-explicit-id
 msgid "speaking.again"
@@ -1123,8 +1463,16 @@ msgid "update.now"
 msgstr "Atualizar"
 
 #. js-lingui-explicit-id
+msgid "word.dueToday"
+msgstr "Já está na altura de a rever."
+
+#. js-lingui-explicit-id
 msgid "word.examples"
 msgstr "{count, plural, one {Exemplo} other {Exemplos}}"
+
+#. js-lingui-explicit-id
+msgid "word.learned"
+msgstr "Aprendida"
 
 #. js-lingui-explicit-id
 msgid "word.learning"
@@ -1133,6 +1481,14 @@ msgstr "A aprender"
 #. js-lingui-explicit-id
 msgid "word.new"
 msgstr "Nova"
+
+#. js-lingui-explicit-id
+msgid "word.notScheduled"
+msgstr "Entra na revisão depois de a treinares pela primeira vez."
+
+#. js-lingui-explicit-id
+msgid "word.returns"
+msgstr "Volta à revisão {when}."
 
 #. js-lingui-explicit-id
 msgid "words.all"

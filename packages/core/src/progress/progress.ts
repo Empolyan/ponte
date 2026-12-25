@@ -63,13 +63,15 @@ export const progressSchema = z.strictObject({
   sessions: z.record(z.string().regex(/^(?:v1-)?\d+$/), sessionTotalsSchema),
   /** Última vez, em segundos, que cada exercício apareceu. Só os últimos `PRACTICED_DAYS` dias. */
   practiced: z.record(idSchema, z.int().nonnegative()),
+  /** Último dia local em que se acabou uma revisão diária. Continua feita, mesmo que se comece outra. */
+  reviewedOn: z.iso.date().nullable(),
 });
 export type Progress = z.infer<typeof progressSchema>;
 
 /** Id da sessão e do registo da revisão diária. Os do conteúdo começam sempre pelo da unidade. */
 export const DAILY_REVIEW_ID = 'daily-review';
 /** Durante quantos dias se sabe que um exercício apareceu há pouco. */
-export const PRACTICED_DAYS = 7;
+export const PRACTICED_DAYS = 28;
 
 const CODES = { wrong: 1, almost: 2, correct: 3 } as const;
 const RESULTS = { 1: 'wrong', 2: 'almost', 3: 'correct' } as const;
@@ -83,6 +85,7 @@ export const emptyProgress = (courseId: string): Progress => ({
   answers: {},
   sessions: {},
   practiced: {},
+  reviewedOn: null,
 });
 
 export type ReadProgress =
@@ -127,6 +130,7 @@ function migrateV1(old: z.infer<typeof progressV1Schema>): Progress {
       ? { [`v1-${first === Infinity ? 0 : first}`]: { seconds, ...exercises } }
       : {},
     practiced: {},
+    reviewedOn: null,
   };
 }
 
@@ -225,6 +229,10 @@ export function recordSession(
         ? { ...progress.sessions, [key]: own }
         : progress.sessions,
     practiced: recentlyPracticed(practiced),
+    reviewedOn:
+      plan.id === DAILY_REVIEW_ID && isFinished(session)
+        ? dayOf(session.startedAt, timeZone)
+        : progress.reviewedOn,
   };
 }
 

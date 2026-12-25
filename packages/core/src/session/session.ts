@@ -206,6 +206,8 @@ export interface SessionSummary {
   toReview: {
     exercise: SupportedExercise;
     result: Exclude<AnswerResult, 'correct'>;
+    /** Resultado de cada campo à primeira, para `recapExercise`. */
+    fields: AnswerResult[];
     /** Acertou depois, numa repetição. */
     isRecovered: boolean;
   }[];
@@ -216,7 +218,7 @@ export interface SessionSummary {
 export function summarizeSession(session: Session, plan: SessionPlan): SessionSummary {
   const count = { seen: 0, skipped: 0, correct: 0, almost: 0, wrong: 0 };
   const toReview: SessionSummary['toReview'] = [];
-  for (const { step, outcome } of firstAttempts(session)) {
+  for (const { step, outcome, fields } of firstAttempts(session)) {
     count[outcome]++;
     if (outcome !== 'almost' && outcome !== 'wrong') continue;
     const found = plan.steps.find(({ id }) => id === step);
@@ -225,7 +227,7 @@ export function summarizeSession(session: Session, plan: SessionPlan): SessionSu
     const isRecovered =
       outcome === 'wrong' &&
       session.log.some((entry) => entry.step === step && isRight(entry.outcome));
-    toReview.push({ exercise, result: outcome, isRecovered });
+    toReview.push({ exercise, result: outcome, fields, isRecovered });
   }
   const { correct, almost, wrong, skipped } = count;
   const total = correct + almost + wrong;

@@ -188,6 +188,7 @@ describe('versão 1', () => {
         version: 2,
         sessions: { 'v1-1767643250': { seconds: v1.seconds, total: 12, right: 11 } },
         practiced: {},
+        reviewedOn: null,
       },
     });
     if (read.status !== 'ok') return;
@@ -238,10 +239,12 @@ describe('origem dos totais e exercícios recentes', () => {
     });
   });
 
-  it('esquece os exercícios de há mais de uma semana', () => {
+  it('esquece os exercícios de há mais de quatro semanas', () => {
     let progress = record(empty, 'l.3', [option('un')]);
     expect(progress.practiced).toEqual({ 'e.4': T0 / 1000 + 60 });
-    progress = record(progress, 'l.4', [option('un')], T0 + 8 * DAY);
+    progress = record(progress, 'l.4', [option('un')], T0 + 27 * DAY);
+    expect(Object.keys(progress.practiced)).toEqual(['e.4', 'e.5']);
+    progress = record(progress, 'l.4', [option('un')], T0 + 29 * DAY);
     expect(Object.keys(progress.practiced)).toEqual(['e.5']);
   });
 });

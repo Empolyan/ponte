@@ -57,7 +57,7 @@
 - Ouvir e falar podem saltar-se: não conta como erro nem como treino. Falar sem ser percebido também não conta como erro, porque o reconhecimento de voz falha muito.
 - Só a primeira resposta de cada sessão entra no registo que o FSRS vai usar.
 - A lição seguinte abre quando se chega ao fim da anterior. Chumbar no teste não tranca a unidade seguinte.
-- Até 7 dias de pausa não apagam a sequência de dias.
+- O Início mostra os dias de estudo no total, e não uma sequência: uma pausa, por maior que seja, não tira nada. (Alterado na Fase 4: antes, 8 dias parado faziam voltar a 1.)
 
 ## ADR-014 — Separadores e microfone
 
@@ -79,8 +79,25 @@
 - «Aprendida» quer dizer que a palavra aguenta 21 dias ou mais sem rever. Um erro volta a «a aprender».
 - A sessão só usa exercícios já vistos. Ficam de fora os testes, para não os gastar, e os de falar, que não medem a memória. Se não houver nenhum para uma palavra, gera-se um: escrevê-la a partir da tradução, com a primeira letra e o número de letras.
 - Uma vez sim, outra não, a revisão pede a palavra escrita de memória, em vez de a reconhecer. Se o curso só tiver exercícios de reconhecer para essa palavra, usa-se o gerado.
+- Uma frase já revista só volta ao fim de 7 dias, se der para treinar a palavra de outra maneira. Se não der, pede-se só a palavra. Cada sessão tem no máximo dois exercícios de pares. Numa simulação de dois meses com as unidades 1 a 4 e 85 % de respostas certas, as frases repetidas em menos de uma semana desceram de 32 % para 12 %.
+- O dia em que se acabou uma revisão fica guardado (`reviewedOn`): começar outra a seguir não a desfaz.
 - O progresso passou à versão 2, que diz o que cada sessão somou. É o que permite juntar dois dispositivos sem contar a dobrar. A versão 1 converte-se ao ler.
 
 ## ADR-018 — Nenhuma resposta certa dada como errada
 
 2026-12-24. Não há revisor humano, e recusar uma resposta certa é o erro que mais desanima. **Decisão:** o validador corre o próprio motor da app sobre todas as respostas aceites e alternativas erradas, e confronta cada exercício com as traduções que o curso dá noutros sítios (vocabulário, exemplos, diálogos, exercícios). As respostas aceites podem juntar variantes numa linha, com `( | )`, para as listas serem completas e fáceis de rever.
+
+## ADR-019 — Ecrãs da revisão e cópias do progresso
+
+2026-12-24. **Decisão:**
+
+- A pessoa vê só o que a próxima sessão treina, nunca o total em atraso. Acabada uma sessão, o dia fica feito, mesmo que sobre alguma coisa. A duração estima-se em 40 segundos por exercício.
+- Uma unidade só conta como feita com o teste passado, mas não passar nunca tranca a seguinte.
+- O ficheiro exportado leva o progresso e as definições, e nada sobre a pessoa ou o dispositivo. Importar junta ao que já existe. As definições só se aplicam se a pessoa quiser; o acordo para falar nunca se importa, porque se dá em cada dispositivo.
+- No APK, a cópia sai pelo menu de partilha do Android (`@capacitor/filesystem` e `@capacitor/share`). O `FileProvider` só dá acesso à pasta `exports/` da cache.
+- O lembrete de exportar aparece a partir de 3 dias de estudo, no máximo num dia por mês, e não aparece no dia em que se importou uma cópia.
+- No browser, o percurso completo testa-se numa só unidade; as outras têm um teste rápido que mostra cada passo. O tempo não cresce com o conteúdo.
+
+## ADR-020 — Numa lição, a nota de gramática mostra o essencial
+
+2026-12-25. No teste como aluno, uma nota chegava a ocupar quatro ecrãs de telemóvel antes do primeiro exercício. **Decisão:** na lição ficam à vista o título, o resumo, as tabelas, os exemplos e os erros típicos. A explicação e a comparação com o português abrem em «Ver a explicação completa». Na área Gramática está tudo aberto. O resumo e as tabelas têm de chegar para os exercícios que vêm a seguir, e quem revê uma unidade confirma-o. Num telemóvel, a letra de uma tabela larga encolhe um pouco para caber; se tivesse de encolher demais, a pessoa do verbo passa para cima das formas.

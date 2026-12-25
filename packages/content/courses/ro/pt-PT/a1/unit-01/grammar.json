@@ -15,8 +15,8 @@
         "headers": ["Letra", "Som parecido em português", "Exemplo"],
         "rows": [
           ["[[ă]]", "o «a» final de «casa»", "[[bună]]"],
-          ["[[â]]", "o «e» de «de», mas sem nunca o engolir", "[[România]]"],
-          ["[[î]]", "o mesmo som de [[â]]", "[[îmi pare bine]]"],
+          ["[[â]]", "no meio da palavra: o «e» de «de», mas sem nunca o engolir", "[[România]]"],
+          ["[[î]]", "no início ou no fim: o mesmo som de [[â]]", "[[îmi pare bine]]"],
           ["[[ș]]", "o «ch» de «chá»", "[[Ștefan]]"],
           ["[[ț]]", "o «ts» de «tsunami»", "[[mulțumesc]]"]
         ]
