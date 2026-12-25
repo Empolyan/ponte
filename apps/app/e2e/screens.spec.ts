@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { expectNothingCut, expectNoViolations, waitForOffline } from './checks.ts';
+import { entriesOf, seed, threeWeeks } from './study.ts';
 import { fakeVoice, sequence, walkLesson } from './unit.ts';
 
 const screens = [
@@ -133,6 +134,25 @@ test('«Continuar» fica à vista num ecrã baixo e não salta', async ({ page }
   await page.waitForTimeout(2500);
   const after = await next.boundingBox();
   expect(Math.abs((after?.y ?? 0) - (before?.y ?? 0))).toBeLessThan(1);
+});
+
+test('no Início, a ação principal cabe no ecrã por baixo de um título de duas linhas', async ({
+  page,
+}, { project }) => {
+  test.skip(project.name === 'desktop', 'O tamanho do ecrã já vem do próprio teste.');
+  // A seguir vem a unidade 4, «Câți ani ai?».
+  await seed(page, entriesOf(threeWeeks()));
+  await page.goto('./');
+  const next = page.getByRole('link', { name: 'Continuar' });
+  for (const [width, height] of [
+    [360, 640],
+    [390, 844],
+    [1280, 800],
+    [1366, 657],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await expect(next, `${width} × ${height}`).toBeInViewport({ ratio: 1 });
+  }
 });
 
 test('mudar uma definição num separador muda logo o outro', async ({ page, context }) => {

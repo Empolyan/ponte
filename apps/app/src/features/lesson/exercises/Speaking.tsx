@@ -107,9 +107,7 @@ export function Speaking({ exercise }: { exercise: ExerciseOf<'speaking'> }) {
     >
       <div className="@container mt-2">
         <TargetText as="p" size="form" text={phrase.target} />
-        <p lang={source} className="mt-1">
-          {phrase.source}
-        </p>
+        <p lang={source}>{phrase.source}</p>
         {!field && <ListenButtons text={phrase.target} whenMissing="hide" />}
       </div>
       {field && <WrittenAnswer field={field} label={i18n._('speaking.heard')} />}

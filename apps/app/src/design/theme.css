@@ -76,8 +76,9 @@
   --text-target-phrase: 2.375rem;
   --text-target-option: 2.75rem;
   --text-target-form: 3.5rem;
-  --text-target-word: 11.5rem;
-  --text-target-title: 13rem;
+  /* Estas duas também dependem da altura: a ação principal vem por baixo e tem de caber no ecrã. */
+  --text-target-word: min(11.5rem, 20svh);
+  --text-target-title: min(13rem, 20svh);
   --text-target-hero: 19rem;
   --leading-target: 1.12;
 
