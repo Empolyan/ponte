@@ -113,9 +113,7 @@ export function WritingExample({ demo }: { demo: Demo }) {
         {i18n._('action.check')}
       </Button>
       <Feedback result={grade?.result ?? null} {...(grade && { answer: grade.answer })}>
-        {grade?.words.map((issue, index) => (
-          <MissingMarks key={index} issue={issue} side="target" />
-        ))}
+        {grade && <MissingMarks fields={[{ side: 'target', words: grade.words }]} />}
       </Feedback>
     </div>
   );
@@ -136,9 +134,7 @@ export function FeedbackExamples({ demo }: { demo: Demo }) {
     <>
       <Feedback result="correct" explanation={explanation} actions={next} />
       <Feedback result="almost" answer={answer} actions={next}>
-        {words.slice(0, 1).map((issue, index) => (
-          <MissingMarks key={index} issue={issue} side="target" />
-        ))}
+        <MissingMarks fields={[{ side: 'target', words: words.slice(0, 1) }]} />
         <Button variant="sound">{i18n._('action.listen')}</Button>
         <Button variant="sound" isSlow>
           {i18n._('action.listenSlow')}
