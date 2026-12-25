@@ -1401,7 +1401,8 @@
       ["pe", "bulevard", "la", "stânga", "este", "poșta"],
       ["la", "stânga", "pe", "bulevard", "este", "poșta"],
       ["pe", "bulevard", "este", "poșta", "la", "stânga"],
-      ["la", "stânga", "este", "poșta", "pe", "bulevard"]
+      ["la", "stânga", "este", "poșta", "pe", "bulevard"],
+      ["pe", "bulevard", "poșta", "este", "la", "stânga"]
     ],
     "sentence": "Poșta este pe bulevard, la stânga.",
     "explanation": "Para dizer que um lugar fica numa rua ou numa avenida, usa-se [[pe]]. Depois de [[pe]], o nome sozinho não leva artigo: [[pe bulevard]]. É dos correios que se fala, por isso levam artigo: [[poșta]]."

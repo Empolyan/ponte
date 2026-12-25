@@ -899,34 +899,34 @@
     "id": "a1-u06.ex.033",
     "type": "inflection",
     "trains": {
-      "vocab": ["a1-u06.v.a-vorbi"],
+      "vocab": ["a1-u06.v.a-citi"],
       "grammar": ["a1-u06.g.verbos-esc"]
     },
-    "lemma": "a vorbi",
+    "lemma": "a citi",
     "instruction": "Escreve a forma certa do presente.",
     "cells": [
       {
         "label": "tu",
-        "answers": ["vorbești"]
+        "answers": ["citești"]
       },
       {
         "label": "el",
-        "answers": ["vorbește"]
+        "answers": ["citește"]
       },
       {
         "label": "noi",
-        "answers": ["vorbim"]
+        "answers": ["citim"]
       },
       {
         "label": "voi",
-        "answers": ["vorbiți"]
+        "answers": ["citiți"]
       },
       {
         "label": "ei",
-        "answers": ["vorbesc"]
+        "answers": ["citesc"]
       }
     ],
-    "explanation": "[[Tu]] leva [[-ești]] e [[el]] leva [[-ește]]. [[Noi]] e [[voi]] não levam [[-esc]]: acabam em [[-im]] e [[-iți]]. [[Ei]] volta à forma que já sabias para [[eu]]."
+    "explanation": "[[Tu]] leva [[-ești]] e [[el]] leva [[-ește]]. [[Noi]] e [[voi]] não levam [[-esc]]: acabam em [[-im]] e [[-iți]]. [[Ei]] tem a mesma forma de [[eu]]: [[citesc]]."
   },
   {
     "id": "a1-u06.ex.034",
@@ -1521,38 +1521,38 @@
     "id": "a1-u06.ex.054",
     "type": "inflection",
     "trains": {
-      "vocab": ["a1-u06.v.a-citi"],
+      "vocab": ["a1-u06.v.a-locui"],
       "grammar": ["a1-u06.g.verbos-esc"]
     },
-    "lemma": "a citi",
+    "lemma": "a locui",
     "instruction": "Escreve a forma certa do presente.",
     "cells": [
       {
         "label": "eu",
-        "answers": ["citesc"]
+        "answers": ["locuiesc"]
       },
       {
         "label": "tu",
-        "answers": ["citești"]
+        "answers": ["locuiești"]
       },
       {
         "label": "ea",
-        "answers": ["citește"]
+        "answers": ["locuiește"]
       },
       {
         "label": "noi",
-        "answers": ["citim"]
+        "answers": ["locuim"]
       },
       {
         "label": "voi",
-        "answers": ["citiți"]
+        "answers": ["locuiți"]
       },
       {
         "label": "ele",
-        "answers": ["citesc"]
+        "answers": ["locuiesc"]
       }
     ],
-    "explanation": "A primeira e a última forma são iguais. [[Tu]] e [[ea]] levam [[ș]]: [[-ești]], [[-ește]]. [[Noi]] e [[voi]] acabam em [[-im]] e [[-iți]]."
+    "explanation": "A primeira e a última forma são iguais. [[Tu]] e [[ea]] levam [[ș]]: [[-ești]], [[-ește]]. Com [[noi]] e [[voi]] fica um só [[i]]: [[locuim]], [[locuiți]]."
   },
   {
     "id": "a1-u06.ex.055",
