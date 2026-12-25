@@ -50,6 +50,7 @@ export function Translation({ exercise }: { exercise: ExerciseOf<'translation'> 
             isTarget={isTarget}
             {...(!isTarget && { lang: source })}
             maxLength={MAX_LENGTH}
+            enterKeyHint="done"
             label={i18n._('exercise.yourAnswer')}
             value={text}
             onChange={setText}
@@ -91,6 +92,7 @@ export function Recall({ exercise }: { exercise: ExerciseOf<'fillBlanks'> }) {
           <TextField
             isTarget
             maxLength={MAX_LENGTH}
+            enterKeyHint="done"
             label={i18n._('exercise.yourAnswer')}
             {...(hint && { description: <LetterHintText words={hint} /> })}
             value={text}
@@ -136,6 +138,7 @@ export function Dictation({ exercise }: { exercise: ExerciseOf<'dictation'> }) {
               kind="multiline"
               isTarget
               maxLength={MAX_LENGTH}
+              enterKeyHint="done"
               label={i18n._('exercise.yourAnswer')}
               value={text}
               onChange={setText}

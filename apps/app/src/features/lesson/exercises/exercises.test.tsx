@@ -72,6 +72,7 @@ describe('tradução', () => {
     await renderLesson(testUnit('toTarget'));
     expect(heading('Escreve em romeno.')).toBeInTheDocument();
     expect(screen.getByRole('toolbar', { name: 'Letras especiais' })).toBeInTheDocument();
+    expect(screen.getByRole('textbox')).toHaveAttribute('enterkeyhint', 'done');
     await type('A tua resposta', 'am un frate și o soră{Enter}');
     expect(verdict('Certo.')).toBeVisible();
   });
@@ -112,7 +113,6 @@ describe('tradução', () => {
   });
 });
 
-describe('banco de palavras', () => {
 describe('onde está o erro', () => {
   /** A zona que o leitor de ecrã anuncia. */
   const result = () => {
@@ -189,6 +189,7 @@ describe('onde está o erro', () => {
   });
 });
 
+describe('banco de palavras', () => {
   const bank = () => within(screen.getByRole('group', { name: 'Palavras disponíveis' }));
   const sentence = () => within(screen.getByRole('group', { name: 'A tua frase' }));
   const pick = async (...pieces: string[]) => {
@@ -247,10 +248,51 @@ describe('lacunas e conjugação', () => {
     expect(screen.getByText(/^Falta o arco/)).toHaveTextContent('por cima do «a»: «ă».');
   });
 
+  it('«Não sei» com várias lacunas corrige as que a pessoa escreveu', async () => {
+    await renderLesson(testUnit('fillPhrases'));
+    expect(screen.getByRole('button', { name: 'Não sei' })).toBeVisible();
+    await type(/^1\.ª/, 'se dau jos');
+    await type(/^3\.ª/, 'coboară');
+    expect(screen.getByRole('button', { name: 'Verificar' })).toBeDisabled();
+    await press('Não sei o resto');
+    expect(verdict('Ainda não.')).toBeVisible();
+    const rows = within(
+      screen.getByRole('list', { name: 'Resultado de cada resposta' }),
+    ).getAllByRole('listitem');
+    expect(rows).toHaveLength(3);
+    expect(within(rows[0] as HTMLElement).getByRole('img', { name: 'Certo.' })).toBeVisible();
+    expect(rows[1]).toHaveTextContent('Sem resposta.');
+    expect(rows[2]).toHaveTextContent('A tua resposta: coboară');
+  });
+
+  it('a tecla de Enter do telemóvel diz o que faz', async () => {
+    await renderLesson(testUnit('fillPhrases'));
+    const fields = screen.getAllByRole('textbox');
+    for (const field of fields) expect(field).toHaveAttribute('enterkeyhint', 'next');
+    await type(/^1\.ª/, 'a');
+    await type(/^2\.ª/, 'b');
+    // Só falta esta: a seguir, Enter verifica.
+    expect(fields[2]).toHaveAttribute('enterkeyhint', 'done');
+    expect(fields[0]).toHaveAttribute('enterkeyhint', 'next');
+    await type(/^3\.ª/, 'c');
+    for (const field of fields) expect(field).toHaveAttribute('enterkeyhint', 'done');
+  });
+
+  it('uma lacuna nunca muda de linha', async () => {
+    await renderLesson(testUnit('fillPhrases'));
+    const field = screen.getByRole('textbox', { name: /^1\.ª/ });
+    await userEvent.click(field);
+    await userEvent.paste('se dau\njos');
+    expect(field).toHaveValue('se dau jos');
+  });
+
   it('conjugação: certo e errado em cada forma', async () => {
     await renderLesson(testUnit('inflection'));
     expect(heading('Escreve a forma certa do presente.')).toBeInTheDocument();
     await type('eu', 'sunt');
+    const [first, last] = screen.getAllByRole('textbox');
+    expect(first).toHaveAttribute('enterkeyhint', 'next');
+    expect(last).toHaveAttribute('enterkeyhint', 'done');
     await type('tu', 'este{Enter}');
     expect(verdict('Ainda não.')).toBeVisible();
     const rows = screen.getByRole('list', { name: 'Resultado de cada resposta' });

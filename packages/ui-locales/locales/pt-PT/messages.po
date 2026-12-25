@@ -75,6 +75,10 @@ msgid "action.dontKnow"
 msgstr "Não sei"
 
 #. js-lingui-explicit-id
+msgid "action.dontKnowRest"
+msgstr "Não sei o resto"
+
+#. js-lingui-explicit-id
 msgid "action.listen"
 msgstr "Ouvir"
 
@@ -479,16 +483,16 @@ msgid "feedback.correct"
 msgstr "Certo."
 
 #. js-lingui-explicit-id
-msgid "feedback.fields"
-msgstr "Resultado de cada resposta"
-
-#. js-lingui-explicit-id
 msgid "feedback.different"
 msgstr "Repara em: {words}."
 
 #. js-lingui-explicit-id
 msgid "feedback.extra"
 msgstr "A mais: {words}."
+
+#. js-lingui-explicit-id
+msgid "feedback.fields"
+msgstr "Resultado de cada resposta"
 
 #. js-lingui-explicit-id
 msgid "feedback.given"
@@ -499,12 +503,12 @@ msgid "feedback.noAnswer"
 msgstr "Sem resposta."
 
 #. js-lingui-explicit-id
-msgid "feedback.rightAnswer"
-msgstr "Resposta certa:"
-
-#. js-lingui-explicit-id
 msgid "feedback.order"
 msgstr "Atenção à ordem das palavras."
+
+#. js-lingui-explicit-id
+msgid "feedback.rightAnswer"
+msgstr "Resposta certa:"
 
 #. js-lingui-explicit-id
 msgid "feedback.wrong"
