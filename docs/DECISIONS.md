@@ -101,3 +101,14 @@
 ## ADR-020 — Numa lição, a nota de gramática mostra o essencial
 
 2026-12-25. No teste como aluno, uma nota chegava a ocupar quatro ecrãs de telemóvel antes do primeiro exercício. **Decisão:** na lição ficam à vista o título, o resumo, as tabelas, os exemplos e os erros típicos. A explicação e a comparação com o português abrem em «Ver a explicação completa». Na área Gramática está tudo aberto. O resumo e as tabelas têm de chegar para os exercícios que vêm a seguir, e quem revê uma unidade confirma-o. Num telemóvel, a letra de uma tabela larga encolhe um pouco para caber; se tivesse de encolher demais, a pessoa do verbo passa para cima das formas.
+
+## ADR-021 — Exame de nível
+
+2026-12-25. **Decisão:**
+
+- O exame vive em `<nível>/exam.json`, com exercícios próprios. Tem quatro partes que contam para a nota (ouvir, ler, vocabulário e gramática, escrever) e uma de falar, opcional, que não conta.
+- Segue as regras do teste de unidade (ADR-013): não repete os erros, retoma-se a meio, pode repetir-se, e o que se salta não conta como erro. Uma parte toda saltada aparece como não feita.
+- Guardam-se a melhor nota e a última. O progresso continua na versão 2, com um campo opcional. O campo entrou antes de a versão 2 ser publicada: nenhuma app publicada o desconhece.
+- No fim, mostra o resultado de cada parte e as unidades com mais palavras e notas falhadas.
+- Abre quando se chega ao fim do nível e fica fora da sequência do curso: não tranca o nível seguinte. Os exercícios não entram na revisão diária, mas as respostas contam para a memória das palavras.
+- No A1, a parte de ler usa `multipleChoice` com o texto no enunciado. O tipo `reading` só chega no B1.
