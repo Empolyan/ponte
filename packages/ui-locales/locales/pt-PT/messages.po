@@ -760,7 +760,7 @@ msgstr "O que se ouve"
 
 #. js-lingui-explicit-id
 msgid "mark.acute"
-msgstr "{count, plural, one {Falta o acento agudo no «{base}».} other {Faltam # acentos agudos no «{base}».}}"
+msgstr "{count, plural, one {Falta o acento agudo no «{base}»: «{letter}».} other {Faltam # acentos agudos no «{base}»: «{letter}».}}"
 
 #. js-lingui-explicit-id
 msgid "mark.apostrophe"
@@ -768,23 +768,23 @@ msgstr "Falta o apóstrofo depois de «{before}»."
 
 #. js-lingui-explicit-id
 msgid "mark.breve"
-msgstr "{count, plural, one {Falta o arco por cima do «{base}».} other {Faltam # arcos por cima do «{base}».}}"
+msgstr "{count, plural, one {Falta o arco por cima do «{base}»: «{letter}».} other {Faltam # arcos por cima do «{base}»: «{letter}».}}"
 
 #. js-lingui-explicit-id
 msgid "mark.cedilla"
-msgstr "{count, plural, one {Falta a cedilha no «{base}».} other {Faltam # cedilhas no «{base}».}}"
+msgstr "{count, plural, one {Falta a cedilha no «{base}»: «{letter}».} other {Faltam # cedilhas no «{base}»: «{letter}».}}"
 
 #. js-lingui-explicit-id
 msgid "mark.circumflex"
-msgstr "{count, plural, one {Falta o acento circunflexo no «{base}».} other {Faltam # acentos circunflexos no «{base}».}}"
+msgstr "{count, plural, one {Falta o acento circunflexo no «{base}»: «{letter}».} other {Faltam # acentos circunflexos no «{base}»: «{letter}».}}"
 
 #. js-lingui-explicit-id
 msgid "mark.commaBelow"
-msgstr "{count, plural, one {Falta a vírgula por baixo do «{base}».} other {Faltam # vírgulas por baixo do «{base}».}}"
+msgstr "{count, plural, one {Falta a vírgula por baixo do «{base}»: «{letter}».} other {Faltam # vírgulas por baixo do «{base}»: «{letter}».}}"
 
 #. js-lingui-explicit-id
 msgid "mark.grave"
-msgstr "{count, plural, one {Falta o acento grave no «{base}».} other {Faltam # acentos graves no «{base}».}}"
+msgstr "{count, plural, one {Falta o acento grave no «{base}»: «{letter}».} other {Faltam # acentos graves no «{base}»: «{letter}».}}"
 
 #. js-lingui-explicit-id
 msgid "mark.hyphen"
@@ -796,7 +796,7 @@ msgstr "{count, plural, one {Falta um sinal: «{letter}» em vez de «{base}».}
 
 #. js-lingui-explicit-id
 msgid "mark.tilde"
-msgstr "{count, plural, one {Falta o til no «{base}».} other {Faltam # tis no «{base}».}}"
+msgstr "{count, plural, one {Falta o til no «{base}»: «{letter}».} other {Faltam # tis no «{base}»: «{letter}».}}"
 
 #. js-lingui-explicit-id
 msgid "nav.about"

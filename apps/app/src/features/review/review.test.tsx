@@ -455,7 +455,7 @@ describe('palavra sem exercício no curso', () => {
     await userEvent.type(screen.getByRole('textbox'), 'cu placere');
     await press('Verificar');
     expect(screen.getByText('Quase certo.')).toBeVisible();
-    expect(screen.getByText('Falta o arco por cima do «a».')).toBeVisible();
+    expect(screen.getByText(/^Falta o arco/)).toHaveTextContent('por cima do «a»: «ă».');
     await press('Continuar');
     expect(heading('Revisão terminada')).toBeInTheDocument();
     expect(screen.getByText('cu plăcere').closest('[lang]')).toHaveAttribute('lang', 'ro');

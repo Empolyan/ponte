@@ -80,7 +80,7 @@ describe('tradução', () => {
     await renderLesson(testUnit('toTarget'));
     await type('A tua resposta', 'Am un frate si o soră{Enter}');
     expect(verdict('Quase certo.')).toBeVisible();
-    expect(screen.getByText('Falta a vírgula por baixo do «s».')).toBeVisible();
+    expect(screen.getByText(/^Falta a vírgula/)).toHaveTextContent('por baixo do «s»: «ș».');
     expect(screen.getByText('si', { selector: '.underline' })).toBeVisible();
     expect(report().texto).not.toContain('frate si o');
   });
@@ -100,7 +100,7 @@ describe('tradução', () => {
     expect(screen.getByRole('textbox')).toHaveAttribute('lang', 'pt-PT');
     await type('A tua resposta', 'tenho uma irma{Enter}');
     expect(verdict('Quase certo.')).toBeVisible();
-    expect(screen.getByText('Falta o til no «a».')).toBeVisible();
+    expect(screen.getByText(/^Falta o til/)).toHaveTextContent('no «a»: «ã».');
     expect(screen.getByText('Tenho uma irmã.')).toHaveAttribute('lang', 'pt-PT');
   });
 
@@ -161,7 +161,7 @@ describe('lacunas e conjugação', () => {
     expect(within(first as HTMLElement).getByRole('img', { name: 'Quase certo.' })).toBeVisible();
     expect(first).toHaveTextContent('A tua resposta: Buna');
     expect(within(last as HTMLElement).getByRole('img', { name: 'Certo.' })).toBeVisible();
-    expect(screen.getByText('Falta o arco por cima do «a».')).toBeVisible();
+    expect(screen.getByText(/^Falta o arco/)).toHaveTextContent('por cima do «a»: «ă».');
   });
 
   it('conjugação: certo e errado em cada forma', async () => {
