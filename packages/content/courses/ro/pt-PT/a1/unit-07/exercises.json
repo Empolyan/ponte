@@ -1,0 +1,2153 @@
+[
+  {
+    "id": "a1-u07.ex.001",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u07.v.oras", "a1-u05.v.mare", "a1-u05.v.vechi"],
+      "grammar": []
+    },
+    "prompt": "Cluj este un oraș mare și vechi.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cluj é um país grande e antigo.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Cluj é uma cidade grande e antiga.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Cluj é uma cidade grande e nova.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Oraș]] é «cidade»; «país» seria [[țară]]. É neutro, por isso leva [[un]] e as formas do masculino."
+  },
+  {
+    "id": "a1-u07.ex.002",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u07.v.oras",
+        "a1-u07.v.centru",
+        "a1-u07.v.magazin",
+        "a1-u07.v.spital",
+        "a1-u07.v.muzeu",
+        "a1-u07.v.parc"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "oraș",
+        "source": "cidade"
+      },
+      {
+        "target": "centru",
+        "source": "centro"
+      },
+      {
+        "target": "magazin",
+        "source": "loja"
+      },
+      {
+        "target": "spital",
+        "source": "hospital"
+      },
+      {
+        "target": "muzeu",
+        "source": "museu"
+      },
+      {
+        "target": "parc",
+        "source": "parque"
+      }
+    ],
+    "explanation": "Quase todas se adivinham. As que enganam são [[oraș]], «cidade», e [[magazin]], «loja»."
+  },
+  {
+    "id": "a1-u07.ex.003",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u07.v.oras"],
+      "grammar": ["a1-u07.g.artigo-ul"]
+    },
+    "template": "{1} este foarte vechi.",
+    "translation": "A cidade é muito antiga.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Oraș",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Orașul",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Un orașul",
+        "correct": false
+      }
+    ],
+    "explanation": "«A cidade» pede o artigo no fim. [[Oraș]] não tem artigo nenhum e [[un orașul]] tem dois: «uma» e «a»."
+  },
+  {
+    "id": "a1-u07.ex.004",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u07.v.parc", "a1-u07.v.spital", "a1-u07.v.muzeu", "a1-u07.v.centru"],
+      "grammar": ["a1-u07.g.artigo-ul"]
+    },
+    "lemma": "parc, spital, muzeu, centru",
+    "instruction": "Escreve cada palavra com o artigo definido.",
+    "cells": [
+      {
+        "label": "o parque",
+        "labelSide": "source",
+        "answers": ["parcul"]
+      },
+      {
+        "label": "o hospital",
+        "labelSide": "source",
+        "answers": ["spitalul"]
+      },
+      {
+        "label": "o museu",
+        "labelSide": "source",
+        "answers": ["muzeul"]
+      },
+      {
+        "label": "o centro",
+        "labelSide": "source",
+        "answers": ["centrul"]
+      }
+    ],
+    "explanation": "Depois de consoante, junta-se [[-ul]]. [[Muzeu]] e [[centru]] já acabam em [[-u]]: só lhes falta o [[-l]]."
+  },
+  {
+    "id": "a1-u07.ex.005",
+    "type": "wordBank",
+    "trains": {
+      "vocab": [
+        "a1-u07.v.spital",
+        "a1-u07.v.muzeu",
+        "a1-u05.v.nou",
+        "a1-u05.v.mare",
+        "a1-u05.v.mic"
+      ],
+      "grammar": ["a1-u07.g.artigo-ul"]
+    },
+    "prompt": "O hospital novo é grande, mas o museu é pequeno.",
+    "bank": [
+      "dar",
+      "muzeu",
+      "mic",
+      "un",
+      "este",
+      "muzeul",
+      "spital",
+      "mare",
+      "nou",
+      "spitalul",
+      "este"
+    ],
+    "answers": [["spitalul", "nou", "este", "mare", "dar", "muzeul", "este", "mic"]],
+    "sentence": "Spitalul nou este mare, dar muzeul este mic.",
+    "explanation": "Os dois nomes levam artigo no fim. [[Nou]] vem a seguir ao nome e não ganha artigo. [[Un]] sobra: quer dizer «um»."
+  },
+  {
+    "id": "a1-u07.ex.006",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u07.v.parc", "a1-u07.v.aproape"],
+      "grammar": ["a1-u07.g.artigo-ul"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O parque fica perto.",
+    "answers": ["Parcul este aproape.", "Parcul( este| e|-i| se află) aproape."],
+    "explanation": "«O parque» leva artigo no fim: [[parc]] acaba em consoante e junta [[-ul]]. Para «fica», o romeno usa simplesmente [[este]]."
+  },
+  {
+    "id": "a1-u07.ex.007",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u07.v.centru",
+        "a1-u07.v.aproape",
+        "a1-u07.v.departe",
+        "a1-u07.v.spital",
+        "a1-u07.v.muzeu",
+        "a1-u07.v.parc"
+      ],
+      "grammar": ["a1-u07.g.artigo-ul"]
+    },
+    "transcript": [
+      {
+        "target": "Locuiți în centru?",
+        "source": "Mora no centro?"
+      },
+      {
+        "target": "Nu, dar apartamentul este aproape de un parc.",
+        "source": "Não, mas o apartamento fica perto de um parque."
+      },
+      {
+        "target": "Și spitalul este aproape?",
+        "source": "E o hospital é perto?"
+      },
+      {
+        "target": "Nu, spitalul este departe, lângă muzeu.",
+        "source": "Não, o hospital é longe, ao lado do museu."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u07.ex.007.q1",
+        "question": "O que fica perto do apartamento?",
+        "options": [
+          {
+            "id": "a",
+            "text": "O hospital",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Um parque",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "O museu",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u07.ex.007.q2",
+        "question": "Onde fica o hospital?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No centro",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Ao lado do parque",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Ao lado do museu",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "O apartamento é [[aproape de un parc]]. O hospital é [[departe]], ao lado do museu: [[lângă muzeu]]."
+  },
+  {
+    "id": "a1-u07.ex.008",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u07.v.oras"],
+      "grammar": ["a1-u07.g.artigo-ul", "a1-u05.g.lugar"]
+    },
+    "template": "Astăzi suntem în {1}.",
+    "translation": "Hoje estamos na cidade.",
+    "options": [
+      {
+        "id": "a",
+        "text": "orașul",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "oraș",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "orașe",
+        "correct": false
+      }
+    ],
+    "explanation": "«N**a** cidade» tem artigo em português. Em romeno, depois de [[în]], o nome sozinho não o leva. [[Orașul]] serve para falar dele: [[Orașul este mare]]."
+  },
+  {
+    "id": "a1-u07.ex.009",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u03.v.frate", "a1-u03.v.caine", "a1-u03.v.baiat", "a1-u06.v.birou"],
+      "grammar": ["a1-u07.g.artigo-ul"]
+    },
+    "lemma": "frate, câine, băiat, birou",
+    "instruction": "Escreve cada palavra com o artigo definido.",
+    "cells": [
+      {
+        "label": "o irmão",
+        "labelSide": "source",
+        "answers": ["fratele"]
+      },
+      {
+        "label": "o cão",
+        "labelSide": "source",
+        "answers": ["câinele"]
+      },
+      {
+        "label": "o rapaz",
+        "labelSide": "source",
+        "answers": ["băiatul"]
+      },
+      {
+        "label": "o escritório",
+        "labelSide": "source",
+        "answers": ["biroul"]
+      }
+    ],
+    "explanation": "[[Frate]] e [[câine]] são masculinos em [[-e]]: juntam [[-le]]. [[Băiat]] acaba em consoante e [[birou]] em [[-u]]."
+  },
+  {
+    "id": "a1-u07.ex.010",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u07.v.muzeu", "a1-u07.v.centru", "a1-u07.v.parc"],
+      "grammar": ["a1-u07.g.artigo-ul"]
+    },
+    "phrase": {
+      "target": "Muzeul este în centru, lângă parc.",
+      "source": "O museu fica no centro, ao lado do parque."
+    },
+    "alternatives": [],
+    "explanation": "Só o museu leva artigo, porque é dele que se fala. [[Centru]] e [[parc]] vêm depois de [[în]] e de [[lângă]]."
+  },
+  {
+    "id": "a1-u07.ex.011",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u07.v.farmacie", "a1-u07.v.gara", "a1-u05.v.langa"],
+      "grammar": []
+    },
+    "prompt": "Cristina lucrează la o farmacie, lângă gară.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Cristina trabalha na farmácia da estação.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "A Cristina trabalha numa farmácia, ao lado da estação.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "A Cristina trabalha numa farmácia, longe da estação.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[O farmacie]] é «uma farmácia», e não «a farmácia»: [[o]] não é o nosso artigo. [[Lângă]] é «ao lado de»."
+  },
+  {
+    "id": "a1-u07.ex.012",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u07.v.strada",
+        "a1-u07.v.piata",
+        "a1-u07.v.gara",
+        "a1-u07.v.banca",
+        "a1-u07.v.scoala",
+        "a1-u07.v.cafenea"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "stradă",
+        "source": "rua"
+      },
+      {
+        "target": "piață",
+        "source": "praça"
+      },
+      {
+        "target": "gară",
+        "source": "estação de comboios"
+      },
+      {
+        "target": "bancă",
+        "source": "banco"
+      },
+      {
+        "target": "școală",
+        "source": "escola"
+      },
+      {
+        "target": "cafenea",
+        "source": "café (o lugar)"
+      }
+    ],
+    "explanation": "[[Stradă]] não é «estrada»: é a rua. [[Piață]] é a praça e também o mercado."
+  },
+  {
+    "id": "a1-u07.ex.013",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u07.v.gara"],
+      "grammar": ["a1-u07.g.artigo-a"]
+    },
+    "template": "{1} este aproape.",
+    "translation": "A estação fica perto.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gară",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "O gară",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Gara",
+        "correct": true
+      }
+    ],
+    "explanation": "[[O gară]] é «uma estação». Para «a estação», não se põe nada antes: troca-se o [[ă]] final por [[a]]."
+  },
+  {
+    "id": "a1-u07.ex.014",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u07.v.scoala", "a1-u03.v.familie", "a1-u07.v.universitate", "a1-u05.v.canapea"],
+      "grammar": ["a1-u07.g.artigo-a"]
+    },
+    "lemma": "școală, familie, universitate, canapea",
+    "instruction": "Escreve cada palavra com o artigo definido.",
+    "cells": [
+      {
+        "label": "a escola",
+        "labelSide": "source",
+        "answers": ["școala"]
+      },
+      {
+        "label": "a família",
+        "labelSide": "source",
+        "answers": ["familia"]
+      },
+      {
+        "label": "a universidade",
+        "labelSide": "source",
+        "answers": ["universitatea"]
+      },
+      {
+        "label": "o sofá",
+        "labelSide": "source",
+        "answers": ["canapeaua"]
+      }
+    ],
+    "explanation": "São as quatro maneiras: [[-ă]] passa a [[-a]], [[-ie]] passa a [[-ia]], outro [[-e]] junta [[-a]] e a vogal com força junta [[-ua]]."
+  },
+  {
+    "id": "a1-u07.ex.015",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u07.v.scoala", "a1-u07.v.universitate", "a1-u05.v.langa"],
+      "grammar": ["a1-u07.g.artigo-a", "a1-u05.g.lugar"]
+    },
+    "prompt": "A escola fica ao lado da universidade.",
+    "bank": ["este", "lângă", "școală", "universitatea", "școala", "universitate"],
+    "answers": [
+      ["școala", "este", "lângă", "universitate"],
+      ["lângă", "universitate", "este", "școala"]
+    ],
+    "sentence": "Școala este lângă universitate.",
+    "explanation": "É da escola que se fala, por isso leva artigo. A universidade vem depois de [[lângă]] e fica sem ele."
+  },
+  {
+    "id": "a1-u07.ex.016",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u07.v.scoala"],
+      "grammar": ["a1-u07.g.artigo-a", "a1-u05.g.lugar"]
+    },
+    "template": "Elena lucrează la {1}.",
+    "translation": "A Elena trabalha na escola.",
+    "options": [
+      {
+        "id": "a",
+        "text": "școala",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "școală",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "școli",
+        "correct": false
+      }
+    ],
+    "explanation": "«N**a** escola» tem artigo em português, mas depois de [[la]] o nome sozinho não o leva. [[Școli]] é plural."
+  },
+  {
+    "id": "a1-u07.ex.017",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u04.v.carte", "a1-u05.v.masa"],
+      "grammar": ["a1-u07.g.artigo-a", "a1-u05.g.lugar"]
+    },
+    "template": "— Unde este {1}?\n— Este pe {2}, lângă telefon.",
+    "translation": "— Onde está o livro?\n— Está na mesa, ao lado do telemóvel.",
+    "blanks": [
+      {
+        "answers": ["cartea"]
+      },
+      {
+        "answers": ["masă"]
+      }
+    ],
+    "explanation": "«O livro» é feminino em romeno: [[carte]] junta [[-a]]. A mesa vem depois de [[pe]] e não leva artigo."
+  },
+  {
+    "id": "a1-u07.ex.018",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u07.v.scoala", "a1-u07.v.piata", "a1-u03.v.pisica", "a1-u05.v.canapea"],
+      "grammar": ["a1-u07.g.artigo-a"]
+    },
+    "transcript": [
+      {
+        "target": "Unde este Matei? La școală?",
+        "source": "Onde está o Matei? Na escola?"
+      },
+      {
+        "target": "Nu, astăzi este sâmbătă! Este la piață, cu Cristina.",
+        "source": "Não, hoje é sábado! Está no mercado, com a Cristina."
+      },
+      {
+        "target": "Și pisica?",
+        "source": "E o gato?"
+      },
+      {
+        "target": "Pisica este pe canapea.",
+        "source": "O gato está no sofá."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u07.ex.018.q1",
+        "question": "Onde está o Matei?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Na escola",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "No mercado",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Em casa",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u07.ex.018.q2",
+        "question": "E o gato?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No sofá",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "No mercado",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Debaixo da mesa",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "Ao sábado não há escola: o Matei está [[la piață]]. [[Pisica]], com [[a]], é «o gato»: os dois sabem de que gato se fala."
+  },
+  {
+    "id": "a1-u07.ex.019",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u04.v.cheie", "a1-u05.v.canapea", "a1-u04.v.geanta"],
+      "grammar": ["a1-u07.g.artigo-a", "a1-u05.g.lugar"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Cheia este în geantă, pe canapea.",
+    "answers": [
+      "A chave está na mala, no sofá.",
+      "A chave (está|fica) (na mala|na bolsa|na carteira|no saco|dentro da mala|dentro da bolsa|dentro da carteira|dentro do saco), (no|em cima do|sobre o) sofá."
+    ],
+    "explanation": "[[Cheia]] é «a chave»: tem artigo no fim. [[Geantă]] e [[canapea]] não o têm, mas em português ele volta: «n**a** mala», «n**o** sofá»."
+  },
+  {
+    "id": "a1-u07.ex.020",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u07.v.gara", "a1-u02.v.unde"],
+      "grammar": ["a1-u07.g.artigo-a"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Onde fica a estação?",
+    "answers": [
+      "Unde este gara?",
+      "Unde( este| e|-i| se află) gara?",
+      "Gara unde( este| e|-i| se află)?"
+    ],
+    "explanation": "«A estação» leva artigo: acaba em [[a]], e não em [[ă]]. «Fica» diz-se com [[este]]."
+  },
+  {
+    "id": "a1-u07.ex.021",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u07.v.scuzati-ma", "a1-u07.v.spital"],
+      "grammar": ["a1-u07.g.artigo-ul"]
+    },
+    "prompt": "Na rua, queres perguntar a um senhor que não conheces onde fica o hospital.",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Scuzați-mă, unde este spital?",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Scuzați-mă, unde este spitalul?",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Scuzați-mă, unde ești?",
+        "correct": false
+      }
+    ],
+    "explanation": "«O hospital» leva artigo no fim. [[Unde ești?]] pergunta onde está a pessoa, e ainda por cima trata-a por tu."
+  },
+  {
+    "id": "a1-u07.ex.022",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u07.v.pod",
+        "a1-u07.v.colt",
+        "a1-u07.v.posta",
+        "a1-u07.v.biblioteca",
+        "a1-u07.v.acolo",
+        "a1-u07.v.vizavi-de"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "pod",
+        "source": "ponte"
+      },
+      {
+        "target": "colț",
+        "source": "esquina"
+      },
+      {
+        "target": "poștă",
+        "source": "correios"
+      },
+      {
+        "target": "bibliotecă",
+        "source": "biblioteca"
+      },
+      {
+        "target": "acolo",
+        "source": "ali"
+      },
+      {
+        "target": "vizavi de",
+        "source": "em frente de"
+      }
+    ],
+    "explanation": "[[Pod]] e [[colț]] não se parecem com «ponte» e «esquina»: decora-as. [[Acolo]] é o contrário de [[aici]]."
+  },
+  {
+    "id": "a1-u07.ex.023",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u07.v.vizavi-de", "a1-u07.v.colt", "a1-u07.v.posta"],
+      "grammar": ["a1-u05.g.lugar"]
+    },
+    "template": "Poșta este {1} de bancă, la {2}.",
+    "translation": "Os correios ficam em frente do banco, na esquina.",
+    "blanks": [
+      {
+        "answers": ["vizavi", "peste drum"]
+      },
+      {
+        "answers": ["colț"]
+      }
+    ],
+    "explanation": "«Em frente de» é [[vizavi de]]. Depois de [[la]], «esquina» fica sem artigo."
+  },
+  {
+    "id": "a1-u07.ex.024",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u07.v.scuzati-ma", "a1-u07.v.posta", "a1-u02.v.unde"],
+      "grammar": ["a1-u07.g.artigo-a"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Desculpe, onde ficam os correios? (a um senhor)",
+    "answers": [
+      "Scuzați-mă, unde este poșta?",
+      "(Scuzați-mă|Scuzați|Mă scuzați|Nu vă supărați|Scuze), unde( este| e|-i| se află) (poșta|oficiul poștal)?",
+      "(Scuzați-mă|Scuzați|Mă scuzați|Nu vă supărați|Scuze), (poșta|oficiul poștal) unde( este| e|-i| se află)?"
+    ],
+    "explanation": "Em romeno, «os correios» são uma palavra feminina e singular, aqui com artigo: [[poșta este]]. Com um desconhecido, usa [[scuzați-mă]]."
+  },
+  {
+    "id": "a1-u07.ex.025",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u07.v.biblioteca",
+        "a1-u07.v.universitate",
+        "a1-u07.v.colt",
+        "a1-u07.v.posta",
+        "a1-u07.v.banca",
+        "a1-u07.v.centru"
+      ],
+      "grammar": ["a1-u07.g.artigo-a"]
+    },
+    "transcript": [
+      {
+        "target": "Scuzați-mă, unde este biblioteca?",
+        "source": "Desculpe, onde fica a biblioteca?"
+      },
+      {
+        "target": "Biblioteca este acolo, la colț, lângă universitate.",
+        "source": "A biblioteca é ali, na esquina, ao lado da universidade."
+      },
+      {
+        "target": "Și poșta?",
+        "source": "E os correios?"
+      },
+      {
+        "target": "Poșta nu este aici. Este în centru, lângă bancă.",
+        "source": "Os correios não são aqui. Ficam no centro, ao lado do banco."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u07.ex.025.q1",
+        "question": "Onde fica a biblioteca?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No centro",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Na esquina, ao lado da universidade",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Ao lado do banco",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u07.ex.025.q2",
+        "question": "E os correios?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ao lado da universidade",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Na esquina",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "No centro, ao lado do banco",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "[[La colț, lângă universitate]] fala da biblioteca. Os correios não são ali: ficam [[în centru, lângă bancă]]."
+  },
+  {
+    "id": "a1-u07.ex.026",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u07.v.biblioteca", "a1-u07.v.pod"],
+      "grammar": ["a1-u07.g.artigo-ul", "a1-u05.g.lugar"]
+    },
+    "template": "Biblioteca este lângă {1}.",
+    "translation": "A biblioteca fica ao lado da ponte.",
+    "options": [
+      {
+        "id": "a",
+        "text": "pod",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "podul",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "poduri",
+        "correct": false
+      }
+    ],
+    "explanation": "O nome vem sozinho depois de [[lângă]], por isso não leva artigo. [[Podul]] seria para falar da ponte: «a ponte é antiga»."
+  },
+  {
+    "id": "a1-u07.ex.027",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u07.v.cafenea", "a1-u07.v.acolo", "a1-u07.v.vizavi-de", "a1-u07.v.biblioteca"],
+      "grammar": ["a1-u07.g.artigo-a"]
+    },
+    "prompt": "O café é ali, em frente da biblioteca.",
+    "bank": ["cafenea", "biblioteca", "acolo", "bibliotecă", "este", "cafeneaua", "vizavi", "de"],
+    "answers": [
+      ["cafeneaua", "este", "acolo", "vizavi", "de", "bibliotecă"],
+      ["acolo", "vizavi", "de", "bibliotecă", "este", "cafeneaua"],
+      ["acolo", "este", "cafeneaua", "vizavi", "de", "bibliotecă"],
+      ["cafeneaua", "este", "vizavi", "de", "bibliotecă", "acolo"]
+    ],
+    "sentence": "Cafeneaua este acolo, vizavi de bibliotecă.",
+    "explanation": "[[Cafenea]] acaba numa vogal com força e junta [[-ua]]. A biblioteca vem depois de [[de]] e fica sem artigo."
+  },
+  {
+    "id": "a1-u07.ex.028",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u07.v.pod", "a1-u07.v.posta", "a1-u05.v.langa", "a1-u05.v.vechi"],
+      "grammar": ["a1-u07.g.artigo-ul", "a1-u05.g.lugar"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Podul vechi este lângă poștă.",
+    "answers": [
+      "A ponte antiga fica ao lado dos correios.",
+      "A ponte (antiga|velha) (fica|é|está) (ao lado dos|ao pé dos|junto dos|junto aos|perto dos) correios."
+    ],
+    "explanation": "O artigo cola-se ao nome, [[podul]], e o adjetivo vem a seguir sem ele: [[vechi]]. Depois de [[lângă]], [[poștă]] também não o leva."
+  },
+  {
+    "id": "a1-u07.ex.029",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u07.v.pod", "a1-u07.v.aproape", "a1-u07.v.gara"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Podul este aproape de gară.",
+      "source": "A ponte fica perto da estação."
+    },
+    "alternatives": [],
+    "explanation": "Ouve os dois fins. [[Podul]] acaba em «ul»: tem artigo. Em [[gară]] ouve-se o [[ă]] fechado: depois de [[de]], o nome fica sem artigo."
+  },
+  {
+    "id": "a1-u07.ex.030",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u07.v.scuzati-ma", "a1-u07.v.cafenea"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Scuzați-mă, unde este cafeneaua?",
+      "source": "Desculpe, onde fica o café?"
+    },
+    "alternatives": ["Scuzați-mă, unde e cafeneaua?"],
+    "explanation": "Em [[cafeneaua]], a força fica onde estava em [[cafenea]]. O [[-ua]] do artigo diz-se depressa e sem força."
+  },
+  {
+    "id": "a1-u07.ex.031",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u07.v.a-merge", "a1-u07.v.supermarket"],
+      "grammar": []
+    },
+    "prompt": "Mergem la supermarket?",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vou ao supermercado?",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Estamos no supermercado?",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Vamos ao supermercado?",
+        "correct": true
+      }
+    ],
+    "explanation": "Aqui, [[-em]] é a terminação de «nós». [[La]] serve para onde se está e para onde se vai: com [[a merge]], é «ao»."
+  },
+  {
+    "id": "a1-u07.ex.032",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u07.v.a-merge", "a1-u07.v.biblioteca"],
+      "grammar": ["a1-u07.g.verbos-e"]
+    },
+    "template": "Rita {1} la bibliotecă.",
+    "translation": "A Rita vai à biblioteca.",
+    "options": [
+      {
+        "id": "a",
+        "text": "merg",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "mergi",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "merge",
+        "correct": true
+      }
+    ],
+    "explanation": "Fala-se da Rita: a forma acaba em [[-e]]. [[Merg]] é para [[eu]] e para [[ei]]; [[mergi]] é para [[tu]]."
+  },
+  {
+    "id": "a1-u07.ex.033",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u07.v.a-intelege"],
+      "grammar": ["a1-u07.g.verbos-e"]
+    },
+    "lemma": "a înțelege",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["înțeleg"]
+      },
+      {
+        "label": "tu",
+        "answers": ["înțelegi"]
+      },
+      {
+        "label": "ea",
+        "answers": ["înțelege"]
+      },
+      {
+        "label": "voi",
+        "answers": ["înțelegeți"]
+      }
+    ],
+    "explanation": "A raiz não muda na escrita. Com [[eu]] não se junta nada; com [[tu]], [[-i]]; com [[ea]], [[-e]]; com [[voi]], [[-eți]]."
+  },
+  {
+    "id": "a1-u07.ex.034",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u07.v.a-merge", "a1-u07.v.piata"],
+      "grammar": ["a1-u07.g.verbos-e"]
+    },
+    "template": "— Voi unde {1}?\n— {2} la {3}.",
+    "translation": "— Aonde vão vocês?\n— Vamos ao mercado.",
+    "blanks": [
+      {
+        "answers": ["mergeți", "vă duceți"]
+      },
+      {
+        "answers": ["Mergem", "Ne ducem"]
+      },
+      {
+        "answers": ["piață"]
+      }
+    ],
+    "explanation": "[[Voi]] pede [[-eți]] e «nós» pede [[-em]]. O mercado vem depois de [[la]]: sem artigo."
+  },
+  {
+    "id": "a1-u07.ex.035",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u07.v.a-intelege", "a1-u06.v.a-vorbi", "a1-u06.v.engleza"],
+      "grammar": ["a1-u07.g.verbos-e"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Não percebo. Fala inglês? (a um senhor)",
+    "answers": [
+      "Nu înțeleg. Vorbiți engleză?",
+      "(Eu )nu (înțeleg|pricep). (Vorbiți|Dumneavoastră vorbiți|Știți) (engleză|engleza|limba engleză|englezește)?"
+    ],
+    "explanation": "Com [[eu]], [[a înțelege]] acaba no [[g]] de «gato». A um desconhecido fala-se com a forma de [[voi]]: [[vorbiți]]."
+  },
+  {
+    "id": "a1-u07.ex.036",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u07.v.a-merge", "a1-u07.v.librarie", "a1-u07.v.banca", "a1-u07.v.cafenea"],
+      "grammar": ["a1-u07.g.verbos-e"]
+    },
+    "transcript": [
+      {
+        "target": "Andrei, mergi la librărie?",
+        "source": "Andrei, vais à livraria?"
+      },
+      {
+        "target": "Nu, merg la bancă. Tu?",
+        "source": "Não, vou ao banco. E tu?"
+      },
+      {
+        "target": "Eu și Rita mergem la cafenea.",
+        "source": "Eu e a Rita vamos ao café."
+      },
+      {
+        "target": "Foarte bine! Cafeneaua este lângă bancă.",
+        "source": "Muito bem! O café fica ao lado do banco."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u07.ex.036.q1",
+        "question": "Aonde vai o Andrei?",
+        "options": [
+          {
+            "id": "a",
+            "text": "À livraria",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Ao banco",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Ao café",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u07.ex.036.q2",
+        "question": "Onde fica o café?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ao lado do banco",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Ao lado da livraria",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Em frente do banco",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "O Andrei não vai à livraria: responde [[nu]] e depois diz [[merg la bancă]]. Ao café vai a outra pessoa, com a Rita."
+  },
+  {
+    "id": "a1-u07.ex.037",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u07.v.a-trece", "a1-u07.v.a-merge", "a1-u07.v.pod", "a1-u07.v.gara"],
+      "grammar": ["a1-u07.g.verbos-e", "a1-u07.g.artigo-ul"]
+    },
+    "prompt": "Eles atravessam a ponte e vão para a estação.",
+    "bank": ["gară", "la", "pod", "ei", "trece", "merg", "podul", "și", "trec", "gara"],
+    "answers": [
+      ["ei", "trec", "podul", "și", "merg", "la", "gară"],
+      ["trec", "podul", "și", "merg", "la", "gară"]
+    ],
+    "sentence": "Ei trec podul și merg la gară.",
+    "explanation": "«A ponte» vem logo depois do verbo e leva artigo. «Para a estação» vem depois de [[la]] e não o leva. Com [[ei]], o verbo tem a forma de [[eu]]: [[trec]], e não [[trece]]."
+  },
+  {
+    "id": "a1-u07.ex.038",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u07.v.a-merge", "a1-u05.v.acasa"],
+      "grammar": ["a1-u07.g.verbos-e"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Vou para casa.",
+    "answers": ["Merg acasă.", "(Eu )(merg|mă duc|plec) acasă."],
+    "explanation": "«Vou» é [[merg]], sem terminação. [[Acasă]] serve para onde estás e para onde vais, e em nenhum dos casos leva [[la]]."
+  },
+  {
+    "id": "a1-u07.ex.039",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u07.v.a-intelege", "a1-u06.v.a-citi"],
+      "grammar": ["a1-u07.g.verbos-e"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Înțelegi ce citești?",
+    "answers": [
+      "Percebes o que lês?",
+      "(Tu )(percebes|compreendes|entendes|estás a perceber|estás a compreender|estás a entender) (o que|aquilo que) (lês|estás a ler)?"
+    ],
+    "explanation": "As duas formas são de [[tu]] e acabam em [[-i]]. [[Ce]] é aqui «o que»."
+  },
+  {
+    "id": "a1-u07.ex.040",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u07.v.scuzati-ma", "a1-u07.v.a-intelege"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Scuzați-mă, nu înțeleg.",
+      "source": "Desculpe, não percebo."
+    },
+    "alternatives": [],
+    "explanation": "Em [[înțeleg]], a força está no último [[e]], e o [[g]] final é o de «gato». Começa por [[î]], com o «n» bem dito."
+  },
+  {
+    "id": "a1-u07.ex.041",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u07.v.la-stanga",
+        "a1-u07.v.la-dreapta",
+        "a1-u07.v.drept-inainte",
+        "a1-u07.v.aproape",
+        "a1-u07.v.departe",
+        "a1-u07.v.vizavi-de"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "la stânga",
+        "source": "à esquerda"
+      },
+      {
+        "target": "la dreapta",
+        "source": "à direita"
+      },
+      {
+        "target": "drept înainte",
+        "source": "sempre em frente"
+      },
+      {
+        "target": "aproape",
+        "source": "perto"
+      },
+      {
+        "target": "departe",
+        "source": "longe"
+      },
+      {
+        "target": "vizavi de",
+        "source": "em frente de"
+      }
+    ],
+    "explanation": "[[Drept înainte]] é o caminho a seguir; [[vizavi de]] é a posição de um lugar. «Direita» é [[dreapta]], e não [[drept]]."
+  },
+  {
+    "id": "a1-u07.ex.042",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u07.v.farmacie",
+        "a1-u07.v.drept-inainte",
+        "a1-u07.v.colt",
+        "a1-u07.v.la-stanga",
+        "a1-u07.v.aproape"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Scuzați-mă, unde este farmacia?",
+        "source": "Desculpe, onde fica a farmácia?"
+      },
+      {
+        "target": "Mergeți drept înainte și, la colț, la stânga.",
+        "source": "Siga sempre em frente e, na esquina, vire à esquerda."
+      },
+      {
+        "target": "Este departe?",
+        "source": "É longe?"
+      },
+      {
+        "target": "Nu, este foarte aproape. Lângă farmacie este o cafenea.",
+        "source": "Não, é muito perto. Ao lado da farmácia há um café."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u07.ex.042.q1",
+        "question": "O que se faz na esquina?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Vira-se à esquerda",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Vira-se à direita",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Segue-se em frente",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u07.ex.042.q2",
+        "question": "O que há ao lado da farmácia?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Um banco",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Um café",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Uma livraria",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "Primeiro segue-se em frente: [[drept înainte]]. Só na esquina, [[la colț]], se vira: [[la stânga]]."
+  },
+  {
+    "id": "a1-u07.ex.043",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u07.v.drept-inainte", "a1-u07.v.a-trece", "a1-u07.v.pod", "a1-u07.v.la-stanga"],
+      "grammar": ["a1-u07.g.artigo-ul"]
+    },
+    "template": "Mergi {1}, treci {2} și mergi la {3}.",
+    "translation": "Segues sempre em frente, atravessas a ponte e viras à esquerda.",
+    "blanks": [
+      {
+        "answers": ["drept înainte", "tot înainte", "înainte", "drept"],
+        "hint": "duas palavras"
+      },
+      {
+        "answers": ["podul"]
+      },
+      {
+        "answers": ["stânga"]
+      }
+    ],
+    "explanation": "«Sempre em frente» é [[drept înainte]]. A ponte vem logo depois do verbo, sem preposição, e por isso leva artigo. «À esquerda» é a expressão fixa [[la stânga]], com [[a]] no fim."
+  },
+  {
+    "id": "a1-u07.ex.044",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": [
+        "a1-u07.v.gara",
+        "a1-u07.v.muzeu",
+        "a1-u07.v.spital",
+        "a1-u07.v.metru",
+        "a1-u07.v.la-dreapta",
+        "a1-u07.v.la-stanga",
+        "a1-u07.v.drept-inainte"
+      ],
+      "grammar": []
+    },
+    "prompt": "GARĂ: drept înainte\nMUZEU: la dreapta, 100 de metri\nSPITAL: la stânga",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "O museu fica à esquerda.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Para o hospital, vira-se à esquerda.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Para a estação, vira-se à direita.",
+        "correct": false
+      }
+    ],
+    "explanation": "Nas placas, os nomes vêm sem artigo: [[gară]], [[muzeu]], [[spital]]. A estação é em frente e o museu à direita."
+  },
+  {
+    "id": "a1-u07.ex.045",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u07.v.piata",
+        "a1-u07.v.strada",
+        "a1-u07.v.gara",
+        "a1-u07.v.bulevard",
+        "a1-u07.v.spital",
+        "a1-u07.v.parc"
+      ],
+      "grammar": ["a1-u07.g.artigo-ul", "a1-u07.g.artigo-a"]
+    },
+    "pairs": [
+      {
+        "target": "Piața Unirii",
+        "source": "uma praça"
+      },
+      {
+        "target": "Strada Lipscani",
+        "source": "uma rua"
+      },
+      {
+        "target": "Gara de Nord",
+        "source": "uma estação"
+      },
+      {
+        "target": "Bulevardul Magheru",
+        "source": "uma avenida"
+      },
+      {
+        "target": "Spitalul Colțea",
+        "source": "um hospital"
+      },
+      {
+        "target": "Parcul Cișmigiu",
+        "source": "um parque"
+      }
+    ],
+    "explanation": "São lugares de Bucareste. A primeira palavra diz o que cada um é, e já traz o artigo: [[piața]], [[strada]], [[bulevardul]]."
+  },
+  {
+    "id": "a1-u07.ex.046",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u07.v.farmacie", "a1-u07.v.la-dreapta", "a1-u07.v.metru"],
+      "grammar": ["a1-u04.g.numeros-de", "a1-u07.g.artigo-a"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "A farmácia fica à direita, a cinquenta metros.",
+    "answers": [
+      "Farmacia este la dreapta, la cincizeci de metri.",
+      "Farmacia( este| e|-i| se află) (la|în|pe) dreapta, la (cincizeci|50) de metri.",
+      "Farmacia( este| e|-i| se află) la (cincizeci|50) de metri, (la|în|pe) dreapta.",
+      "(La|În|Pe) dreapta, la (cincizeci|50) de metri, (este|e|se află) farmacia."
+    ],
+    "explanation": "«A farmácia» leva artigo: [[-ie]] passa a [[-ia]]. A distância também se diz com [[la]], e a partir de vinte o número pede [[de]]: [[cincizeci de metri]]."
+  },
+  {
+    "id": "a1-u07.ex.047",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u07.v.posta", "a1-u07.v.bulevard", "a1-u07.v.la-stanga"],
+      "grammar": ["a1-u07.g.artigo-a", "a1-u05.g.lugar"]
+    },
+    "prompt": "Os correios ficam na avenida, à esquerda.",
+    "bank": ["bulevardul", "la", "bulevard", "este", "poștă", "pe", "stânga", "poșta", "drept"],
+    "answers": [
+      ["poșta", "este", "pe", "bulevard", "la", "stânga"],
+      ["poșta", "este", "la", "stânga", "pe", "bulevard"],
+      ["pe", "bulevard", "la", "stânga", "este", "poșta"],
+      ["la", "stânga", "pe", "bulevard", "este", "poșta"],
+      ["pe", "bulevard", "este", "poșta", "la", "stânga"],
+      ["la", "stânga", "este", "poșta", "pe", "bulevard"]
+    ],
+    "sentence": "Poșta este pe bulevard, la stânga.",
+    "explanation": "Para dizer que um lugar fica numa rua ou numa avenida, usa-se [[pe]]. Depois de [[pe]], o nome sozinho não leva artigo: [[pe bulevard]]. É dos correios que se fala, por isso levam artigo: [[poșta]]."
+  },
+  {
+    "id": "a1-u07.ex.048",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": [
+        "a1-u07.v.bulevard",
+        "a1-u07.v.drept-inainte",
+        "a1-u07.v.colt",
+        "a1-u07.v.cafenea",
+        "a1-u07.v.farmacie",
+        "a1-u07.v.vizavi-de"
+      ],
+      "grammar": []
+    },
+    "prompt": "Mergi drept înainte, pe bulevard.\nLa colț este o bancă.\nCafeneaua este vizavi, lângă farmacie.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "O café fica ao lado do banco.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "O café fica ao lado da farmácia.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Na esquina há uma farmácia.",
+        "correct": false
+      }
+    ],
+    "explanation": "Na esquina está o banco: [[la colț este o bancă]]. O café fica em frente dele, [[vizavi]], e ao lado da farmácia."
+  },
+  {
+    "id": "a1-u07.ex.049",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u07.v.muzeu", "a1-u07.v.bulevard", "a1-u07.v.central", "a1-u07.v.parc"],
+      "grammar": ["a1-u07.g.artigo-ul"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Muzeul este pe un bulevard mare, lângă Parcul Central.",
+    "answers": [
+      "O museu fica numa avenida grande, ao lado do Parque Central.",
+      "O museu (fica|é|está) numa (avenida grande|grande avenida), (ao lado do|ao pé do|junto do|junto ao|perto do) Parque Central."
+    ],
+    "explanation": "[[Parcul Central]] guarda o artigo depois de [[lângă]], porque vem acompanhado de [[central]]. Sozinho, seria [[lângă parc]]."
+  },
+  {
+    "id": "a1-u07.ex.050",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u07.v.a-trece", "a1-u07.v.strada", "a1-u07.v.la-dreapta"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Treci strada și mergi la dreapta.",
+      "source": "Atravessas a rua e viras à direita."
+    },
+    "alternatives": [],
+    "explanation": "[[Treci]] e [[mergi]] acabam num [[i]] que mal se ouve. [[Strada]] e [[dreapta]] acabam em [[a]] aberto, sem sinal."
+  },
+  {
+    "id": "a1-u07.ex.051",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u07.v.a-merge", "a1-u07.v.drept-inainte"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Mergeți drept înainte.",
+      "source": "Siga sempre em frente. (a uma senhora)"
+    },
+    "alternatives": [],
+    "explanation": "Em [[mergeți]], a força está logo no início. Em [[înainte]], está no [[i]], e o [[e]] final ouve-se."
+  },
+  {
+    "id": "a1-u07.ex.052",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u07.v.magazin", "a1-u07.v.colt", "a1-u07.v.vizavi-de", "a1-u07.v.parc"],
+      "grammar": ["a1-u07.g.artigo-ul", "a1-u05.g.lugar"]
+    },
+    "prompt": "A loja fica na esquina, em frente do parque.",
+    "bank": ["colț", "este", "magazin", "parc", "la", "vizavi", "magazinul", "colțul", "de"],
+    "answers": [
+      ["magazinul", "este", "la", "colț", "vizavi", "de", "parc"],
+      ["magazinul", "este", "vizavi", "de", "parc", "la", "colț"],
+      ["la", "colț", "vizavi", "de", "parc", "este", "magazinul"],
+      ["vizavi", "de", "parc", "la", "colț", "este", "magazinul"],
+      ["la", "colț", "este", "magazinul", "vizavi", "de", "parc"],
+      ["vizavi", "de", "parc", "este", "magazinul", "la", "colț"]
+    ],
+    "sentence": "Magazinul este la colț, vizavi de parc.",
+    "explanation": "Fala-se da loja, e ela leva artigo: [[magazinul]]. A esquina e o parque vêm depois de [[la]] e de [[de]], sem ele."
+  },
+  {
+    "id": "a1-u07.ex.053",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u07.v.librarie", "a1-u07.v.banca", "a1-u07.v.supermarket", "a1-u07.v.bulevard"],
+      "grammar": ["a1-u07.g.artigo-ul", "a1-u07.g.artigo-a"]
+    },
+    "lemma": "librărie, bancă, supermarket, bulevard",
+    "instruction": "Escreve cada palavra com o artigo definido.",
+    "cells": [
+      {
+        "label": "a livraria",
+        "labelSide": "source",
+        "answers": ["librăria"]
+      },
+      {
+        "label": "o banco",
+        "labelSide": "source",
+        "answers": ["banca"]
+      },
+      {
+        "label": "o supermercado",
+        "labelSide": "source",
+        "answers": ["supermarketul"]
+      },
+      {
+        "label": "a avenida",
+        "labelSide": "source",
+        "answers": ["bulevardul"]
+      }
+    ],
+    "explanation": "Conta o género romeno, e não o nosso: [[bancă]] é feminino e troca o [[ă]] por [[a]]; [[bulevard]] é neutro e junta [[-ul]], como [[supermarket]]. Em [[librărie]], [[-ie]] passa a [[-ia]]."
+  },
+  {
+    "id": "a1-u07.ex.054",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u03.v.baiat",
+        "a1-u03.v.fata",
+        "a1-u03.v.caine",
+        "a1-u07.v.biblioteca",
+        "a1-u07.v.scoala",
+        "a1-u07.v.parc"
+      ],
+      "grammar": ["a1-u07.g.artigo-ul", "a1-u07.g.artigo-a"]
+    },
+    "transcript": [
+      {
+        "target": "Unde sunt băiatul și fata?",
+        "source": "Onde estão o rapaz e a rapariga?"
+      },
+      {
+        "target": "Băiatul este la bibliotecă și fata este la școală.",
+        "source": "O rapaz está na biblioteca e a rapariga está na escola."
+      },
+      {
+        "target": "Și câinele?",
+        "source": "E o cão?"
+      },
+      {
+        "target": "Câinele este în parc, cu Ion.",
+        "source": "O cão está no parque, com o Ion."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u07.ex.054.q1",
+        "question": "Quem está na biblioteca?",
+        "options": [
+          {
+            "id": "a",
+            "text": "O rapaz",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "A rapariga",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "O Ion",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u07.ex.054.q2",
+        "question": "Onde está o cão?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Na escola",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "No parque",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Em casa",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Băiatul]], [[fata]] e [[câinele]] têm artigo, porque é deles que se fala. Os lugares vêm depois de [[la]] e [[în]], sem artigo."
+  },
+  {
+    "id": "a1-u07.ex.055",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u07.v.oras", "a1-u07.v.spital", "a1-u05.v.vechi", "a1-u05.v.nou"],
+      "grammar": ["a1-u07.g.artigo-ul"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "A cidade é antiga, mas o hospital é novo.",
+    "answers": [
+      "Orașul este vechi, dar spitalul este nou.",
+      "Orașul (este|e) vechi, (dar|însă) spitalul (este|e) nou."
+    ],
+    "explanation": "Os dois nomes levam artigo no fim. [[Oraș]] é neutro: «antiga» é aqui [[vechi]], e não [[veche]]."
+  },
+  {
+    "id": "a1-u07.ex.056",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u07.v.centru", "a1-u07.v.a-merge"],
+      "grammar": ["a1-u07.g.artigo-ul", "a1-u05.g.lugar"]
+    },
+    "template": "Mergem în {1}?",
+    "translation": "Vamos ao centro?",
+    "options": [
+      {
+        "id": "a",
+        "text": "centrul",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "centru",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "centre",
+        "correct": false
+      }
+    ],
+    "explanation": "Depois de [[în]], o nome sozinho não leva artigo. [[Centrul]] serve para falar dele: «o centro é antigo»."
+  },
+  {
+    "id": "a1-u07.ex.057",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u07.v.departe", "a1-u07.v.strada", "a1-u07.v.central"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "template": "— Piața este {1}?\n— Nu, este pe o {2} foarte {3}, lângă gară.",
+    "translation": "— O mercado fica longe?\n— Não, fica numa rua muito central, ao lado da estação.",
+    "blanks": [
+      {
+        "answers": ["departe"]
+      },
+      {
+        "answers": ["stradă"]
+      },
+      {
+        "answers": ["centrală"]
+      }
+    ],
+    "explanation": "É «uma rua»: [[o stradă]], com [[ă]] no fim. O adjetivo concorda com ela e também acaba em [[ă]]."
+  },
+  {
+    "id": "a1-u07.ex.058",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u07.v.a-merge", "a1-u07.v.scoala", "a1-u03.v.fata", "a1-u03.v.baiat"],
+      "grammar": ["a1-u07.g.verbos-e", "a1-u07.g.artigo-a", "a1-u07.g.artigo-ul"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Fata merge la școală, dar băiatul este acasă.",
+    "answers": [
+      "A rapariga vai à escola, mas o rapaz está em casa.",
+      "(A rapariga|A menina|A miúda|A filha) vai (à|para a) escola, mas (o rapaz|o menino|o miúdo|o filho) está em casa."
+    ],
+    "explanation": "[[Fata]] é «a rapariga» e [[băiatul]] «o rapaz»: o artigo está no fim. Em [[la școală]], só o português o põe."
+  },
+  {
+    "id": "a1-u07.ex.059",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u07.v.scuzati-ma", "a1-u07.v.a-intelege"],
+      "grammar": []
+    },
+    "prompt": "Uma senhora explica-te um caminho, mas fala depressa demais. O que lhe dizes?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Scuzați-mă, nu înțelege.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Scuzați-mă, nu înțeleg.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Scuzați-mă, nu trec.",
+        "correct": false
+      }
+    ],
+    "explanation": "Quem não percebe és tu: a forma de [[eu]] acaba na consoante. [[Înțelege]] é para [[el]] ou [[ea]], e [[trec]] é «atravesso»."
+  },
+  {
+    "id": "a1-u07.ex.060",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u07.v.biblioteca", "a1-u07.v.la-stanga", "a1-u07.v.universitate"],
+      "grammar": ["a1-u07.g.artigo-a", "a1-u05.g.lugar"]
+    },
+    "prompt": "A biblioteca fica à esquerda, ao lado da universidade.",
+    "bank": [
+      "bibliotecă",
+      "este",
+      "la",
+      "lângă",
+      "biblioteca",
+      "stângă",
+      "stânga",
+      "universitatea",
+      "universitate"
+    ],
+    "answers": [
+      ["biblioteca", "este", "la", "stânga", "lângă", "universitate"],
+      ["biblioteca", "este", "lângă", "universitate", "la", "stânga"],
+      ["la", "stânga", "lângă", "universitate", "este", "biblioteca"],
+      ["lângă", "universitate", "la", "stânga", "este", "biblioteca"],
+      ["la", "stânga", "este", "biblioteca", "lângă", "universitate"],
+      ["lângă", "universitate", "este", "biblioteca", "la", "stânga"]
+    ],
+    "sentence": "Biblioteca este la stânga, lângă universitate.",
+    "explanation": "Fala-se da biblioteca, com artigo: acaba em [[a]]. Depois de [[lângă]], [[universitate]] fica sem ele. [[La stânga]] é uma expressão fixa e acaba sempre em [[a]]."
+  },
+  {
+    "id": "a1-u07.ex.061",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": [
+        "a1-u07.v.strada",
+        "a1-u07.v.aproape",
+        "a1-u07.v.centru",
+        "a1-u07.v.parc",
+        "a1-u07.v.vizavi-de"
+      ],
+      "grammar": []
+    },
+    "prompt": "Locuiesc pe o stradă mică,\naproape de centru.\nVizavi este un parc.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mora longe do centro.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Mora numa avenida grande.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Em frente da casa há um parque.",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Vizavi]] é «em frente». [[Aproape de centru]] é «perto do centro», e [[o stradă mică]] é uma rua pequena."
+  },
+  {
+    "id": "a1-u07.ex.062",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u07.v.supermarket", "a1-u07.v.vizavi-de", "a1-u07.v.posta"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Supermarketul este vizavi de poștă.",
+      "source": "O supermercado fica em frente dos correios."
+    },
+    "alternatives": [],
+    "explanation": "[[Supermarketul]] leva [[-ul]], porque é dele que se fala. [[Poștă]] acaba em [[ă]]: depois de [[de]], o nome fica sem artigo."
+  },
+  {
+    "id": "a1-u07.ex.063",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u07.v.farmacie", "a1-u07.v.colt"],
+      "grammar": ["a1-u07.g.artigo-a"]
+    },
+    "template": "{1} este la colț.",
+    "translation": "A farmácia fica na esquina.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Farmacie",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "O farmacia",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Farmacia",
+        "correct": true
+      }
+    ],
+    "explanation": "«A farmácia» leva artigo no fim, e só aí. [[O]] é «uma»."
+  },
+  {
+    "id": "a1-u07.ex.064",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u07.v.strada",
+        "a1-u07.v.pod",
+        "a1-u07.v.posta",
+        "a1-u07.v.magazin",
+        "a1-u07.v.spital",
+        "a1-u07.v.oras"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "stradă",
+        "source": "rua"
+      },
+      {
+        "target": "pod",
+        "source": "ponte"
+      },
+      {
+        "target": "poștă",
+        "source": "correios"
+      },
+      {
+        "target": "magazin",
+        "source": "loja"
+      },
+      {
+        "target": "spital",
+        "source": "hospital"
+      },
+      {
+        "target": "oraș",
+        "source": "cidade"
+      }
+    ],
+    "explanation": "[[Stradă]] é a rua, não a estrada. [[Magazin]] é «loja» e [[pod]] é «ponte»."
+  },
+  {
+    "id": "a1-u07.ex.065",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u07.v.scuzati-ma", "a1-u07.v.muzeu"],
+      "grammar": ["a1-u07.g.artigo-ul"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Desculpe, onde fica o museu? (a uma senhora)",
+    "answers": [
+      "Scuzați-mă, unde este muzeul?",
+      "(Scuzați-mă|Scuzați|Mă scuzați|Nu vă supărați|Scuze), unde( este| e|-i| se află) muzeul?",
+      "(Scuzați-mă|Scuzați|Mă scuzați|Nu vă supărați|Scuze), muzeul unde( este| e|-i| se află)?"
+    ],
+    "explanation": "[[Muzeu]] já acaba em [[-u]]: o artigo é só o [[-l]]. Com uma desconhecida, usa a forma de cortesia."
+  },
+  {
+    "id": "a1-u07.ex.066",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u07.v.biblioteca", "a1-u07.v.a-merge"],
+      "grammar": ["a1-u07.g.artigo-a", "a1-u05.g.lugar"]
+    },
+    "template": "Irina merge la {1}.",
+    "translation": "A Irina vai à biblioteca.",
+    "options": [
+      {
+        "id": "a",
+        "text": "bibliotecă",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "biblioteca",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "biblioteci",
+        "correct": false
+      }
+    ],
+    "explanation": "Em «**à** biblioteca» há um artigo escondido, mas depois de [[la]] o nome sozinho não o leva."
+  },
+  {
+    "id": "a1-u07.ex.067",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u03.v.frate", "a1-u07.v.cafenea", "a1-u04.v.carte", "a1-u07.v.centru"],
+      "grammar": ["a1-u07.g.artigo-ul", "a1-u07.g.artigo-a"]
+    },
+    "lemma": "frate, cafenea, carte, centru",
+    "instruction": "Escreve cada palavra com o artigo definido.",
+    "cells": [
+      {
+        "label": "o irmão",
+        "labelSide": "source",
+        "answers": ["fratele"]
+      },
+      {
+        "label": "o café",
+        "labelSide": "source",
+        "answers": ["cafeneaua"]
+      },
+      {
+        "label": "o livro",
+        "labelSide": "source",
+        "answers": ["cartea"]
+      },
+      {
+        "label": "o centro",
+        "labelSide": "source",
+        "answers": ["centrul"]
+      }
+    ],
+    "explanation": "[[Frate]] e [[carte]] acabam na mesma letra, mas um é masculino e o outro feminino: [[-le]] e [[-a]]. [[Cafenea]] acaba em vogal com força e junta [[-ua]]; [[centru]], só [[-l]]."
+  },
+  {
+    "id": "a1-u07.ex.068",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u07.v.banca",
+        "a1-u07.v.a-trece",
+        "a1-u07.v.strada",
+        "a1-u07.v.la-stanga",
+        "a1-u07.v.magazin",
+        "a1-u07.v.metru"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Scuzați-mă, unde este banca?",
+        "source": "Desculpe, onde fica o banco?"
+      },
+      {
+        "target": "Treceți strada și mergeți la stânga. Banca este lângă un magazin.",
+        "source": "Atravesse a rua e vire à esquerda. O banco fica ao lado de uma loja."
+      },
+      {
+        "target": "Este aproape?",
+        "source": "É perto?"
+      },
+      {
+        "target": "Da, la treizeci de metri.",
+        "source": "Sim, a trinta metros."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u07.ex.068.q1",
+        "question": "Depois de atravessar a rua, para onde se vai?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Para a esquerda",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Para a direita",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Sempre em frente",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u07.ex.068.q2",
+        "question": "A que distância fica o banco?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A 13 metros",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "A 30 metros",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "A 100 metros",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[La stânga]] é «à esquerda». [[Treizeci]] é 30 e pede [[de]]; 13 seria [[treisprezece]], sem [[de]]."
+  },
+  {
+    "id": "a1-u07.ex.069",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u07.v.librarie", "a1-u07.v.scoala", "a1-u07.v.vizavi-de"],
+      "grammar": ["a1-u07.g.artigo-a", "a1-u05.g.lugar"]
+    },
+    "prompt": "A livraria fica em frente da escola.",
+    "bank": ["de", "la", "este", "librărie", "școala", "librăria", "școală", "vizavi"],
+    "answers": [
+      ["librăria", "este", "vizavi", "de", "școală"],
+      ["vizavi", "de", "școală", "este", "librăria"]
+    ],
+    "sentence": "Librăria este vizavi de școală.",
+    "explanation": "Fala-se da livraria: [[-ie]] passa a [[-ia]]. A escola vem depois de [[de]] e fica sem artigo."
+  },
+  {
+    "id": "a1-u07.ex.070",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u07.v.a-merge", "a1-u07.v.a-trece", "a1-u07.v.drept-inainte", "a1-u07.v.pod"],
+      "grammar": ["a1-u07.g.verbos-e"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Mergeți drept înainte și treceți podul.",
+    "answers": [
+      "Siga sempre em frente e atravesse a ponte.",
+      "(Siga|Vá) (sempre em frente|em frente|sempre a direito) e (atravesse|passe) a ponte.",
+      "(O senhor |A senhora |)(segue|vai) (sempre em frente|em frente|sempre a direito) e (atravessa|passa) a ponte.",
+      "(Vocês |Os senhores |As senhoras |)(seguem|vão) (sempre em frente|em frente|sempre a direito) e (atravessam|passam) a ponte.",
+      "(Sigam|Vão) (sempre em frente|em frente|sempre a direito) e (atravessem|passem) a ponte."
+    ],
+    "explanation": "[[Drept înainte]] é «sempre em frente», e não «à direita». [[-eți]] é a forma de [[voi]] e da cortesia."
+  },
+  {
+    "id": "a1-u07.ex.071",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u07.v.a-merge"],
+      "grammar": ["a1-u07.g.verbos-e"]
+    },
+    "template": "— Unde {1}, Ana?\n— {2} la piață. Radu și Elena {3} la muzeu.",
+    "translation": "— Aonde vais, Ana?\n— Vou ao mercado. O Radu e a Elena vão ao museu.",
+    "blanks": [
+      {
+        "answers": ["mergi", "te duci"]
+      },
+      {
+        "answers": ["Merg", "Mă duc"]
+      },
+      {
+        "answers": ["merg", "se duc"]
+      }
+    ],
+    "explanation": "«Vou» e «vão» têm a mesma forma, que acaba na consoante. Com [[tu]], junta-se [[-i]]."
+  },
+  {
+    "id": "a1-u07.ex.072",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u07.v.parc", "a1-u07.v.aproape", "a1-u07.v.gara", "a1-u07.v.departe"],
+      "grammar": ["a1-u07.g.artigo-ul", "a1-u07.g.artigo-a"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O parque é perto, mas a estação é longe.",
+    "answers": [
+      "Parcul este aproape, dar gara este departe.",
+      "Parcul( este| e|-i| se află) aproape, (dar|însă) gara( este| e|-i| se află) departe."
+    ],
+    "explanation": "[[Parc]] acaba em consoante e junta [[-ul]]. [[Gară]] é feminino: o [[ă]] dá lugar ao [[a]]."
+  },
+  {
+    "id": "a1-u07.ex.073",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": [
+        "a1-u07.v.gara",
+        "a1-u07.v.muzeu",
+        "a1-u07.v.cafenea",
+        "a1-u07.v.banca",
+        "a1-u07.v.la-dreapta",
+        "a1-u07.v.departe"
+      ],
+      "grammar": []
+    },
+    "prompt": "Sunt la gară.\nMuzeul este departe.\nCafeneaua este la dreapta, lângă bancă.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "O café fica à direita, ao lado do banco.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "O museu fica ao lado da estação.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Quem escreve está no café.",
+        "correct": false
+      }
+    ],
+    "explanation": "Quem escreve está na estação, [[la gară]]. O museu é longe, [[departe]]; à direita, ao lado do banco, está o café."
+  },
+  {
+    "id": "a1-u07.ex.074",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u07.v.scoala"],
+      "grammar": ["a1-u07.g.artigo-ul", "a1-u07.g.artigo-a"]
+    },
+    "phrase": {
+      "target": "Fratele și sora sunt la școală.",
+      "source": "O irmão e a irmã estão na escola."
+    },
+    "alternatives": [],
+    "explanation": "[[Fratele]] e [[sora]] têm artigo. Em [[la școală]] ouve-se o [[ă]] fechado: depois de [[la]], o nome fica sem artigo."
+  }
+]

@@ -1,0 +1,985 @@
+[
+  {
+    "id": "a1-u05.v.casa",
+    "target": "casă",
+    "translations": ["casa"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "case",
+      "definite": "casa"
+    },
+    "marks": {
+      "target": "cas[ă]",
+      "plural": "cas[e]",
+      "definite": "cas[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem o casă la Brașov.",
+        "source": "Temos uma casa em Brașov."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[s]] é sempre o de «sol», mesmo entre vogais: «CA-să». Na nossa «casa» soa «z»; na romena, não."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/cas%C4%83"]
+  },
+  {
+    "id": "a1-u05.v.apartament",
+    "target": "apartament",
+    "translations": ["apartamento"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "apartamente",
+      "definite": "apartamentul"
+    },
+    "marks": {
+      "target": "apartament",
+      "plural": "apartament[e]",
+      "definite": "apartament[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am un apartament la Cluj.",
+        "source": "Tenho um apartamento em Cluj."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Acaba em «nt», com o «n» bem dito e sem vogal nasal: «a-par-ta-MÊNT»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/apartament"]
+  },
+  {
+    "id": "a1-u05.v.camera",
+    "target": "cameră",
+    "translations": ["divisão", "quarto"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "camere",
+      "definite": "camera"
+    },
+    "marks": {
+      "target": "camer[ă]",
+      "plural": "camer[e]",
+      "definite": "camer[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ana are o cameră la Iași.",
+        "source": "A Ana tem um quarto em Iași."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Pode ser um quarto, uma sala ou um escritório. Quando se contam as divisões de uma casa, a cozinha e a casa de banho ficam de fora."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início: «CA-mê-ră»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/camer%C4%83",
+      "https://en.wiktionary.org/wiki/camer%C4%83"
+    ]
+  },
+  {
+    "id": "a1-u05.v.in",
+    "target": "în",
+    "translations": ["em"],
+    "partOfSpeech": "preposition",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Sofia este în cameră.",
+        "source": "A Sofia está no quarto."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É «em» quando se está dentro de um espaço. O nome sozinho que vem a seguir não leva artigo: «no quarto» é [[în cameră]], e não [[în camera]]. Em romeno, o artigo definido cola-se ao fim da palavra: é a forma que as fichas mostram como «com artigo definido»."
+      },
+      {
+        "kind": "usage",
+        "text": "Antes de [[un]] e [[o]] muda de forma: [[într-un apartament]], «num apartamento»; [[într-o casă]], «numa casa». Por agora, basta reconheceres."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/%C3%AEn",
+      "https://dexonline.ro/definitie/%C3%AEntr-un"
+    ]
+  },
+  {
+    "id": "a1-u05.v.bucatarie",
+    "target": "bucătărie",
+    "translations": ["cozinha"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "bucătării",
+      "definite": "bucătăria"
+    },
+    "marks": {
+      "target": "bucătări[e]",
+      "plural": "bucătări[i]",
+      "definite": "bucătări[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ana este în bucătărie.",
+        "source": "A Ana está na cozinha."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no [[i]]: «bu-că-tă-RI-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/buc%C4%83t%C4%83rie"]
+  },
+  {
+    "id": "a1-u05.v.baie",
+    "target": "baie",
+    "translations": ["casa de banho"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "băi",
+      "definite": "baia"
+    },
+    "marks": {
+      "target": "bai[e]",
+      "plural": "băi",
+      "definite": "bai[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem două băi.",
+        "source": "Temos duas casas de banho."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Também quer dizer «banho»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São duas sílabas: «BA-iê». O plural, [[băi]], é uma só."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/baie", "https://en.wiktionary.org/wiki/baie"]
+  },
+  {
+    "id": "a1-u05.v.sufragerie",
+    "target": "sufragerie",
+    "translations": ["sala"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "sufragerii",
+      "definite": "sufrageria"
+    },
+    "marks": {
+      "target": "sufrageri[e]",
+      "plural": "sufrageri[i]",
+      "definite": "sufrageri[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Radu este în sufragerie.",
+        "source": "O Radu está na sala."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "No dia a dia é a sala de uma casa, de estar e de jantar, embora os dicionários só digam «sala de jantar». Nos anúncios e nas casas novas também vais encontrar [[living]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O [[g]] soa «dj» e a força está no [[i]]: «su-fra-djê-RI-ê»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/sufragerie",
+      "https://dexonline.ro/definitie/living",
+      "https://en.wiktionary.org/wiki/sufragerie"
+    ]
+  },
+  {
+    "id": "a1-u05.v.acasa",
+    "target": "acasă",
+    "translations": ["em casa"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Bogdan nu este acasă.",
+        "source": "O Bogdan não está em casa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É uma palavra só, sem nada antes. [[În casă]] também existe, mas é «dentro de casa», por oposição à rua."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/acas%C4%83"]
+  },
+  {
+    "id": "a1-u05.v.pat",
+    "target": "pat",
+    "translations": ["cama"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "paturi",
+      "definite": "patul"
+    },
+    "marks": {
+      "target": "pat",
+      "plural": "pat[uri]",
+      "definite": "pat[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am un pat în cameră.",
+        "source": "Tenho uma cama no quarto."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não é «pato»: [[pat]] é «cama»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pat"]
+  },
+  {
+    "id": "a1-u05.v.masa",
+    "target": "masă",
+    "translations": ["mesa", "refeição"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "mese",
+      "definite": "masa"
+    },
+    "marks": {
+      "target": "mas[ă]",
+      "plural": "mes[e]",
+      "definite": "mas[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem o masă în bucătărie.",
+        "source": "Temos uma mesa na cozinha."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não é a massa que se come: [[masă]] é «mesa». Também quer dizer «refeição», porque é à mesa que se come."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/mas%C4%83"]
+  },
+  {
+    "id": "a1-u05.v.scaun",
+    "target": "scaun",
+    "translations": ["cadeira"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "scaune",
+      "definite": "scaunul"
+    },
+    "marks": {
+      "target": "scaun",
+      "plural": "scaun[e]",
+      "definite": "scaun[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem patru scaune.",
+        "source": "Temos quatro cadeiras."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São duas sílabas, com a força na primeira: «SCA-un». O «s» é o de «sol» e o «n» ouve-se bem."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/scaun"]
+  },
+  {
+    "id": "a1-u05.v.dulap",
+    "target": "dulap",
+    "translations": ["armário"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "dulapuri",
+      "definite": "dulapul"
+    },
+    "marks": {
+      "target": "dulap",
+      "plural": "dulap[uri]",
+      "definite": "dulap[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ai un dulap în cameră?",
+        "source": "Tens um armário no quarto?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Serve para o da roupa, o dos livros e o da cozinha."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/dulap"]
+  },
+  {
+    "id": "a1-u05.v.usa",
+    "target": "ușă",
+    "translations": ["porta"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "uși",
+      "definite": "ușa"
+    },
+    "marks": {
+      "target": "uș[ă]",
+      "plural": "uș[i]",
+      "definite": "uș[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "În bucătărie sunt două uși.",
+        "source": "Na cozinha há duas portas."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "[[Ușă]] soa «U-chă». O plural, [[uși]], é uma só sílaba: «uch», com um «i» final muito leve."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/u%C8%99%C4%83",
+      "https://en.wiktionary.org/wiki/u%C8%99%C4%83",
+      "https://en.wiktionary.org/wiki/u%C8%99i"
+    ]
+  },
+  {
+    "id": "a1-u05.v.fereastra",
+    "target": "fereastră",
+    "translations": ["janela"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "ferestre",
+      "definite": "fereastra"
+    },
+    "marks": {
+      "target": "fereastr[ă]",
+      "plural": "ferestr[e]",
+      "definite": "fereastr[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem o fereastră în baie.",
+        "source": "Temos uma janela na casa de banho."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está em [[ea]], que se diz de uma só vez: «fê-REAS-tră», com o «s» de «sol»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/fereastr%C4%83",
+      "https://en.wiktionary.org/wiki/fereastr%C4%83"
+    ]
+  },
+  {
+    "id": "a1-u05.v.lampa",
+    "target": "lampă",
+    "translations": ["candeeiro"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "lămpi",
+      "definite": "lampa"
+    },
+    "marks": {
+      "target": "lamp[ă]",
+      "plural": "lămp[i]",
+      "definite": "lamp[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am o lampă în cameră.",
+        "source": "Tenho um candeeiro no quarto."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não é a lâmpada: [[lampă]] é o candeeiro. A lâmpada diz-se [[bec]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O «m» ouve-se, com os lábios fechados, e o [[a]] não fica nasal: «LAM-pă»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/lamp%C4%83", "https://dexonline.ro/definitie/bec"]
+  },
+  {
+    "id": "a1-u05.v.pe",
+    "target": "pe",
+    "translations": ["em cima de", "em"],
+    "partOfSpeech": "preposition",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Pe masă sunt trei cărți.",
+        "source": "Na mesa há três livros."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Quando uma coisa está em cima da mesa, diz-se [[pe masă]]. Em português basta «na mesa», mas [[în]] aqui não serve: seria «dentro»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pe"]
+  },
+  {
+    "id": "a1-u05.v.sub",
+    "target": "sub",
+    "translations": ["debaixo de"],
+    "partOfSpeech": "preposition",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Sub pat este o geantă.",
+        "source": "Debaixo da cama há uma mala."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Basta uma palavra, sem o nosso «de»: [[sub pat]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/sub"]
+  },
+  {
+    "id": "a1-u05.v.langa",
+    "target": "lângă",
+    "translations": ["ao lado de", "junto a"],
+    "partOfSpeech": "preposition",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Radu este lângă ușă.",
+        "source": "O Radu está ao lado da porta."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[â]] soa como o «e» de «de», e o «n» ouve-se bem: «LÂN-gă»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/l%C3%A2ng%C4%83",
+      "https://en.wiktionary.org/wiki/l%C3%A2ng%C4%83"
+    ]
+  },
+  {
+    "id": "a1-u05.v.la",
+    "target": "la",
+    "translations": ["em", "a"],
+    "partOfSpeech": "preposition",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Elena este la ușă.",
+        "source": "A Elena está à porta."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Indica um ponto ou uma cidade, sem dizer que se está dentro: [[la ușă]], [[la Brașov]]. Já o conheces de [[locuiesc la]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/la"]
+  },
+  {
+    "id": "a1-u05.v.din",
+    "target": "din",
+    "translations": ["de"],
+    "partOfSpeech": "preposition",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "un scaun din bucătărie",
+        "source": "uma cadeira da cozinha"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Diz de que lugar é ou de onde vem uma pessoa ou uma coisa. Já o conheces de [[sunt din]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/din"]
+  },
+  {
+    "id": "a1-u05.v.aici",
+    "target": "aici",
+    "translations": ["aqui"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Sunt aici!",
+        "source": "Estou aqui!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Soa «a-ITCH», com um «i» final muito leve."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/aici", "https://en.wiktionary.org/wiki/aici"]
+  },
+  {
+    "id": "a1-u05.v.cana",
+    "target": "cană",
+    "translations": ["caneca"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "căni",
+      "definite": "cana"
+    },
+    "marks": {
+      "target": "can[ă]",
+      "plural": "căn[i]",
+      "definite": "can[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Pe masă este o cană.",
+        "source": "Na mesa há uma caneca."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não é «cana»: [[cană]] é «caneca»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/can%C4%83"]
+  },
+  {
+    "id": "a1-u05.v.canapea",
+    "target": "canapea",
+    "translations": ["sofá"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "canapele",
+      "definite": "canapeaua"
+    },
+    "marks": {
+      "target": "canap[ea]",
+      "plural": "canap[ele]",
+      "definite": "canapea[ua]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Vlad este pe canapea.",
+        "source": "O Vlad está no sofá."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim, e [[ea]] diz-se de uma só vez: «ca-na-PEA»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/canapea"]
+  },
+  {
+    "id": "a1-u05.v.mare",
+    "target": "mare",
+    "translations": ["grande"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "mare",
+      "masculine-plural": "mari",
+      "feminine-plural": "mari"
+    },
+    "marks": {
+      "target": "mar[e]",
+      "feminine": "mar[e]",
+      "masculine-plural": "mar[i]",
+      "feminine-plural": "mar[i]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem o bucătărie mare.",
+        "source": "Temos uma cozinha grande."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Há outra palavra igual que quer dizer «mar». A frase mostra qual é."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/mare"]
+  },
+  {
+    "id": "a1-u05.v.mic",
+    "target": "mic",
+    "translations": ["pequeno"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "mică",
+      "masculine-plural": "mici",
+      "feminine-plural": "mici"
+    },
+    "marks": {
+      "target": "mic",
+      "feminine": "mic[ă]",
+      "masculine-plural": "mic[i]",
+      "feminine-plural": "mic[i]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ana are o cameră mică.",
+        "source": "A Ana tem um quarto pequeno."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "[[Mici]] é uma só sílaba e soa quase «mitch»: antes de [[i]], o [[c]] passa a «tch»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/mic", "https://en.wiktionary.org/wiki/mici"]
+  },
+  {
+    "id": "a1-u05.v.nou",
+    "target": "nou",
+    "translations": ["novo"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "nouă",
+      "masculine-plural": "noi",
+      "feminine-plural": "noi"
+    },
+    "marks": {
+      "target": "nou",
+      "feminine": "nou[ă]",
+      "masculine-plural": "no[i]",
+      "feminine-plural": "no[i]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am un telefon nou.",
+        "source": "Tenho um telemóvel novo."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Uma só sílaba, com o «u» bem ouvido no fim: «nôu»."
+      },
+      {
+        "kind": "usage",
+        "text": "[[Nouă]] também é «nove» e [[noi]] também é «nós». Para a idade das pessoas («ele é novo») usa-se outra palavra."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/nou", "https://en.wiktionary.org/wiki/nou"]
+  },
+  {
+    "id": "a1-u05.v.vechi",
+    "target": "vechi",
+    "translations": ["velho", "antigo"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "veche",
+      "masculine-plural": "vechi",
+      "feminine-plural": "vechi"
+    },
+    "marks": {
+      "target": "vech[i]",
+      "feminine": "vech[e]",
+      "masculine-plural": "vech[i]",
+      "feminine-plural": "vech[i]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Mihai are un ceas vechi.",
+        "source": "O Mihai tem um relógio velho."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Diz-se das coisas. Para a idade das pessoas usa-se outra palavra."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Soa quase «vêc», com um «i» final muito leve. No feminino, [[veche]] soa «VÊ-quê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/vechi", "https://en.wiktionary.org/wiki/vechi"]
+  },
+  {
+    "id": "a1-u05.v.bun",
+    "target": "bun",
+    "translations": ["bom"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "bună",
+      "masculine-plural": "buni",
+      "feminine-plural": "bune"
+    },
+    "marks": {
+      "target": "bun",
+      "feminine": "bun[ă]",
+      "masculine-plural": "bun[i]",
+      "feminine-plural": "bun[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Este un doctor bun.",
+        "source": "É um bom médico."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Já conheces o feminino, de [[noapte bună]]. Em [[bună ziua]] vem antes do nome, mas o lugar normal é depois."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/bun"]
+  },
+  {
+    "id": "a1-u05.v.foarte",
+    "target": "foarte",
+    "translations": ["muito"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Sunt foarte bine, mulțumesc!",
+        "source": "Estou muito bem, obrigada!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não é «forte»: [[foarte]] é «muito»."
+      },
+      {
+        "kind": "usage",
+        "text": "Acompanha palavras como «grande» e «bem»: [[foarte mare]], [[foarte bine]]. «Muitos livros» diz-se de outra maneira."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/foarte"]
+  },
+  {
+    "id": "a1-u05.v.dar",
+    "target": "dar",
+    "translations": ["mas"],
+    "partOfSpeech": "conjunction",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am un telefon vechi, dar bun.",
+        "source": "Tenho um telemóvel velho, mas bom."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não é o nosso verbo «dar»: [[dar]] é «mas»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/dar"]
+  },
+  {
+    "id": "a1-u05.v.garsoniera",
+    "target": "garsonieră",
+    "translations": ["estúdio", "T0"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "garsoniere",
+      "definite": "garsoniera"
+    },
+    "marks": {
+      "target": "garsonier[ă]",
+      "plural": "garsonier[e]",
+      "definite": "garsonier[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Bogdan are o garsonieră.",
+        "source": "O Bogdan tem um estúdio."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É uma casa com uma só divisão, além da casa de banho e, às vezes, da cozinha."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São cinco sílabas: «gar-sô-ni-Ê-ră»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/garsonier%C4%83"]
+  },
+  {
+    "id": "a1-u05.v.mobilat",
+    "target": "mobilat",
+    "translations": ["mobilado"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "mobilată",
+      "masculine-plural": "mobilați",
+      "feminine-plural": "mobilate"
+    },
+    "marks": {
+      "target": "mobilat",
+      "feminine": "mobilat[ă]",
+      "masculine-plural": "mobilaț[i]",
+      "feminine-plural": "mobilat[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem un apartament mobilat.",
+        "source": "Temos um apartamento mobilado."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/mobilat"]
+  },
+  {
+    "id": "a1-u05.v.modern",
+    "target": "modern",
+    "translations": ["moderno"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "modernă",
+      "masculine-plural": "moderni",
+      "feminine-plural": "moderne"
+    },
+    "marks": {
+      "target": "modern",
+      "feminine": "modern[ă]",
+      "masculine-plural": "modern[i]",
+      "feminine-plural": "modern[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem o baie modernă.",
+        "source": "Temos uma casa de banho moderna."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/modern"]
+  },
+  {
+    "id": "a1-u05.v.televizor",
+    "target": "televizor",
+    "translations": ["televisão", "televisor"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "televizoare",
+      "definite": "televizorul"
+    },
+    "marks": {
+      "target": "televizor",
+      "plural": "televizoar[e]",
+      "definite": "televizor[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "În cameră este un televizor.",
+        "source": "No quarto há uma televisão."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É o aparelho. O plural muda como o de [[telefon]]: [[televizoare]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/televizor"]
+  }
+]

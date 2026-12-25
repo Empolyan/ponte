@@ -1,0 +1,1024 @@
+[
+  {
+    "id": "a1-u06.v.zi",
+    "target": "zi",
+    "translations": ["dia"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "zile",
+      "definite": "ziua"
+    },
+    "marks": {
+      "target": "zi",
+      "plural": "zi[le]",
+      "definite": "zi[ua]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem două zile la Brașov.",
+        "source": "Temos dois dias em Brașov."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Em romeno é feminino: [[o zi]], [[două zile]]. [[Ziua]], que já conheces de [[bună ziua]], é a forma com artigo."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/zi", "https://en.wiktionary.org/wiki/zi"]
+  },
+  {
+    "id": "a1-u06.v.saptamana",
+    "target": "săptămână",
+    "translations": ["semana"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "săptămâni",
+      "definite": "săptămâna"
+    },
+    "marks": {
+      "target": "săptămân[ă]",
+      "plural": "săptămân[i]",
+      "definite": "săptămân[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "O săptămână are șapte zile.",
+        "source": "Uma semana tem sete dias."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no [[â]], que soa como o «e» de «de»: «săp-tă-MÂ-nă»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/s%C4%83pt%C4%83m%C3%A2n%C4%83",
+      "https://en.wiktionary.org/wiki/s%C4%83pt%C4%83m%C3%A2n%C4%83"
+    ]
+  },
+  {
+    "id": "a1-u06.v.astazi",
+    "target": "astăzi",
+    "translations": ["hoje"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Astăzi sunt acasă.",
+        "source": "Hoje estou em casa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início: «AS-tăz», com um «i» final muito leve."
+      },
+      {
+        "kind": "usage",
+        "text": "A falar, ouves muito a forma curta [[azi]]."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/ast%C4%83zi",
+      "https://dexonline.ro/definitie/azi",
+      "https://en.wiktionary.org/wiki/ast%C4%83zi"
+    ]
+  },
+  {
+    "id": "a1-u06.v.luni",
+    "target": "luni",
+    "translations": ["segunda-feira"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "luni",
+      "definite": "lunea"
+    },
+    "marks": {
+      "target": "luni",
+      "plural": "luni",
+      "definite": "lun[ea]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Luni sunt la Iași.",
+        "source": "Na segunda-feira estou em Iași."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Escreve-se com minúscula. Sozinho, já quer dizer «na segunda-feira»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "É uma só sílaba: «lun», com o «n» bem dito e um «i» final muito leve."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/luni"]
+  },
+  {
+    "id": "a1-u06.v.marti",
+    "target": "marți",
+    "translations": ["terça-feira"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "marți",
+      "definite": "marțea"
+    },
+    "marks": {
+      "target": "marți",
+      "plural": "marți",
+      "definite": "marț[ea]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Marți nu sunt acasă.",
+        "source": "Na terça-feira não estou em casa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "É uma só sílaba: «marts», com um «i» final muito leve."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/mar%C8%9Bi",
+      "https://en.wiktionary.org/wiki/mar%C8%9Bi"
+    ]
+  },
+  {
+    "id": "a1-u06.v.miercuri",
+    "target": "miercuri",
+    "translations": ["quarta-feira"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "miercuri",
+      "definite": "miercurea"
+    },
+    "marks": {
+      "target": "miercuri",
+      "plural": "miercuri",
+      "definite": "miercur[ea]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Miercuri Ana este la Cluj.",
+        "source": "Na quarta-feira a Ana está em Cluj."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início: «MIÊR-cur», com um «i» final muito leve."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/miercuri",
+      "https://en.wiktionary.org/wiki/miercuri"
+    ]
+  },
+  {
+    "id": "a1-u06.v.joi",
+    "target": "joi",
+    "translations": ["quinta-feira"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "joi",
+      "definite": "joia"
+    },
+    "marks": {
+      "target": "joi",
+      "plural": "joi",
+      "definite": "joi[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Joi suntem la Brașov.",
+        "source": "Na quinta-feira estamos em Brașov."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Começa pelo «j» de «já»: «jôi»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/joi", "https://en.wiktionary.org/wiki/joi"]
+  },
+  {
+    "id": "a1-u06.v.vineri",
+    "target": "vineri",
+    "translations": ["sexta-feira"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "vineri",
+      "definite": "vinerea"
+    },
+    "marks": {
+      "target": "vineri",
+      "plural": "vineri",
+      "definite": "viner[ea]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Vineri ești acasă?",
+        "source": "Na sexta-feira estás em casa?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início: «VI-nêr», com um «i» final muito leve."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/vineri", "https://en.wiktionary.org/wiki/vineri"]
+  },
+  {
+    "id": "a1-u06.v.sambata",
+    "target": "sâmbătă",
+    "translations": ["sábado"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "sâmbete",
+      "definite": "sâmbăta"
+    },
+    "marks": {
+      "target": "sâmbăt[ă]",
+      "plural": "sâmbet[e]",
+      "definite": "sâmbăt[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Sâmbătă sunt la Porto.",
+        "source": "No sábado estou no Porto."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[â]] soa como o «e» de «de», sem ficar nasal, e o «m» ouve-se bem: «SÂM-bă-tă»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/s%C3%A2mb%C4%83t%C4%83",
+      "https://en.wiktionary.org/wiki/s%C3%A2mb%C4%83t%C4%83"
+    ]
+  },
+  {
+    "id": "a1-u06.v.duminica",
+    "target": "duminică",
+    "translations": ["domingo"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "duminici",
+      "definite": "duminica"
+    },
+    "marks": {
+      "target": "duminic[ă]",
+      "plural": "duminic[i]",
+      "definite": "duminic[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Astăzi este duminică.",
+        "source": "Hoje é domingo."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no primeiro [[i]]: «du-MI-ni-că»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/duminic%C4%83",
+      "https://en.wiktionary.org/wiki/duminic%C4%83"
+    ]
+  },
+  {
+    "id": "a1-u06.v.a-asculta",
+    "target": "a asculta",
+    "translations": ["ouvir", "escutar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "ascult",
+      "present-2sg": "asculți",
+      "present-3sg": "ascultă",
+      "present-1pl": "ascultăm",
+      "present-2pl": "ascultați",
+      "present-3pl": "ascultă"
+    },
+    "marks": {
+      "present-1sg": "ascult",
+      "present-2sg": "asculț[i]",
+      "present-3sg": "ascult[ă]",
+      "present-1pl": "ascult[ăm]",
+      "present-2pl": "ascult[ați]",
+      "present-3pl": "ascult[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nu asculți!",
+        "source": "Não estás a ouvir!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É ouvir com atenção, de propósito: música, rádio ou uma pessoa. Ouvir um barulho diz-se com outro verbo."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/asculta",
+      "https://dexonline.ro/definitie/auzi",
+      "https://en.wiktionary.org/wiki/asculta"
+    ]
+  },
+  {
+    "id": "a1-u06.v.a-lucra",
+    "target": "a lucra",
+    "translations": ["trabalhar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "lucrez",
+      "present-2sg": "lucrezi",
+      "present-3sg": "lucrează",
+      "present-1pl": "lucrăm",
+      "present-2pl": "lucrați",
+      "present-3pl": "lucrează"
+    },
+    "marks": {
+      "present-1sg": "lucr[ez]",
+      "present-2sg": "lucr[ezi]",
+      "present-3sg": "lucr[ează]",
+      "present-1pl": "lucr[ăm]",
+      "present-2pl": "lucr[ați]",
+      "present-3pl": "lucr[ează]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Lucrez la Porto.",
+        "source": "Trabalho no Porto."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não é «lucrar»: [[a lucra]] é «trabalhar»."
+      },
+      {
+        "kind": "usage",
+        "text": "No teletrabalho ouve-se sobretudo [[lucrez de acasă]], «trabalho a partir de casa»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/lucra", "https://en.wiktionary.org/wiki/lucrez"]
+  },
+  {
+    "id": "a1-u06.v.muzica",
+    "target": "muzică",
+    "translations": ["música"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "definite": "muzica"
+    },
+    "marks": {
+      "target": "muzic[ă]",
+      "definite": "muzic[a]"
+    },
+    "missingForms": ["plural"],
+    "examples": [
+      {
+        "target": "Este muzică portugheză.",
+        "source": "É música portuguesa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É a música em geral. «Uma música», no sentido de canção, diz-se [[un cântec]]."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/muzic%C4%83",
+      "https://dexonline.ro/definitie/c%C3%A2ntec"
+    ]
+  },
+  {
+    "id": "a1-u06.v.birou",
+    "target": "birou",
+    "translations": ["escritório", "secretária"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "birouri",
+      "definite": "biroul"
+    },
+    "marks": {
+      "target": "birou",
+      "plural": "biro[uri]",
+      "definite": "birou[l]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Astăzi sunt la birou.",
+        "source": "Hoje estou no escritório."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É o escritório e também a secretária, a mesa onde se trabalha."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim, e o [[u]] ouve-se bem: «bi-RÔU»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/birou", "https://en.wiktionary.org/wiki/birou"]
+  },
+  {
+    "id": "a1-u06.v.de-luni-pana-vineri",
+    "target": "de luni până vineri",
+    "translations": ["de segunda a sexta-feira"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nu sunt acasă de luni până vineri.",
+        "source": "Não estou em casa de segunda a sexta-feira."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "[[Până]] é «até». Serve com quaisquer dias: [[de joi până duminică]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/p%C3%A2n%C4%83"]
+  },
+  {
+    "id": "a1-u06.v.a-invata",
+    "target": "a învăța",
+    "translations": ["aprender", "estudar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "învăț",
+      "present-2sg": "înveți",
+      "present-3sg": "învață",
+      "present-1pl": "învățăm",
+      "present-2pl": "învățați",
+      "present-3pl": "învață"
+    },
+    "marks": {
+      "present-1sg": "învăț",
+      "present-2sg": "înveț[i]",
+      "present-3sg": "învaț[ă]",
+      "present-1pl": "învăț[ăm]",
+      "present-2pl": "învăț[ați]",
+      "present-3pl": "învaț[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Învăț acasă.",
+        "source": "Estudo em casa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Tanto é aprender uma coisa como estudar, em casa ou na escola."
+      },
+      {
+        "kind": "usage",
+        "text": "O meio da palavra também muda: [[învăț]], [[înveți]], [[învață]]."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/%C3%AEnv%C4%83%C8%9Ba",
+      "https://en.wiktionary.org/wiki/%C3%AEnv%C4%83%C8%9Ba"
+    ]
+  },
+  {
+    "id": "a1-u06.v.cuvant",
+    "target": "cuvânt",
+    "translations": ["palavra"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "cuvinte",
+      "definite": "cuvântul"
+    },
+    "marks": {
+      "target": "cuvânt",
+      "plural": "cuvint[e]",
+      "definite": "cuvânt[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Este un cuvânt nou.",
+        "source": "É uma palavra nova."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "No plural, o [[â]] passa a [[i]]: [[un cuvânt]], [[două cuvinte]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim. O [[â]] soa como o «e» de «de», e o «n» ouve-se bem: «cu-VÂNT»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/cuv%C3%A2nt",
+      "https://en.wiktionary.org/wiki/cuv%C3%A2nt",
+      "https://en.wiktionary.org/wiki/cuvinte"
+    ]
+  },
+  {
+    "id": "a1-u06.v.lectie",
+    "target": "lecție",
+    "translations": ["aula", "lição"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "lecții",
+      "definite": "lecția"
+    },
+    "marks": {
+      "target": "lecți[e]",
+      "plural": "lecți[i]",
+      "definite": "lecți[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Astăzi nu avem lecții.",
+        "source": "Hoje não temos aulas."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[c]] ouve-se: «LÊC-tsi-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/lec%C8%9Bie"]
+  },
+  {
+    "id": "a1-u06.v.a-dansa",
+    "target": "a dansa",
+    "translations": ["dançar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "dansez",
+      "present-2sg": "dansezi",
+      "present-3sg": "dansează",
+      "present-1pl": "dansăm",
+      "present-2pl": "dansați",
+      "present-3pl": "dansează"
+    },
+    "marks": {
+      "present-1sg": "dans[ez]",
+      "present-2sg": "dans[ezi]",
+      "present-3sg": "dans[ează]",
+      "present-1pl": "dans[ăm]",
+      "present-2pl": "dans[ați]",
+      "present-3pl": "dans[ează]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nu dansez foarte bine.",
+        "source": "Não danço muito bem."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É do modelo de [[a lucra]]: [[lucrez]], [[dansez]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/dansa"]
+  },
+  {
+    "id": "a1-u06.v.radio",
+    "target": "radio",
+    "translations": ["rádio"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "radiouri",
+      "definite": "radioul"
+    },
+    "marks": {
+      "target": "radio",
+      "plural": "radio[uri]",
+      "definite": "radio[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ascultăm muzică la radio.",
+        "source": "Ouvimos música na rádio."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Acaba em «ô» e não em «u»: «RA-di-ô»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/radio"]
+  },
+  {
+    "id": "a1-u06.v.in-fiecare-zi",
+    "target": "în fiecare zi",
+    "translations": ["todos os dias"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Lucrez în fiecare zi.",
+        "source": "Trabalho todos os dias."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "À letra, é «em cada dia». Por isso, o nome fica no singular: [[zi]], e não [[zile]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/fiecare", "https://en.wiktionary.org/wiki/fiecare"]
+  },
+  {
+    "id": "a1-u06.v.a-vorbi",
+    "target": "a vorbi",
+    "translations": ["falar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "vorbesc",
+      "present-2sg": "vorbești",
+      "present-3sg": "vorbește",
+      "present-1pl": "vorbim",
+      "present-2pl": "vorbiți",
+      "present-3pl": "vorbesc"
+    },
+    "marks": {
+      "present-1sg": "vorb[esc]",
+      "present-2sg": "vorb[ești]",
+      "present-3sg": "vorb[ește]",
+      "present-1pl": "vorb[im]",
+      "present-2pl": "vorb[iți]",
+      "present-3pl": "vorb[esc]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Vorbim românește cu Mihai.",
+        "source": "Falamos romeno com o Mihai."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Já dizias de cor [[vorbesc românește]]. Agora tens o verbo inteiro."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/vorbi",
+      "https://en.wiktionary.org/wiki/vorbe%C8%99te"
+    ]
+  },
+  {
+    "id": "a1-u06.v.a-locui",
+    "target": "a locui",
+    "translations": ["morar", "viver"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "locuiesc",
+      "present-2sg": "locuiești",
+      "present-3sg": "locuiește",
+      "present-1pl": "locuim",
+      "present-2pl": "locuiți",
+      "present-3pl": "locuiesc"
+    },
+    "marks": {
+      "present-1sg": "locui[esc]",
+      "present-2sg": "locui[ești]",
+      "present-3sg": "locui[ește]",
+      "present-1pl": "locu[im]",
+      "present-2pl": "locu[iți]",
+      "present-3pl": "locui[esc]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Unde locuiți?",
+        "source": "Onde mora a senhora?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Já conhecias [[locuiesc la]]. Com cidades também se usa [[în]]: [[locuiesc în Cluj]]."
+      },
+      {
+        "kind": "usage",
+        "text": "O [[i]] do fim mantém-se antes de [[-esc]]: [[locuiesc]]. Com [[noi]] e [[voi]] fica um só: [[locuim]], [[locuiți]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/locui"]
+  },
+  {
+    "id": "a1-u06.v.a-citi",
+    "target": "a citi",
+    "translations": ["ler"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "citesc",
+      "present-2sg": "citești",
+      "present-3sg": "citește",
+      "present-1pl": "citim",
+      "present-2pl": "citiți",
+      "present-3pl": "citesc"
+    },
+    "marks": {
+      "present-1sg": "cit[esc]",
+      "present-2sg": "cit[ești]",
+      "present-3sg": "cit[ește]",
+      "present-1pl": "cit[im]",
+      "present-2pl": "cit[iți]",
+      "present-3pl": "cit[esc]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Citești un ziar?",
+        "source": "Estás a ler um jornal?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não é «citar»: [[a citi]] é «ler»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Começa pelo som de «tchau»: [[citesc]] soa «tchi-TÊSC»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/citi",
+      "https://en.wiktionary.org/wiki/cite%C8%99te"
+    ]
+  },
+  {
+    "id": "a1-u06.v.romana",
+    "target": "română",
+    "translations": ["romeno (língua)"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "definite": "româna"
+    },
+    "marks": {
+      "target": "român[ă]",
+      "definite": "român[a]"
+    },
+    "missingForms": ["plural"],
+    "examples": [
+      {
+        "target": "Învăț română.",
+        "source": "Estou a aprender romeno."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É o nome da língua. Uma mulher da Roménia é [[româncă]]."
+      },
+      {
+        "kind": "usage",
+        "text": "Com [[a vorbi]], tanto ouves [[vorbesc română]] como [[vorbesc românește]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/rom%C3%A2n%C4%83"]
+  },
+  {
+    "id": "a1-u06.v.engleza",
+    "target": "engleză",
+    "translations": ["inglês (língua)"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "definite": "engleza"
+    },
+    "marks": {
+      "target": "englez[ă]",
+      "definite": "englez[a]"
+    },
+    "missingForms": ["plural"],
+    "examples": [
+      {
+        "target": "Vorbiți engleză?",
+        "source": "Fala inglês?"
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/englez%C4%83"]
+  },
+  {
+    "id": "a1-u06.v.franceza",
+    "target": "franceză",
+    "translations": ["francês (língua)"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "definite": "franceza"
+    },
+    "marks": {
+      "target": "francez[ă]",
+      "definite": "francez[a]"
+    },
+    "missingForms": ["plural"],
+    "examples": [
+      {
+        "target": "Nu vorbesc franceză.",
+        "source": "Não falo francês."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[c]] antes de [[e]] soa «tch» e o «n» ouve-se: «fran-TCHÊ-ză»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/francez%C4%83"]
+  },
+  {
+    "id": "a1-u06.v.putin",
+    "target": "puțin",
+    "translations": ["pouco", "um pouco"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Citesc puțin.",
+        "source": "Leio pouco."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Também é «um pouco»: [[Vorbesc puțin românește]] é o que vais dizer muitas vezes na Roménia."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim e o «n» ouve-se bem: «pu-TSIN»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/pu%C8%9Bin",
+      "https://en.wiktionary.org/wiki/pu%C8%9Bin"
+    ]
+  },
+  {
+    "id": "a1-u06.v.si-eu",
+    "target": "și eu",
+    "translations": ["eu também"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "— Sunt acasă. — Și eu!",
+        "source": "— Estou em casa. — Eu também!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Além de «e», [[și]] quer dizer «também». Nesse caso vem antes da pessoa: [[și tu]], «tu também»; [[și Ana]], «a Ana também»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C8%99i"]
+  },
+  {
+    "id": "a1-u06.v.singur",
+    "target": "singur",
+    "translations": ["sozinho"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "singură",
+      "masculine-plural": "singuri",
+      "feminine-plural": "singure"
+    },
+    "marks": {
+      "target": "singur",
+      "feminine": "singur[ă]",
+      "masculine-plural": "singur[i]",
+      "feminine-plural": "singur[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Radu nu locuiește singur.",
+        "source": "O Radu não mora sozinho."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O «n» ouve-se e o [[i]] não fica nasal: «SIN-gur»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/singur", "https://en.wiktionary.org/wiki/singur"]
+  },
+  {
+    "id": "a1-u06.v.mereu",
+    "target": "mereu",
+    "translations": ["sempre"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Pufi este mereu pe canapea.",
+        "source": "O Pufi está sempre no sofá."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim: «mê-RÊU»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/mereu"]
+  },
+  {
+    "id": "a1-u06.v.obisnuit",
+    "target": "obișnuit",
+    "translations": ["normal", "habitual"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "obișnuită",
+      "masculine-plural": "obișnuiți",
+      "feminine-plural": "obișnuite"
+    },
+    "marks": {
+      "target": "obișnuit",
+      "feminine": "obișnuit[ă]",
+      "masculine-plural": "obișnuiț[i]",
+      "feminine-plural": "obișnuit[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Astăzi este o zi obișnuită.",
+        "source": "Hoje é um dia normal."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São quatro sílabas, com a força no segundo [[i]]: «ô-bich-nu-IT»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/obi%C8%99nuit",
+      "https://en.wiktionary.org/wiki/obi%C8%99nuit"
+    ]
+  }
+]
