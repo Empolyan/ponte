@@ -3,6 +3,7 @@ import type { AnswerResult } from '../answers/gradeWritten.ts';
 import { idSchema } from '../schemas/common.ts';
 import type { SessionPlan } from '../session/plan.ts';
 import { firstAttempts, isFinished, summarizeSession, type Session } from '../session/session.ts';
+import { trainedItems } from '../session/trainedItems.ts';
 import { dayOf } from './calendar.ts';
 
 const PROGRESS_VERSION = 2;
@@ -234,25 +235,4 @@ export function recordSession(
         ? dayOf(session.startedAt, timeZone)
         : progress.reviewedOn,
   };
-}
-
-/** Itens treinados num passo, com o resultado de cada um. */
-function trainedItems(
-  { step: stepId, outcome, fields }: Session['log'][number],
-  plan: SessionPlan,
-): [id: string, result: AnswerResult][] {
-  if (outcome === 'seen' || outcome === 'skipped') return [];
-  const step = plan.steps.find(({ id }) => id === stepId);
-  const exercise = step?.type === 'exercise' && plan.exercises.get(step.exercise);
-  if (!exercise) return [];
-  const { vocab, grammar } = exercise.trains;
-  return [...new Set([...vocab, ...grammar])].map((id) => {
-    if (exercise.type !== 'matchPairs') return [id, outcome];
-    // Trocar dois pares não quer dizer que se falharam os outros.
-    const texts = plan.wordTexts.get(id) ?? [];
-    const pair = exercise.pairs.findIndex(({ target }) =>
-      texts.some((text) => ` ${target} `.includes(` ${text} `)),
-    );
-    return [id, fields[pair] ?? outcome];
-  });
 }
