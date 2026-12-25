@@ -201,6 +201,10 @@ export async function walkLesson(
     );
     if (step.type !== 'exercise') {
       await onScreen?.(`${lesson.id} ${step.type}`);
+      if (step.type === 'grammar' && onScreen) {
+        await page.getByText('Ver a explicação completa').click();
+        await onScreen(`${lesson.id} grammar aberta`);
+      }
       await next.click();
       continue;
     }

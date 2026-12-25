@@ -36,7 +36,7 @@ export function ContentStep({ step, unit }: { step: ContentStepData; unit: Unit 
       const note = unit.grammar.find(({ id }) => id === step.note);
       return (
         <ContentFrame id={step.id} text={note ? grammarText(note) : ''}>
-          {note && <GrammarNoteBody note={note} />}
+          {note && <GrammarNoteBody note={note} isLesson />}
         </ContentFrame>
       );
     }
