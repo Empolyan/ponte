@@ -86,6 +86,10 @@
     ],
     "notes": [
       {
+        "kind": "falseFriend",
+        "text": "Lembra «magazine» e «armazém», mas é uma loja qualquer."
+      },
+      {
         "kind": "pronunciation",
         "text": "A força está no fim: «ma-ga-ZIN», com o «n» bem dito."
       }
@@ -235,6 +239,10 @@
       {
         "kind": "falseFriend",
         "text": "Não é «estrada»: [[stradă]] é a rua de uma cidade ou de uma aldeia."
+      },
+      {
+        "kind": "usage",
+        "text": "«Na rua» diz-se com [[pe]], e não com [[în]]: [[pe stradă]], [[pe o stradă mică]]."
       }
     ],
     "sources": [
@@ -271,7 +279,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "São duas sílabas: «PIA-tsă»."
+        "text": "São duas sílabas, com um «i» breve colado ao «a»: «PIÁ-tsă»."
       }
     ],
     "sources": [
@@ -322,8 +330,8 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Este o farmacie aici?",
-        "source": "Há aqui uma farmácia?"
+        "target": "Este o farmacie pe aici?",
+        "source": "Há uma farmácia por aqui?"
       }
     ],
     "notes": [
@@ -465,14 +473,18 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Scuzați-mă, este o bancă aici?",
-        "source": "Desculpe, há aqui um banco?"
+        "target": "Scuzați-mă, este o bancă pe aici?",
+        "source": "Desculpe, há um banco por aqui?"
       }
     ],
     "notes": [
       {
         "kind": "register",
         "text": "É a forma de cortesia, boa para falar com um desconhecido na rua. A um amigo basta [[scuze]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está em «za», e o [[i]] mal se ouve: «scu-ZATS-mă»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/scuza"]
@@ -566,8 +578,8 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Farmacia este la colț.",
-        "source": "A farmácia fica na esquina."
+        "target": "Banca este la colț.",
+        "source": "O banco fica na esquina."
       }
     ],
     "notes": [
@@ -671,6 +683,10 @@
       {
         "kind": "usage",
         "text": "É «ir», a pé ou de outra maneira, e também «andar». [[Mergem?]] é o nosso «vamos?»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Em [[merg]], o [[g]] é o de «gato». Antes de [[i]] e de [[e]], soa «dj»: [[mergi]], [[merge]]."
       }
     ],
     "sources": [
@@ -796,7 +812,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "A força está no segundo [[e]]: «ân-tsê-LÊ-djê»."
+        "text": "A força está no segundo [[e]]: «ân-tsê-LÊ-djê». O «â» soa como o «e» de «de», e o «n» ouve-se bem."
       }
     ],
     "sources": [
@@ -825,7 +841,7 @@
       },
       {
         "kind": "usage",
-        "text": "[[Stânga]] e [[dreapta]] já trazem o artigo e guardam-no aqui, mesmo depois de [[la]]. São expressões fixas."
+        "text": "Aqui, [[stânga]] acaba sempre em [[a]], venha depois de [[la]], [[în]] ou [[pe]]. É uma expressão fixa, tal como «à direita»: aprende-a inteira, sem lhe aplicar a regra do nome sem artigo."
       }
     ],
     "sources": [
@@ -847,6 +863,10 @@
       }
     ],
     "notes": [
+      {
+        "kind": "usage",
+        "text": "Para «vire à direita» vais ouvir também [[faceți la dreapta]] e [[luați-o la dreapta]]. Dizem o mesmo que [[mergeți la dreapta]]."
+      },
       {
         "kind": "pronunciation",
         "text": "[[Ea]] diz-se de uma só vez: «DREAP-ta»."
@@ -874,7 +894,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "[[Înainte]] tem quatro sílabas, com a força no [[i]]: «â-na-IN-tê»."
+        "text": "[[Înainte]] tem quatro sílabas, com a força no [[i]] e o «n» bem dito: «â-na-IN-tê». O «â» soa como o «e» de «de»."
       }
     ],
     "sources": [
@@ -937,6 +957,10 @@
       {
         "kind": "usage",
         "text": "É só a medida. O metro em que se viaja tem outro nome."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "No plural, o [[i]] ouve-se bem e faz sílaba: «MÊ-tri». Depois de «tr», não pode ficar mudo."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/metru"]

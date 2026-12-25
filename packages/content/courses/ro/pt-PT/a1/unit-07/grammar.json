@@ -1,25 +1,23 @@
 [
   {
     "id": "a1-u07.g.artigo-ul",
-    "title": "O artigo no fim: [[parcul]], [[muzeul]], [[fratele]]",
-    "summary": "Em romeno, o artigo definido **cola-se ao fim** da palavra: [[parc]] é «parque» e [[parcul]] é «o parque».",
+    "title": "O artigo no fim: [[parcul]], [[lucrul]], [[fratele]]",
+    "summary": "Nas palavras que levam [[un]], o artigo definido **cola-se ao fim**: [[parc]] é «parque» e [[parcul]] é «o parque». As que levam [[o]] têm uma nota só para elas.",
     "explanation": [
-      "Já conheces estas formas: são as que aparecem em «Com artigo definido» na ficha de cada palavra. Agora vais usá-las.",
-      "Se a palavra acaba em consoante, junta-se [[-ul]]: [[spital]], [[spitalul]]. Se acaba em [[-u]], basta [[-l]]: [[muzeu]], [[muzeul]].",
-      "Se for masculina e acabar em [[-e]], junta-se [[-le]]: [[frate]], [[fratele]]; [[câine]], [[câinele]].",
-      "O adjetivo vem a seguir e não ganha artigo: [[spitalul nou]], [[parcul mare]].",
-      "A falar depressa, o [[-l]] final de [[-ul]] cai muitas vezes. Na escrita está sempre lá."
+      "As palavras que levam [[un]] são as masculinas e as neutras. Já conheces as formas com artigo: são as que aparecem em «Com artigo definido» na ficha de cada palavra.",
+      "Se a palavra acaba em consoante, junta-se [[-ul]]: [[telefon]], [[telefonul]]. Se acaba em [[-u]], basta [[-l]]: [[lucru]], [[lucrul]]. Se leva [[un]] e acaba em [[-e]], junta-se [[-le]]: [[frate]], [[fratele]].",
+      "O adjetivo vem a seguir e não ganha artigo: [[telefonul nou]], [[parcul mare]].",
+      "A falar depressa, muita gente não diz o [[-l]] final: ouves «parcu», «telefonu». O «u» fica, e é por ele que percebes que há artigo. Na escrita, o [[-l]] está sempre lá."
     ],
     "comparison": "Em português, o artigo é uma palavra à parte e vem antes: «**o** parque». Em romeno, faz parte da palavra e vem no fim. Os nomes de pessoas continuam sem artigo: «o Vlad» é só [[Vlad]].",
     "tables": [
       {
         "caption": "«Um» e «o»",
-        "headers": ["Acaba em", "Um", "O", "Em português"],
+        "headers": ["Acaba em", "Junta-se", "Um", "O"],
         "rows": [
-          ["consoante", "[[un parc]]", "[[parcul]]", "o parque"],
-          ["consoante", "[[un băiat]]", "[[băiatul]]", "o rapaz"],
-          ["[[-u]]", "[[un muzeu]]", "[[muzeul]]", "o museu"],
-          ["[[-e]]", "[[un frate]]", "[[fratele]]", "o irmão"]
+          ["consoante", "[[-ul]]", "[[un copil]]", "[[copilul]]"],
+          ["[[-u]]", "[[-l]]", "[[un lucru]]", "[[lucrul]]"],
+          ["[[-e]]", "[[-le]]", "[[un frate]]", "[[fratele]]"]
         ]
       }
     ],
@@ -33,48 +31,48 @@
         "source": "Onde está o telemóvel?"
       },
       {
-        "target": "Copilul învață.",
-        "source": "A criança está a estudar."
+        "target": "Ceasul vechi este foarte bun.",
+        "source": "O relógio antigo é muito bom."
       }
     ],
     "commonMistakes": [
       {
-        "wrong": "Unde este un spitalul?",
-        "right": "Unde este spitalul?",
+        "wrong": "Un magazinul este aici.",
+        "right": "Magazinul este aici.",
         "why": "[[Un]] é «um» e [[-ul]] é «o»: escolhe um dos dois."
       },
       {
-        "wrong": "Magazin este mare.",
-        "right": "Magazinul este mare.",
-        "why": "«A loja é grande» tem artigo. Sem ele, a frase soa como «loja é grande»."
+        "wrong": "Telefon este nou.",
+        "right": "Telefonul este nou.",
+        "why": "«O telemóvel é novo» tem artigo. Sem ele, a frase soa como «telemóvel é novo»."
       },
       {
-        "wrong": "Sunt la spitalul.",
-        "right": "Sunt la spital.",
-        "why": "Depois de [[la]], [[în]], [[pe]] ou [[lângă]], o nome sozinho continua sem artigo, como em [[în cameră]]."
+        "wrong": "Sunt în parcul.",
+        "right": "Sunt în parc.",
+        "why": "Depois de [[în]], [[la]], [[pe]] ou [[lângă]], o nome sozinho continua sem artigo, como em [[în cameră]]."
       }
     ]
   },
   {
     "id": "a1-u07.g.artigo-a",
     "title": "O artigo feminino: [[strada]], [[farmacia]], [[cartea]]",
-    "summary": "No feminino, o artigo definido é um [[-a]] no fim. Conforme a palavra acaba, junta-se de quatro maneiras.",
+    "summary": "No feminino, o artigo definido é um [[-a]] no fim. Quase todas as palavras o juntam de uma de quatro maneiras, conforme acabam.",
     "explanation": [
       "Em [[-ă]], o [[a]] toma o lugar do [[ă]]: [[stradă]], [[strada]]; [[pisică]], [[pisica]].",
       "Em [[-ie]], a terminação passa a [[-ia]]: [[farmacie]], [[farmacia]]; [[cheie]], [[cheia]]. Noutro [[-e]], junta-se o [[a]]: [[carte]], [[cartea]].",
-      "Se a palavra acaba numa vogal com força, junta-se [[-ua]]: [[cafenea]], [[cafeneaua]]; [[zi]], [[ziua]], que já dizes em [[bună ziua]].",
-      "Ouve bem o fim: [[stradă]] acaba como a nossa «casa» e [[strada]] acaba em «a» aberto, como «sofá». Um só sinal separa «rua» de «a rua»."
+      "Se a palavra acaba numa vogal com força, junta-se [[-ua]]: [[cafenea]], [[cafeneaua]]; [[zi]], [[ziua]], que já dizes em [[bună ziua]]. Os dias da semana em [[-i]] fazem de outra maneira, que fica para mais tarde.",
+      "Ouve bem o fim. [[Stradă]] acaba como a nossa «casa», com um «a» fechado. [[Strada]] acaba num «a» aberto, como o de «lá», mas dito sem força: a força continua no início, «STRA-da». Um só sinal separa «rua» de «a rua»."
     ],
     "comparison": "Cuidado com o [[o]]. Para nós é artigo definido; em romeno é «uma». [[O stradă]] é «uma rua» e «a rua» é [[strada]], sem nada antes.",
     "tables": [
       {
         "caption": "«Uma» e «a»",
-        "headers": ["Acaba em", "Uma", "A", "Em português"],
+        "headers": ["Acaba em", "Passa a", "Uma", "A"],
         "rows": [
-          ["[[-ă]]", "[[o stradă]]", "[[strada]]", "a rua"],
-          ["[[-ie]]", "[[o farmacie]]", "[[farmacia]]", "a farmácia"],
-          ["[[-e]]", "[[o carte]]", "[[cartea]]", "o livro"],
-          ["vogal com força", "[[o cafenea]]", "[[cafeneaua]]", "o café"]
+          ["[[-ă]]", "[[-a]]", "[[o stradă]]", "[[strada]]"],
+          ["[[-ie]]", "[[-ia]]", "[[o farmacie]]", "[[farmacia]]"],
+          ["[[-e]] (outros)", "[[-ea]]", "[[o carte]]", "[[cartea]]"],
+          ["vogal com força", "junta [[-ua]]", "[[o cafenea]]", "[[cafeneaua]]"]
         ]
       }
     ],
@@ -113,24 +111,23 @@
   {
     "id": "a1-u07.g.verbos-e",
     "title": "[[Merg]], [[mergi]], [[merge]]: os verbos em «-e»",
-    "summary": "Os verbos em «-e» juntam as terminações logo à raiz: [[merg]], [[mergi]], [[merge]], [[mergem]], [[mergeți]], [[merg]].",
+    "summary": "Os verbos em «-e» juntam [[-i]], [[-e]], [[-em]] e [[-eți]] à raiz. [[Eu]] e [[ei]] têm a mesma forma, que acaba na consoante: [[merg]].",
     "explanation": [
-      "[[Eu]] e [[ei]] têm a mesma forma, que acaba na consoante: [[eu merg]], [[ei merg]].",
-      "A letra fica, mas o som muda. Em [[merg]], o [[g]] é o de «gato»; antes de [[i]] e de [[e]], em [[mergi]] e [[merge]], soa «dj». Com o [[c]] é igual: [[trec]], mas [[treci]] com «tch».",
-      "Nestes verbos, a força fica sempre na raiz: [[mergem]] é «MÊR-djêm» e [[mergeți]] é «MÊR-djêts», com um «i» final muito leve."
+      "Em [[merg]], o [[g]] é o de «gato». Antes de [[i]] e de [[e]], em [[mergi]] e [[merge]], soa «dj»: a letra é a mesma, só o som muda. Com o [[c]] é igual: [[trec]], mas [[treci]] com «tch».",
+      "No presente destes verbos, a força fica na raiz em todas as pessoas: [[mergem]] é «MÊR-djêm», com o «m» bem dito, e [[mergeți]] é «MÊR-djêts», com um «i» final muito leve. Em [[lucrăm]] e [[vorbim]] era ao contrário: a força ia para o fim."
     ],
-    "comparison": "Nós mudamos a letra para guardar o som: «chego», «cheguei». O romeno faz o contrário: guarda a letra e muda o som.",
+    "comparison": "Nós mudamos a letra para guardar o som: «chego», «cheguei». Com [[c]] e [[g]], o romeno faz o contrário: guarda a letra e muda o som.",
     "tables": [
       {
         "caption": "Dois verbos em «-e»",
-        "headers": ["Pessoa", "[[a merge]]", "[[a înțelege]]"],
+        "headers": ["Pessoa", "[[a merge]]", "[[a trece]]"],
         "rows": [
-          ["[[eu]]", "[[merg]]", "[[înțeleg]]"],
-          ["[[tu]]", "[[mergi]]", "[[înțelegi]]"],
-          ["[[el]], [[ea]]", "[[merge]]", "[[înțelege]]"],
-          ["[[noi]]", "[[mergem]]", "[[înțelegem]]"],
-          ["[[voi]], [[dumneavoastră]]", "[[mergeți]]", "[[înțelegeți]]"],
-          ["[[ei]], [[ele]]", "[[merg]]", "[[înțeleg]]"]
+          ["[[eu]]", "[[merg]]", "[[trec]]"],
+          ["[[tu]]", "[[mergi]]", "[[treci]]"],
+          ["[[el]], [[ea]]", "[[merge]]", "[[trece]]"],
+          ["[[noi]]", "[[mergem]]", "[[trecem]]"],
+          ["[[voi]], [[dumneavoastră]]", "[[mergeți]]", "[[treceți]]"],
+          ["[[ei]], [[ele]]", "[[merg]]", "[[trec]]"]
         ]
       }
     ],
@@ -144,8 +141,8 @@
         "source": "Atravessamos a ponte."
       },
       {
-        "target": "Voi înțelegeți?",
-        "source": "Vocês percebem?"
+        "target": "Noi nu înțelegem.",
+        "source": "Nós não percebemos."
       }
     ],
     "commonMistakes": [

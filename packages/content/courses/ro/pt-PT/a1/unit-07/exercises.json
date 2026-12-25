@@ -172,7 +172,7 @@
     "direction": "sourceToTarget",
     "prompt": "O parque fica perto.",
     "answers": ["Parcul este aproape.", "Parcul( este| e|-i| se află) aproape."],
-    "explanation": "«O parque» é [[parcul]]. Para «fica», o romeno usa simplesmente [[este]]."
+    "explanation": "«O parque» leva artigo no fim: [[parc]] acaba em consoante e junta [[-ul]]. Para «fica», o romeno usa simplesmente [[este]]."
   },
   {
     "id": "a1-u07.ex.007",
@@ -311,7 +311,7 @@
         "answers": ["biroul"]
       }
     ],
-    "explanation": "As que acabam em [[-e]] juntam [[-le]]. [[Băiat]] acaba em consoante e [[birou]] em [[-u]]."
+    "explanation": "[[Frate]] e [[câine]] são masculinos em [[-e]]: juntam [[-le]]. [[Băiat]] acaba em consoante e [[birou]] em [[-u]]."
   },
   {
     "id": "a1-u07.ex.010",
@@ -324,7 +324,7 @@
       "target": "Muzeul este în centru, lângă parc.",
       "source": "O museu fica no centro, ao lado do parque."
     },
-    "alternatives": ["Muzeul e în centru, lângă parc."],
+    "alternatives": [],
     "explanation": "Só o museu leva artigo, porque é dele que se fala. [[Centru]] e [[parc]] vêm depois de [[în]] e de [[lângă]]."
   },
   {
@@ -334,23 +334,23 @@
       "vocab": ["a1-u07.v.farmacie", "a1-u07.v.gara", "a1-u05.v.langa"],
       "grammar": []
     },
-    "prompt": "Ana lucrează la o farmacie, lângă gară.",
+    "prompt": "Cristina lucrează la o farmacie, lângă gară.",
     "promptSide": "target",
     "optionsSide": "source",
     "options": [
       {
         "id": "a",
-        "text": "A Ana trabalha na farmácia da estação.",
+        "text": "A Cristina trabalha na farmácia da estação.",
         "correct": false
       },
       {
         "id": "b",
-        "text": "A Ana trabalha numa farmácia, ao lado da estação.",
+        "text": "A Cristina trabalha numa farmácia, ao lado da estação.",
         "correct": true
       },
       {
         "id": "c",
-        "text": "A Ana trabalha numa farmácia, longe da estação.",
+        "text": "A Cristina trabalha numa farmácia, longe da estação.",
         "correct": false
       }
     ],
@@ -591,7 +591,7 @@
         ]
       }
     ],
-    "explanation": "Ao sábado não há escola: o Matei está [[la piață]]. [[Pisica]], com [[a]], é «o gato» de que já se falou."
+    "explanation": "Ao sábado não há escola: o Matei está [[la piață]]. [[Pisica]], com [[a]], é «o gato»: os dois sabem de que gato se fala."
   },
   {
     "id": "a1-u07.ex.019",
@@ -725,9 +725,10 @@
     "prompt": "Desculpe, onde ficam os correios? (a um senhor)",
     "answers": [
       "Scuzați-mă, unde este poșta?",
-      "(Scuzați-mă|Scuzați|Mă scuzați|Nu vă supărați|Scuze), unde( este| e|-i| se află) (poșta|oficiul poștal)?"
+      "(Scuzați-mă|Scuzați|Mă scuzați|Nu vă supărați|Scuze), unde( este| e|-i| se află) (poșta|oficiul poștal)?",
+      "(Scuzați-mă|Scuzați|Mă scuzați|Nu vă supărați|Scuze), (poșta|oficiul poștal) unde( este| e|-i| se află)?"
     ],
-    "explanation": "Em romeno, os correios são femininos e singulares: [[poșta este]]. Com um desconhecido, usa [[scuzați-mă]]."
+    "explanation": "Em romeno, «os correios» são uma palavra feminina e singular, aqui com artigo: [[poșta este]]. Com um desconhecido, usa [[scuzați-mă]]."
   },
   {
     "id": "a1-u07.ex.025",
@@ -805,7 +806,7 @@
         ]
       }
     ],
-    "explanation": "[[La colț, lângă universitate]] fala da biblioteca. Os correios ficam longe dali: [[în centru, lângă bancă]]."
+    "explanation": "[[La colț, lângă universitate]] fala da biblioteca. Os correios não são ali: ficam [[în centru, lângă bancă]]."
   },
   {
     "id": "a1-u07.ex.026",
@@ -879,8 +880,8 @@
       "target": "Podul este aproape de gară.",
       "source": "A ponte fica perto da estação."
     },
-    "alternatives": ["Podul e aproape de gară."],
-    "explanation": "Ouve os dois fins. [[Podul]] tem artigo, mesmo que o [[-l]] mal se ouça. Em [[gară]], o [[ă]] é fechado, porque o nome vem depois de [[de]]."
+    "alternatives": [],
+    "explanation": "Ouve os dois fins. [[Podul]] acaba em «ul»: tem artigo. Em [[gară]] ouve-se o [[ă]] fechado: depois de [[de]], o nome fica sem artigo."
   },
   {
     "id": "a1-u07.ex.030",
@@ -923,7 +924,7 @@
         "correct": true
       }
     ],
-    "explanation": "[[-em]] é a terminação de «nós». [[La]] serve para onde se está e para onde se vai: com [[a merge]], é «ao»."
+    "explanation": "Aqui, [[-em]] é a terminação de «nós». [[La]] serve para onde se está e para onde se vai: com [[a merge]], é «ao»."
   },
   {
     "id": "a1-u07.ex.032",
@@ -1104,7 +1105,7 @@
       ["trec", "podul", "și", "merg", "la", "gară"]
     ],
     "sentence": "Ei trec podul și merg la gară.",
-    "explanation": "«A ponte» vem logo depois do verbo e leva artigo. «Para a estação» vem depois de [[la]] e não o leva."
+    "explanation": "«A ponte» vem logo depois do verbo e leva artigo. «Para a estação» vem depois de [[la]] e não o leva. Com [[ei]], o verbo tem a forma de [[eu]]: [[trec]], e não [[trece]]."
   },
   {
     "id": "a1-u07.ex.038",
@@ -1116,7 +1117,7 @@
     "direction": "sourceToTarget",
     "prompt": "Vou para casa.",
     "answers": ["Merg acasă.", "(Eu )(merg|mă duc|plec) acasă."],
-    "explanation": "[[Acasă]] serve para onde estás e para onde vais. Em nenhum dos casos leva [[la]]."
+    "explanation": "«Vou» é [[merg]], sem terminação. [[Acasă]] serve para onde estás e para onde vais, e em nenhum dos casos leva [[la]]."
   },
   {
     "id": "a1-u07.ex.039",
@@ -1209,7 +1210,7 @@
       },
       {
         "target": "Mergeți drept înainte și, la colț, la stânga.",
-        "source": "Segue sempre em frente e, na esquina, vira à esquerda."
+        "source": "Siga sempre em frente e, na esquina, vire à esquerda."
       },
       {
         "target": "Este departe?",
@@ -1277,7 +1278,7 @@
     "translation": "Segues sempre em frente, atravessas a ponte e viras à esquerda.",
     "blanks": [
       {
-        "answers": ["drept înainte", "tot înainte", "înainte"],
+        "answers": ["drept înainte", "tot înainte", "înainte", "drept"],
         "hint": "duas palavras"
       },
       {
@@ -1287,7 +1288,7 @@
         "answers": ["stânga"]
       }
     ],
-    "explanation": "«Sempre em frente» é [[drept înainte]]. A ponte vem logo depois do verbo, sem preposição, e por isso leva artigo."
+    "explanation": "«Sempre em frente» é [[drept înainte]]. A ponte vem logo depois do verbo, sem preposição, e por isso leva artigo. «À esquerda» é a expressão fixa [[la stânga]], com [[a]] no fim."
   },
   {
     "id": "a1-u07.ex.044",
@@ -1383,7 +1384,7 @@
       "Farmacia( este| e|-i| se află) la (cincizeci|50) de metri, (la|în|pe) dreapta.",
       "(La|În|Pe) dreapta, la (cincizeci|50) de metri, (este|e|se află) farmacia."
     ],
-    "explanation": "A distância também se diz com [[la]]. A partir de vinte, o número pede [[de]]: [[cincizeci de metri]]."
+    "explanation": "«A farmácia» leva artigo: [[-ie]] passa a [[-ia]]. A distância também se diz com [[la]], e a partir de vinte o número pede [[de]]: [[cincizeci de metri]]."
   },
   {
     "id": "a1-u07.ex.047",
@@ -1398,10 +1399,12 @@
       ["poșta", "este", "pe", "bulevard", "la", "stânga"],
       ["poșta", "este", "la", "stânga", "pe", "bulevard"],
       ["pe", "bulevard", "la", "stânga", "este", "poșta"],
-      ["la", "stânga", "pe", "bulevard", "este", "poșta"]
+      ["la", "stânga", "pe", "bulevard", "este", "poșta"],
+      ["pe", "bulevard", "este", "poșta", "la", "stânga"],
+      ["la", "stânga", "este", "poșta", "pe", "bulevard"]
     ],
     "sentence": "Poșta este pe bulevard, la stânga.",
-    "explanation": "Numa rua ou numa avenida está-se [[pe]] ela. Depois de [[pe]], o nome sozinho não leva artigo: [[pe bulevard]]."
+    "explanation": "Para dizer que um lugar fica numa rua ou numa avenida, usa-se [[pe]]. Depois de [[pe]], o nome sozinho não leva artigo: [[pe bulevard]]. É dos correios que se fala, por isso levam artigo: [[poșta]]."
   },
   {
     "id": "a1-u07.ex.048",
@@ -1477,7 +1480,7 @@
     },
     "phrase": {
       "target": "Mergeți drept înainte.",
-      "source": "Segue sempre em frente. (a uma senhora)"
+      "source": "Siga sempre em frente. (a uma senhora)"
     },
     "alternatives": [],
     "explanation": "Em [[mergeți]], a força está logo no início. Em [[înainte]], está no [[i]], e o [[e]] final ouve-se."
@@ -1494,7 +1497,10 @@
     "answers": [
       ["magazinul", "este", "la", "colț", "vizavi", "de", "parc"],
       ["magazinul", "este", "vizavi", "de", "parc", "la", "colț"],
-      ["la", "colț", "vizavi", "de", "parc", "este", "magazinul"]
+      ["la", "colț", "vizavi", "de", "parc", "este", "magazinul"],
+      ["vizavi", "de", "parc", "la", "colț", "este", "magazinul"],
+      ["la", "colț", "este", "magazinul", "vizavi", "de", "parc"],
+      ["vizavi", "de", "parc", "este", "magazinul", "la", "colț"]
     ],
     "sentence": "Magazinul este la colț, vizavi de parc.",
     "explanation": "Fala-se da loja, e ela leva artigo: [[magazinul]]. A esquina e o parque vêm depois de [[la]] e de [[de]], sem ele."
@@ -1530,7 +1536,7 @@
         "answers": ["bulevardul"]
       }
     ],
-    "explanation": "Conta o género romeno, e não o nosso: [[bancă]] é feminino e [[bulevard]] é neutro."
+    "explanation": "Conta o género romeno, e não o nosso: [[bancă]] é feminino e troca o [[ă]] por [[a]]; [[bulevard]] é neutro e junta [[-ul]], como [[supermarket]]. Em [[librărie]], [[-ie]] passa a [[-ia]]."
   },
   {
     "id": "a1-u07.ex.054",
@@ -1621,7 +1627,7 @@
     "prompt": "A cidade é antiga, mas o hospital é novo.",
     "answers": [
       "Orașul este vechi, dar spitalul este nou.",
-      "Orașul (este|e) vechi, (dar|însă) spitalul( este| e|) nou."
+      "Orașul (este|e) vechi, (dar|însă) spitalul (este|e) nou."
     ],
     "explanation": "Os dois nomes levam artigo no fim. [[Oraș]] é neutro: «antiga» é aqui [[vechi]], e não [[veche]]."
   },
@@ -1721,20 +1727,33 @@
   },
   {
     "id": "a1-u07.ex.060",
-    "type": "translation",
+    "type": "wordBank",
     "trains": {
       "vocab": ["a1-u07.v.biblioteca", "a1-u07.v.la-stanga", "a1-u07.v.universitate"],
       "grammar": ["a1-u07.g.artigo-a", "a1-u05.g.lugar"]
     },
-    "direction": "sourceToTarget",
     "prompt": "A biblioteca fica à esquerda, ao lado da universidade.",
-    "answers": [
-      "Biblioteca este la stânga, lângă universitate.",
-      "Biblioteca( este| e|-i| se află) (la|în|pe) stânga, (lângă|alături de) universitate.",
-      "Biblioteca( este| e|-i| se află) (lângă|alături de) universitate, (la|în|pe) stânga.",
-      "(La|În|Pe) stânga, lângă universitate, (este|e|se află) biblioteca."
+    "bank": [
+      "bibliotecă",
+      "este",
+      "la",
+      "lângă",
+      "biblioteca",
+      "stângă",
+      "stânga",
+      "universitatea",
+      "universitate"
     ],
-    "explanation": "Fala-se da biblioteca, com artigo: acaba em [[a]]. Depois de [[lângă]], [[universitate]] fica como está."
+    "answers": [
+      ["biblioteca", "este", "la", "stânga", "lângă", "universitate"],
+      ["biblioteca", "este", "lângă", "universitate", "la", "stânga"],
+      ["la", "stânga", "lângă", "universitate", "este", "biblioteca"],
+      ["lângă", "universitate", "la", "stânga", "este", "biblioteca"],
+      ["la", "stânga", "este", "biblioteca", "lângă", "universitate"],
+      ["lângă", "universitate", "este", "biblioteca", "la", "stânga"]
+    ],
+    "sentence": "Biblioteca este la stânga, lângă universitate.",
+    "explanation": "Fala-se da biblioteca, com artigo: acaba em [[a]]. Depois de [[lângă]], [[universitate]] fica sem ele. [[La stânga]] é uma expressão fixa e acaba sempre em [[a]]."
   },
   {
     "id": "a1-u07.ex.061",
@@ -1782,8 +1801,8 @@
       "target": "Supermarketul este vizavi de poștă.",
       "source": "O supermercado fica em frente dos correios."
     },
-    "alternatives": ["Supermarketul e vizavi de poștă."],
-    "explanation": "[[Supermarketul]] escreve-se com [[-ul]], mesmo que mal se ouça o [[-l]]. [[Poștă]] acaba em [[ă]], porque vem depois de [[de]]."
+    "alternatives": [],
+    "explanation": "[[Supermarketul]] leva [[-ul]], porque é dele que se fala. [[Poștă]] acaba em [[ă]]: depois de [[de]], o nome fica sem artigo."
   },
   {
     "id": "a1-u07.ex.063",
@@ -1866,7 +1885,8 @@
     "prompt": "Desculpe, onde fica o museu? (a uma senhora)",
     "answers": [
       "Scuzați-mă, unde este muzeul?",
-      "(Scuzați-mă|Scuzați|Mă scuzați|Nu vă supărați|Scuze), unde( este| e|-i| se află) muzeul?"
+      "(Scuzați-mă|Scuzați|Mă scuzați|Nu vă supărați|Scuze), unde( este| e|-i| se află) muzeul?",
+      "(Scuzați-mă|Scuzați|Mă scuzați|Nu vă supărați|Scuze), muzeul unde( este| e|-i| se află)?"
     ],
     "explanation": "[[Muzeu]] já acaba em [[-u]]: o artigo é só o [[-l]]. Com uma desconhecida, usa a forma de cortesia."
   },
@@ -1902,10 +1922,10 @@
     "id": "a1-u07.ex.067",
     "type": "inflection",
     "trains": {
-      "vocab": ["a1-u03.v.frate", "a1-u07.v.strada", "a1-u04.v.carte", "a1-u07.v.centru"],
+      "vocab": ["a1-u03.v.frate", "a1-u07.v.cafenea", "a1-u04.v.carte", "a1-u07.v.centru"],
       "grammar": ["a1-u07.g.artigo-ul", "a1-u07.g.artigo-a"]
     },
-    "lemma": "frate, stradă, carte, centru",
+    "lemma": "frate, cafenea, carte, centru",
     "instruction": "Escreve cada palavra com o artigo definido.",
     "cells": [
       {
@@ -1914,9 +1934,9 @@
         "answers": ["fratele"]
       },
       {
-        "label": "a rua",
+        "label": "o café",
         "labelSide": "source",
-        "answers": ["strada"]
+        "answers": ["cafeneaua"]
       },
       {
         "label": "o livro",
@@ -1929,7 +1949,7 @@
         "answers": ["centrul"]
       }
     ],
-    "explanation": "[[Frate]] e [[carte]] acabam na mesma letra, mas um é masculino e o outro feminino: [[-le]] e [[-a]]."
+    "explanation": "[[Frate]] e [[carte]] acabam na mesma letra, mas um é masculino e o outro feminino: [[-le]] e [[-a]]. [[Cafenea]] acaba em vogal com força e junta [[-ua]]; [[centru]], só [[-l]]."
   },
   {
     "id": "a1-u07.ex.068",
@@ -1952,7 +1972,7 @@
       },
       {
         "target": "Treceți strada și mergeți la stânga. Banca este lângă un magazin.",
-        "source": "Atravessa a rua e vira à esquerda. O banco fica ao lado de uma loja."
+        "source": "Atravesse a rua e vire à esquerda. O banco fica ao lado de uma loja."
       },
       {
         "target": "Este aproape?",
@@ -2035,10 +2055,10 @@
     "direction": "targetToSource",
     "prompt": "Mergeți drept înainte și treceți podul.",
     "answers": [
-      "Segue sempre em frente e atravessa a ponte.",
-      "(O senhor segue|A senhora segue|Segue|Vai) (sempre em frente|em frente|sempre a direito) e (atravessa|passa) a ponte.",
+      "Siga sempre em frente e atravesse a ponte.",
       "(Siga|Vá) (sempre em frente|em frente|sempre a direito) e (atravesse|passe) a ponte.",
-      "(Seguem|Vão) (sempre em frente|em frente|sempre a direito) e (atravessam|passam) a ponte.",
+      "(O senhor |A senhora |)(segue|vai) (sempre em frente|em frente|sempre a direito) e (atravessa|passa) a ponte.",
+      "(Vocês |Os senhores |As senhoras |)(seguem|vão) (sempre em frente|em frente|sempre a direito) e (atravessam|passam) a ponte.",
       "(Sigam|Vão) (sempre em frente|em frente|sempre a direito) e (atravessem|passem) a ponte."
     ],
     "explanation": "[[Drept înainte]] é «sempre em frente», e não «à direita». [[-eți]] é a forma de [[voi]] e da cortesia."
@@ -2076,7 +2096,7 @@
     "prompt": "O parque é perto, mas a estação é longe.",
     "answers": [
       "Parcul este aproape, dar gara este departe.",
-      "Parcul( este| e|-i| se află) aproape, (dar|însă) gara( este| e|-i| se află|) departe."
+      "Parcul( este| e|-i| se află) aproape, (dar|însă) gara( este| e|-i| se află) departe."
     ],
     "explanation": "[[Parc]] acaba em consoante e junta [[-ul]]. [[Gară]] é feminino: o [[ă]] dá lugar ao [[a]]."
   },
@@ -2128,6 +2148,6 @@
       "source": "O irmão e a irmã estão na escola."
     },
     "alternatives": [],
-    "explanation": "[[Fratele]] e [[sora]] têm artigo. Em [[la școală]], o [[ă]] final é fechado, porque aí o nome não o leva."
+    "explanation": "[[Fratele]] e [[sora]] têm artigo. Em [[la școală]] ouve-se o [[ă]] fechado: depois de [[la]], o nome fica sem artigo."
   }
 ]
