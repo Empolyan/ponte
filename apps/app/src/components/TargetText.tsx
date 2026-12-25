@@ -1,7 +1,14 @@
 import { useLingui } from '@lingui/react';
 import { Fragment, type CSSProperties } from 'react';
 import { useCourseLanguage } from './courseLanguage.ts';
-import { fitLines, longestWord, splitWords, type Piece, type Word } from './fitText.ts';
+import {
+  fitLines,
+  isKeptTogether,
+  longestWord,
+  splitWords,
+  type Piece,
+  type Word,
+} from './fitText.ts';
 
 /** Largura máxima do texto gigante, em percentagem do espaço. Ex.: 37 → «O / familie». */
 const GIANT = { word: 29, title: 37, hero: 61.5 } as const;
@@ -126,7 +133,11 @@ const joinWords = (words: readonly Word[], render: (word: Word) => React.ReactNo
   words.map((word, index) => (
     <Fragment key={index}>
       {index > 0 && ' '}
-      {render(word)}
+      {isKeptTogether(word) ? (
+        <span className="whitespace-nowrap">{render(word)}</span>
+      ) : (
+        render(word)
+      )}
     </Fragment>
   ));
 

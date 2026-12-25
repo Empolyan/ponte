@@ -49,6 +49,17 @@ export const textWidth = (text: string) =>
     0,
   ) / 100;
 
+/** Uma terminação ou um prefixo soltos, com a pontuação que tiverem colada: `-ul,`, «-s», `doi-`. */
+export const ENDINGS = /(\S*(?:(?<![\p{L}\p{N}])-\p{L}|\p{L}-(?![\p{L}\p{N}]))\S*)/u;
+/** Até esta largura, em em, uma palavra com hífen cabe em qualquer linha. */
+const SHORT = 5;
+
+/** O browser deixa partir a linha a seguir a um hífen: `-ul` e `n-am` ficavam em duas. */
+export function isKeptTogether(word: Word) {
+  const text = word.map((piece) => ('gap' in piece ? '' : piece.text)).join('');
+  return ENDINGS.test(text) || (text.includes('-') && textWidth(text) < SHORT);
+}
+
 function wordWidth(word: Word, gaps: readonly (string | null)[]) {
   return word.reduce((sum, piece) => {
     if (!('gap' in piece)) return sum + textWidth(piece.text);

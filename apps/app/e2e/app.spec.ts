@@ -96,6 +96,32 @@ test('a vírgula do ș e do ț nunca toca na linha de baixo, em nenhum tamanho',
   expect(between).toBeLessThan(1);
 });
 
+test('uma terminação nunca se parte no hífen, em nenhuma largura', async ({ page }) => {
+  for (const note of ['a1-u04.g.neutro', 'a1-u04.g.plural', 'a1-u04.g.numeros-de']) {
+    await page.goto(`./grammar/${note}`);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    for (let width = 320; width <= 430; width += 10) {
+      await page.setViewportSize({ width, height: 800 });
+      const broken = await page.evaluate(() => {
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const range = document.createRange();
+        const found: string[] = [];
+        while (walker.nextNode()) {
+          const text = walker.currentNode as Text;
+          for (const { 0: ending, index } of text.data.matchAll(/(?<!\p{L})-\p{L}+/gu)) {
+            range.setStart(text, index);
+            range.setEnd(text, index + ending.length);
+            const lines = new Set([...range.getClientRects()].map(({ top }) => Math.round(top)));
+            if (lines.size > 1) found.push(ending);
+          }
+        }
+        return found;
+      });
+      expect(broken, `${note} a ${width} px`).toEqual([]);
+    }
+  }
+});
+
 test('o tema forçado ganha ao do sistema', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('./design');

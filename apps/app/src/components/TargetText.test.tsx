@@ -19,6 +19,21 @@ describe('TargetText', () => {
     expect(screen.getByRole('heading', { name: 'Cu trenul la Brașov' })).toBeVisible();
   });
 
+  it.each(['-ul', '-sprezece', 'doi-', '[-uri]', 'n-am', 'Scuzați-mă'])(
+    'não deixa partir «%s» no hífen',
+    (text) => {
+      renderInCourse(<TargetText as="p" text={`la ${text}, și`} />);
+      const word = document.querySelector('.whitespace-nowrap');
+      expect(word).toHaveTextContent(`${text.replace(/[[\]]/g, '')},`);
+      expect(screen.getByRole('paragraph')).toHaveTextContent(/^la .+, și$/);
+    },
+  );
+
+  it('uma palavra composta comprida ainda se pode partir', () => {
+    renderInCourse(<TargetText as="p" text="un social-democrat" />);
+    expect(document.querySelector('.whitespace-nowrap')).toBeNull();
+  });
+
   it('anuncia a lacuna vazia na língua da interface e mostra-a preenchida', () => {
     const { rerender } = renderInCourse(<TargetText size="word" text="{1} frate" />);
     expect(screen.getByText('espaço em branco')).toHaveAttribute('lang', 'pt-PT');
