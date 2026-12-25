@@ -18,7 +18,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
   }) => {
     // Um tema em cada tamanho de ecrã: o contraste não depende da largura.
     test.skip((project.name === 'desktop') !== (colorScheme === 'dark'));
-    test.slow();
+    // Uma sessão inteira, com a acessibilidade medida em cada tipo de ecrã.
+    test.setTimeout(180_000);
     await fakeVoice(page);
     await page.emulateMedia({ colorScheme });
     await seed(page, entriesOf(progress));
