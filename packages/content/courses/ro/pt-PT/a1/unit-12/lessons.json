@@ -1,7 +1,7 @@
 [
   {
     "id": "a1-u12.l1",
-    "title": "Do que gostas?",
+    "title": "De que gostas?",
     "goal": "Dizer de que gostas e perguntar o mesmo a um amigo.",
     "minutes": 10,
     "steps": [
@@ -52,28 +52,28 @@
       },
       {
         "id": "a1-u12.l1.s10",
-        "type": "exercise",
-        "exercise": "a1-u12.ex.006"
-      },
-      {
-        "id": "a1-u12.l1.s11",
         "type": "dialogue",
         "dialogue": "a1-u12.d.gostos"
       },
       {
-        "id": "a1-u12.l1.s12",
+        "id": "a1-u12.l1.s11",
         "type": "exercise",
         "exercise": "a1-u12.ex.007"
       },
       {
-        "id": "a1-u12.l1.s13",
+        "id": "a1-u12.l1.s12",
         "type": "exercise",
         "exercise": "a1-u12.ex.008"
       },
       {
-        "id": "a1-u12.l1.s14",
+        "id": "a1-u12.l1.s13",
         "type": "exercise",
         "exercise": "a1-u12.ex.009"
+      },
+      {
+        "id": "a1-u12.l1.s14",
+        "type": "exercise",
+        "exercise": "a1-u12.ex.006"
       },
       {
         "id": "a1-u12.l1.s15",

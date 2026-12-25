@@ -115,7 +115,7 @@
     "options": [
       {
         "id": "a",
-        "text": "cu",
+        "text": "o",
         "correct": false
       },
       {
@@ -125,7 +125,7 @@
       },
       {
         "id": "c",
-        "text": "din",
+        "text": "de",
         "correct": false
       }
     ],
@@ -189,7 +189,11 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Gosto de filmes interessantes.",
-    "answers": ["Îmi plac filmele interesante."],
+    "answers": [
+      "Îmi plac filmele interesante.",
+      "(Mie )îmi plac filmele interesante.",
+      "(Mie |)filmele interesante îmi plac."
+    ],
     "explanation": "São vários filmes: [[plac]]. O artigo vai no nome, [[filmele]], e o adjetivo só concorda: [[interesante]]."
   },
   {
@@ -281,6 +285,7 @@
     "answers": [
       "Gostas de concertos?",
       "(Tu )gostas (de|dos) concertos?",
+      "Gostas tu (de|dos) concertos?",
       "Agradam-te os concertos?"
     ],
     "explanation": "[[Îți]] é para «tu», e [[plac]] é plural porque [[concertele]] são vários. Em português, o artigo cai: «gostas de concertos?»"
@@ -572,7 +577,9 @@
     "answers": [
       "Quando vêm os amigos?",
       "Quando (vêm|chegam|é que vêm|é que chegam) os( teus| meus| nossos| vossos|) amigos?",
-      "Quando é que os( teus| meus| nossos| vossos|) amigos (vêm|chegam)?"
+      "Quando é que os( teus| meus| nossos| vossos|) amigos (vêm|chegam)?",
+      "Os( teus| meus| nossos| vossos|) amigos (vêm|chegam) quando?",
+      "Os( teus| meus| nossos| vossos|) amigos quando (vêm|chegam|é que vêm|é que chegam)?"
     ],
     "explanation": "[[Când]] é «quando». [[Prietenii]] tem dois [[i]]: é «**os** amigos», e por isso [[vin]] é «vêm»."
   },
@@ -580,15 +587,15 @@
     "id": "a1-u12.ex.022",
     "type": "dictation",
     "trains": {
-      "vocab": ["a1-u12.v.de-ce", "a1-u12.v.a-inota"],
+      "vocab": ["a1-u12.v.de-ce", "a1-u12.v.a-canta", "a1-u12.v.chitara"],
       "grammar": ["a1-u12.g.perguntas"]
     },
     "phrase": {
-      "target": "De ce nu înoți?",
-      "source": "Porque não nadas?"
+      "target": "De ce nu cânți la chitară?",
+      "source": "Porque não tocas guitarra?"
     },
     "alternatives": [],
-    "explanation": "[[De ce]] são duas palavras. [[Înoți]] começa por [[î]], porque está no início da palavra, e acaba em [[-ți]]."
+    "explanation": "[[De ce]] são duas palavras. [[Cânți]] tem [[â]], porque está no meio da palavra, e acaba em [[-ți]]. O som «qui» de [[chitară]] escreve-se [[chi]]."
   },
   {
     "id": "a1-u12.ex.023",
@@ -775,8 +782,10 @@
     "prompt": "No inverno vamos à montanha.",
     "answers": [
       "Iarna mergem la munte.",
-      "(Iarna|În timpul iernii|Pe timpul iernii) (noi |)(mergem|ne ducem) la munte.",
-      "(Noi )(mergem|ne ducem) (iarna la munte|la munte iarna)."
+      "(Iarna|În timpul iernii|Pe timpul iernii|La iarnă) (noi |)(mergem|ne ducem) la munte.",
+      "(Noi )(mergem|ne ducem) (iarna la munte|la munte iarna|la iarnă la munte|la munte la iarnă).",
+      "Noi (iarna|la iarnă) (mergem|ne ducem) la munte.",
+      "La munte (mergem|ne ducem) (iarna|la iarnă)."
     ],
     "explanation": "«No inverno» é uma só palavra, com artigo: [[iarna]]. «À montanha» é [[la munte]], sem artigo."
   },
@@ -788,7 +797,7 @@
       "grammar": []
     },
     "lemma": "primăvară, vară, toamnă, iarnă",
-    "instruction": "Escreve quando se passa.",
+    "instruction": "Escreve quando acontece, todos os anos.",
     "cells": [
       {
         "label": "na primavera",
@@ -821,18 +830,7 @@
       "grammar": []
     },
     "prompt": "No outono leio muito e ouço música.",
-    "bank": [
-      "ascult",
-      "toamnă",
-      "mult",
-      "citesc",
-      "și",
-      "în",
-      "muzică",
-      "toamna",
-      "mulți",
-      "ascultă"
-    ],
+    "bank": ["ascult", "toamnă", "mult", "citesc", "și", "muzică", "toamna", "mulți", "ascultă"],
     "answers": [
       ["toamna", "citesc", "mult", "și", "ascult", "muzică"],
       ["toamna", "ascult", "muzică", "și", "citesc", "mult"],
@@ -842,7 +840,7 @@
       ["ascult", "muzică", "toamna", "și", "citesc", "mult"]
     ],
     "sentence": "Toamna citesc mult și ascult muzică.",
-    "explanation": "«No outono» é só [[toamna]], sem [[în]]. Depois de um verbo, [[mult]] não muda. [[Ascultă]] é «ele ouve»."
+    "explanation": "«No outono», quando é um hábito, é só [[toamna]], com o artigo no fim. Depois de um verbo, [[mult]] não muda. [[Ascultă]] é «ele ouve»."
   },
   {
     "id": "a1-u12.ex.031",
@@ -856,7 +854,8 @@
     "answers": [
       "As férias estão muito perto!",
       "As férias estão (muito|mesmo) (perto|próximas)!",
-      "As férias estão (mesmo |quase |)(a chegar|à porta)!"
+      "As férias estão (mesmo |quase |)(a chegar|à porta)!",
+      "Estão (muito|mesmo) (perto|próximas) as férias!"
     ],
     "explanation": "[[Vacanța]] é singular em romeno, com [[este]]. «Férias» é plural em português: «estão»."
   },
@@ -1084,17 +1083,18 @@
     "id": "a1-u12.ex.039",
     "type": "translation",
     "trains": {
-      "vocab": ["a1-u12.v.martie", "a1-u08.v.a-pleca", "a1-u03.v.cinci"],
+      "vocab": ["a1-u12.v.aprilie", "a1-u08.v.a-pleca", "a1-u03.v.cinci"],
       "grammar": ["a1-u12.g.datas"]
     },
     "direction": "sourceToTarget",
-    "prompt": "Partimos no dia 5 de março.",
+    "prompt": "Partimos no dia 5 de abril.",
     "answers": [
-      "Plecăm pe 5 martie.",
-      "(Noi )plecăm (pe|la|în|pe data de|în data de) (5|cinci) martie.",
-      "(Pe|La|În|Pe data de|În data de) (5|cinci) martie (noi |)plecăm."
+      "Plecăm pe 5 aprilie.",
+      "(Noi )plecăm (pe|la|în|pe data de|în data de) (5|cinci) aprilie.",
+      "(Pe|La|În|Pe data de|În data de) (5|cinci) aprilie (noi |)plecăm.",
+      "Noi (pe|la|în) (5|cinci) aprilie plecăm."
     ],
-    "explanation": "«No dia 5 de março» tem duas preposições. Em romeno chega uma, no início: [[pe 5 martie]]."
+    "explanation": "«No dia 5 de abril» tem duas preposições. Em romeno chega uma, no início: [[pe 5 aprilie]]."
   },
   {
     "id": "a1-u12.ex.040",
@@ -1104,12 +1104,13 @@
       "grammar": ["a1-u12.g.datas"]
     },
     "prompt": "As férias começam no dia 20 de julho.",
-    "bank": ["începe", "de", "iulie", "vacanța", "încep", "douăzeci", "pe", "vacanțele", "iunie"],
+    "bank": ["începe", "de", "iulie", "vacanța", "încep", "douăzeci", "pe", "vacanță", "iunie"],
     "answers": [
       ["vacanța", "începe", "pe", "douăzeci", "iulie"],
       ["pe", "douăzeci", "iulie", "începe", "vacanța"],
       ["începe", "vacanța", "pe", "douăzeci", "iulie"],
-      ["începe", "pe", "douăzeci", "iulie", "vacanța"]
+      ["începe", "pe", "douăzeci", "iulie", "vacanța"],
+      ["pe", "douăzeci", "iulie", "vacanța", "începe"]
     ],
     "sentence": "Vacanța începe pe douăzeci iulie.",
     "explanation": "[[Vacanța]] é singular: [[începe]]. Entre o número e o mês não entra [[de]], porque é uma data. Julho é [[iulie]], com «l»."
@@ -1121,14 +1122,15 @@
       "vocab": ["a1-u12.v.august", "a1-u06.v.a-lucra"],
       "grammar": []
     },
-    "direction": "targetToSource",
-    "prompt": "În august nu lucrez.",
+    "direction": "sourceToTarget",
+    "prompt": "Em agosto não trabalho.",
     "answers": [
-      "Em agosto não trabalho.",
-      "(Em|No mês de) agosto(,|) (eu |)não (trabalho|vou trabalhar|estou a trabalhar).",
-      "(Eu )não (trabalho|vou trabalhar) (em|no mês de) agosto."
+      "În august nu lucrez.",
+      "(În|În luna) august (eu |)nu (lucrez|muncesc).",
+      "(Eu )nu (lucrez|muncesc) (în|în luna) august.",
+      "Eu (în|în luna) august nu (lucrez|muncesc)."
     ],
-    "explanation": "Com o mês sozinho, «em» é [[în]]. [[Lucrez]] é «trabalho», e não «lucro»."
+    "explanation": "Com o mês sozinho, «em» é [[în]]. «Trabalho» é [[lucrez]], em [[-ez]], e [[nu]] vem logo antes do verbo."
   },
   {
     "id": "a1-u12.ex.042",
@@ -1157,7 +1159,7 @@
         "answers": ["treizeci ianuarie"]
       }
     ],
-    "explanation": "O dia 1 é [[întâi]]: [[unu]] ouve-se, mas a norma não o aceita. Para 2 e 12, a norma prefere o feminino, [[două]] e [[douăsprezece]], mas aceita [[doi]] e [[doisprezece]]. Depois de [[treizeci]] não há [[de]]."
+    "explanation": "O dia 1 é [[întâi]]: [[unu]] ouve-se, mas a norma pede [[întâi]]. Para 2 e 12, o curso usa o feminino, [[două]] e [[douăsprezece]], e a norma aceita também [[doi]] e [[doisprezece]]. Depois de [[treizeci]] não há [[de]]."
   },
   {
     "id": "a1-u12.ex.043",
@@ -1291,7 +1293,10 @@
       "douăzeci",
       "an"
     ],
-    "answers": [["mă", "numesc", "Rita", "și", "am", "douăzeci", "și", "șapte", "de", "ani"]],
+    "answers": [
+      ["mă", "numesc", "Rita", "și", "am", "douăzeci", "și", "șapte", "de", "ani"],
+      ["am", "douăzeci", "și", "șapte", "de", "ani", "și", "mă", "numesc", "Rita"]
+    ],
     "sentence": "Mă numesc Rita și am douăzeci și șapte de ani.",
     "explanation": "A idade diz-se com [[am]], «tenho», e não com [[sunt]]. A partir de vinte, entra [[de]] antes de [[ani]]."
   },
@@ -1408,7 +1413,13 @@
     ],
     "answers": [
       ["îmi", "plac", "filmele", "și", "cărțile", "dar", "nu", "îmi", "place", "fotbalul"],
-      ["îmi", "plac", "cărțile", "și", "filmele", "dar", "nu", "îmi", "place", "fotbalul"]
+      ["îmi", "plac", "filmele", "și", "cărțile", "dar", "fotbalul", "nu", "îmi", "place"],
+      ["filmele", "și", "cărțile", "îmi", "plac", "dar", "nu", "îmi", "place", "fotbalul"],
+      ["filmele", "și", "cărțile", "îmi", "plac", "dar", "fotbalul", "nu", "îmi", "place"],
+      ["îmi", "plac", "cărțile", "și", "filmele", "dar", "nu", "îmi", "place", "fotbalul"],
+      ["îmi", "plac", "cărțile", "și", "filmele", "dar", "fotbalul", "nu", "îmi", "place"],
+      ["cărțile", "și", "filmele", "îmi", "plac", "dar", "nu", "îmi", "place", "fotbalul"],
+      ["cărțile", "și", "filmele", "îmi", "plac", "dar", "fotbalul", "nu", "îmi", "place"]
     ],
     "sentence": "Îmi plac filmele și cărțile, dar nu îmi place fotbalul.",
     "explanation": "Filmes e livros são várias coisas: [[plac]]. O futebol é uma só: [[place]]. Todos levam artigo."
@@ -1430,9 +1441,11 @@
     "prompt": "No verão vou à praia com os amigos e nado todos os dias.",
     "answers": [
       "Vara merg la plajă cu prietenii și înot în fiecare zi.",
-      "(Vara|În timpul verii) (eu |)(merg|mă duc) la plajă cu (prietenii|prieteni|prietenii mei|niște prieteni) și înot (în fiecare zi|zilnic|zi de zi).",
-      "(Vara|În timpul verii) (eu |)(merg|mă duc) cu (prietenii|prieteni|prietenii mei|niște prieteni) la plajă și înot (în fiecare zi|zilnic|zi de zi).",
-      "(Eu |)(merg|mă duc) vara la plajă cu (prietenii|prieteni|prietenii mei) și înot (în fiecare zi|zilnic)."
+      "(Vara|În timpul verii|La vară) (eu |)(merg|mă duc) (la plajă cu prietenii|la plajă cu prietenii mei|cu prietenii la plajă|cu prietenii mei la plajă) și înot (în fiecare zi|zilnic|zi de zi).",
+      "(Vara|În timpul verii|La vară) (eu |)(merg|mă duc) (la plajă cu prietenii|la plajă cu prietenii mei|cu prietenii la plajă|cu prietenii mei la plajă) și (în fiecare zi|zilnic|zi de zi) înot.",
+      "(Eu |)(merg|mă duc) (vara|la vară) (la plajă cu prietenii|la plajă cu prietenii mei|cu prietenii la plajă|cu prietenii mei la plajă) și înot (în fiecare zi|zilnic).",
+      "(Eu |)(merg|mă duc) la plajă (vara cu prietenii|vara cu prietenii mei|cu prietenii vara|cu prietenii mei vara) și înot (în fiecare zi|zilnic).",
+      "Eu (vara|la vară) (merg|mă duc) (la plajă cu prietenii|la plajă cu prietenii mei|cu prietenii la plajă|cu prietenii mei la plajă) și înot (în fiecare zi|zilnic)."
     ],
     "explanation": "«No verão» é só [[vara]]. «Os amigos» é [[prietenii]], com dois [[i]], e as pessoas mantêm o artigo depois de [[cu]]. «Nado» é [[înot]]."
   },
@@ -1478,14 +1491,16 @@
       "vocab": ["a1-u12.v.octombrie", "a1-u08.v.a-pleca", "a1-u02.v.portugalia"],
       "grammar": []
     },
-    "direction": "targetToSource",
-    "prompt": "În octombrie plec în Portugalia.",
+    "direction": "sourceToTarget",
+    "prompt": "Em outubro vou para Portugal.",
     "answers": [
-      "Em outubro vou para Portugal.",
-      "(Em|No mês de) outubro(,|) (eu |)(vou para|vou a|parto para|vou partir para|viajo para|sigo para) Portugal.",
-      "(Eu )(vou para|vou a|parto para|vou partir para|viajo para) Portugal (em|no mês de) outubro."
+      "În octombrie plec în Portugalia.",
+      "(În|În luna) octombrie (eu |)(plec|merg|mă duc) în Portugalia.",
+      "(Eu )(plec|merg|mă duc) în Portugalia (în|în luna) octombrie.",
+      "(Eu )(plec|merg|mă duc) (în|în luna) octombrie în Portugalia.",
+      "Eu (în|în luna) octombrie (plec|merg|mă duc) în Portugalia."
     ],
-    "explanation": "[[Octombrie]] é «outubro», e [[plec]] é «parto» ou «vou». Os dois [[în]] são diferentes para nós: «em» e «para»."
+    "explanation": "«Outubro» é [[octombrie]], e «vou» pode ser [[plec]], «parto», ou [[merg]]. Onde nós temos «em» e «para», o romeno usa [[în]] duas vezes: com o mês e com o país."
   },
   {
     "id": "a1-u12.ex.054",
@@ -1641,8 +1656,13 @@
     "bank": ["iunie", "sau", "vacanță", "în", "când", "încep", "vacanța", "în", "iulie", "începe"],
     "answers": [
       ["când", "începe", "vacanța", "în", "iunie", "sau", "în", "iulie"],
+      ["când", "începe", "vacanța", "în", "iunie", "sau", "iulie"],
       ["când", "începe", "vacanța", "în", "iulie", "sau", "în", "iunie"],
-      ["vacanța", "când", "începe", "în", "iunie", "sau", "în", "iulie"]
+      ["când", "începe", "vacanța", "în", "iulie", "sau", "iunie"],
+      ["vacanța", "când", "începe", "în", "iunie", "sau", "în", "iulie"],
+      ["vacanța", "când", "începe", "în", "iunie", "sau", "iulie"],
+      ["vacanța", "când", "începe", "în", "iulie", "sau", "în", "iunie"],
+      ["vacanța", "când", "începe", "în", "iulie", "sau", "iunie"]
     ],
     "sentence": "Când începe vacanța: în iunie sau în iulie?",
     "explanation": "A pergunta começa por [[când]], e o verbo vem logo a seguir. [[Vacanța]] é singular: [[începe]]. Com o mês, «em» é [[în]]."
@@ -1740,7 +1760,8 @@
     "answers": [
       "Ana are o prietenă în Portugalia.",
       "Ana are (o|1) (prietenă|amică) în Portugalia.",
-      "În Portugalia(,|) Ana are o (prietenă|amică)."
+      "Ana are în Portugalia (o|1) (prietenă|amică).",
+      "În Portugalia(,|) (Ana are|are Ana) o (prietenă|amică)."
     ],
     "explanation": "«Amiga» é [[prietenă]], com [[o]]. «Em» um país é [[în]], e «tem» é [[are]]."
   },
@@ -1748,15 +1769,15 @@
     "id": "a1-u12.ex.063",
     "type": "dictation",
     "trains": {
-      "vocab": ["a1-u12.v.toamna", "a1-u12.v.a-inota", "a1-u06.v.a-citi", "a1-u06.v.putin"],
+      "vocab": ["a1-u12.v.septembrie", "a1-u12.v.a-inota", "a1-u06.v.a-citi", "a1-u06.v.putin"],
       "grammar": []
     },
     "phrase": {
-      "target": "Toamna înot puțin, dar citesc mult.",
-      "source": "No outono nado pouco, mas leio muito."
+      "target": "În septembrie înot puțin, dar citesc mult.",
+      "source": "Em setembro nado pouco, mas leio muito."
     },
     "alternatives": [],
-    "explanation": "[[Toamna]] acaba em [[a]]: é o nosso «no outono». [[Puțin]] e [[mult]] vêm depois de um verbo e não mudam."
+    "explanation": "Com o mês sozinho, «em» é [[în]]. Em [[septembrie]], ouvem-se o «p» e o «m». [[Puțin]] e [[mult]] vêm depois de um verbo e não mudam."
   },
   {
     "id": "a1-u12.ex.064",
@@ -1771,7 +1792,9 @@
       "O livro sobre montanhas é muito interessante.",
       "O livro (sobre|acerca de) (montanhas|montes) é muito interessante.",
       "O livro (sobre as|acerca das) montanhas é muito interessante.",
-      "O livro sobre os montes é muito interessante."
+      "O livro sobre os montes é muito interessante.",
+      "É muito interessante o livro (sobre|acerca de) (montanhas|montes).",
+      "É muito interessante o livro (sobre as|acerca das) montanhas."
     ],
     "explanation": "[[Despre]] é «sobre» um tema. [[Munți]] é o plural de [[munte]]. [[Interesantă]] acaba em [[ă]], porque [[carte]] é feminino."
   },
@@ -1856,7 +1879,8 @@
     "prompt": "Não gosto de peixe.",
     "answers": [
       "Nu îmi place peștele.",
-      "(Nu îmi|Nu-mi|Mie nu îmi|Mie nu-mi) place (peștele|carnea de pește)."
+      "(Nu îmi|Nu-mi|Mie nu îmi|Mie nu-mi) place (peștele|carnea de pește).",
+      "(Peștele|Mie peștele|Carnea de pește) (nu îmi|nu-mi) place."
     ],
     "explanation": "[[Nu]] vem primeiro, e o nome leva artigo: [[peștele]]. O peixe, em geral, é uma só coisa: [[place]]."
   },
@@ -1879,8 +1903,8 @@
         "source": "Quando têm férias?"
       },
       {
-        "target": "Vara, pe două iulie.",
-        "source": "No verão, no dia 2 de julho."
+        "target": "Vara. Plecăm pe două iulie.",
+        "source": "No verão. Partimos no dia 2 de julho."
       },
       {
         "target": "Și mergeți la plajă?",
@@ -1894,7 +1918,7 @@
     "questions": [
       {
         "id": "q1",
-        "question": "Quando começam as férias?",
+        "question": "Quando partem?",
         "options": [
           {
             "id": "a",
@@ -1964,14 +1988,16 @@
       "grammar": []
     },
     "prompt": "No inverno não jogamos futebol.",
-    "bank": ["în", "jucăm", "fotbal", "iarna", "joacă", "nu", "iarnă", "fotbalul"],
+    "bank": ["jucăm", "fotbal", "iarna", "joacă", "nu", "iarnă", "fotbalul"],
     "answers": [
       ["iarna", "nu", "jucăm", "fotbal"],
       ["nu", "jucăm", "fotbal", "iarna"],
-      ["nu", "jucăm", "iarna", "fotbal"]
+      ["nu", "jucăm", "iarna", "fotbal"],
+      ["iarna", "fotbal", "nu", "jucăm"],
+      ["fotbal", "nu", "jucăm", "iarna"]
     ],
     "sentence": "Iarna nu jucăm fotbal.",
-    "explanation": "«No inverno» é só [[iarna]], sem [[în]]. «Jogamos» é [[jucăm]], e o nome do jogo vem sem artigo."
+    "explanation": "«No inverno» é só [[iarna]], com o artigo no fim. «Jogamos» é [[jucăm]], e o nome do jogo vem sem artigo."
   },
   {
     "id": "a1-u12.ex.071",
@@ -2013,7 +2039,8 @@
     "prompt": "De ce nu vii la film? Este foarte interesant!",
     "answers": [
       "Porque não vens ver o filme? É muito interessante!",
-      "(Porque|Porque é que|Por que|Por que é que) (tu |)não vens (ver o filme|ao filme|ao cinema)? É muito interessante!"
+      "(Porque|Porque é que|Por que|Por que é que) (tu |)não vens (ver o filme|ao filme|ao cinema)? É muito interessante!",
+      "(Porque|Porque é que|Por que|Por que é que) não vens tu (ver o filme|ao filme|ao cinema)? É muito interessante!"
     ],
     "explanation": "[[De ce]] é o «porque» das perguntas; o das respostas é [[pentru că]]. [[Vii]] é «vens», com dois [[i]]."
   },
@@ -2025,11 +2052,10 @@
       "grammar": ["a1-u11.g.artigo-plural"]
     },
     "lemma": "luni, munți, ierni",
-    "instruction": "Junta o artigo a cada plural.",
+    "instruction": "Junta o artigo a cada plural. O primeiro é «meses».",
     "cells": [
       {
-        "label": "luni (meses)",
-        "labelSide": "source",
+        "label": "luni",
         "answers": ["lunile"]
       },
       {
@@ -2055,7 +2081,7 @@
     "answers": [
       "Concertul este pe 10 mai.",
       "Concertul( este| e|-i| are loc) (pe|la|în|pe data de|în data de) (10|zece) mai.",
-      "(Pe|La|În) (10|zece) mai (este|e|are loc) concertul."
+      "(Pe|La|În|Pe data de|În data de) (10|zece) mai (este|e|are loc) concertul."
     ],
     "explanation": "«No dia 10 de maio» é [[pe 10 mai]]: uma só preposição, e nenhum «de» antes do mês."
   },

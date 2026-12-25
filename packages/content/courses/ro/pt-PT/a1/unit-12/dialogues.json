@@ -34,8 +34,8 @@
       {
         "id": "a1-u12.d.gostos.l4",
         "speaker": "bogdan",
-        "target": "Nu, dar îmi plac filmele. Tu?",
-        "source": "Não, mas gosto de filmes. E tu?"
+        "target": "Nu, dar îmi plac filmele. Ce îți place?",
+        "source": "Não, mas gosto de filmes. E tu, de que gostas?"
       },
       {
         "id": "a1-u12.d.gostos.l5",
@@ -186,7 +186,7 @@
       {
         "id": "a1-u12.d.ferias.l8",
         "speaker": "elena",
-        "target": "Vacanță bună!",
+        "target": "Vacanță plăcută!",
         "source": "Boas férias!"
       }
     ]

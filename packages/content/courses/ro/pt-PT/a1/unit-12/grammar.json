@@ -49,6 +49,11 @@
         "wrong": "Eu plac muzica.",
         "right": "Îmi place muzica.",
         "why": "«Eu gosto» não se diz com [[eu]]: a música é que me agrada, [[îmi place]]."
+      },
+      {
+        "wrong": "Îmi place de muzică.",
+        "right": "Îmi place muzica.",
+        "why": "Quando se fala de coisas, o «de» de «gosto **de**» não passa para o romeno: a música é o que agrada e vem sem preposição, com artigo."
       }
     ]
   },
@@ -59,7 +64,7 @@
     "explanation": [
       "Em romeno não há nada parecido com o nosso «é que»: «quando é que vens?» é só [[Când vii?]]",
       "Se disseres quem faz a ação, a pessoa vem quase sempre depois do verbo: [[Când vine Ana?]]",
-      "[[Cât]] concorda com o nome, como «quanto»: [[câți ani]], [[câte ore]]. As outras não mudam."
+      "[[Cât]] concorda com o nome, como «quanto»: [[câți ani]], [[câte ore]]. As outras, por agora, não mudam."
     ],
     "comparison": "A preposição fica no princípio, como em português: «**com** quem», «**a** que horas». A diferença está em «porque»: nós usamos quase a mesma palavra para perguntar e para responder, e o romeno tem duas que não se parecem, [[de ce]] e [[pentru că]].",
     "tables": [

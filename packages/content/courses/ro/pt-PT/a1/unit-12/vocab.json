@@ -72,7 +72,7 @@
     "marks": {
       "target": "interesant",
       "feminine": "interesant[ă]",
-      "masculine-plural": "interesan[ți]",
+      "masculine-plural": "interesanț[i]",
       "feminine-plural": "interesant[e]"
     },
     "missingForms": [],
@@ -99,8 +99,8 @@
       "plural": "îmi plac"
     },
     "marks": {
-      "target": "îmi place",
-      "plural": "îmi pla[c]"
+      "target": "îmi plac[e]",
+      "plural": "îmi plac"
     },
     "missingForms": [],
     "examples": [
@@ -120,7 +120,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "Em [[place]], o [[c]] soa «tch»: «PLA-tchê». Em [[plac]], soa «c»."
+        "text": "[[Îmi]] é uma só sílaba: «âm», com o «m» bem ouvido e um «i» muito leve. O «â» soa como o «e» de «de». Em [[place]], o [[c]] soa «tch»: «PLA-tchê». Em [[plac]], é o «c» de «casa»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/pl%C4%83cea"]
@@ -180,7 +180,7 @@
     },
     "marks": {
       "present-1sg": "cânt",
-      "present-2sg": "cân[ți]",
+      "present-2sg": "cânț[i]",
       "present-3sg": "cânt[ă]",
       "present-1pl": "cânt[ăm]",
       "present-2pl": "cânt[ați]",
@@ -276,7 +276,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "São três sílabas, com a força na segunda: «pri-Ê-tên»."
+        "text": "São três sílabas, com a força na segunda e o «n» final bem ouvido: «pri-Ê-tên»."
       }
     ],
     "sources": [
@@ -311,7 +311,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "É o tempo do relógio. O tempo que faz, sol ou chuva, tem outra palavra. [[Timp liber]] são os «tempos livres»."
+        "text": "É o tempo do relógio. Para o tempo que faz, sol ou chuva, usa-se sobretudo outra palavra, que vem mais tarde. [[Timp liber]] são os «tempos livres»."
       },
       {
         "kind": "pronunciation",
@@ -511,7 +511,7 @@
       },
       {
         "kind": "usage",
-        "text": "«No verão» é [[vara]], só com o artigo, como [[seara]]."
+        "text": "«No verão», quando é um hábito, é [[vara]], só com o artigo, como [[seara]]."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/var%C4%83"]
@@ -639,7 +639,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "«Férias» é plural em português, mas [[vacanță]] é singular: [[Vacanța începe mâine]], «as férias começam amanhã». Para desejar boas férias: [[Vacanță bună!]]"
+        "text": "«Férias» é plural em português, mas [[vacanță]] é singular: [[Vacanța începe mâine]], «as férias começam amanhã». Para desejar boas férias: [[Vacanță plăcută!]]"
       },
       {
         "kind": "pronunciation",
@@ -899,7 +899,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "A força está no início, ao contrário de «agosto»: «AU-gust»."
+        "text": "A força está no início, ao contrário de «agosto», e o «s» é o de «sol»: «AU-gust»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/august"]

@@ -447,7 +447,7 @@ Palavras-chave: _film_ «filme», _vacanță_ «férias», _fotbal_ «futebol»,
 
 - _Îmi place filmul_, _Îmi plac filmele_: funciona como «agrada-me» e o nome leva artigo. Por agora só _îmi_ e _îți_, como fórmula.
 - Resumo das perguntas: _când, de ce, cât, cu cine, la ce oră, despre ce_; responder com _pentru că_.
-- _Pe 1 martie, pe 20 mai_: _pe_, o número e o mês, sem «de». O dia 1 lê-se _întâi_; também se ouve _unu_, que a norma não aceita. O 2, o 12 e o 22 leem-se em geral no feminino: _pe două mai_.
+- _Pe 1 martie, pe 20 mai_: _pe_, o número e o mês, sem «de». O dia 1 lê-se _întâi_; também se ouve _unu_, mas a norma pede _întâi_. O curso mostra o 2, o 12 e o 22 no feminino, _pe două mai_; a norma aceita também o masculino, _pe doi mai_.
 
 **Fica para depois:** _îmi place să…_ (A2, unidade 5) e os restantes pronomes (A2, unidade 11).
 
