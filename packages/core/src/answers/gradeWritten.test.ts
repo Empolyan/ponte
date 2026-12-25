@@ -93,9 +93,7 @@ describe('gradeWritten na língua-alvo', () => {
     expect(inTarget('Noi suntem in sala, acasa', ...rooms).answer).toBe(
       'Noi suntem acasă, în sufragerie.',
     );
-    expect(inTarget('Suntem acas, in salon', ...rooms).answer).toBe(
-      'Suntem acasă, în salon.',
-    );
+    expect(inTarget('Suntem acas, in salon', ...rooms).answer).toBe('Suntem acasă, în salon.');
     // Uma gralha na palavra que escolheu continua a contar como tê-la escrito.
     expect(inTarget('Suntem acasa, in saloon', ...rooms).answer).toBe('Suntem acasă, în salon.');
   });
