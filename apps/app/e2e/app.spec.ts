@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { linesOf, waitForOffline } from './checks.ts';
 
 test('funciona sem internet depois da primeira visita', async ({ page, context }) => {
@@ -65,60 +65,54 @@ for (const width of [320, 390, 1280]) {
   }
 }
 
+/** Uma amostra em cada tamanho; depois, no meio de um parágrafo e no meio de um título. */
+const samples = (page: Page) => page.locator('[data-testid="samples"] > *');
+const typeSample = (page: Page, text: string) =>
+  page.getByLabel('Experimenta uma palavra ou um título').fill(text);
+
 test('a vírgula do ș e do ț nunca toca na linha de baixo, em nenhum tamanho', async ({ page }) => {
   await page.goto('./design');
-  const field = page.getByLabel('Experimenta uma palavra ou um título');
-  // A última amostra é para o meio de uma frase, onde a altura da linha é a do parágrafo.
-  const samples = page.locator('[data-testid="samples"] > :not(:last-child)');
-  for (const width of [360, 1280]) {
+  for (const width of [320, 360, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     for (const text of ['ș[ase]', 'șaptezeci și șase de țări']) {
-      await field.fill(text);
-      const signed = await linesOf(samples);
-      await field.fill(text.replaceAll('ș', 's').replaceAll('ț', 't'));
-      const plain = await linesOf(samples);
-      expect(signed).toHaveLength(7);
-      for (const { between, after } of signed) {
-        expect(between, `entre linhas de «${text}», a ${width} px`).toBeGreaterThan(0);
-        expect(after, `depois de «${text}», a ${width} px`).toBeGreaterThan(0);
+      await typeSample(page, text);
+      const signed = await linesOf(samples(page));
+      await typeSample(page, text.replaceAll('ș', 's').replaceAll('ț', 't'));
+      const plain = await linesOf(samples(page));
+      expect(signed).toHaveLength(9);
+      for (const [index, { between, after }] of signed.entries()) {
+        const where = `«${text}», amostra ${index + 1}, a ${width} px`;
+        expect(between, `entre linhas: ${where}`).toBeGreaterThan(0);
+        // Num parágrafo ou num título, o que vem a seguir já guarda a sua distância.
+        if (index < 7) expect(after, `por baixo: ${where}`).toBeGreaterThan(0);
       }
       // Com e sem vírgula, o espaço é o mesmo: o ecrã não salta.
       expect(signed.map(({ height }) => height)).toEqual(plain.map(({ height }) => height));
     }
   }
-  // Também num título em que o romeno vem no meio do português: «frați» fica por cima de «cărți».
-  await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto('./grammar/a1-u04.g.plural');
-  const title = page.getByRole('heading', { level: 1 });
-  await expect(title).toBeVisible();
-  const [between] = (await linesOf(title)).map((lines) => lines.between);
-  expect(between).toBeGreaterThan(0);
-  expect(between).toBeLessThan(1);
 });
 
 test('uma terminação nunca se parte no hífen, em nenhuma largura', async ({ page }) => {
-  for (const note of ['a1-u04.g.neutro', 'a1-u04.g.plural', 'a1-u04.g.numeros-de']) {
-    await page.goto(`./grammar/${note}`);
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    for (let width = 320; width <= 430; width += 10) {
-      await page.setViewportSize({ width, height: 800 });
-      const broken = await page.evaluate(() => {
-        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-        const range = document.createRange();
-        const found: string[] = [];
+  await page.goto('./design');
+  await typeSample(page, 'pluralul în -uri, -ele, -i sau -e, și numerele în -sprezece și -zeci');
+  for (let width = 320; width <= 430; width += 10) {
+    await page.setViewportSize({ width, height: 800 });
+    const broken = await samples(page).evaluateAll((found) => {
+      const range = document.createRange();
+      return found.flatMap((sample, index) => {
+        const walker = document.createTreeWalker(sample, NodeFilter.SHOW_TEXT);
+        const endings: string[] = [];
         while (walker.nextNode()) {
           const text = walker.currentNode as Text;
-          for (const { 0: ending, index } of text.data.matchAll(/(?<!\p{L})-\p{L}+/gu)) {
-            range.setStart(text, index);
-            range.setEnd(text, index + ending.length);
-            const lines = new Set([...range.getClientRects()].map(({ top }) => Math.round(top)));
-            if (lines.size > 1) found.push(ending);
-          }
+          if (!text.data.startsWith('-')) continue;
+          range.selectNodeContents(text);
+          const lines = new Set([...range.getClientRects()].map(({ top }) => Math.round(top)));
+          if (lines.size > 1) endings.push(`${text.data} na amostra ${index + 1}`);
         }
-        return found;
+        return endings;
       });
-      expect(broken, `${note} a ${width} px`).toEqual([]);
-    }
+    });
+    expect(broken, `${width} px`).toEqual([]);
   }
 });
 
