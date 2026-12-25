@@ -57,8 +57,58 @@
 - Ouvir e falar podem saltar-se: não conta como erro nem como treino. Falar sem ser percebido também não conta como erro, porque o reconhecimento de voz falha muito.
 - Só a primeira resposta de cada sessão entra no registo que o FSRS vai usar.
 - A lição seguinte abre quando se chega ao fim da anterior. Chumbar no teste não tranca a unidade seguinte.
-- Até 7 dias de pausa não apagam a sequência de dias.
+- O Início mostra os dias de estudo no total, e não uma sequência: uma pausa, por maior que seja, não tira nada. (Alterado na Fase 4: antes, 8 dias parado faziam voltar a 1.)
 
 ## ADR-014 — Separadores e microfone
 
 2026-12-24. **Decisão:** cada gravação lê, junta e escreve numa só transação, por isso dois separadores somam-se; na mesma lição, o mais atrasado segue o mais avançado. O reconhecimento de voz só começa com o acordo da pessoa, porque muitos browsers enviam o som para um servidor do fabricante. No APK, os exercícios de falar saltam-se.
+
+## ADR-015 — Revisão espaçada
+
+2026-12-24. **Decisão:** o FSRS (`ts-fsrs`) agenda itens, palavras e notas de gramática, e não exercícios. O estado calcula-se a partir do registo de respostas (ADR-011), que continua a ser a única fonte de verdade: mudar de versão ou de parâmetros não perde nada. «Errado» vale «Again», «quase» vale «Hard» e «certo» vale «Good»; não se pede à pessoa que se avalie. Cada sessão diária junta exercícios já conhecidos que treinem os itens em dia. A app nunca acumula culpa: há um limite por sessão, e o que sobra fica para depois.
+
+## ADR-016 — Entregas da Fase 4
+
+2026-12-24. O A1 sai em quatro entregas: unidades 2 a 4 com a revisão diária e exportar/importar; 5 a 7; 8 a 10; 11 e 12 com o exame de nível. As unidades de uma entrega escrevem-se por ordem, porque cada uma só pode usar o que as anteriores ensinaram.
+
+## ADR-017 — Como funciona a revisão diária
+
+2026-12-24. **Decisão:**
+
+- Usa-se só o modelo de memória FSRS-6 do `ts-fsrs`, em dias inteiros. Cada dia local conta como uma revisão por item: manda a primeira resposta; falhar metade das vezes ou mais conta como esquecimento.
+- «Aprendida» quer dizer que a palavra aguenta 21 dias ou mais sem rever. Um erro volta a «a aprender».
+- A sessão só usa exercícios já vistos. Ficam de fora os testes, para não os gastar, e os de falar, que não medem a memória. Se não houver nenhum para uma palavra, gera-se um: escrevê-la a partir da tradução, com a primeira letra e o número de letras.
+- Uma vez sim, outra não, a revisão pede a palavra escrita de memória, em vez de a reconhecer. Se o curso só tiver exercícios de reconhecer para essa palavra, usa-se o gerado.
+- Uma frase já revista só volta ao fim de 7 dias, se der para treinar a palavra de outra maneira. Se não der, pede-se só a palavra. Cada sessão tem no máximo dois exercícios de pares. Numa simulação de dois meses com as unidades 1 a 4 e 85 % de respostas certas, as frases repetidas em menos de uma semana desceram de 32 % para 12 %.
+- O dia em que se acabou uma revisão fica guardado (`reviewedOn`): começar outra a seguir não a desfaz.
+- O progresso passou à versão 2, que diz o que cada sessão somou. É o que permite juntar dois dispositivos sem contar a dobrar. A versão 1 converte-se ao ler.
+
+## ADR-018 — Nenhuma resposta certa dada como errada
+
+2026-12-24. Não há revisor humano, e recusar uma resposta certa é o erro que mais desanima. **Decisão:** o validador corre o próprio motor da app sobre todas as respostas aceites e alternativas erradas, e confronta cada exercício com as traduções que o curso dá noutros sítios (vocabulário, exemplos, diálogos, exercícios). As respostas aceites podem juntar variantes numa linha, com `( | )`, para as listas serem completas e fáceis de rever.
+
+## ADR-019 — Ecrãs da revisão e cópias do progresso
+
+2026-12-24. **Decisão:**
+
+- A pessoa vê só o que a próxima sessão treina, nunca o total em atraso. Acabada uma sessão, o dia fica feito, mesmo que sobre alguma coisa. A duração estima-se em 40 segundos por exercício.
+- Uma unidade só conta como feita com o teste passado, mas não passar nunca tranca a seguinte.
+- O ficheiro exportado leva o progresso e as definições, e nada sobre a pessoa ou o dispositivo. Importar junta ao que já existe. As definições só se aplicam se a pessoa quiser; o acordo para falar nunca se importa, porque se dá em cada dispositivo.
+- No APK, a cópia sai pelo menu de partilha do Android (`@capacitor/filesystem` e `@capacitor/share`). O `FileProvider` só dá acesso à pasta `exports/` da cache.
+- O lembrete de exportar aparece a partir de 3 dias de estudo, no máximo num dia por mês, e não aparece no dia em que se importou uma cópia.
+- No browser, o percurso completo testa-se numa só unidade; as outras têm um teste rápido que mostra cada passo. O tempo não cresce com o conteúdo.
+
+## ADR-020 — Numa lição, a nota de gramática mostra o essencial
+
+2026-12-25. No teste como aluno, uma nota chegava a ocupar quatro ecrãs de telemóvel antes do primeiro exercício. **Decisão:** na lição ficam à vista o título, o resumo, as tabelas, os exemplos e os erros típicos. A explicação e a comparação com o português abrem em «Ver a explicação completa». Na área Gramática está tudo aberto. O resumo e as tabelas têm de chegar para os exercícios que vêm a seguir, e quem revê uma unidade confirma-o. Num telemóvel, a letra de uma tabela larga encolhe um pouco para caber; se tivesse de encolher demais, a pessoa do verbo passa para cima das formas.
+
+## ADR-021 — Exame de nível
+
+2026-12-25. **Decisão:**
+
+- O exame vive em `<nível>/exam.json`, com exercícios próprios. Tem quatro partes que contam para a nota (ouvir, ler, vocabulário e gramática, escrever) e uma de falar, opcional, que não conta.
+- Segue as regras do teste de unidade (ADR-013): não repete os erros, retoma-se a meio, pode repetir-se, e o que se salta não conta como erro. Uma parte toda saltada aparece como não feita.
+- Guardam-se a melhor nota e a última. O progresso continua na versão 2, com um campo opcional. O campo entrou antes de a versão 2 ser publicada: nenhuma app publicada o desconhece.
+- No fim, mostra o resultado de cada parte e as unidades com mais palavras e notas falhadas.
+- Abre quando se chega ao fim do nível e fica fora da sequência do curso: não tranca o nível seguinte. Os exercícios não entram na revisão diária, mas as respostas contam para a memória das palavras.
+- No A1, a parte de ler usa `multipleChoice` com o texto no enunciado. O tipo `reading` só chega no B1.

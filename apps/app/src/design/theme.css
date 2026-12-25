@@ -63,7 +63,7 @@
 
   /* Língua de origem */
   --text-heading: 2rem;
-  --text-heading--line-height: 1.2;
+  --text-heading--line-height: 1.3;
   --text-title: 1.375rem;
   --text-title--line-height: 1.3;
   --text-body: 1.0625rem;
@@ -76,8 +76,9 @@
   --text-target-phrase: 2.375rem;
   --text-target-option: 2.75rem;
   --text-target-form: 3.5rem;
-  --text-target-word: 11.5rem;
-  --text-target-title: 13rem;
+  /* Estas duas também dependem da altura: a ação principal vem por baixo e tem de caber no ecrã. */
+  --text-target-word: min(11.5rem, 20svh);
+  --text-target-title: min(13rem, 20svh);
   --text-target-hero: 19rem;
   --leading-target: 1.12;
 
@@ -113,6 +114,21 @@
   }
 }
 
+/*
+ * Tabelas em que as colunas não cabem lado a lado: a primeira passa para cima das outras. As largas
+ * (`data-long`) num telemóvel; todas, quando a letra do sistema é muito grande.
+ */
+@custom-variant stacked {
+  @container (width < 16rem) {
+    @slot;
+  }
+  @container (width < 28rem) {
+    &:is([data-long], [data-long] *) {
+      @slot;
+    }
+  }
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
@@ -128,13 +144,16 @@
     outline: 2px solid var(--color-ink);
     outline-offset: 3px;
   }
+  /*
+   * Nenhuma, e não «muito curta»: uma duração, por pequena que seja, faz tudo o que muda passar por um
+   * instante com o valor antigo, e quem mede o ecrã nessa altura engana-se.
+   */
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
     ::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      animation: none !important;
+      transition: none !important;
     }
   }
 }
@@ -148,19 +167,26 @@
       repeat-x;
 }
 
+/*
+ * Linhas na língua-alvo. A vírgula do «ș» e as pernas do «g» descem 0,31em abaixo da linha de base, e
+ * os sinais das maiúsculas sobem 0,91em: tudo isso cabe na caixa, para não tocar no texto à volta. O
+ * espaço é igual com e sem sinais.
+ */
+
 /* Palavra gigante: o tamanho sai da largura disponível. `--fit` é a largura da linha em em. */
 @utility target-fit {
   font-size: min(var(--fit-max), var(--fit-max-width), calc(100cqi / var(--fit)));
-  line-height: 0.9;
+  line-height: 1.05;
   letter-spacing: -0.025em;
-  /* Os diacríticos de cima e de baixo saem da linha: este espaço evita que toquem no resto. */
-  padding-block: 0.1em 0.14em;
+  padding-block: 0.02em 0.18em;
 }
 
 /* Textos médios: crescem com a letra do sistema até a palavra mais longa encher a linha. */
 @utility target-flow {
+  display: block;
   font-size: min(var(--fit-max), calc(var(--fit-room) / var(--fit)));
   line-height: var(--leading-target);
+  padding-bottom: 0.14em;
 }
 
 /*

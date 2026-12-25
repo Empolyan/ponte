@@ -1,12 +1,15 @@
 import languageData from '@ponte/content/languages/ro.json';
 import { gradeWritten, languageConfigSchema } from '@ponte/core';
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { renderInCourse } from '../test/renderInCourse.tsx';
 import { Feedback } from './Feedback.tsx';
 import { MissingMarks } from './MissingMarks.tsx';
 
 const target = languageConfigSchema.parse(languageData);
+/** A frase que diz o que falta, e os sinais em destaque na palavra em grande. */
+const message = () => screen.getByText(/^Falta/);
+const drawnSigns = () => [...document.querySelectorAll('[data-base]')];
 
 describe('Feedback', () => {
   it('a zona anunciada já existe, vazia, antes da resposta', () => {
@@ -37,17 +40,70 @@ describe('Feedback', () => {
     const [issue] = gradeWritten('mulțumesc si', ['mulțumesc și'], { target }).words;
     if (!issue) throw new Error('sem palavras');
     renderInCourse(<MissingMarks issue={issue} side="target" />);
-    expect(screen.getByText('Falta a vírgula por baixo do «s».')).toBeVisible();
+    expect(message()).toHaveTextContent('Falta a vírgula por baixo do «s»: «ș».');
     expect(screen.getByText('și')).toBeInTheDocument();
-    expect(screen.getByText('ș').parentElement).toHaveAttribute('data-base', 's');
+    const [drawn, ...others] = drawnSigns();
+    expect(others).toEqual([]);
+    expect(drawn).toHaveTextContent('ș');
+    expect(drawn).toHaveAttribute('data-base', 's');
   });
 
   it('não destaca os sinais que a pessoa pôs', () => {
     const [issue] = gradeWritten('manâncă', ['mănâncă'], { target }).words;
     if (!issue) throw new Error('sem palavras');
-    const { container } = renderInCourse(<MissingMarks issue={issue} side="target" />);
-    expect(screen.getByText('Falta o arco por cima do «a».')).toBeVisible();
-    expect(container.querySelectorAll('[data-base]')).toHaveLength(1);
+    renderInCourse(<MissingMarks issue={issue} side="target" />);
+    expect(message()).toHaveTextContent('Falta o arco por cima do «a»: «ă».');
+    expect(drawnSigns()).toHaveLength(1);
+  });
+
+  it('com dois sinais na mesma letra, diz qual é qual, na língua deles', () => {
+    const [issue] = gradeWritten('romana', ['română'], { target }).words;
+    if (!issue) throw new Error('sem palavras');
+    renderInCourse(<MissingMarks issue={issue} side="target" />);
+    expect(message()).toHaveTextContent(
+      'Falta o acento circunflexo no «a»: «â». Falta o arco por cima do «a»: «ă».',
+    );
+    for (const letter of ['â', 'ă']) {
+      expect(within(message()).getByText(letter)).toHaveAttribute('lang', 'ro');
+    }
+  });
+
+  it.each([
+    [
+      'mananca',
+      'mănâncă',
+      'Faltam 2 arcos por cima do «a»: «ă». Falta o acento circunflexo no «a»: «â».',
+    ],
+    ['sase', 'șase', 'Falta a vírgula por baixo do «s»: «ș».'],
+    [
+      'Stiti',
+      'Știți',
+      'Falta a vírgula por baixo do «s»: «ș». Falta a vírgula por baixo do «t»: «ț».',
+    ],
+    [
+      'inteleg',
+      'înțeleg',
+      'Falta o acento circunflexo no «i»: «î». Falta a vírgula por baixo do «t»: «ț».',
+    ],
+  ])('em romeno, «%s» em vez de «%s»', (given, answer, text) => {
+    const [issue] = gradeWritten(given, [answer], { target }).words;
+    if (!issue) throw new Error('sem palavras');
+    renderInCourse(<MissingMarks issue={issue} side="target" />);
+    expect(message()).toHaveTextContent(text);
+  });
+
+  it.each([
+    ['cha', 'chá', 'Falta o acento agudo no «a»: «á».'],
+    ['voces', 'vocês', 'Falta o acento circunflexo no «e»: «ê».'],
+    ['irma', 'irmã', 'Falta o til no «a»: «ã».'],
+    ['as', 'às', 'Falta o acento grave no «a»: «à».'],
+    ['cabeca', 'cabeça', 'Falta a cedilha no «c»: «ç».'],
+    ['Muller', 'Müller', 'Falta um sinal: «ü» em vez de «u».'],
+  ])('em português, «%s» em vez de «%s»', (given, answer, text) => {
+    const [issue] = gradeWritten(given, [answer], { source: 'pt-PT' }).words;
+    if (!issue) throw new Error('sem palavras');
+    renderInCourse(<MissingMarks issue={issue} side="source" />);
+    expect(message()).toHaveTextContent(text);
   });
 
   it('explica acentos portugueses e o hífen romeno', () => {
@@ -60,8 +116,10 @@ describe('Feedback', () => {
         <MissingMarks issue={hyphen} side="target" />
       </>,
     );
-    expect(screen.getByText('Falta o acento agudo no «a».')).toBeVisible();
+    const [accented, joined] = screen.getAllByText(/^Falta/);
+    expect(accented).toHaveTextContent('Falta o acento agudo no «a»: «á».');
     expect(screen.getByText('Olá').parentElement).toHaveAttribute('lang', 'pt-PT');
-    expect(screen.getByText('Falta o hífen depois de «Mi».')).toBeVisible();
+    expect(joined).toHaveTextContent('Falta o hífen depois de «Mi».');
+    expect(screen.getByText('Mi')).toHaveAttribute('lang', 'ro');
   });
 });

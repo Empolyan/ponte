@@ -16,7 +16,7 @@ import {
   type SupportedExerciseType,
   type Unit,
 } from '@ponte/core';
-import { useBlocker } from '@tanstack/react-router';
+import { Navigate, useBlocker } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '../../components/Button.tsx';
 import { ConfirmDialog } from '../../components/ConfirmDialog.tsx';
@@ -32,6 +32,7 @@ import { skipUnavailable, SOUND_TYPES } from './advance.ts';
 import { ContentStep } from './ContentStep.tsx';
 import { ExerciseStep } from './ExerciseStep.tsx';
 import { LessonSummary } from './LessonSummary.tsx';
+import type { SessionSource } from './sessionSource.ts';
 import { StepContext, type StepControls } from './step.ts';
 import { TestIntro } from './TestIntro.tsx';
 
@@ -43,14 +44,28 @@ interface LessonScreenProps {
 
 export function LessonScreen({ unit, lessonId }: LessonScreenProps) {
   const language = useCourseLanguage();
-  const plan = useMemo(() => planSession(unit, lessonId, language), [unit, lessonId, language]);
-  // A rota já confirmou que o id existe.
-  return plan && <LessonRun plan={plan} unit={unit} />;
+  const source = useMemo((): SessionSource => {
+    // A rota já confirmou que o id existe.
+    const plan = planSession(unit, lessonId, language);
+    return { id: lessonId, unit, restore: () => plan, prepare: () => plan };
+  }, [unit, lessonId, language]);
+  return <SessionScreen source={source} />;
 }
 
-type Notice = 'resumed' | 'changed' | 'moved';
+/** Uma sessão de qualquer origem: lição, revisão, teste ou revisão diária. */
+export function SessionScreen({ source }: { source: SessionSource }) {
+  const store = useProgressStore();
+  const [opened] = useState(() => openSession(store, source));
+  // Aberta sem nada para rever: o ecrã «Rever» explica.
+  if (!opened) return <Navigate to="/review" replace />;
+  return <SessionRun source={source} opened={opened} />;
+}
+
+type Notice = 'resumed' | 'changed' | 'elsewhere' | 'moved';
 
 interface Position {
+  /** Fica aqui, e não se volta a calcular a meio: numa revisão diária, o plano seguinte é outro. */
+  plan: SessionPlan;
   session: Session;
   grade: ExerciseGrade | null;
   notice: Notice | null;
@@ -65,16 +80,37 @@ const startOptions = (store: ProgressStore, plan: SessionPlan) => ({
   seed: Math.floor(Math.random() * 2 ** 31),
 });
 
-function openSession(store: ProgressStore, plan: SessionPlan): Position {
-  const { session, isResumed } = resumeSession(
-    store.savedSession(plan.id),
-    plan,
-    startOptions(store, plan),
-  );
-  const recorded = store.getState().progress.lessons[plan.id]?.recorded;
-  // Ficou a meio, mas o conteúdo mudou entretanto.
-  const hasChanged = !isResumed && recorded !== undefined && !recorded.isFinished;
-  return { session, grade: null, notice: isResumed ? 'resumed' : hasChanged ? 'changed' : null };
+/** Continua uma sessão guardada, no passo em que ficou. `null` se já não der. */
+function restore(source: SessionSource, saved: unknown, now: number) {
+  const plan = source.restore(saved);
+  if (!plan) return null;
+  // Se não der para retomar, o que se começou aqui não se usa.
+  const { session, isResumed } = resumeSession(saved, plan, { now, seed: 0 });
+  return isResumed ? { plan, session } : null;
+}
+
+/** Retoma a sessão guardada ou começa uma nova. `null` se não houver nada para fazer. */
+function openSession(store: ProgressStore, source: SessionSource): Position | null {
+  const { id, unit } = source;
+  const saved = store.savedSession(id);
+  const restored = restore(source, saved, Date.now());
+  if (restored) return { ...restored, grade: null, notice: 'resumed' };
+  const position = startAgain(store, source);
+  const recorded = store.getState().progress.lessons[id]?.recorded;
+  // Uma revisão diária é outra em cada dia: não há nada para explicar.
+  if (!position || !unit || !recorded || recorded.isFinished) return position;
+  // Ficou a meio e o conteúdo mudou, ou o progresso veio de outro dispositivo, que não traz a sessão.
+  return { ...position, notice: saved ? 'changed' : 'elsewhere' };
+}
+
+function startAgain(
+  store: ProgressStore,
+  { prepare }: Pick<SessionSource, 'prepare'>,
+): Position | null {
+  const plan = prepare();
+  if (!plan) return null;
+  const session = startSession(plan, startOptions(store, plan));
+  return { plan, session, grade: null, notice: null };
 }
 
 async function keepStorage() {
@@ -85,55 +121,63 @@ async function keepStorage() {
   }
 }
 
-function LessonRun({ plan, unit }: { plan: SessionPlan; unit: Unit }) {
+function SessionRun({ source, opened }: { source: SessionSource; opened: Position }) {
   const { i18n } = useLingui();
   const store = useProgressStore();
   const { problem, progress } = useProgressState();
   const { speaking } = usePreferences().preferences;
-  const [position, setPosition] = useState(() => openSession(store, plan));
+  const [position, setPosition] = useState(opened);
   /** Acabou esta lição noutro separador. */
   const [isFinishedElsewhere, setIsFinishedElsewhere] = useState(false);
   const isMuted = useRef(false);
   const [hasBegun, setHasBegun] = useState(position.session.log.length > 0);
-  const { session, grade, notice } = position;
+  const { plan, session, grade, notice } = position;
+  const { unit } = source;
+  const { kind } = plan;
 
   const titles = {
     lesson: i18n._('lesson.title'),
     review: i18n._('path.review'),
     test: i18n._('path.test'),
   };
-  useScreenTitle(titles[plan.kind]);
+  useScreenTitle(titles[kind]);
 
   const isUnavailable = (type: SupportedExerciseType) =>
     (isMuted.current && SOUND_TYPES.includes(type)) ||
     (type === 'speaking' && (speaking === 'off' || !canRecognise()));
 
-  /** Outro separador já ia mais à frente: continua a partir daí. */
+  /** Outro separador já ia mais à frente: continua a partir daí, com o plano dele. */
   const followOther = () => {
-    if (store.getState().progress.lessons[plan.id]?.recorded.isFinished) {
-      setIsFinishedElsewhere(true);
-      return;
-    }
-    setPosition({ ...openSession(store, plan), notice: 'moved' });
+    const isFinishedThere = store.getState().progress.lessons[plan.id]?.recorded.isFinished;
+    const next = isFinishedThere ? null : openSession(store, source);
+    if (next) setPosition({ ...next, notice: 'moved' });
+    else setIsFinishedElsewhere(true);
   };
+
+  const canResume = (saved: unknown) => restore(source, saved, Date.now()) !== null;
 
   const save = async (next: Session, known: number) => {
     if (isFinished(next) && !isFinished(session)) {
       // Agora há alguma coisa a perder: pede ao browser que não apague os dados sozinho.
       void keepStorage();
     }
-    if (await store.record(next, plan, known)) followOther();
+    if (await store.record(next, plan, known, canResume)) followOther();
   };
 
   const go = (next: Session, nextGrade: ExerciseGrade | null = null) => {
     // Numa segunda tentativa de falar, a sessão já tem o registo: só muda a correção.
     if (next !== session || nextGrade) {
-      setPosition({ session: next, grade: nextGrade, notice: null });
+      setPosition({ plan, session: next, grade: nextGrade, notice: null });
     }
     if (next !== session) void save(next, session.log.length);
   };
   const advance = (next: Session) => {
     go(skipUnavailable(next, plan, isUnavailable, Date.now()));
+  };
+  /** Começa outra vez: a mesma lição, ou mais uma revisão. */
+  const restart = () => {
+    const next = startAgain(store, source);
+    if (next) setPosition(next);
   };
 
   const controls: Omit<StepControls, 'isRepeat'> = {
@@ -160,9 +204,9 @@ function LessonRun({ plan, unit }: { plan: SessionPlan; unit: Unit }) {
     },
   };
 
-  const latest = useRef({ advance, followOther, session });
+  const latest = useRef({ advance, canResume, followOther, plan, session });
   useEffect(() => {
-    latest.current = { advance, followOther, session };
+    latest.current = { advance, canResume, followOther, plan, session };
   });
   // Ao abrir, o primeiro passo já pode ser um que este dispositivo não faz. O mesmo quando a pessoa
   // deixa de querer falar, aqui ou noutro separador.
@@ -177,14 +221,15 @@ function LessonRun({ plan, unit }: { plan: SessionPlan; unit: Unit }) {
   useEffect(() => {
     const check = async () => {
       if (document.visibilityState !== 'visible') return;
-      if (await store.hasMoved(latest.current.session, plan)) latest.current.followOther();
+      const { session: shown, plan: shownPlan, canResume: isResumable } = latest.current;
+      if (await store.hasMoved(shown, shownPlan, isResumable)) latest.current.followOther();
     };
     const onChange = () => void check();
     document.addEventListener('visibilitychange', onChange);
     return () => {
       document.removeEventListener('visibilitychange', onChange);
     };
-  }, [store, plan]);
+  }, [store]);
 
   // Ao mudar de passo, o ecrã recomeça em cima e o título novo é lido.
   const stepKey = `${session.startedAt}:${session.position}`;
@@ -209,20 +254,22 @@ function LessonRun({ plan, unit }: { plan: SessionPlan; unit: Unit }) {
   const total = plan.steps.length;
   const done = Math.min(sessionProgress(session).done, total);
   const isRepeat = current?.type === 'exercise' && current.attempt > 1;
-  const isIntro = plan.kind === 'test' && !hasBegun && session.log.length === 0;
+  const isIntro = kind === 'test' && !hasBegun && session.log.length === 0;
   const notices: Record<Notice, string> = {
     resumed: i18n._('lesson.resumed'),
-    changed: i18n._('lesson.changed'),
-    moved: i18n._('lesson.moved'),
+    changed: i18n._('lesson.changed', { kind }),
+    elsewhere: i18n._('lesson.elsewhere', { kind }),
+    moved: i18n._('lesson.moved', { kind }),
   };
 
   return (
-    <main className="lesson-screen max-w-lesson @container mx-auto flex min-h-dvh w-full flex-col">
+    // Com letra muito grande, uma palavra comprida parte-se em vez de sair do ecrã.
+    <main className="lesson-screen max-w-lesson @container mx-auto flex min-h-dvh w-full flex-col wrap-break-word">
       <div className="lesson-bar bg-paper pr-gutter flex items-center gap-3 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-1 pl-[calc(var(--spacing-gutter)-0.75rem)]">
         {/* Sai sem deixar a lição no histórico: «Voltar» abria uma tentativa nova. */}
-        <IconLink to="/" replace icon="close" aria-label={i18n._('lesson.close')} />
+        <IconLink to="/" replace icon="close" aria-label={i18n._('lesson.close', { kind })} />
         <ProgressThread
-          label={i18n._('progress.lesson')}
+          label={i18n._('progress.lesson', { kind })}
           value={done}
           max={total}
           showCount={!isRepeat}
@@ -234,28 +281,26 @@ function LessonRun({ plan, unit }: { plan: SessionPlan; unit: Unit }) {
       </p>
       {isFinishedElsewhere ? (
         <div className="px-gutter my-auto flex flex-col gap-4 py-8">
-          <h1 className="text-heading font-strong">{i18n._('lesson.finishedElsewhere')}</h1>
+          <h1 className="text-heading font-strong">
+            {i18n._('lesson.finishedElsewhere', { kind })}
+          </h1>
           <ButtonLink to="/" replace>
             {i18n._('notFound.back')}
           </ButtonLink>
         </div>
-      ) : isIntro ? (
+      ) : isIntro && unit ? (
         <TestIntro
           plan={plan}
           unit={unit}
           onStart={() => {
             setHasBegun(true);
             // O tempo conta a partir daqui.
-            setPosition({
-              session: startSession(plan, startOptions(store, plan)),
-              grade: null,
-              notice: null,
-            });
+            restart();
           }}
         />
       ) : (
         <StepContext key={stepKey} value={{ ...controls, isRepeat }}>
-          {current?.type === 'content' && <ContentStep step={current.step} unit={unit} />}
+          {current?.type === 'content' && unit && <ContentStep step={current.step} unit={unit} />}
           {current?.type === 'exercise' && <ExerciseStep step={current} />}
           {!current && (
             <LessonSummary
@@ -265,11 +310,7 @@ function LessonRun({ plan, unit }: { plan: SessionPlan; unit: Unit }) {
               isSaved={problem === null && progress.lessons[plan.id] !== undefined}
               onRestart={() => {
                 isMuted.current = false;
-                setPosition({
-                  session: startSession(plan, startOptions(store, plan)),
-                  grade: null,
-                  notice: null,
-                });
+                restart();
               }}
             />
           )}
@@ -278,11 +319,11 @@ function LessonRun({ plan, unit }: { plan: SessionPlan; unit: Unit }) {
       <ConfirmDialog
         isOpen={blocker.status === 'blocked'}
         onCancel={() => blocker.reset?.()}
-        title={i18n._('lesson.leave.title')}
+        title={i18n._('lesson.leave.title', { kind })}
         actions={
           <>
             <Button autoFocus onPress={() => blocker.reset?.()}>
-              {i18n._('lesson.leave.stay')}
+              {i18n._('lesson.leave.stay', { kind })}
             </Button>
             <Button variant="secondary" onPress={() => blocker.proceed?.()}>
               {i18n._('lesson.leave.confirm')}
@@ -290,7 +331,7 @@ function LessonRun({ plan, unit }: { plan: SessionPlan; unit: Unit }) {
           </>
         }
       >
-        {i18n._('lesson.leave.body')}
+        <p>{i18n._('lesson.leave.body', { kind })}</p>
       </ConfirmDialog>
     </main>
   );

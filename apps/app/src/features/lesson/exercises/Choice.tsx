@@ -82,7 +82,7 @@ export function ChooseForm({ exercise }: { exercise: ExerciseOf<'chooseForm'> })
           gaps={[shown ?? null]}
           isResolved={grade !== null}
         />
-        <p lang={source} className="text-title mt-2">
+        <p lang={source} className="text-title">
           {translation}
         </p>
       </div>

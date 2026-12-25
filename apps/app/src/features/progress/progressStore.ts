@@ -1,5 +1,6 @@
 import {
   emptyProgress,
+  mergeProgress,
   readProgress,
   recordSession,
   resumeSession,
@@ -30,7 +31,18 @@ interface Entry {
   plan: SessionPlan;
   /** Passos que este separador já conhecia: se houver mais guardados, outro separador avançou. */
   known: number;
+  canResume: CanResume;
 }
+
+/** Ainda dá para continuar a sessão guardada? Uma revisão diária só se retoma no próprio dia. */
+export type CanResume = (saved: unknown) => boolean;
+const canResumeWith =
+  (plan: SessionPlan): CanResume =>
+  (saved) =>
+    resumeSession(saved, plan, { now: 0, seed: 0 }).isResumed;
+
+/** Resultado de juntar um progresso importado. Se não der, nada mudou neste dispositivo. */
+export type ImportResult = { status: 'joined'; hasNews: boolean } | { status: SaveProblem };
 
 /** Há browsers em que o IndexedDB fica sem responder. A app não espera mais do que isto. */
 const MAX_WAIT = 1000;
@@ -81,13 +93,17 @@ export function createProgressStore(storage: StorageAdapter, courseId: string) {
   }
 
   /** Outro separador já ia mais à frente nesta lição? `stored` é a sessão que lá está guardada. */
-  const isAhead = (progress: Progress, stored: unknown, { session, plan, known }: Entry) => {
+  const isAhead = (
+    progress: Progress,
+    stored: unknown,
+    { session, plan, known, canResume }: Entry,
+  ) => {
     const recorded = progress.lessons[plan.id]?.recorded;
     if (!recorded) return false;
     if (recorded.startedAt !== session.startedAt) {
       if (recorded.startedAt > session.startedAt) return true;
       // Abriu a lição de novo aqui, mas entretanto ela avançou no outro e ainda dá para retomar.
-      return known === 0 && resumeSession(stored, plan, { now: 0, seed: 0 }).isResumed;
+      return known === 0 && canResume(stored);
     }
     return recorded.entries > known;
   };
@@ -192,27 +208,69 @@ export function createProgressStore(storage: StorageAdapter, courseId: string) {
      * Junta uma sessão ao progresso e grava as duas. Devolve `true` se outro separador já ia mais à
      * frente nesta lição; nesse caso não grava e `savedSession` passa a ter a dele.
      */
-    record: async (session: Session, plan: SessionPlan, known: number): Promise<boolean> => {
+    record: async (
+      session: Session,
+      plan: SessionPlan,
+      known: number,
+      canResume = canResumeWith(plan),
+    ): Promise<boolean> => {
       const isSame = (entry: Entry) =>
         entry.plan.id === plan.id && entry.session.startedAt === session.startedAt;
-      pending = [...pending.filter((entry) => !isSame(entry)), { session, plan, known }];
+      pending = [...pending.filter((entry) => !isSame(entry)), { session, plan, known, canResume }];
       sessions.set(plan.id, session);
       publish(state.problem);
       return (await flush()).has(plan.id);
     },
 
     /** Ao voltar a este separador: `true` se a lição avançou noutro entretanto. */
-    hasMoved: async (session: Session, plan: SessionPlan): Promise<boolean> => {
+    hasMoved: async (
+      session: Session,
+      plan: SessionPlan,
+      canResume = canResumeWith(plan),
+    ): Promise<boolean> => {
       await refresh();
       if (pending.length > 0 || state.problem) return false;
       try {
         const stored = await storage.read(sessionKey(plan.id));
-        if (!isAhead(saved, stored, { session, plan, known: session.log.length })) return false;
+        const known = session.log.length;
+        if (!isAhead(saved, stored, { session, plan, known, canResume })) return false;
         sessions.set(plan.id, stored);
         return true;
       } catch {
         return false;
       }
+    },
+
+    /**
+     * Junta um progresso importado ao que está guardado: lê, junta e grava numa só transação, depois
+     * de gravar tudo o que estava à espera. Nunca escreve por cima do que não consegue ler.
+     */
+    importProgress: async (imported: Progress): Promise<ImportResult> => {
+      await flush();
+      return enqueue(async (): Promise<ImportResult> => {
+        if (pending.length > 0) return { status: state.problem ?? 'failed' };
+        let current: Progress | 'newer' | 'invalid' = saved;
+        let joined = saved;
+        try {
+          await storage.update([progressKey], (values) => {
+            current = parse(values[progressKey]);
+            if (typeof current === 'string') return {};
+            joined = mergeProgress(current, imported);
+            return { [progressKey]: joined };
+          });
+        } catch {
+          publish('failed');
+          return { status: 'failed' };
+        }
+        const result = current as Progress | 'newer' | 'invalid';
+        if (typeof result === 'string') {
+          publish(result);
+          return { status: result };
+        }
+        saved = joined;
+        publish(null);
+        return { status: 'joined', hasNews: joined !== result };
+      });
     },
 
     /** Decisão da pessoa: começa do zero. O que lá estava fica guardado à parte, não se apaga. */

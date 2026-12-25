@@ -190,7 +190,7 @@ export const sessionProgress = ({ queue, log: { length } }: Session) => ({
   total: queue.length,
 });
 
-export interface SessionSummary {
+export interface OutcomeCounts {
   /** Exercícios respondidos, sem os saltados. */
   total: number;
   /** Certos, quase certos e errados à primeira. */
@@ -201,11 +201,16 @@ export interface SessionSummary {
   skipped: number;
   /** De 0 a 1, à primeira. «Quase» conta como acerto. `null` se nada foi respondido. */
   score: number | null;
+}
+
+export interface SessionSummary extends OutcomeCounts {
   /** Resultado do teste. `null` nas lições, nas revisões e a meio de um teste. */
   isPassed: boolean | null;
   toReview: {
     exercise: SupportedExercise;
     result: Exclude<AnswerResult, 'correct'>;
+    /** Resultado de cada campo à primeira, para `recapExercise`. */
+    fields: AnswerResult[];
     /** Acertou depois, numa repetição. */
     isRecovered: boolean;
   }[];
@@ -213,11 +218,14 @@ export interface SessionSummary {
   seconds: number;
 }
 
+/** Resumo de uma sessão. Num exame, o que não conta para a nota só entra no tempo de estudo. */
 export function summarizeSession(session: Session, plan: SessionPlan): SessionSummary {
-  const count = { seen: 0, skipped: 0, correct: 0, almost: 0, wrong: 0 };
+  const ungraded = new Set(
+    plan.exam?.parts.flatMap(({ isGraded, steps }) => (isGraded ? [] : steps)),
+  );
+  const entries = firstAttempts(session).filter(({ step }) => !ungraded.has(step));
   const toReview: SessionSummary['toReview'] = [];
-  for (const { step, outcome } of firstAttempts(session)) {
-    count[outcome]++;
+  for (const { step, outcome, fields } of entries) {
     if (outcome !== 'almost' && outcome !== 'wrong') continue;
     const found = plan.steps.find(({ id }) => id === step);
     const exercise = found?.type === 'exercise' && plan.exercises.get(found.exercise);
@@ -225,25 +233,28 @@ export function summarizeSession(session: Session, plan: SessionPlan): SessionSu
     const isRecovered =
       outcome === 'wrong' &&
       session.log.some((entry) => entry.step === step && isRight(entry.outcome));
-    toReview.push({ exercise, result: outcome, isRecovered });
+    toReview.push({ exercise, result: outcome, fields, isRecovered });
   }
-  const { correct, almost, wrong, skipped } = count;
-  const total = correct + almost + wrong;
-  const score = total === 0 ? null : (correct + almost) / total;
+  const counts = countOutcomes(entries);
   return {
-    total,
-    correct,
-    almost,
-    wrong,
-    skipped,
-    score,
+    ...counts,
     isPassed:
       plan.passingScore === null || !isFinished(session)
         ? null
-        : score !== null && score >= plan.passingScore,
+        : counts.score !== null && counts.score >= plan.passingScore,
     toReview,
     seconds: session.log.reduce((sum, { seconds }) => sum + seconds, 0),
   };
+}
+
+/** Conta os resultados de uma lista de `firstAttempts`. */
+export function countOutcomes(entries: readonly LogEntry[]): OutcomeCounts {
+  const count = { seen: 0, skipped: 0, correct: 0, almost: 0, wrong: 0 };
+  for (const { outcome } of entries) count[outcome]++;
+  const { correct, almost, wrong, skipped } = count;
+  const total = correct + almost + wrong;
+  const score = total === 0 ? null : (correct + almost) / total;
+  return { total, correct, almost, wrong, skipped, score };
 }
 
 type LogEntry = Session['log'][number];

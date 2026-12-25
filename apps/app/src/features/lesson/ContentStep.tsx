@@ -36,7 +36,7 @@ export function ContentStep({ step, unit }: { step: ContentStepData; unit: Unit 
       const note = unit.grammar.find(({ id }) => id === step.note);
       return (
         <ContentFrame id={step.id} text={note ? grammarText(note) : ''}>
-          {note && <GrammarNoteBody note={note} />}
+          {note && <GrammarNoteBody note={note} isLesson />}
         </ContentFrame>
       );
     }
@@ -59,7 +59,7 @@ export function ContentStep({ step, unit }: { step: ContentStepData; unit: Unit 
               <TargetText as="p" size="word" text={word} />
             </div>
           )}
-          <h1 className="text-heading font-strong mt-2">
+          <h1 className="text-heading font-strong">
             <RichText text={step.title} isStrong />
           </h1>
           <p className="mt-3 mb-2">
@@ -95,7 +95,7 @@ function VocabList({ items }: { items: readonly VocabItem[] }) {
       {items.map((item) => (
         <li key={item.id} className="border-rule @container border-b pt-4 pb-5">
           <TargetText as="h2" size="form" text={item.marks?.target ?? item.target} />
-          <p lang={source} className="text-title font-strong mt-1">
+          <p lang={source} className="text-title font-strong">
             {item.translations.join(', ')}
           </p>
           <ListenButtons text={item.target} whenMissing="hide" />

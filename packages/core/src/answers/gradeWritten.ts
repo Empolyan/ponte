@@ -1,4 +1,5 @@
 import type { LanguageConfig } from '../schemas/language.ts';
+import { expandVariants } from './variants.ts';
 
 export type AnswerResult = 'correct' | 'almost' | 'wrong';
 export type LetterSign = LanguageConfig['specialCharacters'][number]['sign'];
@@ -25,7 +26,7 @@ export interface WordIssue {
 
 export interface WrittenGrade {
   result: AnswerResult;
-  /** Resposta certa mais parecida com o que a pessoa escreveu. */
+  /** Resposta certa a mostrar: a principal, ou outra bem mais parecida com o que se escreveu. */
   answer: string;
   /** Palavras com sinais em falta. Vazio se `result` não for `almost`. */
   words: WordIssue[];
@@ -36,8 +37,12 @@ export type TargetLanguage = Pick<
   'code' | 'diacriticFolding' | 'forbiddenCharacters' | 'specialCharacters'
 >;
 
-/** Língua em que se escreve: a configuração da língua-alvo, ou o código da língua de origem. */
-export type WritingLanguage = { target: TargetLanguage; isSpoken?: boolean } | { source: string };
+/**
+ * Língua em que se escreve: a configuração da língua-alvo, ou o código da língua de origem. Um texto na
+ * língua de origem pode ter nomes da língua-alvo (`Timișoara`), e `names` diz que letras são essas.
+ */
+export type WritingLanguage =
+  { target: TargetLanguage; isSpoken?: boolean } | { source: string; names?: TargetLanguage };
 
 /** Pedaço de palavra entre espaços, hífenes ou apóstrofos. */
 interface Atom {
@@ -51,18 +56,25 @@ interface Rules {
   replacements: TargetLanguage['forbiddenCharacters'];
   fold: (letter: string) => string;
   signOf: (letter: string) => LetterSign | null;
+  /** Letra que o teclado da pessoa pode não ter: num nome próprio, não se pede. */
+  isForeign: (letter: string) => boolean;
   joiners: 'strict' | 'asSpace' | 'silent';
 }
 
 /** Abaixo disto, a resposta não se parece com nenhuma e mostra-se a principal. */
 const MIN_SIMILARITY = 1 / 3;
+/**
+ * Mostra-se a resposta principal, que usa o que o curso ensina. Outra só passa à frente se estiver
+ * claramente mais perto do que a pessoa escreveu.
+ */
+const CLEARLY_CLOSER = 0.15;
 /** Limita o custo da comparação se alguém colar um texto enorme. */
 const MAX_COMPARED = 500;
 
 /**
  * Avalia uma resposta escrita. Ignora maiúsculas, espaços a mais e pontuação. «Quase certo» é só para
  * sinais em falta: um sinal errado ou a mais, ou uma gralha, é erro, porque pode ser outra forma da
- * palavra (`prietenul`, `prietenii`).
+ * palavra (`prietenul`, `prietenii`). As respostas podem ter variantes: ver `expandVariants`.
  */
 export function gradeWritten(
   input: string,
@@ -71,7 +83,9 @@ export function gradeWritten(
 ): WrittenGrade {
   const rules = rulesOf(language);
   const given = readAtoms(input, rules);
-  const candidates = answers.map((answer) => ({ answer, atoms: readAtoms(answer, rules) }));
+  const candidates = answers
+    .flatMap(expandVariants)
+    .map((answer) => ({ answer, atoms: readAtoms(answer, rules) }));
 
   let best: { answer: string; words: WordIssue[]; count: number } | undefined;
   for (const { answer, atoms } of given.length > 0 ? candidates : []) {
@@ -86,10 +100,12 @@ export function gradeWritten(
   }
 
   const typed = plain(given, rules);
-  let answer = answers[0] ?? '';
-  let closest = MIN_SIMILARITY;
-  for (const candidate of candidates) {
-    const score = similarity(typed, plain(candidate.atoms, rules));
+  const scoreOf = ({ atoms }: { atoms: Atom[] }) => similarity(typed, plain(atoms, rules));
+  const [main, ...others] = candidates;
+  let answer = main?.answer ?? '';
+  let closest = Math.max(MIN_SIMILARITY, (main ? scoreOf(main) : 0) + CLEARLY_CLOSER);
+  for (const candidate of others) {
+    const score = scoreOf(candidate);
     if (score > closest) {
       closest = score;
       answer = candidate.answer;
@@ -102,9 +118,11 @@ function rulesOf(language: WritingLanguage): Rules {
   if ('source' in language) {
     return {
       locale: language.source,
-      replacements: [],
+      replacements: language.names?.forbiddenCharacters ?? [],
       fold: (letter) => letter.normalize('NFD').replace(/\p{M}+/gu, ''),
       signOf: () => null,
+      isForeign: (letter) =>
+        language.names?.specialCharacters.some(({ lower }) => lower === letter) ?? false,
       joiners: 'asSpace',
     };
   }
@@ -115,6 +133,7 @@ function rulesOf(language: WritingLanguage): Rules {
     replacements: forbiddenCharacters,
     fold: (letter) => diacriticFolding[letter] ?? letter,
     signOf: (letter) => specialCharacters.find(({ lower }) => lower === letter)?.sign ?? null,
+    isForeign: () => false,
     joiners: language.isSpoken ? 'silent' : 'strict',
   };
 }
@@ -170,7 +189,11 @@ function compare(given: Atom[], expected: Atom[], rules: Rules): WordIssue[] | n
       else if (base !== '' && rest.startsWith(base)) {
         rest = rest.slice(base.length);
         const index = Array.from(word.word).length;
-        word.missing.push({ kind: 'sign', index, letter, base, sign: rules.signOf(letter) });
+        const [initial = raw] = word.word;
+        const isName = initial !== initial.toLocaleLowerCase(rules.locale);
+        if (!(isName && rules.isForeign(letter))) {
+          word.missing.push({ kind: 'sign', index, letter, base, sign: rules.signOf(letter) });
+        }
       } else return null;
       word.word += raw;
     }

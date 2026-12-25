@@ -13,6 +13,61 @@
 | 8    | B2 completo                | Por começar |
 | 9    | Polimento final            | Por começar |
 
+## Fase 4 — A1 completo (em curso)
+
+| Entrega | Conteúdo                                            | Estado                        |
+| ------- | --------------------------------------------------- | ----------------------------- |
+| 1       | Unidades 2 a 4, revisão diária, exportar e importar | Pronta, à espera de aprovação |
+| 2       | Unidades 5 a 7                                      | Escrita e revista, por testar |
+| 3       | Unidades 8 a 10                                     | Escrita e revista, por testar |
+| 4       | Unidades 11 e 12, exame de nível                    | A escrever                    |
+
+### Entrega 1
+
+**Feito**
+
+- Unidades 2 a 4 («De unde ești?», «O familie», «Câți ani ai?»): 94 palavras, 15 lições, 9 notas, 9 diálogos e 222 exercícios, com revisão e teste em cada uma. Dois revisores leram-nas, um depois do outro (`content-audit/a1-u02.md` a `a1-u04.md`). A unidade 1 foi corrigida com as mesmas regras.
+- Revisão diária: cada palavra e cada nota volta no dia em que a pessoa está perto de a esquecer (ADR-015, 017 e 019).
+- Percurso com várias unidades, estados «Nova», «A aprender» e «Aprendida», e previsão dos próximos dias.
+- Exportar e importar o progresso, também no APK, com lembrete no máximo uma vez por mês.
+- Respostas escritas: a app aceita as variantes certas, como dizer ou não o pronome (ADR-018).
+- Nas lições, as notas de gramática mostram o essencial; a explicação completa abre com um toque (ADR-020).
+- O Início conta os dias de estudo no total: uma pausa não tira nada.
+- O progresso guardado pela versão anterior passa para a nova sem perdas.
+- Validador mais exigente: ritmo das lições, prática de cada palavra, palavras por ensinar, exemplos que dão a resposta e coerência entre unidades. `pnpm answers` lista todas as respostas aceites, para se reverem uma a uma.
+- Entrega feita do princípio ao fim pelo `tester`, como aluno, com os reparos corrigidos.
+
+**Falta**
+
+- [ ] Aprovação do dono do produto para publicar.
+- [ ] Chave de assinatura do APK (ver Fase 3).
+
+**Provisório**
+
+- A app calcula a duração da revisão com 40 segundos por exercício. É uma estimativa.
+- Quem deixou a lição 4 da unidade 1 a meio na versão anterior recomeça-a do princípio. As respostas já dadas contam.
+- _Roman_ em vez de _român_ conta como «quase certo», embora também seja uma palavra («romano»).
+
+**Para as próximas entregas**
+
+- Exame de nível: o motor já o suporta (ADR-021). Faltam o ecrã, as regras no validador e as perguntas (entrega 4).
+- Primeira utilização (objetivo diário e teste de colocação), lembretes de estudo e língua da interface.
+- Motor: quando um esquema ganha um valor por omissão, quem tem uma lição a meio recomeça-a. A pista da palavra escrita devia vir em dados, e não em texto.
+- App: com dezenas de unidades começadas, o arranque pode pesar e o filtro por unidade em «Palavras» fica comprido.
+- Validador: respostas que juntam formas que não concordam, peças a mais que montam outra frase certa, palavras que o aluno nunca escreve e factos das personagens.
+- Por testar: telemóvel real, iPhone, leitor de ecrã, voz romena e microfone verdadeiros, APK instalado e a partilha do ficheiro no APK.
+
+**Como testar**
+
+1. Abre a app no dispositivo onde fizeste a unidade 1. As lições feitas, os minutos e a nota do teste devem continuar lá.
+2. Na lição 2 da unidade 2, a app pede-te para traduzires «Não sou romena.». Escreve _Nu sunt româncă_ ou _Eu nu sunt româncă_: deve aceitar as duas.
+3. Na lição 3 da mesma unidade, a nota de gramática mostra só o essencial. Toca em «Ver a explicação completa»: abre o resto.
+4. Toca em «Rever». A app diz quantos exercícios são e quanto tempo demoram. No fim, o Início mostra «Revisão de hoje feita».
+5. Em «Palavras», filtra por «Estado» e abre uma ficha: diz em que estado está a palavra e quando volta.
+6. Em «Definições», toca em «Exportar». Abre o Ponte noutro telemóvel ou browser, toca em «Importar», escolhe o ficheiro e confirma em «Juntar».
+7. Falha de propósito o teste de uma unidade. A unidade seguinte deve continuar aberta.
+8. Ativa o modo de avião e faz uma lição ou uma revisão.
+
 ## Fase 3 — Fatia vertical (aprovada)
 
 **Feito**

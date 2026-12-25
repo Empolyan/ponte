@@ -54,7 +54,7 @@
         "id": "a1-u01.l1.s17",
         "type": "tip",
         "title": "Um «e» e um «h» que se ouvem",
-        "body": "O [[e]] do fim soa «ê», mesmo sem força: em [[îmi pare bine]], lê «PA-rê» e «BI-nê». Nunca é o nosso «e» de «de», porque esse é o som de [[â]] e [[î]]. O [[h]] também se diz: é um sopro, como no inglês «house». [[Mihai]] soa «mi-HAI»."
+        "body": "O [[e]] do fim soa «ê», mesmo sem força: em [[îmi pare bine]], lê «PA-rê» e «BI-nê». Nunca é o nosso «e» de «de», porque esse é o som de [[â]] e [[î]]. O [[h]] também se diz: é um sopro, como no inglês «house». [[Mihai]] soa «mi-HAI». Estas pronúncias entre aspas leem-se sempre assim: a sílaba forte vai em maiúsculas, nenhuma vogal se engole, o «a» é sempre aberto, como em «lá», e «ă» e «â» têm o som romeno."
       },
       {
         "id": "a1-u01.l1.s16",
@@ -144,7 +144,7 @@
         "id": "a1-u01.l2.s17",
         "type": "tip",
         "title": "Quando vem outra vogal a seguir",
-        "body": "Em [[ce]], [[ge]], [[che]] e [[ghe]], o [[e]] ouve-se bem. Mas, se vier logo outra vogal, muitas vezes as duas dizem-se de uma só vez e o [[e]] mal se nota. [[Georgiana]] começa por «djor» e [[Gheorghe]] soa quase «GUIOR-guê». Em [[Mă cheamă Rita]], [[cheamă]] soa quase «QUIÁ-ma»."
+        "body": "Em [[ce]], [[ge]], [[che]] e [[ghe]], o [[e]] ouve-se bem. Mas, se vier logo outra vogal, muitas vezes as duas dizem-se de uma só vez e o [[e]] mal se nota. [[Georgiana]] começa por «djôr» e [[Gheorghe]] soa quase «GUIÔR-guê». Em [[Mă cheamă Rita]], [[cheamă]] soa quase «QUIÁ-mă»."
       },
       {
         "id": "a1-u01.l2.s09",
@@ -205,11 +205,6 @@
         "exercise": "a1-u01.ex.024"
       },
       {
-        "id": "a1-u01.l3.s03",
-        "type": "exercise",
-        "exercise": "a1-u01.ex.025"
-      },
-      {
         "id": "a1-u01.l3.s04",
         "type": "tip",
         "title": "Um i que quase não se ouve",
@@ -219,6 +214,11 @@
         "id": "a1-u01.l3.s05",
         "type": "dialogue",
         "dialogue": "a1-u01.d.curso"
+      },
+      {
+        "id": "a1-u01.l3.s03",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.025"
       },
       {
         "id": "a1-u01.l3.s06",
@@ -320,11 +320,6 @@
         "exercise": "a1-u01.ex.036"
       },
       {
-        "id": "a1-u01.l4.s07",
-        "type": "exercise",
-        "exercise": "a1-u01.ex.037"
-      },
-      {
         "id": "a1-u01.l4.s08",
         "type": "vocab",
         "items": ["a1-u01.v.scuze", "a1-u01.v.imi-pare-rau"]
@@ -338,6 +333,11 @@
         "id": "a1-u01.l4.s10",
         "type": "exercise",
         "exercise": "a1-u01.ex.039"
+      },
+      {
+        "id": "a1-u01.l4.s07",
+        "type": "exercise",
+        "exercise": "a1-u01.ex.037"
       },
       {
         "id": "a1-u01.l4.s11",

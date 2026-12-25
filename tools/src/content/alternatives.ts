@@ -1,4 +1,5 @@
-import type { Exercise, Unit } from '@ponte/core';
+import type { Exercise } from '@ponte/core';
+import type { Known } from './known.ts';
 import { normalise } from './text.ts';
 
 type Report = (file: string, message: string) => void;
@@ -32,34 +33,6 @@ export function checkWrongOptions(
   }
 }
 
-/** Frases na língua-alvo já conhecidas para cada texto na língua de origem. */
-export type Translations = Map<string, Set<string>>;
-
-export function addTranslations(known: Translations, unit: Unit, locale: string) {
-  const add = (source: string, target: string) => {
-    const key = normalise(source, locale);
-    const targets = known.get(key) ?? new Set<string>();
-    known.set(key, targets.add(target));
-  };
-  for (const item of unit.vocab) {
-    for (const example of item.examples) add(example.source, example.target);
-  }
-  for (const note of unit.grammar) {
-    for (const example of note.examples) add(example.source, example.target);
-  }
-  for (const dialogue of unit.dialogues) {
-    for (const line of dialogue.lines) add(line.source, line.target);
-  }
-  for (const exercise of unit.exercises) {
-    if (exercise.type === 'translation' && exercise.direction === 'sourceToTarget') {
-      for (const answer of exercise.answers) add(exercise.prompt, answer);
-    }
-    if (exercise.type === 'dictation' || exercise.type === 'speaking') {
-      add(exercise.phrase.source, exercise.phrase.target);
-    }
-  }
-}
-
 /** Indica se as peças do banco, cada uma usada no máximo uma vez, formam a frase. */
 function canForm(phrase: string, pieces: readonly string[]): boolean {
   if (phrase === '') return true;
@@ -78,7 +51,7 @@ function canForm(phrase: string, pieces: readonly string[]): boolean {
 export function checkWordBank(
   file: string,
   exercise: Exercise,
-  known: Translations,
+  known: Known,
   locale: string,
   report: Report,
 ) {
@@ -108,7 +81,7 @@ export function checkWordBank(
   }
 
   const listed = new Set(exercise.answers.map((answer) => normalise(answer.join(' '), locale)));
-  for (const target of known.get(normalise(exercise.prompt, locale)) ?? []) {
+  for (const { text: target } of known.targetsOf(exercise.prompt)) {
     const phrase = normalise(target, locale);
     if (!listed.has(phrase) && canForm(phrase, pieces)) {
       report(

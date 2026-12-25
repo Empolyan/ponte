@@ -1,0 +1,793 @@
+[
+  {
+    "id": "a1-u02.v.romania",
+    "target": "România",
+    "translations": ["Roménia"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {},
+    "missingForms": ["plural", "definite"],
+    "examples": [
+      {
+        "target": "Sunt din România.",
+        "source": "Sou da Roménia."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no [[i]]: «rô-mâ-NI-a». O [[â]] soa como o «e» de «de», e não como em «câmara»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/rom%C3%A2nia"]
+  },
+  {
+    "id": "a1-u02.v.portugalia",
+    "target": "Portugalia",
+    "translations": ["Portugal"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {},
+    "missingForms": ["plural", "definite"],
+    "examples": [
+      {
+        "target": "Sunt din Portugalia.",
+        "source": "Sou de Portugal."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no primeiro [[a]]: «pôr-tu-GA-li-a»."
+      }
+    ],
+    "sources": ["https://en.wiktionary.org/wiki/Portugalia"]
+  },
+  {
+    "id": "a1-u02.v.sunt-din",
+    "target": "sunt din",
+    "translations": ["sou de"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Bună! Sunt din Portugalia.",
+        "source": "Olá! Sou de Portugal."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Por agora, aprende [[sunt din]] inteiro e junta-lhe o país ou a cidade. Nós dizemos «sou **de** Portugal», mas «sou **da** Roménia»; em romeno, [[din]] nunca muda."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/din"]
+  },
+  {
+    "id": "a1-u02.v.de-unde-esti",
+    "target": "de unde ești?",
+    "translations": ["de onde és?"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Bună, Ana! De unde ești?",
+        "source": "Olá, Ana! De onde és?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Em [[unde]], ouve-se bem o «n» e o [[e]] final: «UN-dê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/unde"]
+  },
+  {
+    "id": "a1-u02.v.tara",
+    "target": "țară",
+    "translations": ["país"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "țări",
+      "definite": "țara"
+    },
+    "marks": {
+      "target": "țar[ă]",
+      "plural": "țăr[i]",
+      "definite": "țar[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ce țară este?",
+        "source": "Que país é?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Vem do latim «terra», como a nossa «terra», mas hoje quer dizer sobretudo «país»."
+      },
+      {
+        "kind": "usage",
+        "text": "[[Țara]] já é «o país»: em romeno, o artigo definido cola-se ao fim da palavra. As fichas mostram essa forma, mas por agora basta reconhecê-la."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C8%9Bar%C4%83"]
+  },
+  {
+    "id": "a1-u02.v.ce",
+    "target": "ce",
+    "translations": ["o quê", "que"],
+    "partOfSpeech": "pronoun",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ce este?",
+        "source": "O que é?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Já o conheces de [[ce mai faci?]] Sozinho, vale por «o que»; antes de um nome, vale por «que»: [[Ce țară este?]]"
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ce"]
+  },
+  {
+    "id": "a1-u02.v.roman",
+    "target": "român",
+    "translations": ["romeno"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "români",
+      "definite": "românul"
+    },
+    "marks": {
+      "target": "român",
+      "plural": "român[i]",
+      "definite": "român[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Andrei este român.",
+        "source": "O Andrei é romeno."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no [[â]], que soa como o «e» de «de»: «rô-MÂN», com o «n» bem dito."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/rom%C3%A2n"]
+  },
+  {
+    "id": "a1-u02.v.romanca",
+    "target": "româncă",
+    "translations": ["romena"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "românce",
+      "definite": "românca"
+    },
+    "marks": {
+      "target": "românc[ă]",
+      "plural": "românc[e]",
+      "definite": "românc[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ioana este româncă.",
+        "source": "A Ioana é romena."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Diz-se de mulheres e raparigas. Para as coisas usa-se outra forma, [[română]], que fica para mais tarde."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/rom%C3%A2nc%C4%83",
+      "https://dexonline.ro/definitie/rom%C3%A2n"
+    ]
+  },
+  {
+    "id": "a1-u02.v.portughez",
+    "target": "portughez",
+    "translations": ["português"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "portughezi",
+      "definite": "portughezul"
+    },
+    "marks": {
+      "target": "portughez",
+      "plural": "portughez[i]",
+      "definite": "portughez[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Tiago este portughez.",
+        "source": "O Tiago é português."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O fim ouve-se como o «z» de «zebra»: «pôr-tu-GUÊZ». Nunca soa «ch»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/portughez"]
+  },
+  {
+    "id": "a1-u02.v.portugheza",
+    "target": "portugheză",
+    "translations": ["portuguesa"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "portugheze",
+      "definite": "portugheza"
+    },
+    "marks": {
+      "target": "portughez[ă]",
+      "plural": "portughez[e]",
+      "definite": "portughez[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Rita este portugheză.",
+        "source": "A Rita é portuguesa."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/portughez%C4%83"]
+  },
+  {
+    "id": "a1-u02.v.el",
+    "target": "el",
+    "translations": ["ele"],
+    "partOfSpeech": "pronoun",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "El este Mihai.",
+        "source": "Ele é o Mihai."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Soa «iêl», como se tivesse um «i» no início."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ei"]
+  },
+  {
+    "id": "a1-u02.v.ea",
+    "target": "ea",
+    "translations": ["ela"],
+    "partOfSpeech": "pronoun",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ea este Irina.",
+        "source": "Ela é a Irina."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Soa «ia», numa só sílaba e com a força no [[a]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ei"]
+  },
+  {
+    "id": "a1-u02.v.noi",
+    "target": "noi",
+    "translations": ["nós"],
+    "partOfSpeech": "pronoun",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Noi suntem din Porto.",
+        "source": "Nós somos do Porto."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/noi"]
+  },
+  {
+    "id": "a1-u02.v.voi",
+    "target": "voi",
+    "translations": ["vocês"],
+    "partOfSpeech": "pronoun",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Voi sunteți din România?",
+        "source": "Vocês são da Roménia?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É o plural de [[tu]]: serve para amigos, colegas e família."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/voi"]
+  },
+  {
+    "id": "a1-u02.v.ei",
+    "target": "ei",
+    "translations": ["eles"],
+    "partOfSpeech": "pronoun",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ei sunt din Cluj.",
+        "source": "Eles são de Cluj."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Soa «iêi», com o «ê» de «vê». Não é o «ei» que se ouve em Lisboa."
+      },
+      {
+        "kind": "usage",
+        "text": "Num grupo com homens e mulheres usa-se [[ei]], como o nosso «eles»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ei"]
+  },
+  {
+    "id": "a1-u02.v.ele",
+    "target": "ele",
+    "translations": ["elas"],
+    "partOfSpeech": "pronoun",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ele sunt din Brașov.",
+        "source": "Elas são de Brașov."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Escreve-se como o nosso «ele», mas é «**elas**». «Ele» é [[el]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Soa «IÊ-lê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ele"]
+  },
+  {
+    "id": "a1-u02.v.dumneavoastra",
+    "target": "dumneavoastră",
+    "translations": ["o senhor", "a senhora", "os senhores", "as senhoras"],
+    "partOfSpeech": "pronoun",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Dumneavoastră sunteți din București?",
+        "source": "O senhor é de Bucareste?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É igual para homem, mulher e várias pessoas, e pede sempre o verbo no plural: [[sunteți]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São quatro sílabas, com a força na terceira. [[Ea]] e [[oa]] dizem-se de uma só vez, como em [[seara]] e [[noapte]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/dumneavoastr%C4%83"]
+  },
+  {
+    "id": "a1-u02.v.si",
+    "target": "și",
+    "translations": ["e"],
+    "partOfSpeech": "conjunction",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ana și Mihai sunt bine.",
+        "source": "A Ana e o Mihai estão bem."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Soa «chi»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C8%99i"]
+  },
+  {
+    "id": "a1-u02.v.student",
+    "target": "student",
+    "translations": ["estudante universitário"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "studenți",
+      "definite": "studentul"
+    },
+    "marks": {
+      "target": "student",
+      "plural": "studenț[i]",
+      "definite": "student[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Vlad este student.",
+        "source": "O Vlad é estudante universitário."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Só para quem anda na universidade. Não serve para alunos da escola."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/student"]
+  },
+  {
+    "id": "a1-u02.v.studenta",
+    "target": "studentă",
+    "translations": ["estudante universitária"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "studente",
+      "definite": "studenta"
+    },
+    "marks": {
+      "target": "student[ă]",
+      "plural": "student[e]",
+      "definite": "student[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Irina este studentă.",
+        "source": "A Irina é estudante universitária."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/student%C4%83"]
+  },
+  {
+    "id": "a1-u02.v.profesor",
+    "target": "profesor",
+    "translations": ["professor"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "profesori",
+      "definite": "profesorul"
+    },
+    "marks": {
+      "target": "profesor",
+      "plural": "profesor[i]",
+      "definite": "profesor[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Sunt profesor.",
+        "source": "Sou professor."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força não está onde esperas: «prô-FÊ-sôr»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/profesor"]
+  },
+  {
+    "id": "a1-u02.v.profesoara",
+    "target": "profesoară",
+    "translations": ["professora"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "profesoare",
+      "definite": "profesoara"
+    },
+    "marks": {
+      "target": "profesoar[ă]",
+      "plural": "profesoar[e]",
+      "definite": "profesoar[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Elena este profesoară.",
+        "source": "A Elena é professora."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "No feminino, o [[o]] passa a [[oa]] e leva a força. Diz-se de uma só vez, como em [[noapte]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/profesoar%C4%83"]
+  },
+  {
+    "id": "a1-u02.v.doctor",
+    "target": "doctor",
+    "translations": ["médico"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "feminine": "doctoriță",
+      "plural": "doctori",
+      "definite": "doctorul"
+    },
+    "marks": {
+      "target": "doctor",
+      "feminine": "doctor[iță]",
+      "plural": "doctor[i]",
+      "definite": "doctor[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "El este doctor.",
+        "source": "Ele é médico."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início: «DÔC-tôr»."
+      },
+      {
+        "kind": "usage",
+        "text": "Para uma mulher existe [[doctoriță]], também com a força no início. Mas é comum uma médica dizer simplesmente [[Sunt doctor]]."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/doctor",
+      "https://dexonline.ro/definitie/doctori%C8%9B%C4%83"
+    ]
+  },
+  {
+    "id": "a1-u02.v.inginer",
+    "target": "inginer",
+    "translations": ["engenheiro"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "feminine": "ingineră",
+      "plural": "ingineri",
+      "definite": "inginerul"
+    },
+    "marks": {
+      "target": "inginer",
+      "feminine": "inginer[ă]",
+      "plural": "inginer[i]",
+      "definite": "inginer[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Radu este inginer.",
+        "source": "O Radu é engenheiro."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[g]] soa «dj» e o «n» ouve-se bem: «in-dji-NÊR»."
+      },
+      {
+        "kind": "usage",
+        "text": "O feminino é [[ingineră]], mas também ouves mulheres dizer [[Sunt inginer]]."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/inginer",
+      "https://dexonline.ro/definitie/inginer%C4%83"
+    ]
+  },
+  {
+    "id": "a1-u02.v.coleg",
+    "target": "coleg",
+    "translations": ["colega"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "feminine": "colegă",
+      "plural": "colegi",
+      "definite": "colegul"
+    },
+    "marks": {
+      "target": "coleg",
+      "feminine": "coleg[ă]",
+      "plural": "coleg[i]",
+      "definite": "coleg[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Sunt coleg cu Vlad.",
+        "source": "Sou colega do Vlad."
+      },
+      {
+        "target": "Ana este colegă cu Mihai.",
+        "source": "A Ana é colega do Mihai."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Serve para o trabalho e para os estudos. Um homem é [[coleg]] e uma mulher é [[colegă]]. Em romeno és colega [[cu]] alguém, à letra «com» alguém."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/coleg",
+      "https://dexonline.ro/definitie/coleg%C4%83"
+    ]
+  },
+  {
+    "id": "a1-u02.v.cine",
+    "target": "cine",
+    "translations": ["quem"],
+    "partOfSpeech": "pronoun",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Cine este ea?",
+        "source": "Quem é ela?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Lembra «cinema», mas quer dizer «quem». Soa «TCHI-nê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/cine"]
+  },
+  {
+    "id": "a1-u02.v.unde",
+    "target": "unde",
+    "translations": ["onde"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Unde este Ana?",
+        "source": "Onde está a Ana?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Na resposta, [[la]] antes de uma cidade vale por «em»: [[La Cluj]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/unde"]
+  },
+  {
+    "id": "a1-u02.v.limba",
+    "target": "limbă",
+    "translations": ["língua"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "limbi",
+      "definite": "limba"
+    },
+    "marks": {
+      "target": "limb[ă]",
+      "plural": "limb[i]",
+      "definite": "limb[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ce limbă este?",
+        "source": "Que língua é?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Tal como em português, é a língua que se fala e a que temos na boca."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/limb%C4%83"]
+  },
+  {
+    "id": "a1-u02.v.vorbesc-romaneste",
+    "target": "vorbesc românește",
+    "translations": ["falo romeno"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Vorbesc românește cu Ana.",
+        "source": "Falo romeno com a Ana."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Por agora, aprende a frase inteira. Para o português, diz [[vorbesc portugheză]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Românește]] tem a força perto do fim: «rô-mâ-NÊCH-tê», com o [[â]] de [[român]]."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/rom%C3%A2ne%C8%99te",
+      "https://dexonline.ro/definitie/vorbi"
+    ]
+  },
+  {
+    "id": "a1-u02.v.locuiesc-la",
+    "target": "locuiesc la",
+    "translations": ["moro em", "vivo em"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Locuiesc la Lisabona.",
+        "source": "Moro em Lisboa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Por agora, aprende a frase inteira, para cidades. Também vais ouvir muitas vezes [[Locuiesc în Lisabona]]: as duas formas estão certas."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Locuiesc]] tem três sílabas, com a força no fim: «lô-cu-IÊSC», com o «s» de «sol»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/locui"]
+  }
+]

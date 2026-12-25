@@ -1,23 +1,34 @@
 import { useLingui } from '@lingui/react';
-import type { VocabItem } from '@ponte/core';
+import { itemState, type VocabItem } from '@ponte/core';
 import { BackBar } from '../../components/BackBar.tsx';
 import { Chip } from '../../components/Chip.tsx';
 import { useCourseLanguage } from '../../components/courseLanguage.ts';
 import { PhraseLine } from '../../components/PhraseLine.tsx';
 import { TargetText } from '../../components/TargetText.tsx';
 import { IconLink } from '../../components/TextLink.tsx';
-import { useProgress } from '../progress/progress.ts';
+import { relativeDay } from '../review/relativeDay.ts';
+import { useAgenda } from '../review/useAgenda.ts';
 import { useScreenTitle } from '../shell/screenTitle.ts';
 import { ListenButtons } from '../speech/ListenButtons.tsx';
-import { useWordLabels, wordState } from './labels.ts';
+import { useWordLabels } from './labels.ts';
 import { WordFormList, WordNotes } from './WordDetails.tsx';
 
 export function WordScreen({ item, unitNumber }: { item: VocabItem; unitNumber: number }) {
   const { i18n } = useLingui();
   const { source } = useCourseLanguage();
   const { states, grammar } = useWordLabels();
-  const state = wordState(useProgress(), item.id);
+  const agenda = useAgenda();
+  const state = itemState(agenda, item.id);
   useScreenTitle(item.target);
+
+  /** Quando volta à revisão, em palavras. */
+  const returnText = () => {
+    const schedule = agenda.items.get(item.id);
+    if (!schedule) return i18n._('word.notScheduled');
+    if (schedule.isDue) return i18n._('word.dueToday');
+    const days = (Date.parse(schedule.dueDay) - Date.parse(agenda.today)) / 86_400_000;
+    return i18n._('word.returns', { when: relativeDay(days, i18n.locale) });
+  };
 
   return (
     <>
@@ -34,6 +45,7 @@ export function WordScreen({ item, unitNumber }: { item: VocabItem; unitNumber: 
           <span className="text-note text-ink-soft">{grammar(item)}</span>
         </p>
         <ListenButtons text={item.target} />
+        <p className="text-note text-ink-soft mt-1">{returnText()}</p>
         <div className="mt-2">
           <WordFormList item={item} />
         </div>

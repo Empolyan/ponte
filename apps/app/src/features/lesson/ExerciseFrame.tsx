@@ -6,8 +6,8 @@ import { Chip } from '../../components/Chip.tsx';
 import { Feedback } from '../../components/Feedback.tsx';
 import { MissingMarks } from '../../components/MissingMarks.tsx';
 import { ListenButtons } from '../speech/ListenButtons.tsx';
-import { exerciseText } from './reportText.ts';
-import { ReportLink } from './ReportLink.tsx';
+import { recalledWord } from './recalledWord.ts';
+import { ExerciseReportLink } from './ReportLink.tsx';
 import { useStep } from './step.ts';
 
 interface ExerciseFrameProps {
@@ -50,13 +50,13 @@ export function ExerciseFrame({
   const { grade, isRepeat, answer: submit, next } = useStep();
   const result = grade?.result ?? null;
   const hasCheck = response !== undefined;
-  // No «quase», a explicação é o sinal em falta.
-  const isExplained = isAlwaysExplained || result === 'wrong';
+  // No «quase», a explicação é o sinal em falta. Num exercício gerado, seria repetir a resposta.
+  const isExplained = isAlwaysExplained || (result === 'wrong' && !recalledWord(exercise));
   const issues = (grade?.fields ?? []).flatMap(({ words, side }: FieldGrade) =>
     words.map((issue) => ({ issue, side })),
   );
 
-  const report = <ReportLink id={exercise.id} text={exerciseText(exercise)} />;
+  const report = <ExerciseReportLink exercise={exercise} />;
 
   /** Enter verifica, ou passa ao campo que falta. Nos botões continua a carregar neles. */
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {

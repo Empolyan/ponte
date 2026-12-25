@@ -1,12 +1,14 @@
 const base =
-  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-control border-2 leading-tight text-center transition-colors data-disabled:cursor-default';
+  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-control border-2 leading-tight text-center transition-colors data-disabled:cursor-default aria-disabled:cursor-default';
+
+/** Não responde: está desativado, ou ocupado a fazer o que se pediu. */
+const inactive =
+  'data-disabled:border-rule data-disabled:bg-transparent data-disabled:text-ink-soft aria-disabled:border-rule aria-disabled:bg-transparent aria-disabled:text-ink-soft';
 
 const variants = {
   /** Uma por ecrã: é a única, com as marcas da palavra, que usa a cor de marca. */
-  primary:
-    'font-strong no-underline min-h-14 w-full px-6 py-2 border-mark bg-mark text-on-mark hover:border-mark-pressed hover:bg-mark-pressed active:border-mark-pressed active:bg-mark-pressed data-disabled:border-rule data-disabled:bg-transparent data-disabled:text-ink-soft',
-  secondary:
-    'font-strong no-underline min-h-touch px-4 py-2 border-outline hover:border-ink active:bg-rule data-disabled:border-rule data-disabled:bg-transparent data-disabled:text-ink-soft',
+  primary: `font-strong no-underline min-h-14 w-full px-6 py-2 border-mark bg-mark text-on-mark hover:border-mark-pressed hover:bg-mark-pressed active:border-mark-pressed active:bg-mark-pressed ${inactive}`,
+  secondary: `font-strong no-underline min-h-touch px-4 py-2 border-outline hover:border-ink active:bg-rule ${inactive}`,
   /** Saídas e alternativas, por baixo da ação principal. */
   quiet:
     'min-h-touch px-3 py-2 border-transparent font-normal underline decoration-outline decoration-1 underline-offset-[0.3em] hover:decoration-ink active:bg-rule',

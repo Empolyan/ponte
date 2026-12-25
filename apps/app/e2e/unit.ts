@@ -1,27 +1,64 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Exercise, Lesson, Step, Unit } from '@ponte/core';
+import {
+  courseSchema,
+  languageConfigSchema,
+  unitSchema,
+  type CourseLanguages,
+  type Exercise,
+  type Step,
+  type Unit,
+} from '@ponte/core';
 import { expect, type Locator, type Page } from '@playwright/test';
 
-const folder = join(import.meta.dirname, '../../../packages/content/courses/ro/pt-PT/a1/unit-01');
-const read = (file: string): unknown => JSON.parse(readFileSync(join(folder, file), 'utf8'));
+const content = join(import.meta.dirname, '../../../packages/content');
+const read = (file: string): unknown => JSON.parse(readFileSync(join(content, file), 'utf8'));
 
-const unit = read('unit.json') as Pick<Unit, 'review' | 'test'>;
-const exercises = new Map((read('exercises.json') as Exercise[]).map((entry) => [entry.id, entry]));
+export const languages: CourseLanguages = {
+  target: languageConfigSchema.parse(read('languages/ro.json')),
+  source: 'pt-PT',
+};
+const course = courseSchema.parse(read('courses/ro/pt-PT/course.json'));
 
-/** Lições, revisão e teste, com os passos. Os testes seguem o conteúdo, que pode ser corrigido. */
-export const sequence: Pick<Lesson, 'id' | 'steps'>[] = [
-  ...(read('lessons.json') as Lesson[]),
-  unit.review,
+function readUnit(folder: string): Unit {
+  const part = (name: string) => read(`courses/ro/pt-PT/a1/${folder}/${name}.json`);
+  return unitSchema.parse({
+    ...(part('unit') as object),
+    vocab: part('vocab'),
+    grammar: part('grammar'),
+    dialogues: part('dialogues'),
+    exercises: part('exercises'),
+    lessons: part('lessons'),
+  });
+}
+/** As primeiras unidades. Chegam para tudo, e o tempo dos testes não cresce com o curso. */
+export const units = (course.levels[0]?.units ?? []).slice(0, 4).map(readUnit);
+const exercises = new Map(
+  units.flatMap((unit) => unit.exercises).map((exercise) => [exercise.id, exercise]),
+);
+
+/** Uma sessão a percorrer: lição, revisão, teste ou revisão diária. */
+export interface Walk {
+  id: string;
+  steps: readonly Step[];
+  /** Nos testes: há uma entrada antes da primeira pergunta e os erros não voltam. */
+  isTest?: boolean;
+  /** Exercícios gerados, que não estão no curso. */
+  exercises?: ReadonlyMap<string, Exercise>;
+}
+
+/** Lições, revisão e teste de uma unidade. Os testes seguem o conteúdo, que pode ser corrigido. */
+export const sequenceOf = ({ lessons, review, test }: Unit): Walk[] => [
+  ...lessons,
+  review,
   {
-    id: unit.test.id,
-    steps: unit.test.exercises.map((exercise): Step => ({
-      id: exercise,
-      type: 'exercise',
-      exercise,
-    })),
+    id: test.id,
+    isTest: true,
+    steps: test.exercises.map((exercise): Step => ({ id: exercise, type: 'exercise', exercise })),
   },
 ];
+/** O percurso completo no browser faz-se só na primeira unidade. */
+export const sequence = units.slice(0, 1).flatMap(sequenceOf);
 
 /** Voz e reconhecimento de voz a fingir: os browsers de teste não os têm. */
 export const fakeVoice = (page: Page) =>
@@ -145,11 +182,11 @@ interface WalkOptions {
 /** Faz uma lição aberta, do primeiro ao último passo, com as repetições. */
 export async function walkLesson(
   page: Page,
-  lesson: Pick<Lesson, 'id' | 'steps'>,
+  lesson: Walk,
   { outcome = () => 'right', onScreen, from = 0, until = Infinity }: WalkOptions = {},
 ) {
   const queue = [...lesson.steps];
-  if (lesson.id === unit.test.id && from === 0) {
+  if (lesson.isTest && from === 0) {
     await onScreen?.(`${lesson.id} intro`);
     await button(page, 'Começar o teste').click();
   }
@@ -164,10 +201,14 @@ export async function walkLesson(
     );
     if (step.type !== 'exercise') {
       await onScreen?.(`${lesson.id} ${step.type}`);
+      if (step.type === 'grammar' && onScreen) {
+        await page.getByText('Ver a explicação completa').click();
+        await onScreen(`${lesson.id} grammar aberta`);
+      }
       await next.click();
       continue;
     }
-    const exercise = exercises.get(step.exercise);
+    const exercise = lesson.exercises?.get(step.exercise) ?? exercises.get(step.exercise);
     if (!exercise) throw new Error(step.exercise);
     const isRepeat = index >= lesson.steps.length;
     const wanted = isRepeat ? 'right' : outcome(index);
@@ -179,7 +220,7 @@ export async function walkLesson(
     const result = await verdict.textContent();
     if (wanted === 'right') expect(result, exercise.id).toBe('Certo.');
     if (!isRepeat) await onScreen?.(`${exercise.id} ${exercise.type}: ${result ?? ''}`);
-    if (result === 'Ainda não.' && lesson.id !== unit.test.id) queue.push(step);
+    if (result === 'Ainda não.' && !lesson.isTest) queue.push(step);
     await next.click();
   }
 }

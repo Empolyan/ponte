@@ -73,9 +73,18 @@ describe('gradeWritten na língua-alvo', () => {
       'Am o soră și un frate.',
     ];
     expect(inTarget('Am o sora si o frate', ...answers).answer).toBe(answers[2]);
-    expect(inTarget('Sunt', 'Eu sunt acasă', 'Sunt acasă').answer).toBe('Sunt acasă');
+    expect(inTarget('Sunt acas', 'Eu sunt acasă', 'Sunt acasă').answer).toBe('Sunt acasă');
     expect(inTarget('', ...answers).answer).toBe(answers[0]);
     expect(inTarget('xyz', ...answers).answer).toBe(answers[0]);
+  });
+
+  it('a quem erra, mostra a principal, salvo se outra estiver bem mais perto', () => {
+    const live = ['Locuiesc la Lisabona.', '(Eu )(stau|trăiesc) la Lisabona.'];
+    expect(inTarget('Moro la Lisabona', ...live).answer).toBe('Locuiesc la Lisabona.');
+    expect(inTarget('Ea este romena', 'Ea este româncă.', 'Ea este română.').answer).toBe(
+      'Ea este româncă.',
+    );
+    expect(inTarget('Eu trăies la Lisabona', ...live).answer).toBe('Eu trăiesc la Lisabona.');
   });
 
   it('com várias quase certas, escolhe aquela a que faltam menos sinais', () => {
@@ -105,6 +114,29 @@ describe('gradeWritten na língua de origem', () => {
     expect(inSource('chamo me Ana', 'Chamo-me Ana.').result).toBe('correct');
     expect(inSource('bom fim-de-semana', 'Bom fim de semana!').result).toBe('correct');
     expect(inSource('chamome Ana', 'Chamo-me Ana.').result).toBe('wrong');
+  });
+});
+
+describe('nomes da língua-alvo num texto na língua de origem', () => {
+  const inSourceWithNames = (input: string, ...answers: string[]) =>
+    gradeWritten(input, answers, { source: 'pt-PT', names: target });
+
+  it('os sinais que o teclado português não tem não se pedem num nome', () => {
+    expect(inSourceWithNames('Vivo em Timisoara', 'Vivo em Timișoara.').result).toBe('correct');
+    expect(inSourceWithNames('Sou o Stefan', 'Sou o Ștefan.').result).toBe('correct');
+    // Com cedilha, como sai em alguns teclados.
+    expect(inSourceWithNames('Vivo em Timi\u015foara', 'Vivo em Timișoara.').result).toBe(
+      'correct',
+    );
+  });
+
+  it('o resto do texto continua a pedir os acentos portugueses', () => {
+    expect(inSourceWithNames('A irma do Stefan', 'A irmã do Ștefan.')).toMatchObject({
+      result: 'almost',
+      words: [{ word: 'irmã' }],
+    });
+    expect(inSourceWithNames('a lampada', 'a lâmpada').result).toBe('almost');
+    expect(inSourceWithNames('Sou o Stefam', 'Sou o Ștefan.').result).toBe('wrong');
   });
 });
 

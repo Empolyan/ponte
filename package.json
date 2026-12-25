@@ -19,6 +19,7 @@
     "test": "vitest run",
     "test:e2e": "pnpm --filter @ponte/app test:e2e",
     "validate:content": "pnpm --filter @ponte/tools validate:content",
+    "answers": "pnpm --filter @ponte/tools --silent answers",
     "audit:privacy": "pnpm --filter @ponte/tools audit:privacy",
     "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm validate:content",
     "prepare": "git config core.hooksPath .githooks || exit 0"

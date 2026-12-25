@@ -1,16 +1,21 @@
 import { useLingui } from '@lingui/react';
+import { plainText } from '@ponte/core';
 import { useState, type ReactNode } from 'react';
 import { Button } from '../../components/Button.tsx';
 import { Card } from '../../components/Card.tsx';
+import { Checkbox } from '../../components/Checkbox.tsx';
 import { Chip } from '../../components/Chip.tsx';
 import { Icon, iconNames } from '../../components/Icon.tsx';
+import { LetterHint } from '../../components/LetterHint.tsx';
 import { Page } from '../../components/Page.tsx';
 import { ProgressThread } from '../../components/ProgressThread.tsx';
 import { RichText } from '../../components/RichText.tsx';
+import { StatRow } from '../../components/StatRow.tsx';
 import { TargetText } from '../../components/TargetText.tsx';
 import { TextField } from '../../components/TextField.tsx';
 import { ButtonLink, ExternalLink, TextLink } from '../../components/TextLink.tsx';
 import { WordForms } from '../../components/WordForms.tsx';
+import { Forecast } from '../review/Forecast.tsx';
 import { ThemeControl } from '../settings/ThemeControl.tsx';
 import { useScreenTitle } from '../shell/screenTitle.ts';
 import { useWordLabels } from '../words/labels.ts';
@@ -43,6 +48,7 @@ export function DesignScreen() {
   const [query, setQuery] = useState('');
   const [note, setNote] = useState('');
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isChecked, setIsChecked] = useState(true);
   const word = demo.vocab.find(({ item }) => item.id === 'demo.v.casa');
 
   return (
@@ -68,6 +74,10 @@ export function DesignScreen() {
             <TargetText as="p" size="option" text={sample} />
             <TargetText as="p" size="index" text={sample} />
             <TargetText as="p" text={sample} />
+            {/* No meio de um título em português. */}
+            <p className="text-heading font-strong">
+              <RichText text={`[[${plainText(sample)}]]`} isStrong />
+            </p>
           </div>
         )}
       </Section>
@@ -150,6 +160,20 @@ export function DesignScreen() {
         </ol>
       </Section>
 
+      <Section title={i18n._('design.review')}>
+        {/* A pista de `cu plăcere`. */}
+        <LetterHint
+          words={[
+            { first: 'c', length: 2 },
+            { first: 'p', length: 7 },
+          ]}
+        />
+        <Forecast days={[5, 12, 0]} />
+        <dl className="border-ink border-t-2">
+          <StatRow label={i18n._('progress.learned')}>{23}</StatRow>
+        </dl>
+      </Section>
+
       <Section title={i18n._('design.card')}>
         <Card>
           <p className="font-strong">
@@ -176,6 +200,13 @@ export function DesignScreen() {
           value={i18n._('app.name')}
           onChange={setNote}
         />
+        <Checkbox
+          isSelected={isChecked}
+          onChange={setIsChecked}
+          description={i18n._('import.goal', { goal: 10 })}
+        >
+          {i18n._('import.preferences')}
+        </Checkbox>
       </Section>
 
       <Section title={i18n._('design.choice')}>

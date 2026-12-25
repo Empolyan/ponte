@@ -1,8 +1,8 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+import { linesOf, waitForOffline } from './checks.ts';
 
 test('funciona sem internet depois da primeira visita', async ({ page, context }) => {
-  await page.goto('./about');
-  await expect(page.getByText('já funciona sem internet')).toBeVisible();
+  await waitForOffline(page);
 
   await context.setOffline(true);
   await page.goto('./');
@@ -64,6 +64,57 @@ for (const width of [320, 390, 1280]) {
     });
   }
 }
+
+/** Uma amostra em cada tamanho; depois, no meio de um parágrafo e no meio de um título. */
+const samples = (page: Page) => page.locator('[data-testid="samples"] > *');
+const typeSample = (page: Page, text: string) =>
+  page.getByLabel('Experimenta uma palavra ou um título').fill(text);
+
+test('a vírgula do ș e do ț nunca toca na linha de baixo, em nenhum tamanho', async ({ page }) => {
+  await page.goto('./design');
+  for (const width of [320, 360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const text of ['ș[ase]', 'șaptezeci și șase de țări']) {
+      await typeSample(page, text);
+      const signed = await linesOf(samples(page));
+      await typeSample(page, text.replaceAll('ș', 's').replaceAll('ț', 't'));
+      const plain = await linesOf(samples(page));
+      expect(signed).toHaveLength(9);
+      for (const [index, { between, after }] of signed.entries()) {
+        const where = `«${text}», amostra ${index + 1}, a ${width} px`;
+        expect(between, `entre linhas: ${where}`).toBeGreaterThan(0);
+        // Num parágrafo ou num título, o que vem a seguir já guarda a sua distância.
+        if (index < 7) expect(after, `por baixo: ${where}`).toBeGreaterThan(0);
+      }
+      // Com e sem vírgula, o espaço é o mesmo: o ecrã não salta.
+      expect(signed.map(({ height }) => height)).toEqual(plain.map(({ height }) => height));
+    }
+  }
+});
+
+test('uma terminação nunca se parte no hífen, em nenhuma largura', async ({ page }) => {
+  await page.goto('./design');
+  await typeSample(page, 'pluralul în -uri, -ele, -i sau -e, și numerele în -sprezece și -zeci');
+  for (let width = 320; width <= 430; width += 10) {
+    await page.setViewportSize({ width, height: 800 });
+    const broken = await samples(page).evaluateAll((found) => {
+      const range = document.createRange();
+      return found.flatMap((sample, index) => {
+        const walker = document.createTreeWalker(sample, NodeFilter.SHOW_TEXT);
+        const endings: string[] = [];
+        while (walker.nextNode()) {
+          const text = walker.currentNode as Text;
+          if (!text.data.startsWith('-')) continue;
+          range.selectNodeContents(text);
+          const lines = new Set([...range.getClientRects()].map(({ top }) => Math.round(top)));
+          if (lines.size > 1) endings.push(`${text.data} na amostra ${index + 1}`);
+        }
+        return endings;
+      });
+    });
+    expect(broken, `${width} px`).toEqual([]);
+  }
+});
 
 test('o tema forçado ganha ao do sistema', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });

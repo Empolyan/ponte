@@ -9,7 +9,8 @@
       "level": "A1",
       "title": "Primeiros passos",
       "description": "Apresentar-te, pedir num café e falar do teu dia a dia.",
-      "units": ["unit-01"],
+      "units": ["unit-01", "unit-02", "unit-03", "unit-04"],
+      "plannedUnits": 12,
       "hasExam": false
     },
     {
@@ -17,6 +18,7 @@
       "title": "Vida quotidiana",
       "description": "Contar o que fizeste, fazer planos e resolver situações práticas.",
       "units": [],
+      "plannedUnits": 12,
       "hasExam": false
     },
     {
@@ -24,6 +26,7 @@
       "title": "Autonomia",
       "description": "Dar opiniões, contar experiências e perceber notícias simples.",
       "units": [],
+      "plannedUnits": 14,
       "hasExam": false
     },
     {
@@ -31,6 +34,7 @@
       "title": "À vontade",
       "description": "Argumentar, ler artigos e acompanhar conversas entre nativos.",
       "units": [],
+      "plannedUnits": 14,
       "hasExam": false
     }
   ]

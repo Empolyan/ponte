@@ -11,6 +11,7 @@ import {
   type Unit,
 } from '@ponte/core';
 import { queryOptions, useSuspenseQueries, useSuspenseQuery } from '@tanstack/react-query';
+import type { z } from 'zod';
 import type { CourseLanguage } from '../../components/courseLanguage.ts';
 
 type Files = Record<string, () => Promise<unknown>>;
@@ -82,20 +83,26 @@ async function loadCourse(): Promise<CourseData> {
   return { course, language: { target, source: sourceLanguage }, refs: unitRefs(course) };
 }
 
+const loadPart = ({ folder }: UnitRef, part: string) =>
+  loadFile(unitFiles, `${coursePath(activeCourse)}/${folder}/${part}.json`);
+
 /** Junta os seis ficheiros da unidade (ADR-006) e valida o conjunto. */
-async function loadUnit({ id, folder }: UnitRef): Promise<Unit> {
-  const load = (part: string) =>
-    loadFile(unitFiles, `${coursePath(activeCourse)}/${folder}/${part}.json`);
+async function loadUnit(ref: UnitRef): Promise<Unit> {
   const [base, vocab, grammar, dialogues, exercises, lessons] = await Promise.all(
-    ['unit', 'vocab', 'grammar', 'dialogues', 'exercises', 'lessons'].map(load),
+    ['unit', 'vocab', 'grammar', 'dialogues', 'exercises', 'lessons'].map((part) =>
+      loadPart(ref, part),
+    ),
   );
   const unit = unitSchema.parse({
     ...(base as object),
     ...{ vocab, grammar, dialogues, exercises, lessons },
   });
-  if (unit.id !== id) throw new Error(`Unexpected unit id: ${unit.id}`);
+  if (unit.id !== ref.id) throw new Error(`Unexpected unit id: ${unit.id}`);
   return unit;
 }
+
+const unitTitleSchema = unitSchema.pick({ title: true, titleTranslation: true }).strip();
+export type UnitTitle = z.infer<typeof unitTitleSchema>;
 
 // O conteúdo vem do próprio dispositivo: não muda e não espera por ligação à internet.
 const local = { staleTime: Infinity, gcTime: Infinity, networkMode: 'always' } as const;
@@ -103,6 +110,14 @@ const local = { staleTime: Infinity, gcTime: Infinity, networkMode: 'always' } a
 export const courseQuery = queryOptions({ queryKey: ['course'], queryFn: loadCourse, ...local });
 export const unitQuery = (ref: UnitRef) =>
   queryOptions({ queryKey: ['unit', ref.id], queryFn: () => loadUnit(ref), ...local });
+
+/** Só o título, de um dos seis ficheiros: chega para mostrar uma unidade que ainda não abriu. */
+export const unitTitleQuery = (ref: UnitRef) =>
+  queryOptions({
+    queryKey: ['unit-title', ref.id],
+    queryFn: async () => unitTitleSchema.parse(await loadPart(ref, 'unit')),
+    ...local,
+  });
 
 export const useCourse = () => useSuspenseQuery(courseQuery).data;
 
@@ -117,6 +132,13 @@ export function openUnitRefs(refs: readonly UnitRef[], { lessons }: Pick<Progres
   return refs.slice(0, last + 2);
 }
 
+/** As outras unidades prontas dos mesmos níveis, que ainda não abriram. */
+export function closedUnitRefs(refs: readonly UnitRef[], progress: Pick<Progress, 'lessons'>) {
+  const open = openUnitRefs(refs, progress);
+  const levels = new Set(open.map(({ level }) => level));
+  return refs.slice(open.length).filter(({ level }) => levels.has(level));
+}
+
 export interface OpenUnit {
   ref: UnitRef;
   unit: Unit;
@@ -129,6 +151,21 @@ export function useUnits(refs: readonly UnitRef[]): OpenUnit[] {
       results.flatMap(({ data }, index) => {
         const ref = refs[index];
         return ref ? [{ ref, unit: data }] : [];
+      }),
+  });
+}
+
+export interface ClosedUnit extends UnitTitle {
+  ref: UnitRef;
+}
+
+export function useUnitTitles(refs: readonly UnitRef[]): ClosedUnit[] {
+  return useSuspenseQueries({
+    queries: refs.map(unitTitleQuery),
+    combine: (results) =>
+      results.flatMap(({ data }, index) => {
+        const ref = refs[index];
+        return ref ? [{ ref, ...data }] : [];
       }),
   });
 }

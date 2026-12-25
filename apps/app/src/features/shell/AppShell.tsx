@@ -3,7 +3,7 @@ import { Link, useLocation } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import { IconLink } from '../../components/TextLink.tsx';
 import { languageName } from '../../i18n/index.ts';
-import { studyStreak } from '@ponte/core';
+import { studyDays } from '@ponte/core';
 import { useCourseLanguage } from '../../components/courseLanguage.ts';
 import { useCourse } from '../course/content.ts';
 import { usePath } from '../course/path.ts';
@@ -13,7 +13,8 @@ import { useProgress, useToday } from '../progress/progress.ts';
 export function AppShell({ children }: { children: ReactNode }) {
   const { i18n } = useLingui();
   return (
-    <div className="@container flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
+    // Com letra muito grande, uma palavra comprida parte-se em vez de sair do ecrã.
+    <div className="@container flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] wrap-break-word">
       <a
         href="#main"
         className="bg-ink text-paper rounded-control sr-only focus:not-sr-only focus:p-3"
@@ -35,7 +36,7 @@ function CourseHeader() {
   const { target } = useCourseLanguage();
   const { course } = useCourse();
   const { current } = usePath();
-  const { days } = studyStreak(useProgress(), useToday());
+  const days = studyDays(useProgress(), useToday());
   const isHome = useLocation({ select: ({ pathname }) => pathname === '/' });
   const level = current?.ref.level ?? course.levels[0]?.level;
   const summary = [languageName(target.code, i18n.locale), ...(level ? [level] : [])];

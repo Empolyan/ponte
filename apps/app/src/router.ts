@@ -17,6 +17,7 @@ export function createAppRouter({ storage, ...options }: RouterOptions) {
     routeTree,
     context: {
       queryClient: new QueryClient(),
+      storage,
       progress: createProgressStore(storage, activeCourse.id),
     },
     defaultPreload: 'intent',

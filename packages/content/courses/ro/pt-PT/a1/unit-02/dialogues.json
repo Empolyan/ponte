@@ -1,0 +1,152 @@
+[
+  {
+    "id": "a1-u02.d.cafe",
+    "title": "Num café em Cluj",
+    "speakers": [
+      {
+        "id": "irina",
+        "name": "Irina"
+      },
+      {
+        "id": "tiago",
+        "name": "Tiago"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u02.d.cafe.l1",
+        "speaker": "irina",
+        "target": "Bună! Eu sunt Irina.",
+        "source": "Olá! Eu sou a Irina."
+      },
+      {
+        "id": "a1-u02.d.cafe.l2",
+        "speaker": "tiago",
+        "target": "Îmi pare bine! Eu sunt Tiago.",
+        "source": "Prazer! Eu sou o Tiago."
+      },
+      {
+        "id": "a1-u02.d.cafe.l3",
+        "speaker": "irina",
+        "target": "Ești român, Tiago?",
+        "source": "És romeno, Tiago?"
+      },
+      {
+        "id": "a1-u02.d.cafe.l4",
+        "speaker": "tiago",
+        "target": "Nu, sunt portughez. Sunt din Porto. Tu ești din Cluj?",
+        "source": "Não, sou português. Sou do Porto. E tu, és de Cluj?"
+      },
+      {
+        "id": "a1-u02.d.cafe.l5",
+        "speaker": "irina",
+        "target": "Nu, nu sunt din Cluj. Sunt din Iași.",
+        "source": "Não, não sou de Cluj. Sou de Iași."
+      }
+    ]
+  },
+  {
+    "id": "a1-u02.d.congresso",
+    "title": "Num congresso em Bucareste",
+    "speakers": [
+      {
+        "id": "radu",
+        "name": "Radu"
+      },
+      {
+        "id": "marta",
+        "name": "Marta"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u02.d.congresso.l1",
+        "speaker": "radu",
+        "target": "Bună ziua! Mă numesc Radu Pop.",
+        "source": "Boa tarde! Chamo-me Radu Pop."
+      },
+      {
+        "id": "a1-u02.d.congresso.l2",
+        "speaker": "marta",
+        "target": "Îmi pare bine! Marta Reis.",
+        "source": "Prazer! Marta Reis."
+      },
+      {
+        "id": "a1-u02.d.congresso.l3",
+        "speaker": "radu",
+        "target": "Dumneavoastră de unde sunteți?",
+        "source": "E a senhora, de onde é?"
+      },
+      {
+        "id": "a1-u02.d.congresso.l4",
+        "speaker": "marta",
+        "target": "Sunt din Portugalia, din Lisabona. Sunteți din București?",
+        "source": "Sou de Portugal, de Lisboa. O senhor é de Bucareste?"
+      },
+      {
+        "id": "a1-u02.d.congresso.l5",
+        "speaker": "radu",
+        "target": "Nu, sunt din Timișoara. Ea este Elena, din Brașov.",
+        "source": "Não, sou de Timișoara. Ela é a Elena, de Brașov."
+      },
+      {
+        "id": "a1-u02.d.congresso.l6",
+        "speaker": "marta",
+        "target": "Bună ziua, Elena! Îmi pare bine!",
+        "source": "Boa tarde, Elena! Muito prazer!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u02.d.fotografia",
+    "title": "Uma fotografia no telemóvel",
+    "speakers": [
+      {
+        "id": "bogdan",
+        "name": "Bogdan"
+      },
+      {
+        "id": "sara",
+        "name": "Sara"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u02.d.fotografia.l1",
+        "speaker": "bogdan",
+        "target": "Cine este ea?",
+        "source": "Quem é ela?"
+      },
+      {
+        "id": "a1-u02.d.fotografia.l2",
+        "speaker": "sara",
+        "target": "Este Raluca. E colegă cu Tiago.",
+        "source": "É a Raluca. É colega do Tiago."
+      },
+      {
+        "id": "a1-u02.d.fotografia.l3",
+        "speaker": "bogdan",
+        "target": "Și el? E profesor?",
+        "source": "E ele? É professor?"
+      },
+      {
+        "id": "a1-u02.d.fotografia.l4",
+        "speaker": "sara",
+        "target": "Nu, nu e profesor. E inginer.",
+        "source": "Não, não é professor. É engenheiro."
+      },
+      {
+        "id": "a1-u02.d.fotografia.l5",
+        "speaker": "bogdan",
+        "target": "Unde sunt ei?",
+        "source": "Onde estão eles?"
+      },
+      {
+        "id": "a1-u02.d.fotografia.l6",
+        "speaker": "sara",
+        "target": "La Porto.",
+        "source": "No Porto."
+      }
+    ]
+  }
+]

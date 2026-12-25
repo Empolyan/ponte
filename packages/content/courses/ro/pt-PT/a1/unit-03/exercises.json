@@ -1,0 +1,1912 @@
+[
+  {
+    "id": "a1-u03.ex.001",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u03.v.un", "a1-u03.v.frate", "a1-u03.v.sora"],
+      "grammar": []
+    },
+    "prompt": "un frate și o soră",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "um frade e uma irmã",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "um irmão e uma irmã",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "o irmão e a irmã",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Frate]] é «irmão», não «frade». [[Un]] é «um» e [[o]] é «uma»."
+  },
+  {
+    "id": "a1-u03.ex.002",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u03.v.a-avea", "a1-u03.v.un", "a1-u03.v.frate", "a1-u03.v.sora", "a1-u02.v.si"],
+      "grammar": []
+    },
+    "prompt": "Tenho um irmão e uma irmã.",
+    "bank": ["are", "și", "un", "soră", "ai", "frate", "am", "o"],
+    "answers": [
+      ["am", "un", "frate", "și", "o", "soră"],
+      ["am", "o", "soră", "și", "un", "frate"]
+    ],
+    "sentence": "Am un frate și o soră.",
+    "explanation": "«Tenho» é [[am]]. O irmão leva [[un]] e a irmã leva [[o]]."
+  },
+  {
+    "id": "a1-u03.ex.003",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u03.v.a-avea"],
+      "grammar": ["a1-u03.g.a-avea"]
+    },
+    "template": "Rita {1} o soră.",
+    "translation": "A Rita tem uma irmã.",
+    "options": [
+      {
+        "id": "a",
+        "text": "are",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "au",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "ai",
+        "correct": false
+      }
+    ],
+    "explanation": "Para uma só pessoa de quem se fala, a forma é [[are]]."
+  },
+  {
+    "id": "a1-u03.ex.004",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u03.v.sau", "a1-u03.v.a-avea"],
+      "grammar": ["a1-u02.g.perguntas"]
+    },
+    "prompt": "Queres saber se um colega novo tem um irmão ou uma irmã. Vocês tratam-se por tu.",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ai un frate sau o soră?",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Am un frate sau o soră?",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Are un frate sau o soră?",
+        "correct": false
+      }
+    ],
+    "explanation": "«Tens» é [[ai]]. [[Are]] perguntava por outra pessoa."
+  },
+  {
+    "id": "a1-u03.ex.005",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u03.v.a-avea", "a1-u03.v.un"],
+      "grammar": []
+    },
+    "template": "— {1} un frate, Vlad?\n— Nu, am {2} soră.",
+    "translation": "— Tens um irmão, Vlad?\n— Não, tenho uma irmã.",
+    "blanks": [
+      {
+        "answers": ["Ai"]
+      },
+      {
+        "answers": ["o"]
+      }
+    ],
+    "explanation": "«Tens» é [[ai]] e [[soră]] é feminino: [[o soră]]."
+  },
+  {
+    "id": "a1-u03.ex.006",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u03.v.a-avea", "a1-u03.v.sora"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Tenho uma irmã no Porto.",
+    "answers": ["Am o soră la Porto.", "(Eu )am o soră (la|în) Porto.", "(La|În) Porto am o soră."],
+    "explanation": "«Tenho» é [[am]] e «uma» é [[o]]. Com uma cidade usa-se [[la]]."
+  },
+  {
+    "id": "a1-u03.ex.007",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u03.v.familie", "a1-u03.v.a-avea", "a1-u02.v.dumneavoastra"],
+      "grammar": ["a1-u03.g.a-avea"]
+    },
+    "prompt": "A senhora tem família em Iași?",
+    "bank": ["familie", "are", "la", "dumneavoastră", "ai", "Iași", "aveți"],
+    "answers": [
+      ["dumneavoastră", "aveți", "familie", "la", "Iași"],
+      ["aveți", "familie", "la", "Iași"],
+      ["aveți", "dumneavoastră", "familie", "la", "Iași"],
+      ["aveți", "familie", "la", "Iași", "dumneavoastră"],
+      ["dumneavoastră", "la", "Iași", "aveți", "familie"],
+      ["la", "Iași", "aveți", "familie"]
+    ],
+    "sentence": "Dumneavoastră aveți familie la Iași?",
+    "explanation": "Com cortesia, o verbo vai para o plural: [[aveți]]. Quando se fala de parentes, [[familie]] não leva artigo."
+  },
+  {
+    "id": "a1-u03.ex.008",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u03.v.a-avea", "a1-u03.v.frate", "a1-u03.v.sora", "a1-u02.v.studenta"],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Andrei, ai o soră?",
+        "source": "Andrei, tens uma irmã?"
+      },
+      {
+        "target": "Da, am o soră și un frate. Tu?",
+        "source": "Sim, tenho uma irmã e um irmão. E tu?"
+      },
+      {
+        "target": "Eu am o soră. Este studentă la Cluj.",
+        "source": "Eu tenho uma irmã. É estudante universitária em Cluj."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u03.ex.008.q1",
+        "question": "O que tem o Andrei?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Só um irmão",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Um irmão e uma irmã",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Só uma irmã",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u03.ex.008.q2",
+        "question": "Quem estuda em Cluj?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A irmã do Andrei",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "O Andrei",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "A irmã da outra pessoa",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "Ouve o artigo: [[o soră]], [[un frate]]. Quem diz [[eu am]] já é a outra pessoa."
+  },
+  {
+    "id": "a1-u03.ex.009",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u03.v.a-avea", "a1-u03.v.sora", "a1-u03.v.un"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Ei au o soră la Timișoara.",
+      "source": "Eles têm uma irmã em Timișoara."
+    },
+    "alternatives": [],
+    "explanation": "[[Soră]] acaba em [[ă]]. [[Au]] é a forma de [[ei]]."
+  },
+  {
+    "id": "a1-u03.ex.010",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u03.v.sau", "a1-u03.v.frate", "a1-u03.v.sora"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Ai un frate sau o soră?",
+      "source": "Tens um irmão ou uma irmã?"
+    },
+    "alternatives": [],
+    "explanation": "Em [[frate]], ouve-se o [[e]] final: «FRA-tê»."
+  },
+  {
+    "id": "a1-u03.ex.011",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u03.v.caine", "a1-u03.v.pisica", "a1-u03.v.a-avea"],
+      "grammar": []
+    },
+    "prompt": "Avem un câine și o pisică.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Temos um cão e dois gatos.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Têm um cão e um gato.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Temos um cão e um gato.",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Avem]] é «temos». [[Pisică]] é «gato» ou «gata», sempre com [[o]]."
+  },
+  {
+    "id": "a1-u03.ex.012",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u03.v.animal", "a1-u03.v.un", "a1-u03.v.a-avea"],
+      "grammar": ["a1-u03.g.generos"]
+    },
+    "prompt": "Tens um animal, Vlad?",
+    "bank": ["animal", "o", "ai", "Vlad", "un", "are"],
+    "answers": [
+      ["ai", "un", "animal", "Vlad"],
+      ["Vlad", "ai", "un", "animal"]
+    ],
+    "sentence": "Ai un animal, Vlad?",
+    "explanation": "[[O]] é «uma», não o nosso «o». [[Animal]] é neutro e leva [[un]]."
+  },
+  {
+    "id": "a1-u03.ex.013",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u03.v.pisica", "a1-u03.v.un"],
+      "grammar": ["a1-u03.g.generos"]
+    },
+    "template": "Ioana are {1} pisică.",
+    "translation": "A Ioana tem um gato.",
+    "options": [
+      {
+        "id": "a",
+        "text": "un",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "o",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Pisică]] é feminino em romeno, mesmo que o gato seja macho."
+  },
+  {
+    "id": "a1-u03.ex.014",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u03.v.caine",
+        "a1-u03.v.pisica",
+        "a1-u03.v.sora",
+        "a1-u03.v.copil",
+        "a1-u03.v.baiat",
+        "a1-u03.v.fata"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "câine",
+        "source": "cão"
+      },
+      {
+        "target": "pisică",
+        "source": "gato"
+      },
+      {
+        "target": "soră",
+        "source": "irmã"
+      },
+      {
+        "target": "copil",
+        "source": "criança"
+      },
+      {
+        "target": "băiat",
+        "source": "rapaz"
+      },
+      {
+        "target": "fată",
+        "source": "rapariga"
+      }
+    ],
+    "explanation": "[[Copil]] é uma criança, rapaz ou rapariga."
+  },
+  {
+    "id": "a1-u03.ex.015",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u03.v.baiat", "a1-u03.v.fata", "a1-u03.v.a-avea"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Avem un băiat și o fată.",
+    "answers": [
+      "Temos um filho e uma filha.",
+      "(Nós )temos um (filho|rapaz|menino|miúdo) e uma (filha|rapariga|menina|miúda)."
+    ],
+    "explanation": "Quando se fala da família, [[băiat]] é «filho» e [[fată]] é «filha»."
+  },
+  {
+    "id": "a1-u03.ex.016",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u03.v.a-avea"],
+      "grammar": ["a1-u03.g.a-avea"]
+    },
+    "lemma": "a avea",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "noi",
+        "answers": ["avem"]
+      },
+      {
+        "label": "voi",
+        "answers": ["aveți"]
+      },
+      {
+        "label": "ei",
+        "answers": ["au"]
+      }
+    ],
+    "explanation": "No plural: [[noi avem]], [[voi aveți]], [[ei au]]."
+  },
+  {
+    "id": "a1-u03.ex.017",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u03.v.copil", "a1-u03.v.caine", "a1-u03.v.fata", "a1-u03.v.un"],
+      "grammar": ["a1-u03.g.generos"]
+    },
+    "template": "{1} copil, {2} fată și {3} câine",
+    "translation": "uma criança, uma rapariga e um cão",
+    "blanks": [
+      {
+        "answers": ["un"]
+      },
+      {
+        "answers": ["o"]
+      },
+      {
+        "answers": ["un"]
+      }
+    ],
+    "explanation": "[[Copil]] é masculino, mesmo que em português seja «uma criança»."
+  },
+  {
+    "id": "a1-u03.ex.018",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u03.v.fata", "a1-u03.v.a-avea"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "A Elena tem uma filha.",
+    "answers": ["Elena are o fată.", "Elena are (o fiică|o fetiță|un copil)."],
+    "explanation": "«Tem» é [[are]], e «filha» diz-se [[fată]]."
+  },
+  {
+    "id": "a1-u03.ex.019",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u03.v.animal", "a1-u03.v.caine", "a1-u03.v.copil", "a1-u03.v.a-avea"],
+      "grammar": ["a1-u03.g.generos"]
+    },
+    "transcript": [
+      {
+        "target": "Voi aveți un animal?",
+        "source": "Vocês têm um animal?"
+      },
+      {
+        "target": "Da, avem un câine. Și voi?",
+        "source": "Sim, temos um cão. E vocês?"
+      },
+      {
+        "target": "Nu, noi avem un copil!",
+        "source": "Não, nós temos um filho!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u03.ex.019.q1",
+        "question": "Quem tem um cão?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Quem faz a primeira pergunta",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Quem responde",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "As duas famílias",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u03.ex.019.q2",
+        "question": "E a outra família, o que tem?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Um gato",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Um filho",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Uma filha e um gato",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Avem]] é «temos». Ouve o nome a seguir ao artigo: [[câine]], [[copil]]."
+  },
+  {
+    "id": "a1-u03.ex.020",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u03.v.baiat", "a1-u03.v.fata", "a1-u03.v.a-avea"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Ea are un băiat și o fată.",
+      "source": "Ela tem um filho e uma filha."
+    },
+    "alternatives": [],
+    "explanation": "[[Băiat]] tem o [[ă]] na primeira sílaba e [[fată]] na última."
+  },
+  {
+    "id": "a1-u03.ex.021",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u03.v.caine", "a1-u03.v.pisica", "a1-u03.v.a-avea"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Nu am un câine, am o pisică.",
+      "source": "Não tenho um cão, tenho um gato."
+    },
+    "alternatives": ["N-am un câine, am o pisică."],
+    "explanation": "Em [[câine]], o [[â]] diz-se com a boca quase fechada, como o «e» de «de», e logo depois um «i»."
+  },
+  {
+    "id": "a1-u03.ex.022",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u03.v.zero",
+        "a1-u03.v.unu",
+        "a1-u03.v.doi",
+        "a1-u03.v.trei",
+        "a1-u03.v.patru",
+        "a1-u03.v.cinci"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "zero",
+        "source": "0"
+      },
+      {
+        "target": "unu",
+        "source": "1"
+      },
+      {
+        "target": "doi",
+        "source": "2"
+      },
+      {
+        "target": "trei",
+        "source": "3"
+      },
+      {
+        "target": "patru",
+        "source": "4"
+      },
+      {
+        "target": "cinci",
+        "source": "5"
+      }
+    ],
+    "explanation": "Quase todos lembram os nossos. O mais diferente ao ouvido é [[cinci]], que começa pelo som de «tchau»."
+  },
+  {
+    "id": "a1-u03.ex.023",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u03.v.unu", "a1-u03.v.trei", "a1-u03.v.patru"],
+      "grammar": []
+    },
+    "template": "zero, {1}, doi, {2}, {3}",
+    "translation": "zero, um, dois, três, quatro",
+    "blanks": [
+      {
+        "answers": ["unu"]
+      },
+      {
+        "answers": ["trei"]
+      },
+      {
+        "answers": ["patru"]
+      }
+    ],
+    "explanation": "Para contar, «um» é [[unu]]. «Três» é [[trei]] e «quatro» é [[patru]]."
+  },
+  {
+    "id": "a1-u03.ex.024",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u03.v.numar",
+        "a1-u03.v.unu",
+        "a1-u03.v.trei",
+        "a1-u03.v.cinci",
+        "a1-u01.v.va-rog"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Ce număr aveți, vă rog?",
+        "source": "Que número tem, por favor?"
+      },
+      {
+        "target": "Trei, unu, cinci.",
+        "source": "Três, um, cinco."
+      },
+      {
+        "target": "Mulțumesc!",
+        "source": "Obrigado!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u03.ex.024.q1",
+        "question": "Que número ouves?",
+        "options": [
+          {
+            "id": "a",
+            "text": "315",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "351",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "215",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u03.ex.024.q2",
+        "question": "Como se tratam?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Com cortesia",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Por tu",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Trei, unu, cinci]] é 3, 1, 5. [[Aveți]] e [[vă rog]] são formas de cortesia."
+  },
+  {
+    "id": "a1-u03.ex.025",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u03.v.un", "a1-u03.v.unu", "a1-u03.v.caine"],
+      "grammar": []
+    },
+    "template": "Am {1} câine.",
+    "translation": "Tenho um cão.",
+    "options": [
+      {
+        "id": "a",
+        "text": "unu",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "un",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "o",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Unu]] só serve para contar. Antes de um nome masculino usa-se [[un]]."
+  },
+  {
+    "id": "a1-u03.ex.026",
+    "type": "wordBank",
+    "trains": {
+      "vocab": [
+        "a1-u03.v.numar",
+        "a1-u03.v.a-avea",
+        "a1-u03.v.zero",
+        "a1-u03.v.cinci",
+        "a1-u03.v.doi"
+      ],
+      "grammar": ["a1-u02.g.perguntas"]
+    },
+    "prompt": "Que número tens, Ana? Zero, cinco, dois?",
+    "bank": ["cinci", "ai", "cine", "doi", "Ana", "ce", "zero", "are", "număr"],
+    "answers": [
+      ["ce", "număr", "ai", "Ana", "zero", "cinci", "doi"],
+      ["Ana", "ce", "număr", "ai", "zero", "cinci", "doi"]
+    ],
+    "sentence": "Ce număr ai, Ana? Zero, cinci, doi?",
+    "explanation": "«Que número» é [[ce număr]] e «tens» é [[ai]]. [[Cine]] é «quem»."
+  },
+  {
+    "id": "a1-u03.ex.027",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u03.v.patru", "a1-u03.v.zero", "a1-u03.v.doi"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "patru, zero, doi",
+      "source": "quatro, zero, dois"
+    },
+    "alternatives": ["(patru|4), (zero|0), (doi|2)", "402"],
+    "explanation": "É 4, 0, 2. Podes responder com palavras ou com algarismos."
+  },
+  {
+    "id": "a1-u03.ex.028",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u03.v.patru"],
+      "grammar": []
+    },
+    "prompt": "Quanto é dois mais dois?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "trei",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "cinci",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "doi",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "patru",
+        "correct": true
+      }
+    ],
+    "explanation": "Dois mais dois são quatro: [[patru]]."
+  },
+  {
+    "id": "a1-u03.ex.029",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u03.v.numar"],
+      "grammar": ["a1-u02.g.perguntas"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Ce număr este? Este cinci sau trei?",
+    "answers": [
+      "Que número é? É cinco ou três?",
+      "Que número é( este| esse| isto| isso|)? É (o |um |)(cinco ou três|5 ou 3)?",
+      "Que número é( este| esse| isto| isso|)? É (o cinco ou o três|um cinco ou um três|o 5 ou o 3|um 5 ou um 3)?",
+      "Qual é o número? É (o |um |)(cinco ou três|5 ou 3)?",
+      "Qual é o número? É (o cinco ou o três|um cinco ou um três|o 5 ou o 3|um 5 ou um 3)?"
+    ],
+    "explanation": "[[Ce număr]] é «que número» e [[sau]] é «ou»."
+  },
+  {
+    "id": "a1-u03.ex.030",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u03.v.numar", "a1-u03.v.un"],
+      "grammar": ["a1-u03.g.generos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "É um número.",
+    "answers": ["Este un număr.", "E un număr."],
+    "explanation": "[[Număr]] é neutro e, no singular, leva [[un]]."
+  },
+  {
+    "id": "a1-u03.ex.031",
+    "type": "speaking",
+    "trains": {
+      "vocab": [
+        "a1-u03.v.zero",
+        "a1-u03.v.unu",
+        "a1-u03.v.doi",
+        "a1-u03.v.trei",
+        "a1-u03.v.patru",
+        "a1-u03.v.cinci"
+      ],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "zero, unu, doi, trei, patru, cinci",
+      "source": "zero, um, dois, três, quatro, cinco"
+    },
+    "alternatives": ["(zero|0) (unu|1) (doi|2) (trei|3) (patru|4) (cinci|5)"],
+    "explanation": "Em [[trei]], o [[e]] soa «ê». Em [[cinci]], o [[i]] final mal se ouve."
+  },
+  {
+    "id": "a1-u03.ex.032",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u03.v.mama", "a1-u03.v.tata", "a1-u01.v.a-fi"],
+      "grammar": []
+    },
+    "prompt": "Elena este mamă și Radu este tată.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Elena é avó e o Radu é avô.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "A Elena é irmã e o Radu é irmão.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "A Elena é mãe e o Radu é pai.",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Mamă]] é «mãe» e [[tată]] é «pai». Tal como em português, aqui não levam artigo."
+  },
+  {
+    "id": "a1-u03.ex.033",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u03.v.tata", "a1-u03.v.un"],
+      "grammar": ["a1-u03.g.generos"]
+    },
+    "template": "{1} tată și o mamă",
+    "translation": "um pai e uma mãe",
+    "options": [
+      {
+        "id": "a",
+        "text": "O",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Un",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Tată]] acaba em [[ă]], mas é masculino: [[un tată]]."
+  },
+  {
+    "id": "a1-u03.ex.034",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u03.v.mama",
+        "a1-u03.v.tata",
+        "a1-u03.v.sot",
+        "a1-u03.v.sotie",
+        "a1-u03.v.bunic",
+        "a1-u03.v.bunica"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "mamă",
+        "source": "mãe"
+      },
+      {
+        "target": "tată",
+        "source": "pai"
+      },
+      {
+        "target": "soț",
+        "source": "marido"
+      },
+      {
+        "target": "soție",
+        "source": "esposa"
+      },
+      {
+        "target": "bunic",
+        "source": "avô"
+      },
+      {
+        "target": "bunică",
+        "source": "avó"
+      }
+    ],
+    "explanation": "[[Soț]] e [[soție]] formam um casal, tal como [[bunic]] e [[bunică]]."
+  },
+  {
+    "id": "a1-u03.ex.035",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u03.v.sot", "a1-u03.v.a-avea", "a1-u02.v.roman"],
+      "grammar": ["a1-u03.g.generos"]
+    },
+    "prompt": "A Marta tem um marido romeno.",
+    "bank": ["are", "soț", "o", "român", "un", "româncă", "Marta"],
+    "answers": [["Marta", "are", "un", "soț", "român"]],
+    "sentence": "Marta are un soț român.",
+    "explanation": "[[Soț]] é masculino: [[un soț român]]. A nacionalidade vem depois, como em português."
+  },
+  {
+    "id": "a1-u03.ex.036",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u03.v.sotie", "a1-u03.v.a-avea", "a1-u02.v.romanca"],
+      "grammar": ["a1-u03.g.generos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O Tiago tem uma mulher romena.",
+    "answers": [
+      "Tiago are o soție româncă.",
+      "Tiago are o soție română.",
+      "Tiago are o nevastă româncă.",
+      "Tiago are o nevastă română."
+    ],
+    "explanation": "A mulher com quem se é casado é [[soție]]: [[o soție]]. Se ela é da Roménia, é [[româncă]]."
+  },
+  {
+    "id": "a1-u03.ex.037",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u03.v.mama", "a1-u03.v.bunica", "a1-u03.v.tata", "a1-u03.v.bunic"],
+      "grammar": []
+    },
+    "template": "Sanda este mamă și {1}. Ion este {2} și {3}.",
+    "translation": "A Sanda é mãe e avó. O Ion é pai e avô.",
+    "blanks": [
+      {
+        "answers": ["bunică"]
+      },
+      {
+        "answers": ["tată"]
+      },
+      {
+        "answers": ["bunic"]
+      }
+    ],
+    "explanation": "[[Bunic]] é «avô» e [[bunică]], com [[ă]], é «avó». [[Tată]] também acaba em [[ă]], mas é «pai»."
+  },
+  {
+    "id": "a1-u03.ex.038",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u03.v.mama", "a1-u03.v.bunica", "a1-u03.v.tata"],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Cine este ea?",
+        "source": "Quem é ela?"
+      },
+      {
+        "target": "Maria. Este mamă și bunică.",
+        "source": "A Maria. É mãe e avó."
+      },
+      {
+        "target": "Și el?",
+        "source": "E ele?"
+      },
+      {
+        "target": "El este Gheorghe. Este tată și este din Iași.",
+        "source": "Ele é o Gheorghe. É pai e é de Iași."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u03.ex.038.q1",
+        "question": "O que se diz da Maria?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Que é mãe e avó",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Que é de Iași",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Que é só mãe",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u03.ex.038.q2",
+        "question": "O que se diz do Gheorghe?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Que é avô",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Que é pai",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Que é marido da Maria",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Bunică]] é «avó». Do Gheorghe diz-se que é [[tată]], «pai», e que é de Iași."
+  },
+  {
+    "id": "a1-u03.ex.039",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u03.v.bunica", "a1-u03.v.a-avea"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Rita are o bunică la Porto.",
+    "answers": [
+      "A Rita tem uma avó no Porto.",
+      "A Rita tem uma avó em Porto.",
+      "Rita tem uma avó no Porto.",
+      "Rita tem uma avó em Porto."
+    ],
+    "explanation": "[[Bunică]], com [[ă]], é a avó. O avô é [[bunic]]."
+  },
+  {
+    "id": "a1-u03.ex.040",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u03.v.bunic", "a1-u03.v.a-avea"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Am un bunic la Brașov.",
+      "source": "Tenho um avô em Brașov."
+    },
+    "alternatives": [],
+    "explanation": "[[Bunic]] acaba em «c», com o som de «casa»."
+  },
+  {
+    "id": "a1-u03.ex.041",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u03.v.mama", "a1-u03.v.a-avea", "a1-u03.v.copil", "a1-u02.v.si"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Sou mãe e tenho um filho.",
+    "answers": ["Sunt mamă și am un copil.", "(Eu )sunt mamă și (eu )am un (copil|băiat|fiu)."],
+    "explanation": "«Sou» é [[sunt]] e «tenho» é [[am]]. Para «filho», podes usar [[copil]] ou [[băiat]]."
+  },
+  {
+    "id": "a1-u03.ex.042",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u03.v.sapte"],
+      "grammar": []
+    },
+    "prompt": "șapte",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "6",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "8",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "7",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Șapte]] é 7 e tem «pt» no meio, como «septeto». [[Șase]] é 6."
+  },
+  {
+    "id": "a1-u03.ex.043",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u03.v.sase",
+        "a1-u03.v.sapte",
+        "a1-u03.v.opt",
+        "a1-u03.v.noua",
+        "a1-u03.v.zece"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "șase",
+        "source": "6"
+      },
+      {
+        "target": "șapte",
+        "source": "7"
+      },
+      {
+        "target": "opt",
+        "source": "8"
+      },
+      {
+        "target": "nouă",
+        "source": "9"
+      },
+      {
+        "target": "zece",
+        "source": "10"
+      }
+    ],
+    "explanation": "[[Șase]] e [[șapte]] começam da mesma maneira. O «pt» distingue-os."
+  },
+  {
+    "id": "a1-u03.ex.044",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u03.v.numar",
+        "a1-u03.v.sapte",
+        "a1-u03.v.opt",
+        "a1-u03.v.sase",
+        "a1-u03.v.trei"
+      ],
+      "grammar": ["a1-u03.g.numeros"]
+    },
+    "transcript": [
+      {
+        "target": "Ce număr ai, Irina?",
+        "source": "Que número tens, Irina?"
+      },
+      {
+        "target": "Zero, șapte, doi, opt, șase, trei.",
+        "source": "Zero, sete, dois, oito, seis, três."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u03.ex.044.q1",
+        "question": "Como começa o número?",
+        "options": [
+          {
+            "id": "a",
+            "text": "06",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "07",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "08",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u03.ex.044.q2",
+        "question": "E como acaba?",
+        "options": [
+          {
+            "id": "a",
+            "text": "873",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "863",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "836",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "O número é 0, 7, 2, 8, 6, 3. [[Șapte]] tem «pt» no meio e [[șase]] não."
+  },
+  {
+    "id": "a1-u03.ex.045",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u03.v.femeie", "a1-u03.v.baiat", "a1-u03.v.caine", "a1-u03.v.a-avea"],
+      "grammar": ["a1-u03.g.generos"]
+    },
+    "prompt": "Uma mulher e um rapaz têm um cão.",
+    "bank": ["băiat", "are", "un", "femeie", "și", "au", "câine", "o", "un", "fată"],
+    "answers": [
+      ["o", "femeie", "și", "un", "băiat", "au", "un", "câine"],
+      ["un", "băiat", "și", "o", "femeie", "au", "un", "câine"]
+    ],
+    "sentence": "O femeie și un băiat au un câine.",
+    "explanation": "Cada nome tem o seu artigo: [[o femeie]], [[un băiat]], [[un câine]]. São duas pessoas, por isso o verbo é [[au]]."
+  },
+  {
+    "id": "a1-u03.ex.046",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u03.v.om", "a1-u03.v.animal"],
+      "grammar": ["a1-u02.g.perguntas"]
+    },
+    "template": "Nu este un {1}, este un {2}.",
+    "translation": "Não é um animal, é uma pessoa.",
+    "blanks": [
+      {
+        "answers": ["animal"]
+      },
+      {
+        "answers": ["om"]
+      }
+    ],
+    "explanation": "[[Om]] é «pessoa», seja homem ou mulher. Em romeno é masculino, por isso leva [[un]]."
+  },
+  {
+    "id": "a1-u03.ex.047",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u03.v.zece", "a1-u03.v.sase", "a1-u03.v.noua"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "șase, nouă, zece",
+      "source": "seis, nove, dez"
+    },
+    "alternatives": ["(șase|6), (nouă|9), (zece|10)", "6910"],
+    "explanation": "É 6, 9, 10. Em [[zece]], o [[c]] soa «tch»."
+  },
+  {
+    "id": "a1-u03.ex.048",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u03.v.femeie", "a1-u03.v.un"],
+      "grammar": ["a1-u03.g.generos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "É uma mulher.",
+    "answers": ["Este o femeie.", "(Ea )(este|e) o femeie."],
+    "explanation": "«Uma» é [[o]], e «mulher», em geral, é [[femeie]]."
+  },
+  {
+    "id": "a1-u03.ex.049",
+    "type": "speaking",
+    "trains": {
+      "vocab": [
+        "a1-u03.v.sase",
+        "a1-u03.v.sapte",
+        "a1-u03.v.opt",
+        "a1-u03.v.noua",
+        "a1-u03.v.zece"
+      ],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "șase, șapte, opt, nouă, zece",
+      "source": "seis, sete, oito, nove, dez"
+    },
+    "alternatives": ["(șase|6) (șapte|7) (opt|8) (nouă|9) (zece|10)"],
+    "explanation": "Marca bem o «pt» de [[șapte]] e de [[opt]]."
+  },
+  {
+    "id": "a1-u03.ex.050",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u03.v.sotie"],
+      "grammar": []
+    },
+    "prompt": "És casado com a Ana, que é romena. Como dizes que tens uma mulher romena?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Am o bunică româncă.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Am o soție româncă.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Am o soră româncă.",
+        "correct": false
+      }
+    ],
+    "explanation": "A mulher com quem se é casado é [[soție]]. [[Soră]] é «irmã» e [[bunică]] é «avó»."
+  },
+  {
+    "id": "a1-u03.ex.051",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u03.v.a-avea"],
+      "grammar": ["a1-u03.g.a-avea"]
+    },
+    "template": "— Voi {1} un copil?\n— Da, {2} un băiat. Matei.",
+    "translation": "— Vocês têm um filho?\n— Sim, temos um rapaz. O Matei.",
+    "blanks": [
+      {
+        "answers": ["aveți"]
+      },
+      {
+        "answers": ["avem"]
+      }
+    ],
+    "explanation": "«Vocês têm» é [[voi aveți]] e «temos» é [[avem]]."
+  },
+  {
+    "id": "a1-u03.ex.052",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u03.v.familie",
+        "a1-u03.v.frate",
+        "a1-u03.v.sora",
+        "a1-u03.v.fata",
+        "a1-u03.v.copil",
+        "a1-u03.v.om"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "familie",
+        "source": "família"
+      },
+      {
+        "target": "frate",
+        "source": "irmão"
+      },
+      {
+        "target": "soră",
+        "source": "irmã"
+      },
+      {
+        "target": "fată",
+        "source": "rapariga"
+      },
+      {
+        "target": "copil",
+        "source": "criança"
+      },
+      {
+        "target": "om",
+        "source": "pessoa"
+      }
+    ],
+    "explanation": "[[Frate]] não é «frade». [[Om]] é uma pessoa, seja homem ou mulher."
+  },
+  {
+    "id": "a1-u03.ex.053",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u03.v.familie", "a1-u03.v.un"],
+      "grammar": ["a1-u03.g.generos"]
+    },
+    "template": "Elena, Nuno și Sofia sunt {1} familie.",
+    "translation": "A Elena, o Nuno e a Sofia são uma família.",
+    "options": [
+      {
+        "id": "a",
+        "text": "o",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "un",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Familie]] é feminino, como em português: [[o familie]]."
+  },
+  {
+    "id": "a1-u03.ex.054",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u03.v.frate",
+        "a1-u03.v.fata",
+        "a1-u03.v.copil",
+        "a1-u03.v.caine",
+        "a1-u02.v.inginer"
+      ],
+      "grammar": ["a1-u03.g.a-avea"]
+    },
+    "transcript": [
+      {
+        "target": "Mă numesc Andrei și sunt din Timișoara.",
+        "source": "Chamo-me Andrei e sou de Timișoara."
+      },
+      {
+        "target": "Am un frate, Radu. El este inginer și are o fată.",
+        "source": "Tenho um irmão, o Radu. Ele é engenheiro e tem uma filha."
+      },
+      {
+        "target": "Eu nu am un copil, am un câine.",
+        "source": "Eu não tenho um filho, tenho um cão."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u03.ex.054.q1",
+        "question": "Quem tem uma filha?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nenhum dos dois",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "O Radu",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "O Andrei",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u03.ex.054.q2",
+        "question": "O que tem o Andrei?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Uma filha",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Um cão",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Um gato",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[El]] é o irmão e [[are o fată]] fala dele. O Andrei fala de si com [[eu]]."
+  },
+  {
+    "id": "a1-u03.ex.055",
+    "type": "translation",
+    "trains": {
+      "vocab": [
+        "a1-u01.v.ma-numesc",
+        "a1-u03.v.a-avea",
+        "a1-u03.v.sot",
+        "a1-u03.v.fata",
+        "a1-u03.v.pisica"
+      ],
+      "grammar": ["a1-u03.g.a-avea"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Chamo-me Elena. Tenho um marido e uma filha. Temos um gato.",
+    "answers": [
+      "Mă numesc Elena. Am un soț și o fată. Avem o pisică.",
+      "(Eu mă numesc|Mă numesc|Mă cheamă|Pe mine mă cheamă|Eu sunt|Sunt|Numele meu este|Numele meu e) Elena. (Eu am|Am) un soț și (o fată|o fiică|o fetiță|un copil). (Noi avem|Avem) o pisică.",
+      "(Eu mă numesc|Mă numesc|Mă cheamă|Pe mine mă cheamă|Eu sunt|Sunt|Numele meu este|Numele meu e) Elena. (Eu am|Am) (o fată|o fiică|o fetiță|un copil) și un soț. (Noi avem|Avem) o pisică."
+    ],
+    "explanation": "[[Un soț]], mas [[o fată]] e [[o pisică]]: o artigo segue o género de cada nome."
+  },
+  {
+    "id": "a1-u03.ex.056",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u03.v.frate", "a1-u02.v.doctor", "a1-u03.v.a-avea", "a1-u02.v.si"],
+      "grammar": []
+    },
+    "prompt": "O meu nome é Rita e tenho um irmão médico.",
+    "bank": ["mă", "am", "doctor", "Rita", "un", "o", "numesc", "și", "are", "frate"],
+    "answers": [["mă", "numesc", "Rita", "și", "am", "un", "frate", "doctor"]],
+    "sentence": "Mă numesc Rita și am un frate doctor.",
+    "explanation": "Depois de [[mă numesc Rita]], liga a segunda frase com [[și]]. «Tenho» é [[am]]."
+  },
+  {
+    "id": "a1-u03.ex.057",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u03.v.a-avea", "a1-u03.v.sot", "a1-u03.v.caine"],
+      "grammar": ["a1-u03.g.a-avea"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Nu am un soț, am un câine.",
+    "answers": [
+      "Não tenho marido, tenho um cão.",
+      "(Eu )não tenho (um )(marido|esposo)(,|, mas) tenho um cão."
+    ],
+    "explanation": "[[Nu am]] é «não tenho». Sem contraste, o romeno costuma dispensar o artigo, tal como nós: [[Nu am soț]], «não tenho marido»."
+  },
+  {
+    "id": "a1-u03.ex.058",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u03.v.sau", "a1-u03.v.pisica", "a1-u03.v.caine", "a1-u03.v.a-avea"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Tens um cão ou um gato?",
+    "answers": [
+      "Ai un câine sau o pisică?",
+      "(Tu )ai (un câine sau o pisică|o pisică sau un câine|câine sau pisică|pisică sau câine)?"
+    ],
+    "explanation": "«Ou» é [[sau]]. Em romeno, «gato» é feminino: [[o pisică]]."
+  },
+  {
+    "id": "a1-u03.ex.059",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u03.v.opt", "a1-u03.v.patru", "a1-u03.v.sapte"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "opt, patru, șapte",
+      "source": "oito, quatro, sete"
+    },
+    "alternatives": ["(opt|8), (patru|4), (șapte|7)", "847"],
+    "explanation": "É 8, 4, 7. Se fosse 6, ouvias [[șase]], sem «pt»."
+  },
+  {
+    "id": "a1-u03.ex.060",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u03.v.frate", "a1-u03.v.un"],
+      "grammar": ["a1-u03.g.generos", "a1-u03.g.numeros"]
+    },
+    "template": "Andrei are {1} frate și o soră.",
+    "translation": "O Andrei tem um irmão e uma irmã.",
+    "options": [
+      {
+        "id": "a",
+        "text": "un",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "o",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "unu",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Frate]] é masculino. [[Unu]] só serve para contar."
+  },
+  {
+    "id": "a1-u03.ex.061",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u03.v.a-avea", "a1-u03.v.copil"],
+      "grammar": ["a1-u03.g.a-avea"]
+    },
+    "prompt": "Falas com uma senhora que acabaste de conhecer e queres saber se tem um filho.",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ai un copil?",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Au un copil?",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Aveți un copil?",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Are un copil?",
+        "correct": false
+      }
+    ],
+    "explanation": "Com cortesia usa-se [[aveți]]. [[Ai]] trata a senhora por «tu»."
+  },
+  {
+    "id": "a1-u03.ex.062",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u03.v.tata",
+        "a1-u03.v.mama",
+        "a1-u03.v.sora",
+        "a1-u03.v.sotie",
+        "a1-u03.v.baiat",
+        "a1-u03.v.femeie"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "tată",
+        "source": "pai"
+      },
+      {
+        "target": "mamă",
+        "source": "mãe"
+      },
+      {
+        "target": "soră",
+        "source": "irmã"
+      },
+      {
+        "target": "soție",
+        "source": "esposa"
+      },
+      {
+        "target": "băiat",
+        "source": "rapaz"
+      },
+      {
+        "target": "femeie",
+        "source": "mulher (em geral)"
+      }
+    ],
+    "explanation": "[[Femeie]] é «mulher» em geral e [[soție]] é a esposa."
+  },
+  {
+    "id": "a1-u03.ex.063",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u03.v.numar", "a1-u03.v.opt", "a1-u03.v.noua", "a1-u03.v.sapte"],
+      "grammar": ["a1-u03.g.numeros"]
+    },
+    "transcript": [
+      {
+        "target": "Ce număr aveți?",
+        "source": "Que número tem?"
+      },
+      {
+        "target": "Nouă, șapte, patru, zero, opt.",
+        "source": "Nove, sete, quatro, zero, oito."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u03.ex.063.q1",
+        "question": "Que número ouves?",
+        "options": [
+          {
+            "id": "a",
+            "text": "96408",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "97408",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "97480",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "É 9, 7, 4, 0, 8. [[Șapte]] tem «pt» no meio."
+  },
+  {
+    "id": "a1-u03.ex.064",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u03.v.a-avea"],
+      "grammar": ["a1-u03.g.a-avea"]
+    },
+    "lemma": "a avea",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["am"]
+      },
+      {
+        "label": "tu",
+        "answers": ["ai"]
+      },
+      {
+        "label": "ea",
+        "answers": ["are"]
+      },
+      {
+        "label": "noi",
+        "answers": ["avem"]
+      },
+      {
+        "label": "voi",
+        "answers": ["aveți"]
+      },
+      {
+        "label": "ele",
+        "answers": ["au"]
+      }
+    ],
+    "explanation": "O presente é [[am]], [[ai]], [[are]], [[avem]], [[aveți]], [[au]]."
+  },
+  {
+    "id": "a1-u03.ex.065",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u03.v.fata", "a1-u03.v.caine", "a1-u03.v.a-avea"],
+      "grammar": ["a1-u03.g.generos"]
+    },
+    "prompt": "A Maria tem uma filha e um cão.",
+    "bank": ["Maria", "câine", "și", "are", "o", "ai", "fată", "un", "un"],
+    "answers": [
+      ["Maria", "are", "o", "fată", "și", "un", "câine"],
+      ["Maria", "are", "un", "câine", "și", "o", "fată"]
+    ],
+    "sentence": "Maria are o fată și un câine.",
+    "explanation": "[[Fată]] é feminino e leva [[o]]. [[Câine]] é masculino e leva [[un]]."
+  },
+  {
+    "id": "a1-u03.ex.066",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u03.v.frate", "a1-u03.v.a-avea"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Tens um irmão?",
+    "answers": ["Ai un frate?", "(Tu )ai (un |vreun |)frate?"],
+    "explanation": "«Tens» é [[ai]], e «irmão» é [[frate]]."
+  },
+  {
+    "id": "a1-u03.ex.067",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u03.v.sora", "a1-u03.v.bunica"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Am o soră și o bunică la Timișoara.",
+    "answers": [
+      "Tenho uma irmã e uma avó em Timișoara.",
+      "Eu tenho uma irmã e uma avó em Timișoara."
+    ],
+    "explanation": "As duas são femininas e levam [[o]], que é «uma»."
+  },
+  {
+    "id": "a1-u03.ex.068",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u03.v.animal"],
+      "grammar": ["a1-u03.g.generos"]
+    },
+    "template": "Este {1} animal sau un copil?",
+    "translation": "É um animal ou uma criança?",
+    "options": [
+      {
+        "id": "a",
+        "text": "o",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "un",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Animal]] é neutro e no singular leva [[un]]."
+  },
+  {
+    "id": "a1-u03.ex.069",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u03.v.sase", "a1-u03.v.opt"],
+      "grammar": ["a1-u03.g.numeros"]
+    },
+    "template": "cinci, {1}, șapte, {2}, nouă",
+    "translation": "cinco, seis, sete, oito, nove",
+    "blanks": [
+      {
+        "answers": ["șase"]
+      },
+      {
+        "answers": ["opt"]
+      }
+    ],
+    "explanation": "Entre [[cinci]] e [[șapte]] está [[șase]]."
+  },
+  {
+    "id": "a1-u03.ex.070",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u03.v.sot", "a1-u03.v.a-avea"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Elena are un soț portughez.",
+      "source": "A Elena tem um marido português."
+    },
+    "alternatives": [],
+    "explanation": "[[Soț]] acaba em [[ț]], que soa «ts»."
+  },
+  {
+    "id": "a1-u03.ex.071",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u03.v.copil", "a1-u03.v.pisica", "a1-u03.v.a-avea"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Temos um filho e um gato.",
+    "answers": [
+      "Avem un copil și o pisică.",
+      "(Noi )avem un (copil|băiat|fiu) și o pisică.",
+      "(Noi )avem o pisică și un (copil|băiat|fiu)."
+    ],
+    "explanation": "«Temos» é [[avem]]. «Um gato» é [[o pisică]]."
+  },
+  {
+    "id": "a1-u03.ex.072",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u03.v.sase", "a1-u03.v.sapte", "a1-u03.v.noua", "a1-u03.v.zero"],
+      "grammar": ["a1-u03.g.numeros"]
+    },
+    "explanation": "Aqui o número vem algarismo a algarismo: 0, 7, 6, 9. [[Șapte]] é 7 e [[șase]] é 6.",
+    "prompt": "zero, șapte, șase, nouă",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "0 6 7 9",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "0 7 6 9",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "0 7 6 10",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "a1-u03.ex.073",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": [
+        "a1-u03.v.zece",
+        "a1-u03.v.noua",
+        "a1-u03.v.opt",
+        "a1-u03.v.sapte",
+        "a1-u03.v.sase"
+      ],
+      "grammar": []
+    },
+    "template": "{1}, {2}, {3}, {4}, {5}, cinci…",
+    "translation": "Dez, nove, oito, sete, seis, cinco… (contagem decrescente para o Ano Novo)",
+    "blanks": [
+      {
+        "answers": ["Zece"]
+      },
+      {
+        "answers": ["nouă"]
+      },
+      {
+        "answers": ["opt"]
+      },
+      {
+        "answers": ["șapte"]
+      },
+      {
+        "answers": ["șase"]
+      }
+    ],
+    "explanation": "De 10 a 6: [[zece]], [[nouă]], [[opt]], [[șapte]], [[șase]]. É o «pt» que distingue [[șapte]] de [[șase]]."
+  }
+]

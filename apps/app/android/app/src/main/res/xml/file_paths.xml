@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uma pasta da cache, e mais nada: o progresso guardado pela app nunca fica ao alcance de outras. -->
+<paths>
+    <cache-path name="exports" path="exports/" />
+</paths>

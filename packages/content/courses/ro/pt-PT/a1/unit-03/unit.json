@@ -1,0 +1,139 @@
+{
+  "id": "a1-u03",
+  "title": "[O] familie",
+  "titleTranslation": "Uma família",
+  "description": "Falar da tua família, dizer o que tens e contar até dez.",
+  "objectives": [
+    {
+      "id": "a1-u03.o1",
+      "skill": "speaking",
+      "text": "Consigo dizer quem há na minha família."
+    },
+    {
+      "id": "a1-u03.o2",
+      "skill": "interaction",
+      "text": "Consigo perguntar a alguém pela família."
+    },
+    {
+      "id": "a1-u03.o3",
+      "skill": "listening",
+      "text": "Consigo reconhecer os números de 0 a 10, por exemplo num número de telefone."
+    },
+    {
+      "id": "a1-u03.o4",
+      "skill": "writing",
+      "text": "Consigo escrever três ou quatro frases sobre a minha família."
+    }
+  ],
+  "extraWords": [
+    "Ana",
+    "Andrei",
+    "Cristina",
+    "Elena",
+    "Gheorghe",
+    "Ioana",
+    "Ion",
+    "Irina",
+    "Maria",
+    "Marta",
+    "Matei",
+    "Nuno",
+    "Pedro",
+    "Radu",
+    "Rita",
+    "Sanda",
+    "Sofia",
+    "Tiago",
+    "Vlad",
+    "Brașov",
+    "Cluj",
+    "Iași",
+    "Lisabona",
+    "Porto",
+    "Timișoara",
+    "e",
+    "n-am",
+    "șepte"
+  ],
+  "review": {
+    "id": "a1-u03.rev",
+    "title": "Revisão",
+    "goal": "Juntar tudo: a família, o que tens e os números até dez.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u03.rev.s01",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.050"
+      },
+      {
+        "id": "a1-u03.rev.s02",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.051"
+      },
+      {
+        "id": "a1-u03.rev.s03",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.052"
+      },
+      {
+        "id": "a1-u03.rev.s04",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.053"
+      },
+      {
+        "id": "a1-u03.rev.s05",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.054"
+      },
+      {
+        "id": "a1-u03.rev.s06",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.055"
+      },
+      {
+        "id": "a1-u03.rev.s07",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.056"
+      },
+      {
+        "id": "a1-u03.rev.s11",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.073"
+      },
+      {
+        "id": "a1-u03.rev.s08",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.057"
+      },
+      {
+        "id": "a1-u03.rev.s09",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.058"
+      },
+      {
+        "id": "a1-u03.rev.s10",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.059"
+      }
+    ]
+  },
+  "test": {
+    "id": "a1-u03.test",
+    "passingScore": 0.7,
+    "exercises": [
+      "a1-u03.ex.060",
+      "a1-u03.ex.061",
+      "a1-u03.ex.062",
+      "a1-u03.ex.063",
+      "a1-u03.ex.064",
+      "a1-u03.ex.065",
+      "a1-u03.ex.066",
+      "a1-u03.ex.067",
+      "a1-u03.ex.068",
+      "a1-u03.ex.069",
+      "a1-u03.ex.070",
+      "a1-u03.ex.071"
+    ]
+  }
+}

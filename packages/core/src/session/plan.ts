@@ -3,15 +3,23 @@ import {
   type CourseLanguages,
   type SupportedExercise,
 } from '../answers/gradeExercise.ts';
-import type { Step, Unit } from '../schemas/content.ts';
+import type { ExamSkill, Step, Unit, VocabItem } from '../schemas/content.ts';
 import { hashText } from './random.ts';
 
 export type SessionKind = 'lesson' | 'review' | 'test';
 
+/** Como se divide um exame de nível, para o resultado de cada parte e as unidades a rever. */
+export interface ExamOutline {
+  parts: readonly { skill: ExamSkill; isGraded: boolean; steps: readonly string[] }[];
+  /** Palavras e notas que cada unidade ensina, pela ordem do curso. */
+  units: readonly { id: string; items: ReadonlySet<string> }[];
+}
+
 /** Conteúdo de uma sessão. Não se guarda: volta a fazer-se a partir da unidade. */
 export interface SessionPlan {
-  /** Id da lição, da revisão ou do teste. */
+  /** Id da lição, da revisão, do teste ou do exame. */
   id: string;
+  /** Um exame de nível é um teste com `exam`. */
   kind: SessionKind;
   steps: readonly Step[];
   exercises: ReadonlyMap<string, SupportedExercise>;
@@ -20,6 +28,8 @@ export interface SessionPlan {
   /** Textos de cada palavra da unidade, para saber que par de `matchPairs` a treina. */
   wordTexts: ReadonlyMap<string, readonly string[]>;
   languages: CourseLanguages;
+  /** Só no exame de nível. `null` nas outras sessões. */
+  exam: ExamOutline | null;
   /** Muda quando os passos ou os exercícios mudam. */
   fingerprint: string;
 }
@@ -51,16 +61,30 @@ export function planSession(
     return true;
   });
 
-  return {
+  return buildPlan({
     id,
     kind: isTest ? 'test' : id === review.id ? 'review' : 'lesson',
     steps,
     exercises,
     passingScore: isTest ? test.passingScore : null,
-    wordTexts: new Map(
-      unit.vocab.map((item) => [item.id, [item.target, ...Object.values(item.forms)]]),
-    ),
+    vocab: unit.vocab,
     languages,
-    fingerprint: hashText(JSON.stringify([steps, [...exercises.values()]])).toString(36),
+  });
+}
+
+/** Junta as partes de uma sessão. Serve as lições, a revisão diária e o exame. */
+export function buildPlan({
+  vocab,
+  exam = null,
+  ...plan
+}: Omit<SessionPlan, 'wordTexts' | 'fingerprint' | 'exam'> & {
+  vocab: readonly VocabItem[];
+  exam?: ExamOutline | null;
+}): SessionPlan {
+  return {
+    ...plan,
+    exam,
+    wordTexts: new Map(vocab.map((item) => [item.id, [item.target, ...Object.values(item.forms)]])),
+    fingerprint: hashText(JSON.stringify([plan.steps, [...plan.exercises.values()]])).toString(36),
   };
 }

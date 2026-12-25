@@ -25,7 +25,7 @@ export function TestIntro({ plan, unit, onStart }: TestIntroProps) {
       <div className="my-auto pb-8">
         <h1 className="text-title font-strong">{i18n._('testIntro.title')}</h1>
         <TargetText as="p" size="word" text={unit.title} />
-        <ul className="border-ink mt-4 border-t-2">
+        <ul className="border-ink mt-1 border-t-2">
           {facts.map((fact) => (
             <li key={fact} className="border-rule border-b py-3">
               {fact}

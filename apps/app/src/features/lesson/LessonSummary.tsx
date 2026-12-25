@@ -12,6 +12,7 @@ import { Icon } from '../../components/Icon.tsx';
 import { SideText } from '../../components/SideText.tsx';
 import { TargetText } from '../../components/TargetText.tsx';
 import { ButtonLink } from '../../components/TextLink.tsx';
+import { NextReview } from '../review/NextReview.tsx';
 import { canRecognise } from '../speech/recognition.ts';
 import { usePath } from '../course/path.ts';
 import { usePathLabels } from '../course/usePathLabels.ts';
@@ -19,15 +20,16 @@ import { usePathLabels } from '../course/usePathLabels.ts';
 interface LessonSummaryProps {
   session: Session;
   plan: SessionPlan;
-  unit: Unit;
+  /** `null` na revisão diária. */
+  unit: Unit | null;
   isSaved: boolean;
   onRestart: () => void;
 }
 
 export function LessonSummary({ session, plan, unit, isSaved, onRestart }: LessonSummaryProps) {
   const { i18n } = useLingui();
-  const { next } = usePath();
-  const { name } = usePathLabels();
+  const { next, current } = usePath();
+  const { name, nameInUnit } = usePathLabels();
   const summary = summarizeSession(session, plan);
   const { total, correct, almost, isPassed, toReview, seconds } = summary;
   const percent = (value: number) =>
@@ -40,9 +42,16 @@ export function LessonSummary({ session, plan, unit, isSaved, onRestart }: Lesso
   };
   const restartLabels = {
     lesson: i18n._('summary.restart'),
-    review: i18n._('summary.restartReview'),
+    review: unit ? i18n._('summary.restartReview') : i18n._('review.more'),
     test: i18n._('summary.restartTest'),
   };
+  const following = next?.id === plan.id ? undefined : next;
+  // `current` é a unidade do que vem a seguir. Se for outra, «Revisão» parecia a que se acabou de fazer.
+  const followingName =
+    following &&
+    (current && current.unit.id !== unit?.id
+      ? nameInUnit(following, current.ref.number)
+      : name(following));
   const skippedTypes = typesSkipped(session, plan);
   const skippedSpeaking = skippedTypes.filter((type) => type === 'speaking').length;
   const skippedSound = skippedTypes.length - skippedSpeaking;
@@ -55,7 +64,7 @@ export function LessonSummary({ session, plan, unit, isSaved, onRestart }: Lesso
   return (
     <div className="px-gutter flex flex-1 flex-col pt-8 pb-[max(var(--spacing-gutter),env(safe-area-inset-bottom))] sm:flex-none sm:pt-14">
       <h1 className="text-title font-strong">{titles[plan.kind]}</h1>
-      <TargetText as="p" size="word" text={unit.title} />
+      {unit && <TargetText as="p" size="word" text={unit.title} />}
       {total > 0 ? (
         <p className="text-title mt-2">
           {i18n._('summary.score', { right: correct + almost, total })}
@@ -79,6 +88,7 @@ export function LessonSummary({ session, plan, unit, isSaved, onRestart }: Lesso
       {skippedSpeaking > 0 && canRecognise() && (
         <p>{i18n._('summary.skippedSpeaking', { count: skippedSpeaking })}</p>
       )}
+      {!unit && <NextReview />}
       <p className="text-note text-ink-soft mt-2">
         {i18n._('summary.time', { minutes: Math.max(1, Math.round(seconds / 60)) })}{' '}
         {isSaved && i18n._('summary.saved')}
@@ -89,18 +99,20 @@ export function LessonSummary({ session, plan, unit, isSaved, onRestart }: Lesso
       </section>
       <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         {isFailed && <div className="sm:w-64">{restart}</div>}
-        {next && next.id !== plan.id && !isFailed && (
-          <div className="sm:w-64">
-            <ButtonLink to="/lesson/$lessonId" replace params={{ lessonId: next.id }}>
-              {i18n._('summary.next', { name: name(next) })}
+        {following && (
+          <div className={isFailed ? '' : 'sm:min-w-64'}>
+            {/* Um teste por passar não tranca nada: pode seguir-se já para a lição nova. */}
+            <ButtonLink
+              to="/lesson/$lessonId"
+              replace
+              params={{ lessonId: following.id }}
+              variant={isFailed ? 'secondary' : 'primary'}
+            >
+              {i18n._('summary.next', { name: followingName })}
             </ButtonLink>
           </div>
         )}
-        <ButtonLink
-          to="/"
-          replace
-          variant={(next && next.id !== plan.id) || isFailed ? 'secondary' : 'primary'}
-        >
+        <ButtonLink to="/" replace variant={following || isFailed ? 'secondary' : 'primary'}>
           {i18n._('notFound.back')}
         </ButtonLink>
         {!isFailed && restart}
@@ -122,7 +134,7 @@ function ToReview({ entries }: { entries: SessionSummary['toReview'] }) {
     <>
       <h2 className="font-strong mb-2">{i18n._('summary.toReview')}</h2>
       <ul className="border-ink border-t-2">
-        {entries.map(({ exercise, result, isRecovered }) => (
+        {entries.map(({ exercise, result, fields, isRecovered }) => (
           <li key={exercise.id} className="border-rule @container flex gap-3 border-b py-3">
             <span className={`mt-1 ${result === 'almost' ? 'text-almost' : 'text-wrong'}`}>
               <Icon
@@ -131,7 +143,7 @@ function ToReview({ entries }: { entries: SessionSummary['toReview'] }) {
               />
             </span>
             <div className="min-w-0 flex-1">
-              {recapExercise(exercise).map(({ text, side }, index) => (
+              {recapExercise(exercise, fields).map(({ text, side }, index) => (
                 <SideText
                   key={index}
                   as="p"

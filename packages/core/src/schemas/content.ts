@@ -7,6 +7,7 @@ import {
   phraseSchema,
   richTextSchema,
   textSchema,
+  type CefrLevel,
 } from './common.ts';
 import { exerciseSchema } from './exercise.ts';
 import { partOfSpeechSchema } from './language.ts';
@@ -144,18 +145,77 @@ export const unitSchema = z.strictObject({
 });
 export type Unit = z.infer<typeof unitSchema>;
 
-export const levelExamSchema = z.strictObject({
-  id: idSchema,
-  level: cefrLevelSchema,
-  passingScore: passingScoreSchema,
-  sections: z
-    .array(
-      z.strictObject({
-        id: idSchema,
-        title: textSchema,
-        exercises: z.array(exerciseSchema).min(1),
-      }),
-    )
-    .min(1),
-});
+/** Partes do exame, por esta ordem. A última é opcional e não conta para a nota. */
+export const examSkillSchema = z.enum([
+  'listening',
+  'reading',
+  'vocabularyGrammar',
+  'writing',
+  'speaking',
+]);
+export type ExamSkill = z.infer<typeof examSkillSchema>;
+
+/** Id do exame de um nível, para saber o que está feito sem carregar o ficheiro. */
+export const examIdOf = (level: CefrLevel) => `${level.toLowerCase()}.exam`;
+
+const examSectionSchema = z
+  .strictObject({
+    id: idSchema,
+    skill: examSkillSchema,
+    exercises: z.array(exerciseSchema).min(1),
+  })
+  // Sem som, a parte toda tem de se poder saltar.
+  .refine(
+    ({ skill, exercises }) =>
+      skill !== 'listening' ||
+      exercises.every(({ type }) => type === 'listening' || type === 'dictation'),
+    { path: ['exercises'], error: 'a parte de ouvir só pode ter exercícios de ouvir e ditados' },
+  )
+  .refine(
+    ({ skill, exercises }) =>
+      exercises.every(({ type }) => (type === 'speaking') === (skill === 'speaking')),
+    {
+      path: ['exercises'],
+      error: 'os exercícios de falar ficam todos na parte de falar, sozinhos',
+    },
+  );
+
+/** Exame de fim de nível: `<nível>/exam.json`. */
+export const levelExamSchema = z
+  .strictObject({
+    id: idSchema,
+    level: cefrLevelSchema,
+    /** Duração estimada, para mostrar antes de começar. Não é um limite. */
+    minutes: z.int().min(5).max(120),
+    passingScore: passingScoreSchema,
+    sections: z.array(examSectionSchema),
+  })
+  .refine(
+    ({ sections }) => {
+      const found = sections.map(({ skill }) => skill).join();
+      const all = examSkillSchema.options;
+      return found === all.join() || found === all.slice(0, -1).join();
+    },
+    {
+      path: ['sections'],
+      error: `as partes têm de ser, por esta ordem: ${examSkillSchema.options.join(', ')} (a última é opcional)`,
+    },
+  )
+  .superRefine(({ id, level, sections }, context) => {
+    const expected = examIdOf(level);
+    if (id !== expected) {
+      context.addIssue({ code: 'custom', path: ['id'], message: `o id devia ser "${expected}"` });
+      return;
+    }
+    for (const [index, section] of sections.entries()) {
+      for (const inner of [section.id, ...section.exercises.map((exercise) => exercise.id)]) {
+        if (inner.startsWith(`${expected}.`)) continue;
+        context.addIssue({
+          code: 'custom',
+          path: ['sections', index],
+          message: `o id "${inner}" tem de começar por "${expected}."`,
+        });
+      }
+    }
+  });
 export type LevelExam = z.infer<typeof levelExamSchema>;

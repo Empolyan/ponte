@@ -1,0 +1,148 @@
+[
+  {
+    "id": "a1-u02.g.a-fi-plural",
+    "title": "[[Noi suntem]], [[voi sunteți]], [[ei sunt]]",
+    "summary": "No plural, [[a fi]] faz [[suntem]], [[sunteți]] e [[sunt]]. Com [[dumneavoastră]] usa-se sempre [[sunteți]].",
+    "explanation": [
+      "[[Sunt]] serve para «eu» e para «eles» e «elas». Quando pode haver dúvida, junta o pronome ou o nome: [[Ei sunt din Cluj]].",
+      "[[Dumneavoastră]] é «o senhor» ou «a senhora», mas o verbo vai para o plural, mesmo que fales com uma só pessoa: [[Dumneavoastră sunteți din România?]] Muitas vezes diz-se só [[Sunteți din România?]]",
+      "Nas conversas, [[este]] encurta-se em [[e]]: [[Ana e româncă]]. As duas formas estão certas. [[E]] soa «iê».",
+      "A força fica no início: [[suntem]] lê-se «SUN-têm» e [[sunteți]] lê-se «SUN-têts», com um «i» final muito leve. [[Suntem]] acaba num «m» bem fechado, sem vogal nasal: não rima com o nosso «também» nem leva a força no fim."
+    ],
+    "comparison": "Em português, «o senhor **é**» leva o verbo no singular. Em romeno, [[dumneavoastră]] leva a mesma forma que [[voi]]: [[sunteți]]. E cuidado com [[ele]]: é «elas», não «ele».",
+    "tables": [
+      {
+        "caption": "[[a fi]] no presente",
+        "headers": ["Pessoa", "Forma", "Em português"],
+        "rows": [
+          ["[[eu]]", "[[sunt]]", "sou, estou"],
+          ["[[tu]]", "[[ești]]", "és, estás"],
+          ["[[el]], [[ea]]", "[[este]] ou [[e]]", "é, está"],
+          ["[[noi]]", "[[suntem]]", "somos, estamos"],
+          ["[[voi]], [[dumneavoastră]]", "[[sunteți]]", "vocês são, o senhor é"],
+          ["[[ei]], [[ele]]", "[[sunt]]", "são, estão"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Noi suntem din Portugalia.",
+        "source": "Nós somos de Portugal."
+      },
+      {
+        "target": "Dumneavoastră sunteți din România?",
+        "source": "A senhora é da Roménia?"
+      },
+      {
+        "target": "Ele sunt din Iași.",
+        "source": "Elas são de Iași."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Dumneavoastră este din Cluj?",
+        "right": "Dumneavoastră sunteți din Cluj?",
+        "why": "«O senhor é» leva-nos para [[este]], mas [[dumneavoastră]] pede o plural."
+      },
+      {
+        "wrong": "Ele este din Porto.",
+        "right": "El este din Porto.",
+        "why": "«Ele» é [[el]]. Em romeno, [[ele]] quer dizer «elas»."
+      }
+    ]
+  },
+  {
+    "id": "a1-u02.g.pares",
+    "title": "Pessoas aos pares: [[român]] e [[româncă]]",
+    "summary": "Para falar de pessoas há quase sempre **duas formas**, uma masculina e uma feminina. A feminina costuma acabar em [[ă]].",
+    "explanation": [
+      "O masculino acaba muitas vezes em consoante e o feminino junta-lhe [[ă]]: [[portughez]], [[portugheză]]; [[student]], [[studentă]].",
+      "Alguns pares mudam um pouco mais: [[român]] faz [[româncă]], e [[profesor]] faz [[profesoară]]. Esses aprendem-se um a um.",
+      "Quando dizes a tua nacionalidade ou a tua profissão, não pões nada antes: [[Sunt portughez]], [[Sunt profesor]]."
+    ],
+    "comparison": "É quase como em português: «sou português», «sou portuguesa», «sou professor», sem artigo. A diferença está no fim da palavra: o nosso feminino acaba em «a» e o romeno em [[ă]], que é outra letra.",
+    "tables": [
+      {
+        "caption": "Alguns pares",
+        "headers": ["Ele", "Ela", "Em português"],
+        "rows": [
+          ["[[român]]", "[[româncă]]", "romeno, romena"],
+          ["[[portughez]]", "[[portugheză]]", "português, portuguesa"],
+          ["[[student]]", "[[studentă]]", "estudante universitário, universitária"],
+          ["[[profesor]]", "[[profesoară]]", "professor, professora"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Sunt portugheză.",
+        "source": "Sou portuguesa."
+      },
+      {
+        "target": "Bogdan este student.",
+        "source": "O Bogdan é estudante universitário."
+      },
+      {
+        "target": "Nu sunt profesoară.",
+        "source": "Não sou professora."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Rita este portughez.",
+        "right": "Rita este portugheză.",
+        "why": "Para uma mulher, a palavra precisa do [[ă]] final."
+      },
+      {
+        "wrong": "Andrei este roman.",
+        "right": "Andrei este român.",
+        "why": "Sem o sinal, [[roman]] é «romano», de Roma. O [[â]] muda a palavra."
+      }
+    ]
+  },
+  {
+    "id": "a1-u02.g.perguntas",
+    "title": "Perguntar e dizer que não",
+    "summary": "A palavra que pergunta vem primeiro e o verbo, em geral, logo a seguir. Para negar, põe-se [[nu]] antes do verbo.",
+    "explanation": [
+      "Com [[cine]], [[ce]], [[unde]], [[de unde]] e [[cum]], a ordem é: pergunta, verbo, resto. [[Cine este el?]]",
+      "Se a resposta for «sim» ou «não», a frase fica igual e só muda a entoação: [[Ești român?]]",
+      "Na resposta negativa completa, [[nu]] aparece duas vezes: [[Nu, nu sunt român]]."
+    ],
+    "comparison": "É muito parecido com o português, mas o romeno não tem o nosso «é que»: «onde é que está a Ana?» diz-se apenas [[Unde este Ana?]]",
+    "tables": [
+      {
+        "caption": "As palavras que perguntam",
+        "headers": ["Romeno", "Português", "Exemplo"],
+        "rows": [
+          ["[[cine]]", "quem", "[[Cine este el?]]"],
+          ["[[ce]]", "o quê, que", "[[Ce țară este?]]"],
+          ["[[unde]]", "onde", "[[Unde sunt ei?]]"],
+          ["[[de unde]]", "de onde", "[[De unde sunteți?]]"],
+          ["[[cum]]", "como", "[[Cum te numești?]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Cine este el?",
+        "source": "Quem é ele?"
+      },
+      {
+        "target": "Unde este Elena?",
+        "source": "Onde está a Elena?"
+      },
+      {
+        "target": "Nu, nu sunt student.",
+        "source": "Não, não sou estudante universitário."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Tu ești de unde?",
+        "right": "Tu de unde ești?",
+        "why": "Em português dizemos «tu és de onde?». Em romeno, [[de unde]] vem antes do verbo. O [[tu]] pode ficar à frente, para dar destaque."
+      }
+    ]
+  }
+]
