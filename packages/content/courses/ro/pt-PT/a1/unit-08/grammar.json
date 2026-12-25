@@ -5,7 +5,7 @@
     "summary": "Depois de uma preposição, o nome de uma coisa ou de um lugar, quando está sozinho, não leva artigo: [[la gară]]. Com [[cu]], o meio de transporte leva-o: [[cu trenul]]. E, se o nome vier acompanhado de alguma coisa que diz qual é, o artigo também fica: [[la gara din Brașov]].",
     "explanation": [
       "A regra do nome sozinho já a conheces: [[la gară]], [[în oraș]], [[pe masă]].",
-      "[[Cu]] é diferente quando diz em que se viaja ou com que se faz uma coisa: [[cu trenul]], [[cu mașina]], [[cu pixul]]. O artigo está lá, mesmo sem se falar de nenhum comboio em especial. Quando diz de que maneira se faz, não há artigo: [[cu plăcere]].",
+      "[[Cu]] é diferente quando diz em que se viaja ou com que se faz uma coisa: [[cu trenul]], [[cu mașina]], [[cu pixul]]. O artigo está lá, mesmo sem se falar de nenhum comboio em especial. Quando diz de que maneira se faz, não há artigo: [[cu plăcere]]. Também não o há com o nome de uma pessoa nem com um ingrediente: [[cu Ana]], [[cu lapte]] («com leite»).",
       "Um nome vem acompanhado quando outra palavra diz de qual se trata: [[la gara din Brașov]], [[lângă Parcul Central]], [[în camera mare]]."
     ],
     "comparison": "É quase o contrário do português. Nós dizemos «n**a** estação», com artigo, e «**de** comboio», sem ele. Em romeno, é [[la gară]] sem artigo e [[cu trenul]] com artigo.",
@@ -16,6 +16,7 @@
         "rows": [
           ["sozinho", "[[la gară]]", "na estação"],
           ["transporte, com [[cu]]", "[[cu trenul]]", "de comboio"],
+          ["nome de pessoa, com [[cu]]", "[[cu Ana]]", "com a Ana"],
           ["acompanhado", "[[la gara din Brașov]]", "na estação de Brașov"]
         ]
       }
@@ -106,7 +107,7 @@
     "title": "[[Văd]], [[cobor]], [[dorm]]: os outros verbos",
     "summary": "Os verbos em «-ea» e uma parte dos verbos em «-î» e em «-i» fazem o presente sem [[-esc]]: [[a vedea]], [[a coborî]], [[a dormi]]. Com [[eu]], estes três acabam na consoante. Com [[el]], a vogal do meio pode mudar: [[cobor]], [[coboară]].",
     "explanation": [
-      "Nestes verbos, o [[o]] com força passa a [[oa]] antes de [[-ă]] e de [[-e]]. É a mesma mudança de [[profesor]], [[profesoară]].",
+      "Nestes verbos, o «[[o]]» com força passa a «[[oa]]» antes de [[-ă]] e de [[-e]]. É a mesma mudança de [[profesor]], [[profesoară]].",
       "Em [[a vedea]] muda a vogal e também a consoante: [[văd]], mas [[vezi]].",
       "Em [[a vedea]] e [[a dormi]], [[ei]] tem a forma de [[eu]]: [[ei văd]]. Em [[a coborî]], tem a de [[el]]: [[ei coboară]].",
       "Com [[noi]] e [[voi]], a força vai para o fim: [[vedem]] é «vê-DÊM» e [[coborâm]] é «cô-bô-RÂM», com o «m» bem dito. O «â» soa como o «e» de «de»."
@@ -160,7 +161,7 @@
       {
         "wrong": "Ana coboră la piață.",
         "right": "Ana coboară la piață.",
-        "why": "Antes do [[-ă]] final, o [[o]] deste verbo passa a [[oa]]: [[coboară]]."
+        "why": "Antes do [[-ă]] final, o «[[o]]» deste verbo passa a «[[oa]]»: [[coboară]]."
       }
     ]
   }
