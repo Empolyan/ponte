@@ -1,5 +1,5 @@
 import languageData from '@ponte/content/languages/ro.json';
-import { gradeWritten, languageConfigSchema } from '@ponte/core';
+import { gradeWritten, languageConfigSchema, type FieldGrade } from '@ponte/core';
 import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { renderInCourse } from '../test/renderInCourse.tsx';
@@ -9,6 +9,13 @@ import { MissingMarks } from './MissingMarks.tsx';
 const target = languageConfigSchema.parse(languageData);
 /** A frase que diz o que falta, e os sinais em destaque na palavra em grande. */
 const message = () => screen.getByText(/^Falta/);
+/** Corrige cada resposta sem os sinais, como se fossem os campos de um exercício. */
+const withoutSigns = (...answers: string[]): FieldGrade[] =>
+  answers.map((answer) => {
+    const given = answer.normalize('NFD').replace(/\p{M}/gu, '');
+    return { ...gradeWritten(given, [answer], { target }), given, side: 'target' };
+  });
+const messages = () => screen.getAllByText(/^Falta/).map(({ textContent }) => textContent);
 const drawnSigns = () => [...document.querySelectorAll('[data-base]')];
 
 describe('Feedback', () => {
@@ -39,7 +46,7 @@ describe('Feedback', () => {
   it('no quase certo, diz que sinal falta e destaca só esse', () => {
     const [issue] = gradeWritten('mulțumesc si', ['mulțumesc și'], { target }).words;
     if (!issue) throw new Error('sem palavras');
-    renderInCourse(<MissingMarks issue={issue} side="target" />);
+    renderInCourse(<MissingMarks fields={[{ side: 'target', words: [issue] }]} />);
     expect(message()).toHaveTextContent('Falta a vírgula por baixo do «s»: «ș».');
     expect(screen.getByText('și')).toBeInTheDocument();
     const [drawn, ...others] = drawnSigns();
@@ -51,7 +58,7 @@ describe('Feedback', () => {
   it('não destaca os sinais que a pessoa pôs', () => {
     const [issue] = gradeWritten('manâncă', ['mănâncă'], { target }).words;
     if (!issue) throw new Error('sem palavras');
-    renderInCourse(<MissingMarks issue={issue} side="target" />);
+    renderInCourse(<MissingMarks fields={[{ side: 'target', words: [issue] }]} />);
     expect(message()).toHaveTextContent('Falta o arco por cima do «a»: «ă».');
     expect(drawnSigns()).toHaveLength(1);
   });
@@ -59,7 +66,7 @@ describe('Feedback', () => {
   it('com dois sinais na mesma letra, diz qual é qual, na língua deles', () => {
     const [issue] = gradeWritten('romana', ['română'], { target }).words;
     if (!issue) throw new Error('sem palavras');
-    renderInCourse(<MissingMarks issue={issue} side="target" />);
+    renderInCourse(<MissingMarks fields={[{ side: 'target', words: [issue] }]} />);
     expect(message()).toHaveTextContent(
       'Falta o acento circunflexo no «a»: «â». Falta o arco por cima do «a»: «ă».',
     );
@@ -88,7 +95,7 @@ describe('Feedback', () => {
   ])('em romeno, «%s» em vez de «%s»', (given, answer, text) => {
     const [issue] = gradeWritten(given, [answer], { target }).words;
     if (!issue) throw new Error('sem palavras');
-    renderInCourse(<MissingMarks issue={issue} side="target" />);
+    renderInCourse(<MissingMarks fields={[{ side: 'target', words: [issue] }]} />);
     expect(message()).toHaveTextContent(text);
   });
 
@@ -102,8 +109,38 @@ describe('Feedback', () => {
   ])('em português, «%s» em vez de «%s»', (given, answer, text) => {
     const [issue] = gradeWritten(given, [answer], { source: 'pt-PT' }).words;
     if (!issue) throw new Error('sem palavras');
-    renderInCourse(<MissingMarks issue={issue} side="source" />);
+    renderInCourse(<MissingMarks fields={[{ side: 'source', words: [issue] }]} />);
     expect(message()).toHaveTextContent(text);
+  });
+
+  it('o mesmo sinal em várias respostas diz-se uma vez, com as palavras a seguir', () => {
+    renderInCourse(
+      <MissingMarks fields={withoutSigns('înțeleg', 'înțelegi', 'înțelege', 'înțelegeți')} />,
+    );
+    expect(messages()).toEqual([
+      'Falta o acento circunflexo no «i»: «î». Falta a vírgula por baixo do «t»: «ț».',
+    ]);
+    for (const word of ['înțeleg', 'înțelegi', 'înțelege', 'înțelegeți']) {
+      expect(screen.getByText(word).parentElement).toHaveAttribute('lang', 'ro');
+    }
+    expect(drawnSigns()).toHaveLength(9);
+  });
+
+  it('palavras com só um sinal em comum também não repetem o aviso', () => {
+    renderInCourse(<MissingMarks fields={withoutSigns('când', 'mănâncă', 'când')} />);
+    expect(messages()).toEqual([
+      'Falta o acento circunflexo no «a»: «â». Faltam 2 arcos por cima do «a»: «ă».',
+    ]);
+    // A mesma palavra em duas respostas mostra-se uma vez.
+    expect(screen.getAllByText('când')).toHaveLength(1);
+  });
+
+  it('sinais diferentes ficam cada um com a sua palavra', () => {
+    renderInCourse(<MissingMarks fields={withoutSigns('bună', 'știu')} />);
+    expect(messages()).toEqual([
+      'Falta o arco por cima do «a»: «ă».',
+      'Falta a vírgula por baixo do «s»: «ș».',
+    ]);
   });
 
   it('explica acentos portugueses e o hífen romeno', () => {
@@ -111,10 +148,12 @@ describe('Feedback', () => {
     const [hyphen] = gradeWritten('mi e foame', ['Mi-e foame'], { target }).words;
     if (!accent || !hyphen) throw new Error('sem palavras');
     renderInCourse(
-      <>
-        <MissingMarks issue={accent} side="source" />
-        <MissingMarks issue={hyphen} side="target" />
-      </>,
+      <MissingMarks
+        fields={[
+          { side: 'source', words: [accent] },
+          { side: 'target', words: [hyphen] },
+        ]}
+      />,
     );
     const [accented, joined] = screen.getAllByText(/^Falta/);
     expect(accented).toHaveTextContent('Falta o acento agudo no «a»: «á».');

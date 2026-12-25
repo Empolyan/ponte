@@ -113,15 +113,24 @@ export function GrammarNoteBody({ note, isLesson = false }: GrammarNoteBodyProps
   );
 }
 
+/** Num ecrã baixo, a palavra encolhe, para o título e o princípio do resumo se verem sem deslizar. */
+const lowScreen = '[@media(max-height:44rem)]:[--text-target-word:2.5rem]';
+
 /** A palavra em grande é a imagem do ecrã. Se o título não disser mais nada, é ela o título. */
 function NoteTitle({ title }: { title: string }) {
   const words = targetParts(title).join(', ');
-  if (words === plainRichText(title)) return <TargetText as="h1" size="word" text={words} />;
+  if (words === plainRichText(title)) {
+    return (
+      <div className={lowScreen}>
+        <TargetText as="h1" size="word" text={words} />
+      </div>
+    );
+  }
   return (
     <>
       {words && (
         // O título a seguir já a diz.
-        <div aria-hidden>
+        <div aria-hidden className={lowScreen}>
           <TargetText as="p" size="word" text={words} />
         </div>
       )}
