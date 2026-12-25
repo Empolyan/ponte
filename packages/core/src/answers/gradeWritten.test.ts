@@ -87,6 +87,19 @@ describe('gradeWritten na língua-alvo', () => {
     expect(inTarget('Eu trăies la Lisabona', ...live).answer).toBe('Eu trăiesc la Lisabona.');
   });
 
+  it('a quem erra, não mostra uma palavra que nem ela escreveu nem está na principal', () => {
+    // «Salon» é aceite, mas o curso ensina «sufragerie».
+    const rooms = ['Suntem acasă, în sufragerie.', '(Noi )suntem acasă, în (sufragerie|salon).'];
+    expect(inTarget('Noi suntem in sala, acasa', ...rooms).answer).toBe(
+      'Noi suntem acasă, în sufragerie.',
+    );
+    expect(inTarget('Suntem acas, in salon', ...rooms).answer).toBe(
+      'Suntem acasă, în salon.',
+    );
+    // Uma gralha na palavra que escolheu continua a contar como tê-la escrito.
+    expect(inTarget('Suntem acasa, in saloon', ...rooms).answer).toBe('Suntem acasă, în salon.');
+  });
+
   it('com várias quase certas, escolhe aquela a que faltam menos sinais', () => {
     expect(inTarget('fata', 'fâță', 'fată').answer).toBe('fată');
   });

@@ -68,6 +68,8 @@ const MIN_SIMILARITY = 1 / 3;
  * claramente mais perto do que a pessoa escreveu.
  */
 const CLEARLY_CLOSER = 0.15;
+/** A partir daqui, duas palavras são a mesma, com uma gralha ou outra terminação. */
+const SAME_WORD = 0.75;
 /** Limita o custo da comparação se alguém colar um texto enorme. */
 const MAX_COMPARED = 500;
 
@@ -102,11 +104,17 @@ export function gradeWritten(
   const typed = plain(given, rules);
   const scoreOf = ({ atoms }: { atoms: Atom[] }) => similarity(typed, plain(atoms, rules));
   const [main, ...others] = candidates;
+  // Uma palavra aceite que o curso talvez não ensine só se mostra a quem a escreveu.
+  const known = [...given, ...(main?.atoms ?? [])].map((atom) => plain([atom], rules));
+  const isKnown = ({ atoms }: { atoms: Atom[] }) =>
+    atoms.every((atom) =>
+      known.some((word) => similarity(word, plain([atom], rules)) >= SAME_WORD),
+    );
   let answer = main?.answer ?? '';
   let closest = Math.max(MIN_SIMILARITY, (main ? scoreOf(main) : 0) + CLEARLY_CLOSER);
   for (const candidate of others) {
     const score = scoreOf(candidate);
-    if (score > closest) {
+    if (score > closest && isKnown(candidate)) {
       closest = score;
       answer = candidate.answer;
     }
