@@ -241,7 +241,7 @@
     "notes": [
       {
         "kind": "falseFriend",
-        "text": "Não é a estação de comboios, que é [[gară]]. [[Stație]] é a paragem do autocarro ou do elétrico e a estação de metro."
+        "text": "No dia a dia, a estação de comboios é [[gară]]. [[Stație]] é a paragem do autocarro ou do elétrico e a estação de metro. No site e nos horários dos comboios, também aparece para as estações."
       },
       {
         "kind": "pronunciation",
@@ -427,7 +427,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "É o par de [[la]]: [[la gară]] é «para a estação» e [[de la gară]] é «da estação»."
+        "text": "É o par de [[la]]: [[la gară]] é «na estação» ou «para a estação» e [[de la gară]] é «da estação»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/la"]
@@ -519,6 +519,10 @@
       {
         "kind": "usage",
         "text": "Com o número a seguir, leva artigo, mesmo depois de [[la]]: o número diz qual é a linha."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início, e são três sílabas: «LI-ni-ê»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/linie"]
@@ -942,7 +946,7 @@
       },
       {
         "kind": "usage",
-        "text": "O meio muda como em [[a pleca]]: [[aștept]], mas [[așteaptă]]."
+        "text": "O meio muda como em [[a pleca]]: [[aștept]], mas [[așteaptă]]. Com [[tu]], o [[t]] passa a [[ț]], como em [[asculți]]: [[aștepți]]."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/a%C8%99tepta"]

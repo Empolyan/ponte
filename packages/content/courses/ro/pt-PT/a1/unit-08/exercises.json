@@ -111,17 +111,17 @@
       {
         "label": "de metro",
         "labelSide": "source",
-        "answers": ["cu metroul", "metroul"]
+        "answers": ["cu metroul"]
       },
       {
         "label": "de elétrico",
         "labelSide": "source",
-        "answers": ["cu tramvaiul", "tramvaiul"]
+        "answers": ["cu tramvaiul"]
       },
       {
         "label": "de bicicleta",
         "labelSide": "source",
-        "answers": ["cu bicicleta", "bicicleta"]
+        "answers": ["cu bicicleta"]
       }
     ],
     "explanation": "Os três levam artigo depois de [[cu]]. [[Metrou]] já acaba em [[-u]] e junta só [[-l]]; [[tramvai]] junta [[-ul]]; em [[bicicletă]], o [[ă]] passa a [[a]]."
@@ -238,7 +238,8 @@
       ["la", "piață", "merge", "Cristina", "cu", "mașina"],
       ["Cristina", "la", "piață", "merge", "cu", "mașina"],
       ["cu", "mașina", "merge", "Cristina", "la", "piață"],
-      ["cu", "mașina", "Cristina", "merge", "la", "piață"]
+      ["cu", "mașina", "Cristina", "merge", "la", "piață"],
+      ["Cristina", "cu", "mașina", "merge", "la", "piață"]
     ],
     "sentence": "Cristina merge cu mașina la piață.",
     "explanation": "O mercado vem depois de [[la]] e fica sem artigo: [[piață]]. O carro vem depois de [[cu]] e leva-o: [[mașina]]. Para «vai», a forma é [[merge]]."
@@ -446,7 +447,8 @@
       "Ajungem cu metroul la aeroport.",
       "(Noi )ajungem cu metroul (la|în) aeroport.",
       "(Noi )ajungem (la|în) aeroport cu metroul.",
-      "Cu metroul ajungem (la|în) aeroport."
+      "Cu metroul ajungem (la|în) aeroport.",
+      "La aeroport ajungem cu metroul."
     ],
     "explanation": "«Chegamos» é [[ajungem]]. O aeroporto vem depois de [[la]], sem artigo; o metro vem depois de [[cu]] e leva-o: [[metroul]]."
   },
@@ -540,7 +542,8 @@
     "answers": [
       "O avião de Lisboa chega hoje.",
       "(O avião|O voo) (de|que vem de|vindo de) Lisboa chega hoje.",
-      "Hoje chega (o avião|o voo) (de|que vem de|vindo de) Lisboa."
+      "Hoje chega (o avião|o voo) (de|que vem de|vindo de) Lisboa.",
+      "Chega hoje (o avião|o voo) (de|que vem de|vindo de) Lisboa."
     ],
     "explanation": "[[De la Lisabona]] diz de onde vem o avião. Em [[avionul]], o artigo está no fim, e [[ajunge]] é «chega»."
   },
@@ -714,7 +717,7 @@
     "translation": "— Um bilhete de ida e volta, por favor. De que linha parte o comboio?\n— Da linha cinco.",
     "blanks": [
       {
-        "answers": ["dus-întors", "dus și întors", "cu dus și întors", "dus-și-întors"]
+        "answers": ["dus-întors", "dus și întors", "cu dus și întors"]
       },
       {
         "answers": ["linie"]
@@ -1014,8 +1017,8 @@
         "source": "Sim, estou a ver. Obrigada! E a mala?"
       },
       {
-        "target": "Bagajul este bine aici, sub scaun.",
-        "source": "A mala está bem aqui, debaixo do assento."
+        "target": "Aici, sub scaun.",
+        "source": "Aqui, debaixo do assento."
       }
     ],
     "questions": [
@@ -1148,7 +1151,7 @@
     "prompt": "Văd un tramvai, dar nu văd stația.",
     "answers": [
       "Vejo um elétrico, mas não vejo a paragem.",
-      "(Eu )(vejo|estou a ver) um (elétrico|eléctrico), mas não (vejo|estou a ver) a (paragem|estação)."
+      "(Eu )(vejo|estou a ver) um (elétrico|eléctrico), mas não (vejo|estou a ver) a paragem."
     ],
     "explanation": "[[Văd]] é a forma de [[eu]] de [[a vedea]]. [[Stația]] é aqui a paragem; a estação de comboios é [[gara]]."
   },
@@ -1514,22 +1517,22 @@
       {
         "label": "de avião",
         "labelSide": "source",
-        "answers": ["cu avionul", "avionul"]
+        "answers": ["cu avionul"]
       },
       {
         "label": "de táxi",
         "labelSide": "source",
-        "answers": ["cu taxiul", "taxiul"]
+        "answers": ["cu taxiul"]
       },
       {
         "label": "de carro",
         "labelSide": "source",
-        "answers": ["cu mașina", "mașina"]
+        "answers": ["cu mașina"]
       },
       {
         "label": "de comboio",
         "labelSide": "source",
-        "answers": ["cu trenul", "trenul"]
+        "answers": ["cu trenul"]
       }
     ],
     "explanation": "Depois de [[cu]], o transporte leva artigo: [[-ul]] nos neutros, mesmo em [[taxi]], que acaba em [[-i]]. [[Mașină]] é feminino, e o [[ă]] passa a [[a]]."
@@ -1659,7 +1662,8 @@
       ["locul", "este", "ocupat", "dar", "este", "aici", "un", "loc", "liber"],
       ["locul", "este", "ocupat", "dar", "un", "loc", "liber", "este", "aici"],
       ["aici", "este", "un", "loc", "liber", "dar", "locul", "este", "ocupat"],
-      ["este", "ocupat", "locul", "dar", "aici", "este", "un", "loc", "liber"]
+      ["este", "ocupat", "locul", "dar", "aici", "este", "un", "loc", "liber"],
+      ["locul", "este", "ocupat", "dar", "un", "loc", "este", "liber", "aici"]
     ],
     "sentence": "Locul este ocupat, dar aici este un loc liber.",
     "explanation": "O lugar de que se fala leva artigo: [[locul]]. O outro é [[un loc]]. [[Loc]] é neutro, por isso [[ocupat]] e [[liber]], sem [[ă]]."
@@ -1695,7 +1699,7 @@
         "answers": ["vedeți"]
       }
     ],
-    "explanation": "Só com [[eu]] há [[ă]]: [[văd]]. Com [[tu]], o [[d]] passa a [[z]]: [[vezi]]. As outras formas têm [[ved-]] e os fins [[-e]], [[-em]] e [[-eți]]."
+    "explanation": "Com [[eu]] há [[ă]]: [[văd]]. [[Ei]] tem a mesma forma. Com [[tu]], o [[d]] passa a [[z]]: [[vezi]]. As outras três têm [[ved-]] e os fins [[-e]], [[-em]] e [[-eți]]."
   },
   {
     "id": "a1-u08.ex.058",
@@ -1826,7 +1830,7 @@
         "correct": false
       }
     ],
-    "explanation": "Fala-se do cão: a forma acaba em [[-e]] e tem [[oa]], [[doarme]]. [[Dorm]] é para [[eu]] e para [[ei]]."
+    "explanation": "Fala-se do cão: a forma acaba em [[-e]] e tem [[oa]], [[doarme]]. [[Dorm]] é para [[eu]] e para [[ei]], e o fim [[-ă]] é o de [[coboară]], não o deste verbo. Aqui, [[pe jos]] é «no chão»."
   },
   {
     "id": "a1-u08.ex.064",
@@ -1896,7 +1900,7 @@
         "source": "viagem"
       }
     ],
-    "explanation": "[[Stație]] não é a estação de comboios: é a paragem. [[Peron]] é o cais e [[vagon]] é a carruagem."
+    "explanation": "No dia a dia, [[stație]] é a paragem; a estação de comboios é [[gară]]. [[Peron]] é o cais e [[vagon]] é a carruagem."
   },
   {
     "id": "a1-u08.ex.066",
@@ -1911,10 +1915,10 @@
       "Un bilet dus-întors până la Cluj, vă rog.",
       "Un bilet (de tren |)(dus-întors|dus și întors|cu dus și întors) (până la|la|spre|pentru|către) Cluj, vă rog( frumos|).",
       "Un bilet (de tren |)(până la|la|spre|pentru|către) Cluj, (dus-întors|dus și întors|cu dus și întors), vă rog( frumos|).",
-      "Vă rog( frumos|), un bilet (de tren |)(dus-întors|dus și întors) (până la|la|spre|pentru|către) Cluj.",
-      "Vă rog( frumos|), un bilet (de tren |)(până la|la|spre|pentru|către) Cluj, (dus-întors|dus și întors)."
+      "Vă rog( frumos|), un bilet (de tren |)(dus-întors|dus și întors|cu dus și întors) (până la|la|spre|pentru|către) Cluj.",
+      "Vă rog( frumos|), un bilet (de tren |)(până la|la|spre|pentru|către) Cluj, (dus-întors|dus și întors|cu dus și întors)."
     ],
-    "explanation": "«De ida e volta» é [[dus-întors]], com hífen e sem mais nada. O bilhete vai «até» à cidade: [[până la Cluj]]. Na bilheteira usa-se a cortesia: [[vă rog]]."
+    "explanation": "«De ida e volta» é [[dus-întors]], com hífen e sem nenhum «de» antes. O bilhete vai «até» à cidade: [[până la Cluj]]. Na bilheteira usa-se a cortesia: [[vă rog]]."
   },
   {
     "id": "a1-u08.ex.067",
