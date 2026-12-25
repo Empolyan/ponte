@@ -69,3 +69,31 @@ test('falar, do acordo à resposta', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(button(page, 'Continuar')).toBeFocused();
 });
+
+test('juntar pares só com Tab e Enter, sem voltar para trás', async ({ page }) => {
+  const { path, exercise, entries } = lessonAt('matchPairs');
+  const { pairs } = exercise;
+  await seed(page, entries);
+  await page.goto(path);
+  const [targets, sources] = ['romeno', 'português'].map((name) =>
+    page.getByRole('list', { name }),
+  );
+  if (!targets || !sources) throw new Error('Missing columns');
+  await targets.getByRole('button').first().focus();
+  for (let left = pairs.length; left > 0; left--) {
+    const word = await page.evaluate(() => document.activeElement?.textContent.trim());
+    const pair = pairs.find(({ target }) => target === word);
+    if (!pair) throw new Error(`Not a word: ${word ?? ''}`);
+    const source = sources.getByRole('button', { name: pair.source, exact: true });
+    await page.keyboard.press('Enter');
+    // Pelo caminho está só o que falta ligar, nas duas colunas.
+    for (let tabs = 1; tabs < 2 * left; tabs++) {
+      if (await source.evaluate((element) => element === document.activeElement)) break;
+      await page.keyboard.press('Tab');
+    }
+    await expect(source).toBeFocused();
+    await page.keyboard.press('Enter');
+  }
+  await expect(page.getByText('Certo.', { exact: true })).toBeVisible();
+  await expect(button(page, 'Continuar')).toBeFocused();
+});

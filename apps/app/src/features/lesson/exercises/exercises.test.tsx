@@ -208,6 +208,50 @@ describe('pares', () => {
   });
 });
 
+describe('pares só com o teclado', () => {
+  const column = (name: string) =>
+    within(screen.getByRole('list', { name })).getAllByRole('button');
+  const sourceOf = (target?: HTMLElement) => {
+    const pair = samples.matchPairs.pairs.find(
+      (entry) => entry.target === target?.textContent.trim(),
+    );
+    return screen.getByRole('button', { name: pair?.source ?? '' });
+  };
+  const pressKey = async (element?: HTMLElement) => {
+    element?.focus();
+    await userEvent.keyboard('{Enter}');
+  };
+
+  it('depois de cada par, o foco vai para a primeira palavra da esquerda por ligar', async () => {
+    await renderLesson(testUnit('matchPairs'));
+    const [first, second, third] = column('romeno');
+    // Um par errado não mexe no foco: a palavra está assinalada ali.
+    await pressKey(first);
+    await pressKey(sourceOf(second));
+    expect(sourceOf(second)).toHaveFocus();
+
+    await pressKey(third);
+    await pressKey(sourceOf(third));
+    expect(first).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await pressKey(sourceOf(first));
+    expect(second).toHaveFocus();
+    // O que já está feito fica fora do caminho do Tab.
+    await userEvent.tab();
+    expect(sourceOf(second)).toHaveFocus();
+  });
+
+  it('com o rato, o foco fica onde se carregou', async () => {
+    await renderLesson(testUnit('matchPairs'));
+    const [first] = column('romeno');
+    if (!first) throw new Error('Missing word');
+    await userEvent.click(first);
+    const source = sourceOf(first);
+    await userEvent.click(source);
+    expect(source).toHaveFocus();
+  });
+});
+
 describe('ouvir', () => {
   it('ditado: o texto só aparece depois da resposta', async () => {
     const { container } = await renderLesson(testUnit('dictation'));
