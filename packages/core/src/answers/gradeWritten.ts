@@ -1,4 +1,5 @@
 import type { LanguageConfig } from '../schemas/language.ts';
+import { readAtoms, rulesOf, type Atom, type Rules } from './atoms.ts';
 import { expandVariants } from './variants.ts';
 
 export type AnswerResult = 'correct' | 'almost' | 'wrong';
@@ -44,23 +45,6 @@ export type TargetLanguage = Pick<
 export type WritingLanguage =
   { target: TargetLanguage; isSpoken?: boolean } | { source: string; names?: TargetLanguage };
 
-/** Pedaço de palavra entre espaços, hífenes ou apóstrofos. */
-interface Atom {
-  letters: string[];
-  /** Hífen ou apóstrofo que o liga ao pedaço anterior. Vazio se houver espaço. */
-  joiner: string;
-}
-
-interface Rules {
-  locale: string;
-  replacements: TargetLanguage['forbiddenCharacters'];
-  fold: (letter: string) => string;
-  signOf: (letter: string) => LetterSign | null;
-  /** Letra que o teclado da pessoa pode não ter: num nome próprio, não se pede. */
-  isForeign: (letter: string) => boolean;
-  joiners: 'strict' | 'asSpace' | 'silent';
-}
-
 /** Abaixo disto, a resposta não se parece com nenhuma e mostra-se a principal. */
 const MIN_SIMILARITY = 1 / 3;
 /**
@@ -91,7 +75,7 @@ export function gradeWritten(
 
   let best: { answer: string; words: WordIssue[]; count: number } | undefined;
   for (const { answer, atoms } of given.length > 0 ? candidates : []) {
-    const words = compare(given, atoms, rules);
+    const words = compareAtoms(given, atoms, rules);
     if (!words) continue;
     const count = words.reduce((sum, { missing }) => sum + missing.length, 0);
     if (!best || count < best.count) best = { answer, words, count };
@@ -122,51 +106,8 @@ export function gradeWritten(
   return { result: 'wrong', answer, words: [] };
 }
 
-function rulesOf(language: WritingLanguage): Rules {
-  if ('source' in language) {
-    return {
-      locale: language.source,
-      replacements: language.names?.forbiddenCharacters ?? [],
-      fold: (letter) => letter.normalize('NFD').replace(/\p{M}+/gu, ''),
-      signOf: () => null,
-      isForeign: (letter) =>
-        language.names?.specialCharacters.some(({ lower }) => lower === letter) ?? false,
-      joiners: 'asSpace',
-    };
-  }
-  const { code, diacriticFolding, forbiddenCharacters, specialCharacters } = language.target;
-  return {
-    locale: code,
-    // Alguns teclados escrevem variantes quase iguais (ex.: cedilha em vez de vírgula): valem o mesmo.
-    replacements: forbiddenCharacters,
-    fold: (letter) => diacriticFolding[letter] ?? letter,
-    signOf: (letter) => specialCharacters.find(({ lower }) => lower === letter)?.sign ?? null,
-    isForeign: () => false,
-    joiners: language.isSpoken ? 'silent' : 'strict',
-  };
-}
-
-function readAtoms(text: string, { replacements }: Rules): Atom[] {
-  const clean = replacements
-    .reduce(
-      (value, { character, replacement }) => value.replaceAll(character, replacement),
-      text.normalize('NFC'),
-    )
-    .replace(/[\u00ad\u200b\u2060\ufeff]/g, '')
-    .replace(/[\u2010\u2011\u2013\u2212]/g, '-')
-    .replace(/[\u2018\u2019\u02bc\u00b4`]/g, "'");
-  const atoms: Atom[] = [];
-  let end = -1;
-  for (const match of clean.matchAll(/([-'])?([\p{L}\p{M}\p{N}]+)/gu)) {
-    const [whole, joiner = '', letters = ''] = match;
-    atoms.push({ letters: Array.from(letters), joiner: match.index === end ? joiner : '' });
-    end = match.index + whole.length;
-  }
-  return atoms;
-}
-
 /** Devolve o que falta em cada palavra, ou `null` se houver outra diferença. */
-function compare(given: Atom[], expected: Atom[], rules: Rules): WordIssue[] | null {
+export function compareAtoms(given: Atom[], expected: Atom[], rules: Rules): WordIssue[] | null {
   const isSilent = rules.joiners === 'silent';
   if (!isSilent && given.length !== expected.length) return null;
   const lower = (letters: string[]) => letters.join('').toLocaleLowerCase(rules.locale);

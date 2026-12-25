@@ -40,7 +40,16 @@ describe('escolher', () => {
   it('aceita qualquer opção certa', () => {
     expect(grade(chooseForm, { type: 'chooseForm', option: 'c' })).toEqual({
       result: 'correct',
-      fields: [{ result: 'correct', given: 'unul', answer: 'unul', side: 'target', words: [] }],
+      fields: [
+        {
+          result: 'correct',
+          given: 'unul',
+          answer: 'unul',
+          side: 'target',
+          words: [],
+          differences: [],
+        },
+      ],
     });
   });
 
@@ -134,6 +143,7 @@ describe('banco de palavras', () => {
           answer: 'Mama este acasă?',
           side: 'target',
           words: [],
+          differences: [{ kind: 'replaced', index: 2, word: 'acasă' }],
         },
       ],
     });
@@ -206,6 +216,55 @@ describe('vários campos', () => {
   it('preenche a frase sem interpretar o texto', () => {
     expect(fillTemplate('{1} și {2}', ['$1', '{1}'])).toBe('$1 și {1}');
     expect(fillTemplate('{1} și {2}', ['a'])).toBe('a și {2}');
+  });
+});
+
+describe('onde está o erro', () => {
+  const differences = (exercise: SupportedExercise, response: ExerciseResponse) =>
+    grade(exercise, response).fields.map((field) => field.differences.map(({ word }) => word));
+
+  it('na tradução e no ditado, só quando a resposta está errada', () => {
+    const translation = make({
+      type: 'translation',
+      direction: 'sourceToTarget',
+      prompt: 'Vou para o escritório de comboio.',
+      answers: ['Merg la birou cu trenul.'],
+    });
+    const write = (text: string) => differences(translation, { type: 'translation', text });
+    expect(write('Merg la birou cu tren')).toEqual([['trenul']]);
+    expect(write('Merg la birou cu trenul')).toEqual([[]]);
+    expect(write('')).toEqual([[]]);
+    const dictation = make({
+      type: 'dictation',
+      phrase: { target: 'Știi cât e ceasul?', source: 'Sabes que horas são?' },
+      alternatives: [],
+    });
+    expect(differences(dictation, { type: 'dictation', text: 'știi cît e ceasul' })).toEqual([
+      ['cât'],
+    ]);
+    expect(differences(dictation, { type: 'dictation', text: 'stii cat e ceasul' })).toEqual([[]]);
+  });
+
+  it('nas lacunas, em cada uma que tenha mais de uma palavra', () => {
+    const exercise = make({
+      type: 'fillBlanks',
+      template: 'Ei {1} și eu {2}.',
+      translation: 'Eles saem e eu saio.',
+      blanks: [{ answers: ['se dau jos'] }, { answers: ['cobor'] }],
+    });
+    const response = { type: 'fillBlanks', texts: ['se dă jos', 'coboară'] } as const;
+    expect(differences(exercise, response)).toEqual([['dau'], []]);
+  });
+
+  it('ao falar, na frase que se percebeu', () => {
+    const exercise = make({
+      type: 'speaking',
+      phrase: { target: 'Merg cu trenul.', source: 'Vou de comboio.' },
+      alternatives: [],
+    });
+    expect(differences(exercise, { type: 'speaking', transcripts: ['merg cu tren'] })).toEqual([
+      ['trenul'],
+    ]);
   });
 });
 
