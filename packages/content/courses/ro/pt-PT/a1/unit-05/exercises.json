@@ -421,7 +421,8 @@
       "În cameră este un dulap.",
       "(În cameră|În dormitor) (este|e|există|se află) un dulap.",
       "(Este|E|Există) un dulap (în cameră|în dormitor).",
-      "(Este|E|Există) (în cameră|în dormitor) un dulap."
+      "(Este|E|Există) (în cameră|în dormitor) un dulap.",
+      "Un dulap (este|e|se află) (în cameră|în dormitor)."
     ],
     "explanation": "É só um armário: o verbo fica no singular. «No quarto» é [[în cameră]], sem artigo."
   },
@@ -841,7 +842,7 @@
       "source": "O Matei está aqui, ao lado da janela."
     },
     "alternatives": [],
-    "explanation": "[[Lângă]] tem [[â]] no meio e [[ă]] no fim. Em [[fereastră]], escreve-se [[ea]], que se ouve como uma só sílaba."
+    "explanation": "[[Lângă]] tem [[â]] no meio e [[ă]] no fim. Em [[fereastră]], escreve-se [[ea]], que se ouve como uma só sílaba. O verbo ouve-se por inteiro: [[este]], em vez de [[e]]."
   },
   {
     "id": "a1-u05.ex.031",
@@ -1739,7 +1740,8 @@
       "(Eu )sunt aici, (în|la) bucătărie. (Este|E|Există) o cană veche pe masă.",
       "(Eu )sunt aici, (în|la) bucătărie. (Este|E|Există) pe masă o cană veche.",
       "(Eu )sunt (în|la) bucătărie, aici. Pe masă (este|e|există|se află) o cană veche.",
-      "(Eu )sunt (în|la) bucătărie, aici. (Este|E|Există) o cană veche pe masă."
+      "(Eu )sunt (în|la) bucătărie, aici. (Este|E|Există) o cană veche pe masă.",
+      "(Eu )sunt aici, (în|la) bucătărie. O cană veche (este|e|se află) pe masă."
     ],
     "explanation": "«Em» muda conforme o lugar: [[în]] para dentro da cozinha, [[pe]] para cima da mesa. Os dois nomes ficam sem artigo. [[Cană]] é feminino: [[veche]]."
   },
@@ -1869,7 +1871,8 @@
       "În bucătărie este o masă mare.",
       "(În|La) bucătărie (este|e|există|se află) o masă mare.",
       "(Este|E|Există) o masă mare (în|la) bucătărie.",
-      "(Este|E|Există) (în|la) bucătărie o masă mare."
+      "(Este|E|Există) (în|la) bucătărie o masă mare.",
+      "O masă mare (este|e|se află) (în|la) bucătărie."
     ],
     "explanation": "É uma só mesa: [[este]]. «Na cozinha» é [[în bucătărie]], sem artigo. [[Mare]] vem depois do nome e é igual no feminino."
   },
