@@ -147,6 +147,11 @@ describe('lacunas e conjugação', () => {
   it('cada lacuna tem o seu resultado, e as teclas escrevem no campo em uso', async () => {
     await renderLesson(testUnit('fillBlanks'));
     expect(screen.getByText('acaba em ă')).toHaveAttribute('lang', 'pt-PT');
+    // Escreve-se na própria frase, e cada campo tem a sua ajuda.
+    const first = screen.getByRole('textbox', { name: '1.ª palavra que falta' });
+    expect(first.closest('p')).toHaveTextContent(/numesc Rita\.$/);
+    expect(first).toHaveAttribute('lang', 'ro');
+    expect(first).toHaveAccessibleDescription('acaba em ă');
     await type(/^1\.ª/, 'Buna{Enter}');
     // Falta uma: Enter passa para ela.
     const second = screen.getByRole('textbox', { name: /^2\.ª/ });
@@ -157,9 +162,11 @@ describe('lacunas e conjugação', () => {
     await press('Verificar');
     expect(verdict('Quase certo.')).toBeVisible();
     const rows = within(screen.getByRole('list', { name: 'Resultado de cada resposta' }));
-    const [first, last] = rows.getAllByRole('listitem');
-    expect(within(first as HTMLElement).getByRole('img', { name: 'Quase certo.' })).toBeVisible();
-    expect(first).toHaveTextContent('A tua resposta: Buna');
+    const [firstRow, last] = rows.getAllByRole('listitem');
+    expect(
+      within(firstRow as HTMLElement).getByRole('img', { name: 'Quase certo.' }),
+    ).toBeVisible();
+    expect(firstRow).toHaveTextContent('A tua resposta: Buna');
     expect(within(last as HTMLElement).getByRole('img', { name: 'Certo.' })).toBeVisible();
     expect(screen.getByText(/^Falta o arco/)).toHaveTextContent('por cima do «a»: «ă».');
   });
@@ -281,7 +288,9 @@ describe('ouvir', () => {
     expect(verdict('Ainda não.')).toBeVisible();
     expect(screen.getByRole('radio', { name: 'Mihai certa' })).toBeChecked();
     expect(screen.getByRole('radio', { name: 'A despedir-se errada' })).toBeChecked();
-    expect(screen.getByText('Îmi pare bine!').closest('[lang]')).toHaveAttribute('lang', 'ro');
+    expect(
+      screen.getByText('Îmi pare bine!', { ignore: '.sr-only' }).closest('[lang]'),
+    ).toHaveAttribute('lang', 'ro');
   });
 
   it('sem voz, explica e deixa saltar todos os que precisam de som', async () => {

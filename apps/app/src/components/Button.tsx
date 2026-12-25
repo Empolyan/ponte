@@ -19,8 +19,10 @@ type ButtonProps = BaseProps &
     /** `isPlaying` anima as ondas enquanto o áudio toca. */
     | ({ variant: 'sound' } & SoundProps)
     | ({ variant: 'soundLarge' } & SoundProps)
-    /** Só ícone: o nome acessível é obrigatório. */
-    | { variant: 'icon'; icon: IconName; isPlaying?: boolean; 'aria-label': string }
+    /** Só ícone: o nome acessível é obrigatório, em `aria-label` ou em texto escondido. */
+    | ({ variant: 'icon'; icon: IconName; isPlaying?: boolean } & (
+        { 'aria-label': string; children?: never } | { children: ReactNode }
+      ))
   );
 
 export function Button({ isBusy = false, onPress, ...others }: ButtonProps) {
@@ -38,10 +40,11 @@ export function Button({ isBusy = false, onPress, ...others }: ButtonProps) {
     );
   }
   if (props.variant === 'icon') {
-    const { variant, icon, isPlaying = false, ...rest } = props;
+    const { variant, icon, isPlaying = false, children, ...rest } = props;
     return (
       <AriaButton {...rest} className={buttonClass(variant)}>
         <Icon name={icon} isPlaying={isPlaying} />
+        {children}
       </AriaButton>
     );
   }

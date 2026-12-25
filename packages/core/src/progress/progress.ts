@@ -3,6 +3,7 @@ import type { AnswerResult } from '../answers/gradeWritten.ts';
 import { idSchema } from '../schemas/common.ts';
 import type { SessionPlan } from '../session/plan.ts';
 import { firstAttempts, isFinished, summarizeSession, type Session } from '../session/session.ts';
+import { trainedItems } from '../session/trainedItems.ts';
 import { dayOf } from './calendar.ts';
 
 const PROGRESS_VERSION = 2;
@@ -20,6 +21,8 @@ const lessonProgressSchema = z.strictObject({
     entries: z.int().nonnegative(),
     isFinished: z.boolean(),
   }),
+  /** Última nota e quando foi, em segundos. Só no exame de nível, depois de o acabar uma vez. */
+  last: z.strictObject({ at: z.int().nonnegative(), score: z.number().min(0).max(1) }).optional(),
 });
 export type LessonProgress = z.infer<typeof lessonProgressSchema>;
 
@@ -34,7 +37,7 @@ export type SessionTotals = z.infer<typeof sessionTotalsSchema>;
 /** Campos da versão 1, que se mantêm iguais na 2. */
 const commonFields = {
   courseId: idSchema,
-  /** Lições, revisões e testes, pelo id. A revisão diária tem um só registo, `DAILY_REVIEW_ID`. */
+  /** Lições, revisões, testes e exames, pelo id. A revisão diária tem um só registo, `DAILY_REVIEW_ID`. */
   lessons: z.record(idSchema, lessonProgressSchema),
   /** Exercícios respondidos e acertados à primeira, em todas as sessões. «Quase» conta como certo. */
   exercises: z.strictObject({ total: z.int().nonnegative(), right: z.int().nonnegative() }),
@@ -211,12 +214,15 @@ export function recordSession(
       entries: session.log.length,
       isFinished: isFinished(session),
     },
+    ...(previous?.last && { last: previous.last }),
   };
   if (isFinished(session) && !(isSame && previous.recorded.isFinished)) {
     const { score, isPassed } = summarizeSession(session, plan);
     lesson.runs++;
+    const at = Math.floor(session.clock / 1000);
     if (score !== null) lesson.bestScore = Math.max(lesson.bestScore ?? 0, score);
-    if (isPassed !== false) lesson.doneAt ??= Math.floor(session.clock / 1000);
+    if (score !== null && plan.exam) lesson.last = { at, score };
+    if (isPassed !== false) lesson.doneAt ??= at;
   }
   return {
     ...progress,
@@ -234,25 +240,4 @@ export function recordSession(
         ? dayOf(session.startedAt, timeZone)
         : progress.reviewedOn,
   };
-}
-
-/** Itens treinados num passo, com o resultado de cada um. */
-function trainedItems(
-  { step: stepId, outcome, fields }: Session['log'][number],
-  plan: SessionPlan,
-): [id: string, result: AnswerResult][] {
-  if (outcome === 'seen' || outcome === 'skipped') return [];
-  const step = plan.steps.find(({ id }) => id === stepId);
-  const exercise = step?.type === 'exercise' && plan.exercises.get(step.exercise);
-  if (!exercise) return [];
-  const { vocab, grammar } = exercise.trains;
-  return [...new Set([...vocab, ...grammar])].map((id) => {
-    if (exercise.type !== 'matchPairs') return [id, outcome];
-    // Trocar dois pares não quer dizer que se falharam os outros.
-    const texts = plan.wordTexts.get(id) ?? [];
-    const pair = exercise.pairs.findIndex(({ target }) =>
-      texts.some((text) => ` ${target} `.includes(` ${text} `)),
-    );
-    return [id, fields[pair] ?? outcome];
-  });
 }

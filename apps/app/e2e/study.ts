@@ -7,10 +7,11 @@ import {
   type Exercise,
   type Progress,
   type SessionPlan,
+  type Unit,
 } from '@ponte/core';
 import type { Page } from '@playwright/test';
 import { DAY, planOf, runSession, study, timeZone } from '../src/test/study.ts';
-import { languages, sequenceOf, units, type Walk } from './unit.ts';
+import { allUnits, languages, sequenceOf, units, type Walk } from './unit.ts';
 
 /** Segunda-feira, 23 de março de 2026, às 19h em Lisboa. */
 export const NOW = Date.UTC(2026, 2, 23, 19);
@@ -58,6 +59,37 @@ export function entriesInReview(progress: Progress, plan: SessionPlan, until?: n
   });
 }
 
+/** Uma lição deixada a meio, neste passo. */
+function openAt(unit: Unit, id: string, until: number) {
+  const plan = planOf(unit, id, languages);
+  const session = runSession(plan, NOW - 900_000, { until });
+  const progress = recordSession(emptyProgress('ro-pt-pt'), session, plan, timeZone);
+  const entries = entriesOf(progress, { [`session:ro-pt-pt:${id}`]: session });
+  return { path: `./lesson/${id}`, entries };
+}
+
+/** As frases com lacunas mais compridas do curso e a que tem mais lacunas. */
+export const longestSentences = (() => {
+  const found = allUnits.flatMap((unit) =>
+    sequenceOf(unit).flatMap(({ id: lesson, steps }) =>
+      steps.flatMap((step, until) => {
+        const exercise = unit.exercises.find(
+          (entry) => step.type === 'exercise' && entry.id === step.exercise,
+        );
+        if (exercise?.type !== 'fillBlanks') return [];
+        const { id, template, blanks } = exercise;
+        const length = template.length;
+        return [{ id, unit, lesson, until, length, blanks: blanks.length }];
+      }),
+    ),
+  );
+  const most = found.toSorted((a, b) => b.blanks - a.blanks).slice(0, 1);
+  const longest = found.filter((entry) => !most.includes(entry));
+  return [...most, ...longest.toSorted((a, b) => b.length - a.length).slice(0, 3)].map(
+    ({ id, unit, lesson, until }) => ({ id, ...openAt(unit, lesson, until) }),
+  );
+})();
+
 /** Uma lição deixada a meio, com o primeiro exercício de um tipo a seguir. */
 export function lessonAt<T extends Exercise['type']>(type: T) {
   for (const unit of units) {
@@ -75,11 +107,7 @@ export function lessonAt<T extends Exercise['type']>(type: T) {
           step?.type === 'exercise' && entry.id === step.exercise,
       );
       if (!exercise) continue;
-      const plan = planOf(unit, id, languages);
-      const session = runSession(plan, NOW - 900_000, { until });
-      const progress = recordSession(emptyProgress('ro-pt-pt'), session, plan, timeZone);
-      const entries = entriesOf(progress, { [`session:ro-pt-pt:${id}`]: session });
-      return { path: `./lesson/${id}`, exercise, entries };
+      return { exercise, ...openAt(unit, id, until) };
     }
   }
   throw new Error(`Missing exercise: ${type}`);

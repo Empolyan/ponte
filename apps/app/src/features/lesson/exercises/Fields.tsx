@@ -1,36 +1,34 @@
 import { useLingui } from '@lingui/react';
 import { fillTemplate } from '@ponte/core';
-import { useState } from 'react';
 import { useCourseLanguage } from '../../../components/courseLanguage.ts';
 import { FieldResults } from '../../../components/FieldResults.tsx';
+import { GapField } from '../../../components/GapField.tsx';
 import { KeyedFields } from '../../../components/KeyedFields.tsx';
 import { SideText } from '../../../components/SideText.tsx';
 import { TargetText } from '../../../components/TargetText.tsx';
 import { TextField } from '../../../components/TextField.tsx';
 import { ExerciseFrame } from '../ExerciseFrame.tsx';
 import { useStep, type ExerciseOf } from '../step.ts';
+import { useDraft } from '../useDraft.ts';
 
 const MAX_LENGTH = 60;
-
-function useTexts(count: number) {
-  const [texts, setTexts] = useState<readonly string[]>(() => Array<string>(count).fill(''));
-  const setText = (index: number, text: string) => {
-    setTexts(texts.map((current, i) => (i === index ? text : current)));
-  };
-  return { texts, setText, isComplete: texts.every((text) => text.trim()) };
-}
 
 export function FillBlanks({ exercise }: { exercise: ExerciseOf<'fillBlanks'> }) {
   const { i18n } = useLingui();
   const { source } = useCourseLanguage();
   const { grade } = useStep();
   const { type, template, translation, blanks } = exercise;
-  const { texts, setText, isComplete } = useTexts(blanks.length);
+  const { texts, setText, isComplete } = useDraft(exercise, blanks.length);
   const answers = grade?.fields.map(({ answer }) => answer);
   const label = (index: number) =>
     blanks.length === 1
       ? i18n._('exercise.blank')
       : i18n._('exercise.blankNumber', { number: index + 1 });
+  const meaning = (
+    <p lang={source} className="mt-1 whitespace-pre-line">
+      {translation}
+    </p>
+  );
   return (
     <ExerciseFrame
       exercise={exercise}
@@ -39,41 +37,49 @@ export function FillBlanks({ exercise }: { exercise: ExerciseOf<'fillBlanks'> })
       blank={{ type, texts: blanks.map(() => '') }}
       listen={answers ? fillTemplate(template, answers).split('\n') : null}
     >
-      <div className="@container my-auto pt-4 pb-6">
-        <TargetText
-          as="p"
-          size="form"
-          text={template}
-          gaps={answers ?? texts.map((text) => text.trim() || null)}
-          isResolved={grade !== null}
-          isLive={grade === null}
-        />
-        <p lang={source} className="whitespace-pre-line">
-          {translation}
-        </p>
+      <div className="my-auto pt-4 pb-6">
+        {grade ? (
+          <>
+            <TargetText
+              as="p"
+              size="sentence"
+              text={template}
+              gaps={grade.fields.map(({ answer }) => answer)}
+              isResolved
+            />
+            {meaning}
+          </>
+        ) : (
+          <KeyedFields>
+            <div>
+              <TargetText
+                as="p"
+                size="sentence"
+                text={template}
+                // Mede-se já com as respostas: ao verificar, a letra não muda de tamanho.
+                gaps={blanks.map(({ answers: [answer = ''] }) => answer)}
+                renderGap={(index) => (
+                  <GapField
+                    label={label(index)}
+                    hint={blanks[index]?.hint}
+                    maxLength={MAX_LENGTH}
+                    value={texts[index] ?? ''}
+                    onChange={(text) => {
+                      setText(text, index);
+                    }}
+                  />
+                )}
+              />
+              {meaning}
+            </div>
+          </KeyedFields>
+        )}
       </div>
-      {grade ? (
+      {grade && (
         <FieldResults
           label={i18n._('feedback.fields')}
           rows={grade.fields.map((field, index) => ({ label: label(index), field }))}
         />
-      ) : (
-        <KeyedFields>
-          {blanks.map(({ hint }, index) => (
-            <TextField
-              key={index}
-              isTarget
-              hasKeys={false}
-              maxLength={MAX_LENGTH}
-              label={label(index)}
-              {...(hint && { description: <span lang={source}>{hint}</span> })}
-              value={texts[index] ?? ''}
-              onChange={(text) => {
-                setText(index, text);
-              }}
-            />
-          ))}
-        </KeyedFields>
       )}
     </ExerciseFrame>
   );
@@ -84,7 +90,7 @@ export function Inflection({ exercise }: { exercise: ExerciseOf<'inflection'> })
   const { source } = useCourseLanguage();
   const { grade } = useStep();
   const { type, lemma, instruction, cells } = exercise;
-  const { texts, setText, isComplete } = useTexts(cells.length);
+  const { texts, setText, isComplete } = useDraft(exercise, cells.length);
   return (
     <ExerciseFrame
       exercise={exercise}
@@ -125,7 +131,7 @@ export function Inflection({ exercise }: { exercise: ExerciseOf<'inflection'> })
               label={<SideText text={label} side={labelSide} />}
               value={texts[index] ?? ''}
               onChange={(text) => {
-                setText(index, text);
+                setText(text, index);
               }}
             />
           ))}

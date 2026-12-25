@@ -114,6 +114,13 @@ export function fitLines(
   };
 }
 
+/**
+ * Quanto uma frase com lacunas pode crescer: 1 para 1em de texto, menos quanto mais houver para ler e
+ * escrever. Com a raiz, a altura que a frase ocupa fica quase igual, seja ela curta ou comprida.
+ */
+export const sentenceScale = (words: readonly Word[], gaps: readonly (string | null)[] = []) =>
+  1 / Math.sqrt(Math.max(1, lineWidth(words.map((word) => wordWidth(word, gaps)))));
+
 /** Largura da palavra mais longa, em em. */
 export const longestWord = (words: readonly Word[], gaps: readonly (string | null)[] = []) =>
   Math.max(0.5, ...words.map((word) => wordWidth(word, gaps)));

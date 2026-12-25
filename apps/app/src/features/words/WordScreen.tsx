@@ -44,7 +44,7 @@ export function WordScreen({ item, unitNumber }: { item: VocabItem; unitNumber: 
           </strong>
           <span className="text-note text-ink-soft">{grammar(item)}</span>
         </p>
-        <ListenButtons text={item.target} />
+        <ListenButtons text={item.target} about={{ text: item.target, side: 'target' }} />
         <p className="text-note text-ink-soft mt-1">{returnText()}</p>
         <div className="mt-2">
           <WordFormList item={item} />

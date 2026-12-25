@@ -1,4 +1,5 @@
 import { useLingui } from '@lingui/react';
+import type { Side } from '@ponte/core';
 import { Button } from '../../components/Button.tsx';
 import { useCourseLanguage } from '../../components/courseLanguage.ts';
 import { languageName } from '../../i18n/index.ts';
@@ -13,7 +14,26 @@ interface ListenButtonsProps {
   isLarge?: boolean;
   /** Som partilhado com o resto do ecrã, para se saber em que fala vai. */
   speech?: Speech;
+  /**
+   * De que texto se trata, para quem não vê o ecrã: há outros botões de ouvir à volta. Um ditado não o
+   * leva, porque dizia a resposta.
+   */
+  about?: { text: string; side: Side };
 }
+
+/** Continua o nome de um botão de ouvir, sem se ver, na língua do texto que ele lê. */
+function About({ text, side }: { text: string; side: Side }) {
+  const { target, source } = useCourseLanguage();
+  return (
+    <>
+      {' '}
+      <span lang={side === 'target' ? target.code : source} className="sr-only">
+        {text}
+      </span>
+    </>
+  );
+}
+
 /** Chave do som que lê tudo, quando o som é partilhado. */
 const ALL = 'all';
 
@@ -27,6 +47,7 @@ export function ListenButtons({
   whenMissing = 'explain',
   isLarge = false,
   speech,
+  about,
 }: ListenButtonsProps) {
   const { i18n } = useLingui();
   const own = useSpeech();
@@ -48,6 +69,7 @@ export function ListenButtons({
           }}
         >
           {i18n._('action.listen')}
+          {about && <About {...about} />}
         </Button>
         <Button
           variant={variant}
@@ -59,6 +81,7 @@ export function ListenButtons({
           }}
         >
           {i18n._('action.listenSlow')}
+          {about && <About {...about} />}
         </Button>
       </div>
       <SpeechMessage status={status} />
@@ -86,13 +109,12 @@ export function VoiceNotice() {
 
 interface ListenIconProps {
   text: string;
-  describedBy: string;
   /** Som partilhado por várias falas e a posição desta. */
   shared?: { speech: Speech; line: number };
 }
 
-/** Botão só com o ícone, ao lado da frase que lê. `describedBy` é o id dessa frase. */
-export function ListenIcon({ text, describedBy, shared }: ListenIconProps) {
+/** Botão só com o ícone, ao lado da frase que lê. */
+export function ListenIcon({ text, shared }: ListenIconProps) {
   const { i18n } = useLingui();
   const own = useSpeech();
   const { status, playing, speak } = shared?.speech ?? own;
@@ -102,13 +124,14 @@ export function ListenIcon({ text, describedBy, shared }: ListenIconProps) {
     <Button
       variant="icon"
       icon="sound"
-      aria-label={i18n._('action.listen')}
-      aria-describedby={describedBy}
       isDisabled={status === 'waiting'}
       isPlaying={playing?.key === key}
       onPress={() => {
         speak([text], 'normal', key);
       }}
-    />
+    >
+      <span className="sr-only">{i18n._('action.listen')}</span>
+      <About text={text} side="target" />
+    </Button>
   );
 }
