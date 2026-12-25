@@ -2,39 +2,48 @@ import registryData from '@ponte/content/registry.json';
 import {
   coursePath,
   courseSchema,
+  examIdOf,
   languageConfigSchema,
+  levelExamSchema,
   registrySchema,
   unitSchema,
   type CefrLevel,
   type Course,
+  type LevelExam,
   type Progress,
   type Unit,
 } from '@ponte/core';
-import { queryOptions, useSuspenseQueries, useSuspenseQuery } from '@tanstack/react-query';
+import {
+  queryOptions,
+  useSuspenseQueries,
+  useSuspenseQuery,
+  type QueryClient,
+} from '@tanstack/react-query';
 import type { z } from 'zod';
 import type { CourseLanguage } from '../../components/courseLanguage.ts';
 
 type Files = Record<string, () => Promise<unknown>>;
 
 // Cada ficheiro é um pedaço próprio da app: só se carrega quando é preciso, e o service worker
-// guarda-os todos, por isso também existem sem internet.
+// guarda-os todos, por isso também existem sem internet. `#content` está em `vite.config.ts`.
 const contentFiles: Files = {
-  ...import.meta.glob<unknown>('../../../../../packages/content/languages/*.json', {
-    import: 'default',
-  }),
-  ...import.meta.glob<unknown>('../../../../../packages/content/courses/*/*/course.json', {
-    import: 'default',
-  }),
+  ...import.meta.glob<unknown>('#content/languages/*.json', { import: 'default' }),
+  ...import.meta.glob<unknown>('#content/courses/*/*/course.json', { import: 'default' }),
 };
-const unitFiles: Files = import.meta.glob<unknown>(
-  '../../../../../packages/content/courses/*/*/*/unit-*/*.json',
-  { import: 'default' },
-);
+const unitFiles: Files = import.meta.glob<unknown>('#content/courses/*/*/*/unit-*/*.json', {
+  import: 'default',
+});
+const examFiles: Files = import.meta.glob<unknown>('#content/courses/*/*/*/exam.json', {
+  import: 'default',
+});
+
+const findFile = (files: Files, path: string) =>
+  Object.entries(files).find(([file]) => file.endsWith(`/${path}`))?.[1];
 
 function loadFile(files: Files, path: string) {
-  const load = Object.entries(files).find(([file]) => file.endsWith(`/packages/content/${path}`));
+  const load = findFile(files, path);
   if (!load) throw new Error(`Content not found: ${path}`);
-  return load[1]();
+  return load();
 }
 
 function firstCourse() {
@@ -66,10 +75,31 @@ const unitRefs = ({ levels }: Course): UnitRef[] =>
     })),
   );
 
+/** Exame de um nível, antes de ser carregado. */
+export interface ExamRef {
+  /** `a1.exam` */
+  id: string;
+  level: CefrLevel;
+}
+
+const examPath = (level: CefrLevel) =>
+  `${coursePath(activeCourse)}/${level.toLowerCase()}/exam.json`;
+
+/** Exames prontos. Enquanto faltarem unidades num nível, o exame dele ainda não existe para a app. */
+export const examRefs = (
+  { levels }: Course,
+  hasFile = (level: CefrLevel) => findFile(examFiles, examPath(level)) !== undefined,
+): ExamRef[] =>
+  levels
+    .filter(({ hasExam, units, plannedUnits }) => hasExam && units.length === plannedUnits)
+    .filter(({ level }) => hasFile(level))
+    .map(({ level }) => ({ id: examIdOf(level), level }));
+
 export interface CourseData {
   course: Course;
   language: CourseLanguage;
   refs: UnitRef[];
+  exams: ExamRef[];
 }
 
 async function loadCourse(): Promise<CourseData> {
@@ -80,7 +110,12 @@ async function loadCourse(): Promise<CourseData> {
   ]);
   const course = courseSchema.parse(courseData);
   const target = languageConfigSchema.parse(languageData);
-  return { course, language: { target, source: sourceLanguage }, refs: unitRefs(course) };
+  return {
+    course,
+    language: { target, source: sourceLanguage },
+    refs: unitRefs(course),
+    exams: examRefs(course),
+  };
 }
 
 const loadPart = ({ folder }: UnitRef, part: string) =>
@@ -101,6 +136,12 @@ async function loadUnit(ref: UnitRef): Promise<Unit> {
   return unit;
 }
 
+async function loadExam({ id, level }: ExamRef): Promise<LevelExam> {
+  const exam = levelExamSchema.parse(await loadFile(examFiles, examPath(level)));
+  if (exam.id !== id) throw new Error(`Unexpected exam id: ${exam.id}`);
+  return exam;
+}
+
 const unitTitleSchema = unitSchema.pick({ title: true, titleTranslation: true }).strip();
 export type UnitTitle = z.infer<typeof unitTitleSchema>;
 
@@ -110,6 +151,9 @@ const local = { staleTime: Infinity, gcTime: Infinity, networkMode: 'always' } a
 export const courseQuery = queryOptions({ queryKey: ['course'], queryFn: loadCourse, ...local });
 export const unitQuery = (ref: UnitRef) =>
   queryOptions({ queryKey: ['unit', ref.id], queryFn: () => loadUnit(ref), ...local });
+
+export const examQuery = (ref: ExamRef) =>
+  queryOptions({ queryKey: ['exam', ref.id], queryFn: () => loadExam(ref), ...local });
 
 /** Só o título, de um dos seis ficheiros: chega para mostrar uma unidade que ainda não abriu. */
 export const unitTitleQuery = (ref: UnitRef) =>
@@ -125,15 +169,42 @@ export const useCourse = () => useSuspenseQuery(courseQuery).data;
 export const findUnitRef = (refs: readonly UnitRef[], id: string) =>
   refs.find((ref) => ref.id === id.split('.')[0]);
 
-/** Unidades já começadas e a que vem a seguir: só estas é que a app precisa de carregar. */
-export function openUnitRefs(refs: readonly UnitRef[], { lessons }: Pick<Progress, 'lessons'>) {
+type Lessons = Pick<Progress, 'lessons'>;
+
+/** Posição da última unidade já começada, ou -1. */
+function lastStarted(refs: readonly UnitRef[], { lessons }: Lessons) {
   const started = new Set(Object.keys(lessons).map((id) => id.split('.')[0]));
-  const last = refs.findLastIndex(({ id }) => started.has(id));
-  return refs.slice(0, last + 2);
+  return refs.findLastIndex(({ id }) => started.has(id));
+}
+const lastOfLevel = (refs: readonly UnitRef[], level: CefrLevel) =>
+  refs.findLastIndex((ref) => ref.level === level);
+
+/** Já começou alguma unidade de um nível a seguir a este? */
+export const hasMovedOn = (refs: readonly UnitRef[], level: CefrLevel, progress: Lessons) =>
+  lastStarted(refs, progress) > lastOfLevel(refs, level);
+
+/** Unidades já começadas e a que vem a seguir: só estas é que a app precisa de carregar. */
+export const openUnitRefs = (refs: readonly UnitRef[], progress: Lessons) =>
+  refs.slice(0, lastStarted(refs, progress) + 2);
+
+/** O exame vem a seguir à última unidade do nível: carrega-se quando ela começa. */
+export const openExamRefs = ({ refs, exams }: CourseData, progress: Lessons) =>
+  exams.filter(
+    ({ id, level }) =>
+      progress.lessons[id] !== undefined || lastStarted(refs, progress) >= lastOfLevel(refs, level),
+  );
+
+/** Carrega tudo o que está aberto, para nenhum ecrã ficar à espera. Devolve as unidades. */
+export async function loadOpen(client: QueryClient, course: CourseData, progress: Lessons) {
+  const [units] = await Promise.all([
+    Promise.all(openUnitRefs(course.refs, progress).map((ref) => client.query(unitQuery(ref)))),
+    Promise.all(openExamRefs(course, progress).map((ref) => client.query(examQuery(ref)))),
+  ]);
+  return units;
 }
 
 /** As outras unidades prontas dos mesmos níveis, que ainda não abriram. */
-export function closedUnitRefs(refs: readonly UnitRef[], progress: Pick<Progress, 'lessons'>) {
+export function closedUnitRefs(refs: readonly UnitRef[], progress: Lessons) {
   const open = openUnitRefs(refs, progress);
   const levels = new Set(open.map(({ level }) => level));
   return refs.slice(open.length).filter(({ level }) => levels.has(level));
@@ -152,6 +223,14 @@ export function useUnits(refs: readonly UnitRef[]): OpenUnit[] {
         const ref = refs[index];
         return ref ? [{ ref, unit: data }] : [];
       }),
+  });
+}
+
+/** Exames já carregados, pelo id. */
+export function useExams(refs: readonly ExamRef[]): ReadonlyMap<string, LevelExam> {
+  return useSuspenseQueries({
+    queries: refs.map(examQuery),
+    combine: (results) => new Map(results.map(({ data }) => [data.id, data])),
   });
 }
 
