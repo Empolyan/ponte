@@ -422,7 +422,7 @@
       "Trenul pleacă la (ora |orele |)(șapte|7|7:00)( dimineața| de dimineață).",
       "Trenul pleacă dimineața la (ora |orele |)(șapte|7)."
     ],
-    "explanation": "«Às sete» é [[la șapte]]. «Da manhã» não leva nada que traduza o «da»: basta [[dimineața]], depois da hora."
+    "explanation": "«Às sete» é [[la șapte]]. Para «da manhã» basta [[dimineața]], depois da hora, com o artigo no fim."
   },
   {
     "id": "a1-u09.ex.017",
