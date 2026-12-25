@@ -378,7 +378,7 @@ Palavras-chave: _oră_ «hora», _minut_ «minuto», _jumătate_ «metade, meia�
 
 **Vocabulário.** Alimentos, refeições e compras no mercado.
 
-Palavras-chave: _pâine_ «pão», _apă_ «água», _cafea_ «café», _ceai_ «chá», _lapte_ «leite», _brânză_ «queijo», _ou_ «ovo», _carne_ «carne», _pui_ «frango», _pește_ «peixe», _roșie_ «tomate», _cartof_ «batata», _măr_ «maçã», _fruct_ «fruta», _mic dejun_ «pequeno-almoço», _cald_ «quente», _rece_ «frio», _a mânca_ «comer», _a bea_ «beber», _a vrea_ «querer».
+Palavras-chave: _pâine_ «pão», _apă_ «água», _cafea_ «café», _ceai_ «chá», _lapte_ «leite», _brânză_ «queijo», _ou_ «ovo», _carne_ «carne», _pui_ «frango», _pește_ «peixe», _roșie_ «tomate», _cartof_ «batata», _măr_ «maçã», _fruct_ «fruta», _mic-dejun_ «pequeno-almoço», _cald_ «quente», _rece_ «frio», _a mânca_ «comer», _a bea_ «beber», _a vrea_ «querer».
 
 **Gramática ensinada**
 

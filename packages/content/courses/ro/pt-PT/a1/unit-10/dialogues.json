@@ -1,0 +1,168 @@
+[
+  {
+    "id": "a1-u10.d.jantar",
+    "title": "O que há para jantar?",
+    "speakers": [
+      {
+        "id": "sofia",
+        "name": "Sofia"
+      },
+      {
+        "id": "elena",
+        "name": "Elena"
+      },
+      {
+        "id": "nuno",
+        "name": "Nuno"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u10.d.jantar.l1",
+        "speaker": "sofia",
+        "target": "Ce mâncăm la cină?",
+        "source": "O que comemos ao jantar?"
+      },
+      {
+        "id": "a1-u10.d.jantar.l2",
+        "speaker": "elena",
+        "target": "Pește. Avem și brânză.",
+        "source": "Peixe. Também temos queijo."
+      },
+      {
+        "id": "a1-u10.d.jantar.l3",
+        "speaker": "sofia",
+        "target": "Eu nu mănânc pește! Avem ouă?",
+        "source": "Eu não como peixe! Temos ovos?"
+      },
+      {
+        "id": "a1-u10.d.jantar.l4",
+        "speaker": "elena",
+        "target": "Da, două.",
+        "source": "Sim, dois."
+      },
+      {
+        "id": "a1-u10.d.jantar.l5",
+        "speaker": "nuno",
+        "target": "Foarte bine: tu mănânci două ouă și eu mănânc doi pești!",
+        "source": "Muito bem: tu comes dois ovos e eu como dois peixes!"
+      },
+      {
+        "id": "a1-u10.d.jantar.l6",
+        "speaker": "elena",
+        "target": "Poftă bună!",
+        "source": "Bom apetite!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u10.d.cafe",
+    "title": "No café, em Bucareste",
+    "speakers": [
+      {
+        "id": "empregada",
+        "name": "Empregada"
+      },
+      {
+        "id": "duarte",
+        "name": "Duarte"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u10.d.cafe.l1",
+        "speaker": "empregada",
+        "target": "Bună ziua! Ce beți?",
+        "source": "Boa tarde! O que vai beber?"
+      },
+      {
+        "id": "a1-u10.d.cafe.l2",
+        "speaker": "duarte",
+        "target": "Vreau o cafea cu lapte, vă rog.",
+        "source": "Quero um café com leite, por favor."
+      },
+      {
+        "id": "a1-u10.d.cafe.l3",
+        "speaker": "empregada",
+        "target": "Caldă sau rece?",
+        "source": "Quente ou frio?"
+      },
+      {
+        "id": "a1-u10.d.cafe.l4",
+        "speaker": "duarte",
+        "target": "Rece. Mi-e foarte sete!",
+        "source": "Frio. Estou com muita sede!"
+      },
+      {
+        "id": "a1-u10.d.cafe.l5",
+        "speaker": "empregada",
+        "target": "Luați și un pahar de apă?",
+        "source": "Toma também um copo de água?"
+      },
+      {
+        "id": "a1-u10.d.cafe.l6",
+        "speaker": "duarte",
+        "target": "Da, mulțumesc!",
+        "source": "Sim, obrigado!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u10.d.mercado",
+    "title": "No mercado",
+    "speakers": [
+      {
+        "id": "cristina",
+        "name": "Cristina"
+      },
+      {
+        "id": "vendedor",
+        "name": "Vendedor"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u10.d.mercado.l1",
+        "speaker": "cristina",
+        "target": "Bună ziua! Aveți mere?",
+        "source": "Bom dia! Tem maçãs?"
+      },
+      {
+        "id": "a1-u10.d.mercado.l2",
+        "speaker": "vendedor",
+        "target": "Da, foarte bune! Cinci lei kilogramul.",
+        "source": "Tenho, muito boas! Cinco lei o quilo."
+      },
+      {
+        "id": "a1-u10.d.mercado.l3",
+        "speaker": "cristina",
+        "target": "Două kilograme, vă rog. Și niște roșii.",
+        "source": "Dois quilos, por favor. E uns tomates."
+      },
+      {
+        "id": "a1-u10.d.mercado.l4",
+        "speaker": "vendedor",
+        "target": "Un kilogram?",
+        "source": "Um quilo?"
+      },
+      {
+        "id": "a1-u10.d.mercado.l5",
+        "speaker": "cristina",
+        "target": "Da. Cât face?",
+        "source": "Sim. Quanto é?"
+      },
+      {
+        "id": "a1-u10.d.mercado.l6",
+        "speaker": "vendedor",
+        "target": "Douăzeci și doi de lei.",
+        "source": "Vinte e dois lei."
+      },
+      {
+        "id": "a1-u10.d.mercado.l7",
+        "speaker": "cristina",
+        "target": "Mulțumesc! La revedere!",
+        "source": "Obrigada! Adeus!"
+      }
+    ]
+  }
+]
