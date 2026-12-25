@@ -410,7 +410,7 @@ Palavras-chave: _pâine_ «pão», _apă_ «água», _cafea_ «café», _ceai_ �
 
 **Vocabulário.** Ementa, pedidos, conta e números grandes.
 
-Palavras-chave: _meniu_ «ementa», _chelner_ «empregado de mesa», _supă_ «sopa», _salată_ «salada», _friptură_ «carne assada ou grelhada», _desert_ «sobremesa», _prăjitură_ «bolo», _bere_ «cerveja», _vin_ «vinho», _farfurie_ «prato», _furculiță_ «garfo», _cuțit_ «faca», _lingură_ «colher», _notă de plată_ «conta», _ban_ «moeda, dinheiro», _a plăti_ «pagar», _a costa_ «custar», _gata_ «pronto», _gustos_ «saboroso», _leu_ «leu (moeda)».
+Palavras-chave: _meniu_ «ementa», _chelner_ «empregado de mesa», _supă_ «sopa», _salată_ «salada», _friptură_ «carne assada ou grelhada», _desert_ «sobremesa», _prăjitură_ «bolo», _bere_ «cerveja», _vin_ «vinho», _farfurie_ «prato», _furculiță_ «garfo», _cuțit_ «faca», _lingură_ «colher», _notă de plată_ «conta», _ban_ «cêntimo do leu, dinheiro», _a plăti_ «pagar», _a costa_ «custar», _gata_ «pronto», _gustos_ «saboroso», _leu_ «leu (moeda)».
 
 **Gramática ensinada**
 

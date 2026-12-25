@@ -662,7 +662,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "Faz-se como [[a trece]]. Para pedir uma coisa ao empregado, basta uma pergunta no presente: [[Aduceți o lingură, vă rog?]]"
+        "text": "Faz-se como [[a trece]]. Para pedir uma coisa ao empregado, chega dizer o nome dela: [[O lingură, vă rog!]] Também vais ouvir [[Îmi aduceți o lingură, vă rog?]], «Traz-me uma colher, por favor?». Por agora, aprende a frase inteira."
       },
       {
         "kind": "pronunciation",
@@ -723,9 +723,9 @@
       "definite-plural": "leii"
     },
     "marks": {
-      "target": "le[u]",
+      "target": "leu",
       "plural": "le[i]",
-      "definite": "le[ul]",
+      "definite": "leu[l]",
       "definite-plural": "le[ii]"
     },
     "missingForms": [],
@@ -750,7 +750,7 @@
   {
     "id": "a1-u11.v.ban",
     "target": "ban",
-    "translations": ["moeda", "dinheiro (no plural)"],
+    "translations": ["cêntimo do leu", "dinheiro (no plural)"],
     "partOfSpeech": "noun",
     "gender": "masculine",
     "forms": {
@@ -883,9 +883,9 @@
     },
     "marks": {
       "target": "gustos",
-      "feminine": "gusto[asă]",
-      "masculine-plural": "gusto[și]",
-      "feminine-plural": "gusto[ase]"
+      "feminine": "gustoas[ă]",
+      "masculine-plural": "gustoș[i]",
+      "feminine-plural": "gustoas[e]"
     },
     "missingForms": [],
     "examples": [
@@ -919,7 +919,7 @@
     "marks": {
       "target": "sărat",
       "feminine": "sărat[ă]",
-      "masculine-plural": "săra[ți]",
+      "masculine-plural": "săraț[i]",
       "feminine-plural": "sărat[e]"
     },
     "missingForms": [],
@@ -1056,7 +1056,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "À letra, é «nota de pagamento». Nas conversas, encurta-se em [[nota]]: [[Nota, vă rog!]]"
+        "text": "À letra, é «nota de pagamento». Nas conversas, diz-se só [[nota]]: [[Nota, vă rog!]]"
       }
     ],
     "sources": [
@@ -1091,7 +1091,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "É com ele que se paga, por isso costuma levar artigo, como [[cu trenul]]. Pagar em dinheiro é [[cash]], que soa «quéch»."
+        "text": "É com ele que se paga, por isso costuma levar artigo, como [[cu trenul]]. Pagar em dinheiro é [[cash]], que soa «quêch»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/card", "https://dexonline.ro/definitie/cash"]

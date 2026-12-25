@@ -141,7 +141,7 @@
         "answers": ["doriți", "vreți"]
       },
       {
-        "answers": ["vrea", "dori"]
+        "answers": ["vrea", "dori", "lua"]
       }
     ],
     "explanation": "O empregado trata-te com cortesia, e o verbo acaba em [[-ți]]: [[doriți]]. «Queria» são duas palavras: [[aș vrea]]."
@@ -158,9 +158,9 @@
     "answers": [
       "O empregado vem com a ementa.",
       "O (empregado de mesa|empregado) (vem|vem aí|está a vir) com (a ementa|o menu|a carta|a lista).",
-      "O (empregado de mesa|empregado) traz (a ementa|o menu|a carta|a lista)."
+      "O (empregado de mesa|empregado) (traz|está a trazer) (a ementa|o menu|a carta|a lista)."
     ],
-    "explanation": "[[Chelner]] é «empregado de mesa» e [[meniu]] é «ementa». Os dois levam artigo, [[-ul]] e [[-l]], mesmo depois de [[cu]]."
+    "explanation": "[[Chelner]] é «empregado de mesa» e [[meniu]] é «ementa». Os dois levam artigo, [[-ul]] e [[-l]]: depois de [[cu]], uma coisa certa mantém o artigo, e esta é a ementa do restaurante."
   },
   {
     "id": "a1-u11.ex.007",
@@ -186,7 +186,8 @@
     "answers": [
       ["aș", "vrea", "o", "masă", "pentru", "trei", "la", "fereastră"],
       ["aș", "vrea", "o", "masă", "la", "fereastră", "pentru", "trei"],
-      ["aș", "vrea", "la", "fereastră", "o", "masă", "pentru", "trei"]
+      ["aș", "vrea", "la", "fereastră", "o", "masă", "pentru", "trei"],
+      ["la", "fereastră", "aș", "vrea", "o", "masă", "pentru", "trei"]
     ],
     "sentence": "Aș vrea o masă pentru trei, la fereastră.",
     "explanation": "«Queria» é [[aș vrea]]; [[vreau]] é «quero». [[Masă]] é feminino e pede [[o]]. Depois de [[la]], [[fereastră]] fica sem artigo."
@@ -195,13 +196,7 @@
     "id": "a1-u11.ex.008",
     "type": "listening",
     "trains": {
-      "vocab": [
-        "a1-u11.v.poftiti",
-        "a1-u11.v.meniu",
-        "a1-u04.v.cat",
-        "a1-u05.v.langa",
-        "a1-u08.v.liber"
-      ],
+      "vocab": ["a1-u11.v.poftiti", "a1-u04.v.cat", "a1-u05.v.langa", "a1-u08.v.liber"],
       "grammar": []
     },
     "transcript": [
@@ -222,8 +217,8 @@
         "source": "Façam favor, ao lado da porta."
       },
       {
-        "target": "Mulțumesc. Și meniul, vă rog!",
-        "source": "Obrigado. E a ementa, por favor!"
+        "target": "Mulțumesc!",
+        "source": "Obrigado!"
       }
     ],
     "questions": [
@@ -549,7 +544,9 @@
       "Aș vrea o supă și o bere, vă rog.",
       "(Aș|Eu aș) (vrea|dori|lua) (o|1) (supă|ciorbă) și (o|1) bere, vă rog( frumos|).",
       "(Aș|Eu aș) (vrea|dori|lua) (o|1) bere și (o|1) (supă|ciorbă), vă rog( frumos|).",
-      "Vă rog( frumos|), aș (vrea|dori|lua) (o|1) (supă|ciorbă) și (o|1) bere."
+      "Vă rog( frumos|), (aș|eu aș) (vrea|dori|lua) (o|1) (supă|ciorbă) și (o|1) bere.",
+      "Vă rog( frumos|), (aș|eu aș) (vrea|dori|lua) (o|1) bere și (o|1) (supă|ciorbă).",
+      "(Aș|Eu aș) (vrea|dori|lua), vă rog( frumos|), (o supă și o bere|o ciorbă și o bere|o bere și o supă|o bere și o ciorbă)."
     ],
     "explanation": "«Queria» é [[aș vrea]]. [[Supă]] e [[bere]] são femininos, por isso «uma» é [[o]] as duas vezes. A um empregado, «por favor» é [[vă rog]]."
   },
@@ -567,7 +564,7 @@
       ["aș", "vrea", "o", "salată", "și", "friptură", "cu", "orez"]
     ],
     "sentence": "Aș vrea friptură cu orez și o salată.",
-    "explanation": "Aqui, [[cu]] diz o que acompanha a carne, e não com que se faz uma coisa: [[orez]] não leva artigo. [[Salată]] é feminino: [[o salată]]."
+    "explanation": "Aqui, [[cu]] junta um acompanhamento, e não se fala de nenhum arroz em especial: [[orez]] fica sem artigo, como em [[cafea cu lapte]]. [[Salată]] é feminino: [[o salată]]."
   },
   {
     "id": "a1-u11.ex.019",
@@ -580,7 +577,8 @@
     "prompt": "Un pahar de vin și o bere rece, vă rog.",
     "answers": [
       "Um copo de vinho e uma cerveja fresca, por favor.",
-      "Um copo de vinho e uma (cerveja|imperial) (fresca|fria|gelada|bem fresca), (por favor|se faz favor|faz favor|se fizer favor)."
+      "Um copo de vinho e uma cerveja (fresca|fria|gelada|bem fresca), (por favor|se faz favor|faz favor|se fizer favor).",
+      "(Por favor|Se faz favor|Faz favor|Se fizer favor), um copo de vinho e uma cerveja (fresca|fria|gelada|bem fresca)."
     ],
     "explanation": "Aqui, [[vin]] é «vinho», e não «venho»: vem depois de [[un pahar de]]. [[Rece]] é «frio», e de uma cerveja dizemos «fresca»."
   },
@@ -645,7 +643,7 @@
         "correct": false
       }
     ],
-    "explanation": "[[Friptură]], 45, e [[salată]], 15, dão 60. A sopa, [[supă]], custa 20 lei e o bolo, [[prăjitură]], custa 25: juntos, são 45."
+    "explanation": "[[Friptură]], 45, e [[salată]], 15, dão 60. A sopa, [[supă]], custa 20 lei e o bolo, [[prăjitură]], custa 25: juntos, são 45. Numa ementa escreve-se só «20 lei»; a falar, diz-se [[douăzeci de lei]]."
   },
   {
     "id": "a1-u11.ex.023",
@@ -841,7 +839,7 @@
       "grammar": ["a1-u11.g.artigo-plural"]
     },
     "template": "Avem doi {1}. {2} sunt la masă.",
-    "translation": "Temos duas crianças. As crianças estão à mesa.",
+    "translation": "Temos dois filhos. As crianças estão à mesa.",
     "blanks": [
       {
         "answers": ["copii"]
@@ -872,29 +870,29 @@
     "id": "a1-u11.ex.030",
     "type": "wordBank",
     "trains": {
-      "vocab": ["a1-u11.v.chelner", "a1-u11.v.a-aduce", "a1-u11.v.furculita", "a1-u11.v.lingura"],
+      "vocab": ["a1-u11.v.chelner", "a1-u11.v.a-aduce", "a1-u11.v.farfurie", "a1-u11.v.lingura"],
       "grammar": ["a1-u11.g.artigo-plural"]
     },
-    "prompt": "O empregado traz os garfos e as colheres.",
+    "prompt": "O empregado traz os pratos e as colheres.",
     "bank": [
-      "furculițele",
+      "farfuriile",
       "lingurile",
       "aduc",
       "și",
       "chelnerul",
       "linguri",
-      "furculițe",
+      "farfurii",
       "aduce",
       "chelnerii"
     ],
     "answers": [
-      ["chelnerul", "aduce", "furculițele", "și", "lingurile"],
-      ["chelnerul", "aduce", "lingurile", "și", "furculițele"],
-      ["aduce", "chelnerul", "furculițele", "și", "lingurile"],
-      ["aduce", "chelnerul", "lingurile", "și", "furculițele"]
+      ["chelnerul", "aduce", "farfuriile", "și", "lingurile"],
+      ["chelnerul", "aduce", "lingurile", "și", "farfuriile"],
+      ["aduce", "chelnerul", "farfuriile", "și", "lingurile"],
+      ["aduce", "chelnerul", "lingurile", "și", "farfuriile"]
     ],
-    "sentence": "Chelnerul aduce furculițele și lingurile.",
-    "explanation": "«O empregado» é um só: [[chelnerul aduce]]. [[Chelnerii]] são vários e pedem [[aduc]]. Os garfos e as colheres levam artigo no fim: [[-le]]."
+    "sentence": "Chelnerul aduce farfuriile și lingurile.",
+    "explanation": "«O empregado» é um só: [[chelnerul aduce]]. [[Chelnerii]] são vários e pedem [[aduc]]. Os pratos e as colheres levam artigo no fim: [[-le]]."
   },
   {
     "id": "a1-u11.ex.031",
@@ -1033,7 +1031,7 @@
         "source": "1200"
       }
     ],
-    "explanation": "Ouve o princípio e o fim: [[două sute]] são duas centenas, e [[o sută doi]] é uma centena e mais dois. [[Mii]] são milhares."
+    "explanation": "Repara no princípio e no fim: [[două sute]] são duas centenas, e [[o sută doi]] é uma centena e mais dois. [[Mii]] são milhares."
   },
   {
     "id": "a1-u11.ex.037",
@@ -1201,7 +1199,8 @@
     ],
     "answers": [
       ["geanta", "costă", "două", "sute", "douăzeci", "și", "cinci", "de", "lei"],
-      ["costă", "geanta", "două", "sute", "douăzeci", "și", "cinci", "de", "lei"]
+      ["costă", "geanta", "două", "sute", "douăzeci", "și", "cinci", "de", "lei"],
+      ["două", "sute", "douăzeci", "și", "cinci", "de", "lei", "costă", "geanta"]
     ],
     "sentence": "Geanta costă două sute douăzeci și cinci de lei.",
     "explanation": "Entre as centenas e as dezenas não há [[și]], ao contrário de «duzentos **e** vinte». Só há um, entre [[douăzeci]] e [[cinci]]. O número acaba em 25: entra [[de]]."
@@ -1331,7 +1330,7 @@
     "translation": "— Estás pronto, Vlad?\n— Sim, vou já!",
     "blanks": [
       {
-        "answers": ["gata"]
+        "answers": ["gata", "pregătit"]
       },
       {
         "answers": ["imediat", "acum", "îndată"]
@@ -1351,7 +1350,9 @@
     "answers": [
       "Plătim nota de plată cu cardul.",
       "(Noi )(plătim|achităm) (nota de plată|nota) cu (cardul|card).",
-      "Cu (cardul|card) (plătim|achităm) (nota de plată|nota)."
+      "Cu (cardul|card) (plătim|achităm) (nota de plată|nota).",
+      "(Noi )(plătim|achităm) cu (cardul|card) (nota de plată|nota).",
+      "(Nota de plată|Nota) o (plătim|achităm) cu (cardul|card)."
     ],
     "explanation": "«Pagamos» é [[plătim]], em [[-im]], como [[vorbim]]. A conta de que se fala leva artigo: [[nota]]. Depois de [[cu]], o cartão também costuma levá-lo: [[cu cardul]]."
   },
@@ -1484,9 +1485,12 @@
     },
     "prompt": "As batatas estão salgadas, mas boas.",
     "bank": ["sărați", "cartofii", "buni", "dar", "cartofi", "sărate", "sunt", "bune", "este"],
-    "answers": [["cartofii", "sunt", "sărați", "dar", "buni"]],
+    "answers": [
+      ["cartofii", "sunt", "sărați", "dar", "buni"],
+      ["sunt", "sărați", "cartofii", "dar", "buni"]
+    ],
     "sentence": "Cartofii sunt sărați, dar buni.",
-    "explanation": "«As batatas» é feminino em português, mas [[cartof]] é masculino: [[cartofii]], [[sărați]], [[buni]]. [[Sărate]] e [[bune]] são femininos."
+    "explanation": "«As batatas» é feminino em português, mas [[cartof]] é masculino: [[cartofii]], [[sărați]], [[buni]]. [[Cartofi]], com um só [[i]], é «batatas», sem artigo. [[Sărate]] e [[bune]] são femininos."
   },
   {
     "id": "a1-u11.ex.053",
@@ -1748,13 +1752,14 @@
       "vocab": ["a1-u11.v.restaurant", "a1-u09.v.inchis", "a1-u10.v.a-manca"],
       "grammar": []
     },
-    "direction": "targetToSource",
-    "prompt": "Restaurantul este închis: mâncăm acasă?",
+    "direction": "sourceToTarget",
+    "prompt": "O restaurante está fechado: comemos em casa?",
     "answers": [
-      "O restaurante está fechado: comemos em casa?",
-      "O restaurante está fechado(:|;|, então|.) (comemos|vamos comer) em casa?"
+      "Restaurantul este închis: mâncăm acasă?",
+      "Restaurantul( este| e|-i) închis: (noi |)mâncăm acasă?",
+      "(Este|E) închis restaurantul: (noi |)mâncăm acasă?"
     ],
-    "explanation": "[[Închis]] é «fechado», e [[mâncăm]] é «comemos». [[Acasă]] já quer dizer «em casa»."
+    "explanation": "«O restaurante» leva artigo no fim: [[restaurantul]]. «Fechado» é [[închis]], sem mudar nada, porque [[restaurant]] é neutro e está no singular. [[Acasă]] já quer dizer «em casa»."
   },
   {
     "id": "a1-u11.ex.063",
@@ -1781,9 +1786,9 @@
     "prompt": "Queria uma colher e um garfo, por favor. (a um empregado)",
     "answers": [
       "Aș vrea o lingură și o furculiță, vă rog.",
-      "(Aș|Eu aș) (vrea|dori) (o|1) lingură și (o|1) furculiță, vă rog( frumos|).",
-      "(Aș|Eu aș) (vrea|dori) (o|1) furculiță și (o|1) lingură, vă rog( frumos|).",
-      "Vă rog( frumos|), aș (vrea|dori) (o|1) lingură și (o|1) furculiță."
+      "(Aș|Eu aș) (vrea|dori) (o lingură și o furculiță|o furculiță și o lingură|1 lingură și 1 furculiță|1 furculiță și 1 lingură), vă rog( frumos|).",
+      "(Aș|Eu aș) (vrea|dori), vă rog( frumos|), (o lingură și o furculiță|o furculiță și o lingură|1 lingură și 1 furculiță|1 furculiță și 1 lingură).",
+      "Vă rog( frumos|), (aș|eu aș) (vrea|dori) (o lingură și o furculiță|o furculiță și o lingură|1 lingură și 1 furculiță|1 furculiță și 1 lingură)."
     ],
     "explanation": "[[Lingură]] e [[furculiță]] são ambos femininos em romeno: [[o]] nos dois, mesmo que «garfo» seja masculino em português."
   },
@@ -1869,7 +1874,8 @@
     "answers": [
       "Aș vrea pește cu salată, vă rog.",
       "(Aș|Eu aș) (vrea|dori|lua) (pește|un pește) cu salată, vă rog( frumos|).",
-      "Vă rog( frumos|), aș (vrea|dori|lua) (pește|un pește) cu salată."
+      "(Aș|Eu aș) (vrea|dori|lua), vă rog( frumos|), (pește|un pește) cu salată.",
+      "Vă rog( frumos|), (aș|eu aș) (vrea|dori|lua) (pește|un pește) cu salată."
     ],
     "explanation": "«Queria» é [[aș vrea]]. O acompanhamento vem com [[cu]] e sem artigo: [[cu salată]]."
   },
@@ -2045,7 +2051,11 @@
     },
     "prompt": "A sopa está quente e muito saborosa.",
     "bank": ["gustoasă", "caldă", "supă", "foarte", "supa", "gustos", "este", "și", "cald"],
-    "answers": [["supa", "este", "caldă", "și", "foarte", "gustoasă"]],
+    "answers": [
+      ["supa", "este", "caldă", "și", "foarte", "gustoasă"],
+      ["supa", "este", "foarte", "gustoasă", "și", "caldă"],
+      ["este", "caldă", "și", "foarte", "gustoasă", "supa"]
+    ],
     "sentence": "Supa este caldă și foarte gustoasă.",
     "explanation": "A sopa de que se fala leva artigo: [[supa]]. É feminino e pede [[caldă]] e [[gustoasă]]. «Muito», antes de um adjetivo, é [[foarte]]."
   },
@@ -2060,7 +2070,8 @@
     "prompt": "Pagamos com cartão. Quanto é?",
     "answers": [
       "Plătim cu cardul. Cât face?",
-      "(Noi )(plătim|achităm) cu (cardul|card). Cât (face|costă|este|e|avem de plată|e nota|este nota)?"
+      "(Noi )(plătim|achităm) cu (cardul|card). Cât (face|costă|este|e|avem de plată|avem de plătit|e nota|este nota)?",
+      "Cu (cardul|card) (plătim|achităm). Cât (face|costă|este|e|avem de plată|avem de plătit|e nota|este nota)?"
     ],
     "explanation": "«Pagamos» é [[plătim]], e «com cartão» é [[cu cardul]], quase sempre com artigo. «Quanto é?», para a conta, é [[Cât face?]]"
   },

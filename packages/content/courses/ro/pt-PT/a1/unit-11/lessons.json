@@ -179,33 +179,33 @@
       },
       {
         "id": "a1-u11.l3.s03",
-        "type": "vocab",
-        "items": ["a1-u11.v.a-aduce", "a1-u11.v.a-comanda"]
-      },
-      {
-        "id": "a1-u11.l3.s04",
-        "type": "exercise",
-        "exercise": "a1-u11.ex.024"
-      },
-      {
-        "id": "a1-u11.l3.s05",
         "type": "grammar",
         "note": "a1-u11.g.artigo-plural"
       },
       {
-        "id": "a1-u11.l3.s06",
+        "id": "a1-u11.l3.s04",
         "type": "exercise",
         "exercise": "a1-u11.ex.025"
       },
       {
-        "id": "a1-u11.l3.s07",
+        "id": "a1-u11.l3.s05",
         "type": "exercise",
         "exercise": "a1-u11.ex.026"
       },
       {
-        "id": "a1-u11.l3.s08",
+        "id": "a1-u11.l3.s06",
+        "type": "vocab",
+        "items": ["a1-u11.v.a-aduce", "a1-u11.v.a-comanda"]
+      },
+      {
+        "id": "a1-u11.l3.s07",
         "type": "exercise",
         "exercise": "a1-u11.ex.027"
+      },
+      {
+        "id": "a1-u11.l3.s08",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.024"
       },
       {
         "id": "a1-u11.l3.s09",
@@ -347,7 +347,7 @@
         "id": "a1-u11.l5.s05",
         "type": "tip",
         "title": "A gorjeta",
-        "body": "A gorjeta chama-se [[bacșiș]]. Não é obrigatória, mas é costume deixar cerca de 10 %. Muitos talões trazem um espaço para a escolheres. Se pagares com cartão, diz logo ao empregado quanto queres deixar."
+        "body": "A gorjeta chama-se [[bacșiș]]. Não é obrigatória, mas é costume deixar cerca de 10 %. A conta traz um espaço para a escolheres: de 0 a 15 %, ou um valor em lei. Se pagares com cartão, diz logo ao empregado quanto queres deixar."
       },
       {
         "id": "a1-u11.l5.s06",
