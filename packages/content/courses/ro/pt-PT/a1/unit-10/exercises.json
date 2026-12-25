@@ -96,7 +96,7 @@
         "correct": false
       }
     ],
-    "explanation": "«Bebemos» é [[bem]]: o [[-m]] é a marca de [[noi]]. [[Beau]] é «bebo» ou «eles bebem», e [[beți]] é «vocês bebem»."
+    "explanation": "«Bebemos» é «[[bem]]»: o [[-m]] é a marca de [[noi]]. [[Beau]] é «bebo» ou «eles bebem», e [[beți]] é «vocês bebem»."
   },
   {
     "id": "a1-u10.ex.004",
@@ -109,13 +109,13 @@
     "translation": "— O que bebes, Rita?\n— Um café com leite.",
     "blanks": [
       {
-        "answers": ["bei"]
+        "answers": ["bei", "bei tu"]
       },
       {
         "answers": ["cafea"]
       }
     ],
-    "explanation": "A pergunta é para [[tu]]: [[bei]]. [[Cafea]] é feminino, por isso «um café» é [[o cafea]]."
+    "explanation": "A pergunta é para [[tu]]: [[bei]]. [[Cafea]] é feminino e leva «[[o]]», que é «uma»: «um café» diz-se «[[o cafea]]»."
   },
   {
     "id": "a1-u10.ex.005",
@@ -227,7 +227,7 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Bebes café com leite?",
-    "answers": ["Bei cafea cu lapte?", "(Tu )bei (cafea|o cafea|cafeaua) cu lapte?"],
+    "answers": ["Bei cafea cu lapte?", "(Tu bei|Bei tu|Bei) (cafea|o cafea|cafeaua) cu lapte?"],
     "explanation": "«Bebes» é [[bei]]. Fala-se de café em geral, por isso não há artigo: [[cafea cu lapte]]."
   },
   {
@@ -274,7 +274,7 @@
       "target": "Două cafele și un ceai, vă rog.",
       "source": "Dois cafés e um chá, por favor."
     },
-    "alternatives": ["(Două|2) cafele și un ceai, vă rog."],
+    "alternatives": ["(Două|2) cafele și (un|1) ceai, vă rog."],
     "explanation": "[[Cafea]] faz [[cafele]] no plural, como [[cafenea]], [[cafenele]]. É feminino: [[două]]. [[Ceai]] é neutro: [[un ceai]]."
   },
   {
@@ -318,7 +318,7 @@
         "correct": false
       }
     ],
-    "explanation": "[[Mănânc]] é «como»; «come» é [[mănâncă]]. [[Ouă]] é o plural de [[ou]], e [[brânză]] é «queijo». Carne é [[carne]]."
+    "explanation": "[[Mănânc]] é «como»; «come» é [[mănâncă]]. [[Ouă]] é o plural de «[[ou]]», e [[brânză]] é «queijo». «Carne» escreve-se da mesma maneira: [[carne]]."
   },
   {
     "id": "a1-u10.ex.012",
@@ -410,7 +410,7 @@
         "answers": ["pui"]
       }
     ],
-    "explanation": "São três plurais diferentes: [[ou]] junta [[-ă]], [[pește]] troca o [[-e]] por [[-i]] e [[pui]] não muda."
+    "explanation": "São três plurais diferentes: «[[ou]]» junta [[-ă]], [[pește]] troca o [[-e]] por [[-i]] e [[pui]] não muda."
   },
   {
     "id": "a1-u10.ex.015",
@@ -424,7 +424,9 @@
     "answers": [
       "La prânz mănânc pui.",
       "La (prânz|masa de prânz) (eu )mănânc (pui|carne de pui).",
-      "(Eu )mănânc (pui|carne de pui) la (prânz|masa de prânz)."
+      "Eu la (prânz|masa de prânz) mănânc (pui|carne de pui).",
+      "(Eu )mănânc (pui|carne de pui) la (prânz|masa de prânz).",
+      "(Eu )mănânc la (prânz|masa de prânz) (pui|carne de pui)."
     ],
     "explanation": "«Ao almoço» é [[la prânz]], sem artigo. «Como» é [[mănânc]], com [[ă]] na primeira sílaba e [[â]] na segunda."
   },
@@ -583,7 +585,7 @@
       "(Ao|No) pequeno-almoço(,|) (comes quantos ovos|quantos ovos comes|quantos ovos é que comes)?",
       "Comes quantos ovos (ao|no) pequeno-almoço?"
     ],
-    "explanation": "[[Ouă]] é o plural de [[ou]] e pede [[câte]]. [[Mănânci]] é «comes», e [[la micul-dejun]] é «ao pequeno-almoço»."
+    "explanation": "[[Ouă]] é o plural de «[[ou]]» e pede [[câte]]. [[Mănânci]] é «comes», e [[la micul-dejun]] é «ao pequeno-almoço»."
   },
   {
     "id": "a1-u10.ex.020",
@@ -720,10 +722,10 @@
     "translation": "— Queres um chá, Sofia?\n— Não, quero um copo de leite, por favor.",
     "blanks": [
       {
-        "answers": ["Vrei", "Dorești"]
+        "answers": ["Vrei", "Vrei tu", "Tu vrei", "Dorești"]
       },
       {
-        "answers": ["vreau", "aș vrea", "doresc", "aș dori"]
+        "answers": ["vreau", "eu vreau", "aș vrea", "doresc", "aș dori"]
       }
     ],
     "explanation": "«Queres» é [[vrei]] e «quero» é [[vreau]]. No fim, [[te rog]] torna o pedido mais simpático."
@@ -740,7 +742,8 @@
     "answers": [
       "Vreau un ceai cald, vă rog.",
       "(Eu )(vreau|aș vrea|doresc|aș dori) un ceai (cald|fierbinte), vă rog( frumos|).",
-      "Vă rog( frumos|), (vreau|aș vrea|doresc|aș dori) un ceai (cald|fierbinte)."
+      "Vă rog( frumos|), (eu )(vreau|aș vrea|doresc|aș dori) un ceai (cald|fierbinte).",
+      "(Eu )(vreau|aș vrea|doresc|aș dori), vă rog( frumos|), un ceai (cald|fierbinte)."
     ],
     "explanation": "[[Ceai]] é neutro e, no singular, pede [[cald]], sem [[ă]]. O adjetivo vem depois do nome, e a um empregado diz-se [[vă rog]]."
   },
@@ -853,7 +856,7 @@
       "Tenho muita fome. Vamos comer?",
       "(Tenho|Estou com) (muita|imensa) fome. (Vamos comer|Comemos)?",
       "(Tenho|Estou com) uma fome enorme. (Vamos comer|Comemos)?",
-      "Estou (cheio|cheia) de fome. (Vamos comer|Comemos)?"
+      "Estou (cheio de fome|cheia de fome|esfomeado|esfomeada). (Vamos comer|Comemos)?"
     ],
     "explanation": "[[Mi-e foame]] é «tenho fome», e [[foarte]] junta-lhe o «muita». [[Mâncăm?]] é «vamos comer?», tal como [[mergem?]] é «vamos?»."
   },
@@ -1017,7 +1020,7 @@
         "answers": ["portocale", "două portocale"]
       }
     ],
-    "explanation": "Em [[mere]], o [[ă]] passa a [[e]]. [[Roșie]] faz o plural em [[-ii]], como [[farmacie]]. [[Cartof]] é masculino e junta só [[-i]]."
+    "explanation": "Em [[mere]], o «[[ă]]» passa a «[[e]]». [[Roșie]] faz o plural em [[-ii]], como [[farmacie]]. [[Cartof]] é masculino e junta só [[-i]]."
   },
   {
     "id": "a1-u10.ex.036",
@@ -1036,7 +1039,7 @@
         "answers": ["face", "costă", "este", "e"]
       }
     ],
-    "explanation": "Entre a medida e o nome vem [[de]]. Para saber a conta, pergunta-se [[Cât face?]], à letra «quanto faz?»."
+    "explanation": "Entre a medida e o nome vem «[[de]]». Para saber a conta, pergunta-se [[Cât face?]], à letra «quanto faz?»."
   },
   {
     "id": "a1-u10.ex.037",
@@ -1140,9 +1143,13 @@
     "answers": [
       "Un kilogram de mere și trei portocale, vă rog.",
       "(Un|1) (kilogram|kil|kilo|kg) de mere și (trei|3) portocale, vă rog( frumos|).",
-      "Vă rog( frumos|), (un|1) (kilogram|kil|kilo|kg) de mere și (trei|3) portocale."
+      "Vă rog( frumos|), (un|1) (kilogram|kil|kilo|kg) de mere și (trei|3) portocale.",
+      "(Un|1) (kilogram|kil|kilo|kg) de mere, vă rog( frumos|), și (trei|3) portocale.",
+      "(Trei|3) portocale și (un|1) (kilogram|kil|kilo|kg) de mere, vă rog( frumos|).",
+      "(Vreau|Aș vrea) (un|1) (kilogram|kil|kilo|kg) de mere și (trei|3) portocale, vă rog( frumos|).",
+      "1kg de mere și (trei|3) portocale, vă rog( frumos|)."
     ],
-    "explanation": "[[Măr]] faz [[mere]] e [[portocală]] faz [[portocale]]. A medida pede [[de]], mas com três laranjas não há nada no meio."
+    "explanation": "[[Măr]] faz [[mere]] e [[portocală]] faz [[portocale]]. A medida pede «[[de]]», mas com três laranjas não há nada no meio."
   },
   {
     "id": "a1-u10.ex.040",
@@ -1214,7 +1221,7 @@
       "target": "Un kilogram de roșii, vă rog!",
       "source": "Um quilo de tomates, por favor!"
     },
-    "alternatives": [],
+    "alternatives": ["(Un|1) (kilogram|kg) de roșii, vă rog!"],
     "explanation": "Em [[kilogram]], a força está no fim, e o «m» diz-se com os lábios fechados: «qui-lô-GRAM». [[Roșii]] acaba num «i» que se ouve bem."
   },
   {
@@ -1285,7 +1292,7 @@
     "answers": [
       "Cumpăr pâine și multe legume.",
       "(Eu )(cumpăr|iau) (pâine|o pâine|niște pâine) și (multe|o mulțime de|o grămadă de) legume.",
-      "(Eu )(cumpăr|iau) multe legume și pâine."
+      "(Eu )(cumpăr|iau) (multe|o mulțime de|o grămadă de) legume și (pâine|o pâine|niște pâine)."
     ],
     "explanation": "«Compro» é [[cumpăr]], sem terminação. [[Legume]] é feminino em romeno, por isso «muitos» é [[multe]]."
   },
@@ -1422,10 +1429,10 @@
     "answers": [
       "douăsprezece ouă, o jumătate de kilogram de brânză, lapte și pâine",
       "(douăsprezece|12) ouă, (o jumătate de|jumătate de|o jumate de|jumate de|1/2|½) (kilogram|kil|kilo|kg) de brânză, lapte și pâine",
-      "(douăsprezece|12) ouă, (500 de grame|500 g) de brânză, lapte și pâine",
-      "(douăsprezece|12) ouă, (1/2 kg|½ kg|500 g) brânză, lapte și pâine"
+      "(douăsprezece|12) ouă, (0,5 kg|1/2kg|½kg|500 de grame|500 g|500g) de brânză, lapte și pâine",
+      "(douăsprezece|12) ouă, (1/2 kg|1/2kg|½ kg|½kg|0,5 kg|500 g|500g) brânză, lapte și pâine"
     ],
-    "explanation": "[[Ouă]] é o plural de um neutro: «doze» é [[douăsprezece]]. «Meio quilo» é «uma metade de quilo», [[o jumătate de kilogram]], e o queijo liga-se com mais um [[de]]. Numa lista, depois de [[kg]], o [[de]] salta muitas vezes; por extenso e a falar, fica."
+    "explanation": "[[Ouă]] é o plural de um neutro: «doze» é [[douăsprezece]]. «Meio quilo» é «uma metade de quilo», [[o jumătate de kilogram]], e o queijo liga-se com mais um «[[de]]». Numa lista, depois de [[kg]], o «[[de]]» salta muitas vezes; por extenso e a falar, fica."
   },
   {
     "id": "a1-u10.ex.050",
@@ -1658,7 +1665,7 @@
       ["beau", "un", "pahar", "de", "lapte", "dimineața", "și", "mănânc", "două", "ouă"]
     ],
     "sentence": "Dimineața mănânc două ouă și beau un pahar de lapte.",
-    "explanation": "[[Ouă]] é o plural de um neutro: [[două ouă]]. «Como» é [[mănânc]] e «bebo» é [[beau]]. A medida liga-se com [[de]]: [[un pahar de lapte]]."
+    "explanation": "[[Ouă]] é o plural de um neutro: [[două ouă]]. «Como» é [[mănânc]] e «bebo» é [[beau]]. A medida liga-se com «[[de]]»: [[un pahar de lapte]]."
   },
   {
     "id": "a1-u10.ex.057",
@@ -1686,7 +1693,7 @@
         "correct": true
       }
     ],
-    "explanation": "Depois de [[câte]] vem o plural, e [[măr]] não junta [[-i]]: o [[ă]] passa a [[e]] e acaba em [[-e]], [[mere]]."
+    "explanation": "Depois de [[câte]] vem o plural, e [[măr]] não junta [[-i]]: o «[[ă]]» passa a «[[e]]» e acaba em [[-e]], [[mere]]."
   },
   {
     "id": "a1-u10.ex.058",
@@ -1734,7 +1741,7 @@
     "prompt": "Ei nu vor cafea: beau lapte cald.",
     "answers": [
       "Eles não querem café: bebem leite quente.",
-      "(Eles )não querem café(,| e|, mas) (bebem|estão a beber|vão beber) leite quente."
+      "(Eles )não querem café(,| e|, mas) (bebem|tomam|estão a beber|estão a tomar|vão beber|vão tomar) leite quente."
     ],
     "explanation": "Fala-se de [[ei]], e cada verbo tem a sua forma: [[vor]], mas [[beau]], que é também a de [[eu]]. [[Cald]] é «quente», e não «caldo»."
   },
@@ -1749,7 +1756,7 @@
     "prompt": "Tenho sede. Vamos tomar um chá frio?",
     "answers": [
       "Mi-e sete. Luăm un ceai rece?",
-      "(Mi-e|Îmi este|Îmi e) sete. (Luăm|Bem|Să luăm|Să bem|Hai să luăm|Hai să bem) un ceai rece?"
+      "(Mi-e|Îmi este|Îmi e) sete. (Luăm|Bem|Să luăm|Să bem|Hai să luăm|Hai să bem|Mergem să luăm|Mergem să bem) un ceai rece?"
     ],
     "explanation": "«Tenho sede» é [[mi-e sete]]. Para «vamos tomar?» chega o presente: [[luăm]]. [[Rece]] é igual nos dois géneros."
   },
@@ -1793,8 +1800,8 @@
       "target": "O jumătate de kilogram de brânză, vă rog.",
       "source": "Meio quilo de queijo, por favor."
     },
-    "alternatives": [],
-    "explanation": "Há dois [[de]]: a metade é de um quilo, e o quilo é de queijo. [[Brânză]] tem [[â]] no meio e [[ă]] no fim."
+    "alternatives": ["O jumătate de kg de brânză, vă rog."],
+    "explanation": "Há dois «[[de]]»: a metade é de um quilo, e o quilo é de queijo. [[Brânză]] tem [[â]] no meio e [[ă]] no fim."
   },
   {
     "id": "a1-u10.ex.063",
@@ -1915,9 +1922,12 @@
     "answers": [
       "O cafea fără zahăr, vă rog.",
       "(O|1) cafea fără zahăr, vă rog( frumos|).",
-      "Vă rog( frumos|), (o|1) cafea fără zahăr."
+      "Vă rog( frumos|), (o|1) cafea fără zahăr.",
+      "(O|1) cafea, vă rog( frumos|), fără zahăr.",
+      "(Eu )(vreau|aș vrea|doresc|aș dori) (o|1) cafea fără zahăr, vă rog( frumos|).",
+      "Vă rog( frumos|), (vreau|aș vrea|doresc|aș dori) (o|1) cafea fără zahăr."
     ],
-    "explanation": "[[Cafea]] é feminino: «um café» é [[o cafea]]. «Sem» é [[fără]], e o açúcar não leva artigo."
+    "explanation": "[[Cafea]] é feminino e leva «[[o]]», que é «uma»: «um café» diz-se «[[o cafea]]». «Sem» é [[fără]], e o açúcar não leva artigo."
   },
   {
     "id": "a1-u10.ex.067",
@@ -2017,7 +2027,7 @@
         "answers": ["fructe", "două fructe"]
       }
     ],
-    "explanation": "[[Ou]] junta [[-ă]], e em [[mere]] a vogal também muda. [[Fruct]] é neutro e junta [[-e]]; [[cartof]] é masculino e junta [[-i]]."
+    "explanation": "«[[Ou]]» junta [[-ă]], e em [[mere]] a vogal também muda. [[Fruct]] é neutro e junta [[-e]]; [[cartof]] é masculino e junta [[-i]]."
   },
   {
     "id": "a1-u10.ex.069",
@@ -2101,7 +2111,7 @@
       ["bem", "la", "cină", "apă", "și", "mâncăm", "puțină", "pâine"]
     ],
     "sentence": "La cină bem apă și mâncăm puțină pâine.",
-    "explanation": "[[Pâine]] é feminino: «pouco pão» é [[puțină pâine]]. «Bebemos» é [[bem]]; [[beau]] é «bebo». [[La cină]] não leva artigo."
+    "explanation": "[[Pâine]] é feminino: «pouco pão» é [[puțină pâine]]. «Bebemos» é «[[bem]]»; [[beau]] é «bebo». [[La cină]] não leva artigo."
   },
   {
     "id": "a1-u10.ex.072",
@@ -2126,7 +2136,7 @@
         "answers": ["apă"]
       }
     ],
-    "explanation": "«Sede» é [[sete]], que não é o número: sete é [[șapte]]. Depois de [[de]], [[apă]] vem sem artigo, com [[ă]]."
+    "explanation": "«Sede» é «[[sete]]», que não é um número: 7 é [[șapte]]. Depois de «[[de]]», [[apă]] vem sem artigo, com [[ă]]."
   },
   {
     "id": "a1-u10.ex.073",
@@ -2182,9 +2192,10 @@
       "Cumpăr o jumătate de kilogram de roșii și niște legume.",
       "(Eu )(cumpăr|iau) (o jumătate|jumătate|o jumate|jumate) de (kilogram|kil|kilo|kg) de roșii și (niște|câteva) legume.",
       "(Eu )(cumpăr|iau) (niște|câteva) legume și (o jumătate|jumătate|o jumate|jumate) de (kilogram|kil|kilo|kg) de roșii.",
-      "(Eu )(cumpăr|iau) (500 de grame|500 g) de roșii și (niște|câteva) legume."
+      "(Eu )(cumpăr|iau) (500 de grame|500 g|500g|1/2 kg|1/2kg|½ kg|0,5 kg) de roșii și (niște|câteva) legume.",
+      "(Eu )(cumpăr|iau) (niște|câteva) legume și (500 de grame|500 g|500g|1/2 kg|1/2kg|½ kg|0,5 kg) de roșii."
     ],
-    "explanation": "«Meio quilo de» é [[o jumătate de kilogram de]], com dois [[de]]. [[Roșie]] faz [[roșii]] no plural, e «uns» é [[niște]]."
+    "explanation": "«Meio quilo de» é [[o jumătate de kilogram de]], com dois «[[de]]». [[Roșie]] faz [[roșii]] no plural, e «uns» é [[niște]]."
   },
   {
     "id": "a1-u10.ex.075",

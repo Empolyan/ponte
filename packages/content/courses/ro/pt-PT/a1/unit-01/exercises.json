@@ -1686,7 +1686,7 @@
     "direction": "targetToSource",
     "prompt": "Da, este Mihai.",
     "answers": ["Sim, é o Mihai.", "Sim, é Mihai.", "Sim, ele é o Mihai.", "Sim, ele é Mihai."],
-    "explanation": "[[Este]] é o verbo: «é». Não é o nosso «este»."
+    "explanation": "«[[Este]]» é o verbo: «é». Não é o nosso «este»."
   },
   {
     "id": "a1-u01.ex.064",

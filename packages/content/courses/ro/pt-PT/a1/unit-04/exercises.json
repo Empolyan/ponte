@@ -234,7 +234,7 @@
       "Am o pisică. Are paisprezece ani.",
       "(Eu )am o pisică. (Ea are|Are) paisprezece ani."
     ],
-    "explanation": "14 é [[paisprezece]], que não começa por [[patru]]. [[Pisică]] é feminino e leva [[o]]."
+    "explanation": "14 é [[paisprezece]], que não começa por [[patru]]. [[Pisică]] é feminino e leva «[[o]]»."
   },
   {
     "id": "a1-u04.ex.009",
@@ -307,7 +307,7 @@
         "answers": ["cărți", "două cărți"]
       }
     ],
-    "explanation": "Em [[frați]] e [[cărți]], o [[t]] passa a [[ț]]. Em [[fete]] e [[cărți]], a vogal do meio também muda."
+    "explanation": "Em [[frați]] e [[cărți]], o «[[t]]» passa a «[[ț]]». Em [[fete]] e [[cărți]], a vogal do meio também muda."
   },
   {
     "id": "a1-u04.ex.012",
@@ -830,7 +830,7 @@
         "correct": true
       }
     ],
-    "explanation": "A partir de vinte, entra [[de]] entre o número e o nome."
+    "explanation": "A partir de vinte, entra «[[de]]» entre o número e o nome."
   },
   {
     "id": "a1-u04.ex.034",
@@ -864,7 +864,7 @@
         "correct": false
       }
     ],
-    "explanation": "[[Treizeci]] é 30 e pede [[de]]. [[Treisprezece]] é 13."
+    "explanation": "[[Treizeci]] é 30 e pede «[[de]]». [[Treisprezece]] é 13."
   },
   {
     "id": "a1-u04.ex.035",
@@ -919,7 +919,7 @@
     "bank": ["paisprezece", "și", "treizeci", "patru", "am", "din", "ani", "de"],
     "answers": [["am", "treizeci", "și", "patru", "de", "ani"]],
     "sentence": "Am treizeci și patru de ani.",
-    "explanation": "Dezena, [[și]], unidade, e depois [[de]] antes de [[ani]]."
+    "explanation": "Dezena, [[și]], unidade, e depois «[[de]]» antes de [[ani]]."
   },
   {
     "id": "a1-u04.ex.037",
@@ -938,7 +938,7 @@
         "answers": ["de"]
       }
     ],
-    "explanation": "40 é [[patruzeci]]. Com 42, o [[de]] é obrigatório: [[patruzeci și doi de ani]]."
+    "explanation": "40 é [[patruzeci]]. Com 42, o «[[de]]» é obrigatório: [[patruzeci și doi de ani]]."
   },
   {
     "id": "a1-u04.ex.038",
@@ -950,7 +950,7 @@
     "direction": "sourceToTarget",
     "prompt": "A Irina tem vinte anos.",
     "answers": ["Irina are douăzeci de ani.", "Irina are 20 de ani."],
-    "explanation": "Com vinte, não te esqueças do [[de]]: [[douăzeci de ani]]."
+    "explanation": "Com vinte, não te esqueças do «[[de]]»: [[douăzeci de ani]]."
   },
   {
     "id": "a1-u04.ex.039",
@@ -1036,7 +1036,7 @@
       "Tenho um irmão. Não tem cinquenta anos, tem quarenta.",
       "(Eu )tenho um irmão. (Ele não|Não) tem (cinquenta|50) anos, tem (quarenta|40)( anos)."
     ],
-    "explanation": "Sem [[ani]] a seguir, não há [[de]]: [[are patruzeci]]."
+    "explanation": "Sem [[ani]] a seguir, não há «[[de]]»: [[are patruzeci]]."
   },
   {
     "id": "a1-u04.ex.041",
@@ -1050,7 +1050,7 @@
       "source": "Tenho trinta e cinco anos."
     },
     "alternatives": ["Am 35 de ani."],
-    "explanation": "Escreve-se em palavras separadas: dezena, [[și]], unidade, [[de]]."
+    "explanation": "Escreve-se em palavras separadas: dezena, [[și]], unidade, «[[de]]»."
   },
   {
     "id": "a1-u04.ex.042",
@@ -1121,7 +1121,7 @@
         "correct": false
       }
     ],
-    "explanation": "O [[o]] passa a [[oa]] no plural: [[telefoane]]."
+    "explanation": "O «[[o]]» passa a «[[oa]]» no plural: [[telefoane]]."
   },
   {
     "id": "a1-u04.ex.045",
@@ -1224,7 +1224,7 @@
       ["avem", "șaizeci", "de", "ziare", "și", "o", "sută", "de", "cărți"]
     ],
     "sentence": "Avem o sută de cărți și șaizeci de ziare.",
-    "explanation": "Com cem e com sessenta há sempre [[de]] antes do nome."
+    "explanation": "Com cem e com sessenta há sempre «[[de]]» antes do nome."
   },
   {
     "id": "a1-u04.ex.048",
@@ -1243,7 +1243,7 @@
         "answers": ["telefoane"]
       }
     ],
-    "explanation": "Os dois mudam da mesma maneira: o [[o]] passa a [[oa]] e juntam [[-e]]."
+    "explanation": "Os dois mudam da mesma maneira: o «[[o]]» passa a «[[oa]]» e juntam [[-e]]."
   },
   {
     "id": "a1-u04.ex.049",
@@ -1346,7 +1346,7 @@
       "source": "noventa e nove lei"
     },
     "alternatives": ["99 de lei"],
-    "explanation": "[[Nouăzeci]] escreve-se com [[ă]] e, antes de [[lei]], leva [[de]]."
+    "explanation": "[[Nouăzeci]] escreve-se com [[ă]] e, antes de [[lei]], leva «[[de]]»."
   },
   {
     "id": "a1-u04.ex.053",
@@ -1372,7 +1372,7 @@
     ],
     "answers": [["mă", "numesc", "Ana", "și", "am", "douăzeci", "și", "șase", "de", "ani"]],
     "sentence": "Mă numesc Ana și am douăzeci și șase de ani.",
-    "explanation": "26 é [[douăzeci și șase]] e, a partir de vinte, há [[de]]."
+    "explanation": "26 é [[douăzeci și șase]] e, a partir de vinte, há «[[de]]»."
   },
   {
     "id": "a1-u04.ex.054",
@@ -1547,7 +1547,7 @@
         "answers": ["ziare", "două ziare"]
       }
     ],
-    "explanation": "[[Lucru]] e [[ceas]] fazem o plural em [[-uri]], e [[ziar]] junta [[-e]]. Em [[genți]], o [[t]] passa a [[ț]]."
+    "explanation": "[[Lucru]] e [[ceas]] fazem o plural em [[-uri]], e [[ziar]] junta [[-e]]. Em [[genți]], o «[[t]]» passa a «[[ț]]»."
   },
   {
     "id": "a1-u04.ex.059",
@@ -1566,7 +1566,7 @@
         "answers": ["ani"]
       }
     ],
-    "explanation": "Até dezanove não se põe [[de]]: [[nouăsprezece ani]]."
+    "explanation": "Até dezanove não se põe «[[de]]»: [[nouăsprezece ani]]."
   },
   {
     "id": "a1-u04.ex.060",
@@ -1581,7 +1581,7 @@
       "Ea este ingineră și are cincizeci de ani.",
       "(Ea )(este|e) (ingineră|inginer) și are (cincizeci|50) de ani."
     ],
-    "explanation": "[[Cincizeci]] é 50 e pede [[de]] antes de [[ani]]."
+    "explanation": "[[Cincizeci]] é 50 e pede «[[de]]» antes de [[ani]]."
   },
   {
     "id": "a1-u04.ex.063",
@@ -1643,7 +1643,7 @@
         "correct": false
       }
     ],
-    "explanation": "Com 33, é preciso [[de]] antes de [[ani]]."
+    "explanation": "Com 33, é preciso «[[de]]» antes de [[ani]]."
   },
   {
     "id": "a1-u04.ex.065",
@@ -1770,7 +1770,7 @@
     "direction": "sourceToTarget",
     "prompt": "Tenho dezanove anos.",
     "answers": ["Am nouăsprezece ani.", "(Eu )am (nouăsprezece|19|nouășpe) ani."],
-    "explanation": "Até dezanove não há [[de]]: [[nouăsprezece ani]]."
+    "explanation": "Até dezanove não há «[[de]]»: [[nouăsprezece ani]]."
   },
   {
     "id": "a1-u04.ex.070",
@@ -1877,7 +1877,7 @@
       "source": "Ela tem quarenta e cinco anos."
     },
     "alternatives": ["Ea are 45 de ani."],
-    "explanation": "É 45: dezena, [[și]], unidade, [[de]]."
+    "explanation": "É 45: dezena, [[și]], unidade, «[[de]]»."
   },
   {
     "id": "a1-u04.ex.075",

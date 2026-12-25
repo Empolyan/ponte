@@ -51,8 +51,8 @@
   },
   {
     "id": "a1-u01.g.ce-ci",
-    "title": "[[c]] e [[g]] antes de [[e]] e [[i]]",
-    "summary": "Antes de [[e]] e [[i]], [[c]] soa **«tch»** e [[g]] soa **«dj»**. Um [[h]] no meio traz de volta os sons de «quê» e «guê».",
+    "title": "[[c]] e [[g]] antes de [[e]] ou [[i]]",
+    "summary": "Antes de [[e]] ou [[i]], [[c]] soa **«tch»** e [[g]] soa **«dj»**. Um [[h]] no meio traz de volta os sons de «quê» e «guê».",
     "explanation": [
       "[[Ce]] e [[ci]] começam pelo som de «tchau». Já o conheces de [[cu plăcere]].",
       "[[Ge]] e [[gi]] começam pelo som de «jazz», com um «d» antes do «j».",
@@ -98,7 +98,7 @@
       "O romeno usa o mesmo verbo para dizer quem és e como estás: [[Sunt Rita]] é «sou a Rita» e [[Sunt bine]] é «estou bem».",
       "Podes deixar cair [[eu]] e [[tu]], porque a forma do verbo já mostra de quem falas. Usa-os para dar destaque ou marcar contraste: [[Nu, eu sunt Andrei]].",
       "Para perguntar, basta mudar a entoação, como em português: [[Ești bine?]]",
-      "[[Ești]] e [[este]] começam por um som «iê»: quase «iêcht» e «IÊS-tê». Em [[este]], o [[s]] é o de «sol». Nas conversas também vais ouvir [[e]] em vez de [[este]]. Fica para a próxima unidade."
+      "[[Ești]] e [[este]] começam por um som «iê»: quase «iêcht» e «IÊS-tê». Em [[este]], o [[s]] é o de «sol». Nas conversas também vais ouvir «[[e]]» em vez de «[[este]]». Fica para a próxima unidade."
     ],
     "comparison": "Em português tens de escolher entre «sou» e «estou». Em romeno não: [[sunt]] serve para os dois. Outra diferença: antes do nome de uma pessoa não há artigo. «Sou **a** Rita» é [[Sunt Rita]].",
     "tables": [
@@ -135,7 +135,7 @@
       {
         "wrong": "Tu este bine?",
         "right": "Tu ești bine?",
-        "why": "[[Este]] lembra «estás», mas é a forma de «ele» e «ela». Com [[tu]], é [[ești]]."
+        "why": "«[[Este]]» lembra «estás», mas é a forma de «ele» e «ela». Com [[tu]], é [[ești]]."
       }
     ]
   }

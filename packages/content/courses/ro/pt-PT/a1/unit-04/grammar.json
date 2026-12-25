@@ -6,7 +6,7 @@
     "explanation": [
       "Masculinos: [[un an]], [[doi ani]]; [[un frate]], [[doi frați]].",
       "Femininos: [[o fată]], [[două fete]]; [[o carte]], [[două cărți]]. O dicionário e as listas de palavras dizem qual é a terminação.",
-      "Muitas vezes, o meio da palavra também muda. O [[t]] antes de [[i]] passa a [[ț]], e o [[a]] pode passar a [[e]] ou a [[ă]]. Aprende cada palavra já com o plural.",
+      "Muitas vezes, o meio da palavra também muda. O «[[t]]» antes de «[[i]]» passa a «[[ț]]», e o «[[a]]» pode passar a «[[e]]» ou a «[[ă]]». Aprende cada palavra já com o plural.",
       "«Dois» é [[doi]] com masculinos e «duas» é [[două]] com femininos."
     ],
     "comparison": "O nosso «-s» não existe em romeno: o plural está na vogal final. Depois de uma consoante, o [[-i]] final quase não se ouve: [[ani]] é uma só sílaba. «Duas» e «dois», pelo contrário, funcionam como em português.",
@@ -110,11 +110,11 @@
   },
   {
     "id": "a1-u04.g.numeros-de",
-    "title": "Números até cem, e o [[de]] a partir de vinte",
-    "summary": "Até dezanove, o número vem logo antes do nome: [[nouăsprezece ani]]. De vinte a cem, entra [[de]]: [[douăzeci de ani]].",
+    "title": "Números até cem, e o «[[de]]» a partir de vinte",
+    "summary": "Até dezanove, o número vem logo antes do nome: [[nouăsprezece ani]]. De vinte a cem, entra «[[de]]»: [[douăzeci de ani]].",
     "explanation": [
       "As dezenas acabam em [[-zeci]], e a unidade liga-se com [[și]]: [[treizeci și patru]].",
-      "O [[de]] só aparece se houver um nome a seguir: [[treizeci și patru de ani]], mas [[Am treizeci și patru]].",
+      "O «[[de]]» só aparece se houver um nome a seguir: [[treizeci și patru de ani]], mas [[Am treizeci și patru]].",
       "Num número maior, a última parte concorda com o nome: [[douăzeci și unu de ani]], [[douăzeci și una de cărți]]. Usa-se [[unu]], e não [[un]]; só os femininos pedem [[una]]."
     ],
     "comparison": "Em português fazemos isto com «milhão» e «dezena»: «um milhão **de** pessoas», «duas dezenas **de** anos». O romeno faz o mesmo com todos os números de vinte a cem.",
@@ -154,12 +154,12 @@
       {
         "wrong": "Am douăzeci ani.",
         "right": "Am douăzeci de ani.",
-        "why": "A partir de vinte, é preciso [[de]] entre o número e o nome."
+        "why": "A partir de vinte, é preciso «[[de]]» entre o número e o nome."
       },
       {
         "wrong": "Am nouăsprezece de ani.",
         "right": "Am nouăsprezece ani.",
-        "why": "Até dezanove não há [[de]]."
+        "why": "Até dezanove não há «[[de]]»."
       }
     ]
   }
