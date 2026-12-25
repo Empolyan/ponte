@@ -152,6 +152,17 @@ Todas as palavras romenas dos exercícios, exemplos e diálogos têm de já ter 
 
 Alterna os passos: nunca mais de dois seguidos sem o aluno fazer alguma coisa. Varia os exercícios: nunca mais de dois seguidos do mesmo tipo, nem a mesma frase em dois seguidos. O validador confirma estas regras, as palavras por lição e o tamanho do teste.
 
+### Exame de nível
+
+O exame de cada nível está em `<nível>/exam.json` (ADR-021). Além das regras dos exercícios, o validador exige:
+
+- 25 a 45 exercícios que contam para a nota, só de tipos que o motor já corrige;
+- cada unidade do nível em `trains` pelo menos duas vezes, sem contar a parte de falar;
+- frases novas: nenhuma com quatro ou mais palavras igual a uma das unidades;
+- respostas certas espalhadas por várias posições.
+
+Uma pergunta testa uma só coisa e não depende de outra. `pnpm answers <nível>/exam.json` lista as respostas aceites.
+
 ## 8. Ids
 
 - Formato: `<nível>-u<unidade>.<tipo>.<nome>`, só com a–z, 0–9, `-` e `.`: `a1-u01.v.buna`, `a1-u01.g.a-fi`, `a1-u01.ex.012`.
