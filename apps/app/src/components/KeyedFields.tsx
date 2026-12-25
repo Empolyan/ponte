@@ -1,7 +1,10 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { CharacterKeys } from './CharacterKeys.tsx';
 
-/** Vários campos na língua-alvo com uma só fila de teclas, que escreve no último campo usado. */
+/**
+ * Campos na língua-alvo, seguidos ou no meio de uma frase, com uma só fila de teclas, que escreve no
+ * último campo usado.
+ */
 export function KeyedFields({ children }: { children: ReactNode }) {
   const areaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);

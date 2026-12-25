@@ -12,6 +12,7 @@ import { languages } from './unit.ts';
 
 const nothing = () => undefined;
 const controls: StepControls = {
+  sessionId: 't-u01.l1',
   grade: null,
   isRepeat: false,
   answer: nothing,

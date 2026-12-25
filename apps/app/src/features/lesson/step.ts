@@ -10,6 +10,8 @@ export type ExerciseOf<T extends SupportedExerciseType> = Extract<SupportedExerc
 
 /** O que um passo pode fazer. Quem manda é `LessonScreen`. */
 export interface StepControls {
+  /** Lição, revisão ou teste a que o passo pertence. */
+  sessionId: string;
   /** Correção do exercício atual, ou `null` antes de responder. */
   grade: ExerciseGrade | null;
   /** Já apareceu nesta sessão e voltou depois de um erro. */
