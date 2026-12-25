@@ -38,6 +38,8 @@ const ADVANCES: [width: number, characters: string][] = [
 ];
 const widths = new Map(ADVANCES.flatMap(([width, chars]) => Array.from(chars, (c) => [c, width])));
 const SPACE = 0.25;
+/** Ysabeau parece mais pequena do que Commissioner: no meio de uma frase cresce um pouco. */
+export const INLINE_SIZE = 1.1875;
 export const GAP_WIDTH = 1.05;
 
 /** O aperto entre letras (-0,025em) desconta-se quase todo; o resto fica de folga. */

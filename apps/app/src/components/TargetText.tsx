@@ -3,6 +3,7 @@ import { Fragment, type CSSProperties } from 'react';
 import { useCourseLanguage } from './courseLanguage.ts';
 import {
   fitLines,
+  INLINE_SIZE,
   isKeptTogether,
   longestWord,
   splitWords,
@@ -87,9 +88,8 @@ export function TargetText({
     );
   }
   if (size === 'inline') {
-    // Ysabeau parece mais pequena do que Commissioner: no meio de uma frase cresce um pouco. A altura
-    // da linha continua a ser a do parágrafo.
-    const fontSize = `min(1.1875em, ${100 / longestWord(words, gaps)}cqi)`;
+    // A altura da linha continua a ser a do parágrafo.
+    const fontSize = `min(${INLINE_SIZE}em, ${100 / longestWord(words, gaps)}cqi)`;
     return (
       <Tag {...shared} className={`font-target ${weight} leading-none`} style={{ fontSize }}>
         {joinWords(words, pieces)}

@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react';
 import type { GrammarNote } from '@ponte/core';
-import { useId, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { BackBar } from '../../components/BackBar.tsx';
 import { Chip } from '../../components/Chip.tsx';
 import { Icon } from '../../components/Icon.tsx';
@@ -10,6 +10,7 @@ import { RichText } from '../../components/RichText.tsx';
 import { TargetText } from '../../components/TargetText.tsx';
 import { IconLink } from '../../components/TextLink.tsx';
 import { useScreenTitle } from '../shell/screenTitle.ts';
+import { NoteTable } from './NoteTable.tsx';
 
 export function GrammarNoteScreen({ note, unitNumber }: { note: GrammarNote; unitNumber: number }) {
   const { i18n } = useLingui();
@@ -137,43 +138,5 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
       <h2 className="text-title font-strong">{title}</h2>
       {children}
     </section>
-  );
-}
-
-function NoteTable({ table }: { table: GrammarNote['tables'][number] }) {
-  const id = useId();
-  return (
-    // Com letra muito grande a tabela desliza sozinha, também com o teclado.
-    <div role="region" aria-labelledby={id} tabIndex={0} className="overflow-x-auto">
-      <table className="w-full border-collapse text-left">
-        <caption id={id} className="font-strong pb-2 text-left">
-          <RichText text={table.caption} isStrong />
-        </caption>
-        <thead>
-          <tr className="border-ink border-t-2">
-            {table.headers.map((header) => (
-              <th
-                key={header}
-                scope="col"
-                className="text-note text-ink-soft font-normal border-rule border-b py-2 pr-4 last:pr-0"
-              >
-                <RichText text={header} />
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {table.rows.map((row) => (
-            <tr key={row.join('|')} className="border-rule border-b">
-              {row.map((cell, index) => (
-                <td key={index} className="py-3 pr-4 align-baseline last:pr-0">
-                  <RichText text={cell} />
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }

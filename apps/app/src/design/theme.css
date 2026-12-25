@@ -113,6 +113,21 @@
   }
 }
 
+/*
+ * Tabelas em que as colunas não cabem lado a lado: a primeira passa para cima das outras. As largas
+ * (`data-long`) num telemóvel; todas, quando a letra do sistema é muito grande.
+ */
+@custom-variant stacked {
+  @container (width < 16rem) {
+    @slot;
+  }
+  @container (width < 28rem) {
+    &:is([data-long], [data-long] *) {
+      @slot;
+    }
+  }
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
