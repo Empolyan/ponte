@@ -483,6 +483,14 @@ msgid "feedback.fields"
 msgstr "Resultado de cada resposta"
 
 #. js-lingui-explicit-id
+msgid "feedback.different"
+msgstr "Repara em: {words}."
+
+#. js-lingui-explicit-id
+msgid "feedback.extra"
+msgstr "A mais: {words}."
+
+#. js-lingui-explicit-id
 msgid "feedback.given"
 msgstr "A tua resposta:"
 
@@ -493,6 +501,10 @@ msgstr "Sem resposta."
 #. js-lingui-explicit-id
 msgid "feedback.rightAnswer"
 msgstr "Resposta certa:"
+
+#. js-lingui-explicit-id
+msgid "feedback.order"
+msgstr "Atenção à ordem das palavras."
 
 #. js-lingui-explicit-id
 msgid "feedback.wrong"

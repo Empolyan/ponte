@@ -45,6 +45,8 @@ interface TargetTextProps {
   /** Palavra em destaque numa lista: a unidade em curso. */
   isStrong?: boolean;
   id?: string;
+  /** O mesmo texto já desenhado, com palavras em destaque. Só nos tamanhos que correm em linhas. */
+  children?: ReactNode;
 }
 
 /** Todo o texto na língua-alvo passa por aqui: letra, `lang`, marcas e tamanho certos. */
@@ -57,6 +59,7 @@ export function TargetText({
   renderGap,
   isStrong = false,
   id,
+  children,
 }: TargetTextProps) {
   const { code, direction } = useCourseLanguage().target;
   const words = splitWords(text);
@@ -104,7 +107,7 @@ export function TargetText({
     const fontSize = `min(${INLINE_SIZE}em, ${100 / longestWord(words, gaps)}cqi)`;
     return (
       <Tag {...shared} className={`font-target ${weight} leading-none`} style={{ fontSize }}>
-        {joinWords(words, pieces)}
+        {children ?? joinWords(words, pieces)}
       </Tag>
     );
   }
@@ -132,7 +135,7 @@ export function TargetText({
         }
       >
         {lines.length === 1
-          ? joinWords(words, pieces)
+          ? (children ?? joinWords(words, pieces))
           : lines.map((line, index) => (
               <Fragment key={index}>
                 {index > 0 && ' '}

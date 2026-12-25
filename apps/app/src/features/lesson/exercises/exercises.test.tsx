@@ -113,6 +113,82 @@ describe('tradução', () => {
 });
 
 describe('banco de palavras', () => {
+describe('onde está o erro', () => {
+  /** A zona que o leitor de ecrã anuncia. */
+  const result = () => {
+    const area = verdict('Ainda não.').closest<HTMLElement>('[role="status"]');
+    if (!area) throw new Error('Missing result');
+    return area;
+  };
+  const marked = () => [...document.querySelectorAll('mark')].map((mark) => mark.textContent);
+
+  it('destaca na resposta certa só a palavra que falhou, e di-lo ao leitor de ecrã', async () => {
+    await renderLesson(testUnit('toTarget'));
+    // «si» só tem um sinal em falta: não é uma palavra trocada.
+    await type('A tua resposta', 'am un frate si un soră{Enter}');
+    expect(marked()).toEqual(['o']);
+    const answer = document.querySelector('mark')?.closest('p');
+    expect(answer).toHaveTextContent('Am un frate și o soră.');
+    expect(answer).toHaveAttribute('lang', 'ro');
+    const status = result();
+    expect(status).toHaveTextContent('Resposta certa:Am un frate și o soră.Repara em: o.');
+    expect(within(status).getByText('o', { selector: '[lang="ro"]' })).toBeInTheDocument();
+  });
+
+  it('serve ao português, com as palavras seguidas num só destaque', async () => {
+    await renderLesson(testUnit('toSource'));
+    await type('A tua resposta', 'eu tenho irmã{Enter}');
+    expect(marked()).toEqual(['uma']);
+    expect(document.querySelector('mark')?.closest('[lang]')).toHaveAttribute('lang', 'pt-PT');
+  });
+
+  it('uma palavra a mais fica riscada no que a pessoa escreveu', async () => {
+    await renderLesson(testUnit('toTarget'));
+    await type('A tua resposta', 'am un frate mare, și o soră{Enter}');
+    expect(marked()).toEqual([]);
+    // A vírgula não faz parte da palavra.
+    expect(screen.getByText('mare', { selector: 'del' })).toBeVisible();
+    // Num ecrã baixo, o que a pessoa escreveu fica por cima do resultado, fora da vista.
+    expect(within(result()).getByText(/^A mais/)).not.toHaveClass('sr-only');
+    expect(result()).toHaveTextContent('A mais: mare.');
+  });
+
+  it('uma palavra fora do sítio diz que é a ordem', async () => {
+    await renderLesson(testUnit('toTarget'));
+    await type('A tua resposta', 'am frate un și o soră{Enter}');
+    expect(marked()).toEqual(['un']);
+    expect(screen.getByText('Atenção à ordem das palavras.')).toBeVisible();
+  });
+
+  it('quando quase nada coincide, ou sem resposta, não destaca nada', async () => {
+    await renderLesson(testUnit('toTarget'));
+    await type('A tua resposta', 'nu știu ce să scriu{Enter}');
+    expect(verdict('Ainda não.')).toBeVisible();
+    expect(marked()).toEqual([]);
+    expect(screen.queryByText(/^Repara em/)).toBeNull();
+    expect(screen.queryByText('Atenção à ordem das palavras.')).toBeNull();
+  });
+
+  it('no banco de palavras também', async () => {
+    await renderLesson(testUnit('wordBank'));
+    for (const piece of ['am', 'o', 'frate']) await press(piece);
+    await press('Verificar');
+    expect(marked()).toEqual(['un']);
+  });
+
+  it('nas lacunas com mais de uma palavra, na linha de cada uma', async () => {
+    await renderLesson(testUnit('fillPhrases'));
+    await type(/^1\.ª/, 'se dă jos');
+    await type(/^2\.ª/, 'coborî');
+    await type(/^3\.ª/, 'cobor{Enter}');
+    expect(marked()).toEqual(['dau']);
+    const [first] = within(
+      screen.getByRole('list', { name: 'Resultado de cada resposta' }),
+    ).getAllByRole('listitem');
+    expect(first).toHaveTextContent('Repara em: dau.');
+  });
+});
+
   const bank = () => within(screen.getByRole('group', { name: 'Palavras disponíveis' }));
   const sentence = () => within(screen.getByRole('group', { name: 'A tua frase' }));
   const pick = async (...pieces: string[]) => {

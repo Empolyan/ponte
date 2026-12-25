@@ -20,7 +20,7 @@ interface ExerciseFrameProps {
   blank?: ExerciseResponse;
   /** Outras ações antes de responder. */
   otherActions?: ReactNode;
-  /** Resposta a mostrar no resultado. */
+  /** Resposta a mostrar no resultado, nos exercícios que só têm uma. */
   answer?: { text: string; side: Side } | null;
   /** A explicação é para quando falha; nos exercícios de reconhecer, ajuda sempre. */
   isAlwaysExplained?: boolean;
@@ -115,7 +115,11 @@ export function ExerciseFrame({
         <Feedback
           result={result}
           {...verdict}
-          {...(answer && { answer: answer.text, answerSide: answer.side })}
+          {...(answer && {
+            answer: answer.text,
+            answerSide: answer.side,
+            differences: grade?.fields[0]?.differences ?? [],
+          })}
           {...(isExplained && { explanation: exercise.explanation })}
           actions={
             <>
