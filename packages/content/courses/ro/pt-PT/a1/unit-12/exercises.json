@@ -797,7 +797,7 @@
       "grammar": []
     },
     "lemma": "primăvară, vară, toamnă, iarnă",
-    "instruction": "Escreve quando acontece, todos os anos.",
+    "instruction": "Escreve em romeno. Pensa numa coisa que acontece todos os anos.",
     "cells": [
       {
         "label": "na primavera",
@@ -1186,11 +1186,7 @@
       "target": "Lecția este pe două aprilie.",
       "source": "A aula é no dia 2 de abril."
     },
-    "alternatives": [
-      "Lecția este pe 2 aprilie.",
-      "Lecția este pe doi aprilie.",
-      "Lecția e pe două aprilie."
-    ],
+    "alternatives": ["Lecția este pe (2|doi) aprilie.", "Lecția e pe (două|doi|2) aprilie."],
     "explanation": "Em [[aprilie]], a força está no primeiro [[i]]: «a-PRI-li-ê». [[Două]] tem duas sílabas: «DÔ-uă»."
   },
   {

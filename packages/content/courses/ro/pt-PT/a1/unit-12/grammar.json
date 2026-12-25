@@ -6,7 +6,7 @@
     "explanation": [
       "Quem manda no verbo é o filme, e não tu: [[Îmi place filmul]] é «agrada-me o filme», e [[Îmi plac filmele]] é «agradam-me os filmes».",
       "O artigo está lá mesmo quando se fala em geral: «gosto de café» é [[Îmi place cafeaua]].",
-      "Para dizer que não, [[nu]] vem antes de tudo: [[Nu îmi place]]. A falar, encurta-se em [[Nu-mi place]]. «Muito» é [[foarte mult]] e vem depois do verbo: [[Îmi place foarte mult]].",
+      "Para dizer que não, [[nu]] vem antes de tudo: [[Nu îmi place]]. A falar, diz-se muitas vezes [[Nu-mi place]]. «Muito» é [[foarte mult]] e vem depois do verbo: [[Îmi place foarte mult]].",
       "Por agora, usa estas frases só com «eu» e «tu» e só com nomes. «Ele gosta» e «gosto de nadar» dizem-se de outra maneira, que fica para mais tarde."
     ],
     "comparison": "Nós dizemos «gosto **de** música»: quem gosta é o sujeito, há um «de» e não há artigo. Em romeno é tudo ao contrário: não há «de», há artigo, e o verbo muda com a coisa. É como «agrada-me» e «agradam-me».",
@@ -53,7 +53,7 @@
       {
         "wrong": "Îmi place de muzică.",
         "right": "Îmi place muzica.",
-        "why": "Quando se fala de coisas, o «de» de «gosto **de**» não passa para o romeno: a música é o que agrada e vem sem preposição, com artigo."
+        "why": "O «de» de «gosto **de**» não passa para o romeno: a música é o que agrada e vem sem preposição, com artigo. Com pessoas também vais ouvir [[îmi place de]], que fica para mais tarde."
       }
     ]
   },
