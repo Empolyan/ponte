@@ -25,8 +25,8 @@
         "source": "Na sala há uma mesa."
       },
       {
-        "target": "În cameră sunt trei scaune.",
-        "source": "No quarto há três cadeiras."
+        "target": "În baie nu sunt pahare.",
+        "source": "Na casa de banho não há copos."
       },
       {
         "target": "Câte paturi sunt în apartament?",
@@ -54,7 +54,7 @@
       "[[În]] é para dentro de um espaço: [[în bucătărie]], [[în dulap]]. [[Pe]] é para cima de uma coisa: [[pe masă]], [[pe scaun]].",
       "[[Sub]] é «debaixo de» e [[lângă]] é «ao lado de». Já trazem o «de» incluído: [[sub pat]], [[lângă ușă]].",
       "[[La]] indica um ponto ou uma cidade: [[la ușă]], [[la Cluj]]. [[Din]] diz de onde uma pessoa ou uma coisa é: [[un student din Iași]], [[un scaun din bucătărie]].",
-      "Em romeno, o artigo definido cola-se ao fim do nome: [[masa]], [[dulapul]]. Depois destas palavras só aparece se o nome vier acompanhado, como em «na mesa da cozinha». Isso fica para mais tarde."
+      "Em romeno, o artigo definido cola-se ao fim do nome: [[masa]], [[dulapul]]. Depois de [[în]], [[pe]], [[sub]] e das outras palavras de lugar, só aparece se o nome vier acompanhado, como em «na mesa da cozinha». Isso fica para mais tarde."
     ],
     "comparison": "Em português, o artigo esconde-se na preposição: «n**a** mesa», «d**a** cozinha». Em romeno, [[pe masă]] e [[din bucătărie]] não têm artigo nenhum.",
     "tables": [
