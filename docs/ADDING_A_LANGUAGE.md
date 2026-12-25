@@ -25,6 +25,7 @@ Se a língua precisar de lógica que não caiba na configuração, cria um plug-
 2. Acrescenta o par a `packages/content/registry.json`.
 3. Cria cada unidade em `<nível>/unit-NN/`, com `unit.json`, `vocab.json`, `grammar.json`, `dialogues.json`, `exercises.json` e `lessons.json`.
 4. Acrescenta a pasta da unidade a `units`, no `course.json`.
+5. Quando o nível estiver completo, cria o exame em `<nível>/exam.json` (`levelExamSchema`) e põe `hasExam: true` nesse nível, no `course.json`. O exame tem quatro partes que contam para a nota, por esta ordem: `listening`, `reading`, `vocabularyGrammar` e `writing`. Pode ter no fim uma quinta, `speaking`, que não conta.
 
 Os textos de explicação aceitam `**negrito**`, `*itálico*` e `[[texto na língua-alvo]]`.
 

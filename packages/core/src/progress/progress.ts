@@ -21,6 +21,8 @@ const lessonProgressSchema = z.strictObject({
     entries: z.int().nonnegative(),
     isFinished: z.boolean(),
   }),
+  /** Última nota e quando foi, em segundos. Só no exame de nível, depois de o acabar uma vez. */
+  last: z.strictObject({ at: z.int().nonnegative(), score: z.number().min(0).max(1) }).optional(),
 });
 export type LessonProgress = z.infer<typeof lessonProgressSchema>;
 
@@ -35,7 +37,7 @@ export type SessionTotals = z.infer<typeof sessionTotalsSchema>;
 /** Campos da versão 1, que se mantêm iguais na 2. */
 const commonFields = {
   courseId: idSchema,
-  /** Lições, revisões e testes, pelo id. A revisão diária tem um só registo, `DAILY_REVIEW_ID`. */
+  /** Lições, revisões, testes e exames, pelo id. A revisão diária tem um só registo, `DAILY_REVIEW_ID`. */
   lessons: z.record(idSchema, lessonProgressSchema),
   /** Exercícios respondidos e acertados à primeira, em todas as sessões. «Quase» conta como certo. */
   exercises: z.strictObject({ total: z.int().nonnegative(), right: z.int().nonnegative() }),
@@ -212,12 +214,15 @@ export function recordSession(
       entries: session.log.length,
       isFinished: isFinished(session),
     },
+    ...(previous?.last && { last: previous.last }),
   };
   if (isFinished(session) && !(isSame && previous.recorded.isFinished)) {
     const { score, isPassed } = summarizeSession(session, plan);
     lesson.runs++;
+    const at = Math.floor(session.clock / 1000);
     if (score !== null) lesson.bestScore = Math.max(lesson.bestScore ?? 0, score);
-    if (isPassed !== false) lesson.doneAt ??= Math.floor(session.clock / 1000);
+    if (score !== null && plan.exam) lesson.last = { at, score };
+    if (isPassed !== false) lesson.doneAt ??= at;
   }
   return {
     ...progress,
