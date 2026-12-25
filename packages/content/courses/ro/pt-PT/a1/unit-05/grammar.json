@@ -6,7 +6,7 @@
     "explanation": [
       "Muitas vezes o lugar vem primeiro: [[În cameră este o masă]]. Também se diz [[Este o masă în cameră]].",
       "O verbo concorda com aquilo que há. Uma cama: [[În cameră este un pat]]. Duas camas: [[În cameră sunt două paturi]].",
-      "Para negar, põe [[nu]] antes do verbo: [[În cameră nu sunt scaune]]. Nas conversas, [[este]] encurta-se muitas vezes em [[e]]: [[În cameră e un pat]]."
+      "Para negar, põe [[nu]] antes do verbo: [[În cameră nu sunt scaune]]. Nas conversas, «[[este]]» encurta-se muitas vezes em «[[e]]»: [[În cameră e un pat]]."
     ],
     "comparison": "O nosso «há» não muda: «há uma cama», «há duas camas». O romeno faz como nós em «está uma cama» e «estão duas camas».",
     "tables": [
@@ -89,7 +89,7 @@
       {
         "wrong": "Pe masa este un ziar.",
         "right": "Pe masă este un ziar.",
-        "why": "[[Masa]], com [[a]] no fim, já quer dizer «**a** mesa». Depois de [[pe]], o nome sozinho fica sem artigo: [[masă]], com [[ă]]."
+        "why": "[[Masa]], com «[[a]]» no fim, já quer dizer «**a** mesa». Depois de [[pe]], o nome sozinho fica sem artigo: [[masă]], com «[[ă]]»."
       },
       {
         "wrong": "Sub de pat este o geantă.",
