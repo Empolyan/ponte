@@ -5,7 +5,7 @@
     "summary": "Diz-se [[e ora]] e o número: [[E ora trei]]. Até à meia hora, juntam-se os minutos com [[și]]. Depois dela, tira-se à hora seguinte o que falta, com [[fără]].",
     "explanation": [
       "[[Oră]] é feminino: as duas são [[ora două]] e as doze são [[ora douăsprezece]]. A uma é que foge a esta regra: diz-se [[ora unu]].",
-      "Nas conversas, [[ora]] cai muitas vezes: [[E trei și jumătate]]. O verbo fica no singular, [[e]] ou [[este]], mesmo que sejam doze horas. Depois da meia hora também vais ouvir os minutos seguidos, como num relógio digital: [[trei și patruzeci]].",
+      "Nas conversas, a palavra [[ora]] cai muitas vezes: [[E trei și jumătate]]. O verbo fica no singular, «[[e]]» ou «[[este]]», mesmo que sejam doze horas. Depois da meia hora também vais ouvir os minutos seguidos, como num relógio digital: [[trei și patruzeci]].",
       "Nos horários escritos contam-se as 24 horas: «20:30» são as oito e meia da noite."
     ],
     "comparison": "Nós dizemos «**são** três horas», no plural, e «dez para as quatro». Em romeno, o verbo não vai para o plural, e a hora vem primeiro: [[patru fără zece]], à letra «quatro sem dez», como em «quatro menos dez».",
@@ -102,7 +102,7 @@
       {
         "wrong": "Lucrez de nouă până cinci.",
         "right": "Lucrez de la nouă până la cinci.",
-        "why": "Assim faz-se com os dias da semana. As horas pedem [[la]] das duas vezes."
+        "why": "Os dias da semana dispensam [[la]]: [[de luni până vineri]]. As horas pedem-no das duas vezes."
       }
     ]
   },
