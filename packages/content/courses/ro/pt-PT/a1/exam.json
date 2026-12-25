@@ -55,14 +55,14 @@
           "type": "dictation",
           "trains": {
             "vocab": ["a1-u01.v.noapte-buna", "a1-u09.v.pe-maine"],
-            "grammar": ["a1-u01.g.letras"]
+            "grammar": ["a1-u01.g.letras", "a1-u01.g.ce-ci"]
           },
           "phrase": {
-            "target": "Noapte bună, Ștefan! Pe mâine!",
-            "source": "Boa noite, Ștefan! Até amanhã!"
+            "target": "Noapte bună, Gheorghe! Pe mâine!",
+            "source": "Boa noite, Gheorghe! Até amanhã!"
           },
           "alternatives": [],
-          "explanation": "[[Noapte bună]] diz-se à despedida, à noite. [[Ștefan]] começa por [[ș]], o «ch» de «chá». Em [[mâine]] escreve-se [[â]], porque o som está no meio da palavra: [[î]] é só para o início e o fim."
+          "explanation": "[[Noapte bună]] diz-se à despedida, à noite. Em [[Gheorghe]], o som de «gato» escreve-se [[gh]] antes de [[e]]: sem o [[h]], soaria «dj». Em [[mâine]] escreve-se [[â]], porque o som está no meio da palavra: [[î]] é só para o início e o fim."
         },
         {
           "id": "a1.exam.ex.003",
@@ -73,16 +73,16 @@
           },
           "transcript": [
             {
-              "target": "Scuzați-mă, cum ajung la spital?",
-              "source": "Desculpe, como chego ao hospital?"
+              "target": "Scuzați-mă, spitalul este departe?",
+              "source": "Desculpe, o hospital fica longe?"
             },
             {
-              "target": "La colț mergeți la stânga și treceți podul.",
-              "source": "Na esquina, vire à esquerda e atravesse a ponte."
+              "target": "Nu. La colț mergeți la stânga și treceți podul.",
+              "source": "Não. Na esquina, vire à esquerda e atravesse a ponte."
             },
             {
-              "target": "Spitalul este vizavi de un parc.",
-              "source": "O hospital fica em frente de um parque."
+              "target": "Spitalul este vizavi de o bibliotecă.",
+              "source": "O hospital fica em frente de uma biblioteca."
             }
           ],
           "questions": [
@@ -114,73 +114,77 @@
           "id": "a1.exam.ex.004",
           "type": "listening",
           "trains": {
-            "vocab": ["a1-u08.v.linie", "a1-u08.v.spre", "a1-u08.v.a-pleca"],
+            "vocab": ["a1-u08.v.linie", "a1-u08.v.spre"],
             "grammar": ["a1-u08.g.destino-origem"]
           },
           "transcript": [
             {
-              "target": "Trenul din Cluj ajunge la linia trei.",
-              "source": "O comboio de Cluj chega à linha três."
+              "target": "E ora șase și zece.",
+              "source": "São seis e dez."
             },
             {
-              "target": "Trenul spre Arad pleacă la șase și zece, de la linia cinci.",
-              "source": "O comboio para Arad parte às seis e dez, da linha cinco."
+              "target": "Trenul din Cluj este la linia unu.",
+              "source": "O comboio de Cluj está na linha um."
+            },
+            {
+              "target": "Trenul spre Arad este la linia opt.",
+              "source": "O comboio para Arad está na linha oito."
             }
           ],
           "questions": [
             {
               "id": "q1",
-              "question": "De que linha parte o comboio para Arad?",
+              "question": "Em que linha está o comboio para Arad?",
               "options": [
                 {
                   "id": "a",
-                  "text": "Da linha 5",
+                  "text": "Na linha 8",
                   "correct": true
                 },
                 {
                   "id": "b",
-                  "text": "Da linha 3",
+                  "text": "Na linha 1",
                   "correct": false
                 },
                 {
                   "id": "c",
-                  "text": "Da linha 6",
+                  "text": "Na linha 6",
                   "correct": false
                 }
               ]
             }
           ],
-          "explanation": "O comboio para Arad é [[trenul spre Arad]], e parte [[de la linia cinci]]. O outro vem de Cluj e chega à linha três: [[ajunge]] é «chega» e [[pleacă]] é «parte». [[Șase și zece]] é a hora."
+          "explanation": "O comboio para Arad é [[trenul spre Arad]], e está [[la linia opt]]. O da linha um vem de Cluj: [[din Cluj]]. [[Șase și zece]] é a hora."
         },
         {
           "id": "a1.exam.ex.005",
           "type": "listening",
           "trains": {
-            "vocab": ["a1-u04.v.doisprezece", "a1-u09.v.jumatate", "a1-u09.v.deschis"],
+            "vocab": ["a1-u04.v.doisprezece", "a1-u09.v.jumatate", "a1-u09.v.inchis"],
             "grammar": ["a1-u09.g.horas", "a1-u09.g.a-que-horas"]
           },
           "transcript": [
             {
-              "target": "Scuzați-mă, poșta este deschisă sâmbătă?",
-              "source": "Desculpe, os correios estão abertos no sábado?"
+              "target": "Scuzați-mă, poșta este deschisă astăzi?",
+              "source": "Desculpe, os correios estão abertos hoje?"
             },
             {
-              "target": "Da, de la nouă până la douăsprezece și jumătate.",
-              "source": "Sim, das nove ao meio-dia e meia."
+              "target": "Da, dar este închisă de la douăsprezece și jumătate.",
+              "source": "Sim, mas estão fechados a partir do meio-dia e meia."
             },
             {
-              "target": "Și luni?",
-              "source": "E na segunda-feira?"
+              "target": "Și mâine?",
+              "source": "E amanhã?"
             },
             {
-              "target": "Luni este deschisă până la șase.",
-              "source": "Na segunda-feira estão abertos até às seis."
+              "target": "Mâine este închisă de la șase.",
+              "source": "Amanhã estão fechados a partir das seis."
             }
           ],
           "questions": [
             {
               "id": "q1",
-              "question": "A que horas fecham os correios no sábado?",
+              "question": "A que horas fecham os correios hoje?",
               "options": [
                 {
                   "id": "a",
@@ -200,7 +204,7 @@
               ]
             }
           ],
-          "explanation": "[[Până la douăsprezece și jumătate]] é «até ao meio-dia e meia». Às 14:30 diz-se [[două și jumătate]]. As seis, [[șase]], são a hora a que fecham na segunda-feira."
+          "explanation": "[[Închisă de la douăsprezece și jumătate]] é «fechados a partir do meio-dia e meia». [[Douăsprezece]] é 12, e não 2. As seis, [[șase]], são a hora a que fecham amanhã."
         },
         {
           "id": "a1.exam.ex.006",
@@ -211,20 +215,28 @@
           },
           "transcript": [
             {
-              "target": "Două supe și două fripturi, vă rog.",
-              "source": "Duas sopas e duas carnes assadas, por favor."
+              "target": "Ce doriți?",
+              "source": "O que desejam?"
+            },
+            {
+              "target": "Două supe și două fripturi.",
+              "source": "Duas sopas e duas doses de carne assada."
             },
             {
               "target": "Nu avem friptură astăzi. Vreți pește cu orez?",
               "source": "Hoje não temos carne assada. Querem peixe com arroz?"
             },
             {
-              "target": "Da, mulțumesc. Cât face?",
-              "source": "Sim, obrigado. Quanto é?"
+              "target": "Da, mulțumesc.",
+              "source": "Sim, obrigado."
             },
             {
-              "target": "O sută șaptesprezece lei.",
-              "source": "Cento e dezassete lei."
+              "target": "Poftiți nota de plată!",
+              "source": "Aqui tem a conta!"
+            },
+            {
+              "target": "O sută șaptesprezece? Plătesc cu cardul.",
+              "source": "Cento e dezassete? Pago com cartão."
             }
           ],
           "questions": [
@@ -281,8 +293,8 @@
             "grammar": ["a1-u11.g.artigo-plural"]
           },
           "phrase": {
-            "target": "Dimineața, băieții beau lapte și mănâncă ouă.",
-            "source": "De manhã, os rapazes bebem leite e comem ovos."
+            "target": "În fiecare zi, băieții beau lapte și mănâncă ouă.",
+            "source": "Todos os dias, os rapazes bebem leite e comem ovos."
           },
           "alternatives": [],
           "explanation": "«**Os** rapazes» é [[băieții]], com dois [[i]] no fim. «Bebem» é [[beau]], e «comem» é [[mănâncă]], com [[ă]], [[â]] e outra vez [[ă]]. O plural de [[ou]] é [[ouă]]."
@@ -297,44 +309,44 @@
           "id": "a1.exam.ex.008",
           "type": "multipleChoice",
           "trains": {
-            "vocab": ["a1-u08.v.a-ajunge", "a1-u08.v.a-pleca", "a1-u08.v.linie"],
+            "vocab": ["a1-u08.v.linie"],
             "grammar": ["a1-u09.g.horas"]
           },
-          "prompt": "Tren Iași–Cluj\npleacă: 8:15\najunge: 17:30\nlinia 4\nvagoane: 6",
+          "prompt": "Plecări (linia)\n8:15 Cluj (4)\n9:40 Sibiu (1)\n17:30 Arad (6)",
           "promptSide": "target",
           "optionsSide": "source",
           "options": [
             {
               "id": "a",
-              "text": "O comboio parte de Cluj às oito e um quarto.",
+              "text": "O comboio de Cluj chega às oito e um quarto.",
               "correct": false
             },
             {
               "id": "b",
-              "text": "O comboio chega a Cluj às cinco e meia da tarde.",
+              "text": "O comboio para Arad parte às cinco e meia da tarde.",
               "correct": true
             },
             {
               "id": "c",
-              "text": "O comboio chega a Cluj às sete e meia da tarde.",
+              "text": "O comboio para Arad parte às sete e meia da tarde.",
               "correct": false
             },
             {
               "id": "d",
-              "text": "O comboio parte da linha 6.",
+              "text": "O comboio para Sibiu parte da linha 4.",
               "correct": false
             }
           ],
-          "explanation": "[[Pleacă]] é «parte» e [[ajunge]] é «chega». O comboio parte de Iași e chega a Cluj às 17:30, as cinco e meia da tarde. A linha é a 4: 6 são as carruagens, [[vagoane]]."
+          "explanation": "[[Plecări]] são as partidas: os comboios vão para essas cidades. O de Arad parte às 17:30, as cinco e meia da tarde. O número entre parênteses é a linha: o de Sibiu parte da linha 1."
         },
         {
           "id": "a1.exam.ex.009",
           "type": "multipleChoice",
           "trains": {
-            "vocab": ["a1-u03.v.sau", "a1-u09.v.fara", "a1-u10.v.peste", "a1-u11.v.desert"],
+            "vocab": ["a1-u03.v.sau", "a1-u09.v.fara", "a1-u10.v.pui", "a1-u11.v.desert"],
             "grammar": []
           },
-          "prompt": "Meniu: 48 lei\nsupă sau salată\npește cu orez\napă sau vin\nfără desert",
+          "prompt": "Meniu: 48 lei\nsupă sau salată\npui cu legume\napă sau vin\nfără desert",
           "promptSide": "target",
           "optionsSide": "source",
           "options": [
@@ -345,7 +357,7 @@
             },
             {
               "id": "b",
-              "text": "O peixe vem com batatas.",
+              "text": "O frango vem com batatas.",
               "correct": false
             },
             {
@@ -354,27 +366,32 @@
               "correct": true
             }
           ],
-          "explanation": "[[Fără desert]] é «sem sobremesa». [[Sau]] é «ou»: escolhe-se sopa ou salada, e água ou vinho. O peixe vem [[cu orez]], com arroz."
+          "explanation": "[[Fără desert]] é «sem sobremesa». [[Sau]] é «ou»: escolhe-se sopa ou salada, e água ou vinho. O frango vem [[cu legume]], com legumes."
         },
         {
           "id": "a1.exam.ex.010",
           "type": "multipleChoice",
           "trains": {
-            "vocab": ["a1-u05.v.garsoniera", "a1-u05.v.mobilat", "a1-u09.v.fara", "a1-u12.v.mai"],
+            "vocab": [
+              "a1-u05.v.garsoniera",
+              "a1-u05.v.mobilat",
+              "a1-u05.v.bucatarie",
+              "a1-u12.v.mai"
+            ],
             "grammar": []
           },
-          "prompt": "Garsonieră nouă\nlângă metrou,\nmobilată,\nfără televizor.\nLiberă de la\n1 mai.",
+          "prompt": "Garsonieră nouă,\nmobilată,\nbucătărie mare.\nLiberă de la\n1 mai.",
           "promptSide": "target",
           "optionsSide": "source",
           "options": [
             {
               "id": "a",
-              "text": "Tem móveis, mas não tem televisão.",
+              "text": "Tem móveis e uma cozinha grande.",
               "correct": true
             },
             {
               "id": "b",
-              "text": "É um estúdio antigo, ao lado do metro.",
+              "text": "É um estúdio antigo, com móveis.",
               "correct": false
             },
             {
@@ -383,36 +400,7 @@
               "correct": false
             }
           ],
-          "explanation": "[[Mobilată]] é «mobilada», e [[fără televizor]] é «sem televisão». O estúdio é novo, [[garsonieră nouă]], e está livre a partir de maio, [[mai]]: março é [[martie]]."
-        },
-        {
-          "id": "a1.exam.ex.011",
-          "type": "multipleChoice",
-          "trains": {
-            "vocab": ["a1-u08.v.a-ajunge", "a1-u09.v.ora", "a1-u09.v.intarziere"],
-            "grammar": []
-          },
-          "prompt": "Bună, Elena!\nTrenul are o oră\nîntârziere.\nAjung acasă\nla zece seara.",
-          "promptSide": "target",
-          "optionsSide": "source",
-          "options": [
-            {
-              "id": "a",
-              "text": "Quem escreve já está em casa.",
-              "correct": false
-            },
-            {
-              "id": "b",
-              "text": "A Elena chega a casa às dez da noite.",
-              "correct": false
-            },
-            {
-              "id": "c",
-              "text": "Quem escreve chega tarde a casa, por causa do comboio.",
-              "correct": true
-            }
-          ],
-          "explanation": "[[Are o oră întârziere]] é «tem uma hora de atraso». [[Ajung]] é a forma de [[eu]]: quem chega às dez da noite é quem escreve, e não a Elena."
+          "explanation": "[[Mobilată]] é «mobilada», e [[bucătărie mare]] é «cozinha grande». O estúdio é novo, [[garsonieră nouă]], e está livre a partir de maio, [[mai]]: março é [[martie]]."
         },
         {
           "id": "a1.exam.ex.012",
@@ -470,7 +458,36 @@
               "correct": true
             }
           ],
-          "explanation": "[[Student]] é quem estuda na universidade. [[Lucrez]] é «trabalho», e [[seara]] é «à noite»; «de manhã» é [[dimineața]]."
+          "explanation": "[[Student]] é quem estuda na universidade. [[Seara]] é «à noite», e é nessa altura que o Dan trabalha; «de manhã» é [[dimineața]]."
+        },
+        {
+          "id": "a1.exam.ex.011",
+          "type": "multipleChoice",
+          "trains": {
+            "vocab": ["a1-u08.v.a-ajunge", "a1-u09.v.ora", "a1-u09.v.intarziere"],
+            "grammar": []
+          },
+          "prompt": "Bună, Elena!\nTrenul are o oră\nîntârziere.\nAjung acasă\nla zece seara.",
+          "promptSide": "target",
+          "optionsSide": "source",
+          "options": [
+            {
+              "id": "a",
+              "text": "Quem escreve já está em casa.",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "A Elena chega a casa às dez da noite.",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Quem escreve chega mais tarde a casa, por causa do comboio.",
+              "correct": true
+            }
+          ],
+          "explanation": "[[Are o oră întârziere]] é «tem uma hora de atraso». [[Ajung]] é «chego»: quem chega às dez da noite é quem escreve. Para a Elena seria [[ajungi]], «chegas»."
         }
       ]
     },
@@ -485,7 +502,7 @@
             "vocab": [
               "a1-u05.v.fereastra",
               "a1-u06.v.saptamana",
-              "a1-u07.v.pod",
+              "a1-u07.v.oras",
               "a1-u11.v.cutit",
               "a1-u12.v.iarna"
             ],
@@ -501,8 +518,8 @@
               "source": "faca"
             },
             {
-              "target": "pod",
-              "source": "ponte"
+              "target": "oraș",
+              "source": "cidade"
             },
             {
               "target": "săptămână",
@@ -513,7 +530,7 @@
               "source": "inverno"
             }
           ],
-          "explanation": "[[Fereastră]] é «janela», [[cuțit]] é «faca», [[pod]] é «ponte», [[săptămână]] é «semana» e [[iarnă]] é «inverno»."
+          "explanation": "[[Fereastră]] é «janela», [[cuțit]] é «faca», [[oraș]] é «cidade», [[săptămână]] é «semana» e [[iarnă]] é «inverno»."
         },
         {
           "id": "a1.exam.ex.015",
@@ -522,8 +539,8 @@
             "vocab": ["a1-u03.v.un", "a1-u04.v.carte"],
             "grammar": ["a1-u03.g.generos"]
           },
-          "template": "Am {1} carte pentru Sofia.",
-          "translation": "Tenho um livro para a Sofia.",
+          "template": "Cumpăr {1} carte pentru Sofia.",
+          "translation": "Compro um livro para a Sofia.",
           "options": [
             {
               "id": "a",
@@ -542,31 +559,6 @@
             }
           ],
           "explanation": "«Livro» é masculino em português, mas [[carte]] é feminino e leva [[o]]. «Uma» diz-se [[o]], e não «una»."
-        },
-        {
-          "id": "a1.exam.ex.016",
-          "type": "inflection",
-          "trains": {
-            "vocab": ["a1-u02.v.coleg", "a1-u05.v.camera", "a1-u08.v.tren"],
-            "grammar": ["a1-u04.g.plural", "a1-u04.g.neutro"]
-          },
-          "lemma": "coleg, cameră, tren",
-          "instruction": "Escreve o plural de cada palavra.",
-          "cells": [
-            {
-              "label": "un coleg, doi…",
-              "answers": ["colegi", "doi colegi"]
-            },
-            {
-              "label": "o cameră, două…",
-              "answers": ["camere", "două camere"]
-            },
-            {
-              "label": "un tren, două…",
-              "answers": ["trenuri", "două trenuri"]
-            }
-          ],
-          "explanation": "[[Coleg]] é masculino e faz o plural em [[-i]]: [[colegi]]. [[Cameră]] é feminino e aqui troca o [[ă]] por [[e]]: [[camere]]. [[Tren]] é neutro e junta [[-uri]]: [[trenuri]]."
         },
         {
           "id": "a1.exam.ex.017",
@@ -597,7 +589,7 @@
             "vocab": ["a1-u06.v.a-lucra", "a1-u09.v.maine"],
             "grammar": ["a1-u06.g.verbos-a", "a1-u02.g.a-fi-plural"]
           },
-          "prompt": "Queres saber se a senhora da farmácia trabalha amanhã. O que lhe perguntas?",
+          "prompt": "Estás na farmácia, a falar com a senhora do balcão. Queres saber se ela trabalha amanhã. O que lhe perguntas?",
           "promptSide": "source",
           "optionsSide": "target",
           "options": [
@@ -617,27 +609,27 @@
               "correct": false
             }
           ],
-          "explanation": "Com quem tratas por «a senhora», o verbo vai para a forma de [[voi]]: [[lucrați]]. [[Lucrezi]] é para quem tratas por tu. [[Lucrează]] é «trabalha», mas só para falar de outra pessoa: dele ou dela."
+          "explanation": "Com quem tratas por «a senhora», o verbo vai para a forma de [[voi]]: [[lucrați]]. [[Lucrezi]] é para quem tratas por tu. [[Lucrează]] só serve para falar de outra pessoa: dele ou dela."
         },
         {
           "id": "a1.exam.ex.019",
           "type": "chooseForm",
           "trains": {
-            "vocab": ["a1-u04.v.nouazeci", "a1-u09.v.minut"],
-            "grammar": ["a1-u04.g.numeros-de"]
+            "vocab": ["a1-u09.v.minut"],
+            "grammar": ["a1-u11.g.numeros-grandes"]
           },
-          "template": "Filmul are nouăzeci {1}.",
-          "translation": "O filme tem noventa minutos.",
+          "template": "Filmul are o sută zece {1}.",
+          "translation": "O filme tem cento e dez minutos.",
           "options": [
             {
               "id": "a",
               "text": "minute",
-              "correct": false
+              "correct": true
             },
             {
               "id": "b",
               "text": "de minute",
-              "correct": true
+              "correct": false
             },
             {
               "id": "c",
@@ -645,17 +637,17 @@
               "correct": false
             }
           ],
-          "explanation": "De vinte a cem, entra [[de]] entre o número e o nome, e o nome vai para o plural: [[nouăzeci de minute]]."
+          "explanation": "Quando o número acaba em 10, o nome vem logo a seguir, sem [[de]] no meio: [[o sută zece minute]]. São vários, por isso [[minut]] vai para o plural."
         },
         {
           "id": "a1.exam.ex.020",
           "type": "chooseForm",
           "trains": {
-            "vocab": ["a1-u11.v.restaurant", "a1-u12.v.imi-place"],
+            "vocab": ["a1-u12.v.imi-place"],
             "grammar": ["a1-u12.g.imi-place"]
           },
-          "template": "{1} restaurantele mici.",
-          "translation": "Gosto de restaurantes pequenos.",
+          "template": "{1} cartofii cu brânză.",
+          "translation": "Gosto de batatas com queijo.",
           "options": [
             {
               "id": "a",
@@ -673,7 +665,32 @@
               "correct": false
             }
           ],
-          "explanation": "O verbo concorda com aquilo de que gostas. Os restaurantes são vários: [[îmi plac restaurantele]]. Para um só, é [[îmi place restaurantul]]. «Eu gosto» não se diz com [[eu]]."
+          "explanation": "O verbo concorda com aquilo de que gostas. As batatas são várias: [[îmi plac cartofii]]. [[Îmi place]] é para uma coisa só. «Eu gosto» não se diz com [[eu]]."
+        },
+        {
+          "id": "a1.exam.ex.016",
+          "type": "inflection",
+          "trains": {
+            "vocab": ["a1-u02.v.coleg", "a1-u05.v.camera", "a1-u08.v.tren"],
+            "grammar": ["a1-u04.g.plural", "a1-u04.g.neutro"]
+          },
+          "lemma": "coleg, cameră, tren",
+          "instruction": "Escreve o plural de cada palavra.",
+          "cells": [
+            {
+              "label": "un coleg, doi…",
+              "answers": ["colegi", "doi colegi"]
+            },
+            {
+              "label": "o cameră, două…",
+              "answers": ["camere", "două camere"]
+            },
+            {
+              "label": "un tren, două…",
+              "answers": ["trenuri", "două trenuri"]
+            }
+          ],
+          "explanation": "[[Coleg]] é masculino e faz o plural em [[-i]]: [[colegi]]. [[Cameră]] é feminino e aqui troca o [[ă]] por [[e]]: [[camere]]. [[Tren]] é neutro e junta [[-uri]]: [[trenuri]]."
         },
         {
           "id": "a1.exam.ex.021",
@@ -729,8 +746,8 @@
             "vocab": ["a1-u08.v.liber", "a1-u08.v.taxi"],
             "grammar": ["a1-u04.g.neutro", "a1-u05.g.adjetivo"]
           },
-          "template": "La gară sunt două taxiuri {1}.",
-          "translation": "Na estação há dois táxis livres.",
+          "template": "Văd două taxiuri {1}.",
+          "translation": "Vejo dois táxis livres.",
           "options": [
             {
               "id": "a",
@@ -763,8 +780,8 @@
             "vocab": ["a1-u07.v.a-merge", "a1-u09.v.ne-vedem"],
             "grammar": ["a1-u07.g.verbos-e", "a1-u09.g.horas"]
           },
-          "template": "Bună, Irina!\nMâine {1} la muzeu cu Mihai.\n{2} vedem la {3}, vizavi de gară?",
-          "translation": "Olá, Irina!\nAmanhã vou ao museu com o Mihai.\nEncontramo-nos às duas, em frente da estação?",
+          "template": "Bună, Irina!\nMâine {1} la muzeu cu Mihai.\n{2} vedem acolo la {3}?",
+          "translation": "Olá, Irina!\nAmanhã vou ao museu com o Mihai.\nEncontramo-nos lá às duas?",
           "blanks": [
             {
               "answers": [
@@ -786,30 +803,36 @@
           "id": "a1.exam.ex.025",
           "type": "wordBank",
           "trains": {
-            "vocab": ["a1-u05.v.casa", "a1-u05.v.modern", "a1-u07.v.aproape", "a1-u12.v.plaja"],
-            "grammar": ["a1-u05.g.adjetivo", "a1-u08.g.artigo-preposicao"]
+            "vocab": ["a1-u05.v.casa", "a1-u05.v.modern", "a1-u08.v.masina"],
+            "grammar": ["a1-u03.g.generos", "a1-u05.g.adjetivo"]
           },
-          "prompt": "Temos uma casa moderna perto da praia.",
-          "bank": [
-            "de",
-            "modern",
-            "casă",
-            "plajă",
-            "un",
-            "avem",
-            "plaja",
-            "aproape",
-            "modernă",
-            "o"
-          ],
+          "prompt": "Temos uma casa moderna e um carro.",
+          "bank": ["și", "modern", "casă", "un", "o", "avem", "mașină", "modernă", "o"],
           "answers": [
-            ["avem", "o", "casă", "modernă", "aproape", "de", "plajă"],
-            ["avem", "aproape", "de", "plajă", "o", "casă", "modernă"],
-            ["aproape", "de", "plajă", "avem", "o", "casă", "modernă"],
-            ["o", "casă", "modernă", "avem", "aproape", "de", "plajă"]
+            ["avem", "o", "casă", "modernă", "și", "o", "mașină"],
+            ["avem", "o", "mașină", "și", "o", "casă", "modernă"]
           ],
-          "sentence": "Avem o casă modernă aproape de plajă.",
-          "explanation": "[[Casă]] é feminino: [[o casă modernă]]. «Perto da praia» é [[aproape de plajă]]: depois da preposição, o nome sozinho não leva artigo. [[Plaja]] já é «a praia»."
+          "sentence": "Avem o casă modernă și o mașină.",
+          "explanation": "[[Casă]] é feminino, por isso «moderna» é [[modernă]]. «Carro» é masculino em português, mas [[mașină]] é feminino e leva [[o]]."
+        },
+        {
+          "id": "a1.exam.ex.028",
+          "type": "translation",
+          "trains": {
+            "vocab": ["a1-u06.v.joi", "a1-u06.v.a-lucra"],
+            "grammar": ["a1-u06.g.dias", "a1-u06.g.verbos-a", "a1-u09.g.a-que-horas"]
+          },
+          "direction": "sourceToTarget",
+          "prompt": "Na quinta-feira trabalhamos até às cinco.",
+          "answers": [
+            "Joi lucrăm până la cinci.",
+            "(Noi |)joi (lucrăm|muncim) până la (ora |)(cinci|5|5:00|șaptesprezece|17|17:00).",
+            "Joi noi (lucrăm|muncim) până la (ora |)(cinci|5|5:00|șaptesprezece|17|17:00).",
+            "(Noi |)(lucrăm|muncim) joi până la (ora |)(cinci|5|5:00|șaptesprezece|17|17:00).",
+            "(Noi |)(lucrăm|muncim) până la (ora |)(cinci|5|5:00|șaptesprezece|17|17:00) joi.",
+            "Joi până la (ora |)(cinci|5|5:00|șaptesprezece|17|17:00) (lucrăm|muncim)."
+          ],
+          "explanation": "[[Joi]] já é «na quinta-feira», sem preposição. «Trabalhamos» é [[lucrăm]]. «Até às cinco» é [[până la cinci]]: com as horas usa-se [[la]]."
         },
         {
           "id": "a1.exam.ex.026",
@@ -832,38 +855,47 @@
           "id": "a1.exam.ex.027",
           "type": "translation",
           "trains": {
-            "vocab": ["a1-u05.v.langa", "a1-u07.v.gara", "a1-u07.v.farmacie"],
-            "grammar": ["a1-u05.g.ha", "a1-u04.g.plural"]
+            "vocab": ["a1-u05.v.langa", "a1-u07.v.parc", "a1-u07.v.farmacie"],
+            "grammar": ["a1-u05.g.ha", "a1-u04.g.plural", "a1-u08.g.artigo-preposicao"]
           },
           "direction": "sourceToTarget",
-          "prompt": "Ao lado da estação de comboios há duas farmácias.",
+          "prompt": "Ao lado do parque há três farmácias.",
           "answers": [
-            "Lângă gară sunt două farmacii.",
-            "(Lângă|Alături de) gară( sunt|-s| există| se află| se găsesc) (două|2) farmacii.",
-            "(Sunt|Există|Se află|Se găsesc) (două|2) farmacii (lângă|alături de) gară.",
-            "(Sunt|Există|Se află|Se găsesc) (lângă|alături de) gară (două|2) farmacii.",
-            "(Două|2) farmacii (sunt|se află|se găsesc) (lângă|alături de) gară."
+            "Lângă parc sunt trei farmacii.",
+            "(Lângă|Alături de) parc( sunt|-s| există| se află| se găsesc) (trei|3) farmacii.",
+            "(Sunt|Există|Se află|Se găsesc) (trei|3) farmacii (lângă|alături de) parc.",
+            "(Sunt|Există|Se află|Se găsesc) (lângă|alături de) parc (trei|3) farmacii.",
+            "(Trei|3) farmacii (sunt|se află|se găsesc) (lângă|alături de) parc."
           ],
-          "explanation": "As farmácias são duas: «há» é [[sunt]]. [[Farmacie]] é feminino, [[două farmacii]]. Depois de [[lângă]], o nome sozinho não leva artigo: [[lângă gară]]."
+          "explanation": "As farmácias são várias: «há» é [[sunt]], e o plural de [[farmacie]] é [[farmacii]]. Depois de [[lângă]], o nome sozinho não leva artigo: [[lângă parc]], e não [[lângă parcul]]."
         },
         {
-          "id": "a1.exam.ex.028",
+          "id": "a1.exam.ex.034",
           "type": "translation",
           "trains": {
-            "vocab": ["a1-u06.v.joi", "a1-u06.v.a-lucra"],
-            "grammar": ["a1-u06.g.dias", "a1-u06.g.verbos-a", "a1-u09.g.a-que-horas"]
+            "vocab": [
+              "a1-u11.v.as-vrea",
+              "a1-u10.v.kilogram",
+              "a1-u10.v.portocala",
+              "a1-u10.v.paine",
+              "a1-u01.v.va-rog"
+            ],
+            "grammar": ["a1-u10.g.quantidades"]
           },
           "direction": "sourceToTarget",
-          "prompt": "Na quinta-feira trabalhamos até às seis.",
+          "prompt": "Queria quatro quilos de laranjas e um pão, por favor. (a um empregado, numa loja)",
           "answers": [
-            "Joi lucrăm până la șase.",
-            "(Noi |)joi (lucrăm|muncim) până la (ora |)(șase|6|6:00|optsprezece|18|18:00).",
-            "Joi noi (lucrăm|muncim) până la (ora |)(șase|6|6:00|optsprezece|18|18:00).",
-            "(Noi |)(lucrăm|muncim) joi până la (ora |)(șase|6|6:00|optsprezece|18|18:00).",
-            "(Noi |)(lucrăm|muncim) până la (ora |)(șase|6|6:00|optsprezece|18|18:00) joi.",
-            "Joi până la (ora |)(șase|6|6:00|optsprezece|18|18:00) (lucrăm|muncim)."
+            "Aș vrea patru kilograme de portocale și o pâine, vă rog.",
+            "(Aș|Eu aș) (vrea|dori|lua) (patru kilograme|patru kile|patru kilo|patru kg|4 kilograme|4 kg) de portocale și o pâine, vă rog( frumos|).",
+            "(Aș|Eu aș) (vrea|dori|lua) o pâine și (patru kilograme|patru kile|patru kilo|patru kg|4 kilograme|4 kg) de portocale, vă rog( frumos|).",
+            "Vă rog( frumos|), (aș|eu aș) (vrea|dori|lua) (patru kilograme|patru kile|patru kilo|patru kg|4 kilograme|4 kg) de portocale și o pâine.",
+            "Vă rog( frumos|), (aș|eu aș) (vrea|dori|lua) o pâine și (patru kilograme|patru kile|patru kilo|patru kg|4 kilograme|4 kg) de portocale.",
+            "(Aș|Eu aș) (vrea|dori|lua), vă rog( frumos|), (patru kilograme|patru kile|patru kilo|patru kg|4 kilograme|4 kg) de portocale și o pâine.",
+            "(Aș|Eu aș) (vrea|dori|lua), vă rog( frumos|), o pâine și (patru kilograme|patru kile|patru kilo|patru kg|4 kilograme|4 kg) de portocale.",
+            "(Aș|Eu aș) (vrea|dori|lua) (patru kilograme|patru kile|patru kilo|patru kg|4 kilograme|4 kg) de portocale, vă rog( frumos|), și o pâine.",
+            "(Aș|Eu aș) (vrea|dori|lua) o pâine, vă rog( frumos|), și (patru kilograme|patru kile|patru kilo|patru kg|4 kilograme|4 kg) de portocale."
           ],
-          "explanation": "[[Joi]] já é «na quinta-feira», sem preposição. «Trabalhamos» é [[lucrăm]]. «Até às seis» é [[până la șase]]: com as horas usa-se [[la]]."
+          "explanation": "«Queria» é [[aș vrea]]. [[Kilogram]] faz [[kilograme]] no plural e pede [[de]] antes do que se compra. [[Pâine]] é feminino em romeno: [[o pâine]]. A um empregado, «por favor» é [[vă rog]]."
         },
         {
           "id": "a1.exam.ex.029",
@@ -879,7 +911,7 @@
             "(Eu |)am (treizeci și doi|32) de ani și (am |)(doi|2) (copii|băieți|fii).",
             "(Eu |)am (doi|2) (copii|băieți|fii) și (am |)(treizeci și doi|32) de ani."
           ],
-          "explanation": "A partir de vinte entra [[de]] antes do nome: [[treizeci și doi de ani]]. Com um número pequeno não: [[doi copii]]. [[Copil]] é masculino, por isso «dois» é [[doi]]."
+          "explanation": "A partir de vinte entra [[de]] antes do nome: [[treizeci și doi de ani]]. Até dezanove não: [[doi copii]]. [[Copil]] é masculino, por isso «dois» é [[doi]]."
         },
         {
           "id": "a1.exam.ex.030",
@@ -887,26 +919,36 @@
           "trains": {
             "vocab": [
               "a1-u01.v.ma-numesc",
-              "a1-u02.v.romania",
+              "a1-u02.v.limba",
               "a1-u06.v.a-invata",
               "a1-u06.v.a-locui",
+              "a1-u12.v.interesant",
               "a1-u12.v.pentru-ca"
             ],
-            "grammar": ["a1-u06.g.verbos-esc", "a1-u12.g.imi-place"]
+            "grammar": ["a1-u06.g.verbos-esc", "a1-u05.g.adjetivo"]
           },
           "direction": "sourceToTarget",
-          "prompt": "Chamo-me Duarte e moro em Bucareste. Estou a aprender romeno porque gosto da Roménia.",
+          "prompt": "Chamo-me Duarte e moro em Bucareste. Estou a aprender romeno porque é uma língua interessante.",
           "answers": [
-            "Mă numesc Duarte și locuiesc la București. Învăț română pentru că îmi place România.",
-            "Mă numesc Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|româna|românește|limba română) (pentru că|fiindcă|deoarece|că) îmi place România.",
-            "Eu mă numesc Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|româna|românește|limba română) (pentru că|fiindcă|deoarece|că) îmi place România.",
-            "Mă cheamă Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|româna|românește|limba română) (pentru că|fiindcă|deoarece|că) îmi place România.",
-            "Pe mine mă cheamă Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|româna|românește|limba română) (pentru că|fiindcă|deoarece|că) îmi place România.",
-            "Sunt Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|româna|românește|limba română) (pentru că|fiindcă|deoarece|că) îmi place România.",
-            "Eu sunt Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|româna|românește|limba română) (pentru că|fiindcă|deoarece|că) îmi place România.",
-            "Numele meu este Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|româna|românește|limba română) (pentru că|fiindcă|deoarece|că) îmi place România."
+            "Mă numesc Duarte și locuiesc la București. Învăț română pentru că este o limbă interesantă.",
+            "Mă numesc Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|românește|limba română) (pentru că|fiindcă|deoarece) este o limbă interesantă.",
+            "Mă numesc Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|românește|limba română) (pentru că|fiindcă|deoarece) e o limbă interesantă.",
+            "Eu mă numesc Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|românește|limba română) (pentru că|fiindcă|deoarece) este o limbă interesantă.",
+            "Eu mă numesc Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|românește|limba română) (pentru că|fiindcă|deoarece) e o limbă interesantă.",
+            "Mă cheamă Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|românește|limba română) (pentru că|fiindcă|deoarece) este o limbă interesantă.",
+            "Mă cheamă Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|românește|limba română) (pentru că|fiindcă|deoarece) e o limbă interesantă.",
+            "Pe mine mă cheamă Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|românește|limba română) (pentru că|fiindcă|deoarece) este o limbă interesantă.",
+            "Pe mine mă cheamă Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|românește|limba română) (pentru că|fiindcă|deoarece) e o limbă interesantă.",
+            "Sunt Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|românește|limba română) (pentru că|fiindcă|deoarece) este o limbă interesantă.",
+            "Sunt Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|românește|limba română) (pentru că|fiindcă|deoarece) e o limbă interesantă.",
+            "Eu sunt Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|românește|limba română) (pentru că|fiindcă|deoarece) este o limbă interesantă.",
+            "Eu sunt Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|românește|limba română) (pentru că|fiindcă|deoarece) e o limbă interesantă.",
+            "Numele meu este Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|românește|limba română) (pentru că|fiindcă|deoarece) este o limbă interesantă.",
+            "Numele meu este Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|românește|limba română) (pentru că|fiindcă|deoarece) e o limbă interesantă.",
+            "Numele meu e Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|românește|limba română) (pentru că|fiindcă|deoarece) este o limbă interesantă.",
+            "Numele meu e Duarte și (locuiesc|stau|trăiesc) (la|în) București. (Eu |)învăț (română|românește|limba română) (pentru că|fiindcă|deoarece) e o limbă interesantă."
           ],
-          "explanation": "«Moro em» é [[locuiesc la]] ou [[locuiesc în]]. «Estou a aprender» é só [[învăț]]. «Porque», numa resposta, é [[pentru că]]. «Gosto da Roménia» é [[îmi place România]], sem «de»."
+          "explanation": "«Moro em» é [[locuiesc la]] ou [[locuiesc în]]. «Estou a aprender» é só [[învăț]]. «Porque», para dar a razão, é [[pentru că]]; [[de ce]] só serve para perguntar. [[Limbă]] é feminino: [[o limbă interesantă]]."
         }
       ]
     },

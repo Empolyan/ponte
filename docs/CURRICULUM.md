@@ -471,7 +471,7 @@ Cerca de 30 exercícios, uns 25 minutos. Passa-se com 70 %.
 - **Ouvir:** números, horas, preços e direções em diálogos curtos; dois ditados.
 - **Ler:** ementa, horário, anúncio de apartamento, perfil de uma pessoa.
 - **Vocabulário e gramática:** género e plural, artigo indefinido e definido, presente, adjetivos, preposições de lugar, números com _de_, _îmi place / îmi plac_.
-- **Escrever:** completar uma mensagem, um banco de palavras e traduzir frases; no fim, apresentar-se em duas frases ligadas.
+- **Escrever:** completar uma mensagem, um banco de palavras e traduzir frases, uma delas um pedido numa loja, com quantidade; no fim, apresentar-se em duas frases ligadas.
 - **Falar (opcional, sem contar para a nota):** apresentar-se em voz alta.
 
 ## 3. Nível A2
