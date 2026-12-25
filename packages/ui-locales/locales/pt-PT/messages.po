@@ -259,6 +259,138 @@ msgid "error.title"
 msgstr "Algo correu mal"
 
 #. js-lingui-explicit-id
+msgid "exam.best"
+msgstr "Melhor nota: {best}"
+
+#. js-lingui-explicit-id
+msgid "exam.byPart"
+msgstr "Por partes"
+
+#. js-lingui-explicit-id
+msgid "exam.done"
+msgstr "feito"
+
+#. js-lingui-explicit-id
+msgid "exam.failed"
+msgstr "Ainda não passaste no exame do {level}"
+
+#. js-lingui-explicit-id
+msgid "exam.failed.body"
+msgstr "Passa-se com {needed}. Repete quando quiseres: o percurso continua aberto."
+
+#. js-lingui-explicit-id
+msgid "exam.locked"
+msgstr "ainda fechado"
+
+#. js-lingui-explicit-id
+msgid "exam.noAnswers"
+msgstr "Desta vez não respondeste a nenhuma pergunta que conte para a nota."
+
+#. js-lingui-explicit-id
+msgid "exam.opensAtEnd"
+msgstr "Abre no fim da última unidade."
+
+#. js-lingui-explicit-id
+msgid "exam.part.done"
+msgstr "Feita"
+
+#. js-lingui-explicit-id
+msgid "exam.part.listening"
+msgstr "Ouvir"
+
+#. js-lingui-explicit-id
+msgid "exam.part.notDone"
+msgstr "Não feita"
+
+#. js-lingui-explicit-id
+msgid "exam.part.reading"
+msgstr "Ler"
+
+#. js-lingui-explicit-id
+msgid "exam.part.skipped"
+msgstr "{count, plural, one {# pergunta por fazer.} other {# perguntas por fazer.}}"
+
+#. js-lingui-explicit-id
+msgid "exam.part.speaking"
+msgstr "Falar"
+
+#. js-lingui-explicit-id
+msgid "exam.part.ungraded"
+msgstr "Não conta para a nota."
+
+#. js-lingui-explicit-id
+msgid "exam.part.vocabularyGrammar"
+msgstr "Vocabulário e gramática"
+
+#. js-lingui-explicit-id
+msgid "exam.part.writing"
+msgstr "Escrever"
+
+#. js-lingui-explicit-id
+msgid "exam.partial"
+msgstr "A nota só conta as partes que fizeste."
+
+#. js-lingui-explicit-id
+msgid "exam.partNumber"
+msgstr "Parte {number}:"
+
+#. js-lingui-explicit-id
+msgid "exam.partUngraded"
+msgstr "(não conta)"
+
+#. js-lingui-explicit-id
+msgid "exam.passed"
+msgstr "Passaste no exame do {level}"
+
+#. js-lingui-explicit-id
+msgid "exam.passed.body"
+msgstr "Passa-se com {needed}."
+
+#. js-lingui-explicit-id
+msgid "exam.restart"
+msgstr "Repetir o exame"
+
+#. js-lingui-explicit-id
+msgid "exam.resume"
+msgstr "Retomar o exame"
+
+#. js-lingui-explicit-id
+msgid "exam.score"
+msgstr "{total, plural, one {{right} de # resposta certa.} other {{right} de # respostas certas.}}"
+
+#. js-lingui-explicit-id
+msgid "exam.units"
+msgstr "Unidades a rever"
+
+#. js-lingui-explicit-id
+msgid "exam.units.note"
+msgstr "Onde falhaste mais palavras e notas de gramática."
+
+#. js-lingui-explicit-id
+msgid "examIntro.length"
+msgstr "{count, plural, one {# pergunta} other {# perguntas}}, cerca de {minutes} min. Não há limite de tempo."
+
+#. js-lingui-explicit-id
+msgid "examIntro.mistakes"
+msgstr "Cada pergunta aparece uma só vez: os erros não voltam. Podes repetir o exame."
+
+#. js-lingui-explicit-id
+msgid "examIntro.noVoice"
+msgstr "Este dispositivo não tem uma voz em {language}. A parte de ouvir e os ditados ficam por fazer, e não contam como erro."
+
+#. js-lingui-explicit-id
+msgid "examIntro.pause"
+msgstr "Podes parar quando quiseres e continuar depois."
+
+#. js-lingui-explicit-id
+msgid "examIntro.speaking"
+msgstr "Falar é opcional e não conta para a nota."
+
+#. js-lingui-explicit-id
+msgid "examIntro.start"
+msgstr "Começar o exame"
+
+#. js-lingui-explicit-id
 msgid "exercise.blank"
 msgstr "A palavra que falta"
 
@@ -495,6 +627,26 @@ msgid "hint.wordNumber"
 msgstr "{number}.ª palavra: começa por"
 
 #. js-lingui-explicit-id
+msgid "home.exam"
+msgstr "Chegaste ao fim do {level}. O exame mostra o que já sabes e o que convém rever. É opcional: não tranca nada."
+
+#. js-lingui-explicit-id
+msgid "home.examFailed"
+msgstr "A tua melhor nota no exame é {best}, e passa-se com {needed}. Repete quando quiseres."
+
+#. js-lingui-explicit-id
+msgid "home.examSkip"
+msgstr "Seguir já para o {level}"
+
+#. js-lingui-explicit-id
+msgid "home.examStart"
+msgstr "Fazer o exame"
+
+#. js-lingui-explicit-id
+msgid "home.examStarted"
+msgstr "O exame ficou a meio. Continuas na mesma pergunta."
+
+#. js-lingui-explicit-id
 msgid "home.later"
 msgstr "Em preparação"
 
@@ -712,23 +864,23 @@ msgstr "Maiúsculas"
 
 #. js-lingui-explicit-id
 msgid "lesson.changed"
-msgstr "{kind, select, review {Esta revisão foi corrigida} test {Este teste foi corrigido} other {Esta lição foi corrigida}} desde a última vez, por isso recomeça do princípio. O que já fizeste continua guardado."
+msgstr "{kind, select, review {Esta revisão foi corrigida} test {Este teste foi corrigido} exam {Este exame foi corrigido} other {Esta lição foi corrigida}} desde a última vez, por isso recomeça do princípio. O que já fizeste continua guardado."
 
 #. js-lingui-explicit-id
 msgid "lesson.close"
-msgstr "{kind, select, review {Fechar a revisão} test {Fechar o teste} other {Fechar a lição}}"
+msgstr "{kind, select, review {Fechar a revisão} test {Fechar o teste} exam {Fechar o exame} other {Fechar a lição}}"
 
 #. js-lingui-explicit-id
 msgid "lesson.elsewhere"
-msgstr "{kind, select, review {Esta revisão ficou} test {Este teste ficou} other {Esta lição ficou}} a meio noutro dispositivo. Aqui recomeça do princípio, e o que já fizeste continua guardado."
+msgstr "{kind, select, review {Esta revisão ficou} test {Este teste ficou} exam {Este exame ficou} other {Esta lição ficou}} a meio noutro dispositivo. Aqui recomeça do princípio, e o que já fizeste continua guardado."
 
 #. js-lingui-explicit-id
 msgid "lesson.finishedElsewhere"
-msgstr "Acabaste {kind, select, review {esta revisão} test {este teste} other {esta lição}} noutro separador."
+msgstr "Acabaste {kind, select, review {esta revisão} test {este teste} exam {este exame} other {esta lição}} noutro separador."
 
 #. js-lingui-explicit-id
 msgid "lesson.leave.body"
-msgstr "As respostas {kind, select, review {desta revisão} test {deste teste} other {desta lição}} perdem-se."
+msgstr "As respostas {kind, select, review {desta revisão} test {deste teste} exam {deste exame} other {desta lição}} perdem-se."
 
 #. js-lingui-explicit-id
 msgid "lesson.leave.confirm"
@@ -736,15 +888,15 @@ msgstr "Sair"
 
 #. js-lingui-explicit-id
 msgid "lesson.leave.stay"
-msgstr "Continuar {kind, select, review {a revisão} test {o teste} other {a lição}}"
+msgstr "Continuar {kind, select, review {a revisão} test {o teste} exam {o exame} other {a lição}}"
 
 #. js-lingui-explicit-id
 msgid "lesson.leave.title"
-msgstr "Sair {kind, select, review {da revisão} test {do teste} other {da lição}}?"
+msgstr "Sair {kind, select, review {da revisão} test {do teste} exam {do exame} other {da lição}}?"
 
 #. js-lingui-explicit-id
 msgid "lesson.moved"
-msgstr "Avançaste {kind, select, review {nesta revisão} test {neste teste} other {nesta lição}} noutro separador. Continuas a partir daí."
+msgstr "Avançaste {kind, select, review {nesta revisão} test {neste teste} exam {neste exame} other {nesta lição}} noutro separador. Continuas a partir daí."
 
 #. js-lingui-explicit-id
 msgid "lesson.repeat"
@@ -871,6 +1023,10 @@ msgid "path.done"
 msgstr "feita"
 
 #. js-lingui-explicit-id
+msgid "path.exam"
+msgstr "Exame do {level}"
+
+#. js-lingui-explicit-id
 msgid "path.failed"
 msgstr "Por passar"
 
@@ -991,6 +1147,14 @@ msgid "progress.empty"
 msgstr "Quando começares a estudar, vês aqui o tempo, as lições feitas e as palavras aprendidas."
 
 #. js-lingui-explicit-id
+msgid "progress.examBest"
+msgstr "Exame do {level}: melhor nota"
+
+#. js-lingui-explicit-id
+msgid "progress.examLast"
+msgstr "Exame do {level}: última nota"
+
+#. js-lingui-explicit-id
 msgid "progress.goalLine"
 msgstr "A linha tracejada é o teu objetivo: {goal} min por dia."
 
@@ -1008,7 +1172,7 @@ msgstr "Palavras a aprender"
 
 #. js-lingui-explicit-id
 msgid "progress.lesson"
-msgstr "Progresso {kind, select, review {da revisão} test {do teste} other {da lição}}"
+msgstr "Progresso {kind, select, review {da revisão} test {do teste} exam {do exame} other {da lição}}"
 
 #. js-lingui-explicit-id
 msgid "progress.lessons"

@@ -11,17 +11,20 @@ import { closedUnitRefs, useCourse, useUnitTitles, type ClosedUnit } from '../co
 import type { PathItem, PathUnit } from '../course/path.ts';
 import { usePathLabels } from '../course/usePathLabels.ts';
 import { useProgress } from '../progress/progress.ts';
+import { useScoreFormat } from '../progress/useScoreFormat.ts';
 
 interface LevelPathProps {
   level: Course['levels'][number];
   /** Unidades abertas deste nível, e a que vem a seguir. */
   units: readonly PathUnit[];
+  /** Exame do nível, se já existir. */
+  exam?: PathItem | undefined;
   current: PathUnit;
   next?: PathItem;
 }
 
 /** Índice de um nível: as unidades abertas, as que ainda vão abrir e quantas estão por escrever. */
-export function LevelPath({ level, units, current, next }: LevelPathProps) {
+export function LevelPath({ level, units, exam, current, next }: LevelPathProps) {
   const { i18n } = useLingui();
   const { source } = useCourseLanguage();
   const { refs } = useCourse();
@@ -49,7 +52,8 @@ export function LevelPath({ level, units, current, next }: LevelPathProps) {
             <OpenUnitRow
               key={unit.ref.id}
               unit={unit}
-              isCurrent={unit === current}
+              // Se o que vem a seguir é o exame, nenhuma unidade fica em destaque.
+              isCurrent={unit === current && next?.kind !== 'exam'}
               {...(next && { next })}
             />
           ))}
@@ -68,6 +72,7 @@ export function LevelPath({ level, units, current, next }: LevelPathProps) {
             />
           </li>
         ))}
+        {exam && <ExamRow item={exam} isNext={exam === next} />}
         {missing > 0 && (
           <li className="border-rule text-note text-ink-soft border-b py-3 pl-7">
             {i18n._('home.missingUnits', { count: missing })}
@@ -157,9 +162,59 @@ function OpenUnitRow({ unit: { ref, unit, items, ...state }, isCurrent, next }: 
   );
 }
 
+/** O exame, no fim do índice. Não tem número, porque não é uma unidade. */
+function ExamRow({ item, isNext }: { item: PathItem; isNext: boolean }) {
+  const { i18n } = useLingui();
+  const { name } = usePathLabels();
+  const format = useScoreFormat();
+  const { id, state, minutes, isStarted, failed, best } = item;
+  const isLocked = state === 'locked';
+  const note = isLocked
+    ? i18n._('exam.opensAtEnd')
+    : best !== null && i18n._('exam.best', { best: format(best) });
+  const content = (
+    <>
+      <span className="min-w-0 flex-[1_1_9rem]">
+        <span className={`text-title ${isNext ? 'font-strong' : ''}`}>{name(item)}</span>{' '}
+        {note && <span className="text-note text-ink-soft block">{note}</span>}
+      </span>{' '}
+      <span className="text-note text-ink-soft flex items-center gap-2">
+        {isStarted
+          ? i18n._('path.started')
+          : failed
+            ? i18n._('path.failed')
+            : state === 'open' && minutes && i18n._('home.minutes', { minutes })}
+        {state === 'done' && (
+          <span className="text-ink">
+            <Icon name="correct" size="small" label={i18n._('exam.done')} />
+          </span>
+        )}
+        {isLocked && <Icon name="lock" size="small" label={i18n._('exam.locked')} />}
+      </span>
+    </>
+  );
+  const row = 'flex min-h-touch flex-wrap items-center justify-between gap-x-3 py-3 pl-7';
+  return (
+    <li className="border-rule border-b">
+      {isLocked ? (
+        <div className={row}>{content}</div>
+      ) : (
+        <Link
+          to="/lesson/$lessonId"
+          params={{ lessonId: id }}
+          {...(isNext && { 'aria-current': 'step' as const })}
+          className={`${row} hover:bg-rule/40`}
+        >
+          {content}
+        </Link>
+      )}
+    </li>
+  );
+}
+
 function FailedTest({ item: { id, failed, isStarted } }: { item: PathItem }) {
   const { i18n } = useLingui();
-  const best = new Intl.NumberFormat(i18n.locale, { style: 'percent' }).format(failed?.best ?? 0);
+  const best = useScoreFormat()(failed?.best ?? 0);
   return (
     <p className="text-note flex flex-wrap items-center justify-between gap-x-4 pb-1 pl-7">
       <span>{i18n._('path.testFailed', { best })}</span>
