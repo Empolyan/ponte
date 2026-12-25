@@ -242,7 +242,7 @@
   {
     "id": "a1-u09.l4",
     "title": "Aberto ou fechado?",
-    "goal": "Perceber o horário de uma loja e dizer quando uma coisa começa e acaba.",
+    "goal": "Perceber o horário de uma loja e dizer quando uma coisa começa e a que horas acabas.",
     "minutes": 10,
     "steps": [
       {

@@ -344,7 +344,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "São cinco sílabas, e a força está na penúltima: «du-pă-a-MIA-ză»."
+        "text": "São cinco sílabas, e a força está na penúltima: «du-pă-a-MIÁ-ză», com um «i» breve colado ao «a»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/dup%C4%83-amiaz%C4%83"]
@@ -368,7 +368,7 @@
     "examples": [
       {
         "target": "O seară bună!",
-        "source": "Tenha uma boa noite!"
+        "source": "Uma boa noite!"
       }
     ],
     "notes": [
@@ -512,6 +512,10 @@
       {
         "kind": "usage",
         "text": "Também quer dizer «seguro» e «certo»."
+      },
+      {
+        "kind": "usage",
+        "text": "Não confundas com [[singur]], «sozinho»: só muda um «n»."
       },
       {
         "kind": "pronunciation",
@@ -756,8 +760,8 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Lecția începe la cinci.",
-        "source": "A aula começa às cinco."
+        "target": "Mâine încep la nouă.",
+        "source": "Amanhã começo às nove."
       }
     ],
     "notes": [
@@ -802,8 +806,12 @@
         "text": "É do modelo de [[a asculta]], sem [[-ez]]."
       },
       {
+        "kind": "usage",
+        "text": "Usa-se com a pessoa que acaba o que está a fazer, como no exemplo. Quando é uma aula ou um filme que acaba, o romeno usa outra construção, que fica para mais tarde."
+      },
+      {
         "kind": "pronunciation",
-        "text": "A força não está onde esperas: [[termin]] é «TÊR-min» e [[termini]] é «TÊR-mini», com um «i» final muito leve."
+        "text": "A força não está onde esperas: [[termin]] é «TÊR-min». [[Termini]] soa quase igual, só com um «i» final muito leve."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/termina"]
@@ -966,8 +974,8 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Astăzi este un concert în piață.",
-        "source": "Hoje há um concerto na praça."
+        "target": "Am două bilete la concert.",
+        "source": "Tenho dois bilhetes para o concerto."
       }
     ],
     "notes": [

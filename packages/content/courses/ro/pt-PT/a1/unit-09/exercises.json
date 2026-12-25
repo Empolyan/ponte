@@ -406,7 +406,7 @@
         "answers": ["noaptea"]
       }
     ],
-    "explanation": "Não se põe preposição nenhuma, só o artigo no fim. O [[ă]] final passa a [[a]], e [[noapte]] junta um [[-a]]."
+    "explanation": "O mais simples é o artigo no fim, sem preposição: o [[ă]] final passa a [[a]], e [[noapte]] junta um [[-a]]. Também existem [[de dimineață]] e [[după-amiază]], sem artigo."
   },
   {
     "id": "a1-u09.ex.016",
@@ -506,7 +506,9 @@
     "bank": ["lucru", "prânz", "din", "prânzul", "până", "lucrez", "nouă", "de", "la", "la"],
     "answers": [
       ["lucrez", "de", "la", "nouă", "până", "la", "prânz"],
-      ["de", "la", "nouă", "până", "la", "prânz", "lucrez"]
+      ["de", "la", "nouă", "până", "la", "prânz", "lucrez"],
+      ["lucrez", "de", "la", "nouă", "la", "prânz"],
+      ["de", "la", "nouă", "la", "prânz", "lucrez"]
     ],
     "sentence": "Lucrez de la nouă până la prânz.",
     "explanation": "[[La]] aparece no princípio e no fim: [[de la nouă până la prânz]]. Depois dele, [[prânz]] vem sem artigo. [[Lucru]] é «coisa»; «trabalho», do verbo, é [[lucrez]]."
@@ -522,8 +524,10 @@
     "prompt": "Dimineața lucrez și seara citesc.",
     "answers": [
       "De manhã trabalho e à noite leio.",
-      "(De manhã|Pela manhã|Às manhãs) (eu )trabalho(,| e|, e) (à noite|às noites|ao serão|ao fim do dia) (eu )leio.",
-      "(Eu )trabalho (de manhã|pela manhã) e leio (à noite|ao serão|ao fim do dia)."
+      "(De manhã|Pela manhã) (eu )trabalho(,| e|, e) (à noite|de noite|às noites|ao serão|ao fim do dia|ao fim da tarde) (eu )leio.",
+      "Às manhãs (eu )trabalho(,| e|, e) (à noite|de noite|às noites|ao serão|ao fim do dia|ao fim da tarde) (eu )leio.",
+      "(Eu )trabalho (de manhã|pela manhã) e leio (à noite|de noite|ao serão|ao fim do dia|ao fim da tarde).",
+      "(Eu )trabalho (de manhã|pela manhã) e (à noite|de noite|ao serão) leio."
     ],
     "explanation": "[[Dimineața]] é «de manhã» e [[seara]] é «à noite»: em português entram as preposições que o romeno não tem."
   },
@@ -549,7 +553,7 @@
         "answers": ["dimineața", "de dimineață"]
       }
     ],
-    "explanation": "«Chegas» é [[ajungi]], com a terminação de [[tu]]. «Da manhã» é só [[dimineața]], com artigo e sem preposição."
+    "explanation": "«Chegas» é [[ajungi]], com a terminação de [[tu]]. «Da manhã» diz-se [[dimineața]], com o artigo no fim."
   },
   {
     "id": "a1-u09.ex.021",
@@ -699,8 +703,8 @@
     "prompt": "Hoje à noite fico em casa.",
     "answers": [
       "Diseară stau acasă.",
-      "(Diseară|Astă-seară|În seara asta|În seara aceasta) (eu )(stau|rămân) acasă.",
-      "(Eu )(stau|rămân) acasă (diseară|astă-seară|în seara asta|în seara aceasta)."
+      "(Diseară|Deseară|Astă-seară|În seara asta|În seara aceasta) (eu )(stau|rămân) acasă.",
+      "(Eu )(stau|rămân) acasă (diseară|deseară|astă-seară|în seara asta|în seara aceasta)."
     ],
     "explanation": "«Hoje à noite» é uma só palavra: [[diseară]]. «Fico» é [[stau]], e «em casa» é [[acasă]], sem [[la]] nem [[în]]."
   },
@@ -1044,7 +1048,7 @@
       "Biblioteca( este| e|-i) deschisă de la (ora |)(nouă|9) (până la|la) (ora |)(opt|8).",
       "Biblioteca( este| e|-i) deschisă între (orele |)(nouă|9) și (opt|8)."
     ],
-    "explanation": "[[Bibliotecă]] é feminino: [[deschisă]], com [[ă]]. «Das nove às oito» pede [[la]] das duas vezes: [[de la nouă până la opt]]."
+    "explanation": "[[Bibliotecă]] é feminino: [[deschisă]], com [[ă]]. Com [[de la]], a segunda hora também leva [[la]]: [[de la nouă până la opt]]."
   },
   {
     "id": "a1-u09.ex.039",
@@ -1061,7 +1065,7 @@
       ["are", "trenul", "douăzeci", "de", "minute", "întârziere"]
     ],
     "sentence": "Trenul are douăzeci de minute întârziere.",
-    "explanation": "O atraso «tem-se»: [[are]]. A partir de vinte entra [[de]] antes do nome: [[douăzeci de minute]]. O nosso «de atraso» é só [[întârziere]]. [[Ore]] são horas."
+    "explanation": "O atraso «tem-se»: [[are]]. A partir de vinte entra [[de]] antes do nome: [[douăzeci de minute]]. Aqui, o nosso «de atraso» fica só [[întârziere]]. [[Ore]] são horas."
   },
   {
     "id": "a1-u09.ex.040",
@@ -1074,7 +1078,7 @@
     "prompt": "Lecția începe la patru fără un sfert.",
     "answers": [
       "A aula começa às quatro menos um quarto.",
-      "A (aula|lição) (começa|vai começar) (às quatro menos um quarto|às 4 menos um quarto|a um quarto para as quatro|a um quarto das quatro|às três e quarenta e cinco|às três e três quartos|às 3:45|às 3h45|às 15:45|às 15h45|às quinze e quarenta e cinco)."
+      "A (aula|lição) (começa|vai começar) (às quatro menos um quarto|às 4 menos um quarto|às quatro menos quinze|a um quarto para as quatro|às três e quarenta e cinco|às três e três quartos|às 3:45|às 3h45|às 15:45|às 15h45|às quinze e quarenta e cinco)."
     ],
     "explanation": "[[Patru fără un sfert]] é um quarto de hora antes das quatro, e não depois. [[Începe]] é «começa»."
   },
@@ -1285,7 +1289,8 @@
     "answers": [
       ["am", "un", "mesaj", "de", "la", "Ioana", "întâlnirea", "este", "la", "unsprezece"],
       ["am", "un", "mesaj", "de", "la", "Ioana", "la", "unsprezece", "este", "întâlnirea"],
-      ["am", "de", "la", "Ioana", "un", "mesaj", "întâlnirea", "este", "la", "unsprezece"]
+      ["am", "de", "la", "Ioana", "un", "mesaj", "întâlnirea", "este", "la", "unsprezece"],
+      ["de", "la", "Ioana", "am", "un", "mesaj", "întâlnirea", "este", "la", "unsprezece"]
     ],
     "sentence": "Am un mesaj de la Ioana: întâlnirea este la unsprezece.",
     "explanation": "A reunião de que se fala leva artigo: [[întâlnirea]]. A mensagem vem de uma pessoa: [[de la]]. Às onze é [[la unsprezece]]."
@@ -1483,7 +1488,7 @@
     "direction": "sourceToTarget",
     "prompt": "É uma hora e dez.",
     "answers": ["E ora unu și zece.", "(E|Este) (ora |ceasul |)(unu|1) și (zece|10)( minute|)."],
-    "explanation": "Para a uma, diz-se [[ora unu]], com o número de contar. Os minutos juntam-se com [[și]]."
+    "explanation": "Para a uma, diz-se [[ora unu]], com o número de contar: [[o oră]] é uma hora de duração. Os minutos juntam-se com [[și]]."
   },
   {
     "id": "a1-u09.ex.055",
@@ -1502,7 +1507,7 @@
         "answers": ["Pe"]
       }
     ],
-    "explanation": "«Claro» é [[sigur]]. «Até amanhã» é [[pe mâine]]: aqui, [[pe]] não quer dizer «em cima de»."
+    "explanation": "«Claro» é [[sigur]]. «Até amanhã» é uma despedida fixa, [[pe mâine]]: aqui o «até» não é [[până]], e [[pe]] não quer dizer «em cima de»."
   },
   {
     "id": "a1-u09.ex.056",
@@ -1536,7 +1541,8 @@
       ["seara", "stăm", "acasă", "și", "citim"],
       ["stăm", "acasă", "și", "citim", "seara"],
       ["stăm", "acasă", "seara", "și", "citim"],
-      ["seara", "citim", "și", "stăm", "acasă"]
+      ["seara", "citim", "și", "stăm", "acasă"],
+      ["stăm", "seara", "acasă", "și", "citim"]
     ],
     "sentence": "Seara stăm acasă și citim.",
     "explanation": "«À noite» é só [[seara]], com artigo e sem [[în]]. «Ficamos» é [[stăm]]; [[stau]] é «fico» ou «ficam»."
@@ -1883,7 +1889,11 @@
       ["farmacia", "este", "deschisă", "de", "la", "opt", "până", "la", "zece"],
       ["de", "la", "opt", "până", "la", "zece", "farmacia", "este", "deschisă"],
       ["de", "la", "opt", "până", "la", "zece", "este", "deschisă", "farmacia"],
-      ["este", "deschisă", "farmacia", "de", "la", "opt", "până", "la", "zece"]
+      ["este", "deschisă", "farmacia", "de", "la", "opt", "până", "la", "zece"],
+      ["farmacia", "este", "deschisă", "de", "la", "opt", "la", "zece"],
+      ["de", "la", "opt", "la", "zece", "farmacia", "este", "deschisă"],
+      ["de", "la", "opt", "la", "zece", "este", "deschisă", "farmacia"],
+      ["este", "deschisă", "farmacia", "de", "la", "opt", "la", "zece"]
     ],
     "sentence": "Farmacia este deschisă de la opt până la zece.",
     "explanation": "[[Farmacie]] é feminino: com artigo é [[farmacia]], e o adjetivo é [[deschisă]]. Com as horas, [[la]] aparece duas vezes."
