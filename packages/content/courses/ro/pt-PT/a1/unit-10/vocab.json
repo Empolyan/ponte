@@ -24,7 +24,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "É só a bebida. O café onde se bebe é [[cafenea]]."
+        "text": "Não é o sítio: o café onde se bebe é [[cafenea]]."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/cafea"]
@@ -194,7 +194,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "«Ao pequeno-almoço» é [[la micul-dejun]], com o artigo no meio. Aprende a expressão inteira."
+        "text": "«Ao pequeno-almoço» é [[la micul-dejun]], com o artigo no meio: [[dejun]] vem acompanhado de [[mic]], e um nome acompanhado guarda o artigo. Aprende a expressão inteira."
       },
       {
         "kind": "usage",
@@ -300,6 +300,10 @@
       }
     ],
     "notes": [
+      {
+        "kind": "usage",
+        "text": "É a palavra geral, e usa-se muito para o queijo branco, fresco ou salgado. O queijo amarelo e duro tem nome próprio: [[cașcaval]]."
+      },
       {
         "kind": "pronunciation",
         "text": "O «n» ouve-se bem: «BRÂN-ză». O «â» soa como o «e» de «de»."
@@ -474,7 +478,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "Diz-se antes de comer, a quem vai comer. Responde-se [[Mulțumesc!]]"
+        "text": "Diz-se antes de comer, a quem vai comer. Responde-se [[Mulțumesc!]] Se a outra pessoa também vai comer, deseja-se o mesmo: [[Poftă bună!]]"
       }
     ],
     "sources": ["https://dexonline.ro/definitie/poft%C4%83"]
@@ -495,7 +499,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "À letra, é «é-me fome». Por agora, aprende a frase inteira."
+        "text": "À letra, é «é-me fome»: não leva [[am]] nem [[sunt]]. Por agora, aprende a frase inteira."
       },
       {
         "kind": "pronunciation",
@@ -726,7 +730,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "O nome chegou pelo grego e pelo italiano e vem de «Portugal»: é a fruta portuguesa."
+        "text": "A palavra veio do grego. Dicionários mais antigos ligam-na ao italiano «portogallo», ou seja, a «Portugal»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/portocal%C4%83"]
@@ -873,8 +877,8 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Un kilogram de cartofi, vă rog.",
-        "source": "Um quilo de batatas, por favor."
+        "target": "Avem două kilograme de mere.",
+        "source": "Temos dois quilos de maçãs."
       }
     ],
     "notes": [
@@ -949,7 +953,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "A força está no início, e o «m» ouve-se: «CUM-păr»."
+        "text": "Em [[cumpăr]], [[cumperi]] e [[cumpără]], a força está no início, e o «m» ouve-se: «CUM-păr». Com [[noi]] e [[voi]] vai para o fim, como em [[ascultăm]]."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/cump%C4%83ra"]
@@ -1011,7 +1015,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "Depois de um verbo não muda: [[vorbesc puțin]]. Antes de um nome, concorda com ele."
+        "text": "Antes de um nome, concorda com ele e tanto é «pouco» como «um pouco de»: [[puțină apă]]. Depois de um verbo não muda: [[vorbesc puțin]]."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/pu%C8%9Bin"]

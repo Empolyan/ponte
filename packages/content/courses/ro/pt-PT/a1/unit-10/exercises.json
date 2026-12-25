@@ -131,7 +131,7 @@
       "grammar": []
     },
     "prompt": "Ao pequeno-almoço bebo chá sem açúcar.",
-    "bank": ["zahăr", "fără", "ceai", "la", "bea", "beau", "ceaiul", "mic-dejun", "micul-dejun"],
+    "bank": ["zahăr", "fără", "ceai", "la", "bea", "beau", "cafea", "mic-dejun", "micul-dejun"],
     "answers": [
       ["la", "micul-dejun", "beau", "ceai", "fără", "zahăr"],
       ["beau", "ceai", "fără", "zahăr", "la", "micul-dejun"],
@@ -227,7 +227,7 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Bebes café com leite?",
-    "answers": ["Bei cafea cu lapte?", "(Tu )bei (cafea|o cafea|cafeaua|cafele) cu lapte?"],
+    "answers": ["Bei cafea cu lapte?", "(Tu )bei (cafea|o cafea|cafeaua) cu lapte?"],
     "explanation": "«Bebes» é [[bei]]. Fala-se de café em geral, por isso não há artigo: [[cafea cu lapte]]."
   },
   {
@@ -289,7 +289,7 @@
       "source": "Ao pequeno-almoço bebo café com leite."
     },
     "alternatives": ["La micul dejun beau cafea cu lapte."],
-    "explanation": "Em [[dejun]], a força está no fim: «dê-JUN». Em [[cafea]], também: «ca-FEA». [[Beau]] é uma só sílaba."
+    "explanation": "Em [[dejun]], a força está no fim e o «n» ouve-se: «dê-JUN». Em [[cafea]], também está no fim: «ca-FEA». [[Beau]] é uma só sílaba."
   },
   {
     "id": "a1-u10.ex.011",
@@ -423,8 +423,8 @@
     "prompt": "Ao almoço como frango.",
     "answers": [
       "La prânz mănânc pui.",
-      "La (prânz|masa de prânz) (eu )mănânc (pui|carne de pui|un pui).",
-      "(Eu )mănânc (pui|carne de pui|un pui) la (prânz|masa de prânz)."
+      "La (prânz|masa de prânz) (eu )mănânc (pui|carne de pui).",
+      "(Eu )mănânc (pui|carne de pui) la (prânz|masa de prânz)."
     ],
     "explanation": "«Ao almoço» é [[la prânz]], sem artigo. «Como» é [[mănânc]], com [[ă]] na primeira sílaba e [[â]] na segunda."
   },
@@ -579,7 +579,7 @@
     "prompt": "Câte ouă mănânci la micul-dejun?",
     "answers": [
       "Quantos ovos comes ao pequeno-almoço?",
-      "Quantos ovos (comes|é que comes|tu comes|comes tu|é que tu comes) (ao|no) pequeno-almoço?",
+      "Quantos ovos (comes|é que comes|comes tu|é que tu comes) (ao|no) pequeno-almoço?",
       "(Ao|No) pequeno-almoço(,|) (comes quantos ovos|quantos ovos comes|quantos ovos é que comes)?",
       "Comes quantos ovos (ao|no) pequeno-almoço?"
     ],
@@ -642,11 +642,11 @@
       },
       {
         "id": "c",
-        "text": "Sunt sete!",
+        "text": "Am sete!",
         "correct": false
       }
     ],
-    "explanation": "«Tenho sede» é uma frase fixa: [[mi-e sete]], sem [[sunt]]. [[Mi-e foame]] é «tenho fome»."
+    "explanation": "«Tenho sede» não se diz com [[am]]: é uma frase fixa, [[mi-e sete]]. [[Mi-e foame]] é «tenho fome»."
   },
   {
     "id": "a1-u10.ex.023",
@@ -716,8 +716,8 @@
       "vocab": ["a1-u10.v.a-vrea", "a1-u10.v.ceai", "a1-u10.v.lapte", "a1-u04.v.pahar"],
       "grammar": ["a1-u10.g.verbos-mesa"]
     },
-    "template": "— {1} un ceai, Ana?\n— Nu, {2} un pahar de lapte, te rog.",
-    "translation": "— Queres um chá, Ana?\n— Não, quero um copo de leite, por favor.",
+    "template": "— {1} un ceai, Sofia?\n— Nu, {2} un pahar de lapte, te rog.",
+    "translation": "— Queres um chá, Sofia?\n— Não, quero um copo de leite, por favor.",
     "blanks": [
       {
         "answers": ["Vrei", "Dorești"]
@@ -852,7 +852,8 @@
     "answers": [
       "Tenho muita fome. Vamos comer?",
       "(Tenho|Estou com) (muita|imensa) fome. (Vamos comer|Comemos)?",
-      "(Tenho|Estou com) uma fome enorme. (Vamos comer|Comemos)?"
+      "(Tenho|Estou com) uma fome enorme. (Vamos comer|Comemos)?",
+      "Estou (cheio|cheia) de fome. (Vamos comer|Comemos)?"
     ],
     "explanation": "[[Mi-e foame]] é «tenho fome», e [[foarte]] junta-lhe o «muita». [[Mâncăm?]] é «vamos comer?», tal como [[mergem?]] é «vamos?»."
   },
@@ -1214,7 +1215,7 @@
       "source": "Um quilo de tomates, por favor!"
     },
     "alternatives": [],
-    "explanation": "Em [[kilogram]], a força está no fim: «qui-lô-GRAM». [[Roșii]] acaba num «i» que se ouve bem."
+    "explanation": "Em [[kilogram]], a força está no fim, e o «m» diz-se com os lábios fechados: «qui-lô-GRAM». [[Roșii]] acaba num «i» que se ouve bem."
   },
   {
     "id": "a1-u10.ex.044",
@@ -1379,7 +1380,7 @@
       ],
       "grammar": []
     },
-    "prompt": "Cumpărături:\n– două pâini\n– 1 kg de mere\n– puțină brânză\n– șase ouă",
+    "prompt": "Listă de cumpărături:\n– două pâini\n– 1 kg de mere\n– puțină brânză\n– șase ouă",
     "promptSide": "target",
     "optionsSide": "source",
     "options": [
@@ -1420,10 +1421,11 @@
     "prompt": "doze ovos, meio quilo de queijo, leite e pão (a tua lista de compras)",
     "answers": [
       "douăsprezece ouă, o jumătate de kilogram de brânză, lapte și pâine",
-      "(douăsprezece|12) ouă, (o jumătate de|jumătate de|jumate de|1/2|½) (kilogram|kil|kilo|kg) de brânză, lapte și pâine",
-      "(douăsprezece|12) ouă, (500 de grame|500 g) de brânză, lapte și pâine"
+      "(douăsprezece|12) ouă, (o jumătate de|jumătate de|o jumate de|jumate de|1/2|½) (kilogram|kil|kilo|kg) de brânză, lapte și pâine",
+      "(douăsprezece|12) ouă, (500 de grame|500 g) de brânză, lapte și pâine",
+      "(douăsprezece|12) ouă, (1/2 kg|½ kg|500 g) brânză, lapte și pâine"
     ],
-    "explanation": "[[Ouă]] é o plural de um neutro: «doze» é [[douăsprezece]]. «Meio quilo» é «uma metade de quilo», [[o jumătate de kilogram]], e o queijo liga-se com mais um [[de]]."
+    "explanation": "[[Ouă]] é o plural de um neutro: «doze» é [[douăsprezece]]. «Meio quilo» é «uma metade de quilo», [[o jumătate de kilogram]], e o queijo liga-se com mais um [[de]]. Numa lista, depois de [[kg]], o [[de]] salta muitas vezes; por extenso e a falar, fica."
   },
   {
     "id": "a1-u10.ex.050",
@@ -1500,7 +1502,7 @@
       "source": "Compro fruta e legumes no mercado."
     },
     "alternatives": ["Cumpăr fructe și legume la piață."],
-    "explanation": "Em romeno, compra-se «do mercado»: [[de la piață]]. Em [[cumpăr]], a força está no início, «CUM-păr»; em [[legume]], está no [[u]], e o [[e]] final ouve-se."
+    "explanation": "Em romeno, compra-se muitas vezes «do mercado»: [[de la piață]]. Também ouves [[din piață]]. Em [[cumpăr]], a força está no início, «CUM-păr»; em [[legume]], está no [[u]], e o [[e]] final ouve-se."
   },
   {
     "id": "a1-u10.ex.054",
@@ -1791,7 +1793,7 @@
       "target": "O jumătate de kilogram de brânză, vă rog.",
       "source": "Meio quilo de queijo, por favor."
     },
-    "alternatives": ["Jumătate de kilogram de brânză, vă rog."],
+    "alternatives": [],
     "explanation": "Há dois [[de]]: a metade é de um quilo, e o quilo é de queijo. [[Brânză]] tem [[â]] no meio e [[ă]] no fim."
   },
   {
@@ -1899,7 +1901,7 @@
         "source": "jantar"
       }
     ],
-    "explanation": "[[Pui]] é o frango e [[pește]] é o peixe. [[Roșie]] é o tomate, e [[cină]] não tem nada a ver com [[cine]], «quem»."
+    "explanation": "[[Pui]] é o frango e [[pește]] é o peixe. [[Roșie]] é o tomate. [[Cină]], com [[ă]], é o jantar; [[cine]], com [[e]], é «quem»."
   },
   {
     "id": "a1-u10.ex.066",
@@ -1980,7 +1982,7 @@
           },
           {
             "id": "c",
-            "text": "20 de lei",
+            "text": "20 lei",
             "correct": false
           }
         ]
@@ -2178,8 +2180,9 @@
     "prompt": "Compro meio quilo de tomates e uns legumes.",
     "answers": [
       "Cumpăr o jumătate de kilogram de roșii și niște legume.",
-      "(Eu )(cumpăr|iau) (o jumătate|jumătate|jumate) de (kilogram|kil|kilo|kg) de roșii și (niște|câteva) legume.",
-      "(Eu )(cumpăr|iau) (niște|câteva) legume și (o jumătate|jumătate|jumate) de (kilogram|kil|kilo|kg) de roșii."
+      "(Eu )(cumpăr|iau) (o jumătate|jumătate|o jumate|jumate) de (kilogram|kil|kilo|kg) de roșii și (niște|câteva) legume.",
+      "(Eu )(cumpăr|iau) (niște|câteva) legume și (o jumătate|jumătate|o jumate|jumate) de (kilogram|kil|kilo|kg) de roșii.",
+      "(Eu )(cumpăr|iau) (500 de grame|500 g) de roșii și (niște|câteva) legume."
     ],
     "explanation": "«Meio quilo de» é [[o jumătate de kilogram de]], com dois [[de]]. [[Roșie]] faz [[roșii]] no plural, e «uns» é [[niște]]."
   },

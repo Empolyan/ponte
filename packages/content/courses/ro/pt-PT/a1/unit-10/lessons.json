@@ -272,6 +272,12 @@
         "exercise": "a1-u10.ex.035"
       },
       {
+        "id": "a1-u10.l4.s15",
+        "type": "tip",
+        "title": "Quanto é?",
+        "body": "Para saber a conta, pergunta-se [[Cât face?]], à letra «quanto faz?». O preço de cada quilo diz-se como em português, com artigo: [[cinci lei kilogramul]], «cinco lei o quilo»."
+      },
+      {
         "id": "a1-u10.l4.s06",
         "type": "dialogue",
         "dialogue": "a1-u10.d.mercado"

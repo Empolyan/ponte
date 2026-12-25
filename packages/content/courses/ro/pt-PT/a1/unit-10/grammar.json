@@ -18,7 +18,7 @@
           ["[[tu]]", "[[mănânci]]", "[[bei]]", "[[iei]]"],
           ["[[el]], [[ea]]", "[[mănâncă]]", "[[bea]]", "[[ia]]"],
           ["[[noi]]", "[[mâncăm]]", "[[bem]]", "[[luăm]]"],
-          ["[[voi]]", "[[mâncați]]", "[[beți]]", "[[luați]]"],
+          ["[[voi]], [[dumneavoastră]]", "[[mâncați]]", "[[beți]]", "[[luați]]"],
           ["[[ei]], [[ele]]", "[[mănâncă]]", "[[beau]]", "[[iau]]"]
         ]
       }
@@ -47,6 +47,11 @@
         "wrong": "Tu ia un ceai?",
         "right": "Tu iei un ceai?",
         "why": "[[Ia]] é para [[el]] e [[ea]]. Com [[tu]], é [[iei]]."
+      },
+      {
+        "wrong": "Ei vreau două ceaiuri.",
+        "right": "Ei vor două ceaiuri.",
+        "why": "[[Vreau]] é só para [[eu]]. Com [[ei]], este verbo não faz como [[a bea]]: é [[vor]]."
       }
     ]
   },
@@ -56,7 +61,7 @@
     "summary": "Depois de uma medida vem [[de]]: [[un kilogram de mere]]. Sem medida, [[niște]] é «uns» e «umas» e não muda. [[Mult]] e [[puțin]] vêm logo antes do nome e concordam com ele.",
     "explanation": [
       "Uma medida pode ser um quilo, um copo ou uma metade: [[un pahar de lapte]], [[o jumătate de kilogram de brânză]].",
-      "O género é o da palavra romena, e os neutros fazem o costume: masculino no singular, [[mult lapte]], e feminino no plural, [[multe ouă]].",
+      "O género é o da palavra romena, e os neutros seguem a regra do costume: masculino no singular, [[mult lapte]], e feminino no plural, [[multe ouă]].",
       "«Fruta» não se conta em português, mas em romeno sim: «muita fruta» é [[multe fructe]].",
       "[[Foarte]] vem antes de palavras como [[bun]], [[bine]] ou [[aproape]]: [[foarte bun]], [[foarte aproape]]. [[Mi-e foarte sete]] é uma frase fixa e foge a esta regra."
     ],
