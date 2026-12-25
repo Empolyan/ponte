@@ -45,6 +45,8 @@ export interface Walk {
   steps: readonly Step[];
   /** Nos testes: há uma entrada antes da primeira pergunta e os erros não voltam. */
   isTest?: boolean;
+  /** Botão da entrada, se não for o de um teste. */
+  startLabel?: string;
   /** Exercícios gerados, que não estão no curso. */
   exercises?: ReadonlyMap<string, Exercise>;
 }
@@ -190,7 +192,7 @@ export async function walkLesson(
   const queue = [...lesson.steps];
   if (lesson.isTest && from === 0) {
     await onScreen?.(`${lesson.id} intro`);
-    await button(page, 'Começar o teste').click();
+    await button(page, lesson.startLabel ?? 'Começar o teste').click();
   }
   for (let index = from; index < Math.min(queue.length, until); index++) {
     const step = queue[index];
