@@ -38,6 +38,8 @@ const ADVANCES: [width: number, characters: string][] = [
 ];
 const widths = new Map(ADVANCES.flatMap(([width, chars]) => Array.from(chars, (c) => [c, width])));
 const SPACE = 0.25;
+/** Ysabeau parece mais pequena do que Commissioner: no meio de uma frase cresce um pouco. */
+export const INLINE_SIZE = 1.1875;
 export const GAP_WIDTH = 1.05;
 
 /** O aperto entre letras (-0,025em) desconta-se quase todo; o resto fica de folga. */
@@ -48,6 +50,17 @@ export const textWidth = (text: string) =>
     (sum, character) => sum + (widths.get(character) ?? 80) - TRACKING * 100,
     0,
   ) / 100;
+
+/** Uma terminação ou um prefixo soltos, com a pontuação que tiverem colada: `-ul,`, «-s», `doi-`. */
+export const ENDINGS = /(\S*(?:(?<![\p{L}\p{N}])-\p{L}|\p{L}-(?![\p{L}\p{N}]))\S*)/u;
+/** Até esta largura, em em, uma palavra com hífen cabe em qualquer linha. */
+const SHORT = 5;
+
+/** O browser deixa partir a linha a seguir a um hífen: `-ul` e `n-am` ficavam em duas. */
+export function isKeptTogether(word: Word) {
+  const text = word.map((piece) => ('gap' in piece ? '' : piece.text)).join('');
+  return ENDINGS.test(text) || (text.includes('-') && textWidth(text) < SHORT);
+}
 
 function wordWidth(word: Word, gaps: readonly (string | null)[]) {
   return word.reduce((sum, piece) => {

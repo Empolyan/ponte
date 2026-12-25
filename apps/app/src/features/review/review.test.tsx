@@ -12,6 +12,7 @@ import { createMemoryStorage } from '../../storage/memoryStorage.ts';
 import type { StorageAdapter } from '../../storage/storageAdapter.ts';
 import { makeUnit, word } from '../../test/course.ts';
 import { installSpeech, removeSpeech, type FakeSynth } from '../../test/fakeSpeech.ts';
+import { failedTest, lessonsDone, progressWith } from '../../test/progress.ts';
 import { renderApp } from '../../test/renderApp.tsx';
 import { heading, press } from '../../test/renderLesson.tsx';
 import { DAY, runSession, study, timeZone } from '../../test/study.ts';
@@ -112,7 +113,8 @@ describe('o que há para rever', () => {
 
     await open('/', storageOf(progress));
     expect(await reviewLink()).toHaveAttribute('href', '/lesson/daily-review');
-    expect(screen.getByText('3 palavras para rever')).toBeVisible();
+    // A mesma conta nos dois ecrãs.
+    expect(screen.getByText('3 palavras e 1 nota para rever')).toBeVisible();
     // A lição nova continua a ser o destaque.
     expect(screen.getByRole('link', { name: 'Continuar' })).toHaveAttribute(
       'href',
@@ -215,7 +217,7 @@ describe('fazer a revisão', () => {
       expect(screen.getByText(`${total - 1} de ${total} certas à primeira`)).toBeVisible();
       expect(screen.getByText('Acertaste quando voltou.')).toBeVisible();
       expect(await screen.findByText(/ficou guardado/)).toBeVisible();
-      expect(screen.getByRole('link', { name: 'A seguir: Lição 2' })).toHaveAttribute(
+      expect(screen.getByRole('link', { name: 'A seguir: Lição 2 da unidade 1' })).toHaveAttribute(
         'href',
         '/lesson/t-u01.l2',
       );
@@ -294,6 +296,28 @@ describe('fazer a revisão', () => {
     expect(screen.queryByText('Revisão terminada')).toBeNull();
   });
 
+  it('«Rever mais» deixado a meio não é uma dívida: o dia continua feito e retoma-se ali', async () => {
+    const storage = storageOf(studied(['t-u01.l1', 't-u01.l2'], 1));
+    const { unmount } = await open('/lesson/daily-review', storage);
+    await screen.findByRole('progressbar');
+    for (let i = 0; i < 4; i++) await answer();
+    await press('Rever mais');
+    await answer();
+    const position = screen.getByRole('progressbar').getAttribute('aria-valuetext') ?? '';
+    expect(position).toMatch(/^1 de /);
+    await userEvent.click(screen.getByRole('link', { name: 'Fechar a revisão' }));
+    expect(await screen.findByText('Revisão de hoje feita')).toBeVisible();
+    expect(screen.queryByText('Revisão a meio')).toBeNull();
+    unmount();
+
+    await open('/review', storage);
+    expect(await screen.findByText('Revisão de hoje feita')).toBeVisible();
+    expect(screen.getByRole('main')).not.toHaveTextContent(/a meio|Falta/);
+    await userEvent.click(screen.getByRole('link', { name: 'Rever mais' }));
+    expect(await screen.findByText('Continuas onde ficaste.')).toBeVisible();
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuetext', position);
+  });
+
   it('com planos diferentes em dois separadores, o atrasado passa para o plano do outro', async () => {
     const storage = storageOf(studied(['t-u01.l1', 't-u01.l2'], 1));
     // Um separador abriu quando ainda não havia voz.
@@ -332,6 +356,46 @@ describe('fazer a revisão', () => {
     const { router } = await open('/lesson/daily-review');
     expect(await screen.findByText(/voltam aqui no dia certo/)).toBeVisible();
     expect(router.state.location.pathname).toBe('/review');
+  });
+});
+
+describe('o que vem a seguir, no resumo', () => {
+  const lessons = ['l1', 'l2', 'l3', 'l4'];
+  const next = () => screen.findByRole('link', { name: /^A seguir/ });
+
+  it('depois da revisão diária, diz de que unidade é a revisão', async () => {
+    // Só a revisão da unidade 1 está por fazer.
+    const progress = { ...studied(['t-u01.l1'], 2), ...lessonsDone('t-u01', lessons) };
+    await open('/lesson/daily-review', storageOf(progress));
+    await screen.findByRole('progressbar');
+    for (let i = 0; i < 4; i++) await answer();
+    expect(heading('Revisão terminada')).toBeInTheDocument();
+    expect(await next()).toHaveAccessibleName('A seguir: Revisão da unidade 1');
+    expect(await next()).toHaveAttribute('href', '/lesson/t-u01.rev');
+  });
+
+  it('com um teste antigo por passar, diz de que unidade é o teste', async () => {
+    const progress = progressWith([], {
+      lessons: {
+        ...lessonsDone('t-u01').lessons,
+        't-u01.test': failedTest,
+        ...lessonsDone('t-u02', [...lessons, 'rev']).lessons,
+      },
+    });
+    await open('/lesson/t-u02.test', storageOf(progress));
+    await userEvent.click(await screen.findByRole('button', { name: 'Começar o teste' }));
+    for (let i = 0; i < 5; i++) await answer();
+    expect(heading('Passaste no teste')).toBeInTheDocument();
+    expect(await next()).toHaveAccessibleName('A seguir: Teste da unidade 1');
+    expect(await next()).toHaveAttribute('href', '/lesson/t-u01.test');
+  });
+
+  it('dentro da mesma unidade, chega dizer o que é', async () => {
+    await open('/lesson/t-u01.rev', storageOf(progressWith([], lessonsDone('t-u01', lessons))));
+    await screen.findByRole('progressbar');
+    for (let i = 0; i < 4; i++) await answer();
+    expect(heading('Revisão terminada')).toBeInTheDocument();
+    expect(await next()).toHaveAccessibleName('A seguir: Teste');
   });
 });
 
@@ -391,7 +455,7 @@ describe('palavra sem exercício no curso', () => {
     await userEvent.type(screen.getByRole('textbox'), 'cu placere');
     await press('Verificar');
     expect(screen.getByText('Quase certo.')).toBeVisible();
-    expect(screen.getByText('Falta o arco por cima do «a».')).toBeVisible();
+    expect(screen.getByText(/^Falta o arco/)).toHaveTextContent('por cima do «a»: «ă».');
     await press('Continuar');
     expect(heading('Revisão terminada')).toBeInTheDocument();
     expect(screen.getByText('cu plăcere').closest('[lang]')).toHaveAttribute('lang', 'ro');

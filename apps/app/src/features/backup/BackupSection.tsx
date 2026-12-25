@@ -1,4 +1,5 @@
 import { useLingui } from '@lingui/react';
+import { useRef } from 'react';
 import { FileTrigger } from 'react-aria-components';
 import { Button } from '../../components/Button.tsx';
 import { Card } from '../../components/Card.tsx';
@@ -27,7 +28,7 @@ export function BackupSection() {
   const { log } = useBackupLog();
   const { exportProgress, outcome, clear } = useExport();
   const { state, choose, cancel, join, replace } = useImport();
-  const isBusy = state.step === 'reading' || state.step === 'joining';
+  const importRef = useRef<HTMLButtonElement>(null);
   return (
     <section className="mt-2 flex flex-col gap-3">
       <h2 className="text-title font-strong">{i18n._('backup.title')}</h2>
@@ -53,7 +54,8 @@ export function BackupSection() {
             void choose(file);
           }}
         >
-          <Button variant="secondary" isDisabled={isBusy}>
+          {/* Sempre ativo: desativado enquanto lê o ficheiro, perdia o foco para o princípio da página. */}
+          <Button ref={importRef} variant="secondary">
             {i18n._('backup.import')}
           </Button>
         </FileTrigger>
@@ -74,10 +76,19 @@ export function BackupSection() {
             <ExportMessage outcome={outcome} />
           </Card>
         )}
-        {isBusy && <p>{i18n._('import.reading')}</p>}
+        {(state.step === 'reading' || state.step === 'joining') && (
+          <p>{i18n._('import.reading')}</p>
+        )}
         {(state.step === 'rejected' || state.step === 'blocked' || state.step === 'joined') && (
           <Card>
-            <ImportMessage state={state} onReplace={(choice) => void replace(choice)} />
+            <ImportMessage
+              state={state}
+              onReplace={(choice) => {
+                // A mensagem vai mudar, e o botão que tem o foco desaparece com ela.
+                importRef.current?.focus();
+                void replace(choice);
+              }}
+            />
           </Card>
         )}
       </div>

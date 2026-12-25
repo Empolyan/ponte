@@ -1,7 +1,21 @@
 import { useCourseLanguage } from './courseLanguage.ts';
+import { ENDINGS } from './fitText.ts';
 import { TargetText } from './TargetText.tsx';
 
 const TOKEN = /(\[\[.+?\]\]|\*\*.+?\*\*|\*.+?\*)/;
+
+/** Uma terminação («-s») fica inteira na mesma linha. */
+const keepEndings = (text: string) =>
+  // `split` com grupo devolve, alternados, o texto e o que o grupo apanhou.
+  text.split(ENDINGS).map((part, index) =>
+    index % 2 === 1 ? (
+      <span key={index} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
 
 /** Texto do curso: `**negrito**`, `*itálico*` e `[[língua-alvo]]`. `isStrong` é para títulos. */
 export function RichText({ text, isStrong = false }: { text: string; isStrong?: boolean }) {
@@ -15,7 +29,7 @@ export function RichText({ text, isStrong = false }: { text: string; isStrong?: 
         if (part.startsWith('**')) {
           return (
             <strong key={index} className="font-strong">
-              {part.slice(2, -2)}
+              {keepEndings(part.slice(2, -2))}
             </strong>
           );
         }
@@ -23,11 +37,11 @@ export function RichText({ text, isStrong = false }: { text: string; isStrong?: 
         if (part.startsWith('*') && part.length > 2) {
           return (
             <em key={index} className="font-strong not-italic">
-              {part.slice(1, -1)}
+              {keepEndings(part.slice(1, -1))}
             </em>
           );
         }
-        return part;
+        return keepEndings(part);
       })}
     </span>
   );

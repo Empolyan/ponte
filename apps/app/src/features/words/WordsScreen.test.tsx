@@ -51,6 +51,17 @@ it.each([
   expect(shown()).toEqual(expected);
 });
 
+it('sem resultados, limpa a pesquisa e volta ao princípio da lista', async () => {
+  await renderApp('/words', firstLesson());
+  await userEvent.type(await screen.findByRole('searchbox'), 'xyz');
+  await userEvent.click(screen.getByRole('button', { name: 'Limpar pesquisa e filtros' }));
+  await waitFor(() => {
+    expect(shown().length).toBeGreaterThan(1);
+  });
+  expect(screen.getByRole('searchbox')).toHaveValue('');
+  expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
+});
+
 it('filtra por estado e guarda os filtros ao abrir uma ficha', async () => {
   const { router } = await renderApp('/words', firstLesson());
   await screen.findByRole('searchbox');

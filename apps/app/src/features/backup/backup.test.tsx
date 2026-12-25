@@ -153,7 +153,9 @@ describe('importar', () => {
     });
     expect(within(dialog).getByText('Cópia feita a 22 de março')).toBeVisible();
     expect(
-      within(dialog).getByText('Junta-se ao que já tens neste dispositivo. Nada se perde.'),
+      within(dialog).getByText(
+        'Junta-se ao que já tens neste dispositivo: as lições e as respostas dos dois ficam guardadas.',
+      ),
     ).toBeVisible();
     // Com as mesmas definições, não há nada para escolher.
     expect(within(dialog).queryByRole('checkbox')).toBeNull();
@@ -204,6 +206,7 @@ describe('importar', () => {
       expect(screen.queryByRole('alertdialog')).toBeNull();
     });
     expect(await storage.read(PROGRESS)).toBe(here);
+    expect(await storage.read('backup')).toBeUndefined();
     expect(document.documentElement).not.toHaveAttribute('data-theme');
   });
 
@@ -390,6 +393,29 @@ describe('lembrete', () => {
     first.unmount();
 
     vi.setSystemTime(NOW + DAY);
+    const second = await open('/', storage);
+    await screen.findByRole('link', { name: 'Continuar' });
+    expect(screen.queryByText(REMINDER)).toBeNull();
+    second.unmount();
+    vi.setSystemTime(NOW + 30 * DAY);
+    await open('/', storage);
+    expect(await screen.findByText(REMINDER)).toBeVisible();
+  });
+
+  it('depois de importar uma cópia, espera um mês, como se tivesse sido dispensado', async () => {
+    const storage = storageOf(here);
+    const first = await open('/settings', storage);
+    await choose(backupOf(there));
+    await screen.findByRole('alertdialog');
+    await press('Juntar');
+    await screen.findByText('Progresso juntado');
+    await userEvent.click(screen.getByRole('link', { name: 'Início' }));
+    await screen.findByRole('link', { name: 'Continuar' });
+    expect(screen.queryByText(REMINDER)).toBeNull();
+    first.unmount();
+
+    // Fica guardado: também não aparece ao abrir a app outra vez.
+    vi.setSystemTime(NOW + 29 * DAY);
     const second = await open('/', storage);
     await screen.findByRole('link', { name: 'Continuar' });
     expect(screen.queryByText(REMINDER)).toBeNull();

@@ -11,14 +11,17 @@ export function useScreenTitle(title: string) {
   }, [full]);
 }
 
-export function focusHeading() {
-  const heading = document.querySelector<HTMLElement>('h1');
-  if (!heading) return;
-  heading.tabIndex = -1;
-  // O título não é um controlo: recebe o foco para ser lido, sem contorno.
-  heading.style.outline = 'none';
-  heading.focus({ preventScroll: true });
+/** Põe o foco num texto, para ser lido e para o Tab seguir dali. Não é um controlo: fica sem contorno. */
+export function focusText(element: HTMLElement | null) {
+  if (!element) return;
+  element.tabIndex = -1;
+  element.style.outline = 'none';
+  element.focus({ preventScroll: true });
 }
+
+export const focusHeading = () => {
+  focusText(document.querySelector<HTMLElement>('h1'));
+};
 
 /** Ao mudar de ecrã, o foco vai para o título. Na primeira abertura fica onde o browser o pôs. */
 export const focusHeadingOnNavigation = (router: ReturnType<typeof useRouter>) =>

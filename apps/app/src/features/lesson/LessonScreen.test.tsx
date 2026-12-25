@@ -55,6 +55,15 @@ describe('passos de conteúdo', () => {
     await press('Continuar');
     expect(heading(/Um e uma/)).toHaveFocus();
     expect(report().get('item')).toBe('s.g');
+    // O essencial à vista; a explicação toda, só para quem a quiser.
+    for (const text of ['Dois artigos.', 'um irmão', 'É masculino.']) {
+      expect(screen.getByText(text)).toBeVisible();
+    }
+    expect(screen.getByText('Assim.')).not.toBeVisible();
+    expect(screen.getByText('Igual.')).not.toBeVisible();
+    await userEvent.click(screen.getByText('Ver a explicação completa'));
+    expect(screen.getByText('Assim.')).toBeVisible();
+    expect(screen.getByText('Igual.')).toBeVisible();
 
     await press('Continuar');
     expect(screen.getByText('Olá, Ana!')).toBeVisible();

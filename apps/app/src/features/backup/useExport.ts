@@ -22,7 +22,8 @@ export function useExport() {
   const { update } = useBackupLog();
   const [outcome, setOutcome] = useState<ExportOutcome | null>(null);
 
-  const exportProgress = async () => {
+  /** `true` se a cópia ficou feita. */
+  const exportProgress = async (): Promise<boolean> => {
     // Traz o que se fez noutro separador.
     await store.load();
     const { progress, problem } = store.getState();
@@ -32,12 +33,14 @@ export function useExport() {
     // Sem conseguir ler o que está guardado, a cópia sairia vazia. Se só não dá para gravar, serve.
     if (problem === 'newer' || problem === 'invalid') {
       setOutcome({ status: problem, name });
-      return;
+      return false;
     }
     const text = createBackup({ progress, preferences, now });
     const status = await exportFile(name, text, i18n._('backup.shareTitle'));
-    if (status === 'downloaded' || status === 'shared') update({ exportedOn: today });
+    const isDone = status === 'downloaded' || status === 'shared';
+    if (isDone) update({ exportedOn: today });
     setOutcome(status === 'cancelled' ? null : { status, name });
+    return isDone;
   };
   return {
     exportProgress,

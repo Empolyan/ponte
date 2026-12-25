@@ -1,4 +1,5 @@
 import { useLingui } from '@lingui/react';
+import { plainText } from '@ponte/core';
 import { useState, type ReactNode } from 'react';
 import { Button } from '../../components/Button.tsx';
 import { Card } from '../../components/Card.tsx';
@@ -73,6 +74,10 @@ export function DesignScreen() {
             <TargetText as="p" size="option" text={sample} />
             <TargetText as="p" size="index" text={sample} />
             <TargetText as="p" text={sample} />
+            {/* No meio de um título em português. */}
+            <p className="text-heading font-strong">
+              <RichText text={`[[${plainText(sample)}]]`} isStrong />
+            </p>
           </div>
         )}
       </Section>

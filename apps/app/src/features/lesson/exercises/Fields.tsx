@@ -48,7 +48,7 @@ export function FillBlanks({ exercise }: { exercise: ExerciseOf<'fillBlanks'> })
           isResolved={grade !== null}
           isLive={grade === null}
         />
-        <p lang={source} className="mt-2 whitespace-pre-line">
+        <p lang={source} className="whitespace-pre-line">
           {translation}
         </p>
       </div>

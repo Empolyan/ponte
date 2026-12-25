@@ -49,7 +49,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await expect(there.getByText('Ainda não há progresso neste dispositivo')).toBeVisible();
     await choose(there, readFileSync(file));
     const dialog = there.getByRole('alertdialog', { name: 'Juntar este progresso?' });
-    await expect(dialog.getByText('Nada se perde.')).toBeVisible();
+    await expect(dialog.getByText('as respostas dos dois ficam guardadas')).toBeVisible();
     await expect(dialog.getByText('22 de março')).toBeVisible();
     await expectNoViolations(there, 'confirmar');
     await there.getByRole('button', { name: 'Juntar', exact: true }).click();

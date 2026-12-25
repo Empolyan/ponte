@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 /** Sem falhas de acessibilidade no que está no ecrã. */
 export async function expectNoViolations(page: Page, name: string) {
@@ -13,10 +13,10 @@ export async function expectNoViolations(page: Page, name: string) {
 
 /** Espera até a app estar toda guardada no dispositivo. Demora mais à medida que o curso cresce. */
 export async function waitForOffline(page: Page) {
-  // Num computador ocupado, guardar a app toda pode levar quase todo o tempo de um teste normal.
-  test.slow();
+  // Quando todos os testes arrancam ao mesmo tempo, guardar a app toda já passou de meio minuto.
+  test.setTimeout(150_000);
   await page.goto('./about');
-  await expect(page.getByText('já funciona sem internet')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('já funciona sem internet')).toBeVisible({ timeout: 90_000 });
 }
 
 const sizes = [
@@ -69,3 +69,43 @@ export async function expectNothingCut(page: Page, name: string) {
   });
   if (before) await page.setViewportSize(before);
 }
+
+/**
+ * Mede as linhas de texto de cada elemento. `between` e `after` são o espaço livre, em em, por baixo da
+ * vírgula de um «ș»: até às letras da linha seguinte e, na última linha, até ao fim do elemento.
+ */
+export const linesOf = (elements: Locator) =>
+  elements.evaluateAll((found) => {
+    const context = document.createElement('canvas').getContext('2d');
+    if (!context) throw new Error('Missing canvas');
+    return found.map((element) => {
+      const { bottom, height } = element.getBoundingClientRect();
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      const texts: Text[] = [];
+      while (walker.nextNode()) texts.push(walker.currentNode as Text);
+      const words = texts.flatMap((text) => {
+        const parent = text.parentElement;
+        if (!parent || !text.data.trim()) return [];
+        // Uma caixa vazia assenta na linha de base.
+        const probe = document.createElement('span');
+        probe.style.display = 'inline-block';
+        text.before(probe);
+        const baseline = probe.getBoundingClientRect().bottom;
+        probe.remove();
+        const { fontSize, fontWeight, fontFamily } = getComputedStyle(parent);
+        context.font = `${fontWeight} 1000px ${fontFamily}`;
+        const comma = context.measureText('șț').actualBoundingBoxDescent / 1000;
+        const tall = context.measureText('ld').actualBoundingBoxAscent / 1000;
+        return [{ baseline, size: parseFloat(fontSize), comma, tall }];
+      });
+      const last = Math.max(...words.map(({ baseline }) => baseline));
+      let [between, after] = [Infinity, Infinity];
+      for (const { baseline, size, comma, tall } of words) {
+        const next = words.map((word) => word.baseline).filter((line) => line > baseline + 2);
+        if (next.length > 0) {
+          between = Math.min(between, (Math.min(...next) - baseline) / size - tall - comma);
+        } else after = Math.min(after, (bottom - last) / size - comma);
+      }
+      return { height, between, after };
+    });
+  });

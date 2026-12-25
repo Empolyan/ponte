@@ -1,5 +1,6 @@
 import { useLingui } from '@lingui/react';
 import { minutesByDay } from '@ponte/core';
+import { useRef, type Ref } from 'react';
 import { useCourseLanguage } from '../../components/courseLanguage.ts';
 import { Icon } from '../../components/Icon.tsx';
 import { ProgressThread } from '../../components/ProgressThread.tsx';
@@ -20,6 +21,7 @@ export function HomeScreen() {
   const { source } = useCourseLanguage();
   const { course } = useCourse();
   const { units, current, next } = usePath();
+  const todayRef = useRef<HTMLParagraphElement>(null);
   useScreenTitle(i18n._('nav.home'));
   if (!current) return null;
   const position = course.levels.findIndex(({ level }) => level === current.ref.level);
@@ -34,8 +36,8 @@ export function HomeScreen() {
         <div>
           <div className="lg:border-ink pt-4 lg:border-t-2">
             <ReviewRow />
-            <Today />
-            <BackupReminder />
+            <Today ref={todayRef} />
+            <BackupReminder before={todayRef} />
           </div>
           {/* O nível em que se está; por baixo, os que já ficaram para trás. */}
           {started.map((level) => (
@@ -144,14 +146,14 @@ function NextLesson({ unit: { ref, unit }, next }: { unit: PathUnit; next?: Path
 }
 
 /** Objetivo de hoje: informa, não cobra. */
-function Today() {
+function Today({ ref }: { ref: Ref<HTMLParagraphElement> }) {
   const { i18n } = useLingui();
   const goal = usePreferences().preferences.dailyGoalMinutes;
   const [minutes = 0] = minutesByDay(useProgress(), useToday(), 1);
   const isMet = minutes >= goal;
   return (
     <section className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-3 pb-5">
-      <p>
+      <p ref={ref}>
         {isMet ? i18n._('home.todayDone', { minutes }) : i18n._('home.today', { minutes, goal })}
       </p>
       <ProgressThread value={minutes} max={goal} />

@@ -38,7 +38,7 @@ export function WordScreen({ item, unitNumber }: { item: VocabItem; unitNumber: 
       </BackBar>
       <article className="max-w-lesson px-gutter mx-auto w-full pb-10 lg:pb-16">
         <TargetText as="h1" size="hero" text={item.marks?.target ?? item.target} />
-        <p className="mt-2 flex flex-wrap items-baseline gap-x-3">
+        <p className="flex flex-wrap items-baseline gap-x-3">
           <strong lang={source} className="text-title font-strong">
             {item.translations.join(', ')}
           </strong>

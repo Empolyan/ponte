@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react';
 import type { Side } from '@ponte/core';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { languageName } from '../i18n/index.ts';
 import { useCourseLanguage } from './courseLanguage.ts';
 import { Icon } from './Icon.tsx';
@@ -30,13 +30,17 @@ const states = {
   wrong: 'border-wrong ring-wrong ring-1 cursor-pointer',
 };
 
-/** Associar pares por toque: um de cada coluna, por qualquer ordem. */
+/**
+ * Associar pares por toque: um de cada coluna, por qualquer ordem. Com o teclado, cada par feito leva o
+ * foco à palavra seguinte da primeira coluna, para não ter de voltar para trás com o Tab.
+ */
 export function PairBoard({ targets, sources, pairs, onFinish }: PairBoardProps) {
   const { i18n } = useLingui();
   const language = useCourseLanguage();
   const [chosen, setChosen] = useState<{ side: Side; text: string } | null>(null);
   const [matches, setMatches] = useState<readonly Match[]>([]);
   const [wrong, setWrong] = useState<Match | null>(null);
+  const targetsRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     if (!wrong) return;
@@ -51,7 +55,12 @@ export function PairBoard({ targets, sources, pairs, onFinish }: PairBoardProps)
   const done = matches.filter(isRight);
   const last = matches.at(-1);
 
-  const press = (side: Side, text: string) => {
+  const focusNext = (paired: string) => {
+    const isLeft = (text: string) => text !== paired && !done.some(({ target }) => target === text);
+    targetsRef.current?.querySelectorAll('button')[targets.findIndex(isLeft)]?.focus();
+  };
+
+  const press = (side: Side, text: string, isKeyboard: boolean) => {
     if (done.some((match) => match[side] === text)) return;
     setWrong(null);
     if (chosen?.side !== side) {
@@ -68,6 +77,7 @@ export function PairBoard({ targets, sources, pairs, onFinish }: PairBoardProps)
       setChosen(null);
       if (!isRight(match)) setWrong(match);
       else if (done.length + 1 === pairs.length) onFinish(next);
+      else if (isKeyboard) focusNext(match.target);
       return;
     }
     // Tocar outra vez na mesma larga-a; noutra da mesma coluna, troca.
@@ -76,6 +86,7 @@ export function PairBoard({ targets, sources, pairs, onFinish }: PairBoardProps)
 
   const column = (side: Side, texts: readonly string[]) => (
     <ul
+      {...(side === 'target' && { ref: targetsRef })}
       aria-label={languageName(
         side === 'target' ? language.target.code : language.source,
         i18n.locale,
@@ -94,10 +105,12 @@ export function PairBoard({ targets, sources, pairs, onFinish }: PairBoardProps)
             <button
               type="button"
               aria-pressed={isSelected}
-              // Continua a poder receber o foco, para quem usa o teclado não se perder.
+              // Depois de feito, o Tab passa à frente; mas, se tinha o foco, não o perde.
               aria-disabled={isDone}
-              onClick={() => {
-                press(side, text);
+              tabIndex={isDone ? -1 : 0}
+              onClick={({ detail }) => {
+                // `detail` é 0 quando se carregou com o teclado.
+                press(side, text, detail === 0);
               }}
               className={`rounded-control flex min-h-14 w-full items-center justify-between gap-1 border-2 px-2.5 py-1.5 text-left ring-inset transition-colors ${states[state]}`}
             >
