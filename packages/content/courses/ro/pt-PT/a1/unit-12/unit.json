@@ -1,0 +1,131 @@
+{
+  "id": "a1-u12",
+  "title": "Timp liber",
+  "titleTranslation": "Tempos livres",
+  "description": "Dizer de que gostas, fazer e aceitar convites, dizer datas e apresentar-te em seis a oito frases.",
+  "objectives": [
+    {
+      "id": "a1-u12.o1",
+      "skill": "speaking",
+      "text": "Consigo dizer de que gosto e de que não gosto."
+    },
+    {
+      "id": "a1-u12.o2",
+      "skill": "interaction",
+      "text": "Consigo fazer e aceitar um convite simples."
+    },
+    {
+      "id": "a1-u12.o3",
+      "skill": "reading",
+      "text": "Consigo perceber o perfil curto de uma pessoa."
+    },
+    {
+      "id": "a1-u12.o4",
+      "skill": "writing",
+      "text": "Consigo apresentar-me em seis a oito frases."
+    }
+  ],
+  "extraWords": [
+    "Ana",
+    "Andrei",
+    "Bogdan",
+    "Elena",
+    "Irina",
+    "Mihai",
+    "copiii",
+    "Raluca",
+    "Radu",
+    "Rita",
+    "Sofia",
+    "Tiago",
+    "Vlad",
+    "București",
+    "Cluj",
+    "Lisabona",
+    "Sibiu",
+    "Timișoara",
+    "animalele",
+    "cartofii",
+    "câinii",
+    "cărțile",
+    "concertele",
+    "fructele",
+    "întâi",
+    "îți",
+    "lecțiile",
+    "merele",
+    "orașele",
+    "pisicile",
+    "trenurile"
+  ],
+  "review": {
+    "id": "a1-u12.rev",
+    "title": "Revisão",
+    "goal": "Juntar tudo: gostos, convites, estações e datas.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u12.rev.s01",
+        "type": "exercise",
+        "exercise": "a1-u12.ex.056"
+      },
+      {
+        "id": "a1-u12.rev.s02",
+        "type": "exercise",
+        "exercise": "a1-u12.ex.057"
+      },
+      {
+        "id": "a1-u12.rev.s03",
+        "type": "exercise",
+        "exercise": "a1-u12.ex.058"
+      },
+      {
+        "id": "a1-u12.rev.s04",
+        "type": "exercise",
+        "exercise": "a1-u12.ex.059"
+      },
+      {
+        "id": "a1-u12.rev.s05",
+        "type": "exercise",
+        "exercise": "a1-u12.ex.060"
+      },
+      {
+        "id": "a1-u12.rev.s06",
+        "type": "exercise",
+        "exercise": "a1-u12.ex.061"
+      },
+      {
+        "id": "a1-u12.rev.s07",
+        "type": "exercise",
+        "exercise": "a1-u12.ex.062"
+      },
+      {
+        "id": "a1-u12.rev.s08",
+        "type": "exercise",
+        "exercise": "a1-u12.ex.063"
+      },
+      {
+        "id": "a1-u12.rev.s09",
+        "type": "exercise",
+        "exercise": "a1-u12.ex.064"
+      }
+    ]
+  },
+  "test": {
+    "id": "a1-u12.test",
+    "passingScore": 0.7,
+    "exercises": [
+      "a1-u12.ex.065",
+      "a1-u12.ex.066",
+      "a1-u12.ex.067",
+      "a1-u12.ex.068",
+      "a1-u12.ex.069",
+      "a1-u12.ex.070",
+      "a1-u12.ex.071",
+      "a1-u12.ex.072",
+      "a1-u12.ex.073",
+      "a1-u12.ex.074",
+      "a1-u12.ex.075"
+    ]
+  }
+}
