@@ -1,0 +1,131 @@
+[
+  {
+    "id": "a1-u11.g.artigo-plural",
+    "title": "[[Copiii]], [[mesele]], [[paharele]]: «os» e «as»",
+    "summary": "No plural, o artigo também se cola ao fim. Parte-se sempre do plural: as palavras masculinas juntam-lhe [[-i]], e as femininas e as neutras juntam-lhe [[-le]].",
+    "explanation": [
+      "O que conta é o género, e não a última letra: [[cărți]] acaba em [[-i]], como [[băieți]], mas é feminino e faz [[cărțile]].",
+      "Nos masculinos, o artigo é mais um [[i]]. [[Copii]] tem dois e [[copiii]] tem três, porque o plural já acabava em [[-ii]]. A falar depressa, os dois quase se confundem. Para decidir, pensa em português: se dirias «**as** crianças», escreve três.",
+      "O adjetivo vem a seguir e não ganha artigo: [[paharele mici]]. E, tal como no singular, o nome sozinho não leva artigo depois de [[la]], [[în]] ou [[pe]]: [[pe mese]]."
+    ],
+    "comparison": "Também nós temos quatro artigos definidos: «o, a, os, as». Em romeno, são todos terminações. A diferença é que «os» e «as» não chegam para saber qual usar: «**os** copos» é masculino para nós, mas [[pahar]] é neutro e, no plural, faz como os femininos: [[paharele]].",
+    "tables": [
+      {
+        "caption": "Do plural ao artigo",
+        "headers": ["O nome é", "Junta-se", "Sem artigo", "Com artigo"],
+        "rows": [
+          ["masculino", "[[-i]]", "[[băieți]]", "[[băieții]]"],
+          ["masculino", "[[-i]]", "[[copii]]", "[[copiii]]"],
+          ["feminino", "[[-le]]", "[[mese]]", "[[mesele]]"],
+          ["neutro", "[[-le]]", "[[pahare]]", "[[paharele]]"],
+          ["neutro", "[[-le]]", "[[ouă]]", "[[ouăle]]"]
+        ]
+      },
+      {
+        "caption": "Um [[i]], dois ou três?",
+        "headers": ["Escreve-se", "Soa", "É"],
+        "rows": [
+          ["[[băieți]]", "«bă-IÊTS», com um «i» muito leve", "rapazes"],
+          ["[[băieții]]", "«bă-IÊ-tsi»", "**os** rapazes"],
+          ["[[copii]]", "«cô-PII», com um «i» longo", "crianças"],
+          ["[[copiii]]", "«cô-PI-i», com dois «i» seguidos", "**as** crianças"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Copiii sunt la școală.",
+        "source": "As crianças estão na escola."
+      },
+      {
+        "target": "Unde sunt ouăle?",
+        "source": "Onde estão os ovos?"
+      },
+      {
+        "target": "Mesele mari sunt ocupate.",
+        "source": "As mesas grandes estão ocupadas."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Copii sunt la masă.",
+        "right": "Copiii sunt la masă.",
+        "why": "«**As** crianças» tem artigo. [[Copii]], com dois [[i]], é só «crianças»: falta o terceiro."
+      },
+      {
+        "wrong": "Cărții sunt pe masă.",
+        "right": "Cărțile sunt pe masă.",
+        "why": "[[Carte]] é feminino: junta [[-le]], mesmo que o plural acabe em [[-i]]."
+      },
+      {
+        "wrong": "Doi băieții sunt aici.",
+        "right": "Doi băieți sunt aici.",
+        "why": "Depois de um número, o nome não leva artigo, tal como em «dois rapazes»."
+      }
+    ]
+  },
+  {
+    "id": "a1-u11.g.numeros-grandes",
+    "title": "[[O sută]], [[două mii]]: os números acima de cem",
+    "summary": "[[Sută]] e [[mie]] são femininos e contam-se: [[o sută]], [[două sute]]; [[o mie]], [[două mii]]. Para o [[de]], olha para os dois últimos algarismos: de 01 a 19 não há; com 00 ou de 20 a 99, há.",
+    "explanation": [
+      "Entre as centenas e o resto não entra nada: [[o sută cinci]] é «cento e cinco». O [[și]] só liga as dezenas às unidades: [[o sută treizeci și cinci]].",
+      "A regra do [[de]] é a que já conheces de [[nouăsprezece lei]] e [[douăzeci de lei]]. Os milhares e as centenas que estão antes não contam: [[o mie o sută zece lei]].",
+      "Numa ementa ou num talão, escreve-se muitas vezes só «120 lei». Ao ler, diz-se o [[de]]."
+    ],
+    "comparison": "Nós mudamos a palavra: «cem», «cento», «duzentos», «quinhentos». Em romeno, é sempre [[sută]] ou [[sute]]. E, onde nós dizemos só «mil», o romeno diz «uma mil»: [[o mie]].",
+    "tables": [
+      {
+        "caption": "Contar centenas e milhares",
+        "headers": ["Número", "Em romeno"],
+        "rows": [
+          ["100", "[[o sută]]"],
+          ["200", "[[două sute]]"],
+          ["600", "[[șase sute]]"],
+          ["1000", "[[o mie]]"],
+          ["2000", "[[două mii]]"]
+        ]
+      },
+      {
+        "caption": "Com ou sem [[de]]?",
+        "headers": ["Fim do número", "[[De]]", "Exemplo"],
+        "rows": [
+          ["01 a 19", "não", "104: [[o sută patru lei]]"],
+          ["20 a 99", "sim", "120: [[o sută douăzeci de lei]]"],
+          ["00", "sim", "200: [[două sute de lei]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Orașul are o mie de ani.",
+        "source": "A cidade tem mil anos."
+      },
+      {
+        "target": "Avem o sută douăsprezece cărți.",
+        "source": "Temos cento e doze livros."
+      },
+      {
+        "target": "Aici locuiesc șase sute de oameni.",
+        "source": "Aqui vivem seiscentas pessoas."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "o sută și cinci lei",
+        "right": "o sută cinci lei",
+        "why": "Em «cento **e** cinco» há um «e». Em romeno, depois das centenas não há [[și]]."
+      },
+      {
+        "wrong": "două sute lei",
+        "right": "două sute de lei",
+        "why": "O número acaba em 00: é preciso [[de]] antes do nome."
+      },
+      {
+        "wrong": "mie de lei",
+        "right": "o mie de lei",
+        "why": "«Mil lei» não leva «um» em português. Em romeno, [[mie]] pede [[o]]."
+      }
+    ]
+  }
+]

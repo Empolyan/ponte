@@ -1,0 +1,198 @@
+[
+  {
+    "id": "a1-u11.d.mesa",
+    "title": "Uma mesa para dois",
+    "speakers": [
+      {
+        "id": "chelner",
+        "name": "Empregado"
+      },
+      {
+        "id": "mihai",
+        "name": "Mihai"
+      },
+      {
+        "id": "ana",
+        "name": "Ana"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u11.d.mesa.l1",
+        "speaker": "chelner",
+        "target": "Bună ziua! Câți sunteți?",
+        "source": "Boa tarde! Quantos são?"
+      },
+      {
+        "id": "a1-u11.d.mesa.l2",
+        "speaker": "mihai",
+        "target": "Doi. Aveți o masă liberă?",
+        "source": "Dois. Tem uma mesa livre?"
+      },
+      {
+        "id": "a1-u11.d.mesa.l3",
+        "speaker": "chelner",
+        "target": "Da, lângă fereastră. Poftiți!",
+        "source": "Sim, ao lado da janela. Façam favor!"
+      },
+      {
+        "id": "a1-u11.d.mesa.l4",
+        "speaker": "ana",
+        "target": "Mulțumesc! Meniul, vă rog.",
+        "source": "Obrigada! A ementa, por favor."
+      },
+      {
+        "id": "a1-u11.d.mesa.l5",
+        "speaker": "chelner",
+        "target": "Poftiți. Ce doriți?",
+        "source": "Aqui tem. O que desejam?"
+      },
+      {
+        "id": "a1-u11.d.mesa.l6",
+        "speaker": "ana",
+        "target": "Aș vrea o supă de legume.",
+        "source": "Queria uma sopa de legumes."
+      },
+      {
+        "id": "a1-u11.d.mesa.l7",
+        "speaker": "mihai",
+        "target": "Și eu! Și un pahar de apă, vă rog.",
+        "source": "Eu também! E um copo de água, por favor."
+      }
+    ]
+  },
+  {
+    "id": "a1-u11.d.pedido",
+    "title": "Um jantar de família",
+    "speakers": [
+      {
+        "id": "chelnerita",
+        "name": "Empregada"
+      },
+      {
+        "id": "nuno",
+        "name": "Nuno"
+      },
+      {
+        "id": "elena",
+        "name": "Elena"
+      },
+      {
+        "id": "sofia",
+        "name": "Sofia"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u11.d.pedido.l1",
+        "speaker": "chelnerita",
+        "target": "Bună seara! Ce doriți?",
+        "source": "Boa noite! O que desejam?"
+      },
+      {
+        "id": "a1-u11.d.pedido.l2",
+        "speaker": "nuno",
+        "target": "Aș vrea o ciorbă de pește și o bere, vă rog.",
+        "source": "Queria uma sopa de peixe e uma cerveja, por favor."
+      },
+      {
+        "id": "a1-u11.d.pedido.l3",
+        "speaker": "elena",
+        "target": "Eu aș vrea friptură de pui cu orez și un pahar de vin.",
+        "source": "Eu queria frango assado com arroz e um copo de vinho."
+      },
+      {
+        "id": "a1-u11.d.pedido.l4",
+        "speaker": "chelnerita",
+        "target": "Și tu, ce mănânci?",
+        "source": "E tu, o que comes?"
+      },
+      {
+        "id": "a1-u11.d.pedido.l5",
+        "speaker": "sofia",
+        "target": "Friptură cu cartofi și salată.",
+        "source": "Carne assada com batatas e salada."
+      },
+      {
+        "id": "a1-u11.d.pedido.l6",
+        "speaker": "chelnerita",
+        "target": "Și la desert?",
+        "source": "E à sobremesa?"
+      },
+      {
+        "id": "a1-u11.d.pedido.l7",
+        "speaker": "sofia",
+        "target": "Două prăjituri!",
+        "source": "Dois bolos!"
+      },
+      {
+        "id": "a1-u11.d.pedido.l8",
+        "speaker": "elena",
+        "target": "Sofia! O prăjitură, vă rog.",
+        "source": "Sofia! Um bolo, por favor."
+      }
+    ]
+  },
+  {
+    "id": "a1-u11.d.conta",
+    "title": "A conta",
+    "speakers": [
+      {
+        "id": "chelner",
+        "name": "Empregado"
+      },
+      {
+        "id": "pedro",
+        "name": "Pedro"
+      },
+      {
+        "id": "ioana",
+        "name": "Ioana"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u11.d.conta.l1",
+        "speaker": "chelner",
+        "target": "Este bună friptura?",
+        "source": "A carne está boa?"
+      },
+      {
+        "id": "a1-u11.d.conta.l2",
+        "speaker": "pedro",
+        "target": "Da, este foarte gustoasă!",
+        "source": "Sim, está muito saborosa!"
+      },
+      {
+        "id": "a1-u11.d.conta.l3",
+        "speaker": "ioana",
+        "target": "Supa este puțin sărată. Dar prăjitura este foarte bună!",
+        "source": "A sopa está um pouco salgada. Mas o bolo está muito bom!"
+      },
+      {
+        "id": "a1-u11.d.conta.l4",
+        "speaker": "pedro",
+        "target": "Nota de plată, vă rog.",
+        "source": "A conta, por favor."
+      },
+      {
+        "id": "a1-u11.d.conta.l5",
+        "speaker": "chelner",
+        "target": "Imediat! Plătiți cu cardul?",
+        "source": "É para já! Paga com cartão?"
+      },
+      {
+        "id": "a1-u11.d.conta.l6",
+        "speaker": "pedro",
+        "target": "Da. Cât face?",
+        "source": "Sim. Quanto é?"
+      },
+      {
+        "id": "a1-u11.d.conta.l7",
+        "speaker": "chelner",
+        "target": "O sută cincizeci de lei.",
+        "source": "Cento e cinquenta lei."
+      }
+    ]
+  }
+]
