@@ -1,26 +1,50 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { unitSequence } from '@ponte/core';
-import { courseQuery, findUnitRef, unitQuery } from '../features/course/content.ts';
+import { courseQuery, examQuery, findUnitRef, unitQuery } from '../features/course/content.ts';
+import { ExamScreen } from '../features/exam/ExamScreen.tsx';
 import { LessonScreen } from '../features/lesson/LessonScreen.tsx';
 
-/** Uma lição, a revisão ou o teste de uma unidade, pelo id. */
+/** Uma lição, a revisão ou o teste de uma unidade, ou o exame de um nível, pelo id. */
 export const Route = createFileRoute('/lesson/$lessonId')({
   loader: async ({ context: { queryClient, progress }, params: { lessonId } }) => {
-    const { refs } = await queryClient.query(courseQuery);
+    const { refs, exams } = await queryClient.query(courseQuery);
+    const examRef = exams.find(({ id }) => id === lessonId);
+    if (examRef) {
+      // O exame treina palavras de todas as unidades do nível.
+      const own = refs.filter(({ level }) => level === examRef.level);
+      const [exam, units] = await Promise.all([
+        queryClient.query(examQuery(examRef)),
+        Promise.all(
+          own.map(async (ref) => ({ ref, unit: await queryClient.query(unitQuery(ref)) })),
+        ),
+        progress.loadSession(lessonId),
+      ]);
+      return { exam, units };
+    }
+
     const ref = findUnitRef(refs, lessonId);
     if (!ref) throw notFound();
-    // A unidade seguinte também: abre quando esta começa, e o resumo já a mostra.
-    const following = refs.slice(refs.indexOf(ref) + 1, refs.indexOf(ref) + 2);
+    // O que vem depois também: abre quando esta começa, e o resumo já o mostra.
+    const following = refs[refs.indexOf(ref) + 1];
+    const closing = following?.level === ref.level ? undefined : ref.level;
     const [unit] = await Promise.all([
       queryClient.query(unitQuery(ref)),
-      ...following.map((next) => queryClient.query(unitQuery(next))),
+      following && queryClient.query(unitQuery(following)),
+      ...exams
+        .filter(({ level }) => level === closing)
+        .map((next) => queryClient.query(examQuery(next))),
     ]);
     if (!unitSequence(unit).includes(lessonId)) throw notFound();
     await progress.loadSession(lessonId);
-    return unit;
+    return { unit };
   },
   component: function LessonRoute() {
     const { lessonId } = Route.useParams();
-    return <LessonScreen key={lessonId} unit={Route.useLoaderData()} lessonId={lessonId} />;
+    const { unit, exam, units } = Route.useLoaderData();
+    return exam ? (
+      <ExamScreen key={lessonId} exam={exam} units={units} />
+    ) : (
+      <LessonScreen key={lessonId} unit={unit} lessonId={lessonId} />
+    );
   },
 });

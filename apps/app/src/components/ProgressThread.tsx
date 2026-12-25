@@ -11,7 +11,14 @@ interface ProgressThreadProps {
   showCount?: boolean;
   /** O que o leitor de ecrã diz em vez de «3 de 10». */
   valueLabel?: string;
+  /** Tamanho de cada parte, por ordem: o fio divide-se por elas. */
+  sections?: readonly number[];
 }
+
+const doneStyle = (value: number, max: number) => {
+  const done = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
+  return { '--thread-done': `${done}%` } as CSSProperties;
+};
 
 /** O fio: pontilhado por fazer, cheio no que está feito. Ocupa o espaço livre da linha. */
 export function ProgressThread({
@@ -20,14 +27,24 @@ export function ProgressThread({
   label,
   showCount = false,
   valueLabel,
+  sections,
 }: ProgressThreadProps) {
   const { i18n } = useLingui();
-  const done = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
-  const thread = (
-    <span
-      className="thread block min-w-6 flex-1"
-      style={{ '--thread-done': `${done}%` } as CSSProperties}
-    />
+  const thread = sections ? (
+    <span className="flex min-w-6 flex-1 gap-1.5">
+      {sections.map((size, index) => {
+        const before = sections.slice(0, index).reduce((sum, other) => sum + other, 0);
+        return (
+          <span
+            key={index}
+            className="thread block min-w-0 basis-0"
+            style={{ ...doneStyle(value - before, size), flexGrow: size }}
+          />
+        );
+      })}
+    </span>
+  ) : (
+    <span className="thread block min-w-6 flex-1" style={doneStyle(value, max)} />
   );
   const count = i18n._('progress.count', { value, max });
   const countText = showCount && (

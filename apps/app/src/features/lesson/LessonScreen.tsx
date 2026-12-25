@@ -23,6 +23,9 @@ import { ConfirmDialog } from '../../components/ConfirmDialog.tsx';
 import { useCourseLanguage } from '../../components/courseLanguage.ts';
 import { ProgressThread } from '../../components/ProgressThread.tsx';
 import { ButtonLink, IconLink } from '../../components/TextLink.tsx';
+import { ExamIntro } from '../exam/ExamIntro.tsx';
+import { ExamPart } from '../exam/ExamPart.tsx';
+import { ExamSummary } from '../exam/ExamSummary.tsx';
 import { usePreferences } from '../preferences/preferences.ts';
 import { useProgressState, useProgressStore } from '../progress/progress.ts';
 import type { ProgressStore } from '../progress/progressStore.ts';
@@ -53,7 +56,7 @@ export function LessonScreen({ unit, lessonId }: LessonScreenProps) {
   return <SessionScreen source={source} />;
 }
 
-/** Uma sessão de qualquer origem: lição, revisão, teste ou revisão diária. */
+/** Uma sessão de qualquer origem: lição, revisão, teste, exame ou revisão diária. */
 export function SessionScreen({ source }: { source: SessionSource }) {
   const store = useProgressStore();
   const [opened] = useState(() => openSession(store, source));
@@ -92,14 +95,14 @@ function restore(source: SessionSource, saved: unknown, now: number) {
 
 /** Retoma a sessão guardada ou começa uma nova. `null` se não houver nada para fazer. */
 function openSession(store: ProgressStore, source: SessionSource): Position | null {
-  const { id, unit } = source;
+  const { id, unit, exam } = source;
   const saved = store.savedSession(id);
   const restored = restore(source, saved, Date.now());
   if (restored) return { ...restored, grade: null, notice: 'resumed' };
   const position = startAgain(store, source);
   const recorded = store.getState().progress.lessons[id]?.recorded;
   // Uma revisão diária é outra em cada dia: não há nada para explicar.
-  if (!position || !unit || !recorded || recorded.isFinished) return position;
+  if (!position || !(unit ?? exam) || !recorded || recorded.isFinished) return position;
   // Ficou a meio e o conteúdo mudou, ou o progresso veio de outro dispositivo, que não traz a sessão.
   return { ...position, notice: saved ? 'changed' : 'elsewhere' };
 }
@@ -133,13 +136,14 @@ function SessionRun({ source, opened }: { source: SessionSource; opened: Positio
   const isMuted = useRef(false);
   const [hasBegun, setHasBegun] = useState(position.session.log.length > 0);
   const { plan, session, grade, notice } = position;
-  const { unit } = source;
-  const { kind } = plan;
+  const { unit, exam } = source;
+  const kind = plan.exam ? 'exam' : plan.kind;
 
   const titles = {
     lesson: i18n._('lesson.title'),
     review: i18n._('path.review'),
     test: i18n._('path.test'),
+    exam: exam ? i18n._('path.exam', { level: exam.level }) : '',
   };
   useScreenTitle(titles[kind]);
 
@@ -157,12 +161,12 @@ function SessionRun({ source, opened }: { source: SessionSource; opened: Positio
 
   const canResume = (saved: unknown) => restore(source, saved, Date.now()) !== null;
 
-  const save = async (next: Session, known: number) => {
+  const save = async (next: Session, known: number, nextPlan = plan) => {
     if (isFinished(next) && !isFinished(session)) {
       // Agora há alguma coisa a perder: pede ao browser que não apague os dados sozinho.
       void keepStorage();
     }
-    if (await store.record(next, plan, known, canResume)) followOther();
+    if (await store.record(next, nextPlan, known, canResume)) followOther();
   };
 
   const go = (next: Session, nextGrade: ExerciseGrade | null = null) => {
@@ -178,7 +182,16 @@ function SessionRun({ source, opened }: { source: SessionSource; opened: Positio
   /** Começa outra vez: a mesma lição, ou mais uma revisão. */
   const restart = () => {
     const next = startAgain(store, source);
-    if (next) setPosition(next);
+    if (!next) return;
+    // O que não se pode fazer aqui salta-se logo desde o primeiro passo.
+    const ready = skipUnavailable(next.session, next.plan, isUnavailable, Date.now());
+    setPosition({ ...next, session: ready });
+    if (ready !== next.session) void save(ready, 0, next.plan);
+  };
+  /** Sai da entrada de um teste ou de um exame. O tempo conta a partir daqui. */
+  const begin = () => {
+    setHasBegun(true);
+    restart();
   };
 
   const controls: Omit<StepControls, 'isRepeat'> = {
@@ -258,12 +271,22 @@ function SessionRun({ source, opened }: { source: SessionSource; opened: Positio
   const total = plan.steps.length;
   const done = Math.min(sessionProgress(session).done, total);
   const isRepeat = current?.type === 'exercise' && current.attempt > 1;
-  const isIntro = kind === 'test' && !hasBegun && session.log.length === 0;
+  const isIntro = plan.kind === 'test' && !hasBegun && session.log.length === 0;
   const notices: Record<Notice, string> = {
     resumed: i18n._('lesson.resumed'),
     changed: i18n._('lesson.changed', { kind }),
     elsewhere: i18n._('lesson.elsewhere', { kind }),
     moved: i18n._('lesson.moved', { kind }),
+  };
+
+  const summary = {
+    session,
+    plan,
+    isSaved: problem === null && progress.lessons[plan.id] !== undefined,
+    onRestart: () => {
+      isMuted.current = false;
+      restart();
+    },
   };
 
   return (
@@ -272,13 +295,17 @@ function SessionRun({ source, opened }: { source: SessionSource; opened: Positio
       <div className="lesson-bar bg-paper pr-gutter flex items-center gap-3 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-1 pl-[calc(var(--spacing-gutter)-0.75rem)]">
         {/* Sai sem deixar a lição no histórico: «Voltar» abria uma tentativa nova. */}
         <IconLink to="/" replace icon="close" aria-label={i18n._('lesson.close', { kind })} />
-        <ProgressThread
-          label={i18n._('progress.lesson', { kind })}
-          value={done}
-          max={total}
-          showCount={!isRepeat}
-          {...(isRepeat && { valueLabel: i18n._('lesson.repeat') })}
-        />
+        <div className="flex min-w-0 flex-1 flex-col">
+          <ProgressThread
+            label={i18n._('progress.lesson', { kind })}
+            value={done}
+            max={total}
+            showCount={!isRepeat}
+            {...(isRepeat && { valueLabel: i18n._('lesson.repeat') })}
+            {...(plan.exam && { sections: plan.exam.parts.map(({ steps }) => steps.length) })}
+          />
+          {plan.exam && <ExamPart plan={plan} session={session} isIntro={isIntro} />}
+        </div>
       </div>
       <p role="status" className="px-gutter text-note text-ink-soft">
         {!isFinishedElsewhere && notice && notices[notice]}
@@ -293,31 +320,22 @@ function SessionRun({ source, opened }: { source: SessionSource; opened: Positio
           </ButtonLink>
         </div>
       ) : isIntro && unit ? (
-        <TestIntro
+        <TestIntro plan={plan} unit={unit} onStart={begin} />
+      ) : isIntro && exam ? (
+        <ExamIntro
           plan={plan}
-          unit={unit}
-          onStart={() => {
-            setHasBegun(true);
-            // O tempo conta a partir daqui.
-            restart();
+          source={exam}
+          onStart={(options) => {
+            isMuted.current = options.isMuted;
+            begin();
           }}
         />
       ) : (
         <StepContext key={stepKey} value={{ ...controls, isRepeat }}>
           {current?.type === 'content' && unit && <ContentStep step={current.step} unit={unit} />}
           {current?.type === 'exercise' && <ExerciseStep step={current} />}
-          {!current && (
-            <LessonSummary
-              session={session}
-              plan={plan}
-              unit={unit}
-              isSaved={problem === null && progress.lessons[plan.id] !== undefined}
-              onRestart={() => {
-                isMuted.current = false;
-                restart();
-              }}
-            />
-          )}
+          {!current && exam && <ExamSummary {...summary} source={exam} />}
+          {!current && !exam && <LessonSummary {...summary} unit={unit} />}
         </StepContext>
       )}
       <ConfirmDialog
