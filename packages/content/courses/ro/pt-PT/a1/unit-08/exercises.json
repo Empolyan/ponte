@@ -1,0 +1,2160 @@
+[
+  {
+    "id": "a1-u08.ex.001",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u08.v.autobuz", "a1-u08.v.tramvai"],
+      "grammar": []
+    },
+    "prompt": "Este un autobuz sau un tramvai?",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "É um comboio ou um elétrico?",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "É um autocarro ou um elétrico?",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "É um autocarro ou um metro?",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Autobuz]] é «autocarro» e [[tramvai]] é «elétrico». «Comboio» é [[tren]] e «metro» é [[metrou]]."
+  },
+  {
+    "id": "a1-u08.ex.002",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u08.v.autobuz",
+        "a1-u08.v.metrou",
+        "a1-u08.v.tren",
+        "a1-u08.v.masina",
+        "a1-u08.v.bicicleta",
+        "a1-u08.v.pe-jos"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "autobuz",
+        "source": "autocarro"
+      },
+      {
+        "target": "metrou",
+        "source": "metro (transporte)"
+      },
+      {
+        "target": "tren",
+        "source": "comboio"
+      },
+      {
+        "target": "mașină",
+        "source": "carro"
+      },
+      {
+        "target": "bicicletă",
+        "source": "bicicleta"
+      },
+      {
+        "target": "pe jos",
+        "source": "a pé"
+      }
+    ],
+    "explanation": "[[Mașină]] lembra «máquina», mas é o carro. [[Metrou]], com a força no fim, é o transporte; [[metru]] é a medida."
+  },
+  {
+    "id": "a1-u08.ex.003",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u08.v.autobuz", "a1-u08.v.cu", "a1-u06.v.birou"],
+      "grammar": ["a1-u08.g.artigo-preposicao"]
+    },
+    "template": "Merg la birou cu {1}.",
+    "translation": "Vou de autocarro para o escritório.",
+    "options": [
+      {
+        "id": "a",
+        "text": "autobuz",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "autobuzul",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "autobuze",
+        "correct": false
+      }
+    ],
+    "explanation": "Em «de autocarro» não há artigo, mas em romeno, depois de [[cu]], o transporte leva-o: [[autobuzul]]. [[Autobuz]] não o tem e [[autobuze]] é plural."
+  },
+  {
+    "id": "a1-u08.ex.004",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u08.v.metrou", "a1-u08.v.tramvai", "a1-u08.v.bicicleta", "a1-u08.v.cu"],
+      "grammar": ["a1-u08.g.artigo-preposicao"]
+    },
+    "lemma": "metrou, tramvai, bicicletă",
+    "instruction": "Escreve em romeno como se viaja.",
+    "cells": [
+      {
+        "label": "de metro",
+        "labelSide": "source",
+        "answers": ["cu metroul", "metroul"]
+      },
+      {
+        "label": "de elétrico",
+        "labelSide": "source",
+        "answers": ["cu tramvaiul", "tramvaiul"]
+      },
+      {
+        "label": "de bicicleta",
+        "labelSide": "source",
+        "answers": ["cu bicicleta", "bicicleta"]
+      }
+    ],
+    "explanation": "Os três levam artigo depois de [[cu]]. [[Metrou]] já acaba em [[-u]] e junta só [[-l]]; [[tramvai]] junta [[-ul]]; em [[bicicletă]], o [[ă]] passa a [[a]]."
+  },
+  {
+    "id": "a1-u08.ex.005",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u08.v.pe-jos", "a1-u07.v.scoala", "a1-u07.v.aproape", "a1-u07.v.a-merge"],
+      "grammar": ["a1-u07.g.artigo-a"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "A escola é perto: vamos a pé.",
+    "answers": [
+      "Școala este aproape: mergem pe jos.",
+      "Școala( este| e|-i| se află) aproape( și| deci| așa că|) (noi )(mergem|ne ducem) pe jos."
+    ],
+    "explanation": "«A pé» é [[pe jos]], sem [[cu]]. A escola leva artigo, porque é dela que se fala, e «vamos» é [[mergem]]."
+  },
+  {
+    "id": "a1-u08.ex.006",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u08.v.bicicleta",
+        "a1-u08.v.tramvai",
+        "a1-u08.v.pe-jos",
+        "a1-u08.v.cu",
+        "a1-u07.v.universitate"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Vlad, cum mergi la universitate?",
+        "source": "Vlad, como vais para a universidade?"
+      },
+      {
+        "target": "Cu bicicleta. Tu?",
+        "source": "De bicicleta. E tu?"
+      },
+      {
+        "target": "Eu merg cu tramvaiul.",
+        "source": "Eu vou de elétrico."
+      },
+      {
+        "target": "Și Irina?",
+        "source": "E a Irina?"
+      },
+      {
+        "target": "Irina locuiește aproape: merge pe jos.",
+        "source": "A Irina mora perto: vai a pé."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Como vai o Vlad para a universidade?",
+        "options": [
+          {
+            "id": "a",
+            "text": "De elétrico",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "De bicicleta",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "A pé",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quem vai a pé?",
+        "options": [
+          {
+            "id": "a",
+            "text": "O Vlad",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "A outra pessoa",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "A Irina",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "O Vlad responde [[cu bicicleta]]. Quem diz [[eu merg cu tramvaiul]] já é a outra pessoa. Da Irina diz-se [[merge pe jos]]."
+  },
+  {
+    "id": "a1-u08.ex.007",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u08.v.masina", "a1-u08.v.cu", "a1-u07.v.piata", "a1-u07.v.a-merge"],
+      "grammar": ["a1-u08.g.artigo-preposicao"]
+    },
+    "prompt": "A Cristina vai de carro ao mercado.",
+    "bank": ["merge", "Cristina", "piață", "merg", "la", "mașină", "piața", "cu", "mașina"],
+    "answers": [
+      ["Cristina", "merge", "cu", "mașina", "la", "piață"],
+      ["Cristina", "merge", "la", "piață", "cu", "mașina"],
+      ["la", "piață", "Cristina", "merge", "cu", "mașina"],
+      ["la", "piață", "merge", "Cristina", "cu", "mașina"],
+      ["Cristina", "la", "piață", "merge", "cu", "mașina"],
+      ["cu", "mașina", "merge", "Cristina", "la", "piață"],
+      ["cu", "mașina", "Cristina", "merge", "la", "piață"]
+    ],
+    "sentence": "Cristina merge cu mașina la piață.",
+    "explanation": "O mercado vem depois de [[la]] e fica sem artigo: [[piață]]. O carro vem depois de [[cu]] e leva-o: [[mașina]]. Para «vai», a forma é [[merge]]."
+  },
+  {
+    "id": "a1-u08.ex.008",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u07.v.parc", "a1-u07.v.centru"],
+      "grammar": ["a1-u08.g.artigo-preposicao"]
+    },
+    "template": "— Ești în {1}?\n— Da, sunt în {2} din centru.",
+    "translation": "— Estás no parque?\n— Sim, estou no parque do centro.",
+    "blanks": [
+      {
+        "answers": ["parc"]
+      },
+      {
+        "answers": ["parcul"]
+      }
+    ],
+    "explanation": "Da primeira vez, o parque vem sozinho depois de [[în]] e fica sem artigo. Da segunda, [[din centru]] diz qual é, e o artigo aparece: [[parcul]]."
+  },
+  {
+    "id": "a1-u08.ex.009",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u08.v.tramvai", "a1-u07.v.biblioteca"],
+      "grammar": ["a1-u08.g.artigo-preposicao"]
+    },
+    "phrase": {
+      "target": "Merg la bibliotecă cu tramvaiul.",
+      "source": "Vou de elétrico à biblioteca."
+    },
+    "alternatives": [],
+    "explanation": "Ouve os dois fins. [[Bibliotecă]] acaba no [[ă]] fechado, sem artigo, porque vem depois de [[la]]. [[Tramvaiul]] acaba em «ul»: depois de [[cu]], o transporte leva artigo."
+  },
+  {
+    "id": "a1-u08.ex.010",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u08.v.tren", "a1-u08.v.masina", "a1-u08.v.cu", "a1-u06.v.birou"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Merg la birou cu trenul, nu cu mașina.",
+      "source": "Vou de comboio para o escritório, e não de carro."
+    },
+    "alternatives": [],
+    "explanation": "Em [[mașina]], a força está no [[i]]: «ma-CHI-na». Acaba num «a» aberto, porque tem artigo."
+  },
+  {
+    "id": "a1-u08.ex.011",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u08.v.statie", "a1-u07.v.scuzati-ma"],
+      "grammar": ["a1-u07.g.artigo-a"]
+    },
+    "prompt": "Estás à procura da paragem do autocarro. O que perguntas a uma senhora?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Scuzați-mă, unde este gara?",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Scuzați-mă, unde este stație?",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Scuzați-mă, unde este stația?",
+        "correct": true
+      }
+    ],
+    "explanation": "A paragem é [[stație]]; [[gară]] é a estação de comboios. Aqui leva artigo, porque é dela que se fala: [[-ie]] passa a [[-ia]]."
+  },
+  {
+    "id": "a1-u08.ex.012",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u08.v.a-cobori", "a1-u07.v.universitate"],
+      "grammar": []
+    },
+    "prompt": "Coborâți la universitate?",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vai sair na universidade?",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Vai a pé para a universidade?",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Vou sair na universidade?",
+        "correct": false
+      }
+    ],
+    "explanation": "Ouve-se muito nos autocarros, de quem quer passar. [[Coborâți]] é a forma de [[voi]] e da cortesia; «vou sair» é [[cobor]]."
+  },
+  {
+    "id": "a1-u08.ex.013",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u08.v.avion", "a1-u02.v.portugalia"],
+      "grammar": ["a1-u08.g.destino-origem"]
+    },
+    "template": "Mergem {1} Portugalia cu avionul.",
+    "translation": "Vamos de avião a Portugal.",
+    "options": [
+      {
+        "id": "a",
+        "text": "la",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "în",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "pe",
+        "correct": false
+      }
+    ],
+    "explanation": "Portugal é um país, um espaço onde se entra: [[în]]. [[La]] serve para uma cidade ou para um ponto, como o aeroporto, e [[pe]] é «em cima de»."
+  },
+  {
+    "id": "a1-u08.ex.014",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u08.v.de-la", "a1-u08.v.aeroport", "a1-u08.v.taxi", "a1-u07.v.gara"],
+      "grammar": ["a1-u08.g.destino-origem", "a1-u08.g.artigo-preposicao"]
+    },
+    "prompt": "Vamos de táxi da estação para o aeroporto.",
+    "bank": [
+      "de",
+      "taxi",
+      "cu",
+      "la",
+      "la",
+      "aeroport",
+      "taxiul",
+      "gara",
+      "mergem",
+      "gară",
+      "aeroportul"
+    ],
+    "answers": [
+      ["mergem", "cu", "taxiul", "de", "la", "gară", "la", "aeroport"],
+      ["mergem", "de", "la", "gară", "la", "aeroport", "cu", "taxiul"],
+      ["mergem", "de", "la", "gară", "cu", "taxiul", "la", "aeroport"],
+      ["mergem", "la", "aeroport", "de", "la", "gară", "cu", "taxiul"],
+      ["mergem", "la", "aeroport", "cu", "taxiul", "de", "la", "gară"],
+      ["mergem", "cu", "taxiul", "la", "aeroport", "de", "la", "gară"],
+      ["de", "la", "gară", "mergem", "la", "aeroport", "cu", "taxiul"],
+      ["de", "la", "gară", "mergem", "cu", "taxiul", "la", "aeroport"],
+      ["de", "la", "gară", "la", "aeroport", "mergem", "cu", "taxiul"],
+      ["cu", "taxiul", "mergem", "de", "la", "gară", "la", "aeroport"],
+      ["la", "aeroport", "mergem", "de", "la", "gară", "cu", "taxiul"],
+      ["la", "aeroport", "mergem", "cu", "taxiul", "de", "la", "gară"]
+    ],
+    "sentence": "Mergem cu taxiul de la gară la aeroport.",
+    "explanation": "De um ponto para outro: [[de la gară la aeroport]], os dois sem artigo. O táxi vem depois de [[cu]] e leva-o: [[taxiul]]."
+  },
+  {
+    "id": "a1-u08.ex.015",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u08.v.a-cobori", "a1-u08.v.pe-jos", "a1-u07.v.spital"],
+      "grammar": []
+    },
+    "template": "— Unde {1}?\n— Coborâți la spital și mergeți {2}.",
+    "translation": "— Onde saio?\n— Saia no hospital e vá a pé.",
+    "blanks": [
+      {
+        "answers": ["cobor", "mă dau jos"]
+      },
+      {
+        "answers": ["pe jos"]
+      }
+    ],
+    "explanation": "Quem pergunta fala de si: [[cobor]], sem terminação. [[Coborâți]] é a resposta, com cortesia. «A pé» são duas palavras: [[pe jos]]."
+  },
+  {
+    "id": "a1-u08.ex.016",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u08.v.a-ajunge", "a1-u08.v.aeroport", "a1-u08.v.metrou"],
+      "grammar": ["a1-u08.g.destino-origem", "a1-u08.g.artigo-preposicao"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Chegamos de metro ao aeroporto.",
+    "answers": [
+      "Ajungem cu metroul la aeroport.",
+      "(Noi )ajungem cu metroul (la|în) aeroport.",
+      "(Noi )ajungem (la|în) aeroport cu metroul.",
+      "Cu metroul ajungem (la|în) aeroport."
+    ],
+    "explanation": "«Chegamos» é [[ajungem]]. O aeroporto vem depois de [[la]], sem artigo; o metro vem depois de [[cu]] e leva-o: [[metroul]]."
+  },
+  {
+    "id": "a1-u08.ex.017",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u08.v.a-cobori",
+        "a1-u08.v.aeroport",
+        "a1-u08.v.a-ajunge",
+        "a1-u08.v.tren",
+        "a1-u07.v.spital",
+        "a1-u07.v.gara"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Coborâți la piață?",
+        "source": "Vai sair na praça?"
+      },
+      {
+        "target": "Nu, cobor la spital. Dumneavoastră?",
+        "source": "Não, saio no hospital. E a senhora?"
+      },
+      {
+        "target": "Eu merg la aeroport.",
+        "source": "Eu vou para o aeroporto."
+      },
+      {
+        "target": "Autobuzul nu ajunge acolo! Coborâți la gară: trenul merge la aeroport.",
+        "source": "O autocarro não chega lá! Saia na estação: o comboio vai para o aeroporto."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quem sai no hospital?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Quem faz a primeira pergunta",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Quem responde",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "As duas pessoas",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Como se chega ao aeroporto?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No mesmo autocarro",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "A pé",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "De comboio",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "Quem responde diz [[cobor la spital]]. Ao aeroporto, [[autobuzul nu ajunge]]: é preciso sair [[la gară]] e ir de comboio."
+  },
+  {
+    "id": "a1-u08.ex.018",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u08.v.avion", "a1-u08.v.de-la", "a1-u08.v.a-ajunge", "a1-u06.v.astazi"],
+      "grammar": ["a1-u08.g.destino-origem"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Avionul de la Lisabona ajunge astăzi.",
+    "answers": [
+      "O avião de Lisboa chega hoje.",
+      "(O avião|O voo) (de|que vem de|vindo de) Lisboa chega hoje.",
+      "Hoje chega (o avião|o voo) (de|que vem de|vindo de) Lisboa."
+    ],
+    "explanation": "[[De la Lisabona]] diz de onde vem o avião. Em [[avionul]], o artigo está no fim, e [[ajunge]] é «chega»."
+  },
+  {
+    "id": "a1-u08.ex.019",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u08.v.statie", "a1-u08.v.metrou", "a1-u08.v.a-cobori"],
+      "grammar": ["a1-u08.g.artigo-preposicao"]
+    },
+    "phrase": {
+      "target": "Cobor la stația de metrou.",
+      "source": "Saio na estação de metro."
+    },
+    "alternatives": [],
+    "explanation": "[[Cobor]] acaba na consoante, porque é a forma de [[eu]]. [[Stația]] acaba em [[a]]: [[de metrou]] diz de que estação se trata, e o nome leva artigo mesmo depois de [[la]]."
+  },
+  {
+    "id": "a1-u08.ex.020",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u08.v.a-cobori", "a1-u07.v.scuzati-ma", "a1-u05.v.aici"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Scuzați-mă, coborâți aici?",
+      "source": "Desculpe, vai sair aqui?"
+    },
+    "alternatives": [],
+    "explanation": "Em [[coborâți]], a força está no [[â]], que soa como o «e» de «de». O [[i]] final mal se ouve."
+  },
+  {
+    "id": "a1-u08.ex.021",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u08.v.a-pleca", "a1-u08.v.spre", "a1-u08.v.linie", "a1-u08.v.tren"],
+      "grammar": []
+    },
+    "prompt": "Trenul spre Iași pleacă de la linia opt.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "O comboio de Iași chega à linha oito.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "O comboio para Iași parte da linha sete.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "O comboio para Iași parte da linha oito.",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Spre]] diz para onde vai o comboio e [[pleacă]] é «parte»; «chega» é [[ajunge]]. [[Opt]] é oito, e sete é [[șapte]]."
+  },
+  {
+    "id": "a1-u08.ex.022",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u08.v.spre",
+        "a1-u08.v.a-pleca",
+        "a1-u08.v.linie",
+        "a1-u08.v.de-la",
+        "a1-u08.v.tren"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Trenul spre Cluj pleacă de la linia șase.",
+        "source": "O comboio para Cluj parte da linha seis."
+      },
+      {
+        "target": "Trenul spre Timișoara pleacă de la linia șapte.",
+        "source": "O comboio para Timișoara parte da linha sete."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "De que linha parte o comboio para Cluj?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Da linha 6",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Da linha 7",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Da linha 10",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Para onde vai o comboio da linha 7?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Para Cluj",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Para Brașov",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Para Timișoara",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "Cada anúncio diz primeiro o destino e só depois a linha. [[Șapte]] é 7 e tem «pt» no meio; [[șase]] é 6."
+  },
+  {
+    "id": "a1-u08.ex.023",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u08.v.a-pleca"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "lemma": "a pleca",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["plec"]
+      },
+      {
+        "label": "tu",
+        "answers": ["pleci"]
+      },
+      {
+        "label": "el",
+        "answers": ["pleacă"]
+      },
+      {
+        "label": "noi",
+        "answers": ["plecăm"]
+      },
+      {
+        "label": "ei",
+        "answers": ["pleacă"]
+      }
+    ],
+    "explanation": "É como [[a asculta]]: com [[eu]] não se junta nada, e [[el]] e [[ei]] têm a mesma forma, em [[-ă]]. Só nessa é que o [[e]] do meio passa a [[ea]]."
+  },
+  {
+    "id": "a1-u08.ex.024",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u08.v.dus-intors", "a1-u08.v.linie", "a1-u08.v.a-pleca"],
+      "grammar": []
+    },
+    "template": "— Un bilet {1}, vă rog. De la ce {2} pleacă trenul?\n— De la linia cinci.",
+    "translation": "— Um bilhete de ida e volta, por favor. De que linha parte o comboio?\n— Da linha cinco.",
+    "blanks": [
+      {
+        "answers": ["dus-întors", "dus și întors", "cu dus și întors", "dus-și-întors"]
+      },
+      {
+        "answers": ["linie"]
+      }
+    ],
+    "explanation": "«De ida e volta» é [[dus-întors]], com hífen. Em «de que linha», [[linie]] não leva artigo; na resposta, com o número, já leva: [[linia cinci]]."
+  },
+  {
+    "id": "a1-u08.ex.025",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u04.v.bilet", "a1-u01.v.va-rog"],
+      "grammar": ["a1-u04.g.neutro", "a1-u08.g.destino-origem"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Dois bilhetes para Iași, por favor. (na bilheteira)",
+    "answers": [
+      "Două bilete până la Iași, vă rog.",
+      "(Două|2) bilete (de tren |)(până la|la|spre|pentru|către) Iași, vă rog( frumos|).",
+      "Vă rog( frumos|), (două|2) bilete (de tren |)(până la|la|spre|pentru|către) Iași."
+    ],
+    "explanation": "Em romeno, o bilhete vai «até» à cidade: [[până la Iași]]. [[Bilet]] é neutro e no plural pede [[două]]: [[două bilete]]."
+  },
+  {
+    "id": "a1-u08.ex.026",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u08.v.casa-de-bilete",
+        "a1-u08.v.dus-intors",
+        "a1-u08.v.peron",
+        "a1-u08.v.linie",
+        "a1-u08.v.drum-bun",
+        "a1-u08.v.spre"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "casă de bilete",
+        "source": "bilheteira"
+      },
+      {
+        "target": "dus-întors",
+        "source": "ida e volta"
+      },
+      {
+        "target": "peron",
+        "source": "cais"
+      },
+      {
+        "target": "linie",
+        "source": "linha"
+      },
+      {
+        "target": "drum bun",
+        "source": "boa viagem"
+      },
+      {
+        "target": "spre",
+        "source": "em direção a"
+      }
+    ],
+    "explanation": "[[Peron]] é a plataforma onde se espera; [[linie]] é a linha de onde parte o comboio. [[Casă de bilete]] não tem nada a ver com uma casa."
+  },
+  {
+    "id": "a1-u08.ex.027",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u08.v.casa-de-bilete", "a1-u08.v.peron", "a1-u02.v.si"],
+      "grammar": ["a1-u08.g.artigo-preposicao"]
+    },
+    "prompt": "O Nuno está na bilheteira e a Sofia está no cais.",
+    "bank": [
+      "casă",
+      "peronul",
+      "bilete",
+      "casa",
+      "este",
+      "este",
+      "și",
+      "de",
+      "pe",
+      "la",
+      "în",
+      "peron",
+      "Nuno",
+      "Sofia"
+    ],
+    "answers": [
+      ["Nuno", "este", "la", "casa", "de", "bilete", "și", "Sofia", "este", "pe", "peron"],
+      ["Sofia", "este", "pe", "peron", "și", "Nuno", "este", "la", "casa", "de", "bilete"],
+      ["la", "casa", "de", "bilete", "este", "Nuno", "și", "pe", "peron", "este", "Sofia"],
+      ["pe", "peron", "este", "Sofia", "și", "la", "casa", "de", "bilete", "este", "Nuno"],
+      ["Nuno", "este", "la", "casa", "de", "bilete", "și", "pe", "peron", "este", "Sofia"],
+      ["la", "casa", "de", "bilete", "este", "Nuno", "și", "Sofia", "este", "pe", "peron"],
+      ["Sofia", "este", "pe", "peron", "și", "la", "casa", "de", "bilete", "este", "Nuno"],
+      ["pe", "peron", "este", "Sofia", "și", "Nuno", "este", "la", "casa", "de", "bilete"]
+    ],
+    "sentence": "Nuno este la casa de bilete și Sofia este pe peron.",
+    "explanation": "A bilheteira leva artigo depois de [[la]], porque [[de bilete]] diz de que caixa se trata: [[la casa de bilete]]. O cais vem sozinho e fica sem ele: [[pe peron]]."
+  },
+  {
+    "id": "a1-u08.ex.028",
+    "type": "translation",
+    "trains": {
+      "vocab": [
+        "a1-u08.v.spre",
+        "a1-u08.v.a-pleca",
+        "a1-u08.v.de-la",
+        "a1-u08.v.aeroport",
+        "a1-u07.v.gara"
+      ],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Autobuzul spre aeroport pleacă de la gară.",
+    "answers": [
+      "O autocarro para o aeroporto parte da estação.",
+      "O autocarro (para o aeroporto|em direção ao aeroporto|que vai para o aeroporto) (parte|sai) da estação( de comboios|).",
+      "Da estação( de comboios|) (parte|sai) o autocarro (para o aeroporto|em direção ao aeroporto)."
+    ],
+    "explanation": "[[Spre]] diz para onde vai e [[de la]] diz de onde parte. [[Gară]] é a estação de comboios."
+  },
+  {
+    "id": "a1-u08.ex.029",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u08.v.linie"],
+      "grammar": []
+    },
+    "prompt": "Plecări (linia)\n7:20 Sibiu (4)\n8:05 Cluj (6)\n9:40 Iași (1)",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "O comboio para Iași parte às 8:05.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "O comboio para Cluj parte da linha 6.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "O comboio para Sibiu parte da linha 1.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Plecări]] são as partidas, e o número entre parênteses é a linha. O comboio para Iași parte às 9:40 e o de Sibiu parte da linha 4."
+  },
+  {
+    "id": "a1-u08.ex.030",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u08.v.spre", "a1-u08.v.a-pleca", "a1-u08.v.linie", "a1-u03.v.cinci"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Trenul spre Brașov pleacă de la linia cinci.",
+      "source": "O comboio para Brașov parte da linha cinco."
+    },
+    "alternatives": ["Trenul spre Brașov pleacă de la linia 5."],
+    "explanation": "[[Pleacă]] tem [[ea]] numa só sílaba e acaba em [[ă]]. [[Linia]] acaba em [[a]], porque leva artigo: o número diz qual é."
+  },
+  {
+    "id": "a1-u08.ex.031",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u08.v.dus-intors", "a1-u04.v.bilet", "a1-u01.v.va-rog"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Un bilet dus-întors, vă rog!",
+      "source": "Um bilhete de ida e volta, por favor!"
+    },
+    "alternatives": [],
+    "explanation": "Em [[dus-întors]], a força está no fim: «dus-ân-TÔRS». Ouvem-se todas as consoantes."
+  },
+  {
+    "id": "a1-u08.ex.032",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u08.v.loc", "a1-u08.v.liber", "a1-u07.v.scuzati-ma"],
+      "grammar": ["a1-u07.g.artigo-ul"]
+    },
+    "prompt": "No comboio, vês um lugar vazio ao lado de um senhor. O que lhe perguntas?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Scuzați-mă, loc este liber?",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Scuzați-mă, locul este liber?",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Scuzați-mă, locul este liberă?",
+        "correct": false
+      }
+    ],
+    "explanation": "«O lugar» leva artigo no fim: [[locul]]. [[Loc]] é neutro e, no singular, pede a forma do masculino: [[liber]], sem [[ă]]."
+  },
+  {
+    "id": "a1-u08.ex.033",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u08.v.a-dormi", "a1-u08.v.tren"],
+      "grammar": ["a1-u08.g.verbos-sem-esc"]
+    },
+    "template": "Copilul {1} în tren.",
+    "translation": "A criança está a dormir no comboio.",
+    "options": [
+      {
+        "id": "a",
+        "text": "dorme",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "dorm",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "doarme",
+        "correct": true
+      }
+    ],
+    "explanation": "A forma de [[el]] acaba em [[-e]], e o [[o]] com força passa a [[oa]]: [[doarme]]. «Dorme» é português, e [[dorm]] é para [[eu]] e para [[ei]]."
+  },
+  {
+    "id": "a1-u08.ex.034",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u08.v.a-dormi"],
+      "grammar": ["a1-u08.g.verbos-sem-esc"]
+    },
+    "lemma": "a dormi",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["dorm"]
+      },
+      {
+        "label": "tu",
+        "answers": ["dormi"]
+      },
+      {
+        "label": "noi",
+        "answers": ["dormim"]
+      },
+      {
+        "label": "voi",
+        "answers": ["dormiți"]
+      },
+      {
+        "label": "ei",
+        "answers": ["dorm"]
+      }
+    ],
+    "explanation": "Os fins são os de [[a vorbi]], mas sem [[-esc]]: [[dormim]], [[dormiți]]. Com [[eu]] e com [[ei]] não se junta nada; com [[tu]], só [[-i]]."
+  },
+  {
+    "id": "a1-u08.ex.035",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u08.v.loc",
+        "a1-u08.v.liber",
+        "a1-u08.v.ocupat",
+        "a1-u08.v.bagaj",
+        "a1-u08.v.a-vedea",
+        "a1-u05.v.fereastra"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Scuzați-mă, locul este liber?",
+        "source": "Desculpe, o lugar está livre?"
+      },
+      {
+        "target": "Nu, este ocupat. Dar la fereastră este un loc liber.",
+        "source": "Não, está ocupado. Mas à janela há um lugar livre."
+      },
+      {
+        "target": "Da, văd. Mulțumesc! Și bagajul?",
+        "source": "Sim, estou a ver. Obrigada! E a mala?"
+      },
+      {
+        "target": "Bagajul este bine aici, sub scaun.",
+        "source": "A mala está bem aqui, debaixo do assento."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Onde há um lugar livre?",
+        "options": [
+          {
+            "id": "a",
+            "text": "À janela",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "À porta",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Em nenhum lado",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Onde fica a mala?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No cais",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Em cima da mesa",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Debaixo do assento",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "O primeiro lugar está [[ocupat]]; o que está [[liber]] é [[la fereastră]]. [[Bagajul]] é aqui «a mala», e fica [[sub scaun]]."
+  },
+  {
+    "id": "a1-u08.ex.036",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u08.v.a-cobori"],
+      "grammar": ["a1-u08.g.verbos-sem-esc"]
+    },
+    "template": "— Ei {1} aici?\n— Nu, ei {2} la Cluj. Aici {3} eu.",
+    "translation": "— Eles saem aqui?\n— Não, eles saem em Cluj. Aqui saio eu.",
+    "blanks": [
+      {
+        "answers": ["coboară", "se dau jos"]
+      },
+      {
+        "answers": ["coboară", "se dau jos"]
+      },
+      {
+        "answers": ["cobor", "mă dau jos"]
+      }
+    ],
+    "explanation": "Neste verbo, [[ei]] tem a forma de [[el]]: [[coboară]], com [[oa]]. Com [[eu]], o [[o]] não muda e não se junta nada: [[cobor]]."
+  },
+  {
+    "id": "a1-u08.ex.037",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u08.v.vagon", "a1-u08.v.loc", "a1-u08.v.liber", "a1-u03.v.doi"],
+      "grammar": ["a1-u04.g.neutro", "a1-u05.g.ha"]
+    },
+    "prompt": "Na carruagem cinco há dois lugares livres.",
+    "bank": [
+      "locuri",
+      "sunt",
+      "vagonul",
+      "în",
+      "este",
+      "libere",
+      "vagon",
+      "liberi",
+      "cinci",
+      "doi",
+      "două"
+    ],
+    "answers": [
+      ["în", "vagonul", "cinci", "sunt", "două", "locuri", "libere"],
+      ["sunt", "două", "locuri", "libere", "în", "vagonul", "cinci"],
+      ["sunt", "în", "vagonul", "cinci", "două", "locuri", "libere"],
+      ["două", "locuri", "libere", "sunt", "în", "vagonul", "cinci"],
+      ["în", "vagonul", "cinci", "două", "locuri", "sunt", "libere"],
+      ["două", "locuri", "sunt", "libere", "în", "vagonul", "cinci"],
+      ["două", "locuri", "în", "vagonul", "cinci", "sunt", "libere"],
+      ["în", "vagonul", "cinci", "sunt", "libere", "două", "locuri"],
+      ["sunt", "libere", "două", "locuri", "în", "vagonul", "cinci"]
+    ],
+    "sentence": "În vagonul cinci sunt două locuri libere.",
+    "explanation": "[[Loc]] é neutro: no plural pede [[două]] e [[libere]]. São dois lugares, por isso [[sunt]]. [[Vagonul]] leva artigo depois de [[în]], porque o número diz qual é."
+  },
+  {
+    "id": "a1-u08.ex.038",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u08.v.bagaj", "a1-u08.v.vagon", "a1-u03.v.trei"],
+      "grammar": ["a1-u08.g.artigo-preposicao"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "A bagagem está na carruagem três.",
+    "answers": [
+      "Bagajul este în vagonul trei.",
+      "Bagajul( este| e|-i| se află) în vagonul (numărul |)(trei|3).",
+      "Bagajele( sunt|-s| se află) în vagonul (numărul |)(trei|3)."
+    ],
+    "explanation": "«A bagagem» leva artigo: [[bagajul]]. A carruagem também, mesmo depois de [[în]], porque o número diz qual é: [[vagonul trei]]."
+  },
+  {
+    "id": "a1-u08.ex.039",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u08.v.a-vedea", "a1-u08.v.tramvai", "a1-u08.v.statie"],
+      "grammar": ["a1-u08.g.verbos-sem-esc"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Văd un tramvai, dar nu văd stația.",
+    "answers": [
+      "Vejo um elétrico, mas não vejo a paragem.",
+      "(Eu )(vejo|estou a ver) um (elétrico|eléctrico), mas não (vejo|estou a ver) a (paragem|estação)."
+    ],
+    "explanation": "[[Văd]] é a forma de [[eu]] de [[a vedea]]. [[Stația]] é aqui a paragem; a estação de comboios é [[gara]]."
+  },
+  {
+    "id": "a1-u08.ex.040",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u08.v.vagon", "a1-u08.v.loc", "a1-u08.v.dus-intors"],
+      "grammar": []
+    },
+    "prompt": "Cluj – Brașov\ndus-întors\nvagonul 4\nlocul 25",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "É só de ida, e o lugar é na carruagem 4.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "É de ida e volta, e o lugar é na carruagem 4.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "É de ida e volta, e o lugar é na carruagem 25.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Dus-întors]] é «de ida e volta». No bilhete vem primeiro a carruagem, [[vagonul]], e depois o lugar, [[locul]]."
+  },
+  {
+    "id": "a1-u08.ex.041",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u08.v.a-dormi", "a1-u01.v.bine"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Dormiți bine în tren?",
+      "source": "Dorme bem no comboio?"
+    },
+    "alternatives": [],
+    "explanation": "[[Dormiți]] acaba em «mits», com um [[i]] final muito leve: é a forma de [[voi]] e da cortesia. Escreve-se com [[ț]]."
+  },
+  {
+    "id": "a1-u08.ex.042",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u08.v.loc", "a1-u08.v.liber", "a1-u08.v.ocupat"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Locul este liber sau ocupat?",
+      "source": "O lugar está livre ou ocupado?"
+    },
+    "alternatives": ["Locul e liber sau ocupat?"],
+    "explanation": "Em [[liber]], a força está no início; em [[ocupat]], está no fim. O [[-l]] de [[locul]] mal se ouve quando se fala depressa."
+  },
+  {
+    "id": "a1-u08.ex.043",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u08.v.a-face", "a1-u08.v.tren"],
+      "grammar": []
+    },
+    "prompt": "Ce faceți în tren?",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "O que fazemos no comboio?",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "O que fazem vocês no comboio?",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "O que fazem eles no comboio?",
+        "correct": false
+      }
+    ],
+    "explanation": "[[-eți]] é a forma de [[voi]]. «Fazemos» é [[facem]] e «eles fazem» é [[fac]], a mesma forma de [[eu]]."
+  },
+  {
+    "id": "a1-u08.ex.044",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u08.v.a-astepta", "a1-u08.v.autobuz", "a1-u08.v.statie"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "template": "Elena {1} autobuzul în stație.",
+    "translation": "A Elena está à espera do autocarro na paragem.",
+    "options": [
+      {
+        "id": "a",
+        "text": "aștept",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "aștepți",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "așteaptă",
+        "correct": true
+      }
+    ],
+    "explanation": "Fala-se da Elena: a forma acaba em [[-ă]], e o [[e]] do meio passa a [[ea]]. [[Aștept]] é para [[eu]] e [[aștepți]] para [[tu]]."
+  },
+  {
+    "id": "a1-u08.ex.045",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u08.v.a-face"],
+      "grammar": ["a1-u07.g.verbos-e"]
+    },
+    "lemma": "a face",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["fac"]
+      },
+      {
+        "label": "tu",
+        "answers": ["faci"]
+      },
+      {
+        "label": "ea",
+        "answers": ["face"]
+      },
+      {
+        "label": "noi",
+        "answers": ["facem"]
+      },
+      {
+        "label": "ele",
+        "answers": ["fac"]
+      }
+    ],
+    "explanation": "É como [[a trece]]: com [[eu]] e com [[ele]] não se junta nada. [[Ele]] é «elas»: a forma é [[fac]], e não [[face]]."
+  },
+  {
+    "id": "a1-u08.ex.046",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u08.v.a-astepta", "a1-u08.v.a-pleca", "a1-u08.v.a-face", "a1-u08.v.calatorie"],
+      "grammar": []
+    },
+    "template": "{1} trenul spre Cluj.\nTrenul {2} de la linia opt.\n{3} o călătorie cu doi colegi.",
+    "translation": "Estou à espera do comboio para Cluj.\nO comboio parte da linha oito.\nFaço uma viagem com dois colegas.",
+    "blanks": [
+      {
+        "answers": ["Aștept"]
+      },
+      {
+        "answers": ["pleacă"]
+      },
+      {
+        "answers": ["Fac"]
+      }
+    ],
+    "explanation": "Duas formas são de [[eu]] e acabam na consoante: [[aștept]], [[fac]]. O comboio [[pleacă]], com [[ea]] e [[-ă]]."
+  },
+  {
+    "id": "a1-u08.ex.047",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u08.v.linie"],
+      "grammar": []
+    },
+    "prompt": "Sosiri (linia)\n8:15 Cluj (2)\n8:40 Iași (5)\n9:05 Arad (2)",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Às 8:40 chega um comboio de Iași.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Às 8:40 parte um comboio para Iași.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "O comboio de Cluj chega à linha 5.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Sosiri]] são as chegadas: os comboios vêm dessas cidades. O número entre parênteses é a linha, e o de Cluj chega à linha 2."
+  },
+  {
+    "id": "a1-u08.ex.048",
+    "type": "translation",
+    "trains": {
+      "vocab": [
+        "a1-u07.v.gara",
+        "a1-u08.v.linie",
+        "a1-u08.v.a-pleca",
+        "a1-u08.v.a-vedea",
+        "a1-u08.v.loc",
+        "a1-u08.v.liber"
+      ],
+      "grammar": ["a1-u08.g.destino-origem"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Estou na estação. O comboio parte da linha três. Vejo um lugar livre!",
+    "answers": [
+      "Sunt la gară. Trenul pleacă de la linia trei. Văd un loc liber!",
+      "(Eu )(sunt|mă aflu) (la|în) gară. Trenul pleacă (de la|de pe) linia (trei|3). (Eu )văd un loc liber!"
+    ],
+    "explanation": "A estação vem sozinha, sem artigo; a linha leva-o, por causa do número: [[linia trei]]. «Parte» é [[pleacă]] e «vejo» é [[văd]]. [[Loc]] é neutro: [[un loc liber]]."
+  },
+  {
+    "id": "a1-u08.ex.049",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u08.v.a-face",
+        "a1-u08.v.a-astepta",
+        "a1-u08.v.tren",
+        "a1-u08.v.autobuz",
+        "a1-u08.v.drum-bun",
+        "a1-u08.v.spre"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Ce faci aici, Tiago?",
+        "source": "O que fazes aqui, Tiago?"
+      },
+      {
+        "target": "Aștept trenul spre Brașov. Tu?",
+        "source": "Estou à espera do comboio para Brașov. E tu?"
+      },
+      {
+        "target": "Eu plec la București, cu autobuzul.",
+        "source": "Eu parto para Bucareste, de autocarro."
+      },
+      {
+        "target": "Drum bun!",
+        "source": "Boa viagem!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "De que está à espera o Tiago?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Do autocarro para Brașov",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Do comboio para Brașov",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Do comboio para Bucareste",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Como vai a outra pessoa para Bucareste?",
+        "options": [
+          {
+            "id": "a",
+            "text": "De comboio",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "De carro",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "De autocarro",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "O Tiago diz [[aștept trenul spre Brașov]]. Quem vai para Bucareste, [[cu autobuzul]], é a outra pessoa."
+  },
+  {
+    "id": "a1-u08.ex.050",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u08.v.a-astepta", "a1-u08.v.tramvai", "a1-u08.v.statie"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "prompt": "Estamos à espera do elétrico na paragem.",
+    "bank": ["aștept", "tramvaiul", "așteptăm", "tramvai", "stație", "stația", "în"],
+    "answers": [
+      ["așteptăm", "tramvaiul", "în", "stație"],
+      ["în", "stație", "așteptăm", "tramvaiul"],
+      ["așteptăm", "în", "stație", "tramvaiul"]
+    ],
+    "sentence": "Așteptăm tramvaiul în stație.",
+    "explanation": "O elétrico vem logo depois do verbo, com artigo, e o nosso «de» não se traduz: [[așteptăm tramvaiul]]. A paragem vem depois de [[în]], sozinha, e fica sem ele."
+  },
+  {
+    "id": "a1-u08.ex.051",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u08.v.a-face", "a1-u08.v.calatorie"],
+      "grammar": ["a1-u08.g.artigo-preposicao"]
+    },
+    "phrase": {
+      "target": "Facem o călătorie cu mașina.",
+      "source": "Fazemos uma viagem de carro."
+    },
+    "alternatives": [],
+    "explanation": "[[Călătorie]] tem dois [[ă]] e acaba em «ê». Em [[mașina]] ouve-se o «a» aberto: depois de [[cu]], o transporte leva artigo."
+  },
+  {
+    "id": "a1-u08.ex.052",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u08.v.a-astepta", "a1-u08.v.tren", "a1-u08.v.peron"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Aștept trenul pe peron.",
+      "source": "Estou à espera do comboio no cais."
+    },
+    "alternatives": [],
+    "explanation": "[[Aștept]] acaba mesmo em «pt»: não juntes nenhuma vogal. Em [[peron]], a força está no fim."
+  },
+  {
+    "id": "a1-u08.ex.053",
+    "type": "inflection",
+    "trains": {
+      "vocab": [
+        "a1-u08.v.avion",
+        "a1-u08.v.taxi",
+        "a1-u08.v.masina",
+        "a1-u08.v.tren",
+        "a1-u08.v.cu"
+      ],
+      "grammar": ["a1-u08.g.artigo-preposicao"]
+    },
+    "lemma": "avion, taxi, mașină, tren",
+    "instruction": "Escreve em romeno como se viaja.",
+    "cells": [
+      {
+        "label": "de avião",
+        "labelSide": "source",
+        "answers": ["cu avionul", "avionul"]
+      },
+      {
+        "label": "de táxi",
+        "labelSide": "source",
+        "answers": ["cu taxiul", "taxiul"]
+      },
+      {
+        "label": "de carro",
+        "labelSide": "source",
+        "answers": ["cu mașina", "mașina"]
+      },
+      {
+        "label": "de comboio",
+        "labelSide": "source",
+        "answers": ["cu trenul", "trenul"]
+      }
+    ],
+    "explanation": "Depois de [[cu]], o transporte leva artigo: [[-ul]] nos neutros, mesmo em [[taxi]], que acaba em [[-i]]. [[Mașină]] é feminino, e o [[ă]] passa a [[a]]."
+  },
+  {
+    "id": "a1-u08.ex.054",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u08.v.avion",
+        "a1-u08.v.aeroport",
+        "a1-u08.v.taxi",
+        "a1-u08.v.bagaj",
+        "a1-u08.v.spre",
+        "a1-u08.v.a-pleca"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Unde ești, Marta?",
+        "source": "Onde estás, Marta?"
+      },
+      {
+        "target": "La aeroport. Avionul spre Lisabona pleacă astăzi.",
+        "source": "No aeroporto. O avião para Lisboa parte hoje."
+      },
+      {
+        "target": "Și bagajul?",
+        "source": "E a mala?"
+      },
+      {
+        "target": "Bagajul este în taxi… și taxiul nu este aici!",
+        "source": "A mala está no táxi… e o táxi não está aqui!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Onde está a Marta?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Na estação",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "No aeroporto",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "No táxi",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Onde está a mala?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No táxi",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "No avião",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "No aeroporto",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "A Marta está [[la aeroport]]. Da mala diz-se [[bagajul este în taxi]], e o táxi já se foi embora."
+  },
+  {
+    "id": "a1-u08.ex.055",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u08.v.a-pleca", "a1-u08.v.drum-bun", "a1-u06.v.astazi"],
+      "grammar": []
+    },
+    "template": "— Astăzi {1} în Portugalia.\n— {2} bun, Tiago!",
+    "translation": "— Hoje parto para Portugal.\n— Boa viagem, Tiago!",
+    "blanks": [
+      {
+        "answers": ["plec"]
+      },
+      {
+        "answers": ["Drum"]
+      }
+    ],
+    "explanation": "«Parto» é [[plec]], sem terminação; [[pleacă]] é «parte». Para desejar boa viagem, diz-se [[drum bun]], à letra «bom caminho»."
+  },
+  {
+    "id": "a1-u08.ex.056",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u08.v.loc", "a1-u08.v.ocupat", "a1-u08.v.liber", "a1-u05.v.dar"],
+      "grammar": ["a1-u07.g.artigo-ul", "a1-u05.g.ha"]
+    },
+    "prompt": "O lugar está ocupado, mas aqui há um lugar livre.",
+    "bank": [
+      "ocupat",
+      "ocupată",
+      "un",
+      "dar",
+      "liber",
+      "aici",
+      "este",
+      "este",
+      "sunt",
+      "locul",
+      "locuri",
+      "loc"
+    ],
+    "answers": [
+      ["locul", "este", "ocupat", "dar", "aici", "este", "un", "loc", "liber"],
+      ["locul", "este", "ocupat", "dar", "este", "un", "loc", "liber", "aici"],
+      ["locul", "este", "ocupat", "dar", "este", "aici", "un", "loc", "liber"],
+      ["locul", "este", "ocupat", "dar", "un", "loc", "liber", "este", "aici"],
+      ["aici", "este", "un", "loc", "liber", "dar", "locul", "este", "ocupat"],
+      ["este", "ocupat", "locul", "dar", "aici", "este", "un", "loc", "liber"]
+    ],
+    "sentence": "Locul este ocupat, dar aici este un loc liber.",
+    "explanation": "O lugar de que se fala leva artigo: [[locul]]. O outro é [[un loc]]. [[Loc]] é neutro, por isso [[ocupat]] e [[liber]], sem [[ă]]."
+  },
+  {
+    "id": "a1-u08.ex.057",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u08.v.a-vedea"],
+      "grammar": ["a1-u08.g.verbos-sem-esc"]
+    },
+    "lemma": "a vedea",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["văd"]
+      },
+      {
+        "label": "tu",
+        "answers": ["vezi"]
+      },
+      {
+        "label": "el",
+        "answers": ["vede"]
+      },
+      {
+        "label": "noi",
+        "answers": ["vedem"]
+      },
+      {
+        "label": "voi",
+        "answers": ["vedeți"]
+      }
+    ],
+    "explanation": "Só com [[eu]] há [[ă]]: [[văd]]. Com [[tu]], o [[d]] passa a [[z]]: [[vezi]]. As outras formas têm [[ved-]] e os fins [[-e]], [[-em]] e [[-eți]]."
+  },
+  {
+    "id": "a1-u08.ex.058",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u08.v.a-ajunge", "a1-u08.v.a-astepta", "a1-u08.v.peron", "a1-u07.v.gara"],
+      "grammar": ["a1-u08.g.destino-origem"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Ajungem la gară și așteptăm pe peron.",
+    "answers": [
+      "Chegamos à estação e esperamos no cais.",
+      "(Nós )(chegamos|estamos a chegar) à estação( de comboios|) e (esperamos|ficamos à espera|estamos à espera|aguardamos) (no cais|na plataforma|na gare)."
+    ],
+    "explanation": "[[Ajungem]] é «chegamos» e [[așteptăm]] é «esperamos»: os dois acabam em «m», a forma de «nós». [[Pe peron]] é «no cais»."
+  },
+  {
+    "id": "a1-u08.ex.059",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u08.v.a-cobori", "a1-u02.v.voi"],
+      "grammar": ["a1-u08.g.verbos-sem-esc"]
+    },
+    "template": "Unde {1} voi?",
+    "translation": "Onde saem vocês? (do autocarro)",
+    "options": [
+      {
+        "id": "a",
+        "text": "coboară",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "coborâți",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "coborâm",
+        "correct": false
+      }
+    ],
+    "explanation": "«Vocês saem» e «eles saem» são iguais em português, mas não em romeno: [[coboară]] é para [[ei]] e [[coborâm]] é para [[noi]]. Com [[voi]], é [[coborâți]]."
+  },
+  {
+    "id": "a1-u08.ex.060",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u08.v.metrou", "a1-u08.v.a-cobori", "a1-u08.v.pe-jos", "a1-u07.v.a-merge"],
+      "grammar": []
+    },
+    "prompt": "Merg la birou cu metroul.\nCobor la Piața Unirii.\nDe acolo merg pe jos.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vai para o escritório de elétrico.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Faz a última parte do caminho a pé.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Vai a pé até ao metro.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Cu metroul]] é «de metro». [[Piața Unirii]] é a estação onde sai, e só a partir daí, [[de acolo]], vai a pé."
+  },
+  {
+    "id": "a1-u08.ex.061",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u08.v.masina", "a1-u08.v.autobuz", "a1-u06.v.birou", "a1-u05.v.dar"],
+      "grammar": ["a1-u08.g.artigo-preposicao"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Vou de carro para o escritório, mas a Ana vai de autocarro.",
+    "answers": [
+      "Merg la birou cu mașina, dar Ana merge cu autobuzul.",
+      "(Eu )(merg|mă duc|plec) la birou cu mașina, (dar|însă|iar) Ana (merge|se duce|pleacă) cu autobuzul.",
+      "(Eu )(merg|mă duc|plec) cu mașina la birou, (dar|însă|iar) Ana (merge|se duce|pleacă) cu autobuzul.",
+      "La birou (eu )(merg|mă duc) cu mașina, (dar|însă|iar) Ana (merge|se duce) cu autobuzul."
+    ],
+    "explanation": "O escritório vem depois de [[la]], sem artigo; o carro e o autocarro vêm depois de [[cu]] e levam-no. «Vou» é [[merg]] e «vai» é [[merge]]."
+  },
+  {
+    "id": "a1-u08.ex.062",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u08.v.casa-de-bilete", "a1-u07.v.gara"],
+      "grammar": ["a1-u08.g.artigo-preposicao"]
+    },
+    "phrase": {
+      "target": "Sunt la gară, la casa de bilete.",
+      "source": "Estou na estação, na bilheteira."
+    },
+    "alternatives": [],
+    "explanation": "Os dois lugares vêm depois de [[la]]. A estação vem sozinha e acaba em [[ă]]; [[casa]] leva artigo e acaba em [[a]], porque [[de bilete]] diz qual é."
+  },
+  {
+    "id": "a1-u08.ex.063",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u08.v.a-dormi", "a1-u08.v.pe-jos", "a1-u03.v.caine"],
+      "grammar": ["a1-u08.g.verbos-sem-esc"]
+    },
+    "template": "Câinele {1} pe jos, lângă ușă.",
+    "translation": "O cão dorme no chão, ao lado da porta.",
+    "options": [
+      {
+        "id": "a",
+        "text": "doarme",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "dormă",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "dorm",
+        "correct": false
+      }
+    ],
+    "explanation": "Fala-se do cão: a forma acaba em [[-e]] e tem [[oa]], [[doarme]]. [[Dorm]] é para [[eu]] e para [[ei]]."
+  },
+  {
+    "id": "a1-u08.ex.064",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u08.v.tramvai", "a1-u08.v.cu", "a1-u07.v.spital"],
+      "grammar": ["a1-u08.g.artigo-preposicao"]
+    },
+    "template": "Andrei merge la spital cu {1}.",
+    "translation": "O Andrei vai de elétrico ao hospital.",
+    "options": [
+      {
+        "id": "a",
+        "text": "tramvai",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "tramvaie",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "tramvaiul",
+        "correct": true
+      }
+    ],
+    "explanation": "Depois de [[cu]], o transporte leva artigo: [[tramvaiul]]. O hospital vem depois de [[la]] e fica sem ele. [[Tramvaie]] é plural."
+  },
+  {
+    "id": "a1-u08.ex.065",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u08.v.statie",
+        "a1-u08.v.peron",
+        "a1-u08.v.loc",
+        "a1-u08.v.vagon",
+        "a1-u08.v.bagaj",
+        "a1-u08.v.calatorie"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "stație",
+        "source": "paragem"
+      },
+      {
+        "target": "peron",
+        "source": "cais"
+      },
+      {
+        "target": "loc",
+        "source": "lugar"
+      },
+      {
+        "target": "vagon",
+        "source": "carruagem"
+      },
+      {
+        "target": "bagaj",
+        "source": "bagagem"
+      },
+      {
+        "target": "călătorie",
+        "source": "viagem"
+      }
+    ],
+    "explanation": "[[Stație]] não é a estação de comboios: é a paragem. [[Peron]] é o cais e [[vagon]] é a carruagem."
+  },
+  {
+    "id": "a1-u08.ex.066",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u08.v.dus-intors", "a1-u04.v.bilet", "a1-u01.v.va-rog"],
+      "grammar": ["a1-u08.g.destino-origem"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Um bilhete de ida e volta para Cluj, por favor. (na bilheteira)",
+    "answers": [
+      "Un bilet dus-întors până la Cluj, vă rog.",
+      "Un bilet (de tren |)(dus-întors|dus și întors|cu dus și întors) (până la|la|spre|pentru|către) Cluj, vă rog( frumos|).",
+      "Un bilet (de tren |)(până la|la|spre|pentru|către) Cluj, (dus-întors|dus și întors|cu dus și întors), vă rog( frumos|).",
+      "Vă rog( frumos|), un bilet (de tren |)(dus-întors|dus și întors) (până la|la|spre|pentru|către) Cluj.",
+      "Vă rog( frumos|), un bilet (de tren |)(până la|la|spre|pentru|către) Cluj, (dus-întors|dus și întors)."
+    ],
+    "explanation": "«De ida e volta» é [[dus-întors]], com hífen e sem mais nada. O bilhete vai «até» à cidade: [[până la Cluj]]. Na bilheteira usa-se a cortesia: [[vă rog]]."
+  },
+  {
+    "id": "a1-u08.ex.067",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u08.v.tren",
+        "a1-u08.v.spre",
+        "a1-u08.v.a-pleca",
+        "a1-u08.v.linie",
+        "a1-u08.v.de-la"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Trenul spre Iași pleacă de la linia trei.",
+        "source": "O comboio para Iași parte da linha três."
+      },
+      {
+        "target": "Trenul spre Brașov pleacă de la linia zece.",
+        "source": "O comboio para Brașov parte da linha dez."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "De que linha parte o comboio para Iași?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Da linha 3",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Da linha 10",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Da linha 13",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Que comboio parte da linha 10?",
+        "options": [
+          {
+            "id": "a",
+            "text": "O de Iași",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "O de Brașov",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "O de Cluj",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "Depois de [[spre]] ouves o destino e, depois de [[linia]], o número: [[trei]] é 3 e [[zece]] é 10."
+  },
+  {
+    "id": "a1-u08.ex.068",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u08.v.a-cobori"],
+      "grammar": ["a1-u08.g.verbos-sem-esc"]
+    },
+    "lemma": "a coborî",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["cobor"]
+      },
+      {
+        "label": "tu",
+        "answers": ["cobori"]
+      },
+      {
+        "label": "ea",
+        "answers": ["coboară"]
+      },
+      {
+        "label": "noi",
+        "answers": ["coborâm"]
+      },
+      {
+        "label": "voi",
+        "answers": ["coborâți"]
+      }
+    ],
+    "explanation": "Com [[ea]], o [[o]] passa a [[oa]]: [[coboară]]. No meio da palavra, o [[î]] do infinitivo escreve-se [[â]]: [[coborâm]], [[coborâți]]."
+  },
+  {
+    "id": "a1-u08.ex.069",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u08.v.a-cobori", "a1-u08.v.tren"],
+      "grammar": ["a1-u08.g.destino-origem"]
+    },
+    "template": "Cobor {1} tren la Sinaia.",
+    "translation": "Saio do comboio em Sinaia.",
+    "options": [
+      {
+        "id": "a",
+        "text": "de",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "în",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "din",
+        "correct": true
+      }
+    ],
+    "explanation": "Sai-se de dentro do comboio: [[din]] é o par de [[în]]. [[În]] leva para dentro, e não para fora, e [[de]] sozinho não chega."
+  },
+  {
+    "id": "a1-u08.ex.070",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u08.v.a-vedea", "a1-u08.v.loc", "a1-u08.v.liber"],
+      "grammar": ["a1-u08.g.verbos-sem-esc"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Vezi un loc liber?",
+    "answers": [
+      "Vês um lugar livre?",
+      "(Tu )(vês|estás a ver|consegues ver) (um|algum) (lugar|sítio) (livre|vago|desocupado)?"
+    ],
+    "explanation": "[[Vezi]] é a forma de [[tu]] de [[a vedea]]: «vês» ou «estás a ver». «Vê» é [[vede]]."
+  },
+  {
+    "id": "a1-u08.ex.071",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u08.v.a-astepta", "a1-u08.v.metrou", "a1-u08.v.statie"],
+      "grammar": ["a1-u06.g.verbos-a", "a1-u08.g.artigo-preposicao"]
+    },
+    "prompt": "O Duarte está à espera do metro na estação.",
+    "bank": ["aștept", "așteaptă", "de", "stația", "stație", "metroul", "în", "Duarte"],
+    "answers": [
+      ["Duarte", "așteaptă", "metroul", "în", "stație"],
+      ["în", "stație", "Duarte", "așteaptă", "metroul"],
+      ["Duarte", "așteaptă", "în", "stație", "metroul"],
+      ["Duarte", "în", "stație", "așteaptă", "metroul"],
+      ["în", "stație", "așteaptă", "Duarte", "metroul"]
+    ],
+    "sentence": "Duarte așteaptă metroul în stație.",
+    "explanation": "Fala-se do Duarte: [[așteaptă]]. O metro vem logo a seguir, com artigo e sem nenhum «de»: [[metroul]]. A estação vem sozinha depois de [[în]] e fica sem artigo."
+  },
+  {
+    "id": "a1-u08.ex.072",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u08.v.a-face", "a1-u08.v.a-astepta", "a1-u08.v.autobuz"],
+      "grammar": ["a1-u07.g.verbos-e"]
+    },
+    "template": "— Ce {1} aici, Vlad?\n— {2} autobuzul.",
+    "translation": "— O que fazes aqui, Vlad?\n— Estou à espera do autocarro.",
+    "blanks": [
+      {
+        "answers": ["faci", "cauți"]
+      },
+      {
+        "answers": ["Aștept"]
+      }
+    ],
+    "explanation": "«Fazes» é [[faci]], a forma de [[tu]]. «Estou à espera de» é uma só palavra, [[aștept]], que acaba na consoante."
+  },
+  {
+    "id": "a1-u08.ex.073",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u08.v.linie"],
+      "grammar": []
+    },
+    "prompt": "Plecări (linia)\n6:50 Arad (3)\n7:15 Cluj (8)\n7:30 Sibiu (3)",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "O comboio para Cluj parte às 6:50.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "O comboio para Arad parte da linha 8.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "O comboio das 7:30 parte da linha 3.",
+        "correct": true
+      }
+    ],
+    "explanation": "O comboio das 7:30 é o de Sibiu, e parte da linha 3, tal como o de Arad. O de Cluj parte às 7:15, da linha 8."
+  },
+  {
+    "id": "a1-u08.ex.074",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u08.v.avion", "a1-u08.v.a-pleca", "a1-u08.v.a-ajunge", "a1-u02.v.si"],
+      "grammar": ["a1-u08.g.destino-origem"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O avião parte de Lisboa e chega a Bucareste.",
+    "answers": [
+      "Avionul pleacă din Lisabona și ajunge la București.",
+      "Avionul (pleacă|decolează) (din|de la) Lisabona și (ajunge|aterizează) (la|în) București."
+    ],
+    "explanation": "«O avião» leva artigo: [[avionul]]. «Parte» é [[pleacă]], com [[ea]], e «chega» é [[ajunge]]. Com uma cidade, «de» é [[din]] ou [[de la]]."
+  },
+  {
+    "id": "a1-u08.ex.075",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u08.v.pe-jos", "a1-u08.v.taxi", "a1-u03.v.sau"],
+      "grammar": ["a1-u08.g.artigo-preposicao"]
+    },
+    "phrase": {
+      "target": "Mergeți pe jos sau cu taxiul?",
+      "source": "Vai a pé ou de táxi? (a um senhor)"
+    },
+    "alternatives": [],
+    "explanation": "[[Mergeți]] escreve-se com [[ț]] e acaba num [[i]] que mal se ouve. Em [[taxiul]] ouve-se «ul», o artigo que vem depois de [[cu]]."
+  }
+]
