@@ -822,7 +822,7 @@
       "No sábado dançamos, no domingo ouvimos música.",
       "(No sábado|Sábado) (dançamos|vamos dançar)(,| e) (no domingo|domingo) (ouvimos|escutamos|vamos ouvir|vamos escutar) música."
     ],
-    "explanation": "[[-ăm]] é a terminação de «nós» nos verbos em «-a». O dia vem sem preposição: [[sâmbătă]] é «no sábado». «Aos sábados» diz-se sobretudo [[sâmbăta]]."
+    "explanation": "[[-ăm]] é a terminação de «nós» nestes verbos. O dia vem sem preposição: [[sâmbătă]] é «no sábado». «Aos sábados» diz-se sobretudo [[sâmbăta]]."
   },
   {
     "id": "a1-u06.ex.030",
@@ -1282,7 +1282,7 @@
       "(Tu )(ești|stai) (mereu|întotdeauna|tot timpul) la birou!",
       "(Mereu|Întotdeauna) (ești|stai) la birou!",
       "(Tu )(ești|stai) la birou (mereu|tot timpul|întotdeauna)!",
-      "Tu (mereu|întotdeauna) (ești|stai) la birou!",
+      "Tu (mereu|întotdeauna|tot timpul) (ești|stai) la birou!",
       "Tot timpul (ești|stai) la birou!"
     ],
     "explanation": "«Estás» é [[ești]]; [[este]] seria «está». «Sempre» é [[mereu]] e vem normalmente logo depois do verbo. «No escritório» é [[la birou]], sem artigo."
@@ -1714,7 +1714,7 @@
       "(No domingo|Domingo) (eu )não (trabalho|vou trabalhar). (Leio e danço|Vou ler e dançar|Vou ler e vou dançar).",
       "(Eu )não (trabalho|vou trabalhar) (no domingo|domingo). (Leio e danço|Vou ler e dançar|Vou ler e vou dançar)."
     ],
-    "explanation": "[[Lucrez]] é «trabalho», não «lucro», e [[citesc]] é «leio», não «cito». [[Duminică]], sem artigo, é um domingo certo."
+    "explanation": "[[Lucrez]] é «trabalho», não «lucro», e [[citesc]] é «leio», não «cito». [[Duminică]] é «no domingo»; «aos domingos» diz-se sobretudo [[duminica]]."
   },
   {
     "id": "a1-u06.ex.060",
