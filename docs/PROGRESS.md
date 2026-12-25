@@ -19,8 +19,8 @@
 | ------- | --------------------------------------------------- | ----------------------------- |
 | 1       | Unidades 2 a 4, revisão diária, exportar e importar | Pronta, à espera de aprovação |
 | 2       | Unidades 5 a 7                                      | Escrita e revista, por testar |
-| 3       | Unidades 8 a 10                                     | Escrita, em revisão           |
-| 4       | Unidades 11 e 12, exame de nível                    | Por começar                   |
+| 3       | Unidades 8 a 10                                     | Escrita e revista, por testar |
+| 4       | Unidades 11 e 12, exame de nível                    | A escrever                    |
 
 ### Entrega 1
 
@@ -50,7 +50,7 @@
 
 **Para as próximas entregas**
 
-- O exame de nível ainda não está no motor (entrega 4).
+- Exame de nível: o motor já o suporta (ADR-021). Faltam o ecrã, as regras no validador e as perguntas (entrega 4).
 - Primeira utilização (objetivo diário e teste de colocação), lembretes de estudo e língua da interface.
 - Motor: quando um esquema ganha um valor por omissão, quem tem uma lição a meio recomeça-a. A pista da palavra escrita devia vir em dados, e não em texto.
 - App: com dezenas de unidades começadas, o arranque pode pesar e o filtro por unidade em «Palavras» fica comprido.

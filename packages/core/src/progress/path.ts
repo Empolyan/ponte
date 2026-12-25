@@ -1,7 +1,10 @@
 import type { Unit } from '../schemas/content.ts';
 import type { Progress } from './progress.ts';
 
-/** Ids de tudo o que se faz numa unidade, pela ordem: lições, revisão e teste. */
+/**
+ * Ids de tudo o que se faz numa unidade, pela ordem: lições, revisão e teste. O exame de nível fica
+ * fora da sequência do curso: ver `examState`.
+ */
 export const unitSequence = ({
   lessons,
   review,
@@ -28,3 +31,13 @@ export function lessonStates(
     state: isDone(id) ? 'done' : isFinished(sequence[i - 1]) ? 'open' : 'locked',
   }));
 }
+
+/**
+ * Estado do exame de um nível. Abre quando se chega ao fim da sequência do nível, como mais um teste.
+ * Não entra na sequência do curso, porque lá trancaria o nível seguinte até se fazer.
+ */
+export const examState = (
+  examId: string,
+  levelSequence: readonly string[],
+  progress: Pick<Progress, 'lessons'>,
+): LessonState => lessonStates([...levelSequence, examId], progress).at(-1)?.state ?? 'locked';

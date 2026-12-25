@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { exerciseSchema, idSchema, localeSchema, textSchema } from '../index.ts';
+import {
+  examIdOf,
+  exerciseSchema,
+  idSchema,
+  levelExamSchema,
+  localeSchema,
+  textSchema,
+} from '../index.ts';
+import { examData } from '../testing/course.ts';
 
 const base = {
   id: 'ex-1',
@@ -87,5 +95,56 @@ describe('exercícios', () => {
       answers: ['x'],
     };
     expect(exerciseSchema.safeParse(exercise).success).toBe(false);
+  });
+});
+
+describe('exame de nível', () => {
+  type Data = ReturnType<typeof examData>;
+  const errors = (change: (exam: Data) => void) => {
+    const exam = examData();
+    change(exam);
+    const { error } = levelExamSchema.safeParse(exam);
+    return error?.issues.map(({ message }) => message) ?? [];
+  };
+  const section = ({ sections }: Data, index: number) => {
+    const found = sections[index];
+    if (!found) throw new Error('parte em falta');
+    return found;
+  };
+
+  it('aceita as quatro partes que contam, com ou sem a de falar', () => {
+    expect(errors(() => undefined)).toEqual([]);
+    expect(errors((exam) => exam.sections.pop())).toEqual([]);
+  });
+
+  it('recusa partes em falta, repetidas ou por outra ordem', () => {
+    const order = [expect.stringContaining('por esta ordem')];
+    expect(errors((exam) => exam.sections.shift())).toEqual(order);
+    expect(errors((exam) => exam.sections.reverse())).toEqual(order);
+    expect(errors((exam) => exam.sections.push(section(exam, 4)))).toEqual(order);
+    expect(errors((exam) => (section(exam, 1).exercises = []))).toHaveLength(1);
+  });
+
+  it('o id vem do nível, e os de dentro começam por ele', () => {
+    expect(examIdOf('B1')).toBe('b1.exam');
+    expect(errors((exam) => (exam.level = 'A2'))).toEqual([expect.stringContaining('a2.exam')]);
+    expect(errors((exam) => (section(exam, 0).id = 'a1-u01.x'))).toEqual([
+      expect.stringContaining('a1-u01.x'),
+    ]);
+    expect(
+      errors((exam) => {
+        for (const exercise of section(exam, 1).exercises.slice(0, 1)) exercise.id = 'a1.examex.1';
+      }),
+    ).toEqual([expect.stringContaining('a1.examex.1')]);
+  });
+
+  it('ouvir só leva exercícios que se podem saltar, e falar fica na sua parte', () => {
+    const move = (from: number, to: number) => (exam: Data) =>
+      section(exam, to).exercises.push(...section(exam, from).exercises);
+    expect(errors(move(1, 0))).toEqual([expect.stringContaining('ouvir')]);
+    expect(errors(move(4, 3))).toEqual([expect.stringContaining('falar')]);
+    expect(errors(move(3, 4))).toEqual([expect.stringContaining('falar')]);
+    // Um ditado também pode estar em «Escrever».
+    expect(errors(move(0, 3))).toEqual([]);
   });
 });

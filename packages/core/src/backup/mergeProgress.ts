@@ -11,8 +11,8 @@ import {
  * - respostas: a união das duas listas;
  * - minutos e exercícios: por sessão. Uma sessão que está nos dois lados conta uma vez; sessões
  *   diferentes somam-se, mesmo que sejam do mesmo dia;
- * - lições: a primeira data, a melhor nota e o maior número de vezes. Uma lição a meio neste
- *   dispositivo continua a meio.
+ * - lições, testes e exames: a primeira data, a melhor nota, a última e o maior número de vezes. O
+ *   que está a meio neste dispositivo continua a meio.
  *
  * Se o importado não trouxer nada de novo, devolve o próprio `current`.
  */
@@ -62,13 +62,23 @@ const best = (a: number | null, b: number | null) =>
 const latest = (a: string | null, b: string | null) =>
   a === null || b === null ? (a ?? b) : a > b ? a : b;
 
-const mergeLesson = (a: LessonProgress, b: LessonProgress): LessonProgress => ({
-  doneAt: earliest(a.doneAt, b.doneAt),
-  bestScore: best(a.bestScore, b.bestScore),
-  runs: Math.max(a.runs, b.runs),
-  // Diz respeito à sessão guardada neste dispositivo, que não vem no ficheiro.
-  recorded: a.recorded,
-});
+/** A mais recente. No mesmo segundo, a melhor: assim a ordem não interessa. */
+function mergeLast(a: LessonProgress['last'], b: LessonProgress['last']): LessonProgress['last'] {
+  if (!a || !b) return a ?? b;
+  return b.at > a.at || (b.at === a.at && b.score > a.score) ? b : a;
+}
+
+function mergeLesson(a: LessonProgress, b: LessonProgress): LessonProgress {
+  const last = mergeLast(a.last, b.last);
+  return {
+    doneAt: earliest(a.doneAt, b.doneAt),
+    bestScore: best(a.bestScore, b.bestScore),
+    runs: Math.max(a.runs, b.runs),
+    // Diz respeito à sessão guardada neste dispositivo, que não vem no ficheiro.
+    recorded: a.recorded,
+    ...(last && { last }),
+  };
+}
 
 type Answers = Progress['answers'][string];
 
