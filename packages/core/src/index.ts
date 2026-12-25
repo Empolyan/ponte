@@ -10,7 +10,13 @@ export * from './answers/gradeText.ts';
 export * from './answers/gradeWritten.ts';
 export { expandVariants } from './answers/variants.ts';
 export * from './answers/gradeExercise.ts';
-export { planSession, type SessionKind, type SessionPlan } from './session/plan.ts';
+export {
+  planSession,
+  type ExamOutline,
+  type SessionKind,
+  type SessionPlan,
+} from './session/plan.ts';
+export { planExam, summarizeExam, type ExamPartResult, type ExamResult } from './session/exam.ts';
 export {
   answerStep,
   continueSession,
@@ -21,6 +27,7 @@ export {
   skipStep,
   startSession,
   summarizeSession,
+  type OutcomeCounts,
   type Session,
   type SessionStep,
   type SessionSummary,

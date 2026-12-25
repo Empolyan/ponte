@@ -2,22 +2,23 @@
   {
     "id": "a1-u07.g.artigo-ul",
     "title": "O artigo no fim: [[parcul]], [[lucrul]], [[fratele]]",
-    "summary": "Nas palavras que levam [[un]], o artigo definido **cola-se ao fim**: [[parc]] é «parque» e [[parcul]] é «o parque». As que levam [[o]] têm uma nota só para elas.",
+    "summary": "Nas palavras que levam [[un]], o artigo definido **cola-se ao fim**: [[parc]] é «parque» e [[parcul]] é «o parque». As femininas têm uma nota só para elas.",
     "explanation": [
-      "As palavras que levam [[un]] são as masculinas e as neutras. Já conheces as formas com artigo: são as que aparecem em «Com artigo definido» na ficha de cada palavra.",
-      "Se a palavra acaba em consoante, junta-se [[-ul]]: [[telefon]], [[telefonul]]. Se acaba em [[-u]], basta [[-l]]: [[lucru]], [[lucrul]]. Se leva [[un]] e acaba em [[-e]], junta-se [[-le]]: [[frate]], [[fratele]].",
+      "As palavras que levam [[un]] são as masculinas e as neutras. A forma com artigo já vinha na ficha de cada uma.",
+      "Depois de consoante ou de [[-o]], junta-se [[-ul]]: [[telefonul]], [[radioul]]. Depois de [[-u]], basta [[-l]]: [[lucrul]]. Depois de [[-e]], junta-se [[-le]]: [[fratele]]. À parte fica [[tată]]: [[tatăl]] ou, em família, [[tata]].",
       "O adjetivo vem a seguir e não ganha artigo: [[telefonul nou]], [[parcul mare]].",
-      "A falar depressa, muita gente não diz o [[-l]] final: ouves «parcu», «telefonu». O «u» fica, e é por ele que percebes que há artigo. Na escrita, o [[-l]] está sempre lá."
+      "A falar depressa, muita gente não diz o [[-l]] final: ouves «parcu», «telefonu». É pelo «u» que percebes que há artigo. Na escrita, o [[-l]] está sempre lá."
     ],
     "comparison": "Em português, o artigo é uma palavra à parte e vem antes: «**o** parque». Em romeno, faz parte da palavra e vem no fim. Os nomes de pessoas continuam sem artigo: «o Vlad» é só [[Vlad]].",
     "tables": [
       {
-        "caption": "«Um» e «o»",
-        "headers": ["Acaba em", "Junta-se", "Um", "O"],
+        "caption": "Palavras que levam [[un]]",
+        "headers": ["Acaba em", "Junta-se", "Com [[un]]", "Com artigo no fim"],
         "rows": [
-          ["consoante", "[[-ul]]", "[[un copil]]", "[[copilul]]"],
+          ["consoante ou [[-o]]", "[[-ul]]", "[[un copil]]", "[[copilul]]"],
           ["[[-u]]", "[[-l]]", "[[un lucru]]", "[[lucrul]]"],
-          ["[[-e]]", "[[-le]]", "[[un frate]]", "[[fratele]]"]
+          ["[[-e]]", "[[-le]]", "[[un frate]]", "[[fratele]]"],
+          ["[[-ă]] (só [[tată]])", "[[-l]]", "[[un tată]]", "[[tatăl]]"]
         ]
       }
     ],

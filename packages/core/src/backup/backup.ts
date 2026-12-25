@@ -89,8 +89,11 @@ function isPlausible({ answers, sessions, practiced, lessons }: Progress): boole
     Object.values(answers).every((list) => list.every(([at]) => at < YEAR_2100)) &&
     Object.values(practiced).every((at) => at < YEAR_2100) &&
     Object.values(lessons).every(
-      ({ doneAt, runs, recorded }) =>
-        (doneAt ?? 0) < YEAR_2100 && runs < MAX_TOTAL && recorded.startedAt < YEAR_2100 * 1000,
+      ({ doneAt, runs, recorded, last }) =>
+        (doneAt ?? 0) < YEAR_2100 &&
+        (last?.at ?? 0) < YEAR_2100 &&
+        runs < MAX_TOTAL &&
+        recorded.startedAt < YEAR_2100 * 1000,
     ) &&
     Object.values(sessions).every(
       ({ seconds, total }) =>

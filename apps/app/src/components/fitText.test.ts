@@ -1,6 +1,6 @@
 import { plainText } from '@ponte/core';
 import { describe, expect, it } from 'vitest';
-import { fitLines, splitWords, type Word } from './fitText.ts';
+import { fitLines, sentenceScale, splitWords, type Word } from './fitText.ts';
 
 const read = (word: Word) => word.map((piece) => ('text' in piece ? piece.text : '_')).join('');
 const linesOf = (text: string, widest: number) =>
@@ -24,5 +24,20 @@ describe('fitLines', () => {
   it('nunca perde nem parte palavras', () => {
     const text = 'Am [un] frate și [o] soră, iar dumneavoastră aveți animal[ul]';
     expect(linesOf(text, 2).join(' ')).toBe(plainText(text));
+  });
+});
+
+describe('sentenceScale', () => {
+  const scale = (text: string, gaps: string[]) => sentenceScale(splitWords(text), gaps);
+
+  it('desce com o comprimento da frase e com o que falta escrever', () => {
+    const short = scale('{1}! {2} numesc Rita.', ['Bună', 'Mă']);
+    const long = scale('Am o cameră mică, {1} modernă. Lângă ușă {2} două dulapuri.', [
+      'dar',
+      'sunt',
+    ]);
+    const gaps = scale('{1}! {2} numesc Rita.', ['unsprezece', 'șaptesprezece']);
+    expect(long).toBeLessThan(gaps);
+    expect(gaps).toBeLessThan(short);
   });
 });

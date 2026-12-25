@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react';
-import type { ExerciseResponse, FieldGrade, Side, SupportedExercise } from '@ponte/core';
+import type { ExerciseResponse, Side, SupportedExercise } from '@ponte/core';
 import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
 import { Button } from '../../components/Button.tsx';
 import { Chip } from '../../components/Chip.tsx';
@@ -52,9 +52,6 @@ export function ExerciseFrame({
   const hasCheck = response !== undefined;
   // No «quase», a explicação é o sinal em falta. Num exercício gerado, seria repetir a resposta.
   const isExplained = isAlwaysExplained || (result === 'wrong' && !recalledWord(exercise));
-  const issues = (grade?.fields ?? []).flatMap(({ words, side }: FieldGrade) =>
-    words.map((issue) => ({ issue, side })),
-  );
 
   const report = <ExerciseReportLink exercise={exercise} />;
 
@@ -130,9 +127,7 @@ export function ExerciseFrame({
             </>
           }
         >
-          {issues.map(({ issue, side }, index) => (
-            <MissingMarks key={index} issue={issue} side={side} isStacked={issues.length > 1} />
-          ))}
+          {grade && <MissingMarks fields={grade.fields} />}
           {listen && <ListenButtons text={listen} whenMissing="hide" />}
         </Feedback>
       </div>

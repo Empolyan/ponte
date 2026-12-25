@@ -1,5 +1,5 @@
 import type { Phrase } from '@ponte/core';
-import { useId, type ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 import { ListenIcon } from '../features/speech/ListenButtons.tsx';
 import { useCourseLanguage } from './courseLanguage.ts';
 import { TargetText } from './TargetText.tsx';
@@ -20,15 +20,14 @@ export function PhraseLine({
   shared,
 }: PhraseLineProps) {
   const { source } = useCourseLanguage();
-  const id = useId();
   return (
     <div className="flex items-start justify-between gap-2">
       <div className="min-w-0 flex-1">
-        <TargetText as="p" id={id} size={size} text={phrase.target} />
+        <TargetText as="p" size={size} text={phrase.target} />
         {!isTargetOnly && <p lang={source}>{phrase.source}</p>}
       </div>
       <span className="-mr-[min(0.75rem,var(--spacing-gutter))] shrink-0">
-        <ListenIcon text={phrase.target} describedBy={id} {...(shared && { shared })} />
+        <ListenIcon text={phrase.target} {...(shared && { shared })} />
       </span>
     </div>
   );

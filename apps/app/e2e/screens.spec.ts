@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { expectNothingCut, expectNoViolations, waitForOffline } from './checks.ts';
 import { entriesOf, lessonAt, seed, threeWeeks } from './study.ts';
-import { fakeVoice, sequence, walkLesson } from './unit.ts';
+import { allUnits, fakeVoice, sequence, walkLesson } from './unit.ts';
 
 const screens = [
   './',
@@ -61,6 +61,25 @@ test('o tema guardado aplica-se antes do primeiro desenho', async ({ page }) => 
   await page.getByText('Escuro', { exact: true }).click();
   await page.getByText('20', { exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  // Recarregar antes de ficar guardado testava outra coisa.
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          new Promise((resolve) => {
+            const request = indexedDB.open('ponte');
+            request.onsuccess = () => {
+              const db = request.result;
+              const saved = db.transaction('values').objectStore('values').get('preferences');
+              saved.onsuccess = () => {
+                db.close();
+                resolve(JSON.stringify(saved.result));
+              };
+            };
+          }),
+      ),
+    )
+    .toMatch(/"dailyGoalMinutes":20/);
 
   await page.addInitScript(() => {
     new MutationObserver((_, observer) => {
@@ -161,6 +180,31 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     expect(shown.y + shown.height).toBeLessThanOrEqual(action.y);
   });
 }
+
+test('numa nota de gramática, o título e o princípio do resumo veem-se num ecrã baixo', async ({
+  page,
+}, { project }) => {
+  test.skip(project.name === 'desktop', 'O tamanho do ecrã já vem do próprio teste.');
+  test.slow();
+  const size = () =>
+    page
+      .locator('article header .target-fit')
+      .evaluate((word) => parseFloat(getComputedStyle(word).fontSize));
+  for (const { id, title } of allUnits.flatMap(({ grammar }) => grammar)) {
+    if (!title.includes('[[')) continue;
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.goto(`./grammar/${id}`);
+    await expect(heading(page), id).toBeInViewport({ ratio: 1 });
+    const summary = await page.locator('article header > p').first().boundingBox();
+    const nav = await page.getByRole('navigation').boundingBox();
+    // Pelo menos a primeira linha, por cima da navegação.
+    expect(summary?.y, id).toBeLessThanOrEqual((nav?.y ?? 0) - 32);
+    const low = await size();
+    await page.setViewportSize({ width: 390, height: 844 });
+    // Nos outros ecrãs, a palavra continua a ser a imagem da nota.
+    expect(await size(), id).toBeGreaterThan(low);
+  }
+});
 
 test('no Início, a ação principal cabe no ecrã por baixo de um título de duas linhas', async ({
   page,

@@ -1223,7 +1223,7 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Moro em Lisboa.",
-    "answers": ["Locuiesc la Lisabona.", "(Eu )(locuiesc|stau) (la|în) Lisabona."],
+    "answers": ["Locuiesc la Lisabona.", "(Eu )(locuiesc|stau|trăiesc) (la|în) Lisabona."],
     "explanation": "«Moro em» é [[locuiesc la]]. Também está certo [[locuiesc în]]."
   },
   {

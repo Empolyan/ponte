@@ -223,7 +223,8 @@
       "Ce zi( este| e|-i| avem) (astăzi|azi)?",
       "(Astăzi|Azi) ce zi (este|e)?",
       "În ce zi suntem( astăzi| azi|)?",
-      "(Astăzi|Azi) ce zi avem?"
+      "(Astăzi|Azi) ce zi avem?",
+      "(Astăzi|Azi) în ce zi suntem?"
     ],
     "explanation": "«Que dia» é [[ce zi]]. Primeiro vem a pergunta, depois o verbo e, no fim, «hoje»."
   },
@@ -275,7 +276,8 @@
       "Vineri suntem acasă.",
       "Vineri (noi )suntem acasă.",
       "(Noi )suntem acasă vineri.",
-      "Noi vineri suntem acasă."
+      "Noi vineri suntem acasă.",
+      "(Noi )suntem vineri acasă."
     ],
     "explanation": "Basta o nome do dia, sem nada que traduza o «na», e [[acasă]] já traz o «em». «Estamos» é [[suntem]]; [[sunt]] seria «estou»."
   },
@@ -678,7 +680,7 @@
         "answers": ["învățați"]
       }
     ],
-    "explanation": "Repara na segunda vogal: [[ă]] com [[eu]] e [[voi]], [[e]] com [[tu]] e [[a]] com [[ea]]."
+    "explanation": "Repara na segunda vogal. [[Învăț]] e [[învățați]] têm [[ă]]; [[înveți]] tem [[e]]; [[învață]] tem [[a]]."
   },
   {
     "id": "a1-u06.ex.025",
@@ -712,7 +714,8 @@
       "Învăț cinci cuvinte în fiecare zi.",
       "(Eu )învăț (cinci|5) cuvinte (în fiecare zi|zilnic|pe zi).",
       "(În fiecare zi|Zilnic) (eu )învăț (cinci|5) cuvinte.",
-      "(Eu )învăț (în fiecare zi|zilnic) (cinci|5) cuvinte."
+      "(Eu )învăț (în fiecare zi|zilnic) (cinci|5) cuvinte.",
+      "Eu (în fiecare zi|zilnic) învăț (cinci|5) cuvinte."
     ],
     "explanation": "«Aprendo» é [[învăț]], sem [[-ez]]. No plural, [[cuvânt]] passa a [[cuvinte]]. Em «todos os dias», o romeno usa o singular: [[zi]]."
   },
@@ -820,7 +823,8 @@
     "prompt": "Sâmbătă dansăm, duminică ascultăm muzică.",
     "answers": [
       "No sábado dançamos, no domingo ouvimos música.",
-      "(No sábado|Sábado) (dançamos|vamos dançar)(,| e) (no domingo|domingo) (ouvimos|escutamos|vamos ouvir|vamos escutar) música."
+      "(No sábado|Sábado) (dançamos|vamos dançar)(,| e) (no domingo|domingo) (ouvimos|escutamos|vamos ouvir|vamos escutar) música.",
+      "(Nós )(dançamos|vamos dançar) (no sábado|sábado)(,| e) (ouvimos|escutamos|vamos ouvir|vamos escutar) música (no domingo|domingo)."
     ],
     "explanation": "[[-ăm]] é a terminação de «nós» nestes verbos. O dia vem sem preposição: [[sâmbătă]] é «no sábado». «Aos sábados» diz-se sobretudo [[sâmbăta]]."
   },
@@ -1079,9 +1083,10 @@
       "(Eu )vorbesc (puțin|un pic) românește.",
       "(Eu )vorbesc (puțin|puțină|un pic de|puțin limba) română.",
       "(Eu )vorbesc românește (puțin|un pic).",
-      "(Eu )vorbesc (puțin|un pic) româna."
+      "(Eu )vorbesc (puțin|un pic) româna.",
+      "(Eu )vorbesc (română|româna|limba română) (puțin|un pic)."
     ],
-    "explanation": "[[Puțin]] é «pouco» e «um pouco», e o «de» não se traduz. Com [[a vorbi]], a língua pode ser [[românește]] ou [[română]]."
+    "explanation": "[[Puțin]] é «pouco» e «um pouco», e o «de» não se traduz. O habitual é vir logo a seguir ao verbo. Com [[a vorbi]], a língua pode ser [[românește]] ou [[română]]."
   },
   {
     "id": "a1-u06.ex.038",
@@ -1127,7 +1132,8 @@
     "answers": [
       "Unde locuiești și unde lucrezi?",
       "(Tu )unde (locuiești|stai|trăiești) și unde (lucrezi|muncești)?",
-      "Unde (locuiești|stai|trăiești) tu și unde (lucrezi|muncești)?"
+      "Unde (locuiești|stai|trăiești) tu și unde (lucrezi|muncești)?",
+      "Unde (locuiești|stai|trăiești) și unde (lucrezi|muncești) tu?"
     ],
     "explanation": "Com [[tu]], cada modelo tem o seu fim: [[-ești]] nos verbos com [[-esc]] e [[-ezi]] nos verbos com [[-ez]]."
   },
@@ -1319,7 +1325,9 @@
       ["și", "eu", "locuiesc", "singur", "și", "citesc", "în", "fiecare", "zi"],
       ["și", "eu", "locuiesc", "singur", "și", "în", "fiecare", "zi", "citesc"],
       ["și", "eu", "citesc", "în", "fiecare", "zi", "și", "locuiesc", "singur"],
-      ["locuiesc", "și", "eu", "singur", "și", "citesc", "în", "fiecare", "zi"]
+      ["locuiesc", "și", "eu", "singur", "și", "citesc", "în", "fiecare", "zi"],
+      ["locuiesc", "și", "eu", "singur", "și", "în", "fiecare", "zi", "citesc"],
+      ["locuiesc", "singur", "și", "eu", "și", "citesc", "în", "fiecare", "zi"]
     ],
     "sentence": "Și eu locuiesc singur și citesc în fiecare zi.",
     "explanation": "O primeiro [[și]] é «também»; o segundo é «e». Quem fala é um homem: [[singur]]. [[Citește]] seria «lê», e «todos os dias» usa o singular [[zi]]."
@@ -1424,9 +1432,10 @@
     "prompt": "No sábado estudo romeno. No domingo ouço música e leio.",
     "answers": [
       "Sâmbătă învăț română. Duminică ascult muzică și citesc.",
-      "Sâmbătă (eu )învăț (română|româna|limba română|românește). Duminică (ascult muzică și citesc|citesc și ascult muzică).",
-      "Sâmbătă (eu )studiez (română|româna|limba română). Duminică (ascult muzică și citesc|citesc și ascult muzică).",
-      "Învăț (română|româna|limba română|românește) sâmbătă. (Ascult muzică și citesc|Citesc și ascult muzică) duminică."
+      "(Sâmbătă|Sâmbătă eu|Eu sâmbătă) învăț (română|româna|limba română|românește). (Duminică ascult muzică și citesc|Duminică citesc și ascult muzică|Ascult muzică și citesc duminică|Citesc și ascult muzică duminică).",
+      "(Sâmbătă|Sâmbătă eu|Eu sâmbătă) studiez (română|româna|limba română). (Duminică ascult muzică și citesc|Duminică citesc și ascult muzică|Ascult muzică și citesc duminică|Citesc și ascult muzică duminică).",
+      "(Eu )învăț (română|româna|limba română|românește) sâmbătă. (Duminică ascult muzică și citesc|Duminică citesc și ascult muzică|Ascult muzică și citesc duminică|Citesc și ascult muzică duminică).",
+      "(Eu )studiez (română|româna|limba română) sâmbătă. (Duminică ascult muzică și citesc|Duminică citesc și ascult muzică|Ascult muzică și citesc duminică|Citesc și ascult muzică duminică)."
     ],
     "explanation": "Os dias vêm sozinhos, sem «no». Cada verbo acaba à sua maneira com [[eu]]: [[învăț]], [[ascult]], [[citesc]]."
   },
@@ -1668,7 +1677,9 @@
       "(Eu )ascult (în fiecare zi|zilnic) (radio|radioul) acasă.",
       "Acasă (eu )ascult (radio|radioul) (în fiecare zi|zilnic).",
       "(În fiecare zi|Zilnic) acasă ascult (radio|radioul).",
-      "(Eu )ascult (radio|radioul) (în fiecare zi|zilnic) acasă."
+      "(Eu )ascult (radio|radioul) (în fiecare zi|zilnic) acasă.",
+      "Eu (în fiecare zi|zilnic) ascult (radio|radioul|la radio) acasă.",
+      "Acasă (în fiecare zi|zilnic) ascult (radio|radioul)."
     ],
     "explanation": "Em «todos os dias», o romeno diz «em cada dia», no singular. «Ouço» é [[ascult]], sem [[-ez]], e «em casa» é [[acasă]]."
   },
@@ -1712,7 +1723,8 @@
     "answers": [
       "No domingo não trabalho. Leio e danço.",
       "(No domingo|Domingo) (eu )não (trabalho|vou trabalhar). (Leio e danço|Vou ler e dançar|Vou ler e vou dançar).",
-      "(Eu )não (trabalho|vou trabalhar) (no domingo|domingo). (Leio e danço|Vou ler e dançar|Vou ler e vou dançar)."
+      "(Eu )não (trabalho|vou trabalhar) (no domingo|domingo). (Leio e danço|Vou ler e dançar|Vou ler e vou dançar).",
+      "Eu (no domingo|domingo) não (trabalho|vou trabalhar). (Leio e danço|Vou ler e dançar|Vou ler e vou dançar)."
     ],
     "explanation": "[[Lucrez]] é «trabalho», não «lucro», e [[citesc]] é «leio», não «cito». [[Duminică]] é «no domingo»; «aos domingos» diz-se sobretudo [[duminica]]."
   },
@@ -2025,7 +2037,12 @@
       "O que estás a ler, Andrei?",
       "(O que|Que) (estás a ler|lês|é que estás a ler|é que lês)( tu|), Andrei?",
       "Andrei, (o que|que) (estás a ler|lês|é que estás a ler|é que lês)?",
-      "(Estás a ler|Lês) o quê, Andrei?"
+      "(Estás a ler|Lês) o quê, Andrei?",
+      "(O que|Que) (estás tu a ler|é que estás tu a ler|é que tu estás a ler|é que tu lês), Andrei?",
+      "Andrei, (o que|que) (estás tu a ler|é que estás tu a ler|é que tu estás a ler|é que tu lês)?",
+      "Andrei, (o que|que) (estás a ler|lês|é que estás a ler|é que lês) tu?",
+      "Tu (estás a ler|lês) o quê, Andrei?",
+      "Andrei, (tu )(estás a ler|lês) o quê?"
     ],
     "explanation": "[[Citești]] é a forma de [[tu]]: «lês» ou «estás a ler». Não é «citar»."
   },

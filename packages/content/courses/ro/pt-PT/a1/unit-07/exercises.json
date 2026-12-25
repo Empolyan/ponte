@@ -284,26 +284,26 @@
     "id": "a1-u07.ex.009",
     "type": "inflection",
     "trains": {
-      "vocab": ["a1-u03.v.frate", "a1-u03.v.caine", "a1-u03.v.baiat", "a1-u06.v.birou"],
+      "vocab": ["a1-u03.v.caine", "a1-u04.v.pahar", "a1-u06.v.radio", "a1-u06.v.birou"],
       "grammar": ["a1-u07.g.artigo-ul"]
     },
-    "lemma": "frate, câine, băiat, birou",
+    "lemma": "câine, pahar, radio, birou",
     "instruction": "Escreve cada palavra com o artigo definido.",
     "cells": [
-      {
-        "label": "o irmão",
-        "labelSide": "source",
-        "answers": ["fratele"]
-      },
       {
         "label": "o cão",
         "labelSide": "source",
         "answers": ["câinele"]
       },
       {
-        "label": "o rapaz",
+        "label": "o copo",
         "labelSide": "source",
-        "answers": ["băiatul"]
+        "answers": ["paharul"]
+      },
+      {
+        "label": "o rádio",
+        "labelSide": "source",
+        "answers": ["radioul"]
       },
       {
         "label": "o escritório",
@@ -311,7 +311,7 @@
         "answers": ["biroul"]
       }
     ],
-    "explanation": "[[Frate]] e [[câine]] são masculinos em [[-e]]: juntam [[-le]]. [[Băiat]] acaba em consoante e [[birou]] em [[-u]]."
+    "explanation": "[[Câine]] é masculino e acaba em [[-e]]: junta [[-le]]. [[Pahar]] acaba em consoante e [[radio]] em [[-o]]: juntam [[-ul]]. [[Birou]] já acaba em [[-u]]: só lhe falta o [[-l]]."
   },
   {
     "id": "a1-u07.ex.010",
@@ -325,7 +325,7 @@
       "source": "O museu fica no centro, ao lado do parque."
     },
     "alternatives": [],
-    "explanation": "Só o museu leva artigo, porque é dele que se fala. [[Centru]] e [[parc]] vêm depois de [[în]] e de [[lângă]]."
+    "explanation": "Só o museu leva artigo, porque é dele que se fala. [[Centru]] e [[parc]] vêm depois de [[în]] e de [[lângă]]. O verbo ouve-se por inteiro: [[este]], em vez de [[e]]."
   },
   {
     "id": "a1-u07.ex.011",
@@ -430,21 +430,21 @@
     "id": "a1-u07.ex.014",
     "type": "inflection",
     "trains": {
-      "vocab": ["a1-u07.v.scoala", "a1-u03.v.familie", "a1-u07.v.universitate", "a1-u05.v.canapea"],
+      "vocab": ["a1-u05.v.lampa", "a1-u06.v.lectie", "a1-u07.v.universitate", "a1-u05.v.canapea"],
       "grammar": ["a1-u07.g.artigo-a"]
     },
-    "lemma": "școală, familie, universitate, canapea",
+    "lemma": "lampă, lecție, universitate, canapea",
     "instruction": "Escreve cada palavra com o artigo definido.",
     "cells": [
       {
-        "label": "a escola",
+        "label": "o candeeiro",
         "labelSide": "source",
-        "answers": ["școala"]
+        "answers": ["lampa"]
       },
       {
-        "label": "a família",
+        "label": "a aula",
         "labelSide": "source",
-        "answers": ["familia"]
+        "answers": ["lecția"]
       },
       {
         "label": "a universidade",
@@ -457,7 +457,7 @@
         "answers": ["canapeaua"]
       }
     ],
-    "explanation": "São as quatro maneiras: [[-ă]] passa a [[-a]], [[-ie]] passa a [[-ia]], outro [[-e]] junta [[-a]] e a vogal com força junta [[-ua]]."
+    "explanation": "São as quatro maneiras: [[-ă]] passa a [[-a]], [[-ie]] passa a [[-ia]], outro [[-e]] junta [[-a]] e a vogal com força junta [[-ua]]. Em romeno, «candeeiro» e «sofá» são femininos."
   },
   {
     "id": "a1-u07.ex.015",
@@ -604,7 +604,8 @@
     "prompt": "Cheia este în geantă, pe canapea.",
     "answers": [
       "A chave está na mala, no sofá.",
-      "A chave (está|fica) (na mala|na bolsa|na carteira|no saco|dentro da mala|dentro da bolsa|dentro da carteira|dentro do saco), (no|em cima do|sobre o) sofá."
+      "A chave (está|fica) (na mala|na bolsa|na carteira|no saco|dentro da mala|dentro da bolsa|dentro da carteira|dentro do saco), (no|em cima do|sobre o) sofá.",
+      "A chave (está|fica) (no|em cima do|sobre o) sofá, (na mala|na bolsa|na carteira|no saco|dentro da mala|dentro da bolsa|dentro da carteira|dentro do saco)."
     ],
     "explanation": "[[Cheia]] é «a chave»: tem artigo no fim. [[Geantă]] e [[canapea]] não o têm, mas em português ele volta: «n**a** mala», «n**o** sofá»."
   },
@@ -881,7 +882,7 @@
       "source": "A ponte fica perto da estação."
     },
     "alternatives": [],
-    "explanation": "Ouve os dois fins. [[Podul]] acaba em «ul»: tem artigo. Em [[gară]] ouve-se o [[ă]] fechado: depois de [[de]], o nome fica sem artigo."
+    "explanation": "Ouve os dois fins. [[Podul]] acaba em «ul»: tem artigo. Em [[gară]] ouve-se o [[ă]] fechado: depois de [[de]], o nome fica sem artigo. O verbo ouve-se por inteiro: [[este]], em vez de [[e]]."
   },
   {
     "id": "a1-u07.ex.030",
@@ -1016,7 +1017,7 @@
     "prompt": "Não percebo. Fala inglês? (a um senhor)",
     "answers": [
       "Nu înțeleg. Vorbiți engleză?",
-      "(Eu )nu (înțeleg|pricep). (Vorbiți|Dumneavoastră vorbiți|Știți) (engleză|engleza|limba engleză|englezește)?"
+      "(Eu )nu (înțeleg|pricep). (Vorbiți|Dumneavoastră vorbiți|Vorbiți dumneavoastră|Știți|Dumneavoastră știți|Știți dumneavoastră) (engleză|engleza|limba engleză|englezește)?"
     ],
     "explanation": "Com [[eu]], [[a înțelege]] acaba no [[g]] de «gato». A um desconhecido fala-se com a forma de [[voi]]: [[vorbiți]]."
   },
@@ -1382,7 +1383,10 @@
       "Farmacia este la dreapta, la cincizeci de metri.",
       "Farmacia( este| e|-i| se află) (la|în|pe) dreapta, la (cincizeci|50) de metri.",
       "Farmacia( este| e|-i| se află) la (cincizeci|50) de metri, (la|în|pe) dreapta.",
-      "(La|În|Pe) dreapta, la (cincizeci|50) de metri, (este|e|se află) farmacia."
+      "(La|În|Pe) dreapta, la (cincizeci|50) de metri, (este|e|se află) farmacia.",
+      "La (cincizeci|50) de metri, (la|în|pe) dreapta, (este|e|se află) farmacia.",
+      "(La|În|Pe) dreapta (este|e|se află) farmacia, la (cincizeci|50) de metri.",
+      "La (cincizeci|50) de metri (este|e|se află) farmacia, (la|în|pe) dreapta."
     ],
     "explanation": "«A farmácia» leva artigo: [[-ie]] passa a [[-ia]]. A distância também se diz com [[la]], e a partir de vinte o número pede [[de]]: [[cincizeci de metri]]."
   },
@@ -1454,7 +1458,8 @@
     "prompt": "Muzeul este pe un bulevard mare, lângă Parcul Central.",
     "answers": [
       "O museu fica numa avenida grande, ao lado do Parque Central.",
-      "O museu (fica|é|está) numa (avenida grande|grande avenida), (ao lado do|ao pé do|junto do|junto ao|perto do) Parque Central."
+      "O museu (fica|é|está) numa (avenida grande|grande avenida), (ao lado do|ao pé do|junto do|junto ao|perto do) Parque Central.",
+      "O museu (fica|é|está) (ao lado do|ao pé do|junto do|junto ao|perto do) Parque Central, numa (avenida grande|grande avenida)."
     ],
     "explanation": "[[Parcul Central]] guarda o artigo depois de [[lângă]], porque vem acompanhado de [[central]]. Sozinho, seria [[lângă parc]]."
   },
@@ -1803,7 +1808,7 @@
       "source": "O supermercado fica em frente dos correios."
     },
     "alternatives": [],
-    "explanation": "[[Supermarketul]] leva [[-ul]], porque é dele que se fala. [[Poștă]] acaba em [[ă]]: depois de [[de]], o nome fica sem artigo."
+    "explanation": "[[Supermarketul]] leva [[-ul]], porque é dele que se fala. [[Poștă]] acaba em [[ă]]: depois de [[de]], o nome fica sem artigo. O verbo ouve-se por inteiro: [[este]], em vez de [[e]]."
   },
   {
     "id": "a1-u07.ex.063",
@@ -1923,16 +1928,16 @@
     "id": "a1-u07.ex.067",
     "type": "inflection",
     "trains": {
-      "vocab": ["a1-u03.v.frate", "a1-u07.v.cafenea", "a1-u04.v.carte", "a1-u07.v.centru"],
+      "vocab": ["a1-u03.v.caine", "a1-u07.v.cafenea", "a1-u03.v.sotie", "a1-u04.v.calculator"],
       "grammar": ["a1-u07.g.artigo-ul", "a1-u07.g.artigo-a"]
     },
-    "lemma": "frate, cafenea, carte, centru",
+    "lemma": "câine, cafenea, soție, calculator",
     "instruction": "Escreve cada palavra com o artigo definido.",
     "cells": [
       {
-        "label": "o irmão",
+        "label": "o cão",
         "labelSide": "source",
-        "answers": ["fratele"]
+        "answers": ["câinele"]
       },
       {
         "label": "o café",
@@ -1940,17 +1945,17 @@
         "answers": ["cafeneaua"]
       },
       {
-        "label": "o livro",
+        "label": "a esposa",
         "labelSide": "source",
-        "answers": ["cartea"]
+        "answers": ["soția"]
       },
       {
-        "label": "o centro",
+        "label": "o computador",
         "labelSide": "source",
-        "answers": ["centrul"]
+        "answers": ["calculatorul"]
       }
     ],
-    "explanation": "[[Frate]] e [[carte]] acabam na mesma letra, mas um é masculino e o outro feminino: [[-le]] e [[-a]]. [[Cafenea]] acaba em vogal com força e junta [[-ua]]; [[centru]], só [[-l]]."
+    "explanation": "[[Câine]] e [[soție]] acabam na mesma letra, mas o primeiro é masculino e junta [[-le]]; o segundo é feminino, e [[-ie]] passa a [[-ia]]. [[Cafenea]] acaba em vogal com força e junta [[-ua]]; [[calculator]] acaba em consoante e junta [[-ul]]."
   },
   {
     "id": "a1-u07.ex.068",
