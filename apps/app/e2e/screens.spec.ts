@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { expectNothingCut, expectNoViolations, waitForOffline } from './checks.ts';
-import { entriesOf, seed, threeWeeks } from './study.ts';
+import { entriesOf, lessonAt, seed, threeWeeks } from './study.ts';
 import { fakeVoice, sequence, walkLesson } from './unit.ts';
 
 const screens = [
@@ -135,6 +135,32 @@ test('«Continuar» fica à vista num ecrã baixo e não salta', async ({ page }
   const after = await next.boundingBox();
   expect(Math.abs((after?.y ?? 0) - (before?.y ?? 0))).toBeLessThan(1);
 });
+
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`o resultado fica à vista por cima de «Continuar», com movimento «${reducedMotion}»`, async ({
+    page,
+  }, { project }) => {
+    test.skip(project.name === 'desktop', 'O tamanho do ecrã já vem do próprio teste.');
+    const { path, entries } = lessonAt('fillBlanks');
+    await page.emulateMedia({ reducedMotion });
+    await page.setViewportSize({ width: 360, height: 640 });
+    await seed(page, entries);
+    await page.goto(path);
+    // Uma resposta comprida encolhe a frase. Ao verificar, a frase volta a crescer.
+    const fields = page.getByRole('textbox');
+    await expect(fields.first()).toBeVisible();
+    for (const field of await fields.all()) await field.fill('x'.repeat(24));
+    await page.getByRole('button', { name: 'Verificar' }).click();
+    const verdict = page.getByRole('status').getByText('Ainda não.', { exact: true });
+    const next = page.getByRole('button', { name: 'Continuar', exact: true });
+    await expect(verdict).toBeInViewport({ ratio: 1 });
+    // A entrada do resultado ainda o move um pouco.
+    await page.waitForTimeout(500);
+    const [shown, action] = [await verdict.boundingBox(), await next.boundingBox()];
+    if (!shown || !action) throw new Error('Missing elements');
+    expect(shown.y + shown.height).toBeLessThanOrEqual(action.y);
+  });
+}
 
 test('no Início, a ação principal cabe no ecrã por baixo de um título de duas linhas', async ({
   page,

@@ -63,6 +63,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
 }
 
 test('fechar a meio, recarregar e retomar no mesmo sítio', async ({ page }) => {
+  // Uma lição inteira: com todos os testes ao mesmo tempo, passa de meio minuto.
+  test.slow();
   await fakeVoice(page);
   await page.goto('./');
   await page.getByRole('link', { name: 'Começar' }).click();

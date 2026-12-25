@@ -95,5 +95,9 @@
 - Uma unidade só conta como feita com o teste passado, mas não passar nunca tranca a seguinte.
 - O ficheiro exportado leva o progresso e as definições, e nada sobre a pessoa ou o dispositivo. Importar junta ao que já existe. As definições só se aplicam se a pessoa quiser; o acordo para falar nunca se importa, porque se dá em cada dispositivo.
 - No APK, a cópia sai pelo menu de partilha do Android (`@capacitor/filesystem` e `@capacitor/share`). O `FileProvider` só dá acesso à pasta `exports/` da cache.
-- O lembrete de exportar aparece a partir de 3 dias de estudo, no máximo num dia por mês.
+- O lembrete de exportar aparece a partir de 3 dias de estudo, no máximo num dia por mês, e não aparece no dia em que se importou uma cópia.
 - No browser, o percurso completo testa-se numa só unidade; as outras têm um teste rápido que mostra cada passo. O tempo não cresce com o conteúdo.
+
+## ADR-020 — Numa lição, a nota de gramática mostra o essencial
+
+2026-12-25. No teste como aluno, uma nota chegava a ocupar quatro ecrãs de telemóvel antes do primeiro exercício. **Decisão:** na lição ficam à vista o título, o resumo, as tabelas, os exemplos e os erros típicos. A explicação e a comparação com o português abrem em «Ver a explicação completa». Na área Gramática está tudo aberto. O resumo e as tabelas têm de chegar para os exercícios que vêm a seguir, e quem revê uma unidade confirma-o. Num telemóvel, a letra de uma tabela larga encolhe um pouco para caber; se tivesse de encolher demais, a pessoa do verbo passa para cima das formas.

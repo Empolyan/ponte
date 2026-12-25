@@ -8,6 +8,8 @@ export const CELL_GAP = 0.75;
 export const LABEL_SIZE = 0.88;
 /** `textWidth` conhece Ysabeau. Commissioner, a da língua de origem, é até 15 % mais larga. */
 const SOURCE_WIDTH = 1.15;
+/** Cada sistema desenha as letras à sua maneira: no Linux ocupam um pouco mais do que no Windows. */
+const SLACK = 1.02;
 /** Num telemóvel de 360 px, uma tabela mais larga do que isto ficava com letra difícil de ler. */
 const WIDEST_ON_PHONE = 21.5;
 
@@ -43,9 +45,9 @@ export function tableWidth({
   const width = lineWidth([first, ...others]);
   return {
     /** Com as colunas todas lado a lado. */
-    width,
+    width: width * SLACK,
     /** Com a primeira por cima das outras. */
-    stacked: Math.max(first * LABEL_SIZE, lineWidth(others)),
+    stacked: Math.max(first * LABEL_SIZE, lineWidth(others)) * SLACK,
     isLong: width > WIDEST_ON_PHONE,
   };
 }

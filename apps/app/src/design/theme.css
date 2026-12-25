@@ -144,13 +144,16 @@
     outline: 2px solid var(--color-ink);
     outline-offset: 3px;
   }
+  /*
+   * Nenhuma, e não «muito curta»: uma duração, por pequena que seja, faz tudo o que muda passar por um
+   * instante com o valor antigo, e quem mede o ecrã nessa altura engana-se.
+   */
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
     ::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      animation: none !important;
+      transition: none !important;
     }
   }
 }
