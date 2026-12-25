@@ -1,0 +1,981 @@
+[
+  {
+    "id": "a1-u09.v.cat-e-ceasul",
+    "target": "cât e ceasul?",
+    "translations": ["que horas são?"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Scuzați-mă, cât e ceasul?",
+        "source": "Desculpe, que horas são?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "À letra, é «quanto é o relógio?». Também vais ouvir [[Ce oră este?]]"
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ceas"]
+  },
+  {
+    "id": "a1-u09.v.ora",
+    "target": "oră",
+    "translations": ["hora"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "ore",
+      "definite": "ora"
+    },
+    "marks": {
+      "target": "or[ă]",
+      "plural": "or[e]",
+      "definite": "or[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "O zi are douăzeci și patru de ore.",
+        "source": "Um dia tem vinte e quatro horas."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/or%C4%83"]
+  },
+  {
+    "id": "a1-u09.v.minut",
+    "target": "minut",
+    "translations": ["minuto"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "minute",
+      "definite": "minutul"
+    },
+    "marks": {
+      "target": "minut",
+      "plural": "minut[e]",
+      "definite": "minut[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "O oră are șaizeci de minute.",
+        "source": "Uma hora tem sessenta minutos."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/minut"]
+  },
+  {
+    "id": "a1-u09.v.acum",
+    "target": "acum",
+    "translations": ["agora"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Acum sunt la birou.",
+        "source": "Agora estou no escritório."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim, e o «m» ouve-se, com os lábios fechados: «a-CUM»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/acum"]
+  },
+  {
+    "id": "a1-u09.v.sfert",
+    "target": "sfert",
+    "translations": ["quarto (de hora)"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "sferturi",
+      "definite": "sfertul"
+    },
+    "marks": {
+      "target": "sfert",
+      "plural": "sfert[uri]",
+      "definite": "sfert[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "un sfert de oră",
+        "source": "um quarto de hora"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Começa logo por «sf», sem vogal antes e com o «s» de «sol»: «sfêrt»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/sfert"]
+  },
+  {
+    "id": "a1-u09.v.jumatate",
+    "target": "jumătate",
+    "translations": ["metade", "meia (nas horas)"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "jumătăți",
+      "definite": "jumătatea"
+    },
+    "marks": {
+      "target": "jumătat[e]",
+      "plural": "jumătăț[i]",
+      "definite": "jumătate[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "o jumătate de oră",
+        "source": "meia hora"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São quatro sílabas, com a força na terceira: «ju-mă-TA-tê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/jum%C4%83tate"]
+  },
+  {
+    "id": "a1-u09.v.fara",
+    "target": "fără",
+    "translations": ["sem", "menos (nas horas)"],
+    "partOfSpeech": "preposition",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Locuiesc în oraș, fără mașină.",
+        "source": "Moro na cidade, sem carro."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/f%C4%83r%C4%83"]
+  },
+  {
+    "id": "a1-u09.v.fix",
+    "target": "fix",
+    "translations": ["em ponto"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "E ora opt fix.",
+        "source": "São oito horas em ponto."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Vem depois da hora, como o nosso «em ponto»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/fix"]
+  },
+  {
+    "id": "a1-u09.v.la-ce-ora",
+    "target": "la ce oră?",
+    "translations": ["a que horas?"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "La ce oră ajungem?",
+        "source": "A que horas chegamos?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Responde-se com [[la]] e a hora: [[la opt]], «às oito»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/or%C4%83"]
+  },
+  {
+    "id": "a1-u09.v.devreme",
+    "target": "devreme",
+    "translations": ["cedo"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Astăzi plec devreme.",
+        "source": "Hoje saio cedo."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São três sílabas, com a força no meio: «dê-VRÊ-mê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/devreme"]
+  },
+  {
+    "id": "a1-u09.v.tarziu",
+    "target": "târziu",
+    "translations": ["tarde (não cedo)"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "E foarte târziu!",
+        "source": "É muito tarde!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É o contrário de «cedo». A tarde, parte do dia, tem outro nome."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim: «târ-ZIU». O «â» soa como o «e» de «de»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/t%C3%A2rziu"]
+  },
+  {
+    "id": "a1-u09.v.dimineata",
+    "target": "dimineață",
+    "translations": ["manhã"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "dimineți",
+      "definite": "dimineața"
+    },
+    "marks": {
+      "target": "dimineaț[ă]",
+      "plural": "dimineț[i]",
+      "definite": "dimineaț[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am o dimineață liberă.",
+        "source": "Tenho uma manhã livre."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "A forma com artigo já a dizes em [[bună dimineața]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/diminea%C8%9B%C4%83"]
+  },
+  {
+    "id": "a1-u09.v.pranz",
+    "target": "prânz",
+    "translations": ["almoço", "meio-dia"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "prânzuri",
+      "definite": "prânzul"
+    },
+    "marks": {
+      "target": "prânz",
+      "plural": "prânz[uri]",
+      "definite": "prânz[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "La prânz mergem acasă.",
+        "source": "Ao almoço vamos a casa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[â]] soa como o «e» de «de», e ouvem-se o «n» e o «z» de «zebra»: «prânz»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pr%C3%A2nz"]
+  },
+  {
+    "id": "a1-u09.v.dupa-amiaza",
+    "target": "după-amiază",
+    "translations": ["tarde (parte do dia)"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "după-amiezi",
+      "definite": "după-amiaza"
+    },
+    "marks": {
+      "target": "după-amiaz[ă]",
+      "plural": "după-amiez[i]",
+      "definite": "după-amiaz[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem o după-amiază liberă.",
+        "source": "Temos uma tarde livre."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "[[După]] é «depois de»: à letra, é «depois do meio-dia»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São cinco sílabas, e a força está na penúltima: «du-pă-a-MIA-ză»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/dup%C4%83-amiaz%C4%83"]
+  },
+  {
+    "id": "a1-u09.v.seara",
+    "target": "seară",
+    "translations": ["noite (até à hora de dormir)"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "seri",
+      "definite": "seara"
+    },
+    "marks": {
+      "target": "sear[ă]",
+      "plural": "ser[i]",
+      "definite": "sear[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "O seară bună!",
+        "source": "Tenha uma boa noite!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "[[Seară]] vai do fim da tarde até à hora de dormir. [[Noapte]] é a noite em que se dorme."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/sear%C4%83"]
+  },
+  {
+    "id": "a1-u09.v.noapte",
+    "target": "noapte",
+    "translations": ["noite"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "nopți",
+      "definite": "noaptea"
+    },
+    "marks": {
+      "target": "noapt[e]",
+      "plural": "nopț[i]",
+      "definite": "noapte[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem două nopți la Cluj.",
+        "source": "Temos duas noites em Cluj."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O plural, [[nopți]], é uma só sílaba: «nôpts», com um «i» final muito leve."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/noapte"]
+  },
+  {
+    "id": "a1-u09.v.a-veni",
+    "target": "a veni",
+    "translations": ["vir"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "vin",
+      "present-2sg": "vii",
+      "present-3sg": "vine",
+      "present-1pl": "venim",
+      "present-2pl": "veniți",
+      "present-3pl": "vin"
+    },
+    "marks": {
+      "present-1sg": "vin",
+      "present-2sg": "vi[i]",
+      "present-3sg": "vin[e]",
+      "present-1pl": "ven[im]",
+      "present-2pl": "ven[iți]",
+      "present-3pl": "vin"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Vii cu tramvaiul?",
+        "source": "Vens de elétrico?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Quando vais ter com a pessoa que te pergunta, o romeno não diz «vou», diz «venho»: [[— Vii? — Vin!]]"
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Vii]] soa «vi», com o «i» bem ouvido. Não é um sopro, como em [[ani]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/veni"]
+  },
+  {
+    "id": "a1-u09.v.maine",
+    "target": "mâine",
+    "translations": ["amanhã"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Mâine este joi.",
+        "source": "Amanhã é quinta-feira."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "O futuro tem formas próprias, que ficam para mais tarde. Por agora, usa o presente, como em português: [[Mâine lucrez]], «amanhã trabalho»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São duas sílabas: «MÂI-nê». O «â» soa como o «e» de «de», logo seguido de um «i» breve."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/m%C3%A2ine"]
+  },
+  {
+    "id": "a1-u09.v.diseara",
+    "target": "diseară",
+    "translations": ["hoje à noite", "logo à noite"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Diseară lucrez de acasă.",
+        "source": "Hoje à noite trabalho a partir de casa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O «s» é o de «sol», e [[ea]] diz-se de uma só vez: «di-SEA-ră»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/disear%C4%83"]
+  },
+  {
+    "id": "a1-u09.v.sigur",
+    "target": "sigur",
+    "translations": ["claro", "com certeza"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "— Mergem? — Sigur!",
+        "source": "— Vamos? — Claro!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Também quer dizer «seguro» e «certo»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O «s» é o de «sol», e a força está no [[i]]: «SI-gur»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/sigur"]
+  },
+  {
+    "id": "a1-u09.v.a-sta",
+    "target": "a sta",
+    "translations": ["ficar", "morar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "stau",
+      "present-2sg": "stai",
+      "present-3sg": "stă",
+      "present-1pl": "stăm",
+      "present-2pl": "stați",
+      "present-3pl": "stau"
+    },
+    "marks": {
+      "present-1sg": "stau",
+      "present-2sg": "sta[i]",
+      "present-3sg": "st[ă]",
+      "present-1pl": "st[ăm]",
+      "present-2pl": "st[ați]",
+      "present-3pl": "stau"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Stau acasă.",
+        "source": "Fico em casa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É ficar num sítio, sentado, de pé ou sem sair de lá. «A Ana está em casa» é [[Ana este acasă]]; [[Ana stă acasă]] é «a Ana fica em casa»."
+      },
+      {
+        "kind": "usage",
+        "text": "Nas conversas também é «morar»: [[Stau la Cluj]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/sta"]
+  },
+  {
+    "id": "a1-u09.v.a-da",
+    "target": "a da",
+    "translations": ["dar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "dau",
+      "present-2sg": "dai",
+      "present-3sg": "dă",
+      "present-1pl": "dăm",
+      "present-2pl": "dați",
+      "present-3pl": "dau"
+    },
+    "marks": {
+      "present-1sg": "dau",
+      "present-2sg": "da[i]",
+      "present-3sg": "d[ă]",
+      "present-1pl": "d[ăm]",
+      "present-2pl": "d[ați]",
+      "present-3pl": "dau"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Dau un telefon.",
+        "source": "Vou fazer um telefonema."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "[[A da un telefon]] é «telefonar»."
+      },
+      {
+        "kind": "falseFriend",
+        "text": "Não confundas: [[da]], sozinho, é «sim», e [[dar]] é «mas»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/da"]
+  },
+  {
+    "id": "a1-u09.v.a-sti",
+    "target": "a ști",
+    "translations": ["saber"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "știu",
+      "present-2sg": "știi",
+      "present-3sg": "știe",
+      "present-1pl": "știm",
+      "present-2pl": "știți",
+      "present-3pl": "știu"
+    },
+    "marks": {
+      "present-1sg": "ști[u]",
+      "present-2sg": "ști[i]",
+      "present-3sg": "ști[e]",
+      "present-1pl": "ști[m]",
+      "present-2pl": "ști[ți]",
+      "present-3pl": "ști[u]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nu știu.",
+        "source": "Não sei."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "[[Știi]] soa «chti», com o «i» bem ouvido. [[Știu]] é uma só sílaba: «chtiu»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C8%99ti"]
+  },
+  {
+    "id": "a1-u09.v.deschis",
+    "target": "deschis",
+    "translations": ["aberto"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "deschisă",
+      "masculine-plural": "deschiși",
+      "feminine-plural": "deschise"
+    },
+    "marks": {
+      "target": "deschis",
+      "feminine": "deschis[ă]",
+      "masculine-plural": "deschiș[i]",
+      "feminine-plural": "deschis[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Magazinul este deschis.",
+        "source": "A loja está aberta."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Os dois [[s]] são os de «sol», e a força está no fim: «dês-QUIS»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/deschis"]
+  },
+  {
+    "id": "a1-u09.v.inchis",
+    "target": "închis",
+    "translations": ["fechado"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "închisă",
+      "masculine-plural": "închiși",
+      "feminine-plural": "închise"
+    },
+    "marks": {
+      "target": "închis",
+      "feminine": "închis[ă]",
+      "masculine-plural": "închiș[i]",
+      "feminine-plural": "închis[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Banca este închisă.",
+        "source": "O banco está fechado."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O «n» ouve-se, e a força está no fim: «ân-QUIS». O «â» soa como o «e» de «de»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C3%AEnchis"]
+  },
+  {
+    "id": "a1-u09.v.program",
+    "target": "program",
+    "translations": ["horário", "programa"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "programe",
+      "definite": "programul"
+    },
+    "marks": {
+      "target": "program",
+      "plural": "program[e]",
+      "definite": "program[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Programul este pe ușă.",
+        "source": "O horário está na porta."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É o horário de abertura de uma loja ou de um serviço."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim, e o «m» ouve-se: «prô-GRAM»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/program"]
+  },
+  {
+    "id": "a1-u09.v.a-incepe",
+    "target": "a începe",
+    "translations": ["começar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "încep",
+      "present-2sg": "începi",
+      "present-3sg": "începe",
+      "present-1pl": "începem",
+      "present-2pl": "începeți",
+      "present-3pl": "încep"
+    },
+    "marks": {
+      "present-1sg": "încep",
+      "present-2sg": "încep[i]",
+      "present-3sg": "încep[e]",
+      "present-1pl": "încep[em]",
+      "present-2pl": "încep[eți]",
+      "present-3pl": "încep"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Lecția începe la cinci.",
+        "source": "A aula começa às cinco."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[c]] soa «tch» em todas as formas: [[încep]] é «ân-TCHÊP», com o «n» bem dito. O «â» soa como o «e» de «de»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C3%AEncepe"]
+  },
+  {
+    "id": "a1-u09.v.a-termina",
+    "target": "a termina",
+    "translations": ["acabar", "terminar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "termin",
+      "present-2sg": "termini",
+      "present-3sg": "termină",
+      "present-1pl": "terminăm",
+      "present-2pl": "terminați",
+      "present-3pl": "termină"
+    },
+    "marks": {
+      "present-1sg": "termin",
+      "present-2sg": "termin[i]",
+      "present-3sg": "termin[ă]",
+      "present-1pl": "termin[ăm]",
+      "present-2pl": "termin[ați]",
+      "present-3pl": "termin[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "La ce oră termini?",
+        "source": "A que horas acabas?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É do modelo de [[a asculta]], sem [[-ez]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força não está onde esperas: [[termin]] é «TÊR-min» e [[termini]] é «TÊR-mini», com um «i» final muito leve."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/termina"]
+  },
+  {
+    "id": "a1-u09.v.intarziere",
+    "target": "întârziere",
+    "translations": ["atraso"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "întârzieri",
+      "definite": "întârzierea"
+    },
+    "marks": {
+      "target": "întârzier[e]",
+      "plural": "întârzier[i]",
+      "definite": "întârziere[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avionul are întârziere.",
+        "source": "O avião está atrasado."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Diz-se com [[a avea]]: à letra, o avião «tem atraso»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São cinco sílabas, com a força no primeiro [[e]]: «ân-târ-zi-Ê-rê». Os dois «â» soam como o «e» de «de»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C3%AEnt%C3%A2rziere"]
+  },
+  {
+    "id": "a1-u09.v.intalnire",
+    "target": "întâlnire",
+    "translations": ["encontro", "reunião"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "întâlniri",
+      "definite": "întâlnirea"
+    },
+    "marks": {
+      "target": "întâlnir[e]",
+      "plural": "întâlnir[i]",
+      "definite": "întâlnire[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am o întâlnire la trei.",
+        "source": "Tenho um encontro às três."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Serve para um encontro com amigos e para uma reunião de trabalho."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São quatro sílabas: «ân-tâl-NI-rê», com o «n» bem dito. Os dois «â» soam como o «e» de «de»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C3%AEnt%C3%A2lnire"]
+  },
+  {
+    "id": "a1-u09.v.ne-vedem",
+    "target": "ne vedem",
+    "translations": ["encontramo-nos", "vemo-nos"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ne vedem la gară!",
+        "source": "Encontramo-nos na estação!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É [[a vedea]] com [[ne]], «nos». Por agora, aprende a expressão inteira."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/vedea"]
+  },
+  {
+    "id": "a1-u09.v.pe-maine",
+    "target": "pe mâine",
+    "translations": ["até amanhã"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Pe mâine, Elena!",
+        "source": "Até amanhã, Elena!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Com os dias da semana é igual: [[pe luni]] é «até segunda»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/m%C3%A2ine"]
+  },
+  {
+    "id": "a1-u09.v.mesaj",
+    "target": "mesaj",
+    "translations": ["mensagem"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "mesaje",
+      "definite": "mesajul"
+    },
+    "marks": {
+      "target": "mesaj",
+      "plural": "mesaj[e]",
+      "definite": "mesaj[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Citesc un mesaj.",
+        "source": "Estou a ler uma mensagem."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Tem só duas sílabas e acaba no «j» de «já»: «mê-SAJ», com o «s» de «sol»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/mesaj"]
+  },
+  {
+    "id": "a1-u09.v.concert",
+    "target": "concert",
+    "translations": ["concerto"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "concerte",
+      "definite": "concertul"
+    },
+    "marks": {
+      "target": "concert",
+      "plural": "concert[e]",
+      "definite": "concert[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Astăzi este un concert în piață.",
+        "source": "Hoje há um concerto na praça."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O segundo [[c]] soa «tch», e o «n» ouve-se: «côn-TCHÊRT»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/concert"]
+  }
+]

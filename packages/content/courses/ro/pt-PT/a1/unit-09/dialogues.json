@@ -1,0 +1,164 @@
+[
+  {
+    "id": "a1-u09.d.cafe",
+    "title": "Hoje à noite, no café",
+    "speakers": [
+      {
+        "id": "irina",
+        "name": "Irina"
+      },
+      {
+        "id": "vlad",
+        "name": "Vlad"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u09.d.cafe.l1",
+        "speaker": "irina",
+        "target": "Vlad, vii diseară la cafenea?",
+        "source": "Vlad, vens ao café hoje à noite?"
+      },
+      {
+        "id": "a1-u09.d.cafe.l2",
+        "speaker": "vlad",
+        "target": "La ce oră?",
+        "source": "A que horas?"
+      },
+      {
+        "id": "a1-u09.d.cafe.l3",
+        "speaker": "irina",
+        "target": "La opt. Vine și Mihai.",
+        "source": "Às oito. O Mihai também vem."
+      },
+      {
+        "id": "a1-u09.d.cafe.l4",
+        "speaker": "vlad",
+        "target": "Nu știu. Mâine plec devreme la Brașov.",
+        "source": "Não sei. Amanhã parto cedo para Brașov."
+      },
+      {
+        "id": "a1-u09.d.cafe.l5",
+        "speaker": "irina",
+        "target": "Stai o oră!",
+        "source": "Fica uma hora!"
+      },
+      {
+        "id": "a1-u09.d.cafe.l6",
+        "speaker": "vlad",
+        "target": "Bine, vin!",
+        "source": "Está bem, vou!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u09.d.livraria",
+    "title": "À porta da livraria",
+    "speakers": [
+      {
+        "id": "rita",
+        "name": "Rita"
+      },
+      {
+        "id": "senhora",
+        "name": "Senhora"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u09.d.livraria.l1",
+        "speaker": "rita",
+        "target": "Scuzați-mă, librăria este închisă?",
+        "source": "Desculpe, a livraria está fechada?"
+      },
+      {
+        "id": "a1-u09.d.livraria.l2",
+        "speaker": "senhora",
+        "target": "Da. Sâmbătă este deschisă de la zece până la două.",
+        "source": "Está. No sábado está aberta das dez às duas."
+      },
+      {
+        "id": "a1-u09.d.livraria.l3",
+        "speaker": "rita",
+        "target": "Și cât e ceasul acum?",
+        "source": "E que horas são agora?"
+      },
+      {
+        "id": "a1-u09.d.livraria.l4",
+        "speaker": "senhora",
+        "target": "E două și un sfert.",
+        "source": "São duas e um quarto."
+      },
+      {
+        "id": "a1-u09.d.livraria.l5",
+        "speaker": "rita",
+        "target": "Și mâine?",
+        "source": "E amanhã?"
+      },
+      {
+        "id": "a1-u09.d.livraria.l6",
+        "speaker": "senhora",
+        "target": "Mâine este duminică: este închis. Luni este deschis de la nouă.",
+        "source": "Amanhã é domingo: está fechado. Na segunda-feira, está aberto a partir das nove."
+      },
+      {
+        "id": "a1-u09.d.livraria.l7",
+        "speaker": "rita",
+        "target": "Bine, vin luni. Mulțumesc!",
+        "source": "Está bem, venho na segunda-feira. Obrigada!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u09.d.mensagens",
+    "title": "Mensagens no telemóvel",
+    "speakers": [
+      {
+        "id": "andrei",
+        "name": "Andrei"
+      },
+      {
+        "id": "rita",
+        "name": "Rita"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u09.d.mensagens.l1",
+        "speaker": "andrei",
+        "target": "Rita, ești liberă sâmbătă?",
+        "source": "Rita, estás livre no sábado?"
+      },
+      {
+        "id": "a1-u09.d.mensagens.l2",
+        "speaker": "rita",
+        "target": "Da, de la șase.",
+        "source": "Sim, a partir das seis."
+      },
+      {
+        "id": "a1-u09.d.mensagens.l3",
+        "speaker": "andrei",
+        "target": "Este un concert în parc. Începe la opt seara.",
+        "source": "Há um concerto no parque. Começa às oito da noite."
+      },
+      {
+        "id": "a1-u09.d.mensagens.l4",
+        "speaker": "rita",
+        "target": "Vin! Unde ne vedem?",
+        "source": "Vou! Onde nos encontramos?"
+      },
+      {
+        "id": "a1-u09.d.mensagens.l5",
+        "speaker": "andrei",
+        "target": "La stația de tramvai, la opt fără un sfert.",
+        "source": "Na paragem do elétrico, às oito menos um quarto."
+      },
+      {
+        "id": "a1-u09.d.mensagens.l6",
+        "speaker": "rita",
+        "target": "Bine. Pe sâmbătă!",
+        "source": "Está bem. Até sábado!"
+      }
+    ]
+  }
+]

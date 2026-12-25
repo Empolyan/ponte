@@ -45,6 +45,7 @@ São estimativas nossas, não medições. As lições contam 7,5 minutos cada, o
 | _Mă numesc…, Tu cum te numești?_          | a1-u01     | a2-u01       |
 | _Sunt din…_                               | a1-u02     | a1-u05       |
 | _Vorbesc românește, Locuiesc la Lisabona_ | a1-u02     | a1-u06       |
+| _Ne vedem la cinci_                       | a1-u09     | b1-u09       |
 | _Mi-e foame, Mi-e sete_                   | a1-u10     | a2-u11       |
 | _aș vrea_                                 | a1-u11     | b1-u06       |
 | _Îmi place, Îmi plac_                     | a1-u12     | a2-u11       |

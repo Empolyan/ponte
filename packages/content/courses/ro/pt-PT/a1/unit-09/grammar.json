@@ -1,0 +1,160 @@
+[
+  {
+    "id": "a1-u09.g.horas",
+    "title": "[[Două și un sfert]], [[trei fără zece]]: dizer as horas",
+    "summary": "Diz-se [[e ora]] e o número: [[E ora trei]]. Até à meia hora, juntam-se os minutos com [[și]]. Depois dela, tira-se à hora seguinte o que falta, com [[fără]].",
+    "explanation": [
+      "[[Oră]] é feminino: as duas são [[ora două]] e as doze são [[ora douăsprezece]]. A uma é que foge a esta regra: diz-se [[ora unu]].",
+      "Nas conversas, [[ora]] cai muitas vezes: [[E trei și jumătate]]. O verbo fica no singular, [[e]] ou [[este]], mesmo que sejam doze horas.",
+      "Nos horários escritos contam-se as 24 horas: «20:30» são as oito e meia da noite."
+    ],
+    "comparison": "Nós dizemos «**são** três horas», no plural, e «dez para as quatro». Em romeno, o verbo não vai para o plural, e a hora vem primeiro: [[patru fără zece]], à letra «quatro sem dez», como em «quatro menos dez».",
+    "tables": [
+      {
+        "caption": "No relógio",
+        "headers": ["Relógio", "Em romeno", "Em português"],
+        "rows": [
+          ["1:00", "[[ora unu]]", "uma hora"],
+          ["3:10", "[[trei și zece]]", "três e dez"],
+          ["3:15", "[[trei și un sfert]]", "três e um quarto"],
+          ["3:30", "[[trei și jumătate]]", "três e meia"],
+          ["3:45", "[[patru fără un sfert]]", "quatro menos um quarto"],
+          ["3:50", "[[patru fără zece]]", "quatro menos dez"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "E ora șapte.",
+        "source": "São sete horas."
+      },
+      {
+        "target": "Acum e opt și cinci.",
+        "source": "Agora são oito e cinco."
+      },
+      {
+        "target": "E șase fără douăzeci.",
+        "source": "São vinte para as seis."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Sunt opt.",
+        "right": "E ora opt.",
+        "why": "«São oito» é plural em português. Em romeno fala-se da hora, e o verbo fica no singular."
+      },
+      {
+        "wrong": "E ora doi.",
+        "right": "E ora două.",
+        "why": "[[Oră]] é feminino e pede [[două]]."
+      },
+      {
+        "wrong": "E zece fără patru.",
+        "right": "E patru fără zece.",
+        "why": "Em «dez para as quatro», a hora vem no fim. Em romeno vem primeiro."
+      }
+    ]
+  },
+  {
+    "id": "a1-u09.g.a-que-horas",
+    "title": "[[La opt]], [[dimineața]]: a que horas e em que parte do dia",
+    "summary": "«Às oito» é [[la opt]] ou [[la ora opt]], e «das oito às cinco» é [[de la opt până la cinci]]. As partes do dia vêm sozinhas, com o artigo no fim: [[dimineața]] já é «de manhã».",
+    "explanation": [
+      "Com as horas, [[la]] aparece no princípio e no fim: [[de la opt până la cinci]]. Os dias da semana dispensam-no: [[de luni până vineri]].",
+      "[[Dimineața]], [[după-amiaza]], [[seara]] e [[noaptea]] não levam preposição quando dizem em que parte do dia. Já «ao almoço» é [[la prânz]].",
+      "Quando se juntam as duas coisas, a hora vem primeiro: [[la opt dimineața]], [[la nouă seara]]."
+    ],
+    "comparison": "Nós pomos uma preposição antes de tudo: «**às** oito», «**de** manhã», «**à** noite». Em romeno, a hora leva [[la]], mas a parte do dia só precisa do artigo.",
+    "tables": [
+      {
+        "caption": "Quando?",
+        "headers": ["Em português", "Em romeno"],
+        "rows": [
+          ["às oito", "[[la opt]], [[la ora opt]]"],
+          ["das oito às cinco", "[[de la opt până la cinci]]"],
+          ["de manhã", "[[dimineața]]"],
+          ["à tarde", "[[după-amiaza]]"],
+          ["à noite", "[[seara]], [[noaptea]]"],
+          ["às oito da manhã", "[[la opt dimineața]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Ajungem la ora zece.",
+        "source": "Chegamos às dez."
+      },
+      {
+        "target": "Seara citesc o carte.",
+        "source": "À noite leio um livro."
+      },
+      {
+        "target": "Noaptea dorm bine.",
+        "source": "De noite durmo bem."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "În seara citesc.",
+        "right": "Seara citesc.",
+        "why": "«**À** noite» tem preposição em português. Em romeno, [[seara]] vem sozinha."
+      },
+      {
+        "wrong": "Lucrez de nouă până cinci.",
+        "right": "Lucrez de la nouă până la cinci.",
+        "why": "Assim faz-se com os dias da semana. As horas pedem [[la]] das duas vezes."
+      }
+    ]
+  },
+  {
+    "id": "a1-u09.g.irregulares",
+    "title": "[[Vin]], [[știu]], [[stau]], [[dau]]: quatro verbos irregulares",
+    "summary": "[[A veni]], [[a ști]], [[a sta]] e [[a da]] não seguem nenhum dos modelos que conheces: aprendem-se de cor. [[A da]] faz-se como [[a sta]]: basta trocar «st» por «d».",
+    "explanation": [
+      "Nos quatro, [[ei]] tem a forma de [[eu]]: [[eu știu]], [[ei știu]].",
+      "[[Vii]] e [[știi]] têm dois [[i]]: um é do próprio verbo e o outro é o de [[tu]]. Por isso o «i» se ouve inteiro, ao contrário do de [[pleci]].",
+      "Para o que está combinado, chega o presente: [[Mâine vin la nouă]]."
+    ],
+    "comparison": "Os nossos também são irregulares: «venho, vens», «sei, sabes», «dou, dás». E também nós usamos o presente para o que está combinado: «amanhã venho às nove».",
+    "tables": [
+      {
+        "caption": "Três verbos irregulares",
+        "headers": ["Pessoa", "[[a veni]]", "[[a ști]]", "[[a sta]]"],
+        "rows": [
+          ["[[eu]]", "[[vin]]", "[[știu]]", "[[stau]]"],
+          ["[[tu]]", "[[vii]]", "[[știi]]", "[[stai]]"],
+          ["[[el]], [[ea]]", "[[vine]]", "[[știe]]", "[[stă]]"],
+          ["[[noi]]", "[[venim]]", "[[știm]]", "[[stăm]]"],
+          ["[[voi]], [[dumneavoastră]]", "[[veniți]]", "[[știți]]", "[[stați]]"],
+          ["[[ei]], [[ele]]", "[[vin]]", "[[știu]]", "[[stau]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Veniți diseară?",
+        "source": "Vêm hoje à noite?"
+      },
+      {
+        "target": "Noi nu știm.",
+        "source": "Nós não sabemos."
+      },
+      {
+        "target": "Mâine stăm acasă.",
+        "source": "Amanhã ficamos em casa."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Tu vini mâine?",
+        "right": "Tu vii mâine?",
+        "why": "Com [[tu]], o [[n]] desaparece e ficam dois [[i]]."
+      },
+      {
+        "wrong": "Eu ști unde este.",
+        "right": "Eu știu unde este.",
+        "why": "[[Ști]] é o infinitivo, «saber». Com [[eu]], junta-se [[-u]]."
+      }
+    ]
+  }
+]

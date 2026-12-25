@@ -1,0 +1,389 @@
+[
+  {
+    "id": "a1-u09.l1",
+    "title": "Ver as horas",
+    "goal": "Perguntar as horas e dizê-las, também com «um quarto» e «meia».",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u09.l1.s01",
+        "type": "vocab",
+        "items": ["a1-u09.v.cat-e-ceasul", "a1-u09.v.ora", "a1-u09.v.minut", "a1-u09.v.acum"]
+      },
+      {
+        "id": "a1-u09.l1.s02",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.001"
+      },
+      {
+        "id": "a1-u09.l1.s03",
+        "type": "vocab",
+        "items": ["a1-u09.v.sfert", "a1-u09.v.jumatate", "a1-u09.v.fara", "a1-u09.v.fix"]
+      },
+      {
+        "id": "a1-u09.l1.s04",
+        "type": "grammar",
+        "note": "a1-u09.g.horas"
+      },
+      {
+        "id": "a1-u09.l1.s05",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.002"
+      },
+      {
+        "id": "a1-u09.l1.s06",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.003"
+      },
+      {
+        "id": "a1-u09.l1.s07",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.004"
+      },
+      {
+        "id": "a1-u09.l1.s08",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.005"
+      },
+      {
+        "id": "a1-u09.l1.s09",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.006"
+      },
+      {
+        "id": "a1-u09.l1.s10",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.007"
+      },
+      {
+        "id": "a1-u09.l1.s11",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.008"
+      },
+      {
+        "id": "a1-u09.l1.s12",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.009"
+      },
+      {
+        "id": "a1-u09.l1.s13",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.010"
+      },
+      {
+        "id": "a1-u09.l1.s14",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.011"
+      }
+    ]
+  },
+  {
+    "id": "a1-u09.l2",
+    "title": "De manhã ou à noite?",
+    "goal": "Dizer a que horas acontece uma coisa e em que parte do dia.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u09.l2.s01",
+        "type": "vocab",
+        "items": ["a1-u09.v.la-ce-ora", "a1-u09.v.devreme", "a1-u09.v.tarziu"]
+      },
+      {
+        "id": "a1-u09.l2.s02",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.012"
+      },
+      {
+        "id": "a1-u09.l2.s03",
+        "type": "vocab",
+        "items": [
+          "a1-u09.v.dimineata",
+          "a1-u09.v.pranz",
+          "a1-u09.v.dupa-amiaza",
+          "a1-u09.v.seara",
+          "a1-u09.v.noapte"
+        ]
+      },
+      {
+        "id": "a1-u09.l2.s04",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.013"
+      },
+      {
+        "id": "a1-u09.l2.s05",
+        "type": "grammar",
+        "note": "a1-u09.g.a-que-horas"
+      },
+      {
+        "id": "a1-u09.l2.s06",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.014"
+      },
+      {
+        "id": "a1-u09.l2.s07",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.015"
+      },
+      {
+        "id": "a1-u09.l2.s08",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.016"
+      },
+      {
+        "id": "a1-u09.l2.s09",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.017"
+      },
+      {
+        "id": "a1-u09.l2.s10",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.018"
+      },
+      {
+        "id": "a1-u09.l2.s11",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.019"
+      },
+      {
+        "id": "a1-u09.l2.s12",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.020"
+      },
+      {
+        "id": "a1-u09.l2.s13",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.021"
+      },
+      {
+        "id": "a1-u09.l2.s14",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.022"
+      }
+    ]
+  },
+  {
+    "id": "a1-u09.l3",
+    "title": "Vens ou ficas?",
+    "goal": "Usar quatro verbos irregulares para falar de hoje à noite e de amanhã.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u09.l3.s01",
+        "type": "vocab",
+        "items": ["a1-u09.v.a-veni", "a1-u09.v.maine", "a1-u09.v.diseara", "a1-u09.v.sigur"]
+      },
+      {
+        "id": "a1-u09.l3.s02",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.023"
+      },
+      {
+        "id": "a1-u09.l3.s03",
+        "type": "vocab",
+        "items": ["a1-u09.v.a-sta", "a1-u09.v.a-da", "a1-u09.v.a-sti"]
+      },
+      {
+        "id": "a1-u09.l3.s04",
+        "type": "grammar",
+        "note": "a1-u09.g.irregulares"
+      },
+      {
+        "id": "a1-u09.l3.s05",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.024"
+      },
+      {
+        "id": "a1-u09.l3.s06",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.025"
+      },
+      {
+        "id": "a1-u09.l3.s07",
+        "type": "dialogue",
+        "dialogue": "a1-u09.d.cafe"
+      },
+      {
+        "id": "a1-u09.l3.s08",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.026"
+      },
+      {
+        "id": "a1-u09.l3.s09",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.027"
+      },
+      {
+        "id": "a1-u09.l3.s10",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.028"
+      },
+      {
+        "id": "a1-u09.l3.s11",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.029"
+      },
+      {
+        "id": "a1-u09.l3.s12",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.030"
+      },
+      {
+        "id": "a1-u09.l3.s13",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.031"
+      },
+      {
+        "id": "a1-u09.l3.s14",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.032"
+      }
+    ]
+  },
+  {
+    "id": "a1-u09.l4",
+    "title": "Aberto ou fechado?",
+    "goal": "Perceber o horário de uma loja e dizer quando uma coisa começa e acaba.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u09.l4.s01",
+        "type": "vocab",
+        "items": ["a1-u09.v.deschis", "a1-u09.v.inchis", "a1-u09.v.program"]
+      },
+      {
+        "id": "a1-u09.l4.s02",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.033"
+      },
+      {
+        "id": "a1-u09.l4.s03",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.034"
+      },
+      {
+        "id": "a1-u09.l4.s04",
+        "type": "vocab",
+        "items": ["a1-u09.v.a-incepe", "a1-u09.v.a-termina", "a1-u09.v.intarziere"]
+      },
+      {
+        "id": "a1-u09.l4.s05",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.035"
+      },
+      {
+        "id": "a1-u09.l4.s06",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.036"
+      },
+      {
+        "id": "a1-u09.l4.s07",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.037"
+      },
+      {
+        "id": "a1-u09.l4.s08",
+        "type": "dialogue",
+        "dialogue": "a1-u09.d.livraria"
+      },
+      {
+        "id": "a1-u09.l4.s09",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.038"
+      },
+      {
+        "id": "a1-u09.l4.s10",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.039"
+      },
+      {
+        "id": "a1-u09.l4.s11",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.040"
+      },
+      {
+        "id": "a1-u09.l4.s12",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.041"
+      },
+      {
+        "id": "a1-u09.l4.s13",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.042"
+      }
+    ]
+  },
+  {
+    "id": "a1-u09.l5",
+    "title": "Às cinco, no café",
+    "goal": "Combinar um encontro e escrever uma mensagem curta.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u09.l5.s01",
+        "type": "vocab",
+        "items": ["a1-u09.v.intalnire", "a1-u09.v.ne-vedem", "a1-u09.v.pe-maine"]
+      },
+      {
+        "id": "a1-u09.l5.s02",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.043"
+      },
+      {
+        "id": "a1-u09.l5.s03",
+        "type": "vocab",
+        "items": ["a1-u09.v.mesaj", "a1-u09.v.concert"]
+      },
+      {
+        "id": "a1-u09.l5.s04",
+        "type": "tip",
+        "title": "Combinar um encontro",
+        "body": "Chegam três coisas: o dia, a hora e o lugar. [[Ne vedem joi, la șase, la bibliotecă.]] Para aceitar, diz [[Sigur!]] ou [[Bine, vin!]] Se não puderes, [[Îmi pare rău, joi sunt ocupat]]. Uma mulher diz [[ocupată]]."
+      },
+      {
+        "id": "a1-u09.l5.s05",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.044"
+      },
+      {
+        "id": "a1-u09.l5.s06",
+        "type": "dialogue",
+        "dialogue": "a1-u09.d.mensagens"
+      },
+      {
+        "id": "a1-u09.l5.s07",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.045"
+      },
+      {
+        "id": "a1-u09.l5.s08",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.046"
+      },
+      {
+        "id": "a1-u09.l5.s09",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.047"
+      },
+      {
+        "id": "a1-u09.l5.s10",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.048"
+      },
+      {
+        "id": "a1-u09.l5.s11",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.049"
+      },
+      {
+        "id": "a1-u09.l5.s12",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.050"
+      },
+      {
+        "id": "a1-u09.l5.s13",
+        "type": "exercise",
+        "exercise": "a1-u09.ex.051"
+      }
+    ]
+  }
+]
