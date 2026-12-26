@@ -7,6 +7,13 @@ const linesOf = (text: string, widest: number) =>
   fitLines(splitWords(text), { widest }).lines.map((line) => line.map(read).join(' '));
 
 describe('fitLines', () => {
+  it('um espaço que não quebra mantém o número com o mês', () => {
+    expect(linesOf('2\u00a0februarie, 12\u00a0mai', 6)).toEqual([
+      '2\u00a0februarie,',
+      '12\u00a0mai',
+    ]);
+  });
+
   it('deixa numa linha o que cabe no tamanho máximo', () => {
     // 100 / 29: o tamanho `word`, usado nas frases dos exercícios.
     expect(linesOf('{1} frate', 100 / 29)).toEqual(['_ frate']);
