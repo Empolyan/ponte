@@ -17,12 +17,12 @@
 
 | Entrega | Conteúdo                                            | Estado                        |
 | ------- | --------------------------------------------------- | ----------------------------- |
-| 1       | Unidades 2 a 4, revisão diária, exportar e importar | Pronta, à espera de aprovação |
+| 1       | Unidades 2 a 4, revisão diária, exportar e importar | Aprovada e publicada          |
 | 2       | Unidades 5 a 7                                      | Escrita e revista, por testar |
 | 3       | Unidades 8 a 10                                     | Escrita e revista, por testar |
 | 4       | Unidades 11 e 12, exame de nível                    | A escrever                    |
 
-### Entrega 1
+### Entrega 1 (aprovada)
 
 **Feito**
 
@@ -42,7 +42,6 @@
 
 **Falta**
 
-- [ ] Aprovação do dono do produto para publicar.
 - [ ] Chave de assinatura do APK (ver Fase 3).
 
 **Provisório**
