@@ -190,3 +190,44 @@ for (const pointer of ['dedo', 'rato'] as const) {
     await expect(result).toHaveCount(0);
   });
 }
+
+for (const id of ['a1-u03.ex.046', 'a1-u03.ex.073']) {
+  test(`a pontuação fica ao lado da lacuna em ${id}`, async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'Muda a largura da janela: um projeto chega.');
+    const { path, exercise, entries } = lessonAt('fillBlanks', id);
+    await seed(page, entries);
+    await page.goto(path);
+    const sentence = page.locator('main p[lang="ro"]').first();
+    const expectTogether = async (phase: string) => {
+      for (let width = 320; width <= 430; width += 10) {
+        await page.setViewportSize({ width, height: 844 });
+        const stranded = await sentence.evaluate((element) => {
+          const { left } = element.getBoundingClientRect();
+          const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+          const range = document.createRange();
+          const found: string[] = [];
+          while (walker.nextNode()) {
+            const { data } = walker.currentNode as Text;
+            if (!/^[,.!?:;…]/.test(data)) continue;
+            range.setStart(walker.currentNode, 0);
+            range.setEnd(walker.currentNode, 1);
+            if (range.getBoundingClientRect().left - left < 4) found.push(data);
+          }
+          return found;
+        });
+        expect(stranded, `${phase}, a ${width} px`).toEqual([]);
+      }
+    };
+    await expectTogether('por preencher');
+    for (const [index, { answers }] of exercise.blanks.entries()) {
+      await page
+        .getByRole('textbox')
+        .nth(index)
+        .fill(answers[0] ?? '');
+    }
+    await expectTogether('preenchida');
+    await page.getByRole('button', { name: 'Verificar', exact: true }).click();
+    await expect(page.getByText('Certo.', { exact: true })).toBeVisible();
+    await expectTogether('corrigida');
+  });
+}

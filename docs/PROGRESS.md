@@ -17,12 +17,38 @@
 
 | Entrega | Conteúdo                                            | Estado                        |
 | ------- | --------------------------------------------------- | ----------------------------- |
-| 1       | Unidades 2 a 4, revisão diária, exportar e importar | Pronta, à espera de aprovação |
-| 2       | Unidades 5 a 7                                      | Escrita e revista, por testar |
+| 1       | Unidades 2 a 4, revisão diária, exportar e importar | Aprovada e publicada          |
+| 2       | Unidades 5 a 7                                      | Pronta, à espera de aprovação |
 | 3       | Unidades 8 a 10                                     | Escrita e revista, por testar |
 | 4       | Unidades 11 e 12, exame de nível                    | A escrever                    |
 
-### Entrega 1
+### Entrega 2
+
+**Feito**
+
+- Unidades 5 a 7 («Acasă», «O zi obișnuită», «În oraș»): 100 palavras, 15 lições, 9 notas, 9 diálogos e 223 exercícios, com revisão e teste em cada uma. Dois revisores leram-nas, um depois do outro (`content-audit/a1-u05.md` a `a1-u07.md`).
+- Nos exercícios de completar, escreve-se dentro da frase: a frase e o campo ficam juntos, mesmo com o teclado aberto (ADR-022).
+- A resposta escrita e ainda não verificada fica guardada se a página recarregar.
+- Com várias respostas sem sinais, a app diz uma só vez que sinal falta.
+- Um leitor de ecrã diz que palavra ou frase lê cada botão «Ouvir».
+- A pontuação já não fica sozinha no início de uma linha, a seguir a uma lacuna.
+- Mais respostas certas aceites nas unidades 1 a 3, sobretudo com outra ordem das palavras.
+- Unidades feitas do princípio ao fim pelo `tester`, como aluno, com os reparos importantes corrigidos.
+
+**Falta**
+
+- [ ] Aprovação do dono do produto para publicar.
+
+**Como testar**
+
+1. Se ainda não chegaste à unidade 5, abre diretamente `/ponte/lesson/a1-u05.l1` (ou `a1-u06.l1`, `a1-u07.l1`).
+2. Num exercício «Completa a frase.», escreve nas lacunas com o teclado do telemóvel aberto. Vês a frase e o que escreves ao mesmo tempo?
+3. Escreve uma resposta, não toques em «Verificar» e recarrega a página: o que escreveste deve continuar lá.
+4. Na unidade 6, lê a nota «Luni já é “na segunda-feira”». Percebes a diferença entre _luni_ e _lunea_?
+5. Na unidade 7, lê as duas notas do artigo no fim da palavra e faz as lições 1 e 2. Consegues dizer «o parque» e «a rua»?
+6. Faz o teste de uma das unidades.
+
+### Entrega 1 (aprovada)
 
 **Feito**
 
@@ -42,7 +68,6 @@
 
 **Falta**
 
-- [ ] Aprovação do dono do produto para publicar.
 - [ ] Chave de assinatura do APK (ver Fase 3).
 
 **Provisório**

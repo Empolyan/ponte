@@ -1,0 +1,140 @@
+[
+  {
+    "id": "a1-u06.d.trabalho",
+    "title": "Trabalho e estudo",
+    "speakers": [
+      {
+        "id": "irina",
+        "name": "Irina"
+      },
+      {
+        "id": "tiago",
+        "name": "Tiago"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u06.d.trabalho.l1",
+        "speaker": "irina",
+        "target": "Unde lucrezi, Tiago?",
+        "source": "Onde trabalhas, Tiago?"
+      },
+      {
+        "id": "a1-u06.d.trabalho.l2",
+        "speaker": "tiago",
+        "target": "La Porto, cu Raluca. Lucrăm de luni până vineri.",
+        "source": "No Porto, com a Raluca. Trabalhamos de segunda a sexta-feira."
+      },
+      {
+        "id": "a1-u06.d.trabalho.l3",
+        "speaker": "irina",
+        "target": "Și sâmbătă?",
+        "source": "E no sábado?"
+      },
+      {
+        "id": "a1-u06.d.trabalho.l4",
+        "speaker": "tiago",
+        "target": "Sâmbătă ascult muzică și învăț cuvinte. Tu lucrezi?",
+        "source": "No sábado ouço música e aprendo palavras. E tu, trabalhas?"
+      },
+      {
+        "id": "a1-u06.d.trabalho.l5",
+        "speaker": "irina",
+        "target": "Nu, sunt studentă. Învăț în fiecare zi!",
+        "source": "Não, sou estudante universitária. Estudo todos os dias!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u06.d.escola",
+    "title": "Na escola de línguas",
+    "speakers": [
+      {
+        "id": "funcionaria",
+        "name": "Funcionária"
+      },
+      {
+        "id": "duarte",
+        "name": "Duarte"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u06.d.escola.l1",
+        "speaker": "funcionaria",
+        "target": "Bună ziua! Ce limbi vorbiți?",
+        "source": "Boa tarde! Que línguas fala?"
+      },
+      {
+        "id": "a1-u06.d.escola.l2",
+        "speaker": "duarte",
+        "target": "Vorbesc portugheză, engleză și puțin românește.",
+        "source": "Falo português, inglês e um pouco de romeno."
+      },
+      {
+        "id": "a1-u06.d.escola.l3",
+        "speaker": "funcionaria",
+        "target": "Vorbiți foarte bine! Unde locuiți?",
+        "source": "Fala muito bem! Onde mora?"
+      },
+      {
+        "id": "a1-u06.d.escola.l4",
+        "speaker": "duarte",
+        "target": "Locuiesc la București. Citesc ziare și învăț în fiecare zi.",
+        "source": "Moro em Bucareste. Leio jornais e estudo todos os dias."
+      },
+      {
+        "id": "a1-u06.d.escola.l5",
+        "speaker": "funcionaria",
+        "target": "Avem o lecție marți și o lecție joi.",
+        "source": "Temos uma aula na terça-feira e outra na quinta-feira."
+      },
+      {
+        "id": "a1-u06.d.escola.l6",
+        "speaker": "duarte",
+        "target": "Foarte bine, mulțumesc!",
+        "source": "Muito bem, obrigado!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u06.d.gato",
+    "title": "Um dia de trabalho em casa",
+    "speakers": [
+      {
+        "id": "ana",
+        "name": "Ana"
+      },
+      {
+        "id": "ioana",
+        "name": "Ioana"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u06.d.gato.l1",
+        "speaker": "ana",
+        "target": "Ioana, lucrezi mereu de acasă?",
+        "source": "Ioana, trabalhas sempre a partir de casa?"
+      },
+      {
+        "id": "a1-u06.d.gato.l2",
+        "speaker": "ioana",
+        "target": "Nu. Luni și marți lucrez la birou. Tu?",
+        "source": "Não. Na segunda e na terça-feira trabalho no escritório. E tu?"
+      },
+      {
+        "id": "a1-u06.d.gato.l3",
+        "speaker": "ana",
+        "target": "Și eu lucrez la birou, dar joi sunt acasă. Singură!",
+        "source": "Eu também trabalho no escritório, mas na quinta-feira estou em casa. Sozinha!"
+      },
+      {
+        "id": "a1-u06.d.gato.l4",
+        "speaker": "ioana",
+        "target": "Eu nu sunt singură: lucrez cu o pisică pe birou!",
+        "source": "Eu não estou sozinha: trabalho com um gato em cima da secretária!"
+      }
+    ]
+  }
+]

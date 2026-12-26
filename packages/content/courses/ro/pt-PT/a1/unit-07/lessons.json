@@ -1,0 +1,394 @@
+[
+  {
+    "id": "a1-u07.l1",
+    "title": "Uma cidade, a cidade",
+    "goal": "Falar de uma cidade e pôr o artigo no fim da palavra.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u07.l1.s01",
+        "type": "vocab",
+        "items": ["a1-u07.v.oras", "a1-u07.v.centru", "a1-u07.v.magazin"]
+      },
+      {
+        "id": "a1-u07.l1.s02",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.001"
+      },
+      {
+        "id": "a1-u07.l1.s03",
+        "type": "vocab",
+        "items": ["a1-u07.v.spital", "a1-u07.v.muzeu", "a1-u07.v.parc"]
+      },
+      {
+        "id": "a1-u07.l1.s04",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.002"
+      },
+      {
+        "id": "a1-u07.l1.s05",
+        "type": "grammar",
+        "note": "a1-u07.g.artigo-ul"
+      },
+      {
+        "id": "a1-u07.l1.s06",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.003"
+      },
+      {
+        "id": "a1-u07.l1.s07",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.004"
+      },
+      {
+        "id": "a1-u07.l1.s08",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.005"
+      },
+      {
+        "id": "a1-u07.l1.s09",
+        "type": "vocab",
+        "items": ["a1-u07.v.aproape", "a1-u07.v.departe"]
+      },
+      {
+        "id": "a1-u07.l1.s10",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.006"
+      },
+      {
+        "id": "a1-u07.l1.s11",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.007"
+      },
+      {
+        "id": "a1-u07.l1.s12",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.008"
+      },
+      {
+        "id": "a1-u07.l1.s13",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.009"
+      },
+      {
+        "id": "a1-u07.l1.s14",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.010"
+      }
+    ]
+  },
+  {
+    "id": "a1-u07.l2",
+    "title": "A rua, a praça, a estação",
+    "goal": "Pôr o artigo nas palavras femininas e perguntar onde ficam.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u07.l2.s01",
+        "type": "vocab",
+        "items": ["a1-u07.v.strada", "a1-u07.v.piata", "a1-u07.v.gara", "a1-u07.v.farmacie"]
+      },
+      {
+        "id": "a1-u07.l2.s02",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.011"
+      },
+      {
+        "id": "a1-u07.l2.s03",
+        "type": "vocab",
+        "items": ["a1-u07.v.banca", "a1-u07.v.scoala", "a1-u07.v.universitate", "a1-u07.v.cafenea"]
+      },
+      {
+        "id": "a1-u07.l2.s04",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.012"
+      },
+      {
+        "id": "a1-u07.l2.s05",
+        "type": "grammar",
+        "note": "a1-u07.g.artigo-a"
+      },
+      {
+        "id": "a1-u07.l2.s06",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.013"
+      },
+      {
+        "id": "a1-u07.l2.s07",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.014"
+      },
+      {
+        "id": "a1-u07.l2.s08",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.015"
+      },
+      {
+        "id": "a1-u07.l2.s09",
+        "type": "tip",
+        "title": "Com ou sem artigo?",
+        "body": "[[Gara este aproape]], mas [[Ana este la gară]]. O nome de que se fala leva artigo; depois de [[la]], [[în]], [[pe]], [[lângă]] ou [[de]], o nome sozinho não. Em português, «a estação» e «na estação» têm artigo as duas vezes: é aqui que um português mais se engana. Logo a seguir ao verbo, sem preposição, é em geral como em português: [[citesc ziarul]] é «leio o jornal»."
+      },
+      {
+        "id": "a1-u07.l2.s10",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.016"
+      },
+      {
+        "id": "a1-u07.l2.s11",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.017"
+      },
+      {
+        "id": "a1-u07.l2.s12",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.018"
+      },
+      {
+        "id": "a1-u07.l2.s13",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.019"
+      },
+      {
+        "id": "a1-u07.l2.s14",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.020"
+      }
+    ]
+  },
+  {
+    "id": "a1-u07.l3",
+    "title": "Desculpe, onde fica…?",
+    "goal": "Perguntar por um lugar e dizer onde fica em relação a outro.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u07.l3.s01",
+        "type": "vocab",
+        "items": ["a1-u07.v.scuzati-ma", "a1-u07.v.acolo", "a1-u07.v.vizavi-de"]
+      },
+      {
+        "id": "a1-u07.l3.s02",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.021"
+      },
+      {
+        "id": "a1-u07.l3.s03",
+        "type": "vocab",
+        "items": ["a1-u07.v.pod", "a1-u07.v.colt", "a1-u07.v.posta", "a1-u07.v.biblioteca"]
+      },
+      {
+        "id": "a1-u07.l3.s04",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.022"
+      },
+      {
+        "id": "a1-u07.l3.s05",
+        "type": "dialogue",
+        "dialogue": "a1-u07.d.estacao"
+      },
+      {
+        "id": "a1-u07.l3.s06",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.023"
+      },
+      {
+        "id": "a1-u07.l3.s07",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.024"
+      },
+      {
+        "id": "a1-u07.l3.s08",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.025"
+      },
+      {
+        "id": "a1-u07.l3.s09",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.026"
+      },
+      {
+        "id": "a1-u07.l3.s10",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.027"
+      },
+      {
+        "id": "a1-u07.l3.s11",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.028"
+      },
+      {
+        "id": "a1-u07.l3.s12",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.029"
+      },
+      {
+        "id": "a1-u07.l3.s13",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.030"
+      }
+    ]
+  },
+  {
+    "id": "a1-u07.l4",
+    "title": "Aonde vais?",
+    "goal": "Dizer aonde vais e avisar quando não percebes.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u07.l4.s01",
+        "type": "vocab",
+        "items": ["a1-u07.v.a-merge", "a1-u07.v.librarie", "a1-u07.v.supermarket"]
+      },
+      {
+        "id": "a1-u07.l4.s02",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.031"
+      },
+      {
+        "id": "a1-u07.l4.s03",
+        "type": "vocab",
+        "items": ["a1-u07.v.a-trece", "a1-u07.v.a-intelege"]
+      },
+      {
+        "id": "a1-u07.l4.s04",
+        "type": "grammar",
+        "note": "a1-u07.g.verbos-e"
+      },
+      {
+        "id": "a1-u07.l4.s05",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.032"
+      },
+      {
+        "id": "a1-u07.l4.s06",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.033"
+      },
+      {
+        "id": "a1-u07.l4.s07",
+        "type": "dialogue",
+        "dialogue": "a1-u07.d.passeio"
+      },
+      {
+        "id": "a1-u07.l4.s08",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.034"
+      },
+      {
+        "id": "a1-u07.l4.s09",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.035"
+      },
+      {
+        "id": "a1-u07.l4.s10",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.036"
+      },
+      {
+        "id": "a1-u07.l4.s11",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.037"
+      },
+      {
+        "id": "a1-u07.l4.s12",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.038"
+      },
+      {
+        "id": "a1-u07.l4.s13",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.039"
+      },
+      {
+        "id": "a1-u07.l4.s14",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.040"
+      }
+    ]
+  },
+  {
+    "id": "a1-u07.l5",
+    "title": "Sempre em frente",
+    "goal": "Seguir indicações e ler placas e nomes de lugares.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u07.l5.s01",
+        "type": "vocab",
+        "items": ["a1-u07.v.la-stanga", "a1-u07.v.la-dreapta", "a1-u07.v.drept-inainte"]
+      },
+      {
+        "id": "a1-u07.l5.s02",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.041"
+      },
+      {
+        "id": "a1-u07.l5.s03",
+        "type": "tip",
+        "title": "Indicar um caminho",
+        "body": "[[Mergi drept înainte]] é «segues sempre em frente». Para indicar um caminho, chega o presente, como em português. A um desconhecido, com cortesia, diz [[mergeți]] e [[treceți]]: o nosso «siga» e «atravesse». O que se atravessa leva artigo: [[treci strada]]."
+      },
+      {
+        "id": "a1-u07.l5.s04",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.042"
+      },
+      {
+        "id": "a1-u07.l5.s05",
+        "type": "vocab",
+        "items": ["a1-u07.v.bulevard", "a1-u07.v.metru", "a1-u07.v.central"]
+      },
+      {
+        "id": "a1-u07.l5.s06",
+        "type": "dialogue",
+        "dialogue": "a1-u07.d.museu"
+      },
+      {
+        "id": "a1-u07.l5.s07",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.043"
+      },
+      {
+        "id": "a1-u07.l5.s08",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.044"
+      },
+      {
+        "id": "a1-u07.l5.s09",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.045"
+      },
+      {
+        "id": "a1-u07.l5.s10",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.046"
+      },
+      {
+        "id": "a1-u07.l5.s11",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.047"
+      },
+      {
+        "id": "a1-u07.l5.s12",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.048"
+      },
+      {
+        "id": "a1-u07.l5.s13",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.049"
+      },
+      {
+        "id": "a1-u07.l5.s14",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.050"
+      },
+      {
+        "id": "a1-u07.l5.s15",
+        "type": "exercise",
+        "exercise": "a1-u07.ex.051"
+      }
+    ]
+  }
+]

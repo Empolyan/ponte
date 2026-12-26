@@ -36,6 +36,7 @@ import type { SessionSource } from './sessionSource.ts';
 import { StepContext, type StepControls } from './step.ts';
 import { TestIntro } from './TestIntro.tsx';
 import { useDoubleTap } from './useDoubleTap.ts';
+import { clearDraft } from './useDraft.ts';
 
 interface LessonScreenProps {
   unit: Unit;
@@ -184,9 +185,11 @@ function SessionRun({ source, opened }: { source: SessionSource; opened: Positio
   };
 
   const controls: Omit<StepControls, 'isRepeat'> = {
+    sessionId: plan.id,
     grade,
     answer: (response: ExerciseResponse) => {
       if (isStrayTap()) return;
+      clearDraft();
       const answered = answerStep(session, plan, response, Date.now());
       go(answered.session, answered.grade);
     },
@@ -244,6 +247,7 @@ function SessionRun({ source, opened }: { source: SessionSource; opened: Positio
   useEffect(() => {
     if (shownKey.current === stepKey) return;
     shownKey.current = stepKey;
+    clearDraft();
     window.scrollTo(0, 0);
     focusHeading();
   }, [stepKey]);

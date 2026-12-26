@@ -98,7 +98,11 @@ function VocabList({ items }: { items: readonly VocabItem[] }) {
           <p lang={source} className="text-title font-strong">
             {item.translations.join(', ')}
           </p>
-          <ListenButtons text={item.target} whenMissing="hide" />
+          <ListenButtons
+            text={item.target}
+            whenMissing="hide"
+            about={{ text: item.target, side: 'target' }}
+          />
           <WordFormList item={item} isCompact />
           <ul className="mt-3 flex flex-col gap-3">
             {item.examples.map((example) => (
@@ -126,7 +130,11 @@ function DialogueStep({ dialogue }: { dialogue: Dialogue }) {
         {dialogue.title}
       </h1>
       <div className="mb-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-        <ListenButtons text={dialogue.lines.map(({ target }) => target)} speech={speech} />
+        <ListenButtons
+          text={dialogue.lines.map(({ target }) => target)}
+          speech={speech}
+          about={{ text: dialogue.title, side: 'source' }}
+        />
         <Button
           variant="secondary"
           onPress={() => {

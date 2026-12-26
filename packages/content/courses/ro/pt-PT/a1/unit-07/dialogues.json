@@ -1,0 +1,158 @@
+[
+  {
+    "id": "a1-u07.d.estacao",
+    "title": "Onde fica a estação?",
+    "speakers": [
+      {
+        "id": "duarte",
+        "name": "Duarte"
+      },
+      {
+        "id": "senhora",
+        "name": "Senhora"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u07.d.estacao.l1",
+        "speaker": "duarte",
+        "target": "Scuzați-mă, unde este gara?",
+        "source": "Desculpe, onde fica a estação?"
+      },
+      {
+        "id": "a1-u07.d.estacao.l2",
+        "speaker": "senhora",
+        "target": "Gara? Este aproape, lângă piață.",
+        "source": "A estação? É perto, ao lado da praça."
+      },
+      {
+        "id": "a1-u07.d.estacao.l3",
+        "speaker": "duarte",
+        "target": "Și unde este piața?",
+        "source": "E onde fica a praça?"
+      },
+      {
+        "id": "a1-u07.d.estacao.l4",
+        "speaker": "senhora",
+        "target": "Acolo, vizavi de universitate.",
+        "source": "Ali, em frente da universidade."
+      },
+      {
+        "id": "a1-u07.d.estacao.l5",
+        "speaker": "duarte",
+        "target": "Mulțumesc!",
+        "source": "Obrigado!"
+      },
+      {
+        "id": "a1-u07.d.estacao.l6",
+        "speaker": "senhora",
+        "target": "Cu plăcere!",
+        "source": "De nada!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u07.d.passeio",
+    "title": "Aonde vais?",
+    "speakers": [
+      {
+        "id": "irina",
+        "name": "Irina"
+      },
+      {
+        "id": "vlad",
+        "name": "Vlad"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u07.d.passeio.l1",
+        "speaker": "irina",
+        "target": "Bună, Vlad! Unde mergi?",
+        "source": "Olá, Vlad! Aonde vais?"
+      },
+      {
+        "id": "a1-u07.d.passeio.l2",
+        "speaker": "vlad",
+        "target": "Merg la librărie. Tu?",
+        "source": "Vou à livraria. E tu?"
+      },
+      {
+        "id": "a1-u07.d.passeio.l3",
+        "speaker": "irina",
+        "target": "La universitate. Librăria este aproape?",
+        "source": "À universidade. A livraria é perto?"
+      },
+      {
+        "id": "a1-u07.d.passeio.l4",
+        "speaker": "vlad",
+        "target": "Da: trecem podul și este acolo, la colț. Mergem?",
+        "source": "Sim: atravessamos a ponte e é ali, na esquina. Vamos?"
+      },
+      {
+        "id": "a1-u07.d.passeio.l5",
+        "speaker": "irina",
+        "target": "Mergem!",
+        "source": "Vamos!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u07.d.museu",
+    "title": "A caminho do museu",
+    "speakers": [
+      {
+        "id": "rita",
+        "name": "Rita"
+      },
+      {
+        "id": "senhor",
+        "name": "Senhor"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u07.d.museu.l1",
+        "speaker": "rita",
+        "target": "Scuzați-mă, unde este muzeul?",
+        "source": "Desculpe, onde fica o museu?"
+      },
+      {
+        "id": "a1-u07.d.museu.l2",
+        "speaker": "senhor",
+        "target": "Mergeți drept înainte, treceți strada și mergeți la dreapta.",
+        "source": "Siga sempre em frente, atravesse a rua e vire à direita."
+      },
+      {
+        "id": "a1-u07.d.museu.l3",
+        "speaker": "rita",
+        "target": "La stânga?",
+        "source": "À esquerda?"
+      },
+      {
+        "id": "a1-u07.d.museu.l4",
+        "speaker": "senhor",
+        "target": "Nu, la dreapta. Muzeul este pe bulevard, vizavi de parc.",
+        "source": "Não, à direita. O museu fica na avenida, em frente do parque."
+      },
+      {
+        "id": "a1-u07.d.museu.l5",
+        "speaker": "rita",
+        "target": "Este departe?",
+        "source": "É longe?"
+      },
+      {
+        "id": "a1-u07.d.museu.l6",
+        "speaker": "senhor",
+        "target": "Nu, la o sută de metri.",
+        "source": "Não, a cem metros."
+      },
+      {
+        "id": "a1-u07.d.museu.l7",
+        "speaker": "rita",
+        "target": "Înțeleg. Mulțumesc!",
+        "source": "Já percebi. Obrigada!"
+      }
+    ]
+  }
+]

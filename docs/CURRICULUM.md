@@ -218,9 +218,9 @@ Palavras-chave: _an_ «ano», _carte_ «livro», _caiet_ «caderno», _pix_ «es
 **Objetivos**
 
 - Consigo descrever a minha casa e dizer o que há em cada divisão. (Falar)
-- Consigo perguntar onde está uma coisa e responder: _Pe masă este o cană._ (Interagir)
+- Consigo perguntar onde está alguém e dizer onde está uma pessoa ou uma coisa: _Pe masă este o cană._ (Interagir)
 - Consigo perceber um anúncio curto de apartamento. (Ler)
-- Consigo descrever o meu quarto em quatro frases. (Escrever)
+- Consigo descrever o meu quarto em três ou quatro frases. (Escrever)
 
 **Vocabulário.** Divisões, móveis e descrição da casa.
 
@@ -2107,7 +2107,7 @@ Um português parte em vantagem: já tem, ou quase, vários sons romenos que sã
 
 | Romeno                                  | Como soa                       | Ponto de partida em português | Cuidado                                                                                                                                                       |
 | --------------------------------------- | ------------------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| _ă_                                     | vogal central                  | o «a» final de «casa»         | _Casă_ soa quase como o nosso «casa», mas com [s]. O romeno _casa_, com artigo, acaba em «a» aberto, como «sofá».                                             |
+| _ă_                                     | vogal central                  | o «a» final de «casa»         | _Casă_ soa quase como o nosso «casa», mas com [s]. O romeno _casa_, com artigo, acaba em «a» aberto, como o de «lá», mas dito sem força.                      |
 | _â, î_                                  | vogal central fechada          | o «e» de «de», dito devagar   | Nunca se engole e pode ter a força da palavra: _pâine, România, a coborî_. Não é o «â» de «câmara»: esse aproxima-se do _ă_.                                  |
 | _ș_                                     | «ch» de «chá»                  | igual                         | Só _ș_ tem este som; o _s_ simples nunca.                                                                                                                     |
 | _ț_                                     | «ts»                           | como em «tsunami»             | Não é «ç»: _țară_ começa por «t».                                                                                                                             |

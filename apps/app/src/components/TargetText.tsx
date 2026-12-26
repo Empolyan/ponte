@@ -1,11 +1,12 @@
 import { useLingui } from '@lingui/react';
-import { Fragment, type CSSProperties } from 'react';
+import { Fragment, type CSSProperties, type ReactNode } from 'react';
 import { useCourseLanguage } from './courseLanguage.ts';
 import {
   fitLines,
   INLINE_SIZE,
   isKeptTogether,
   longestWord,
+  sentenceScale,
   splitWords,
   type Piece,
   type Word,
@@ -16,8 +17,19 @@ const GIANT = { word: 29, title: 37, hero: 61.5 } as const;
 /** Num `span`, parte do espaço que a palavra mais longa pode ocupar: sobra lugar para o resto. */
 const FLOWING = { index: 62, option: 70, form: 48, phrase: 100 } as const;
 
-/** `inherit` usa o tamanho de quem o envolve; `inline` é para o meio de uma frase. */
-export type TargetTextSize = 'inline' | 'inherit' | keyof typeof FLOWING | keyof typeof GIANT;
+/**
+ * Frase com lacunas: a maior letra com que ainda se vê toda num telemóvel, acima das teclas e dos
+ * botões. Medida em 360 × 640 com as frases do curso.
+ */
+const sentenceSize = (scale: number) =>
+  `max(var(--text-target-index), min(var(--text-target-form), ${16 * scale}rem, ${57 * scale}cqi))`;
+
+/**
+ * `inherit` usa o tamanho de quem o envolve; `inline` é para o meio de uma frase; `sentence`, para uma
+ * frase inteira com lacunas, desce com o comprimento dela.
+ */
+export type TargetTextSize =
+  'inline' | 'inherit' | 'sentence' | keyof typeof FLOWING | keyof typeof GIANT;
 
 interface TargetTextProps {
   /** Texto na língua-alvo. `[ ]` marca o que muda; `{1}` abre uma lacuna. */
@@ -28,8 +40,8 @@ interface TargetTextProps {
   gaps?: readonly (string | null)[];
   /** Tira o traço das lacunas depois de respondidas. */
   isResolved?: boolean;
-  /** As lacunas mudam a cada letra escrita: sem animação. */
-  isLive?: boolean;
+  /** Desenha as lacunas de outra maneira: um campo para escrever. `gaps` passa a dizer só a largura. */
+  renderGap?: (index: number) => ReactNode;
   /** Palavra em destaque numa lista: a unidade em curso. */
   isStrong?: boolean;
   id?: string;
@@ -42,7 +54,7 @@ export function TargetText({
   as: Tag = 'span',
   gaps = [],
   isResolved = false,
-  isLive = false,
+  renderGap,
   isStrong = false,
   id,
 }: TargetTextProps) {
@@ -52,7 +64,7 @@ export function TargetText({
   const shared = { id, lang: code, dir: direction };
   const pieces = (word: Word) =>
     word.map((piece, index) => (
-      <PieceText key={index} piece={piece} {...{ gaps, isResolved, isLive }} />
+      <PieceText key={index} piece={piece} {...{ gaps, isResolved, renderGap }} />
     ));
 
   if (size === 'word' || size === 'title' || size === 'hero') {
@@ -107,12 +119,15 @@ export function TargetText({
       className={`font-target ${weight} ${isBlock ? '@container block w-full' : ''}`}
     >
       <span
-        className="target-flow"
+        className={`target-flow ${renderGap ? 'leading-[1.4]' : ''}`}
         style={
           {
             '--fit': longestWord(words, gaps),
-            '--fit-max': `var(--text-target-${size})`,
-            '--fit-room': `${isBlock ? 100 : FLOWING[size]}cqi`,
+            '--fit-max':
+              size === 'sentence'
+                ? sentenceSize(sentenceScale(words, gaps))
+                : `var(--text-target-${size})`,
+            '--fit-room': `${isBlock || size === 'sentence' ? 100 : FLOWING[size]}cqi`,
           } as CSSProperties
         }
       >
@@ -129,11 +144,14 @@ export function TargetText({
   );
 }
 
-const joinWords = (words: readonly Word[], render: (word: Word) => React.ReactNode) =>
+/** O browser deixa partir a linha entre uma lacuna e a pontuação: a vírgula ficava sozinha em baixo. */
+const hasGapAndText = (word: Word) => word.length > 1 && word.some((piece) => 'gap' in piece);
+
+const joinWords = (words: readonly Word[], render: (word: Word) => ReactNode) =>
   words.map((word, index) => (
     <Fragment key={index}>
       {index > 0 && ' '}
-      {isKeptTogether(word) ? (
+      {isKeptTogether(word) || hasGapAndText(word) ? (
         <span className="whitespace-nowrap">{render(word)}</span>
       ) : (
         render(word)
@@ -145,28 +163,37 @@ function PieceText({
   piece,
   gaps,
   isResolved,
-  isLive,
+  renderGap,
 }: {
   piece: Piece;
   gaps: readonly (string | null)[];
   isResolved: boolean;
-  isLive: boolean;
+  renderGap: ((index: number) => ReactNode) | undefined;
 }) {
   const { i18n } = useLingui();
   if (!('gap' in piece)) {
     return piece.marked ? <span className="text-mark font-mark">{piece.text}</span> : piece.text;
   }
+  if (renderGap) return renderGap(piece.gap);
   const filled = gaps[piece.gap];
+  if (filled && isResolved) {
+    // Já sem traço, é texto como o resto: duas palavras podem ficar em duas linhas.
+    return (
+      <span key={filled} className="text-mark font-mark animate-enter whitespace-normal">
+        {filled}
+      </span>
+    );
+  }
   return (
     <span
-      className={`text-mark font-mark relative inline-block min-w-[1.05em] text-center leading-none ${
+      className={`text-mark font-mark relative inline-block min-w-[1.05em] text-center leading-none whitespace-normal ${
         isResolved
           ? ''
           : 'after:bg-mark after:absolute after:inset-x-0 after:top-[0.95em] after:h-[max(2px,0.035em)]'
       }`}
     >
       {filled ? (
-        <span key={isLive ? '' : filled} className={isLive ? '' : 'animate-enter inline-block'}>
+        <span key={filled} className="animate-enter inline-block">
           {filled}
         </span>
       ) : (

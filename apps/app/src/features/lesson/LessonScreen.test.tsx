@@ -1,7 +1,7 @@
 import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { readProgress } from '@ponte/core';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryStorage } from '../../storage/memoryStorage.ts';
 import type { StorageAdapter } from '../../storage/storageAdapter.ts';
 import { installSpeech, removeSpeech } from '../../test/fakeSpeech.ts';
@@ -32,6 +32,14 @@ const returnToTab = () =>
   });
 
 describe('toque duplo', () => {
+  // O relógio dos eventos só anda quando o teste manda: um computador lento não afasta os toques.
+  let now = 1000;
+  beforeEach(() => {
+    vi.spyOn(Event.prototype, 'timeStamp', 'get').mockImplementation(() => now);
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
   const touch = (name: string) =>
     userEvent.pointer({ keys: '[TouchA]', target: screen.getByRole('button', { name }) });
   const words = (id: string, item: string) => ({ id, type: 'vocab', items: [item] });
@@ -44,6 +52,15 @@ describe('toque duplo', () => {
     await touch('Continuar');
     expect(screen.getByText('Ainda não.')).toBeVisible();
     await press('Continuar');
+    expect(screen.queryByText('Ainda não.')).toBeNull();
+  });
+
+  it('um segundo toque com tempo para ler continua', async () => {
+    await renderLesson(testUnit('multipleChoice', 'chooseForm'));
+    await choose('Adeus!');
+    await touch('Verificar');
+    now += 400;
+    await touch('Continuar');
     expect(screen.queryByText('Ainda não.')).toBeNull();
   });
 
@@ -60,7 +77,7 @@ describe('toque duplo', () => {
     const { router } = await renderLesson(testUnit('multipleChoice'));
     await answer('Olá!');
     // O tempo de ler o resultado.
-    await new Promise((resolve) => setTimeout(resolve, 450));
+    now += 1000;
     const main = within(screen.getByRole('main'));
     const next = () => main.getByRole('link', { name: 'Voltar ao início' });
     await touch('Continuar');
@@ -92,6 +109,12 @@ describe('passos de conteúdo', () => {
     expect(screen.getByRole('heading', { name: 'soră' })).toHaveAttribute('lang', 'ro');
     expect(screen.getByText('Tenho irmã.')).toHaveAttribute('lang', 'pt-PT');
     expect(screen.getAllByText('Uso.')).toHaveLength(2);
+    // Cada botão diz o que lê, na língua certa, sem mudar o que se vê.
+    for (const name of ['Ouvir soră', 'Ouvir devagar soră', 'Ouvir Am soră.']) {
+      const button = screen.getByRole('button', { name });
+      expect(within(button).getByText(/soră/)).toHaveAttribute('lang', 'ro');
+      expect(within(button).getByText(/soră/)).toHaveClass('sr-only');
+    }
     expect(report().get('item')).toBe('s.v');
     expect(report().get('texto')).toContain('t-u01.v.sora: soră = irmã');
 
@@ -112,12 +135,13 @@ describe('passos de conteúdo', () => {
     expect(screen.getByText('Olá, Ana!')).toBeVisible();
     await press('Esconder a tradução');
     expect(screen.queryByText('Olá, Ana!')).toBeNull();
-    expect(screen.getByText('Bună, Ana!')).toBeVisible();
+    expect(screen.getByText('Bună, Ana!', { ignore: '.sr-only' })).toBeVisible();
     // Cada linha diz ao leitor de ecrã que frase lê.
     const [, second] = screen.getAllByRole('listitem');
     expect(
-      within(second as HTMLElement).getByRole('button', { name: 'Ouvir' }),
-    ).toHaveAccessibleDescription('Bună, Ana!');
+      within(second as HTMLElement).getByRole('button', { name: 'Ouvir Bună, Ana!' }),
+    ).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Ouvir Na rua' })).toBeVisible();
 
     await press('Continuar');
     expect(heading('Um som')).toBeInTheDocument();
@@ -129,6 +153,42 @@ describe('passos de conteúdo', () => {
 });
 
 describe('guardar e retomar', () => {
+  it('o que se escreveu e não se verificou continua lá ao recarregar', async () => {
+    const storage = createMemoryStorage();
+    const unit = testUnit('fillBlanks', 'toTarget');
+    const box = (name: string | RegExp) => screen.getByRole('textbox', { name });
+    const first = await renderLesson(unit, { storage });
+    await userEvent.type(box(/^1\.ª/), 'Bună');
+    first.unmount();
+
+    const second = await renderLesson(unit, { storage });
+    expect(box(/^1\.ª/)).toHaveValue('Bună');
+    expect(box(/^2\.ª/)).toHaveValue('');
+    await userEvent.type(box(/^2\.ª/), 'xyz{Enter}');
+    expect(sessionStorage).toHaveLength(0);
+    await press('Continuar');
+    await userEvent.type(box('A tua resposta'), 'Am un');
+    second.unmount();
+
+    await renderLesson(unit, { storage });
+    expect(box('A tua resposta')).toHaveValue('Am un');
+    await press('Não sei');
+    expect(sessionStorage).toHaveLength(0);
+    await press('Continuar');
+    // O exercício falhado volta no fim, vazio.
+    expect(box(/^1\.ª/)).toHaveValue('');
+  });
+
+  it('sem poder guardar o rascunho, escreve-se na mesma', async () => {
+    const blocked = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('blocked', 'SecurityError');
+    });
+    await renderLesson(testUnit('toTarget'));
+    await userEvent.type(screen.getByRole('textbox'), 'Am un frate și o soră{Enter}');
+    expect(screen.getByText('Certo.', { selector: '[role="status"] *' })).toBeVisible();
+    blocked.mockRestore();
+  });
+
   it('guarda cada resposta e retoma no passo seguinte', async () => {
     const storage = createMemoryStorage();
     const unit = testUnit('chooseForm', 'multipleChoice');

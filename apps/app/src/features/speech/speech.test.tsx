@@ -12,7 +12,7 @@ afterEach(removeSpeech);
 
 async function openWord() {
   await renderApp('/words/a1-u01.v.buna');
-  return screen.findByRole('button', { name: 'Ouvir', description: '' });
+  return screen.findByRole('button', { name: 'Ouvir bună' });
 }
 
 it('espera pela voz romena e lê a palavra com ela', async () => {
@@ -26,7 +26,7 @@ it('espera pela voz romena e lê a palavra com ela', async () => {
   });
   expect(listen).toBeEnabled();
   await userEvent.click(listen);
-  await userEvent.click(screen.getByRole('button', { name: 'Ouvir devagar' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Ouvir devagar bună' }));
   expect(synth.spoken).toMatchObject([
     { text: 'bună', lang: 'ro_RO', rate: 1 },
     { text: 'bună', lang: 'ro_RO', rate: 0.6 },
