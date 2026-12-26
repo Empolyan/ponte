@@ -1,0 +1,400 @@
+[
+  {
+    "id": "a1-u10.l1",
+    "title": "Café com leite",
+    "goal": "Dizer o que bebes ao pequeno-almoço, com ou sem açúcar.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u10.l1.s01",
+        "type": "vocab",
+        "items": [
+          "a1-u10.v.cafea",
+          "a1-u10.v.ceai",
+          "a1-u10.v.lapte",
+          "a1-u10.v.apa",
+          "a1-u10.v.zahar"
+        ]
+      },
+      {
+        "id": "a1-u10.l1.s02",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.001"
+      },
+      {
+        "id": "a1-u10.l1.s03",
+        "type": "vocab",
+        "items": ["a1-u10.v.paine", "a1-u10.v.mic-dejun", "a1-u10.v.a-bea"]
+      },
+      {
+        "id": "a1-u10.l1.s04",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.002"
+      },
+      {
+        "id": "a1-u10.l1.s05",
+        "type": "tip",
+        "title": "Beber café, beber o café",
+        "body": "Para dizer o que bebes ou comes em geral, não há artigo: [[Beau cafea]], [[cafea cu lapte]]. É como em português: «bebo café». Com artigo, [[Cafeaua este bună]], fala-se de um café em concreto."
+      },
+      {
+        "id": "a1-u10.l1.s06",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.003"
+      },
+      {
+        "id": "a1-u10.l1.s07",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.004"
+      },
+      {
+        "id": "a1-u10.l1.s08",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.005"
+      },
+      {
+        "id": "a1-u10.l1.s09",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.006"
+      },
+      {
+        "id": "a1-u10.l1.s10",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.007"
+      },
+      {
+        "id": "a1-u10.l1.s11",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.008"
+      },
+      {
+        "id": "a1-u10.l1.s12",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.009"
+      },
+      {
+        "id": "a1-u10.l1.s13",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.010"
+      }
+    ]
+  },
+  {
+    "id": "a1-u10.l2",
+    "title": "À mesa",
+    "goal": "Dizer o que comes a cada refeição e desejar bom apetite.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u10.l2.s01",
+        "type": "vocab",
+        "items": ["a1-u10.v.a-manca", "a1-u10.v.branza", "a1-u10.v.ou", "a1-u10.v.carne"]
+      },
+      {
+        "id": "a1-u10.l2.s02",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.011"
+      },
+      {
+        "id": "a1-u10.l2.s03",
+        "type": "vocab",
+        "items": ["a1-u10.v.pui", "a1-u10.v.peste", "a1-u10.v.cina", "a1-u10.v.pofta-buna"]
+      },
+      {
+        "id": "a1-u10.l2.s04",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.012"
+      },
+      {
+        "id": "a1-u10.l2.s05",
+        "type": "dialogue",
+        "dialogue": "a1-u10.d.jantar"
+      },
+      {
+        "id": "a1-u10.l2.s06",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.013"
+      },
+      {
+        "id": "a1-u10.l2.s07",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.014"
+      },
+      {
+        "id": "a1-u10.l2.s08",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.015"
+      },
+      {
+        "id": "a1-u10.l2.s09",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.016"
+      },
+      {
+        "id": "a1-u10.l2.s10",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.017"
+      },
+      {
+        "id": "a1-u10.l2.s11",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.018"
+      },
+      {
+        "id": "a1-u10.l2.s12",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.019"
+      },
+      {
+        "id": "a1-u10.l2.s13",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.020"
+      },
+      {
+        "id": "a1-u10.l2.s14",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.021"
+      }
+    ]
+  },
+  {
+    "id": "a1-u10.l3",
+    "title": "Tenho fome!",
+    "goal": "Dizer que tens fome ou sede e pedir uma bebida.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u10.l3.s01",
+        "type": "vocab",
+        "items": ["a1-u10.v.mi-e-foame", "a1-u10.v.mi-e-sete"]
+      },
+      {
+        "id": "a1-u10.l3.s02",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.022"
+      },
+      {
+        "id": "a1-u10.l3.s03",
+        "type": "vocab",
+        "items": ["a1-u10.v.a-vrea", "a1-u10.v.a-lua", "a1-u10.v.cald", "a1-u10.v.rece"]
+      },
+      {
+        "id": "a1-u10.l3.s04",
+        "type": "grammar",
+        "note": "a1-u10.g.verbos-mesa"
+      },
+      {
+        "id": "a1-u10.l3.s05",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.023"
+      },
+      {
+        "id": "a1-u10.l3.s06",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.024"
+      },
+      {
+        "id": "a1-u10.l3.s07",
+        "type": "dialogue",
+        "dialogue": "a1-u10.d.cafe"
+      },
+      {
+        "id": "a1-u10.l3.s08",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.025"
+      },
+      {
+        "id": "a1-u10.l3.s09",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.026"
+      },
+      {
+        "id": "a1-u10.l3.s10",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.027"
+      },
+      {
+        "id": "a1-u10.l3.s11",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.028"
+      },
+      {
+        "id": "a1-u10.l3.s12",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.029"
+      },
+      {
+        "id": "a1-u10.l3.s13",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.030"
+      },
+      {
+        "id": "a1-u10.l3.s14",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.031"
+      },
+      {
+        "id": "a1-u10.l3.s15",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.032"
+      }
+    ]
+  },
+  {
+    "id": "a1-u10.l4",
+    "title": "No mercado",
+    "goal": "Comprar fruta e legumes, com os plurais certos.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u10.l4.s01",
+        "type": "vocab",
+        "items": ["a1-u10.v.mar", "a1-u10.v.portocala", "a1-u10.v.rosie", "a1-u10.v.cartof"]
+      },
+      {
+        "id": "a1-u10.l4.s02",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.033"
+      },
+      {
+        "id": "a1-u10.l4.s03",
+        "type": "vocab",
+        "items": ["a1-u10.v.fruct", "a1-u10.v.leguma", "a1-u10.v.kilogram", "a1-u10.v.niste"]
+      },
+      {
+        "id": "a1-u10.l4.s04",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.034"
+      },
+      {
+        "id": "a1-u10.l4.s05",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.035"
+      },
+      {
+        "id": "a1-u10.l4.s15",
+        "type": "tip",
+        "title": "Quanto é?",
+        "body": "Para saber a conta, pergunta-se [[Cât face?]], à letra «quanto faz?». O preço de cada quilo diz-se como em português, com artigo: [[cinci lei kilogramul]], «cinco lei o quilo»."
+      },
+      {
+        "id": "a1-u10.l4.s06",
+        "type": "dialogue",
+        "dialogue": "a1-u10.d.mercado"
+      },
+      {
+        "id": "a1-u10.l4.s07",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.036"
+      },
+      {
+        "id": "a1-u10.l4.s08",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.037"
+      },
+      {
+        "id": "a1-u10.l4.s09",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.038"
+      },
+      {
+        "id": "a1-u10.l4.s10",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.039"
+      },
+      {
+        "id": "a1-u10.l4.s11",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.040"
+      },
+      {
+        "id": "a1-u10.l4.s12",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.041"
+      },
+      {
+        "id": "a1-u10.l4.s13",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.042"
+      },
+      {
+        "id": "a1-u10.l4.s14",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.043"
+      }
+    ]
+  },
+  {
+    "id": "a1-u10.l5",
+    "title": "A lista de compras",
+    "goal": "Perceber e escrever uma lista de compras, com «muito» e «pouco».",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u10.l5.s01",
+        "type": "vocab",
+        "items": [
+          "a1-u10.v.a-cumpara",
+          "a1-u10.v.mult",
+          "a1-u10.v.putin",
+          "a1-u10.v.lista-de-cumparaturi"
+        ]
+      },
+      {
+        "id": "a1-u10.l5.s02",
+        "type": "grammar",
+        "note": "a1-u10.g.quantidades"
+      },
+      {
+        "id": "a1-u10.l5.s03",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.044"
+      },
+      {
+        "id": "a1-u10.l5.s04",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.045"
+      },
+      {
+        "id": "a1-u10.l5.s05",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.046"
+      },
+      {
+        "id": "a1-u10.l5.s06",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.047"
+      },
+      {
+        "id": "a1-u10.l5.s07",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.048"
+      },
+      {
+        "id": "a1-u10.l5.s08",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.049"
+      },
+      {
+        "id": "a1-u10.l5.s09",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.050"
+      },
+      {
+        "id": "a1-u10.l5.s10",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.051"
+      },
+      {
+        "id": "a1-u10.l5.s11",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.052"
+      },
+      {
+        "id": "a1-u10.l5.s12",
+        "type": "exercise",
+        "exercise": "a1-u10.ex.053"
+      }
+    ]
+  }
+]

@@ -1,0 +1,954 @@
+[
+  {
+    "id": "a1-u08.v.tren",
+    "target": "tren",
+    "translations": ["comboio"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "trenuri",
+      "definite": "trenul"
+    },
+    "marks": {
+      "target": "tren",
+      "plural": "tren[uri]",
+      "definite": "tren[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am un bilet de tren.",
+        "source": "Tenho um bilhete de comboio."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/tren"]
+  },
+  {
+    "id": "a1-u08.v.autobuz",
+    "target": "autobuz",
+    "translations": ["autocarro"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "autobuze",
+      "definite": "autobuzul"
+    },
+    "marks": {
+      "target": "autobuz",
+      "plural": "autobuz[e]",
+      "definite": "autobuz[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Autobuzul este aici.",
+        "source": "O autocarro está aqui."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim, e o [[z]] ouve-se como em «zebra»: «a-u-tô-BUZ»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/autobuz"]
+  },
+  {
+    "id": "a1-u08.v.metrou",
+    "target": "metrou",
+    "translations": ["metro (transporte)"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "metrouri",
+      "definite": "metroul"
+    },
+    "marks": {
+      "target": "metrou",
+      "plural": "metro[uri]",
+      "definite": "metrou[l]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Metroul este aproape.",
+        "source": "O metro é perto."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Não o confundas com [[metru]], a medida. Em [[metrou]], a força está no fim: «mê-TRÔU»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/metrou"]
+  },
+  {
+    "id": "a1-u08.v.tramvai",
+    "target": "tramvai",
+    "translations": ["elétrico"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "tramvaie",
+      "definite": "tramvaiul"
+    },
+    "marks": {
+      "target": "tramvai",
+      "plural": "tramvai[e]",
+      "definite": "tramvai[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Lisabona are tramvaie vechi.",
+        "source": "Lisboa tem elétricos antigos."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim, e o «m» ouve-se, sem vogal nasal: «tram-VAI»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/tramvai"]
+  },
+  {
+    "id": "a1-u08.v.masina",
+    "target": "mașină",
+    "translations": ["carro"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "mașini",
+      "definite": "mașina"
+    },
+    "marks": {
+      "target": "mașin[ă]",
+      "plural": "mașin[i]",
+      "definite": "mașin[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Radu are o mașină nouă.",
+        "source": "O Radu tem um carro novo."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Também quer dizer «máquina», mas no dia a dia é quase sempre o carro."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ma%C8%99in%C4%83"]
+  },
+  {
+    "id": "a1-u08.v.bicicleta",
+    "target": "bicicletă",
+    "translations": ["bicicleta"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "biciclete",
+      "definite": "bicicleta"
+    },
+    "marks": {
+      "target": "biciclet[ă]",
+      "plural": "biciclet[e]",
+      "definite": "biciclet[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Matei are o bicicletă mică.",
+        "source": "O Matei tem uma bicicleta pequena."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[c]] antes de [[i]] soa «tch»: «bi-tchi-CLÊ-tă»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/biciclet%C4%83"]
+  },
+  {
+    "id": "a1-u08.v.cu",
+    "target": "cu",
+    "translations": ["com", "de (transporte)"],
+    "partOfSpeech": "preposition",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Locuiesc cu Ana.",
+        "source": "Moro com a Ana."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Já o conheces de [[cu plăcere]]. Com um meio de transporte, vale pelo nosso «de», e o nome que vem a seguir tem uma regra própria."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/cu"]
+  },
+  {
+    "id": "a1-u08.v.pe-jos",
+    "target": "pe jos",
+    "translations": ["a pé"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Merg pe jos.",
+        "source": "Vou a pé."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Também quer dizer «no chão»: [[Cartea este pe jos]], «o livro está no chão»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/jos"]
+  },
+  {
+    "id": "a1-u08.v.statie",
+    "target": "stație",
+    "translations": ["paragem", "estação (de metro)"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "stații",
+      "definite": "stația"
+    },
+    "marks": {
+      "target": "stați[e]",
+      "plural": "stați[i]",
+      "definite": "stați[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Stația este vizavi de bancă.",
+        "source": "A paragem fica em frente do banco."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "No dia a dia, a estação de comboios é [[gară]]. [[Stație]] é a paragem do autocarro ou do elétrico e a estação de metro. No site e nos horários dos comboios, também aparece para as estações."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O «s» é o de «sol», e são três sílabas: «STA-tsi-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/sta%C8%9Bie"]
+  },
+  {
+    "id": "a1-u08.v.aeroport",
+    "target": "aeroport",
+    "translations": ["aeroporto"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "aeroporturi",
+      "definite": "aeroportul"
+    },
+    "marks": {
+      "target": "aeroport",
+      "plural": "aeroport[uri]",
+      "definite": "aeroport[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Aeroportul este departe.",
+        "source": "O aeroporto é longe."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/aeroport"]
+  },
+  {
+    "id": "a1-u08.v.avion",
+    "target": "avion",
+    "translations": ["avião"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "avioane",
+      "definite": "avionul"
+    },
+    "marks": {
+      "target": "avion",
+      "plural": "avioan[e]",
+      "definite": "avion[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avionul este mic.",
+        "source": "O avião é pequeno."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim, e o «n» ouve-se bem: «a-vi-ÔN»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/avion"]
+  },
+  {
+    "id": "a1-u08.v.taxi",
+    "target": "taxi",
+    "translations": ["táxi"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "taxiuri",
+      "definite": "taxiul"
+    },
+    "marks": {
+      "target": "taxi",
+      "plural": "taxi[uri]",
+      "definite": "taxi[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Merg cu taxiul.",
+        "source": "Vou de táxi."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Nos dicionários, a força está no fim: «tac-SI». No dia a dia também se ouve «TAC-si», como em português."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/taxi"]
+  },
+  {
+    "id": "a1-u08.v.a-ajunge",
+    "target": "a ajunge",
+    "translations": ["chegar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "ajung",
+      "present-2sg": "ajungi",
+      "present-3sg": "ajunge",
+      "present-1pl": "ajungem",
+      "present-2pl": "ajungeți",
+      "present-3pl": "ajung"
+    },
+    "marks": {
+      "present-1sg": "ajung",
+      "present-2sg": "ajung[i]",
+      "present-3sg": "ajung[e]",
+      "present-1pl": "ajung[em]",
+      "present-2pl": "ajung[eți]",
+      "present-3pl": "ajung"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ajungem la aeroport.",
+        "source": "Chegamos ao aeroporto."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Conjuga-se como [[a merge]]. Em [[ajung]] ouvem-se o «n» e o «g» de «gato»; em [[ajungi]] e [[ajunge]], o [[g]] soa «dj»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ajunge"]
+  },
+  {
+    "id": "a1-u08.v.a-cobori",
+    "target": "a coborî",
+    "translations": ["descer", "sair (de um transporte)"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "cobor",
+      "present-2sg": "cobori",
+      "present-3sg": "coboară",
+      "present-1pl": "coborâm",
+      "present-2pl": "coborâți",
+      "present-3pl": "coboară"
+    },
+    "marks": {
+      "present-1sg": "cobor",
+      "present-2sg": "cobor[i]",
+      "present-3sg": "coboar[ă]",
+      "present-1pl": "cobor[âm]",
+      "present-2pl": "cobor[âți]",
+      "present-3pl": "coboar[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Cobor la gară.",
+        "source": "Saio na estação."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Para «sair» do autocarro, do elétrico ou do comboio, usa-se [[a coborî]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Acaba em [[î]], e é aí que está a força: «cô-bô-RÂ». O «â» soa como o «e» de «de»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/cobor%C3%AE"]
+  },
+  {
+    "id": "a1-u08.v.de-la",
+    "target": "de la",
+    "translations": ["de", "a partir de"],
+    "partOfSpeech": "preposition",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "De la gară merg pe jos.",
+        "source": "Da estação vou a pé."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É o par de [[la]]: [[la gară]] é «na estação» ou «para a estação» e [[de la gară]] é «da estação»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/la"]
+  },
+  {
+    "id": "a1-u08.v.a-pleca",
+    "target": "a pleca",
+    "translations": ["partir", "sair"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "plec",
+      "present-2sg": "pleci",
+      "present-3sg": "pleacă",
+      "present-1pl": "plecăm",
+      "present-2pl": "plecați",
+      "present-3pl": "pleacă"
+    },
+    "marks": {
+      "present-1sg": "plec",
+      "present-2sg": "plec[i]",
+      "present-3sg": "pleac[ă]",
+      "present-1pl": "plec[ăm]",
+      "present-2pl": "plec[ați]",
+      "present-3pl": "pleac[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Pleci astăzi?",
+        "source": "Partes hoje?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É ir-se embora de um lugar. Sair de um autocarro pelo caminho é [[a coborî]]."
+      },
+      {
+        "kind": "usage",
+        "text": "É do modelo de [[a asculta]], sem [[-ez]]. O «[[e]]» do meio passa a «[[ea]]» em [[pleacă]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pleca"]
+  },
+  {
+    "id": "a1-u08.v.spre",
+    "target": "spre",
+    "translations": ["para", "em direção a"],
+    "partOfSpeech": "preposition",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Autobuzul merge spre centru.",
+        "source": "O autocarro vai em direção ao centro."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O «s» é o de «sol», mesmo antes de consoante: «sprê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/spre"]
+  },
+  {
+    "id": "a1-u08.v.linie",
+    "target": "linie",
+    "translations": ["linha"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "linii",
+      "definite": "linia"
+    },
+    "marks": {
+      "target": "lini[e]",
+      "plural": "lini[i]",
+      "definite": "lini[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Trenul este la linia șase.",
+        "source": "O comboio está na linha seis."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Com o número a seguir, leva artigo, mesmo depois de [[la]]: o número diz qual é a linha."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início, e são três sílabas: «LI-ni-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/linie"]
+  },
+  {
+    "id": "a1-u08.v.peron",
+    "target": "peron",
+    "translations": ["cais"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "peroane",
+      "definite": "peronul"
+    },
+    "marks": {
+      "target": "peron",
+      "plural": "peroan[e]",
+      "definite": "peron[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Elena este pe peron.",
+        "source": "A Elena está no cais."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "«No cais» diz-se com [[pe]]: é a plataforma onde se espera pelo comboio."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim, e o «n» ouve-se bem: «pê-RÔN»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/peron"]
+  },
+  {
+    "id": "a1-u08.v.casa-de-bilete",
+    "target": "casă de bilete",
+    "translations": ["bilheteira"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "case de bilete",
+      "definite": "casa de bilete"
+    },
+    "marks": {
+      "target": "cas[ă] de bilete",
+      "plural": "cas[e] de bilete",
+      "definite": "cas[a] de bilete"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Casa de bilete este la dreapta.",
+        "source": "A bilheteira fica à direita."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Aqui, [[casă]] é a caixa, o sítio onde se paga, e não a casa onde se mora."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/cas%C4%83"]
+  },
+  {
+    "id": "a1-u08.v.dus-intors",
+    "target": "dus-întors",
+    "translations": ["ida e volta", "de ida e volta"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem două bilete dus-întors.",
+        "source": "Temos dois bilhetes de ida e volta."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Não muda no plural. «Só de ida» é [[dus]]: [[un bilet dus]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Os dois «s» são os de «sol», e o «n» ouve-se: «dus-ân-TÔRS». O «â» soa como o «e» de «de»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/dus-%C3%AEntors"]
+  },
+  {
+    "id": "a1-u08.v.drum-bun",
+    "target": "drum bun",
+    "translations": ["boa viagem"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Drum bun, Ana!",
+        "source": "Boa viagem, Ana!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "À letra, é «bom caminho». Diz-se a quem vai partir."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/drum"]
+  },
+  {
+    "id": "a1-u08.v.vagon",
+    "target": "vagon",
+    "translations": ["carruagem"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "vagoane",
+      "definite": "vagonul"
+    },
+    "marks": {
+      "target": "vagon",
+      "plural": "vagoan[e]",
+      "definite": "vagon[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Vagonul șase este aici.",
+        "source": "A carruagem seis é aqui."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim, e o «n» ouve-se bem: «va-GÔN»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/vagon"]
+  },
+  {
+    "id": "a1-u08.v.loc",
+    "target": "loc",
+    "translations": ["lugar"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "locuri",
+      "definite": "locul"
+    },
+    "marks": {
+      "target": "loc",
+      "plural": "loc[uri]",
+      "definite": "loc[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Aici este un loc la fereastră.",
+        "source": "Aqui há um lugar à janela."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/loc"]
+  },
+  {
+    "id": "a1-u08.v.liber",
+    "target": "liber",
+    "translations": ["livre"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "liberă",
+      "masculine-plural": "liberi",
+      "feminine-plural": "libere"
+    },
+    "marks": {
+      "target": "liber",
+      "feminine": "liber[ă]",
+      "masculine-plural": "liber[i]",
+      "feminine-plural": "liber[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ești liber sâmbătă?",
+        "source": "Estás livre no sábado?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início: «LI-bêr»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/liber"]
+  },
+  {
+    "id": "a1-u08.v.ocupat",
+    "target": "ocupat",
+    "translations": ["ocupado"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "ocupată",
+      "masculine-plural": "ocupați",
+      "feminine-plural": "ocupate"
+    },
+    "marks": {
+      "target": "ocupat",
+      "feminine": "ocupat[ă]",
+      "masculine-plural": "ocupaț[i]",
+      "feminine-plural": "ocupat[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Taxiul este ocupat.",
+        "source": "O táxi está ocupado."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/ocupat"]
+  },
+  {
+    "id": "a1-u08.v.bagaj",
+    "target": "bagaj",
+    "translations": ["bagagem", "mala"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "bagaje",
+      "definite": "bagajul"
+    },
+    "marks": {
+      "target": "bagaj",
+      "plural": "bagaj[e]",
+      "definite": "bagaj[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am un bagaj mic.",
+        "source": "Tenho uma mala pequena."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Ao contrário da nossa «bagagem», conta-se: [[două bagaje]] são duas malas."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Acaba no «j» de «já»: «ba-GAJ»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/bagaj"]
+  },
+  {
+    "id": "a1-u08.v.a-vedea",
+    "target": "a vedea",
+    "translations": ["ver"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "văd",
+      "present-2sg": "vezi",
+      "present-3sg": "vede",
+      "present-1pl": "vedem",
+      "present-2pl": "vedeți",
+      "present-3pl": "văd"
+    },
+    "marks": {
+      "present-1sg": "văd",
+      "present-2sg": "vez[i]",
+      "present-3sg": "ved[e]",
+      "present-1pl": "ved[em]",
+      "present-2pl": "ved[eți]",
+      "present-3pl": "văd"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Vezi podul?",
+        "source": "Estás a ver a ponte?"
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/vedea"]
+  },
+  {
+    "id": "a1-u08.v.a-dormi",
+    "target": "a dormi",
+    "translations": ["dormir"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "dorm",
+      "present-2sg": "dormi",
+      "present-3sg": "doarme",
+      "present-1pl": "dormim",
+      "present-2pl": "dormiți",
+      "present-3pl": "dorm"
+    },
+    "marks": {
+      "present-1sg": "dorm",
+      "present-2sg": "dorm[i]",
+      "present-3sg": "doarm[e]",
+      "present-1pl": "dorm[im]",
+      "present-2pl": "dorm[iți]",
+      "present-3pl": "dorm"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Dorm foarte bine.",
+        "source": "Durmo muito bem."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/dormi"]
+  },
+  {
+    "id": "a1-u08.v.calatorie",
+    "target": "călătorie",
+    "translations": ["viagem"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "călătorii",
+      "definite": "călătoria"
+    },
+    "marks": {
+      "target": "călători[e]",
+      "plural": "călători[i]",
+      "definite": "călători[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "o călătorie de două zile",
+        "source": "uma viagem de dois dias"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no [[i]]: «că-lă-tô-RI-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/c%C4%83l%C4%83torie"]
+  },
+  {
+    "id": "a1-u08.v.a-face",
+    "target": "a face",
+    "translations": ["fazer"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "fac",
+      "present-2sg": "faci",
+      "present-3sg": "face",
+      "present-1pl": "facem",
+      "present-2pl": "faceți",
+      "present-3pl": "fac"
+    },
+    "marks": {
+      "present-1sg": "fac",
+      "present-2sg": "fac[i]",
+      "present-3sg": "fac[e]",
+      "present-1pl": "fac[em]",
+      "present-2pl": "fac[eți]",
+      "present-3pl": "fac"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ce faci aici?",
+        "source": "O que fazes aqui?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Já o conhecias de [[ce mai faci?]] Conjuga-se como [[a trece]]: o [[c]] de [[fac]] passa a soar «tch» em [[faci]] e [[face]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/face"]
+  },
+  {
+    "id": "a1-u08.v.a-astepta",
+    "target": "a aștepta",
+    "translations": ["esperar", "estar à espera de"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "aștept",
+      "present-2sg": "aștepți",
+      "present-3sg": "așteaptă",
+      "present-1pl": "așteptăm",
+      "present-2pl": "așteptați",
+      "present-3pl": "așteaptă"
+    },
+    "marks": {
+      "present-1sg": "aștept",
+      "present-2sg": "aștepț[i]",
+      "present-3sg": "așteapt[ă]",
+      "present-1pl": "aștept[ăm]",
+      "present-2pl": "aștept[ați]",
+      "present-3pl": "așteapt[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Aștept un taxi.",
+        "source": "Estou à espera de um táxi."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Não leva preposição nenhuma: o «de» e o «por» do português não se traduzem."
+      },
+      {
+        "kind": "usage",
+        "text": "O meio muda como em [[a pleca]]: [[aștept]], mas [[așteaptă]]. Com [[tu]], o «[[t]]» passa a «[[ț]]», como em [[asculți]]: [[aștepți]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/a%C8%99tepta"]
+  }
+]

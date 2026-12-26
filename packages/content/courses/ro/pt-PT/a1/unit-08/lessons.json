@@ -1,0 +1,383 @@
+[
+  {
+    "id": "a1-u08.l1",
+    "title": "De autocarro ou a pé?",
+    "goal": "Dizer como te deslocas, com o artigo no sítio certo.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u08.l1.s01",
+        "type": "vocab",
+        "items": ["a1-u08.v.tren", "a1-u08.v.autobuz", "a1-u08.v.metrou", "a1-u08.v.tramvai"]
+      },
+      {
+        "id": "a1-u08.l1.s02",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.001"
+      },
+      {
+        "id": "a1-u08.l1.s03",
+        "type": "vocab",
+        "items": ["a1-u08.v.masina", "a1-u08.v.bicicleta", "a1-u08.v.cu", "a1-u08.v.pe-jos"]
+      },
+      {
+        "id": "a1-u08.l1.s04",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.002"
+      },
+      {
+        "id": "a1-u08.l1.s05",
+        "type": "grammar",
+        "note": "a1-u08.g.artigo-preposicao"
+      },
+      {
+        "id": "a1-u08.l1.s06",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.003"
+      },
+      {
+        "id": "a1-u08.l1.s07",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.004"
+      },
+      {
+        "id": "a1-u08.l1.s08",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.005"
+      },
+      {
+        "id": "a1-u08.l1.s09",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.006"
+      },
+      {
+        "id": "a1-u08.l1.s10",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.007"
+      },
+      {
+        "id": "a1-u08.l1.s11",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.008"
+      },
+      {
+        "id": "a1-u08.l1.s12",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.009"
+      },
+      {
+        "id": "a1-u08.l1.s13",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.010"
+      }
+    ]
+  },
+  {
+    "id": "a1-u08.l2",
+    "title": "Onde saio?",
+    "goal": "Perguntar pela paragem e dizer para onde vais e de onde partes.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u08.l2.s01",
+        "type": "vocab",
+        "items": ["a1-u08.v.statie", "a1-u08.v.aeroport", "a1-u08.v.avion", "a1-u08.v.taxi"]
+      },
+      {
+        "id": "a1-u08.l2.s02",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.011"
+      },
+      {
+        "id": "a1-u08.l2.s03",
+        "type": "vocab",
+        "items": ["a1-u08.v.a-ajunge", "a1-u08.v.a-cobori", "a1-u08.v.de-la"]
+      },
+      {
+        "id": "a1-u08.l2.s04",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.012"
+      },
+      {
+        "id": "a1-u08.l2.s05",
+        "type": "grammar",
+        "note": "a1-u08.g.destino-origem"
+      },
+      {
+        "id": "a1-u08.l2.s06",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.013"
+      },
+      {
+        "id": "a1-u08.l2.s07",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.014"
+      },
+      {
+        "id": "a1-u08.l2.s08",
+        "type": "dialogue",
+        "dialogue": "a1-u08.d.paragem"
+      },
+      {
+        "id": "a1-u08.l2.s09",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.015"
+      },
+      {
+        "id": "a1-u08.l2.s10",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.016"
+      },
+      {
+        "id": "a1-u08.l2.s11",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.017"
+      },
+      {
+        "id": "a1-u08.l2.s12",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.018"
+      },
+      {
+        "id": "a1-u08.l2.s13",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.019"
+      },
+      {
+        "id": "a1-u08.l2.s14",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.020"
+      }
+    ]
+  },
+  {
+    "id": "a1-u08.l3",
+    "title": "Um bilhete para Brașov",
+    "goal": "Comprar um bilhete e perceber de que linha parte o comboio.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u08.l3.s01",
+        "type": "vocab",
+        "items": ["a1-u08.v.a-pleca", "a1-u08.v.spre", "a1-u08.v.linie", "a1-u08.v.peron"]
+      },
+      {
+        "id": "a1-u08.l3.s02",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.021"
+      },
+      {
+        "id": "a1-u08.l3.s03",
+        "type": "tip",
+        "title": "Painéis e anúncios",
+        "body": "Nos painéis das estações, [[plecări]] são as partidas e [[sosiri]] as chegadas. Num anúncio, basta apanhar duas coisas: o destino e a linha. Aqui, antes do destino ouves «[[spre]]» e antes da linha ouves «[[de la]]»."
+      },
+      {
+        "id": "a1-u08.l3.s04",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.022"
+      },
+      {
+        "id": "a1-u08.l3.s05",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.023"
+      },
+      {
+        "id": "a1-u08.l3.s06",
+        "type": "vocab",
+        "items": ["a1-u08.v.casa-de-bilete", "a1-u08.v.dus-intors", "a1-u08.v.drum-bun"]
+      },
+      {
+        "id": "a1-u08.l3.s07",
+        "type": "dialogue",
+        "dialogue": "a1-u08.d.bilheteira"
+      },
+      {
+        "id": "a1-u08.l3.s08",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.024"
+      },
+      {
+        "id": "a1-u08.l3.s09",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.025"
+      },
+      {
+        "id": "a1-u08.l3.s10",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.026"
+      },
+      {
+        "id": "a1-u08.l3.s11",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.027"
+      },
+      {
+        "id": "a1-u08.l3.s12",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.028"
+      },
+      {
+        "id": "a1-u08.l3.s13",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.029"
+      },
+      {
+        "id": "a1-u08.l3.s14",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.030"
+      },
+      {
+        "id": "a1-u08.l3.s15",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.031"
+      }
+    ]
+  },
+  {
+    "id": "a1-u08.l4",
+    "title": "Este lugar está livre?",
+    "goal": "Encontrar o teu lugar no comboio e usar os verbos «ver», «descer» e «dormir».",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u08.l4.s01",
+        "type": "vocab",
+        "items": ["a1-u08.v.vagon", "a1-u08.v.loc", "a1-u08.v.liber", "a1-u08.v.ocupat"]
+      },
+      {
+        "id": "a1-u08.l4.s02",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.032"
+      },
+      {
+        "id": "a1-u08.l4.s03",
+        "type": "vocab",
+        "items": ["a1-u08.v.bagaj", "a1-u08.v.a-vedea", "a1-u08.v.a-dormi"]
+      },
+      {
+        "id": "a1-u08.l4.s04",
+        "type": "grammar",
+        "note": "a1-u08.g.verbos-sem-esc"
+      },
+      {
+        "id": "a1-u08.l4.s05",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.033"
+      },
+      {
+        "id": "a1-u08.l4.s06",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.034"
+      },
+      {
+        "id": "a1-u08.l4.s07",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.035"
+      },
+      {
+        "id": "a1-u08.l4.s08",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.036"
+      },
+      {
+        "id": "a1-u08.l4.s09",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.037"
+      },
+      {
+        "id": "a1-u08.l4.s10",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.038"
+      },
+      {
+        "id": "a1-u08.l4.s11",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.039"
+      },
+      {
+        "id": "a1-u08.l4.s12",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.040"
+      },
+      {
+        "id": "a1-u08.l4.s13",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.041"
+      },
+      {
+        "id": "a1-u08.l4.s14",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.042"
+      }
+    ]
+  },
+  {
+    "id": "a1-u08.l5",
+    "title": "Uma viagem de comboio",
+    "goal": "Ler um horário e contar uma viagem em poucas frases.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u08.l5.s01",
+        "type": "vocab",
+        "items": ["a1-u08.v.calatorie", "a1-u08.v.a-face", "a1-u08.v.a-astepta"]
+      },
+      {
+        "id": "a1-u08.l5.s02",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.043"
+      },
+      {
+        "id": "a1-u08.l5.s03",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.044"
+      },
+      {
+        "id": "a1-u08.l5.s04",
+        "type": "dialogue",
+        "dialogue": "a1-u08.d.comboio"
+      },
+      {
+        "id": "a1-u08.l5.s05",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.045"
+      },
+      {
+        "id": "a1-u08.l5.s06",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.046"
+      },
+      {
+        "id": "a1-u08.l5.s07",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.047"
+      },
+      {
+        "id": "a1-u08.l5.s08",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.048"
+      },
+      {
+        "id": "a1-u08.l5.s09",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.049"
+      },
+      {
+        "id": "a1-u08.l5.s10",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.050"
+      },
+      {
+        "id": "a1-u08.l5.s11",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.051"
+      },
+      {
+        "id": "a1-u08.l5.s12",
+        "type": "exercise",
+        "exercise": "a1-u08.ex.052"
+      }
+    ]
+  }
+]

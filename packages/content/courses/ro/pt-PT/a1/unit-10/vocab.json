@@ -1,0 +1,1056 @@
+[
+  {
+    "id": "a1-u10.v.cafea",
+    "target": "cafea",
+    "translations": ["café (a bebida)"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "cafele",
+      "definite": "cafeaua"
+    },
+    "marks": {
+      "target": "caf[ea]",
+      "plural": "caf[ele]",
+      "definite": "cafea[ua]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Cafeaua este pe masă.",
+        "source": "O café está na mesa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Não é o sítio: o café onde se bebe é [[cafenea]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/cafea"]
+  },
+  {
+    "id": "a1-u10.v.ceai",
+    "target": "ceai",
+    "translations": ["chá"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "ceaiuri",
+      "definite": "ceaiul"
+    },
+    "marks": {
+      "target": "ceai",
+      "plural": "ceai[uri]",
+      "definite": "ceai[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ceaiul este foarte bun.",
+        "source": "O chá é muito bom."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "É uma só sílaba: «TCHAI»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ceai"]
+  },
+  {
+    "id": "a1-u10.v.lapte",
+    "target": "lapte",
+    "translations": ["leite"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "definite": "laptele"
+    },
+    "marks": {
+      "target": "lapte",
+      "definite": "lapte[le]"
+    },
+    "missingForms": ["plural"],
+    "examples": [
+      {
+        "target": "Un pahar de lapte, te rog.",
+        "source": "Um copo de leite, por favor."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/lapte"]
+  },
+  {
+    "id": "a1-u10.v.apa",
+    "target": "apă",
+    "translations": ["água"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "ape",
+      "definite": "apa"
+    },
+    "marks": {
+      "target": "ap[ă]",
+      "plural": "ap[e]",
+      "definite": "ap[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Un pahar de apă, vă rog.",
+        "source": "Um copo de água, por favor."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/ap%C4%83"]
+  },
+  {
+    "id": "a1-u10.v.zahar",
+    "target": "zahăr",
+    "translations": ["açúcar"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "definite": "zahărul"
+    },
+    "marks": {
+      "target": "zahăr",
+      "definite": "zahăr[ul]"
+    },
+    "missingForms": ["plural"],
+    "examples": [
+      {
+        "target": "ceai fără zahăr",
+        "source": "chá sem açúcar"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início, e o [[h]] sopra-se: «ZA-hăr»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/zah%C4%83r"]
+  },
+  {
+    "id": "a1-u10.v.paine",
+    "target": "pâine",
+    "translations": ["pão"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "pâini",
+      "definite": "pâinea"
+    },
+    "marks": {
+      "target": "pâin[e]",
+      "plural": "pâin[i]",
+      "definite": "pâine[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Pâinea este foarte bună.",
+        "source": "O pão é muito bom."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É feminino e leva «[[o]]», que é «uma»: «um pão» diz-se «[[o pâine]]»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São duas sílabas: «PÂI-nê». O «â» soa como o «e» de «de», logo seguido de um «i» breve."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/p%C3%A2ine"]
+  },
+  {
+    "id": "a1-u10.v.mic-dejun",
+    "target": "mic-dejun",
+    "translations": ["pequeno-almoço"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "mic-dejunuri",
+      "definite": "micul-dejun"
+    },
+    "marks": {
+      "target": "mic-dejun",
+      "plural": "mic-dejun[uri]",
+      "definite": "mic[ul]-dejun"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "La micul-dejun citesc un ziar.",
+        "source": "Ao pequeno-almoço leio um jornal."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "«Ao pequeno-almoço» é [[la micul-dejun]], com o artigo no meio: [[dejun]] vem acompanhado de [[mic]], e um nome acompanhado guarda o artigo. Aprende a expressão inteira."
+      },
+      {
+        "kind": "usage",
+        "text": "Também se vê muito em duas palavras, [[mic dejun]]. A norma mais recente pede o hífen."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/mic-dejun"]
+  },
+  {
+    "id": "a1-u10.v.a-bea",
+    "target": "a bea",
+    "translations": ["beber"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "beau",
+      "present-2sg": "bei",
+      "present-3sg": "bea",
+      "present-1pl": "bem",
+      "present-2pl": "beți",
+      "present-3pl": "beau"
+    },
+    "marks": {
+      "present-1sg": "beau",
+      "present-2sg": "be[i]",
+      "present-3sg": "bea",
+      "present-1pl": "be[m]",
+      "present-2pl": "be[ți]",
+      "present-3pl": "beau"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Bei un ceai?",
+        "source": "Bebes um chá?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "[[Beau]] é uma só sílaba e rima com «miau». [[Bea]] também é uma só: «BEA»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/bea"]
+  },
+  {
+    "id": "a1-u10.v.a-manca",
+    "target": "a mânca",
+    "translations": ["comer"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "mănânc",
+      "present-2sg": "mănânci",
+      "present-3sg": "mănâncă",
+      "present-1pl": "mâncăm",
+      "present-2pl": "mâncați",
+      "present-3pl": "mănâncă"
+    },
+    "marks": {
+      "present-1sg": "mănânc",
+      "present-2sg": "mănânc[i]",
+      "present-3sg": "mănânc[ă]",
+      "present-1pl": "mânc[ăm]",
+      "present-2pl": "mânc[ați]",
+      "present-3pl": "mănânc[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ce mâncăm astăzi?",
+        "source": "O que comemos hoje?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "O meio muda: [[mănânc]] tem [[ă]] e [[â]]. Com [[noi]] e [[voi]] fica só [[mânc-]]: [[mâncăm]], [[mâncați]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Os dois «n» ouvem-se: «mă-NÂNC». O «â» soa como o «e» de «de»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/m%C3%A2nca"]
+  },
+  {
+    "id": "a1-u10.v.branza",
+    "target": "brânză",
+    "translations": ["queijo"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "definite": "brânza"
+    },
+    "marks": {
+      "target": "brânz[ă]",
+      "definite": "brânz[a]"
+    },
+    "missingForms": ["plural"],
+    "examples": [
+      {
+        "target": "Mănânc pâine cu brânză.",
+        "source": "Como pão com queijo."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É a palavra geral, e usa-se muito para o queijo branco, fresco ou salgado. O queijo amarelo e duro tem nome próprio: [[cașcaval]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O «n» ouve-se bem: «BRÂN-ză». O «â» soa como o «e» de «de»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/br%C3%A2nz%C4%83"]
+  },
+  {
+    "id": "a1-u10.v.ou",
+    "target": "ou",
+    "translations": ["ovo"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "ouă",
+      "definite": "oul"
+    },
+    "marks": {
+      "target": "ou",
+      "plural": "ou[ă]",
+      "definite": "ou[l]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem șase ouă.",
+        "source": "Temos seis ovos."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É um plural fora do comum: decora o par, [[un ou]], [[două ouă]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "«[[Ou]]» é uma só sílaba, com o «u» bem ouvido: «ôu». [[Ouă]] tem duas: «Ô-uă»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ou"]
+  },
+  {
+    "id": "a1-u10.v.carne",
+    "target": "carne",
+    "translations": ["carne"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "definite": "carnea"
+    },
+    "marks": {
+      "target": "carn[e]",
+      "definite": "carne[a]"
+    },
+    "missingForms": ["plural"],
+    "examples": [
+      {
+        "target": "Nu mănânc carne.",
+        "source": "Não como carne."
+      }
+    ],
+    "notes": [],
+    "sources": ["https://dexonline.ro/definitie/carne"]
+  },
+  {
+    "id": "a1-u10.v.pui",
+    "target": "pui",
+    "translations": ["frango"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "pui",
+      "definite": "puiul"
+    },
+    "marks": {
+      "target": "pui",
+      "plural": "pui",
+      "definite": "pui[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Astăzi mâncăm pui.",
+        "source": "Hoje comemos frango."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "O plural é igual ao singular: [[un pui]], [[doi pui]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pui"]
+  },
+  {
+    "id": "a1-u10.v.peste",
+    "target": "pește",
+    "translations": ["peixe"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "pești",
+      "definite": "peștele"
+    },
+    "marks": {
+      "target": "peșt[e]",
+      "plural": "peșt[i]",
+      "definite": "pește[le]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Peștele este bun.",
+        "source": "O peixe é bom."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[ș]] é o «ch» de «chá» e o [[e]] final ouve-se: «PÊCH-tê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pe%C8%99te"]
+  },
+  {
+    "id": "a1-u10.v.cina",
+    "target": "cină",
+    "translations": ["jantar"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "cine",
+      "definite": "cina"
+    },
+    "marks": {
+      "target": "cin[ă]",
+      "plural": "cin[e]",
+      "definite": "cin[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "La cină bem apă.",
+        "source": "Ao jantar bebemos água."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "«Ao jantar» é [[la cină]], sem artigo, como [[la prânz]]. Só o pequeno-almoço o leva."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Começa pelo «tch» de «tchau»: «TCHI-nă»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/cin%C4%83"]
+  },
+  {
+    "id": "a1-u10.v.pofta-buna",
+    "target": "poftă bună",
+    "translations": ["bom apetite"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Poftă bună, Matei!",
+        "source": "Bom apetite, Matei!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Diz-se antes de comer, a quem vai comer. Responde-se [[Mulțumesc!]] Se a outra pessoa também vai comer, deseja-se o mesmo: [[Poftă bună!]]"
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/poft%C4%83"]
+  },
+  {
+    "id": "a1-u10.v.mi-e-foame",
+    "target": "mi-e foame",
+    "translations": ["tenho fome", "estou com fome"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Mi-e foame!",
+        "source": "Tenho fome!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "À letra, é «é-me fome»: não leva [[am]] nem [[sunt]]. Por agora, aprende a frase inteira."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Mi-e]] diz-se de uma só vez, quase «miê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/foame"]
+  },
+  {
+    "id": "a1-u10.v.mi-e-sete",
+    "target": "mi-e sete",
+    "translations": ["tenho sede", "estou com sede"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Mi-e foarte sete.",
+        "source": "Tenho muita sede."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não é o número: aqui «[[sete]]» é «sede». O número sete é [[șapte]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O [[e]] final ouve-se, e o «s» é o de «sol»: «SÊ-tê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/sete"]
+  },
+  {
+    "id": "a1-u10.v.a-vrea",
+    "target": "a vrea",
+    "translations": ["querer"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "vreau",
+      "present-2sg": "vrei",
+      "present-3sg": "vrea",
+      "present-1pl": "vrem",
+      "present-2pl": "vreți",
+      "present-3pl": "vor"
+    },
+    "marks": {
+      "present-1sg": "vreau",
+      "present-2sg": "vre[i]",
+      "present-3sg": "vrea",
+      "present-1pl": "vre[m]",
+      "present-2pl": "vre[ți]",
+      "present-3pl": "vor"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Vreți un pahar de apă?",
+        "source": "Quer um copo de água?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "register",
+        "text": "[[Vreau]] está certo, mas é direto. Quando pedes, junta [[vă rog]] ou [[te rog]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Vreau]] é uma só sílaba e rima com «miau»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/vrea"]
+  },
+  {
+    "id": "a1-u10.v.a-lua",
+    "target": "a lua",
+    "translations": ["tomar", "levar", "apanhar (um transporte)"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "iau",
+      "present-2sg": "iei",
+      "present-3sg": "ia",
+      "present-1pl": "luăm",
+      "present-2pl": "luați",
+      "present-3pl": "iau"
+    },
+    "marks": {
+      "present-1sg": "iau",
+      "present-2sg": "ie[i]",
+      "present-3sg": "ia",
+      "present-1pl": "lu[ăm]",
+      "present-2pl": "lu[ați]",
+      "present-3pl": "iau"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Iau un ceai.",
+        "source": "Vou tomar um chá."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Serve para o que se toma ou se leva de uma loja e também para os transportes: [[Iau tramvaiul]], «apanho o elétrico»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/lua"]
+  },
+  {
+    "id": "a1-u10.v.cald",
+    "target": "cald",
+    "translations": ["quente"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "caldă",
+      "masculine-plural": "calzi",
+      "feminine-plural": "calde"
+    },
+    "marks": {
+      "target": "cald",
+      "feminine": "cald[ă]",
+      "masculine-plural": "calz[i]",
+      "feminine-plural": "cald[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Pâinea este caldă.",
+        "source": "O pão está quente."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não é «caldo»: [[cald]] é «quente»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/cald"]
+  },
+  {
+    "id": "a1-u10.v.rece",
+    "target": "rece",
+    "translations": ["frio"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "rece",
+      "masculine-plural": "reci",
+      "feminine-plural": "reci"
+    },
+    "marks": {
+      "target": "rec[e]",
+      "feminine": "rec[e]",
+      "masculine-plural": "rec[i]",
+      "feminine-plural": "rec[i]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Apa este foarte rece.",
+        "source": "A água está muito fria."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É igual no masculino e no feminino: [[ceai rece]], [[apă rece]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O [[c]] soa «tch»: «RÊ-tchê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/rece"]
+  },
+  {
+    "id": "a1-u10.v.mar",
+    "target": "măr",
+    "translations": ["maçã"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "mere",
+      "definite": "mărul"
+    },
+    "marks": {
+      "target": "măr",
+      "plural": "mer[e]",
+      "definite": "măr[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Vrei un măr?",
+        "source": "Queres uma maçã?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "No plural, o «[[ă]]» passa a «[[e]]»: [[un măr]], [[două mere]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/m%C4%83r"]
+  },
+  {
+    "id": "a1-u10.v.portocala",
+    "target": "portocală",
+    "translations": ["laranja"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "portocale",
+      "definite": "portocala"
+    },
+    "marks": {
+      "target": "portocal[ă]",
+      "plural": "portocal[e]",
+      "definite": "portocal[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Mănânc o portocală.",
+        "source": "Estou a comer uma laranja."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "A palavra veio do grego «portokáli», que por sua vez vem do italiano «portogallo»: no fundo, é a laranja «de Portugal»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/portocal%C4%83"]
+  },
+  {
+    "id": "a1-u10.v.rosie",
+    "target": "roșie",
+    "translations": ["tomate"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "roșii",
+      "definite": "roșia"
+    },
+    "marks": {
+      "target": "roși[e]",
+      "plural": "roși[i]",
+      "definite": "roși[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Roșia este foarte bună.",
+        "source": "O tomate é muito bom."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "À letra, é «vermelha»: a palavra é a mesma."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São três sílabas, com a força na primeira: «RÔ-chi-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ro%C8%99ie"]
+  },
+  {
+    "id": "a1-u10.v.cartof",
+    "target": "cartof",
+    "translations": ["batata"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "cartofi",
+      "definite": "cartoful"
+    },
+    "marks": {
+      "target": "cartof",
+      "plural": "cartof[i]",
+      "definite": "cartof[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Mâncăm pește cu cartofi.",
+        "source": "Comemos peixe com batatas."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim: «car-TÔF». Em [[cartofi]], o [[i]] final é só um sopro."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/cartof"]
+  },
+  {
+    "id": "a1-u10.v.fruct",
+    "target": "fruct",
+    "translations": ["fruto", "fruta"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "fructe",
+      "definite": "fructul"
+    },
+    "marks": {
+      "target": "fruct",
+      "plural": "fruct[e]",
+      "definite": "fruct[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Mănânc fructe la micul-dejun.",
+        "source": "Como fruta ao pequeno-almoço."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "«Fruta», em geral, diz-se no plural: [[fructe]]. [[Un fruct]] é uma peça de fruta."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/fruct"]
+  },
+  {
+    "id": "a1-u10.v.leguma",
+    "target": "legumă",
+    "translations": ["legume"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "legume",
+      "definite": "leguma"
+    },
+    "marks": {
+      "target": "legum[ă]",
+      "plural": "legum[e]",
+      "definite": "legum[a]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Acolo sunt legume bune.",
+        "source": "Ali há bons legumes."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "[[Legume]] já é plural: «legumes». «Um legume» é [[o legumă]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/legum%C4%83"]
+  },
+  {
+    "id": "a1-u10.v.kilogram",
+    "target": "kilogram",
+    "translations": ["quilo"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "kilograme",
+      "definite": "kilogramul"
+    },
+    "marks": {
+      "target": "kilogram",
+      "plural": "kilogram[e]",
+      "definite": "kilogram[ul]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem două kilograme de mere.",
+        "source": "Temos dois quilos de maçãs."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Tal como em português, liga-se ao nome com «[[de]]» e abrevia-se [[kg]]."
+      },
+      {
+        "kind": "register",
+        "text": "Nas conversas também ouves [[kil]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/kilogram"]
+  },
+  {
+    "id": "a1-u10.v.niste",
+    "target": "niște",
+    "translations": ["uns, umas", "algum, alguma"],
+    "partOfSpeech": "determiner",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem niște legume.",
+        "source": "Temos uns legumes."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Não muda com o género. Serve para o plural e para o que não se conta: [[niște lapte]], «algum leite»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O [[ș]] é o «ch» de «chá» e o [[e]] final ouve-se: «NICH-tê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ni%C8%99te"]
+  },
+  {
+    "id": "a1-u10.v.a-cumpara",
+    "target": "a cumpăra",
+    "translations": ["comprar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "cumpăr",
+      "present-2sg": "cumperi",
+      "present-3sg": "cumpără",
+      "present-1pl": "cumpărăm",
+      "present-2pl": "cumpărați",
+      "present-3pl": "cumpără"
+    },
+    "marks": {
+      "present-1sg": "cumpăr",
+      "present-2sg": "cumper[i]",
+      "present-3sg": "cumpăr[ă]",
+      "present-1pl": "cumpăr[ăm]",
+      "present-2pl": "cumpăr[ați]",
+      "present-3pl": "cumpăr[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Cumpăr un ziar.",
+        "source": "Vou comprar um jornal."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É do modelo de [[a asculta]]. Com [[tu]], o «[[ă]]» passa a «[[e]]»: [[cumperi]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Em [[cumpăr]], [[cumperi]] e [[cumpără]], a força está no início, e o «m» ouve-se: «CUM-păr». Com [[noi]] e [[voi]] vai para o fim, como em [[ascultăm]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/cump%C4%83ra"]
+  },
+  {
+    "id": "a1-u10.v.mult",
+    "target": "mult",
+    "translations": ["muito", "muita", "muitos", "muitas"],
+    "partOfSpeech": "determiner",
+    "forms": {
+      "feminine": "multă",
+      "masculine-plural": "mulți",
+      "feminine-plural": "multe"
+    },
+    "marks": {
+      "target": "mult",
+      "feminine": "mult[ă]",
+      "masculine-plural": "mulț[i]",
+      "feminine-plural": "mult[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Beau mult ceai.",
+        "source": "Bebo muito chá."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Acompanha nomes e verbos. Antes de um adjetivo ou de [[bine]], «muito» é [[foarte]]: [[foarte bun]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/mult"]
+  },
+  {
+    "id": "a1-u10.v.putin",
+    "target": "puțin",
+    "translations": ["pouco", "pouca", "poucos", "poucas"],
+    "partOfSpeech": "determiner",
+    "forms": {
+      "feminine": "puțină",
+      "masculine-plural": "puțini",
+      "feminine-plural": "puține"
+    },
+    "marks": {
+      "target": "puțin",
+      "feminine": "puțin[ă]",
+      "masculine-plural": "puțin[i]",
+      "feminine-plural": "puțin[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem puțină pâine.",
+        "source": "Temos pouco pão."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Antes de um nome, concorda com ele e tanto é «pouco» como «um pouco de»: [[puțină apă]]. Depois de um verbo não muda: [[vorbesc puțin]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pu%C8%9Bin"]
+  },
+  {
+    "id": "a1-u10.v.lista-de-cumparaturi",
+    "target": "listă de cumpărături",
+    "translations": ["lista de compras"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "liste de cumpărături",
+      "definite": "lista de cumpărături"
+    },
+    "marks": {
+      "target": "list[ă] de cumpărături",
+      "plural": "list[e] de cumpărături",
+      "definite": "list[a] de cumpărături"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Unde este lista de cumpărături?",
+        "source": "Onde está a lista de compras?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "[[Cumpărături]] são «compras»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/list%C4%83",
+      "https://dexonline.ro/definitie/cump%C4%83r%C4%83tur%C4%83"
+    ]
+  }
+]

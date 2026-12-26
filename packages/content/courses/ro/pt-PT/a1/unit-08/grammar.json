@@ -1,0 +1,168 @@
+[
+  {
+    "id": "a1-u08.g.artigo-preposicao",
+    "title": "[[Cu trenul]], mas [[la gară]]: o artigo depois de preposição",
+    "summary": "Depois de uma preposição, o nome de uma coisa ou de um lugar, quando está sozinho, não leva artigo: [[la gară]]. Com [[cu]], o meio de transporte leva-o: [[cu trenul]]. E, se o nome vier acompanhado de alguma coisa que diz qual é, o artigo também fica: [[la gara din Brașov]].",
+    "explanation": [
+      "A regra do nome sozinho já a conheces: [[la gară]], [[în oraș]], [[pe masă]].",
+      "[[Cu]] é diferente quando diz em que se viaja ou com que se faz uma coisa: [[cu trenul]], [[cu mașina]], [[cu pixul]]. O artigo está lá, mesmo sem se falar de nenhum comboio em especial. Quando diz de que maneira se faz, não há artigo: [[cu plăcere]]. Também não o há com o nome de uma pessoa nem com um ingrediente: [[cu Ana]], [[cu lapte]] («com leite»).",
+      "Um nome vem acompanhado quando outra palavra diz de qual se trata: [[la gara din Brașov]], [[lângă Parcul Central]], [[în camera mare]]."
+    ],
+    "comparison": "É quase o contrário do português. Nós dizemos «n**a** estação», com artigo, e «**de** comboio», sem ele. Em romeno, é [[la gară]] sem artigo e [[cu trenul]] com artigo.",
+    "tables": [
+      {
+        "caption": "Com e sem artigo",
+        "headers": ["O nome", "Em romeno", "Em português"],
+        "rows": [
+          ["sozinho", "[[la gară]]", "na estação"],
+          ["transporte, com [[cu]]", "[[cu trenul]]", "de comboio"],
+          ["nome de pessoa, com [[cu]]", "[[cu Ana]]", "com a Ana"],
+          ["acompanhado", "[[la gara din Brașov]]", "na estação de Brașov"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Mergem la Cluj cu mașina.",
+        "source": "Vamos de carro a Cluj."
+      },
+      {
+        "target": "Locuiesc lângă gara din Iași.",
+        "source": "Moro ao lado da estação de Iași."
+      },
+      {
+        "target": "Mergi cu trenul?",
+        "source": "Vais de comboio?"
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Merg cu tren.",
+        "right": "Merg cu trenul.",
+        "why": "«De comboio» não tem artigo em português. Em romeno tem, e está no fim: [[trenul]]."
+      },
+      {
+        "wrong": "Merg de mașină.",
+        "right": "Merg cu mașina.",
+        "why": "O nosso «de» com transportes é [[cu]], à letra «com»."
+      },
+      {
+        "wrong": "Sunt la gară din Brașov.",
+        "right": "Sunt la gara din Brașov.",
+        "why": "[[Din Brașov]] diz de que estação se trata. O nome já não está sozinho e leva artigo."
+      }
+    ]
+  },
+  {
+    "id": "a1-u08.g.destino-origem",
+    "title": "[[La Cluj]], [[în Portugalia]]: para onde e de onde",
+    "summary": "Vai-se [[la]] para uma cidade ou para um ponto, e [[în]] para um país ou para dentro de um espaço. Para dizer de onde, [[la]] passa a [[de la]] e [[în]] passa a [[din]].",
+    "explanation": [
+      "[[La]] aponta para um sítio: [[la Cluj]], [[la gară]], [[la aeroport]]. [[În]] leva para dentro: [[în Portugalia]], [[în oraș]], [[în centru]].",
+      "Para dizer onde alguém está ou mora, uma cidade aceita as duas: [[Locuiesc la Brașov]], [[Locuiesc în Brașov]].",
+      "As cidades também aceitam as duas formas de dizer «de»: [[de la Cluj]] e [[din Cluj]]. Mas a terra de cada um diz-se com [[din]]: [[Sunt din Cluj]]."
+    ],
+    "comparison": "Nós escolhemos entre «ir a» e «ir para» conforme o tempo que vamos ficar. O romeno olha para o lugar, e não para o tempo: «vou a Cluj» e «vou para Cluj» são ambos [[Merg la Cluj]].",
+    "tables": [
+      {
+        "caption": "Para onde e de onde",
+        "headers": ["Lugar", "Para onde", "De onde"],
+        "rows": [
+          ["um ponto", "[[la gară]]", "[[de la gară]]"],
+          ["uma cidade", "[[la Cluj]]", "[[de la Cluj]], [[din Cluj]]"],
+          ["um país", "[[în Portugalia]]", "[[din Portugalia]]"],
+          ["um espaço", "[[în oraș]]", "[[din oraș]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Avionul ajunge în România.",
+        "source": "O avião chega à Roménia."
+      },
+      {
+        "target": "Merg de la școală la parc.",
+        "source": "Vou da escola para o parque."
+      },
+      {
+        "target": "Ei coboară din taxi.",
+        "source": "Eles saem do táxi."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Merg la România.",
+        "right": "Merg în România.",
+        "why": "Dizemos «vou **à** Roménia», mas um país é um espaço onde se entra: [[în]]."
+      },
+      {
+        "wrong": "Merg la casă.",
+        "right": "Merg acasă.",
+        "why": "«Para casa» é uma palavra só, sem [[la]]: [[acasă]]."
+      }
+    ]
+  },
+  {
+    "id": "a1-u08.g.verbos-sem-esc",
+    "title": "[[Văd]], [[cobor]], [[dorm]]: os outros verbos",
+    "summary": "Os verbos em «-ea» e uma parte dos verbos em «-î» e em «-i» fazem o presente sem [[-esc]]: [[a vedea]], [[a coborî]], [[a dormi]]. Com [[eu]], estes três acabam na consoante. Com [[el]], a vogal do meio pode mudar: [[cobor]], [[coboară]].",
+    "explanation": [
+      "Nestes verbos, o «[[o]]» com força passa a «[[oa]]» antes de [[-ă]] e de [[-e]]. É a mesma mudança de [[profesor]], [[profesoară]].",
+      "Em [[a vedea]] muda a vogal e também a consoante: [[văd]], mas [[vezi]].",
+      "Em [[a vedea]] e [[a dormi]], [[ei]] tem a forma de [[eu]]: [[ei văd]]. Em [[a coborî]], tem a de [[el]]: [[ei coboară]].",
+      "Com [[noi]] e [[voi]], a força vai para o fim: [[vedem]] é «vê-DÊM» e [[coborâm]] é «cô-bô-RÂM», com o «m» bem dito. O «â» soa como o «e» de «de»."
+    ],
+    "comparison": "Nós também mudamos a vogal do meio: «d**u**rmo», mas «d**o**rmes». Em «desço» e «desces» ela muda só no som, e a escrita não o mostra. Em romeno, a mudança escreve-se.",
+    "tables": [
+      {
+        "caption": "Dois verbos que mudam no meio",
+        "headers": ["Pessoa", "[[a vedea]]", "[[a coborî]]"],
+        "rows": [
+          ["[[eu]]", "[[văd]]", "[[cobor]]"],
+          ["[[tu]]", "[[vezi]]", "[[cobori]]"],
+          ["[[el]], [[ea]]", "[[vede]]", "[[coboară]]"],
+          ["[[noi]]", "[[vedem]]", "[[coborâm]]"],
+          ["[[voi]], [[dumneavoastră]]", "[[vedeți]]", "[[coborâți]]"],
+          ["[[ei]], [[ele]]", "[[văd]]", "[[coboară]]"]
+        ]
+      },
+      {
+        "caption": "O que se junta em [[a dormi]]",
+        "headers": ["Pessoa", "Fim"],
+        "rows": [
+          ["[[eu]], [[ei]], [[ele]]", "nada"],
+          ["[[tu]]", "[[-i]]"],
+          ["[[el]], [[ea]]", "[[-e]]"],
+          ["[[noi]]", "[[-im]]"],
+          ["[[voi]], [[dumneavoastră]]", "[[-iți]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Vedeți parcul?",
+        "source": "Está a ver o parque?"
+      },
+      {
+        "target": "Unde coborâm?",
+        "source": "Onde saímos?"
+      },
+      {
+        "target": "Ei nu văd strada.",
+        "source": "Eles não veem a rua."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Eu vedesc autobuzul.",
+        "right": "Eu văd autobuzul.",
+        "why": "[[-esc]] é só para uma parte dos verbos em «-i», como [[vorbesc]]."
+      },
+      {
+        "wrong": "Ana coboră la piață.",
+        "right": "Ana coboară la piață.",
+        "why": "Antes do [[-ă]] final, o «[[o]]» deste verbo passa a «[[oa]]»: [[coboară]]."
+      }
+    ]
+  }
+]

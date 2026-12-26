@@ -52,14 +52,14 @@
   },
   {
     "id": "a1-u03.g.generos",
-    "title": "[[Un]], [[o]] e os três géneros",
-    "summary": "O romeno tem masculino, feminino e **neutro**. No singular só há dois artigos: [[un]] para o masculino e o neutro, [[o]] para o feminino.",
+    "title": "«[[Un]]», «[[o]]» e os três géneros",
+    "summary": "O romeno tem masculino, feminino e **neutro**. No singular só há dois artigos: «[[un]]» para o masculino e o neutro, «[[o]]» para o feminino.",
     "explanation": [
       "[[Un frate]] é masculino, [[o soră]] é feminino e [[un animal]] é neutro.",
       "No singular, o neutro comporta-se como o masculino e leva [[un]]. A diferença só aparece no plural, que vês na próxima unidade. O neutro é quase só para coisas; [[animal]] é uma das raras exceções.",
-      "O fim da palavra ajuda: quase todas as que acabam em [[ă]] são femininas, e as que acabam em consoante levam [[un]]. As que acabam em [[e]] aprendem-se com o artigo: [[un frate]], mas [[o familie]]."
+      "O fim da palavra ajuda: quase todas as que acabam em [[ă]] são femininas, e as que acabam em consoante levam [[un]]. As que acabam em «[[e]]» aprendem-se com o artigo: [[un frate]], mas [[o familie]]."
     ],
-    "comparison": "[[Un]] parece «um», mas [[o]] engana: é «**uma**». E o género pode não ser o nosso: [[o pisică]] é «um gato» ou «uma gata».",
+    "comparison": "«[[Un]]» parece «um», mas «[[o]]» engana: é «**uma**». E o género pode não ser o nosso: [[o pisică]] é «um gato» ou «uma gata».",
     "tables": [
       {
         "caption": "Os três géneros no singular",
@@ -89,7 +89,7 @@
       {
         "wrong": "Am o câine.",
         "right": "Am un câine.",
-        "why": "[[O]] não é o nosso «o»: quer dizer «uma». [[Câine]] é masculino e leva [[un]]."
+        "why": "«[[O]]» não é o nosso «o»: quer dizer «uma». [[Câine]] é masculino e leva «[[un]]»."
       },
       {
         "wrong": "Am un pisică.",
@@ -101,7 +101,7 @@
   {
     "id": "a1-u03.g.numeros",
     "title": "Contar de zero a dez",
-    "summary": "Para contar e dizer um número de telefone usa-se [[unu]], [[doi]], [[trei]]… Antes de um nome, «um» e «uma» são [[un]] e [[o]].",
+    "summary": "Para contar e dizer um número de telefone usa-se [[unu]], [[doi]], [[trei]]… Antes de um nome, «um» e «uma» são «[[un]]» e «[[o]]».",
     "explanation": [
       "Os números de telefone dizem-se muitas vezes algarismo a algarismo: [[zero, șapte, doi]]…",
       "[[Unu]] só serve para contar. Com um nome, volta ao artigo: [[un frate]], [[o soră]].",
@@ -146,7 +146,7 @@
       {
         "wrong": "Am una soră.",
         "right": "Am o soră.",
-        "why": "Antes de um nome feminino, «uma» é [[o]]."
+        "why": "Antes de um nome feminino, «uma» é «[[o]]»."
       }
     ]
   }

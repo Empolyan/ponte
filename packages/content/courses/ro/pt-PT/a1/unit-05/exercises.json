@@ -39,7 +39,7 @@
     "bank": ["camere", "am", "casă", "un", "o", "patru", "avem", "cameră", "cu"],
     "answers": [["am", "o", "casă", "cu", "patru", "camere"]],
     "sentence": "Am o casă cu patru camere.",
-    "explanation": "[[Casă]] é feminino e leva [[o]]. Depois de [[patru]], o nome vai para o plural: [[cameră]] passa a [[camere]]. [[Avem]] seria «temos»."
+    "explanation": "[[Casă]] é feminino e leva «[[o]]». Depois de [[patru]], o nome vai para o plural: [[cameră]] passa a [[camere]]. [[Avem]] seria «temos»."
   },
   {
     "id": "a1-u05.ex.003",
@@ -131,7 +131,7 @@
         "answers": ["băi"]
       }
     ],
-    "explanation": "Os dois primeiros acabam em [[-e]] no plural. [[Baie]] é diferente: perde o fim e o [[a]] passa a [[ă]]."
+    "explanation": "Os dois primeiros acabam em [[-e]] no plural. [[Baie]] é diferente: perde o fim e o «[[a]]» passa a «[[ă]]»."
   },
   {
     "id": "a1-u05.ex.006",
@@ -524,7 +524,7 @@
         "answers": ["ferestre", "două ferestre"]
       }
     ],
-    "explanation": "[[Dulap]] é neutro e junta [[-uri]]; [[ușă]] faz o plural em [[-i]]. Em [[mese]], o [[a]] passa a [[e]]; em [[ferestre]], [[ea]] passa a [[e]]."
+    "explanation": "[[Dulap]] é neutro e junta [[-uri]]; [[ușă]] faz o plural em [[-i]]. Em [[mese]], o «[[a]]» passa a «[[e]]»; em [[ferestre]], «[[ea]]» passa a «[[e]]»."
   },
   {
     "id": "a1-u05.ex.019",
@@ -842,7 +842,7 @@
       "source": "O Matei está aqui, ao lado da janela."
     },
     "alternatives": [],
-    "explanation": "[[Lângă]] tem [[â]] no meio e [[ă]] no fim. Em [[fereastră]], escreve-se [[ea]], que se ouve como uma só sílaba. O verbo ouve-se por inteiro: [[este]], em vez de [[e]]."
+    "explanation": "[[Lângă]] tem [[â]] no meio e [[ă]] no fim. Em [[fereastră]], escreve-se [[ea]], que se ouve como uma só sílaba. O verbo ouve-se por inteiro: «[[este]]», em vez de «[[e]]»."
   },
   {
     "id": "a1-u05.ex.031",
@@ -1444,7 +1444,7 @@
       "source": "É um estúdio pequeno, mas moderno."
     },
     "alternatives": ["E o garsonieră mică, dar modernă."],
-    "explanation": "Em [[garsonieră]], a força está no [[e]] e não se engole nenhuma vogal. Em [[modernă]], ouve-se bem o [[r]]."
+    "explanation": "Em [[garsonieră]], não se engole nenhuma vogal, e a força está no [[e]]. Em [[modernă]], ouve-se bem o [[r]]."
   },
   {
     "id": "a1-u05.ex.053",
@@ -1536,7 +1536,7 @@
         "answers": ["uși", "două uși"]
       }
     ],
-    "explanation": "[[Cană]], [[lampă]] e [[ușă]] fazem o plural em [[-i]]; nas duas primeiras, o [[a]] passa a [[ă]]. As palavras em [[-ea]], como [[canapea]], fazem o plural em [[-ele]]."
+    "explanation": "[[Cană]], [[lampă]] e [[ușă]] fazem o plural em [[-i]]; nas duas primeiras, o «[[a]]» passa a «[[ă]]». As palavras em [[-ea]], como [[canapea]], fazem o plural em [[-ele]]."
   },
   {
     "id": "a1-u05.ex.057",
@@ -1654,7 +1654,7 @@
       "(Há|Está) um (cão pequeno|pequeno cão|cãozinho) (debaixo da|por baixo da|sob a) cadeira.",
       "Um (cão pequeno|pequeno cão|cãozinho) está (debaixo da|por baixo da|sob a) cadeira."
     ],
-    "explanation": "[[Sub]] é «debaixo de». Quando a frase começa pelo lugar, [[este]] vale muitas vezes por «há»."
+    "explanation": "[[Sub]] é «debaixo de». Quando a frase começa pelo lugar, «[[este]]» vale muitas vezes por «há»."
   },
   {
     "id": "a1-u05.ex.060",

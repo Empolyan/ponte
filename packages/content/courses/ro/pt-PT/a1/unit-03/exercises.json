@@ -26,7 +26,7 @@
         "correct": false
       }
     ],
-    "explanation": "[[Frate]] é «irmão», não «frade». [[Un]] é «um» e [[o]] é «uma»."
+    "explanation": "[[Frate]] é «irmão», não «frade». «[[Un]]» é «um» e «[[o]]» é «uma»."
   },
   {
     "id": "a1-u03.ex.002",
@@ -42,7 +42,7 @@
       ["am", "o", "soră", "și", "un", "frate"]
     ],
     "sentence": "Am un frate și o soră.",
-    "explanation": "«Tenho» é [[am]]. O irmão leva [[un]] e a irmã leva [[o]]."
+    "explanation": "«Tenho» é [[am]]. O irmão leva «[[un]]» e a irmã leva «[[o]]»."
   },
   {
     "id": "a1-u03.ex.003",
@@ -135,7 +135,7 @@
       "(La|În) Porto am o soră.",
       "(Eu )am (la|în) Porto o soră."
     ],
-    "explanation": "«Tenho» é [[am]] e «uma» é [[o]]. Com uma cidade usa-se [[la]]."
+    "explanation": "«Tenho» é [[am]] e «uma» é «[[o]]». Com uma cidade usa-se [[la]]."
   },
   {
     "id": "a1-u03.ex.007",
@@ -279,7 +279,7 @@
         "correct": true
       }
     ],
-    "explanation": "[[Avem]] é «temos». [[Pisică]] é «gato» ou «gata», sempre com [[o]]."
+    "explanation": "[[Avem]] é «temos». [[Pisică]] é «gato» ou «gata», sempre com «[[o]]»."
   },
   {
     "id": "a1-u03.ex.012",
@@ -295,7 +295,7 @@
       ["Vlad", "ai", "un", "animal"]
     ],
     "sentence": "Ai un animal, Vlad?",
-    "explanation": "[[O]] é «uma», não o nosso «o». [[Animal]] é neutro e leva [[un]]."
+    "explanation": "«[[O]]» é «uma», não o nosso «o». [[Animal]] é neutro e leva «[[un]]»."
   },
   {
     "id": "a1-u03.ex.013",
@@ -1266,7 +1266,7 @@
     "direction": "sourceToTarget",
     "prompt": "É uma mulher.",
     "answers": ["Este o femeie.", "(Ea )(este|e) o femeie."],
-    "explanation": "«Uma» é [[o]], e «mulher», em geral, é [[femeie]]."
+    "explanation": "«Uma» é «[[o]]», e «mulher», em geral, é [[femeie]]."
   },
   {
     "id": "a1-u03.ex.049",
@@ -1750,7 +1750,7 @@
       ["Maria", "are", "un", "câine", "și", "o", "fată"]
     ],
     "sentence": "Maria are o fată și un câine.",
-    "explanation": "[[Fată]] é feminino e leva [[o]]. [[Câine]] é masculino e leva [[un]]."
+    "explanation": "[[Fată]] é feminino e leva «[[o]]». [[Câine]] é masculino e leva «[[un]]»."
   },
   {
     "id": "a1-u03.ex.066",
@@ -1777,7 +1777,7 @@
       "Tenho uma irmã e uma avó em Timișoara.",
       "Eu tenho uma irmã e uma avó em Timișoara."
     ],
-    "explanation": "As duas são femininas e levam [[o]], que é «uma»."
+    "explanation": "As duas são femininas e levam «[[o]]», que é «uma»."
   },
   {
     "id": "a1-u03.ex.068",

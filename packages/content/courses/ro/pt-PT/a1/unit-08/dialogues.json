@@ -1,0 +1,170 @@
+[
+  {
+    "id": "a1-u08.d.paragem",
+    "title": "Na paragem do autocarro",
+    "speakers": [
+      {
+        "id": "rita",
+        "name": "Rita"
+      },
+      {
+        "id": "senhor",
+        "name": "Senhor"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u08.d.paragem.l1",
+        "speaker": "rita",
+        "target": "Scuzați-mă, autobuzul merge la gară?",
+        "source": "Desculpe, o autocarro vai para a estação?"
+      },
+      {
+        "id": "a1-u08.d.paragem.l2",
+        "speaker": "senhor",
+        "target": "Nu, merge la aeroport. La gară ajungeți cu tramvaiul.",
+        "source": "Não, vai para o aeroporto. À estação chega-se de elétrico."
+      },
+      {
+        "id": "a1-u08.d.paragem.l3",
+        "speaker": "rita",
+        "target": "Și unde este stația de tramvai?",
+        "source": "E onde fica a paragem do elétrico?"
+      },
+      {
+        "id": "a1-u08.d.paragem.l4",
+        "speaker": "senhor",
+        "target": "Acolo, vizavi de bancă. Coborâți la piață.",
+        "source": "Ali, em frente do banco. Saia na praça."
+      },
+      {
+        "id": "a1-u08.d.paragem.l5",
+        "speaker": "rita",
+        "target": "Și de acolo, cum ajung la gară?",
+        "source": "E de lá, como chego à estação?"
+      },
+      {
+        "id": "a1-u08.d.paragem.l6",
+        "speaker": "senhor",
+        "target": "De acolo mergeți pe jos. Gara este foarte aproape.",
+        "source": "De lá, vá a pé. A estação é muito perto."
+      },
+      {
+        "id": "a1-u08.d.paragem.l7",
+        "speaker": "rita",
+        "target": "Mulțumesc!",
+        "source": "Obrigada!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u08.d.bilheteira",
+    "title": "Na bilheteira, em Bucareste",
+    "speakers": [
+      {
+        "id": "duarte",
+        "name": "Duarte"
+      },
+      {
+        "id": "funcionaria",
+        "name": "Funcionária"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u08.d.bilheteira.l1",
+        "speaker": "duarte",
+        "target": "Bună ziua! Un bilet până la Brașov, vă rog.",
+        "source": "Boa tarde! Um bilhete para Brașov, por favor."
+      },
+      {
+        "id": "a1-u08.d.bilheteira.l2",
+        "speaker": "funcionaria",
+        "target": "Dus sau dus-întors?",
+        "source": "Só de ida ou de ida e volta?"
+      },
+      {
+        "id": "a1-u08.d.bilheteira.l3",
+        "speaker": "duarte",
+        "target": "Dus-întors, vă rog.",
+        "source": "De ida e volta, por favor."
+      },
+      {
+        "id": "a1-u08.d.bilheteira.l4",
+        "speaker": "funcionaria",
+        "target": "O sută de lei.",
+        "source": "Cem lei."
+      },
+      {
+        "id": "a1-u08.d.bilheteira.l5",
+        "speaker": "duarte",
+        "target": "De la ce linie pleacă trenul?",
+        "source": "De que linha parte o comboio?"
+      },
+      {
+        "id": "a1-u08.d.bilheteira.l6",
+        "speaker": "funcionaria",
+        "target": "De la linia patru. Drum bun!",
+        "source": "Da linha quatro. Boa viagem!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u08.d.comboio",
+    "title": "No comboio para Brașov",
+    "speakers": [
+      {
+        "id": "duarte",
+        "name": "Duarte"
+      },
+      {
+        "id": "senhora",
+        "name": "Senhora"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u08.d.comboio.l1",
+        "speaker": "duarte",
+        "target": "Scuzați-mă, este un loc liber aici?",
+        "source": "Desculpe, há aqui um lugar livre?"
+      },
+      {
+        "id": "a1-u08.d.comboio.l2",
+        "speaker": "senhora",
+        "target": "Da, la fereastră. Mergeți la Brașov?",
+        "source": "Sim, à janela. Vai para Brașov?"
+      },
+      {
+        "id": "a1-u08.d.comboio.l3",
+        "speaker": "duarte",
+        "target": "Da, facem o călătorie, eu și doi colegi.",
+        "source": "Sim, estamos a fazer uma viagem, eu e dois colegas."
+      },
+      {
+        "id": "a1-u08.d.comboio.l4",
+        "speaker": "senhora",
+        "target": "Și unde sunt ei?",
+        "source": "E onde estão eles?"
+      },
+      {
+        "id": "a1-u08.d.comboio.l5",
+        "speaker": "duarte",
+        "target": "În vagonul trei. Dorm!",
+        "source": "Na carruagem três. Estão a dormir!"
+      },
+      {
+        "id": "a1-u08.d.comboio.l6",
+        "speaker": "senhora",
+        "target": "Ajungem la Sinaia. Eu cobor aici. Drum bun!",
+        "source": "Estamos a chegar a Sinaia. Eu saio aqui. Boa viagem!"
+      },
+      {
+        "id": "a1-u08.d.comboio.l7",
+        "speaker": "duarte",
+        "target": "Mulțumesc! La revedere!",
+        "source": "Obrigado! Adeus!"
+      }
+    ]
+  }
+]

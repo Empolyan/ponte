@@ -325,7 +325,7 @@
       "source": "O museu fica no centro, ao lado do parque."
     },
     "alternatives": [],
-    "explanation": "Só o museu leva artigo, porque é dele que se fala. [[Centru]] e [[parc]] vêm depois de [[în]] e de [[lângă]]. O verbo ouve-se por inteiro: [[este]], em vez de [[e]]."
+    "explanation": "Só o museu leva artigo, porque é dele que se fala. [[Centru]] e [[parc]] vêm depois de [[în]] e de [[lângă]]. O verbo ouve-se por inteiro: «[[este]]», em vez de «[[e]]»."
   },
   {
     "id": "a1-u07.ex.011",
@@ -354,7 +354,7 @@
         "correct": false
       }
     ],
-    "explanation": "[[O farmacie]] é «uma farmácia», e não «a farmácia»: [[o]] não é o nosso artigo. [[Lângă]] é «ao lado de»."
+    "explanation": "[[O farmacie]] é «uma farmácia», e não «a farmácia»: «[[o]]» não é o nosso artigo. [[Lângă]] é «ao lado de»."
   },
   {
     "id": "a1-u07.ex.012",
@@ -424,7 +424,7 @@
         "correct": true
       }
     ],
-    "explanation": "[[O gară]] é «uma estação». Para «a estação», não se põe nada antes: troca-se o [[ă]] final por [[a]]."
+    "explanation": "[[O gară]] é «uma estação». Para «a estação», não se põe nada antes: troca-se o «[[ă]]» final por «[[a]]»."
   },
   {
     "id": "a1-u07.ex.014",
@@ -591,7 +591,7 @@
         ]
       }
     ],
-    "explanation": "Ao sábado não há escola: o Matei está [[la piață]]. [[Pisica]], com [[a]], é «o gato»: os dois sabem de que gato se fala."
+    "explanation": "Ao sábado não há escola: o Matei está [[la piață]]. [[Pisica]], com «[[a]]», é «o gato»: os dois sabem de que gato se fala."
   },
   {
     "id": "a1-u07.ex.019",
@@ -853,7 +853,7 @@
       ["cafeneaua", "este", "vizavi", "de", "bibliotecă", "acolo"]
     ],
     "sentence": "Cafeneaua este acolo, vizavi de bibliotecă.",
-    "explanation": "[[Cafenea]] acaba numa vogal com força e junta [[-ua]]. A biblioteca vem depois de [[de]] e fica sem artigo."
+    "explanation": "[[Cafenea]] acaba numa vogal com força e junta [[-ua]]. A biblioteca vem depois de «[[de]]» e fica sem artigo."
   },
   {
     "id": "a1-u07.ex.028",
@@ -882,7 +882,7 @@
       "source": "A ponte fica perto da estação."
     },
     "alternatives": [],
-    "explanation": "Ouve os dois fins. [[Podul]] acaba em «ul»: tem artigo. Em [[gară]] ouve-se o [[ă]] fechado: depois de [[de]], o nome fica sem artigo. O verbo ouve-se por inteiro: [[este]], em vez de [[e]]."
+    "explanation": "Ouve os dois fins. [[Podul]] acaba em «ul»: tem artigo. Em [[gară]] ouve-se o [[ă]] fechado: depois de «[[de]]», o nome fica sem artigo. O verbo ouve-se por inteiro: «[[este]]», em vez de «[[e]]»."
   },
   {
     "id": "a1-u07.ex.030",
@@ -1289,7 +1289,7 @@
         "answers": ["stânga"]
       }
     ],
-    "explanation": "«Sempre em frente» é [[drept înainte]]. A ponte vem logo depois do verbo, sem preposição, e por isso leva artigo. «À esquerda» é a expressão fixa [[la stânga]], com [[a]] no fim."
+    "explanation": "«Sempre em frente» é [[drept înainte]]. A ponte vem logo depois do verbo, sem preposição, e por isso leva artigo. «À esquerda» é a expressão fixa [[la stânga]], com «[[a]]» no fim."
   },
   {
     "id": "a1-u07.ex.044",
@@ -1388,7 +1388,7 @@
       "(La|În|Pe) dreapta (este|e|se află) farmacia, la (cincizeci|50) de metri.",
       "La (cincizeci|50) de metri (este|e|se află) farmacia, (la|în|pe) dreapta."
     ],
-    "explanation": "«A farmácia» leva artigo: [[-ie]] passa a [[-ia]]. A distância também se diz com [[la]], e a partir de vinte o número pede [[de]]: [[cincizeci de metri]]."
+    "explanation": "«A farmácia» leva artigo: [[-ie]] passa a [[-ia]]. A distância também se diz com [[la]], e a partir de vinte o número pede «[[de]]»: [[cincizeci de metri]]."
   },
   {
     "id": "a1-u07.ex.047",
@@ -1509,7 +1509,7 @@
       ["vizavi", "de", "parc", "este", "magazinul", "la", "colț"]
     ],
     "sentence": "Magazinul este la colț, vizavi de parc.",
-    "explanation": "Fala-se da loja, e ela leva artigo: [[magazinul]]. A esquina e o parque vêm depois de [[la]] e de [[de]], sem ele."
+    "explanation": "Fala-se da loja, e ela leva artigo: [[magazinul]]. A esquina e o parque vêm depois de [[la]] e de «[[de]]», sem ele."
   },
   {
     "id": "a1-u07.ex.053",
@@ -1542,7 +1542,7 @@
         "answers": ["bulevardul"]
       }
     ],
-    "explanation": "Conta o género romeno, e não o nosso: [[bancă]] é feminino e troca o [[ă]] por [[a]]; [[bulevard]] é neutro e junta [[-ul]], como [[supermarket]]. Em [[librărie]], [[-ie]] passa a [[-ia]]."
+    "explanation": "Conta o género romeno, e não o nosso: [[bancă]] é feminino e troca o «[[ă]]» por «[[a]]»; [[bulevard]] é neutro e junta [[-ul]], como [[supermarket]]. Em [[librărie]], [[-ie]] passa a [[-ia]]."
   },
   {
     "id": "a1-u07.ex.054",
@@ -1808,7 +1808,7 @@
       "source": "O supermercado fica em frente dos correios."
     },
     "alternatives": [],
-    "explanation": "[[Supermarketul]] leva [[-ul]], porque é dele que se fala. [[Poștă]] acaba em [[ă]]: depois de [[de]], o nome fica sem artigo. O verbo ouve-se por inteiro: [[este]], em vez de [[e]]."
+    "explanation": "[[Supermarketul]] leva [[-ul]], porque é dele que se fala. [[Poștă]] acaba em [[ă]]: depois de «[[de]]», o nome fica sem artigo. O verbo ouve-se por inteiro: «[[este]]», em vez de «[[e]]»."
   },
   {
     "id": "a1-u07.ex.063",
@@ -1836,7 +1836,7 @@
         "correct": true
       }
     ],
-    "explanation": "«A farmácia» leva artigo no fim, e só aí. [[O]] é «uma»."
+    "explanation": "«A farmácia» leva artigo no fim, e só aí. «[[O]]» é «uma»."
   },
   {
     "id": "a1-u07.ex.064",
@@ -2033,7 +2033,7 @@
         ]
       }
     ],
-    "explanation": "[[La stânga]] é «à esquerda». [[Treizeci]] é 30 e pede [[de]]; 13 seria [[treisprezece]], sem [[de]]."
+    "explanation": "[[La stânga]] é «à esquerda». [[Treizeci]] é 30 e pede «[[de]]»; 13 seria [[treisprezece]], sem «[[de]]»."
   },
   {
     "id": "a1-u07.ex.069",
@@ -2049,7 +2049,7 @@
       ["vizavi", "de", "școală", "este", "librăria"]
     ],
     "sentence": "Librăria este vizavi de școală.",
-    "explanation": "Fala-se da livraria: [[-ie]] passa a [[-ia]]. A escola vem depois de [[de]] e fica sem artigo."
+    "explanation": "Fala-se da livraria: [[-ie]] passa a [[-ia]]. A escola vem depois de «[[de]]» e fica sem artigo."
   },
   {
     "id": "a1-u07.ex.070",
@@ -2104,7 +2104,7 @@
       "Parcul este aproape, dar gara este departe.",
       "Parcul( este| e|-i| se află) aproape, (dar|însă) gara( este| e|-i| se află) departe."
     ],
-    "explanation": "[[Parc]] acaba em consoante e junta [[-ul]]. [[Gară]] é feminino: o [[ă]] dá lugar ao [[a]]."
+    "explanation": "[[Parc]] acaba em consoante e junta [[-ul]]. [[Gară]] é feminino: o «[[ă]]» dá lugar ao «[[a]]»."
   },
   {
     "id": "a1-u07.ex.073",
