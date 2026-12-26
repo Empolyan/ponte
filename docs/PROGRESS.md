@@ -19,8 +19,32 @@
 | ------- | --------------------------------------------------- | ----------------------------- |
 | 1       | Unidades 2 a 4, revisão diária, exportar e importar | Aprovada e publicada          |
 | 2       | Unidades 5 a 7                                      | Aprovada e publicada          |
-| 3       | Unidades 8 a 10                                     | Escrita e revista, por testar |
-| 4       | Unidades 11 e 12, exame de nível                    | A escrever                    |
+| 3       | Unidades 8 a 10                                     | Pronta, à espera de aprovação |
+| 4       | Unidades 11 e 12, exame de nível                    | Escrita, em revisão           |
+
+### Entrega 3
+
+**Feito**
+
+- Unidades 8 a 10 («Cu trenul la Brașov», «Cât e ceasul?», «Poftă bună!»): 100 palavras, 15 lições, 8 notas, 9 diálogos e 223 exercícios, com revisão e teste em cada uma. Dois revisores leram-nas, um depois do outro, e as mudanças posteriores tiveram outra leitura (`content-audit/a1-u08.md` a `a1-u10.md`).
+- Quando uma resposta está errada, a app mostra que palavras falharam. Uma palavra a mais aparece riscada (ADR-024).
+- «Não sei» corrige o que já se escreveu e só dá por perdido o que falta.
+- Uma resposta comprida numa lacuna passa para a linha seguinte, e a lacuna em uso tem uma faixa azul.
+- As palavras romenas curtas que se liam como português («o», «de») levam aspas, nas unidades 1 a 10.
+- Unidades feitas do princípio ao fim pelo `tester`, como aluno, com os reparos importantes corrigidos.
+
+**Falta**
+
+- [ ] Aprovação do dono do produto para publicar.
+
+**Como testar**
+
+1. Se ainda não chegaste à unidade 8, abre diretamente `/ponte/lesson/a1-u08.l1` (ou `a1-u09.l1`, `a1-u10.l1`).
+2. Numa tradução, muda uma só palavra da resposta certa. A app deve sublinhar essa palavra na «Resposta certa». Depois escreve uma palavra a mais: deve aparecer riscada.
+3. Num exercício com várias lacunas, preenche só uma e toca em «Não sei o resto». O que escreveste deve ser corrigido à parte.
+4. Na unidade 8, lê a nota «Cu trenul, mas la gară». Fica claro quando há artigo?
+5. Na unidade 9, diz as horas em algarismos (8:15) e por palavras (_opt și un sfert_): deve aceitar as duas.
+6. Faz o teste de uma das unidades.
 
 ### Entrega 2 (aprovada)
 
@@ -74,9 +98,10 @@
 
 **Para as próximas entregas**
 
-- Exame de nível: o motor já o suporta (ADR-021). Faltam o ecrã, as regras no validador e as perguntas (entrega 4).
+- Exame de nível: o motor e o ecrã estão feitos (ADR-021). O ecrã só aparece quando houver perguntas (entrega 4).
 - Primeira utilização (objetivo diário e teste de colocação), lembretes de estudo e língua da interface.
 - Motor: quando um esquema ganha um valor por omissão, quem tem uma lição a meio recomeça-a. A pista da palavra escrita devia vir em dados, e não em texto.
+- App: numa resposta errada com quase mil variantes aceites (`a1-u09.ex.049`), um telemóvel lento demora perto de 0,8 s a corrigir. São dois ou três exercícios em 144.
 - App: com dezenas de unidades começadas, o arranque pode pesar e o filtro por unidade em «Palavras» fica comprido.
 - Validador: respostas que juntam formas que não concordam, peças a mais que montam outra frase certa, palavras que o aluno nunca escreve e factos das personagens.
 - Por testar: telemóvel real, iPhone, leitor de ecrã, voz romena e microfone verdadeiros, APK instalado e a partilha do ficheiro no APK.
