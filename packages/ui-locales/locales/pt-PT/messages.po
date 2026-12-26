@@ -47,6 +47,30 @@ msgid "about.offline.unsupported"
 msgstr "Este browser não permite usar a app sem internet."
 
 #. js-lingui-explicit-id
+msgid "about.privacy.device"
+msgstr "O teu progresso e as tuas definições ficam só neste dispositivo. O Ponte não os recebe. Para apagar tudo, apaga os dados do site no browser ou desinstala a app."
+
+#. js-lingui-explicit-id
+msgid "about.privacy.host"
+msgstr "A versão para o browser está alojada no GitHub, que regista o endereço IP de quem a abre, por segurança."
+
+#. js-lingui-explicit-id
+msgid "about.privacy.hostLink"
+msgstr "Privacidade no GitHub"
+
+#. js-lingui-explicit-id
+msgid "about.privacy.report"
+msgstr "«Reportar erro» abre uma página do GitHub só com o texto do curso, sem as tuas respostas. O que enviares fica público."
+
+#. js-lingui-explicit-id
+msgid "about.privacy.title"
+msgstr "Privacidade"
+
+#. js-lingui-explicit-id
+msgid "about.privacy.voice"
+msgstr "Só se aceitares falar é que o browser pode enviar o som da tua voz para o fabricante dele. O Ponte não recebe nem guarda esse som."
+
+#. js-lingui-explicit-id
 msgid "about.source"
 msgstr "Ver o projeto no GitHub"
 

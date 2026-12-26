@@ -9,6 +9,8 @@ import { ScreenHeader } from '../../features/shell/ScreenHeader.tsx';
 export const Route = createFileRoute('/_app/about')({ component: AboutScreen });
 
 const REPOSITORY_URL = 'https://github.com/Empolyan/ponte';
+const HOST_PRIVACY_URL =
+  'https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement';
 
 function AboutScreen() {
   const { i18n } = useLingui();
@@ -29,6 +31,16 @@ function AboutScreen() {
         <section className="flex flex-col gap-1">
           <h2 className="text-title font-strong">{i18n._('about.offline.title')}</h2>
           <p role="status">{offlineText[status]}</p>
+        </section>
+        <section className="flex flex-col gap-2">
+          <h2 className="text-title font-strong">{i18n._('about.privacy.title')}</h2>
+          <p>{i18n._('about.privacy.device')}</p>
+          <p>{i18n._('about.privacy.voice')}</p>
+          <p>{i18n._('about.privacy.report')}</p>
+          <p>{i18n._('about.privacy.host')}</p>
+          <p>
+            <ExternalLink href={HOST_PRIVACY_URL}>{i18n._('about.privacy.hostLink')}</ExternalLink>
+          </p>
         </section>
         <section className="flex flex-col gap-1">
           <h2 className="text-title font-strong">{i18n._('about.licences.title')}</h2>

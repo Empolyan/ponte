@@ -97,6 +97,11 @@ describe('navegação', () => {
     await waitFor(() => {
       expect(about).toHaveFocus();
     });
+    // O que fica no dispositivo e o que sai dele: a voz, os erros reportados e o alojamento.
+    const privacy = screen.getByRole('heading', { level: 2, name: 'Privacidade' }).parentElement;
+    for (const part of ['só neste dispositivo', 'som da tua voz', 'Reportar erro', 'endereço IP']) {
+      expect(privacy).toHaveTextContent(part);
+    }
   });
 
   it.each(['/nada', '/words/nada', '/grammar/nada', '/lesson/a1-u01.nada'])(
