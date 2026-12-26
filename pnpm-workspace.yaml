@@ -51,6 +51,10 @@ catalog:
   workbox-window: ^7.4.1
   zod: ^4.6.7
 
+# O workbox-build 7.4.1 pede um glob com avisos de segurança. Tirar quando sair uma versão que já não o peça.
+overrides:
+  workbox-build>glob: ^15.0.10
+
 allowBuilds:
   esbuild: true
   sharp: true
