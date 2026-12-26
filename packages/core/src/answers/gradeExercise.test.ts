@@ -213,6 +213,37 @@ describe('vários campos', () => {
     );
   });
 
+  it('compreensão oral: o resumo diz a pergunta falhada, a resposta certa e o que se ouviu', () => {
+    const question = (id: string, right: string) => ({
+      id,
+      question: `Pergunta ${id}`,
+      options: [
+        { id: 'a', text: right, correct: true },
+        { id: 'b', text: 'outra', correct: false },
+      ],
+    });
+    const exercise = make({
+      type: 'listening',
+      transcript: [
+        { target: 'Un frate?', source: 'Um irmão?' },
+        { target: 'Da.', source: 'Sim.' },
+      ],
+      questions: [question('q1', 'um'), question('q2', 'dois')],
+    });
+    const heard = { text: 'Un frate? Da.', side: 'target' };
+    const second = [
+      { text: 'Pergunta q2', side: 'source' },
+      { text: 'dois', side: 'source' },
+    ];
+    expect(recapExercise(exercise, ['correct', 'wrong'])).toEqual([...second, heard]);
+    expect(recapExercise(exercise)).toEqual([
+      { text: 'Pergunta q1', side: 'source' },
+      { text: 'um', side: 'source' },
+      ...second,
+      heard,
+    ]);
+  });
+
   it('preenche a frase sem interpretar o texto', () => {
     expect(fillTemplate('{1} și {2}', ['$1', '{1}'])).toBe('$1 și {1}');
     expect(fillTemplate('{1} și {2}', ['a'])).toBe('a și {2}');

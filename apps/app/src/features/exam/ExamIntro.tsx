@@ -13,10 +13,17 @@ interface ExamIntroProps {
   source: ExamSource;
   /** Sem voz, os exercícios de ouvir saltam-se logo: a pessoa já o ficou a saber aqui. */
   onStart: (options: { isMuted: boolean }) => void;
+  /** Volta ao resultado do último exame feito neste dispositivo. `null` se não houver. */
+  onShowLast: (() => void) | null;
 }
 
 /** O que esperar do exame, antes da primeira pergunta. Irmão de `TestIntro`. */
-export function ExamIntro({ plan, source: { level, minutes }, onStart }: ExamIntroProps) {
+export function ExamIntro({
+  plan,
+  source: { level, minutes },
+  onStart,
+  onShowLast,
+}: ExamIntroProps) {
   const { i18n } = useLingui();
   const { target, source } = useCourseLanguage();
   const { title, levelTitle, parts: names } = useExamLabels();
@@ -42,6 +49,9 @@ export function ExamIntro({ plan, source: { level, minutes }, onStart }: ExamInt
             {parts.some(({ isGraded }) => !isGraded) && (
               <span className="block">{i18n._('examIntro.speaking')}</span>
             )}
+            {!isMuted && parts[0]?.skill === 'listening' && (
+              <span className="block">{i18n._('examIntro.sound')}</span>
+            )}
           </li>
           <li className={row}>{i18n._('testIntro.score', { needed })}</li>
           <li className={row}>{i18n._('examIntro.mistakes')}</li>
@@ -56,7 +66,7 @@ export function ExamIntro({ plan, source: { level, minutes }, onStart }: ExamInt
           )}
         </p>
       </div>
-      <div className="sm:w-64">
+      <div className="flex flex-col gap-3 sm:w-64">
         <Button
           onPress={() => {
             onStart({ isMuted });
@@ -64,6 +74,11 @@ export function ExamIntro({ plan, source: { level, minutes }, onStart }: ExamInt
         >
           {i18n._('examIntro.start')}
         </Button>
+        {onShowLast && (
+          <Button variant="secondary" onPress={onShowLast}>
+            {i18n._('examIntro.showLast')}
+          </Button>
+        )}
       </div>
     </div>
   );

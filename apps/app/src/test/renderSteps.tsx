@@ -20,6 +20,7 @@ const controls: StepControls = {
   retry: nothing,
   skip: nothing,
   skipSound: nothing,
+  isStrayTap: () => false,
 };
 const preferences = await readPreferences(createMemoryStorage());
 

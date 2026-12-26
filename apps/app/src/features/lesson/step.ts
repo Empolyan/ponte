@@ -24,6 +24,8 @@ export interface StepControls {
   skip: () => void;
   /** Salta este e todos os que precisam de som até ao fim da sessão. */
   skipSound: () => void;
+  /** É o segundo toque de um toque duplo que já mudou o ecrã. As ações de cima já o ignoram. */
+  isStrayTap: () => boolean;
 }
 
 export const StepContext = createContext<StepControls | null>(null);

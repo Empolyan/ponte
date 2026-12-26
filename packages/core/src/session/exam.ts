@@ -56,6 +56,8 @@ export interface ExamPartResult extends OutcomeCounts {
   isGraded: boolean;
   /** `false` se foi toda saltada, ou se ainda não se chegou lá: não é o mesmo que falhar. */
   isDone: boolean;
+  /** Em falar, o que se tentou e não se percebeu: não é um erro. */
+  unheard: number;
 }
 
 export interface ExamResult {
@@ -78,7 +80,8 @@ export function summarizeExam(session: Session, plan: SessionPlan): ExamResult |
     parts: plan.exam.parts.map(({ skill, isGraded, steps }) => {
       const own = entries.filter(({ step }) => steps.includes(step));
       const isDone = own.some(({ outcome }) => outcome !== 'skipped');
-      return { skill, isGraded, isDone, ...countOutcomes(own) };
+      const unheard = own.filter(({ outcome }) => outcome === 'seen').length;
+      return { skill, isGraded, isDone, unheard, ...countOutcomes(own) };
     }),
     unitsToReview: plan.exam.units
       .map(({ id, items }) => ({ unit: id, items: [...missed].filter((item) => items.has(item)) }))

@@ -347,6 +347,10 @@ msgid "exam.part.ungraded"
 msgstr "Não conta para a nota."
 
 #. js-lingui-explicit-id
+msgid "exam.part.unheard"
+msgstr "{count, plural, one {# frase que não se percebeu.} other {# frases que não se perceberam.}}"
+
+#. js-lingui-explicit-id
 msgid "exam.part.vocabularyGrammar"
 msgstr "Vocabulário e gramática"
 
@@ -400,7 +404,7 @@ msgstr "{count, plural, one {# pergunta} other {# perguntas}}, cerca de {minutes
 
 #. js-lingui-explicit-id
 msgid "examIntro.mistakes"
-msgstr "Cada pergunta aparece uma só vez: os erros não voltam. Podes repetir o exame."
+msgstr "Cada pergunta aparece uma só vez: vês logo a correção, e os erros não voltam. Podes repetir o exame."
 
 #. js-lingui-explicit-id
 msgid "examIntro.noVoice"
@@ -409,6 +413,14 @@ msgstr "Este dispositivo não tem uma voz em {language}. A parte de ouvir e os d
 #. js-lingui-explicit-id
 msgid "examIntro.pause"
 msgstr "Podes parar quando quiseres e continuar depois."
+
+#. js-lingui-explicit-id
+msgid "examIntro.showLast"
+msgstr "Ver o último resultado"
+
+#. js-lingui-explicit-id
+msgid "examIntro.sound"
+msgstr "A primeira parte precisa de som."
 
 #. js-lingui-explicit-id
 msgid "examIntro.speaking"
@@ -673,6 +685,10 @@ msgstr "Chegaste ao fim do {level}. O exame mostra o que já sabes e o que conv�
 #. js-lingui-explicit-id
 msgid "home.examFailed"
 msgstr "A tua melhor nota no exame é {best}, e passa-se com {needed}. Repete quando quiseres."
+
+#. js-lingui-explicit-id
+msgid "home.examPassed"
+msgstr "Passaste no exame do {level}. O nível seguinte está em preparação. Até lá, podes repetir qualquer lição."
 
 #. js-lingui-explicit-id
 msgid "home.examSkip"

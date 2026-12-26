@@ -9,6 +9,7 @@ import {
   continueSession,
   currentStep,
   isFinished,
+  finishedSession,
   resumeSession,
   skipStep,
   startSession,
@@ -103,6 +104,17 @@ describe('fazer o exame', () => {
     expect(resumeSession(half, other, options).isResumed).toBe(false);
   });
 
+  it('o último resultado volta a ver-se, se o exame for o mesmo', () => {
+    const done = take(missing(2));
+    const saved: unknown = JSON.parse(JSON.stringify(done));
+    expect(finishedSession(saved, plan)).toEqual(done);
+    expect(finishedSession(take(missing(), 5), plan)).toBeNull();
+    expect(finishedSession(undefined, plan)).toBeNull();
+    const changed = makeExam();
+    changed.sections[1]?.exercises.pop();
+    expect(finishedSession(saved, planExam(changed, units, languages))).toBeNull();
+  });
+
   it('a meio ainda não há resultado', () => {
     expect(summarizeSession(take(missing(), 5), plan).isPassed).toBeNull();
   });
@@ -133,6 +145,7 @@ describe('resultado por partes', () => {
       almost: 0,
       wrong: 0,
       skipped: 2,
+      unheard: 0,
       score: null,
     });
     // O ditado de «Escrever» também se salta, mas o resto da parte conta.
@@ -164,7 +177,12 @@ describe('resultado por partes', () => {
     }
     expect(partOf(speak('right'), 'speaking')).toMatchObject({ isDone: true, correct: 1 });
     // Tentou, mas não se percebeu: está feita, sem nada para mostrar como erro.
-    expect(partOf(speak('wrong'), 'speaking')).toMatchObject({ isDone: true, total: 0, wrong: 0 });
+    expect(partOf(speak('wrong'), 'speaking')).toMatchObject({
+      isDone: true,
+      total: 0,
+      wrong: 0,
+      unheard: 1,
+    });
     expect(partOf(speak('skip'), 'speaking')).toMatchObject({ isDone: false, skipped: 1 });
   });
 

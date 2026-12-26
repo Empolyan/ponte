@@ -223,7 +223,7 @@ export interface RecapLine {
 
 /**
  * O essencial de um exercício, com a resposta certa: para o resumo e a lista «Para rever». Com o
- * resultado de cada campo, dos pares mostra só os que falharam.
+ * resultado de cada campo, dos pares e das perguntas mostra só os que falharam.
  */
 export function recapExercise(
   exercise: SupportedExercise,
@@ -266,8 +266,19 @@ export function recapExercise(
     case 'dictation':
     case 'speaking':
       return phrases([exercise.phrase], '');
-    case 'listening':
-      return phrases(exercise.transcript, ' ');
+    case 'listening': {
+      const { transcript, questions } = exercise;
+      const missed = questions.filter((_question, i) => (results[i] ?? 'correct') !== 'correct');
+      return [
+        ...(missed.length > 0 ? missed : questions).flatMap(
+          ({ question, options, optionsSide }): RecapLine[] => [
+            { text: question, side: 'source' },
+            { text: right(options), side: optionsSide },
+          ],
+        ),
+        { text: transcript.map(({ target }) => target).join(' '), side: 'target' },
+      ];
+    }
     case 'matchPairs': {
       const missed = exercise.pairs.filter((_pair, i) => (results[i] ?? 'correct') !== 'correct');
       return phrases(missed.length > 0 ? missed : exercise.pairs, ', ');

@@ -31,6 +31,7 @@ export {
   answerStep,
   continueSession,
   currentStep,
+  finishedSession,
   isFinished,
   resumeSession,
   sessionProgress,

@@ -125,7 +125,7 @@ function Section({ title, note, children }: { title: string; note?: string; chil
 function PartRow({ part }: { part: ExamPartResult }) {
   const { i18n } = useLingui();
   const { parts: names } = useExamLabels();
-  const { skill, isGraded, isDone, total, correct, almost, skipped } = part;
+  const { skill, isGraded, isDone, total, correct, almost, skipped, unheard } = part;
   const right = correct + almost;
   return (
     <li className="border-rule @container border-b py-2.5">
@@ -142,6 +142,9 @@ function PartRow({ part }: { part: ExamPartResult }) {
         </span>
       </p>
       {!isGraded && <p className="text-note text-ink-soft">{i18n._('exam.part.ungraded')}</p>}
+      {unheard > 0 && total > 0 && (
+        <p className="text-note text-ink-soft">{i18n._('exam.part.unheard', { count: unheard })}</p>
+      )}
       {isDone && skipped > 0 && (
         <p className="text-note text-ink-soft">{i18n._('exam.part.skipped', { count: skipped })}</p>
       )}
