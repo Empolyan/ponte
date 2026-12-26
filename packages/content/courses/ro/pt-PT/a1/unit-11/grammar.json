@@ -89,7 +89,7 @@
       },
       {
         "caption": "Com ou sem «[[de]]»?",
-        "headers": ["Fim do número", "[[De]]", "Exemplo"],
+        "headers": ["Fim do número", "«[[De]]»", "Exemplo"],
         "rows": [
           ["01 a 19", "não", "104: [[o sută patru lei]]"],
           ["20 a 99", "sim", "120: [[o sută douăzeci de lei]]"],

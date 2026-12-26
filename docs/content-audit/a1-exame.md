@@ -1,6 +1,6 @@
 # Exame do A1
 
-2026-12-25. Escrito pelo `autor-curso`, a partir das doze unidades revistas. Um `revisor-romeno` leu-o uma vez, e as correções estão feitas (ver «Primeira leitura»). Falta a segunda leitura.
+2026-12-25. Escrito pelo `autor-curso`, a partir das doze unidades revistas. Dois `revisor-romeno` leram-no, um depois do outro, e o `tester` fê-lo como aluno (ver no fim).
 
 São 31 exercícios que contam e 3 de falar, que não contam. Dura uns 25 minutos (estimativa, por medir com alunos) e passa-se com 70 %.
 
@@ -172,7 +172,7 @@ Quatro exercícios usam um molde conhecido com outros dados: `006` (_pește cu o
 
 Lidas com `pnpm answers`. Em `030` (mais de mil combinações) e `034` (576), leram-se todos os padrões e, uma a uma, as combinações com as palavras do curso (em `030`, só com _locuiesc la_). As ordens das palavras são juízos de uso, sem fonte.
 
-Em `030` saíram duas variantes, para o validador não demorar mais: compara cada resposta com todas as outras. _Româna_ conta como «quase certo», porque só difere por um sinal. _Că_ sozinho por «porque» fica de fora: é da conversa e soa mal nesta frase.
+Em `030`, _româna_ e _că_ sozinho por «porque» tinham saído para o validador não demorar. Voltaram a entrar na segunda leitura, depois de ele ficar mais rápido.
 
 ## Fontes
 
@@ -187,3 +187,23 @@ Em `030` saíram duas variantes, para o validador não demorar mais: compara cad
 - _Liberă de la 1 mai_ (`010`): o revisor encontrou o campo _Liber de la_ em anúncios reais.
 - Como a voz lê _Gheorghe_ (`002`) e se distingue _băieții_ de _băieți_ (`007`).
 - O que o reconhecimento de voz devolve em `031`, `032` e `033`.
+
+## Segunda leitura
+
+2026-12-26, por outro `revisor-romeno`, que só abriu este registo no fim. Aprovado, sem erros. O que mudou:
+
+- **`030`:** aceita _că_, como `a1-u12.ex.019` (o [DEX](https://dexonline.ro/definitie/că) dá-o como causal, sem marca de registo), e _româna_, como na unidade 6.
+- **`034`:** aceita _1 pâine_. A explicação diz que _vreau_ é «quero». _Vreau_ e _doresc_ continuam de fora, porque o enunciado diz «Queria».
+- **`005`:** _Da, dar de la douăsprezece și jumătate este închisă._ A frase anterior estava certa, mas soava a letreiro.
+- **`006`:** é o empregado que diz o total, e não o cliente.
+- **`020` e `022`:** explicações mais claras.
+
+## Depois do teste como aluno
+
+2026-12-26. O `tester` fez o exame três vezes: 77 % com erros plausíveis, 16 % para reprovar e 100 %.
+
+- **`028`:** aceita o futuro (_o să lucrăm_, _vom lucra_), como `024`.
+- **Mantido:** _locuiesc_ sem _și_ (`030`) e _biletul_ por «um bilhete» (`026`) contam como erro, porque mudam o que a frase pede.
+- **Duração:** o `tester` estima 18 a 25 minutos. Falta medir com alunos.
+
+As mudanças posteriores à segunda leitura foram lidas pelo mesmo revisor, sem erros.
