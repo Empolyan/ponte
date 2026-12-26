@@ -6,6 +6,7 @@ import {
   type CourseLanguages,
   type Exercise,
   type ExerciseResponse,
+  type SupportedExercise,
   type VocabItem,
 } from '@ponte/core';
 import { exerciseTexts } from './exercise-texts.ts';
@@ -28,8 +29,13 @@ export function checkGrading(
   report: Report,
 ) {
   if (!isSupportedExercise(exercise)) return;
-  const expectResult = (response: ExerciseResponse, isRight: boolean, what: string) => {
-    const { result } = gradeExercise(exercise, response, languages);
+  const expectResult = (
+    response: ExerciseResponse,
+    isRight: boolean,
+    what: string,
+    graded: SupportedExercise = exercise,
+  ) => {
+    const { result } = gradeExercise(graded, response, languages);
     if ((result === 'correct') === isRight && (isRight || result === 'wrong')) return;
     report(
       file,
@@ -38,6 +44,8 @@ export function checkGrading(
     );
   };
 
+  // O motor fica com a resposta aceite mais próxima. Por isso, cada uma só tem de passar contra si
+  // própria: juntar as outras não a tornava errada, e o tempo crescia com o quadrado das variantes.
   switch (exercise.type) {
     case 'multipleChoice':
     case 'chooseForm':
@@ -47,7 +55,8 @@ export function checkGrading(
       break;
     case 'translation':
       for (const text of exercise.answers.flatMap(expandVariants)) {
-        expectResult({ type: 'translation', text }, true, text);
+        const alone = { ...exercise, answers: [text] };
+        expectResult({ type: 'translation', text }, true, text, alone);
       }
       break;
     case 'dictation':
@@ -55,7 +64,12 @@ export function checkGrading(
         exercise.phrase.target,
         ...exercise.alternatives.flatMap(expandVariants),
       ]) {
-        expectResult({ type: 'dictation', text }, true, text);
+        const alone = {
+          ...exercise,
+          phrase: { ...exercise.phrase, target: text },
+          alternatives: [],
+        };
+        expectResult({ type: 'dictation', text }, true, text, alone);
       }
       break;
     case 'speaking':
@@ -63,7 +77,12 @@ export function checkGrading(
         exercise.phrase.target,
         ...exercise.alternatives.flatMap(expandVariants),
       ]) {
-        expectResult({ type: 'speaking', transcripts: [text] }, true, text);
+        const alone = {
+          ...exercise,
+          phrase: { ...exercise.phrase, target: text },
+          alternatives: [],
+        };
+        expectResult({ type: 'speaking', transcripts: [text] }, true, text, alone);
       }
       break;
     case 'wordBank':
