@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
-import { copyFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { copyFileSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { lingui } from '@lingui/vite-plugin';
+import { unitSchema } from '@ponte/core';
 import tailwindcss from '@tailwindcss/vite';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
@@ -52,6 +53,31 @@ const contentPolicy = (): Plugin => ({
 });
 
 /**
+ * `unit.json?whole`: os seis ficheiros da unidade num só (ADR-006), já validados. A app abre todas as
+ * unidades começadas ao arrancar, e validá-las aí era o que mais demorava num telemóvel fraco.
+ */
+const wholeUnit = (): Plugin => ({
+  name: 'ponte:whole-unit',
+  enforce: 'pre',
+  load(id) {
+    if (!id.endsWith('/unit.json?whole')) return null;
+    const read = (part: string): unknown => {
+      const file = join(dirname(id), `${part}.json`);
+      this.addWatchFile(file);
+      return JSON.parse(readFileSync(file, 'utf8'));
+    };
+    const parts = ['vocab', 'grammar', 'dialogues', 'exercises', 'lessons'];
+    const unit = unitSchema.parse({
+      ...(read('unit') as object),
+      ...Object.fromEntries(parts.map((part) => [part, read(part)])),
+    });
+    // O browser lê uma cadeia de JSON mais depressa do que um objeto escrito em JavaScript.
+    const text = JSON.stringify(JSON.stringify(unit));
+    return { code: `export default JSON.parse(${text})`, moduleType: 'js' };
+  },
+});
+
+/**
  * `--mode e2e`: a mesma app com o curso pequeno que `e2e/writeSampleCourse.ts` escreve. Só para os testes no
  * browser: nada daí entra na app publicada.
  */
@@ -79,6 +105,7 @@ export default defineConfig(({ mode }) => ({
   envDir: '../..',
   define: { __APP_VERSION__: JSON.stringify(packageJson.version) },
   plugins: [
+    wholeUnit(),
     tanstackRouter({ target: 'react', autoCodeSplitting: true }),
     react(),
     lingui({ cwd: import.meta.dirname }),
