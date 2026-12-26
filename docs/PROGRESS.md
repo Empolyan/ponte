@@ -20,9 +20,9 @@
 | 1       | Unidades 2 a 4, revisão diária, exportar e importar | Aprovada e publicada |
 | 2       | Unidades 5 a 7                                      | Aprovada e publicada |
 | 3       | Unidades 8 a 10                                     | Aprovada e publicada |
-| 4       | Unidades 11 e 12, exame de nível                    | Pronta, por aprovar  |
+| 4       | Unidades 11 e 12, exame de nível                    | Aprovada e publicada |
 
-### Entrega 4 (por aprovar)
+### Entrega 4 (aprovada)
 
 **Feito**
 
