@@ -1,6 +1,7 @@
 import { useLingui } from '@lingui/react';
-import type { Side } from '@ponte/core';
+import type { Side, WordDifference } from '@ponte/core';
 import { useEffect, useRef, type ReactNode } from 'react';
+import { DifferenceNote } from './DifferenceNote.tsx';
 import { Icon } from './Icon.tsx';
 import { RichText } from './RichText.tsx';
 import { SideText } from './SideText.tsx';
@@ -16,6 +17,8 @@ interface FeedbackProps {
   /** Resposta. Na língua-alvo, aceita marcas. */
   answer?: string;
   answerSide?: Side;
+  /** O que na resposta não é o que a pessoa escreveu. */
+  differences?: readonly WordDifference[];
   /** Explicação do curso, com `[[ ]]`. */
   explanation?: string;
   /** Extras entre a explicação e as ações: `MissingMarks`, botões de som. */
@@ -36,6 +39,7 @@ export function Feedback({
   answerLabel,
   answer,
   answerSide = 'target',
+  differences = [],
   explanation,
   children,
   actions,
@@ -83,7 +87,9 @@ export function Feedback({
                   className="text-title font-strong"
                   text={answer}
                   side={answerSide}
+                  differences={differences.filter(({ kind }) => kind !== 'extra')}
                 />
+                <DifferenceNote differences={differences} side={answerSide} />
               </div>
             )}
             {explanation && (

@@ -2,6 +2,7 @@ import { useLingui } from '@lingui/react';
 import type { SessionPlan, Unit } from '@ponte/core';
 import { Button } from '../../components/Button.tsx';
 import { TargetText } from '../../components/TargetText.tsx';
+import { useScoreFormat } from '../progress/useScoreFormat.ts';
 
 interface TestIntroProps {
   plan: SessionPlan;
@@ -12,9 +13,7 @@ interface TestIntroProps {
 /** O que esperar do teste, antes da primeira pergunta. */
 export function TestIntro({ plan, unit, onStart }: TestIntroProps) {
   const { i18n } = useLingui();
-  const needed = new Intl.NumberFormat(i18n.locale, { style: 'percent' }).format(
-    plan.passingScore ?? 0,
-  );
+  const needed = useScoreFormat()(plan.passingScore ?? 0);
   const facts = [
     i18n._('testIntro.questions', { count: plan.steps.length }),
     i18n._('testIntro.score', { needed }),

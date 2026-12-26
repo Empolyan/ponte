@@ -1,0 +1,2014 @@
+[
+  {
+    "id": "a1-u09.ex.001",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u09.v.acum", "a1-u09.v.ora", "a1-u03.v.noua"],
+      "grammar": []
+    },
+    "prompt": "Acum e ora nouă.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Agora é uma hora nova.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Agora são nove horas.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Agora são dezanove horas.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[E ora nouă]] é «são nove horas», com o verbo no singular. [[Nouă]] também é «nova», mas aqui é o número. Dezanove é [[nouăsprezece]]."
+  },
+  {
+    "id": "a1-u09.ex.002",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": ["a1-u09.v.ora", "a1-u09.v.sfert", "a1-u09.v.jumatate", "a1-u09.v.fara"],
+      "grammar": ["a1-u09.g.horas"]
+    },
+    "pairs": [
+      {
+        "target": "ora două",
+        "source": "2:00"
+      },
+      {
+        "target": "două și zece",
+        "source": "2:10"
+      },
+      {
+        "target": "două și un sfert",
+        "source": "2:15"
+      },
+      {
+        "target": "două și jumătate",
+        "source": "2:30"
+      },
+      {
+        "target": "trei fără un sfert",
+        "source": "2:45"
+      },
+      {
+        "target": "trei fără zece",
+        "source": "2:50"
+      }
+    ],
+    "explanation": "Até às duas e meia, os minutos juntam-se às duas, com [[și]]. Depois, conta-se o que falta para as três: [[trei fără un sfert]], [[trei fără zece]]."
+  },
+  {
+    "id": "a1-u09.ex.003",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u09.v.ora", "a1-u04.v.doisprezece"],
+      "grammar": ["a1-u09.g.horas"]
+    },
+    "template": "E ora {1}.",
+    "translation": "São doze horas.",
+    "options": [
+      {
+        "id": "a",
+        "text": "doisprezece",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "douăsprezece",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "două",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Oră]] é feminino e pede a forma feminina do número: [[douăsprezece]]. [[Doisprezece]] é o masculino, e [[două]] são só duas."
+  },
+  {
+    "id": "a1-u09.ex.004",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u09.v.cat-e-ceasul", "a1-u09.v.jumatate"],
+      "grammar": ["a1-u09.g.horas"]
+    },
+    "template": "— Cât e {1}?\n— E șapte și {2}.",
+    "translation": "— Que horas são?\n— São sete e meia.",
+    "blanks": [
+      {
+        "answers": ["ceasul", "ora"]
+      },
+      {
+        "answers": ["jumătate", "jumate", "treizeci", "30"]
+      }
+    ],
+    "explanation": "«Que horas são?» é, à letra, «quanto é o relógio?»: [[ceasul]], com artigo. «Meia» é só [[jumătate]], sem artigo; o quarto é que o leva: [[un sfert]]."
+  },
+  {
+    "id": "a1-u09.ex.005",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u09.v.acum", "a1-u09.v.sfert", "a1-u09.v.fara", "a1-u03.v.cinci"],
+      "grammar": ["a1-u09.g.horas"]
+    },
+    "prompt": "Agora são cinco menos um quarto.",
+    "bank": ["sunt", "cinci", "acum", "un", "și", "patru", "e", "sfert", "fără"],
+    "answers": [
+      ["acum", "e", "cinci", "fără", "un", "sfert"],
+      ["e", "cinci", "fără", "un", "sfert", "acum"],
+      ["e", "acum", "cinci", "fără", "un", "sfert"]
+    ],
+    "sentence": "Acum e cinci fără un sfert.",
+    "explanation": "A hora vem primeiro, e só depois o que falta para lá chegar: [[cinci fără un sfert]]. O verbo fica no singular: «[[e]]», e não «[[sunt]]»."
+  },
+  {
+    "id": "a1-u09.ex.006",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u09.v.sfert", "a1-u03.v.opt"],
+      "grammar": ["a1-u09.g.horas"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "São oito e um quarto.",
+    "answers": [
+      "E opt și un sfert.",
+      "(E|Este) (ora |ceasul |)(opt|8) și (un sfert|cincisprezece|15|cincisprezece minute|15 minute).",
+      "Ora (e|este) (opt|8) și (un sfert|cincisprezece|15|cincisprezece minute|15 minute).",
+      "(E|Este) (ora |ceasul |)(8:15|08:15|20:15).",
+      "Ora (e|este) (8:15|08:15|20:15)."
+    ],
+    "explanation": "«São» diz-se no singular, «[[e]]» ou «[[este]]». «E um quarto» é [[și un sfert]]: [[sfert]] é neutro e leva [[un]]."
+  },
+  {
+    "id": "a1-u09.ex.007",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u09.v.cat-e-ceasul",
+        "a1-u09.v.jumatate",
+        "a1-u09.v.sfert",
+        "a1-u09.v.fara",
+        "a1-u09.v.acum",
+        "a1-u08.v.tren"
+      ],
+      "grammar": ["a1-u09.g.horas"]
+    },
+    "transcript": [
+      {
+        "target": "Scuzați-mă, cât e ceasul?",
+        "source": "Desculpe, que horas são?"
+      },
+      {
+        "target": "E nouă și jumătate.",
+        "source": "São nove e meia."
+      },
+      {
+        "target": "Trenul pleacă acum?",
+        "source": "O comboio parte agora?"
+      },
+      {
+        "target": "Nu, pleacă la zece fără un sfert.",
+        "source": "Não, parte às dez menos um quarto."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que horas são?",
+        "options": [
+          {
+            "id": "a",
+            "text": "9:15",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "9:30",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "10:30",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "A que horas parte o comboio?",
+        "options": [
+          {
+            "id": "a",
+            "text": "9:45",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "10:15",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "9:30",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Nouă și jumătate]] são nove e meia. O comboio parte [[la zece fără un sfert]]: falta um quarto de hora para as dez."
+  },
+  {
+    "id": "a1-u09.ex.008",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u09.v.minut", "a1-u08.v.a-astepta"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Esperamos dez minutos.",
+    "answers": ["Așteptăm zece minute.", "(Noi )așteptăm (zece|10) minute."],
+    "explanation": "[[Minut]] é neutro e faz [[minute]] no plural. «Esperamos» é [[așteptăm]], em [[-ăm]]. Até dezanove não há «[[de]]»."
+  },
+  {
+    "id": "a1-u09.ex.009",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u09.v.fix", "a1-u08.v.a-pleca", "a1-u08.v.tren"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Trenul pleacă la zece fix.",
+    "answers": [
+      "O comboio parte às dez em ponto.",
+      "O comboio (parte|sai|vai partir|vai sair) às (dez|10|dez horas|10 horas|10h|10 h|10h00|10:00|22h|22h00|22:00) (em ponto|certas).",
+      "O comboio (parte|sai|vai partir|vai sair) (exatamente|precisamente) às (dez|10|dez horas|10 horas|10h|10h00|10:00).",
+      "Às (dez|10|dez horas|10 horas|10h|10h00|10:00) em ponto (parte|sai) o comboio."
+    ],
+    "explanation": "[[Fix]], depois da hora, é «em ponto». «Às» diz-se com [[la]]."
+  },
+  {
+    "id": "a1-u09.ex.010",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u09.v.ora", "a1-u09.v.sfert", "a1-u04.v.doisprezece"],
+      "grammar": ["a1-u09.g.horas"]
+    },
+    "phrase": {
+      "target": "E ora douăsprezece și un sfert.",
+      "source": "É meio-dia e um quarto."
+    },
+    "alternatives": ["E ora 12 și un sfert."],
+    "explanation": "As horas são femininas: ouve-se [[douăsprezece]], e não [[doisprezece]]. [[Sfert]] começa por «sf», sem vogal antes."
+  },
+  {
+    "id": "a1-u09.ex.011",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u09.v.cat-e-ceasul", "a1-u07.v.scuzati-ma"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Scuzați-mă, cât e ceasul?",
+      "source": "Desculpe, que horas são?"
+    },
+    "alternatives": ["Scuzați-mă, cât este ceasul?"],
+    "explanation": "Em [[cât]], o [[â]] soa como o «e» de «de». [[Ceasul]] começa pelo «tch» de «tchau» e tem duas sílabas."
+  },
+  {
+    "id": "a1-u09.ex.012",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u09.v.la-ce-ora", "a1-u08.v.a-pleca", "a1-u08.v.autobuz"],
+      "grammar": []
+    },
+    "prompt": "Queres saber a que horas parte o autocarro. O que perguntas?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cât e ceasul?",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "La ce oră pleacă autobuzul?",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "La ce oră ajunge autobuzul?",
+        "correct": false
+      }
+    ],
+    "explanation": "«A que horas» é [[la ce oră]]. [[Cât e ceasul?]] pergunta que horas são agora, e [[ajunge]] é «chega»."
+  },
+  {
+    "id": "a1-u09.ex.013",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u09.v.dimineata",
+        "a1-u09.v.pranz",
+        "a1-u09.v.dupa-amiaza",
+        "a1-u09.v.seara",
+        "a1-u09.v.noapte",
+        "a1-u09.v.tarziu"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "dimineață",
+        "source": "manhã"
+      },
+      {
+        "target": "prânz",
+        "source": "almoço"
+      },
+      {
+        "target": "după-amiază",
+        "source": "tarde (parte do dia)"
+      },
+      {
+        "target": "seară",
+        "source": "noite (antes de ir dormir)"
+      },
+      {
+        "target": "noapte",
+        "source": "noite (enquanto se dorme)"
+      },
+      {
+        "target": "târziu",
+        "source": "tarde (não cedo)"
+      }
+    ],
+    "explanation": "O português diz «tarde» e «noite» para duas coisas cada. Em romeno, [[târziu]] é o contrário de «cedo», e [[seară]] acaba quando se vai dormir."
+  },
+  {
+    "id": "a1-u09.ex.014",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u09.v.dimineata", "a1-u06.v.radio"],
+      "grammar": ["a1-u09.g.a-que-horas"]
+    },
+    "template": "{1} ascult radio.",
+    "translation": "De manhã ouço rádio.",
+    "options": [
+      {
+        "id": "a",
+        "text": "În dimineață",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Dimineața",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "La dimineața",
+        "correct": false
+      }
+    ],
+    "explanation": "A parte do dia vem sozinha, sem [[în]] nem [[la]]. O artigo do fim chega: [[dimineața]]."
+  },
+  {
+    "id": "a1-u09.ex.015",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u09.v.dimineata", "a1-u09.v.dupa-amiaza", "a1-u09.v.seara", "a1-u09.v.noapte"],
+      "grammar": ["a1-u09.g.a-que-horas"]
+    },
+    "lemma": "dimineață, după-amiază, seară, noapte",
+    "instruction": "Escreve em que parte do dia.",
+    "cells": [
+      {
+        "label": "de manhã",
+        "labelSide": "source",
+        "answers": ["dimineața", "de dimineață"]
+      },
+      {
+        "label": "à tarde",
+        "labelSide": "source",
+        "answers": ["după-amiaza", "după-amiază"]
+      },
+      {
+        "label": "à noite, antes de ir dormir",
+        "labelSide": "source",
+        "answers": ["seara"]
+      },
+      {
+        "label": "de noite, a dormir",
+        "labelSide": "source",
+        "answers": ["noaptea"]
+      }
+    ],
+    "explanation": "O mais simples é o artigo no fim, sem preposição: o «[[ă]]» final passa a «[[a]]», e [[noapte]] junta um [[-a]]. Também existem [[de dimineață]] e [[după-amiază]], sem artigo."
+  },
+  {
+    "id": "a1-u09.ex.016",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u09.v.dimineata", "a1-u08.v.tren", "a1-u08.v.a-pleca"],
+      "grammar": ["a1-u09.g.a-que-horas"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O comboio parte às sete da manhã.",
+    "answers": [
+      "Trenul pleacă la șapte dimineața.",
+      "Trenul pleacă la (ora |orele |)(șapte|7|7:00|07:00) (dimineața|de dimineață).",
+      "Trenul pleacă (dimineața|de dimineață) la (ora |orele |)(șapte|7|7:00|07:00).",
+      "La (ora |orele |)(șapte|7|7:00|07:00) (dimineața|de dimineață) pleacă trenul.",
+      "Dimineața, la (ora |orele |)(șapte|7|7:00|07:00) pleacă trenul.",
+      "Dimineața, trenul pleacă la (ora |orele |)(șapte|7|7:00|07:00)."
+    ],
+    "explanation": "«Às sete» é [[la șapte]]. Para «da manhã» basta [[dimineața]], depois da hora, com o artigo no fim."
+  },
+  {
+    "id": "a1-u09.ex.017",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u09.v.la-ce-ora", "a1-u09.v.tarziu", "a1-u09.v.seara", "a1-u09.v.pranz"],
+      "grammar": ["a1-u09.g.a-que-horas"]
+    },
+    "transcript": [
+      {
+        "target": "La ce oră ajungi acasă, Radu?",
+        "source": "A que horas chegas a casa, Radu?"
+      },
+      {
+        "target": "Târziu: la nouă seara.",
+        "source": "Tarde: às nove da noite."
+      },
+      {
+        "target": "Și la prânz?",
+        "source": "E ao almoço?"
+      },
+      {
+        "target": "La prânz sunt la birou.",
+        "source": "Ao almoço estou no escritório."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "A que horas chega o Radu a casa?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Às nove da manhã",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Às dez da noite",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Às nove da noite",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Onde está ao almoço?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No escritório",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Em casa",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Num café",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[La nouă seara]] são as nove da noite; da manhã seria [[la nouă dimineața]]. [[La prânz]] é «ao almoço», e aí está [[la birou]]."
+  },
+  {
+    "id": "a1-u09.ex.018",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u09.v.pranz", "a1-u06.v.a-lucra", "a1-u03.v.noua"],
+      "grammar": ["a1-u09.g.a-que-horas"]
+    },
+    "prompt": "Trabalho das nove até ao almoço.",
+    "bank": ["lucru", "prânz", "din", "prânzul", "până", "lucrez", "nouă", "de", "la", "la"],
+    "answers": [
+      ["lucrez", "de", "la", "nouă", "până", "la", "prânz"],
+      ["de", "la", "nouă", "până", "la", "prânz", "lucrez"],
+      ["lucrez", "de", "la", "nouă", "la", "prânz"],
+      ["de", "la", "nouă", "la", "prânz", "lucrez"]
+    ],
+    "sentence": "Lucrez de la nouă până la prânz.",
+    "explanation": "[[La]] aparece no princípio e no fim: [[de la nouă până la prânz]]. Depois dele, [[prânz]] vem sem artigo. [[Lucru]] é «coisa»; «trabalho», do verbo, é [[lucrez]]."
+  },
+  {
+    "id": "a1-u09.ex.019",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u09.v.dimineata", "a1-u09.v.seara", "a1-u06.v.a-lucra", "a1-u06.v.a-citi"],
+      "grammar": ["a1-u09.g.a-que-horas"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Dimineața lucrez și seara citesc.",
+    "answers": [
+      "De manhã trabalho e à noite leio.",
+      "(De manhã|Pela manhã) (eu )trabalho(,| e|, e) (à noite|de noite|às noites|ao serão|ao fim do dia|ao fim da tarde) (eu )leio.",
+      "Às manhãs (eu )trabalho(,| e|, e) (à noite|de noite|às noites|ao serão|ao fim do dia|ao fim da tarde) (eu )leio.",
+      "(Eu )trabalho (de manhã|pela manhã) e leio (à noite|de noite|ao serão|ao fim do dia|ao fim da tarde).",
+      "(Eu )trabalho (de manhã|pela manhã) e (à noite|de noite|ao serão) leio.",
+      "(De manhã|Pela manhã) (eu )trabalho e leio (à noite|de noite|ao serão|ao fim do dia|ao fim da tarde)."
+    ],
+    "explanation": "[[Dimineața]] é «de manhã» e [[seara]] é «à noite»: em português entram as preposições que o romeno não tem."
+  },
+  {
+    "id": "a1-u09.ex.020",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": [
+        "a1-u09.v.la-ce-ora",
+        "a1-u09.v.devreme",
+        "a1-u09.v.dimineata",
+        "a1-u08.v.a-ajunge"
+      ],
+      "grammar": ["a1-u09.g.a-que-horas"]
+    },
+    "template": "— La ce oră {1} la birou?\n— Devreme: la opt {2}.",
+    "translation": "— A que horas chegas ao escritório?\n— Cedo: às oito da manhã.",
+    "blanks": [
+      {
+        "answers": ["ajungi", "ajungi tu"]
+      },
+      {
+        "answers": ["dimineața", "de dimineață"]
+      }
+    ],
+    "explanation": "«Chegas» é [[ajungi]], com a terminação de [[tu]]. «Da manhã» diz-se [[dimineața]], com o artigo no fim."
+  },
+  {
+    "id": "a1-u09.ex.021",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u09.v.dupa-amiaza", "a1-u08.v.avion", "a1-u08.v.a-ajunge"],
+      "grammar": ["a1-u09.g.a-que-horas"]
+    },
+    "phrase": {
+      "target": "Avionul ajunge la trei după-amiaza.",
+      "source": "O avião chega às três da tarde."
+    },
+    "alternatives": ["Avionul ajunge la (3|3:00) după-amiaza."],
+    "explanation": "[[După-amiaza]] escreve-se com hífen e aqui acaba em [[a]]: é o artigo que faz as vezes do nosso «da»."
+  },
+  {
+    "id": "a1-u09.ex.022",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u09.v.la-ce-ora", "a1-u08.v.tren", "a1-u08.v.a-pleca"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "La ce oră pleacă trenul?",
+      "source": "A que horas parte o comboio?"
+    },
+    "alternatives": [],
+    "explanation": "Em [[oră]], a força está no «[[o]]»: «Ô-ră». [[Pleacă]] tem duas sílabas, com [[ea]] de uma só vez."
+  },
+  {
+    "id": "a1-u09.ex.023",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u09.v.a-veni", "a1-u09.v.diseara", "a1-u09.v.sigur"],
+      "grammar": []
+    },
+    "prompt": "Um amigo quer saber se vais ter com ele hoje à noite. Vais, com certeza. O que respondes?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sigur, vii diseară!",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Sigur, vin diseară!",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Nu, diseară sunt ocupat.",
+        "correct": false
+      }
+    ],
+    "explanation": "Falas de ti: [[vin]]. [[Vii]] é «vens». Onde nós dizemos «vou», o romeno diz «venho», porque vais ter com quem te pergunta. [[Ocupat]] é «ocupado»."
+  },
+  {
+    "id": "a1-u09.ex.024",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u09.v.a-veni", "a1-u09.v.maine"],
+      "grammar": ["a1-u09.g.irregulares"]
+    },
+    "template": "Tiago {1} mâine la Cluj.",
+    "translation": "O Tiago vem amanhã a Cluj.",
+    "options": [
+      {
+        "id": "a",
+        "text": "vin",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "vii",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "vine",
+        "correct": true
+      }
+    ],
+    "explanation": "Fala-se do Tiago: a forma acaba em [[-e]]. [[Vin]] é para [[eu]] e para [[ei]], e [[vii]] é para [[tu]]."
+  },
+  {
+    "id": "a1-u09.ex.025",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u09.v.a-da"],
+      "grammar": ["a1-u09.g.irregulares"]
+    },
+    "lemma": "a da",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["dau"]
+      },
+      {
+        "label": "tu",
+        "answers": ["dai"]
+      },
+      {
+        "label": "el",
+        "answers": ["dă"]
+      },
+      {
+        "label": "noi",
+        "answers": ["dăm"]
+      },
+      {
+        "label": "voi",
+        "answers": ["dați"]
+      }
+    ],
+    "explanation": "Faz-se como [[a sta]], com [[d]] no lugar de «st»: [[stau]], [[dau]]; [[stă]], [[dă]]. Só [[el]] e [[noi]] têm [[ă]]."
+  },
+  {
+    "id": "a1-u09.ex.026",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u09.v.a-sti", "a1-u02.v.unde"],
+      "grammar": ["a1-u09.g.irregulares"]
+    },
+    "template": "— Ana, {1} unde este Mihai?\n— Nu, nu {2}.",
+    "translation": "— Ana, sabes onde está o Mihai?\n— Não, não sei.",
+    "blanks": [
+      {
+        "answers": ["știi", "știi tu", "tu știi"]
+      },
+      {
+        "answers": ["știu"]
+      }
+    ],
+    "explanation": "A pergunta é para [[tu]]: [[știi]], com dois [[i]]. A resposta é de [[eu]]: [[știu]]."
+  },
+  {
+    "id": "a1-u09.ex.027",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u09.v.diseara", "a1-u09.v.a-sta", "a1-u05.v.acasa"],
+      "grammar": ["a1-u09.g.irregulares"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Hoje à noite fico em casa.",
+    "answers": [
+      "Diseară stau acasă.",
+      "(Diseară|Deseară|Astă-seară|În seara asta|În seara aceasta|În această seară) (eu )(stau|rămân) acasă.",
+      "(Eu )(stau|rămân) acasă (diseară|deseară|astă-seară|în seara asta|în seara aceasta|în această seară).",
+      "(Eu )(stau|rămân) (diseară|deseară|astă-seară|în seara asta|în seara aceasta|în această seară) acasă.",
+      "Eu (diseară|deseară|astă-seară|în seara asta|în seara aceasta|în această seară) (stau|rămân) acasă."
+    ],
+    "explanation": "«Hoje à noite» é uma só palavra: [[diseară]]. «Fico» é [[stau]], e «em casa» é [[acasă]], sem [[la]] nem [[în]]."
+  },
+  {
+    "id": "a1-u09.ex.028",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u09.v.a-sta",
+        "a1-u09.v.a-sti",
+        "a1-u09.v.a-da",
+        "a1-u09.v.maine",
+        "a1-u08.v.a-pleca"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Mihai, vii la lecție?",
+        "source": "Mihai, vens à aula?"
+      },
+      {
+        "target": "Nu, stau acasă. Mâine plec la București.",
+        "source": "Não, fico em casa. Amanhã parto para Bucareste."
+      },
+      {
+        "target": "Și Ana?",
+        "source": "E a Ana?"
+      },
+      {
+        "target": "Nu știu. Dau un telefon acum.",
+        "source": "Não sei. Vou telefonar agora."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "O que faz hoje o Mihai?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Vai à aula",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Fica em casa",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Parte para Bucareste",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "A Ana vai à aula?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sim",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Não",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "O Mihai não sabe",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Stau acasă]] é «fico em casa»: a viagem é só [[mâine]]. Sobre a Ana, o Mihai diz [[nu știu]], e vai telefonar: [[dau un telefon]]."
+  },
+  {
+    "id": "a1-u09.ex.029",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u09.v.a-veni", "a1-u09.v.maine", "a1-u08.v.tren", "a1-u02.v.ele"],
+      "grammar": ["a1-u09.g.irregulares"]
+    },
+    "prompt": "Elas vêm amanhã de comboio.",
+    "bank": ["cu", "vin", "mâine", "el", "ele", "vine", "tren", "trenul"],
+    "answers": [
+      ["ele", "vin", "mâine", "cu", "trenul"],
+      ["mâine", "ele", "vin", "cu", "trenul"],
+      ["ele", "vin", "cu", "trenul", "mâine"],
+      ["ele", "mâine", "vin", "cu", "trenul"],
+      ["mâine", "vin", "ele", "cu", "trenul"],
+      ["vin", "mâine", "cu", "trenul"],
+      ["mâine", "vin", "cu", "trenul"],
+      ["vin", "cu", "trenul", "mâine"],
+      ["vin", "ele", "mâine", "cu", "trenul"],
+      ["cu", "trenul", "vin", "ele", "mâine"]
+    ],
+    "sentence": "Ele vin mâine cu trenul.",
+    "explanation": "«Elas» é «[[ele]]», e o verbo tem então a forma de [[eu]]: [[vin]]. [[El vine]] é «ele vem». Depois de [[cu]], o comboio leva artigo."
+  },
+  {
+    "id": "a1-u09.ex.030",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u09.v.a-da", "a1-u04.v.telefon", "a1-u05.v.acasa"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Dau un telefon acasă.",
+    "answers": [
+      "Telefono para casa.",
+      "(Eu )(telefono|ligo|estou a telefonar|estou a ligar|vou telefonar|vou ligar) para casa.",
+      "(Eu )(faço|dou|vou fazer|vou dar) um telefonema para casa.",
+      "(Eu )(faço|vou fazer) uma chamada para casa."
+    ],
+    "explanation": "[[A da un telefon]] é «telefonar», e não oferecer um telemóvel. [[Acasă]] é aqui «para casa»."
+  },
+  {
+    "id": "a1-u09.ex.031",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u09.v.a-sti", "a1-u09.v.cat-e-ceasul"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Știi cât e ceasul?",
+      "source": "Sabes que horas são?"
+    },
+    "alternatives": [],
+    "explanation": "Em [[cât]], no meio da palavra, escreve-se [[â]], e não [[î]]. [[Știi]] tem dois [[i]], porque o «i» se ouve inteiro."
+  },
+  {
+    "id": "a1-u09.ex.032",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u09.v.sigur", "a1-u09.v.a-veni", "a1-u09.v.maine"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Sigur, vin mâine!",
+      "source": "Claro, vou amanhã! (a quem te convida)"
+    },
+    "alternatives": [],
+    "explanation": "Em [[sigur]], a força está no [[i]] e o «s» é o de «sol». Em [[vin]], ouve-se o «n» e a vogal não fica nasal."
+  },
+  {
+    "id": "a1-u09.ex.033",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u09.v.inchis", "a1-u06.v.sambata", "a1-u06.v.duminica"],
+      "grammar": []
+    },
+    "prompt": "Luni–Vineri\n9–18\nSâmbătă\n10–14\nDuminică\nînchis",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "No sábado fecha às seis da tarde.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "No sábado fecha às duas da tarde.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "No domingo abre às dez.",
+        "correct": false
+      }
+    ],
+    "explanation": "De segunda a sexta está aberto até às 18. No sábado, [[sâmbătă]], é das 10 às 14, ou seja, até às duas da tarde. No domingo está [[închis]], «fechado»."
+  },
+  {
+    "id": "a1-u09.ex.034",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u09.v.deschis", "a1-u07.v.farmacie"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "template": "Farmacia este {1}.",
+    "translation": "A farmácia está aberta.",
+    "options": [
+      {
+        "id": "a",
+        "text": "deschis",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "deschisă",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "deschise",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Farmacie]] é feminino e está no singular: o adjetivo acaba em [[ă]]. [[Deschis]] é para masculinos e neutros, e [[deschise]] é plural."
+  },
+  {
+    "id": "a1-u09.ex.035",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u09.v.program", "a1-u09.v.inchis", "a1-u06.v.de-luni-pana-vineri"],
+      "grammar": ["a1-u09.g.a-que-horas"]
+    },
+    "transcript": [
+      {
+        "target": "Bună ziua! Ce program aveți?",
+        "source": "Boa tarde! Que horário têm?"
+      },
+      {
+        "target": "De luni până vineri, de la nouă până la opt.",
+        "source": "De segunda a sexta-feira, das nove às oito."
+      },
+      {
+        "target": "Și sâmbătă?",
+        "source": "E no sábado?"
+      },
+      {
+        "target": "Sâmbătă, de la zece până la trei. Duminică este închis.",
+        "source": "No sábado, das dez às três. No domingo está fechado."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "A que horas fecha a loja na terça-feira?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Às oito",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Às três",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Às nove",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quando está fechada todo o dia?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No sábado",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "No domingo",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Na segunda-feira",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[De la nouă până la opt]] vale [[de luni până vineri]], e a terça está lá no meio. No sábado fecha às três, e no domingo [[este închis]]."
+  },
+  {
+    "id": "a1-u09.ex.036",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u09.v.a-incepe"],
+      "grammar": ["a1-u07.g.verbos-e"]
+    },
+    "lemma": "a începe",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["încep"]
+      },
+      {
+        "label": "tu",
+        "answers": ["începi"]
+      },
+      {
+        "label": "ea",
+        "answers": ["începe"]
+      },
+      {
+        "label": "noi",
+        "answers": ["începem"]
+      },
+      {
+        "label": "voi",
+        "answers": ["începeți"]
+      }
+    ],
+    "explanation": "É como [[a merge]]: nada com [[eu]], e depois [[-i]], [[-e]], [[-em]] e [[-eți]]. No início da palavra escreve-se [[î]]."
+  },
+  {
+    "id": "a1-u09.ex.037",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u09.v.a-incepe", "a1-u09.v.a-termina", "a1-u06.v.lectie"],
+      "grammar": ["a1-u09.g.a-que-horas"]
+    },
+    "template": "Lecția {1} la cinci, dar eu {2} la șase.",
+    "translation": "A aula começa às cinco, mas eu acabo às seis.",
+    "blanks": [
+      {
+        "answers": ["începe"]
+      },
+      {
+        "answers": ["termin"]
+      }
+    ],
+    "explanation": "A aula [[începe]]: é a forma de [[ea]]. [[Termin]] é a de [[eu]] e acaba na consoante, sem [[-ez]]."
+  },
+  {
+    "id": "a1-u09.ex.038",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u09.v.deschis", "a1-u07.v.biblioteca"],
+      "grammar": ["a1-u09.g.a-que-horas", "a1-u05.g.adjetivo"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "A biblioteca está aberta das nove às oito.",
+    "answers": [
+      "Biblioteca este deschisă de la nouă până la opt.",
+      "Biblioteca( este| e|-i) deschisă de la (ora |)(nouă|9) (până la|la) (ora |)(opt|8).",
+      "Biblioteca( este| e|-i) deschisă de la (nouă|9|ora nouă|ora 9) (până la|la) (opt|8|ora opt|ora 8) seara.",
+      "Biblioteca( este| e|-i) deschisă de la (nouă|9|ora nouă|ora 9) dimineața (până la|la) (opt|8|ora opt|ora 8)( seara|).",
+      "Biblioteca( este| e|-i) deschisă de la (ora |)(9|9:00|09:00) (până la|la) (ora |)(20|20:00).",
+      "Biblioteca( este| e|-i) deschisă de la (ora |)9:00( dimineața|) (până la|la) (ora |)8:00( seara|).",
+      "Biblioteca( este| e|-i) deschisă de la (ora |)nouă (până la|la) (ora |)douăzeci.",
+      "Biblioteca( este| e|-i) deschisă între (orele |)(nouă|9|9:00|09:00) și (opt|8|8:00|20|20:00).",
+      "Biblioteca( este| e|-i) deschisă între (nouă|9) dimineața și (opt|8) seara.",
+      "De la (nouă|9) (până la|la) (opt|8|20) (biblioteca este deschisă|biblioteca e deschisă|este deschisă biblioteca|e deschisă biblioteca).",
+      "(Este|E) deschisă biblioteca de la (nouă|9) (până la|la) (opt|8|20)."
+    ],
+    "explanation": "[[Bibliotecă]] é feminino: [[deschisă]], com [[ă]]. A segunda hora também leva [[la]]: [[de la nouă până la opt]]. Em algarismos, as oito da noite são 8 ou 20."
+  },
+  {
+    "id": "a1-u09.ex.039",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u09.v.intarziere", "a1-u09.v.minut", "a1-u08.v.tren", "a1-u04.v.douazeci"],
+      "grammar": ["a1-u04.g.numeros-de"]
+    },
+    "prompt": "O comboio tem vinte minutos de atraso.",
+    "bank": ["de", "este", "tren", "ore", "trenul", "douăzeci", "întârziere", "minute", "are"],
+    "answers": [
+      ["trenul", "are", "douăzeci", "de", "minute", "întârziere"],
+      ["trenul", "are", "întârziere", "douăzeci", "de", "minute"],
+      ["are", "trenul", "douăzeci", "de", "minute", "întârziere"]
+    ],
+    "sentence": "Trenul are douăzeci de minute întârziere.",
+    "explanation": "O atraso «tem-se»: [[are]]. A partir de vinte entra «[[de]]» antes do nome: [[douăzeci de minute]]. Aqui, o nosso «de atraso» fica só [[întârziere]]. [[Ore]] são horas."
+  },
+  {
+    "id": "a1-u09.ex.040",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u09.v.a-incepe", "a1-u09.v.sfert", "a1-u09.v.fara", "a1-u06.v.lectie"],
+      "grammar": ["a1-u09.g.horas"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Lecția începe la patru fără un sfert.",
+    "answers": [
+      "A aula começa às quatro menos um quarto.",
+      "A (aula|lição) (começa|vai começar) às (quatro|4) menos (um quarto|quinze|15).",
+      "A (aula|lição) (começa|vai começar) a um quarto para as (quatro|4).",
+      "A (aula|lição) (começa|vai começar) às (três|3) e (quarenta e cinco|45|três quartos).",
+      "A (aula|lição) (começa|vai começar) às (3:45|3h45|03:45|03h45|15:45|15h45|quinze e quarenta e cinco|15 e 45).",
+      "Às (quatro menos um quarto|4 menos um quarto|quatro menos quinze|4 menos 15|três e quarenta e cinco|3:45|3h45|15:45|15h45) começa a (aula|lição)."
+    ],
+    "explanation": "[[Patru fără un sfert]] é um quarto de hora antes das quatro, e não depois. [[Începe]] é «começa»."
+  },
+  {
+    "id": "a1-u09.ex.041",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u09.v.program"],
+      "grammar": ["a1-u09.g.a-que-horas"]
+    },
+    "phrase": {
+      "target": "Programul este de la nouă până la cinci.",
+      "source": "O horário é das nove às cinco."
+    },
+    "alternatives": ["Programul este de la (nouă|9|9:00) până la (cinci|5|5:00)."],
+    "explanation": "[[Programul]] leva artigo: ouve-se «ul» no fim. Em [[până]], a primeira vogal é [[â]] e a segunda é [[ă]]."
+  },
+  {
+    "id": "a1-u09.ex.042",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u09.v.inchis", "a1-u07.v.magazin", "a1-u06.v.duminica"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Duminică, magazinul este închis.",
+      "source": "No domingo, a loja está fechada."
+    },
+    "alternatives": ["Duminică, magazinul e închis."],
+    "explanation": "[[Închis]] começa por [[î]], com o «n» bem dito, e acaba no «s» de «sol». Em [[magazinul]], a força está no [[i]]."
+  },
+  {
+    "id": "a1-u09.ex.043",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u09.v.ne-vedem", "a1-u09.v.pe-maine", "a1-u03.v.sapte"],
+      "grammar": []
+    },
+    "prompt": "Combinaste com o Andrei um encontro para amanhã às sete. Como te despedes?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pe mâine! Ne vedem la șase!",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Pe mâine! Ne vedem la șapte!",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Pe mâine! Plecăm la șapte!",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Pe mâine]] é «até amanhã» e [[ne vedem]] é «encontramo-nos». Sete é [[șapte]], com «pt»; seis é [[șase]]. [[Plecăm]] é «partimos»."
+  },
+  {
+    "id": "a1-u09.ex.044",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u09.v.mesaj", "a1-u08.v.de-la"],
+      "grammar": []
+    },
+    "template": "Am un mesaj {1} Andrei.",
+    "translation": "Tenho uma mensagem do Andrei.",
+    "options": [
+      {
+        "id": "a",
+        "text": "din",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "de la",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "de",
+        "correct": false
+      }
+    ],
+    "explanation": "A mensagem vem de uma pessoa, e não de dentro de um espaço: [[de la]], e não [[din]]. «[[De]]» sozinho não chega."
+  },
+  {
+    "id": "a1-u09.ex.045",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u09.v.concert", "a1-u09.v.a-incepe", "a1-u09.v.a-veni"],
+      "grammar": []
+    },
+    "template": "Bună, Ana!\nSâmbătă este un {1} în parc.\n{2} la nouă seara.\nVii și tu?",
+    "translation": "Olá, Ana!\nNo sábado há um concerto no parque.\nComeça às nove da noite.\nTambém vens?",
+    "blanks": [
+      {
+        "answers": ["concert"]
+      },
+      {
+        "answers": ["Începe"]
+      }
+    ],
+    "explanation": "[[Concert]] vem depois de [[un]] e fica sem artigo no fim. Quem começa é o concerto: [[începe]]; [[încep]] é «começo»."
+  },
+  {
+    "id": "a1-u09.ex.046",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u09.v.intalnire",
+        "a1-u09.v.ne-vedem",
+        "a1-u09.v.pe-maine",
+        "a1-u09.v.jumatate",
+        "a1-u07.v.cafenea"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Ne vedem mâine la șase?",
+        "source": "Encontramo-nos amanhã às seis?"
+      },
+      {
+        "target": "La șase am o întâlnire la birou. La șapte și jumătate?",
+        "source": "Às seis tenho uma reunião no escritório. Às sete e meia?"
+      },
+      {
+        "target": "Bine. Unde?",
+        "source": "Está bem. Onde?"
+      },
+      {
+        "target": "La cafenea, lângă bibliotecă. Pe mâine!",
+        "source": "No café, ao lado da biblioteca. Até amanhã!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "A que horas se encontram?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Às 18:00",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Às 18:30",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Às 19:30",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Onde se encontram?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No café",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Na biblioteca",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "No escritório",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "Às seis não dá: [[am o întâlnire]]. Fica para as [[șapte și jumătate]], [[la cafenea]]. A biblioteca é só o que está ao lado."
+  },
+  {
+    "id": "a1-u09.ex.047",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u09.v.mesaj", "a1-u09.v.intalnire", "a1-u04.v.unsprezece", "a1-u08.v.de-la"],
+      "grammar": ["a1-u07.g.artigo-a"]
+    },
+    "prompt": "Tenho uma mensagem da Ioana: a reunião é às onze.",
+    "bank": [
+      "de",
+      "doisprezece",
+      "am",
+      "un",
+      "din",
+      "Ioana",
+      "la",
+      "la",
+      "întâlnirea",
+      "întâlnire",
+      "este",
+      "mesaj",
+      "unsprezece"
+    ],
+    "answers": [
+      ["am", "un", "mesaj", "de", "la", "Ioana", "întâlnirea", "este", "la", "unsprezece"],
+      ["am", "un", "mesaj", "de", "la", "Ioana", "la", "unsprezece", "este", "întâlnirea"],
+      ["am", "de", "la", "Ioana", "un", "mesaj", "întâlnirea", "este", "la", "unsprezece"],
+      ["de", "la", "Ioana", "am", "un", "mesaj", "întâlnirea", "este", "la", "unsprezece"]
+    ],
+    "sentence": "Am un mesaj de la Ioana: întâlnirea este la unsprezece.",
+    "explanation": "A reunião de que se fala leva artigo: [[întâlnirea]]. A mensagem vem de uma pessoa: [[de la]]. Às onze é [[la unsprezece]]."
+  },
+  {
+    "id": "a1-u09.ex.048",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u09.v.a-veni", "a1-u09.v.ne-vedem", "a1-u09.v.pranz", "a1-u08.v.tren"],
+      "grammar": []
+    },
+    "prompt": "Bună, Irina!\nMâine vin la Iași cu trenul.\nAjung la prânz.\nNe vedem la gară?",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Irina parte amanhã de Iași.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Quem escreve chega a Iași ao meio-dia.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Quem escreve vai de carro para a estação.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Vin]] é a forma de [[eu]]: quem viaja é quem escreve, [[cu trenul]]. [[La prânz]] é à hora do almoço, ao meio-dia."
+  },
+  {
+    "id": "a1-u09.ex.049",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u09.v.ne-vedem", "a1-u09.v.maine", "a1-u08.v.liber", "a1-u07.v.cafenea"],
+      "grammar": ["a1-u09.g.a-que-horas"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Olá, Vlad! Estás livre amanhã? Encontramo-nos às cinco, no café.",
+    "answers": [
+      "Bună, Vlad! Ești liber mâine? Ne vedem la cinci, la cafenea.",
+      "(Bună|Salut), Vlad! (Ești liber mâine|Tu ești liber mâine|Mâine ești liber)? Ne (vedem|întâlnim) la (cinci|5|17|17:00|ora cinci|ora 5|ora 17|ora 17:00) (la|în) cafenea.",
+      "(Bună|Salut), Vlad! (Ești liber mâine|Tu ești liber mâine|Mâine ești liber)? Ne (vedem|întâlnim) la (5:00|ora 5:00|șaptesprezece|ora șaptesprezece|cinci după-amiaza|5 după-amiaza|ora cinci după-amiaza|ora 5 după-amiaza) (la|în) cafenea.",
+      "(Bună|Salut), Vlad! (Ești liber mâine|Tu ești liber mâine|Mâine ești liber)? Ne (vedem|întâlnim) (la|în) cafenea la (cinci|5|17|17:00|ora cinci|ora 5|ora 17|ora 17:00).",
+      "(Bună|Salut), Vlad! (Ești liber mâine|Tu ești liber mâine|Mâine ești liber)? Ne (vedem|întâlnim) (la|în) cafenea la (5:00|ora 5:00|șaptesprezece|ora șaptesprezece|cinci după-amiaza|5 după-amiaza|ora cinci după-amiaza|ora 5 după-amiaza).",
+      "(Bună|Salut), Vlad! (Ești tu liber mâine|Ești mâine liber|Mâine ești tu liber)? Ne (vedem|întâlnim) la (cinci|5|17|17:00|ora cinci|ora 5|ora 17|ora 17:00) la cafenea.",
+      "(Bună|Salut), Vlad! (Ești tu liber mâine|Ești mâine liber|Mâine ești tu liber)? Ne (vedem|întâlnim) la cafenea la (cinci|5|17|17:00|ora cinci|ora 5|ora 17|ora 17:00)."
+    ],
+    "explanation": "O Vlad é um homem: [[liber]], sem [[ă]]. «Encontramo-nos» é [[ne vedem]]. A hora e o lugar levam ambos [[la]]: [[la cinci]], [[la cafenea]]. Em algarismos, as cinco da tarde são 5 ou 17."
+  },
+  {
+    "id": "a1-u09.ex.050",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u09.v.ne-vedem", "a1-u09.v.fix", "a1-u03.v.trei"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Ne vedem la trei fix.",
+      "source": "Encontramo-nos às três em ponto."
+    },
+    "alternatives": ["Ne vedem la (3|3:00) fix."],
+    "explanation": "[[Ne vedem]] são duas palavras, e [[vedem]] acaba num «m» bem fechado. «Em ponto» é uma só: [[fix]]."
+  },
+  {
+    "id": "a1-u09.ex.051",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u09.v.pe-maine", "a1-u09.v.ne-vedem"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Pe mâine! Ne vedem la cinci!",
+      "source": "Até amanhã! Encontramo-nos às cinco!"
+    },
+    "alternatives": ["Pe mâine! Ne vedem la (5|5:00)!"],
+    "explanation": "Em [[mâine]], o [[â]] soa como o «e» de «de», logo seguido de um «i». Em [[vedem]], a força está no segundo [[e]]."
+  },
+  {
+    "id": "a1-u09.ex.052",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u09.v.a-veni"],
+      "grammar": ["a1-u09.g.irregulares"]
+    },
+    "lemma": "a veni",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["vin"]
+      },
+      {
+        "label": "tu",
+        "answers": ["vii"]
+      },
+      {
+        "label": "ea",
+        "answers": ["vine"]
+      },
+      {
+        "label": "noi",
+        "answers": ["venim"]
+      },
+      {
+        "label": "ei",
+        "answers": ["vin"]
+      }
+    ],
+    "explanation": "Com [[tu]], o [[n]] desaparece e ficam dois [[i]]: [[vii]]. Com [[noi]], o meio é [[e]]: [[venim]]. [[Ei]] tem a forma de [[eu]]."
+  },
+  {
+    "id": "a1-u09.ex.053",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u09.v.concert",
+        "a1-u09.v.fix",
+        "a1-u09.v.acum",
+        "a1-u09.v.tarziu",
+        "a1-u09.v.a-incepe"
+      ],
+      "grammar": ["a1-u09.g.horas"]
+    },
+    "transcript": [
+      {
+        "target": "La ce oră începe concertul?",
+        "source": "A que horas começa o concerto?"
+      },
+      {
+        "target": "La nouă fix.",
+        "source": "Às nove em ponto."
+      },
+      {
+        "target": "Și cât e ceasul acum?",
+        "source": "E que horas são agora?"
+      },
+      {
+        "target": "E nouă fără douăzeci. Este târziu!",
+        "source": "São vinte para as nove. É tarde!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que horas são agora?",
+        "options": [
+          {
+            "id": "a",
+            "text": "8:40",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "9:20",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "8:20",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quanto falta para o concerto?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Dez minutos",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Vinte minutos",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Uma hora",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Nouă fără douăzeci]] são vinte minutos antes das nove, 8:40. O concerto começa [[la nouă fix]], às nove em ponto."
+  },
+  {
+    "id": "a1-u09.ex.054",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u09.v.ora", "a1-u03.v.unu"],
+      "grammar": ["a1-u09.g.horas"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "É uma hora e dez.",
+    "answers": [
+      "E ora unu și zece.",
+      "(E|Este) (ora |ceasul |)(unu|1) și (zece|10)( minute|).",
+      "Ora (e|este) (unu|1) și (zece|10)( minute|).",
+      "(E|Este) (ora |ceasul |)(1:10|01:10|13:10).",
+      "Ora (e|este) (1:10|01:10|13:10)."
+    ],
+    "explanation": "Para a uma, diz-se [[ora unu]], com o número de contar: [[o oră]] é uma hora de duração. Os minutos juntam-se com [[și]]."
+  },
+  {
+    "id": "a1-u09.ex.055",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u09.v.sigur", "a1-u09.v.pe-maine", "a1-u09.v.ne-vedem"],
+      "grammar": []
+    },
+    "template": "— Ne vedem mâine la opt?\n— {1}! {2} mâine!",
+    "translation": "— Encontramo-nos amanhã às oito?\n— Claro! Até amanhã!",
+    "blanks": [
+      {
+        "answers": ["Sigur", "Desigur", "Bineînțeles", "Sigur că da"]
+      },
+      {
+        "answers": ["Pe"]
+      }
+    ],
+    "explanation": "«Claro» é [[sigur]]. «Até amanhã» é uma despedida fixa, [[pe mâine]]: aqui o «até» não é [[până]], e [[pe]] não quer dizer «em cima de»."
+  },
+  {
+    "id": "a1-u09.ex.056",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u09.v.a-sti", "a1-u09.v.program", "a1-u09.v.inchis", "a1-u06.v.duminica"],
+      "grammar": ["a1-u09.g.irregulares"]
+    },
+    "template": "— {1} programul, Ana?\n— Da. Duminică este {2}.",
+    "translation": "— Sabes o horário, Ana?\n— Sei. No domingo está fechado.",
+    "blanks": [
+      {
+        "answers": ["Știi", "Știi tu", "Tu știi", "Cunoști"]
+      },
+      {
+        "answers": ["închis"]
+      }
+    ],
+    "explanation": "«Sabes» é [[știi]], com dois [[i]]. Quando não se diz o que está fechado, usa-se a forma do masculino: [[închis]]."
+  },
+  {
+    "id": "a1-u09.ex.057",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u09.v.seara", "a1-u09.v.a-sta", "a1-u06.v.a-citi"],
+      "grammar": ["a1-u09.g.irregulares", "a1-u09.g.a-que-horas"]
+    },
+    "prompt": "À noite ficamos em casa e lemos.",
+    "bank": ["acasă", "citim", "seara", "și", "în", "seară", "stau", "stăm"],
+    "answers": [
+      ["seara", "stăm", "acasă", "și", "citim"],
+      ["stăm", "acasă", "și", "citim", "seara"],
+      ["stăm", "acasă", "seara", "și", "citim"],
+      ["seara", "citim", "și", "stăm", "acasă"],
+      ["stăm", "seara", "acasă", "și", "citim"]
+    ],
+    "sentence": "Seara stăm acasă și citim.",
+    "explanation": "«À noite» é só [[seara]], com artigo e sem [[în]]. «Ficamos» é [[stăm]]; [[stau]] é «fico» ou «ficam»."
+  },
+  {
+    "id": "a1-u09.ex.058",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u09.v.inchis", "a1-u06.v.vineri", "a1-u06.v.joi", "a1-u06.v.sambata"],
+      "grammar": []
+    },
+    "prompt": "Luni–Joi\n10–18\nVineri\n10–14\nSâmbătă\nînchis",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Na quinta-feira fecha às duas da tarde.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "No sábado abre às dez.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Na sexta-feira fecha às duas da tarde.",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Vineri]] é sexta-feira: das 10 às 14, ou seja, até às duas da tarde. Na quinta, [[joi]], só fecha às 18, e no sábado está [[închis]]."
+  },
+  {
+    "id": "a1-u09.ex.059",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u09.v.a-termina", "a1-u09.v.devreme", "a1-u06.v.astazi"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Acabas cedo hoje?",
+    "answers": [
+      "Termini devreme astăzi?",
+      "(Tu )termini devreme (astăzi|azi)?",
+      "(Tu )termini (astăzi|azi) devreme?",
+      "Termini tu (devreme astăzi|devreme azi|astăzi devreme|azi devreme)?",
+      "(Astăzi|Azi) (tu termini|termini tu|termini) devreme?",
+      "Tu (astăzi|azi) termini devreme?"
+    ],
+    "explanation": "«Acabas» é [[termini]], com o [[-i]] de [[tu]] e sem [[-ez]]. «Cedo» é [[devreme]]; o contrário é [[târziu]]."
+  },
+  {
+    "id": "a1-u09.ex.060",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u09.v.intarziere", "a1-u09.v.a-veni", "a1-u08.v.tren"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Ana nu vine: trenul are întârziere.",
+    "answers": [
+      "A Ana não vem: o comboio está atrasado.",
+      "A Ana (não vem|não vai vir)(,|, porque|, pois) o comboio (está atrasado|tem atraso|vem atrasado|está com atraso|traz atraso|tem um atraso)."
+    ],
+    "explanation": "[[Vine]] é «vem». [[Are întârziere]] é, à letra, «tem atraso»: o nosso «está atrasado»."
+  },
+  {
+    "id": "a1-u09.ex.061",
+    "type": "dictation",
+    "trains": {
+      "vocab": [
+        "a1-u09.v.dimineata",
+        "a1-u09.v.seara",
+        "a1-u09.v.devreme",
+        "a1-u09.v.tarziu",
+        "a1-u08.v.a-pleca",
+        "a1-u08.v.a-ajunge"
+      ],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Dimineața plec devreme și seara ajung târziu.",
+      "source": "De manhã saio cedo e à noite chego tarde."
+    },
+    "alternatives": [],
+    "explanation": "[[Dimineața]] e [[seara]] acabam em [[a]], porque levam artigo. Em [[târziu]] há [[â]], no meio da palavra."
+  },
+  {
+    "id": "a1-u09.ex.062",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u09.v.sfert", "a1-u03.v.doi"],
+      "grammar": ["a1-u09.g.horas"]
+    },
+    "template": "E ora {1} și un sfert.",
+    "translation": "São duas e um quarto.",
+    "options": [
+      {
+        "id": "a",
+        "text": "doi",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "două",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "doisprezece",
+        "correct": false
+      }
+    ],
+    "explanation": "As horas são femininas: «duas» é [[două]]. [[Doi]] é masculino, e [[doisprezece]] é doze."
+  },
+  {
+    "id": "a1-u09.ex.063",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u09.v.deschis",
+        "a1-u09.v.inchis",
+        "a1-u09.v.devreme",
+        "a1-u09.v.tarziu",
+        "a1-u09.v.acum",
+        "a1-u09.v.maine"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "deschis",
+        "source": "aberto"
+      },
+      {
+        "target": "închis",
+        "source": "fechado"
+      },
+      {
+        "target": "devreme",
+        "source": "cedo"
+      },
+      {
+        "target": "târziu",
+        "source": "tarde (não cedo)"
+      },
+      {
+        "target": "acum",
+        "source": "agora"
+      },
+      {
+        "target": "mâine",
+        "source": "amanhã"
+      }
+    ],
+    "explanation": "[[Deschis]] é «aberto» e [[închis]] é «fechado»: só o princípio muda. [[Devreme]] é «cedo» e [[târziu]] é «tarde»."
+  },
+  {
+    "id": "a1-u09.ex.064",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u09.v.la-ce-ora", "a1-u09.v.a-incepe", "a1-u06.v.lectie"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "A que horas começa a aula?",
+    "answers": [
+      "La ce oră începe lecția?",
+      "(La ce oră|La cât) (începe|e|este) (lecția|cursul|ora)?",
+      "(Lecția|Cursul) (la ce oră|la cât) începe?"
+    ],
+    "explanation": "«A que horas» é [[la ce oră]]. A aula leva artigo, [[lecția]], e «começa» é [[începe]]."
+  },
+  {
+    "id": "a1-u09.ex.065",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u09.v.cat-e-ceasul", "a1-u09.v.fara", "a1-u09.v.sfert", "a1-u09.v.ne-vedem"],
+      "grammar": ["a1-u09.g.horas"]
+    },
+    "transcript": [
+      {
+        "target": "Cât e ceasul, Ana?",
+        "source": "Que horas são, Ana?"
+      },
+      {
+        "target": "E șapte fără zece.",
+        "source": "São dez para as sete."
+      },
+      {
+        "target": "Ne vedem la șapte și un sfert?",
+        "source": "Encontramo-nos às sete e um quarto?"
+      },
+      {
+        "target": "Da, la stația de tramvai.",
+        "source": "Sim, na paragem do elétrico."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Que horas são?",
+        "options": [
+          {
+            "id": "a",
+            "text": "7:10",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "6:50",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "6:10",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "A que horas se encontram?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Às 6:45",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Às 7:45",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Às 7:15",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Șapte fără zece]] são dez minutos antes das sete, 6:50. [[Șapte și un sfert]] é 7:15."
+  },
+  {
+    "id": "a1-u09.ex.066",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u09.v.a-sti"],
+      "grammar": ["a1-u09.g.irregulares"]
+    },
+    "lemma": "a ști",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["știu"]
+      },
+      {
+        "label": "tu",
+        "answers": ["știi"]
+      },
+      {
+        "label": "el",
+        "answers": ["știe"]
+      },
+      {
+        "label": "noi",
+        "answers": ["știm"]
+      },
+      {
+        "label": "voi",
+        "answers": ["știți"]
+      }
+    ],
+    "explanation": "A [[ști]] juntam-se [[-u]], [[-i]], [[-e]], [[-m]] e [[-ți]]. Com [[tu]] ficam dois [[i]]."
+  },
+  {
+    "id": "a1-u09.ex.067",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u09.v.dupa-amiaza", "a1-u06.v.birou"],
+      "grammar": ["a1-u09.g.a-que-horas"]
+    },
+    "template": "{1} sunt la birou.",
+    "translation": "À tarde estou no escritório.",
+    "options": [
+      {
+        "id": "a",
+        "text": "În după-amiază",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "La după-amiază",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "După-amiaza",
+        "correct": true
+      }
+    ],
+    "explanation": "«**À** tarde» tem preposição em português. Em romeno, a parte do dia vem sozinha, só com o artigo no fim."
+  },
+  {
+    "id": "a1-u09.ex.068",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u09.v.sigur", "a1-u09.v.a-veni", "a1-u09.v.jumatate"],
+      "grammar": ["a1-u09.g.horas"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Sigur, vin la opt și jumătate.",
+    "answers": [
+      "Claro, vou às oito e meia.",
+      "(Claro|Claro que sim|Com certeza|De certeza|Certamente|Sem dúvida), (vou|venho|apareço) às (oito e meia|8 e meia|8:30|8h30|08:30|08h30|oito e trinta|8 e 30|20:30|20h30|vinte e trinta).",
+      "Claro que (vou|venho) às (oito e meia|8 e meia|8:30|8h30|08:30|08h30|oito e trinta|8 e 30|20:30|20h30|vinte e trinta)."
+    ],
+    "explanation": "[[Vin]] é «venho», mas em português dizemos «vou» quando vamos ter com alguém. [[Opt și jumătate]] é «oito e meia»."
+  },
+  {
+    "id": "a1-u09.ex.069",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u09.v.deschis", "a1-u07.v.farmacie"],
+      "grammar": ["a1-u09.g.a-que-horas", "a1-u05.g.adjetivo"]
+    },
+    "prompt": "A farmácia está aberta das oito às dez.",
+    "bank": [
+      "deschis",
+      "zece",
+      "este",
+      "la",
+      "la",
+      "de",
+      "deschisă",
+      "din",
+      "opt",
+      "farmacia",
+      "până",
+      "farmacie"
+    ],
+    "answers": [
+      ["farmacia", "este", "deschisă", "de", "la", "opt", "până", "la", "zece"],
+      ["de", "la", "opt", "până", "la", "zece", "farmacia", "este", "deschisă"],
+      ["de", "la", "opt", "până", "la", "zece", "este", "deschisă", "farmacia"],
+      ["este", "deschisă", "farmacia", "de", "la", "opt", "până", "la", "zece"],
+      ["farmacia", "este", "deschisă", "de", "la", "opt", "la", "zece"],
+      ["de", "la", "opt", "la", "zece", "farmacia", "este", "deschisă"],
+      ["de", "la", "opt", "la", "zece", "este", "deschisă", "farmacia"],
+      ["este", "deschisă", "farmacia", "de", "la", "opt", "la", "zece"]
+    ],
+    "sentence": "Farmacia este deschisă de la opt până la zece.",
+    "explanation": "[[Farmacie]] é feminino: com artigo é [[farmacia]], e o adjetivo é [[deschisă]]. Com as horas, [[la]] aparece duas vezes."
+  },
+  {
+    "id": "a1-u09.ex.070",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u09.v.a-sta", "a1-u09.v.diseara", "a1-u09.v.concert", "a1-u07.v.a-merge"],
+      "grammar": []
+    },
+    "template": "— {1} acasă diseară?\n— Nu, mergem la un {2}.",
+    "translation": "— Vocês ficam em casa hoje à noite?\n— Não, vamos a um concerto.",
+    "blanks": [
+      {
+        "answers": ["Stați", "Voi stați", "Stați voi", "Rămâneți", "Voi rămâneți", "Rămâneți voi"]
+      },
+      {
+        "answers": ["concert"]
+      }
+    ],
+    "explanation": "A pergunta é para «vocês»: [[stați]]. [[Stau]] é «fico» ou «eles ficam». Depois de [[un]], [[concert]] não leva artigo no fim."
+  },
+  {
+    "id": "a1-u09.ex.071",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u09.v.concert", "a1-u09.v.jumatate", "a1-u09.v.ne-vedem", "a1-u09.v.a-incepe"],
+      "grammar": []
+    },
+    "prompt": "Bună, Mihai!\nConcertul începe la nouă.\nNe vedem la opt și jumătate.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "O concerto começa às oito e meia.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Encontram-se às nove e meia.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Encontram-se meia hora antes do concerto.",
+        "correct": true
+      }
+    ],
+    "explanation": "O concerto começa [[la nouă]], às nove. O encontro é [[la opt și jumătate]], às oito e meia: meia hora antes."
+  },
+  {
+    "id": "a1-u09.ex.072",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u09.v.a-sti", "a1-u09.v.a-veni", "a1-u09.v.a-sta", "a1-u09.v.maine"],
+      "grammar": ["a1-u09.g.irregulares"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Não sei. Ele vem amanhã ou fica em casa?",
+    "answers": [
+      "Nu știu. El vine mâine sau stă acasă?",
+      "(Eu nu|Nu) știu. (El vine|Vine|Vine el) mâine (sau|ori) (stă|rămâne) acasă?",
+      "(Eu nu|Nu) știu. Mâine (el vine|vine|vine el) (sau|ori) (stă|rămâne) acasă?",
+      "(Eu nu|Nu) știu. El mâine vine (sau|ori) (stă|rămâne) acasă?"
+    ],
+    "explanation": "«Sei» é [[știu]]. Com [[el]], cada verbo tem o seu fim: [[vine]], mas [[stă]]. «Ou» é [[sau]]."
+  },
+  {
+    "id": "a1-u09.ex.073",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u09.v.intarziere", "a1-u09.v.minut", "a1-u08.v.tren"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Trenul are zece minute întârziere.",
+      "source": "O comboio tem dez minutos de atraso."
+    },
+    "alternatives": ["Trenul are 10 minute întârziere."],
+    "explanation": "[[Întârziere]] escreve-se com [[î]] no início e [[â]] no meio: é o mesmo som. Com dez, não há «[[de]]» antes de [[minute]]."
+  }
+]

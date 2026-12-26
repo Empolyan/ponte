@@ -572,7 +572,7 @@
         "source": "ela"
       }
     ],
-    "explanation": "A armadilha é [[ele]]: parece «ele», mas é «elas»."
+    "explanation": "A armadilha é «[[ele]]»: parece «ele», mas é «elas»."
   },
   {
     "id": "a1-u02.ex.023",
@@ -619,7 +619,7 @@
         "answers": ["ele"]
       }
     ],
-    "explanation": "«Eles» é [[ei]] e «elas» é [[ele]]. Com [[el]] ou [[ea]], o verbo seria [[este]]."
+    "explanation": "«Eles» é [[ei]] e «elas» é «[[ele]]». Com [[el]] ou [[ea]], o verbo seria [[este]]."
   },
   {
     "id": "a1-u02.ex.025",
@@ -846,7 +846,7 @@
         "correct": false
       }
     ],
-    "explanation": "No feminino, o [[o]] passa a [[oa]] e a palavra acaba em [[ă]]: [[profesoară]]."
+    "explanation": "No feminino, o «[[o]]» passa a «[[oa]]» e a palavra acaba em [[ă]]: [[profesoară]]."
   },
   {
     "id": "a1-u02.ex.033",
@@ -1136,7 +1136,7 @@
         "source": "como te chamas?"
       }
     ],
-    "explanation": "[[Unde]] pergunta por um lugar. Com [[de]] antes, pergunta pela origem."
+    "explanation": "[[Unde]] pergunta por um lugar. Com «[[de]]» antes, pergunta pela origem."
   },
   {
     "id": "a1-u02.ex.044",
@@ -1305,7 +1305,7 @@
       "source": "Sou de Portugal e falo romeno."
     },
     "alternatives": [],
-    "explanation": "Em [[românește]], a força está no primeiro [[e]], e o último também se ouve."
+    "explanation": "Em [[românește]], a força está no primeiro [[e]]. O último não tem força, mas também se ouve."
   },
   {
     "id": "a1-u02.ex.051",
@@ -1347,7 +1347,7 @@
         "correct": false
       }
     ],
-    "explanation": "[[Ele]] é «elas». «Ele é» seria [[el este]]."
+    "explanation": "«[[Ele]]» é «elas». «Ele é» seria [[el este]]."
   },
   {
     "id": "a1-u02.ex.053",
@@ -1469,7 +1469,7 @@
         ]
       }
     ],
-    "explanation": "[[E]] é a forma curta de [[este]]. [[Coleg cu Raluca]] é «colega da Raluca»."
+    "explanation": "«[[E]]» é a forma curta de «[[este]]». [[Coleg cu Raluca]] é «colega da Raluca»."
   },
   {
     "id": "a1-u02.ex.057",
@@ -1675,7 +1675,7 @@
         "source": "eles"
       }
     ],
-    "explanation": "[[Cine]] é «quem», e [[ele]] é «elas»."
+    "explanation": "[[Cine]] é «quem», e «[[ele]]» é «elas»."
   },
   {
     "id": "a1-u02.ex.065",

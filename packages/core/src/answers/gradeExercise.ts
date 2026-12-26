@@ -1,9 +1,11 @@
 import { BLANK_PATTERN, type Exercise } from '../schemas/exercise.ts';
+import { findDifferences, type WordDifference } from './differences.ts';
 import {
   gradeWritten,
   type AnswerResult,
   type TargetLanguage,
   type WordIssue,
+  type WritingLanguage,
 } from './gradeWritten.ts';
 
 /** O que a pessoa responde em cada tipo de exercício. */
@@ -43,6 +45,8 @@ export interface FieldGrade {
   side: Side;
   /** Palavras com sinais em falta, quando `result` é `almost`. */
   words: WordIssue[];
+  /** Onde está o erro, quando se escreveu, ouviu ou juntou uma frase e `result` é `wrong`. */
+  differences: WordDifference[];
 }
 
 export interface ExerciseGrade {
@@ -81,11 +85,20 @@ export function gradeExercise(
   response: ExerciseResponse,
   { target, source }: CourseLanguages,
 ): ExerciseGrade {
-  const inTarget = (given: string, answers: readonly string[]): FieldGrade => ({
-    ...gradeWritten(given, answers, { target }),
-    given,
-    side: 'target',
-  });
+  const write = (
+    given: string,
+    answers: readonly string[],
+    language: WritingLanguage = { target },
+  ): FieldGrade => {
+    const grade = gradeWritten(given, answers, language);
+    return {
+      ...grade,
+      given,
+      side: 'target' in language ? 'target' : 'source',
+      differences:
+        grade.result === 'wrong' ? findDifferences(given, grade.answer, answers, language) : [],
+    };
+  };
 
   switch (exercise.type) {
     case 'multipleChoice': {
@@ -107,32 +120,41 @@ export function gradeExercise(
     case 'translation': {
       const { text } = responseTo(exercise.type, response);
       if (exercise.direction === 'sourceToTarget') {
-        return overall([inTarget(text, exercise.answers)]);
+        return overall([write(text, exercise.answers)]);
       }
-      const grade = gradeWritten(text, exercise.answers, { source, names: target });
-      return overall([{ ...grade, given: text, side: 'source' }]);
+      return overall([write(text, exercise.answers, { source, names: target })]);
     }
     case 'dictation': {
       const { text } = responseTo(exercise.type, response);
-      return overall([inTarget(text, [exercise.phrase.target, ...exercise.alternatives])]);
+      return overall([write(text, [exercise.phrase.target, ...exercise.alternatives])]);
     }
     case 'wordBank': {
       const { pieces } = responseTo(exercise.type, response);
-      const field = inTarget(joinPieces(pieces), [
-        exercise.sentence,
-        ...exercise.answers.slice(1).map(joinPieces),
-      ]);
+      const { sentence } = exercise;
+      const answers = [sentence, ...exercise.answers.slice(1).map(joinPieces)];
+      const given = joinPieces(pieces);
       // As peças já vêm escritas: uma sem o sinal certo é uma escolha errada.
-      const result = field.result === 'correct' ? 'correct' : 'wrong';
-      return overall([{ ...field, result, answer: exercise.sentence, words: [] }]);
+      const language = { target: { ...target, diacriticFolding: {} } };
+      const { result } = gradeWritten(given, answers, language);
+      const isWrong = result !== 'correct';
+      return overall([
+        {
+          result: isWrong ? 'wrong' : 'correct',
+          given,
+          answer: sentence,
+          side: 'target',
+          words: [],
+          differences: isWrong ? findDifferences(given, sentence, answers, language) : [],
+        },
+      ]);
     }
     case 'fillBlanks': {
       const { texts } = responseTo(exercise.type, response);
-      return overall(exercise.blanks.map(({ answers }, i) => inTarget(texts[i] ?? '', answers)));
+      return overall(exercise.blanks.map(({ answers }, i) => write(texts[i] ?? '', answers)));
     }
     case 'inflection': {
       const { texts } = responseTo(exercise.type, response);
-      return overall(exercise.cells.map(({ answers }, i) => inTarget(texts[i] ?? '', answers)));
+      return overall(exercise.cells.map(({ answers }, i) => write(texts[i] ?? '', answers)));
     }
     case 'matchPairs': {
       const { matches } = responseTo(exercise.type, response);
@@ -140,18 +162,16 @@ export function gradeExercise(
         exercise.pairs.map((pair) => {
           const given = matches.find((match) => match.target === pair.target)?.source ?? '';
           const result = given === pair.source ? 'correct' : 'wrong';
-          return { result, given, answer: pair.source, side: 'source', words: [] };
+          return { result, given, answer: pair.source, side: 'source', words: [], differences: [] };
         }),
       );
     }
     case 'speaking': {
       const { transcripts } = responseTo(exercise.type, response);
       const answers = [exercise.phrase.target, ...exercise.alternatives];
-      const heard = (transcripts.length > 0 ? transcripts : ['']).map((given): FieldGrade => ({
-        ...gradeWritten(given, answers, { target, isSpoken: true }),
-        given,
-        side: 'target',
-      }));
+      const heard = (transcripts.length > 0 ? transcripts : ['']).map((given) =>
+        write(given, answers, { target, isSpoken: true }),
+      );
       const best = BEST_FIRST.map((result) => heard.find((field) => field.result === result));
       return overall(best.filter((field) => field !== undefined).slice(0, 1));
     }
@@ -179,9 +199,10 @@ function gradeChoice(
 ): FieldGrade {
   const chosen = options.find(({ id }) => id === chosenId);
   const given = chosen?.text ?? '';
-  if (chosen?.correct) return { result: 'correct', given, answer: given, side, words: [] };
+  const none = { words: [], differences: [] };
+  if (chosen?.correct) return { result: 'correct', given, answer: given, side, ...none };
   const answer = options.find(({ correct }) => correct)?.text ?? '';
-  return { result: 'wrong', given, answer, side, words: [] };
+  return { result: 'wrong', given, answer, side, ...none };
 }
 
 /** Junta as peças do banco numa frase, sem espaço antes da pontuação nem à volta de um hífen solto. */

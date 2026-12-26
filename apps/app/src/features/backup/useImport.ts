@@ -1,7 +1,7 @@
 import { dayOf, summarizeProgress, type BackupSummary, type Progress } from '@ponte/core';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
-import { activeCourse, openUnitRefs, unitQuery, useCourse } from '../course/content.ts';
+import { activeCourse, loadOpen, useCourse } from '../course/content.ts';
 import {
   changedPreferences,
   usePreferences,
@@ -43,7 +43,7 @@ export type ImportState =
 export function useImport() {
   const store = useProgressStore();
   const client = useQueryClient();
-  const { refs } = useCourse();
+  const course = useCourse();
   const { preferences, update } = usePreferences();
   const { update: updateLog } = useBackupLog();
   const [state, setState] = useState<ImportState>({ step: 'idle' });
@@ -61,10 +61,8 @@ export function useImport() {
   };
 
   /** O resumo só está certo com todas as unidades em que há progresso. */
-  const summarize = async (progress: Progress) => {
-    const units = openUnitRefs(refs, progress).map((ref) => client.query(unitQuery(ref)));
-    return summarizeProgress(progress, await Promise.all(units));
-  };
+  const summarize = async (progress: Progress) =>
+    summarizeProgress(progress, await loadOpen(client, course, progress));
 
   const choose = async (file: File) => {
     const show = begin({ step: 'reading' });

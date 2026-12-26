@@ -13,7 +13,7 @@ const message = () => screen.getByText(/^Falta/);
 const withoutSigns = (...answers: string[]): FieldGrade[] =>
   answers.map((answer) => {
     const given = answer.normalize('NFD').replace(/\p{M}/gu, '');
-    return { ...gradeWritten(given, [answer], { target }), given, side: 'target' };
+    return { ...gradeWritten(given, [answer], { target }), given, side: 'target', differences: [] };
   });
 const messages = () => screen.getAllByText(/^Falta/).map(({ textContent }) => textContent);
 const drawnSigns = () => [...document.querySelectorAll('[data-base]')];

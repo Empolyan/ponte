@@ -51,13 +51,31 @@ const contentPolicy = (): Plugin => ({
   },
 });
 
+/**
+ * `--mode e2e`: a mesma app com o curso pequeno que `e2e/writeSampleCourse.ts` escreve. Só para os testes no
+ * browser: nada daí entra na app publicada.
+ */
+const SAMPLE = join(import.meta.dirname, 'e2e/dist');
+const outDirs: Partial<Record<string, string>> = {
+  android: 'dist-android',
+  e2e: join(SAMPLE, 'app'),
+};
+
 /** `vite build --mode android`: a app vai dentro do APK, servida na raiz e sem service worker. */
 export default defineConfig(({ mode }) => ({
   base:
     mode === 'android'
       ? '/'
       : (loadEnv(mode, join(import.meta.dirname, '../..')).VITE_BASE_PATH ?? '/ponte/'),
-  build: { outDir: mode === 'android' ? 'dist-android' : 'dist' },
+  build: { outDir: outDirs[mode] ?? 'dist' },
+  resolve: {
+    alias: {
+      '#content':
+        mode === 'e2e'
+          ? join(SAMPLE, 'content')
+          : join(import.meta.dirname, '../../packages/content'),
+    },
+  },
   envDir: '../..',
   define: { __APP_VERSION__: JSON.stringify(packageJson.version) },
   plugins: [

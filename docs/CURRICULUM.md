@@ -45,6 +45,7 @@ São estimativas nossas, não medições. As lições contam 7,5 minutos cada, o
 | _Mă numesc…, Tu cum te numești?_          | a1-u01     | a2-u01       |
 | _Sunt din…_                               | a1-u02     | a1-u05       |
 | _Vorbesc românește, Locuiesc la Lisabona_ | a1-u02     | a1-u06       |
+| _Ne vedem la cinci_                       | a1-u09     | b1-u09       |
 | _Mi-e foame, Mi-e sete_                   | a1-u10     | a2-u11       |
 | _aș vrea_                                 | a1-u11     | b1-u06       |
 | _Îmi place, Îmi plac_                     | a1-u12     | a2-u11       |
@@ -377,7 +378,7 @@ Palavras-chave: _oră_ «hora», _minut_ «minuto», _jumătate_ «metade, meia�
 
 **Vocabulário.** Alimentos, refeições e compras no mercado.
 
-Palavras-chave: _pâine_ «pão», _apă_ «água», _cafea_ «café», _ceai_ «chá», _lapte_ «leite», _brânză_ «queijo», _ou_ «ovo», _carne_ «carne», _pui_ «frango», _pește_ «peixe», _roșie_ «tomate», _cartof_ «batata», _măr_ «maçã», _fruct_ «fruta», _mic dejun_ «pequeno-almoço», _cald_ «quente», _rece_ «frio», _a mânca_ «comer», _a bea_ «beber», _a vrea_ «querer».
+Palavras-chave: _pâine_ «pão», _apă_ «água», _cafea_ «café», _ceai_ «chá», _lapte_ «leite», _brânză_ «queijo», _ou_ «ovo», _carne_ «carne», _pui_ «frango», _pește_ «peixe», _roșie_ «tomate», _cartof_ «batata», _măr_ «maçã», _fruct_ «fruta», _mic-dejun_ «pequeno-almoço», _cald_ «quente», _rece_ «frio», _a mânca_ «comer», _a bea_ «beber», _a vrea_ «querer».
 
 **Gramática ensinada**
 

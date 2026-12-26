@@ -48,5 +48,17 @@ export function useDraft({ id }: SupportedExercise, count = 1) {
     setTexts(next);
     writeDraft(key, next);
   };
-  return { texts, text: texts[0] ?? '', setText, isComplete: texts.every((text) => text.trim()) };
+  const isMissing = (index: number) => !texts[index]?.trim();
+  const missing = texts.filter((_text, index) => isMissing(index)).length;
+  return {
+    texts,
+    text: texts[0] ?? '',
+    setText,
+    isComplete: missing === 0,
+    /** Já há alguma coisa escrita, mas não em todos os campos. */
+    isPartial: missing > 0 && missing < count,
+    /** Enter passa ao campo que falta. Se não faltar outro, verifica. */
+    enterKeyHint: (index = 0) =>
+      missing > (isMissing(index) ? 1 : 0) ? ('next' as const) : ('done' as const),
+  };
 }

@@ -16,11 +16,16 @@ interface ExerciseFrameProps {
   children: ReactNode;
   /** Resposta pronta a verificar, ou `null` enquanto faltar alguma coisa. */
   response?: ExerciseResponse | null;
-  /** Resposta vazia: mostra «Não sei», para ninguém ficar preso num exercício de escrita. */
+  /**
+   * Resposta de quem não sabe: mostra «Não sei», para ninguém ficar preso num exercício de escrita. Com
+   * vários campos, leva o que já se escreveu.
+   */
   blank?: ExerciseResponse;
+  /** Só faltam alguns campos: «Não sei» é só para esses. */
+  isPartial?: boolean;
   /** Outras ações antes de responder. */
   otherActions?: ReactNode;
-  /** Resposta a mostrar no resultado. */
+  /** Resposta a mostrar no resultado, nos exercícios que só têm uma. */
   answer?: { text: string; side: Side } | null;
   /** A explicação é para quando falha; nos exercícios de reconhecer, ajuda sempre. */
   isAlwaysExplained?: boolean;
@@ -39,6 +44,7 @@ export function ExerciseFrame({
   children,
   response,
   blank,
+  isPartial = false,
   otherActions,
   answer,
   isAlwaysExplained = false,
@@ -65,7 +71,9 @@ export function ExerciseFrame({
       submit(response);
       return;
     }
-    const fields = event.currentTarget.querySelectorAll<HTMLInputElement>('input[type="text"]');
+    const fields = event.currentTarget.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+      'input[type="text"], textarea',
+    );
     [...fields].find(({ value }) => !value.trim())?.focus();
   };
 
@@ -103,7 +111,7 @@ export function ExerciseFrame({
                   submit(blank);
                 }}
               >
-                {i18n._('action.dontKnow')}
+                {isPartial ? i18n._('action.dontKnowRest') : i18n._('action.dontKnow')}
               </Button>
             )}
             {otherActions}
@@ -115,7 +123,11 @@ export function ExerciseFrame({
         <Feedback
           result={result}
           {...verdict}
-          {...(answer && { answer: answer.text, answerSide: answer.side })}
+          {...(answer && {
+            answer: answer.text,
+            answerSide: answer.side,
+            differences: grade?.fields[0]?.differences ?? [],
+          })}
           {...(isExplained && { explanation: exercise.explanation })}
           actions={
             <>

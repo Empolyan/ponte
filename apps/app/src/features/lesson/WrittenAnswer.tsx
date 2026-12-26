@@ -2,12 +2,14 @@ import { useLingui } from '@lingui/react';
 import type { FieldGrade } from '@ponte/core';
 import { Fragment } from 'react';
 import { useCourseLanguage } from '../../components/courseLanguage.ts';
+import { DifferentWords } from '../../components/DifferentWords.tsx';
 
-/** O que a pessoa escreveu, com as palavras a que faltam sinais sublinhadas. */
+/** O que a pessoa escreveu: sublinha as palavras a que faltam sinais e risca as que estão a mais. */
 export function WrittenAnswer({ field, label }: { field: FieldGrade; label?: string }) {
   const { i18n } = useLingui();
   const { target, source } = useCourseLanguage();
-  const { given, answer, side, result } = field;
+  const { given, answer, side, result, differences } = field;
+  const extra = differences.filter(({ kind }) => kind === 'extra');
   const isTarget = side === 'target';
   const lang = isTarget ? target.code : source;
   const plain = (word = '') =>
@@ -35,20 +37,24 @@ export function WrittenAnswer({ field, label }: { field: FieldGrade; label?: str
               : 'text-title'
           }`}
         >
-          {written.map((word, index) => (
-            <Fragment key={index}>
-              {index > 0 && ' '}
-              <span
-                className={
-                  isAligned && plain(word) !== plain(expected[index])
-                    ? 'decoration-almost underline decoration-3 underline-offset-[0.16em]'
-                    : ''
-                }
-              >
-                {word}
-              </span>
-            </Fragment>
-          ))}
+          {extra.length > 0 ? (
+            <DifferentWords text={given} differences={extra} />
+          ) : (
+            written.map((word, index) => (
+              <Fragment key={index}>
+                {index > 0 && ' '}
+                <span
+                  className={
+                    isAligned && plain(word) !== plain(expected[index])
+                      ? 'decoration-almost underline decoration-3 underline-offset-[0.16em]'
+                      : ''
+                  }
+                >
+                  {word}
+                </span>
+              </Fragment>
+            ))
+          )}
         </p>
       )}
     </div>

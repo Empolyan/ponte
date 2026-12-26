@@ -59,12 +59,12 @@
     "title": "O artigo feminino: [[strada]], [[farmacia]], [[cartea]]",
     "summary": "No feminino, o artigo definido é um [[-a]] no fim. Quase todas as palavras o juntam de uma de quatro maneiras, conforme acabam.",
     "explanation": [
-      "Em [[-ă]], o [[a]] toma o lugar do [[ă]]: [[stradă]], [[strada]]; [[pisică]], [[pisica]].",
-      "Em [[-ie]], a terminação passa a [[-ia]]: [[farmacie]], [[farmacia]]; [[cheie]], [[cheia]]. Noutro [[-e]], junta-se o [[a]]: [[carte]], [[cartea]].",
+      "Em [[-ă]], o «[[a]]» toma o lugar do «[[ă]]»: [[stradă]], [[strada]]; [[pisică]], [[pisica]].",
+      "Em [[-ie]], a terminação passa a [[-ia]]: [[farmacie]], [[farmacia]]; [[cheie]], [[cheia]]. Noutro [[-e]], junta-se o «[[a]]»: [[carte]], [[cartea]].",
       "Se a palavra acaba numa vogal com força, junta-se [[-ua]]: [[cafenea]], [[cafeneaua]]; [[zi]], [[ziua]], que já dizes em [[bună ziua]]. Os dias da semana em [[-i]] fazem de outra maneira, que fica para mais tarde.",
       "Ouve bem o fim. [[Stradă]] acaba como a nossa «casa», com um «a» fechado. [[Strada]] acaba num «a» aberto, como o de «lá», mas dito sem força: a força continua no início, «STRA-da». Um só sinal separa «rua» de «a rua»."
     ],
-    "comparison": "Cuidado com o [[o]]. Para nós é artigo definido; em romeno é «uma». [[O stradă]] é «uma rua» e «a rua» é [[strada]], sem nada antes.",
+    "comparison": "Cuidado com o «[[o]]». Para nós é artigo definido; em romeno é «uma». [[O stradă]] é «uma rua» e «a rua» é [[strada]], sem nada antes.",
     "tables": [
       {
         "caption": "«Uma» e «a»",
@@ -95,7 +95,7 @@
       {
         "wrong": "O farmacia este aici.",
         "right": "Farmacia este aici.",
-        "why": "[[O]] quer dizer «uma». O artigo «a» já está no fim: [[farmacia]]."
+        "why": "«[[O]]» quer dizer «uma». O artigo «a» já está no fim: [[farmacia]]."
       },
       {
         "wrong": "Stradă este nouă.",

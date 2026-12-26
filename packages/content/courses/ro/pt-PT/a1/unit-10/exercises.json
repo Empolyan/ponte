@@ -1,0 +1,2214 @@
+[
+  {
+    "id": "a1-u10.ex.001",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u10.v.ceai", "a1-u10.v.lapte", "a1-u10.v.zahar", "a1-u09.v.fara"],
+      "grammar": []
+    },
+    "prompt": "Un ceai cu lapte, fără zahăr.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Um chá com açúcar, sem leite.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Um chá com leite, sem açúcar.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Um café com leite, sem açúcar.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Ceai]] é «chá»; «café» é [[cafea]]. [[Cu]] é «com» e [[fără]] é «sem»: há leite, [[lapte]], mas não há açúcar, [[zahăr]]."
+  },
+  {
+    "id": "a1-u10.ex.002",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.cafea",
+        "a1-u10.v.ceai",
+        "a1-u10.v.lapte",
+        "a1-u10.v.apa",
+        "a1-u10.v.zahar",
+        "a1-u10.v.paine"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "cafea",
+        "source": "café (a bebida)"
+      },
+      {
+        "target": "ceai",
+        "source": "chá"
+      },
+      {
+        "target": "lapte",
+        "source": "leite"
+      },
+      {
+        "target": "apă",
+        "source": "água"
+      },
+      {
+        "target": "zahăr",
+        "source": "açúcar"
+      },
+      {
+        "target": "pâine",
+        "source": "pão"
+      }
+    ],
+    "explanation": "[[Cafea]] é o que se bebe; o lugar é [[cafenea]]. [[Lapte]], [[apă]] e [[pâine]] vêm do latim, tal como «leite», «água» e «pão»."
+  },
+  {
+    "id": "a1-u10.ex.003",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u10.v.mic-dejun", "a1-u10.v.a-bea", "a1-u10.v.ceai"],
+      "grammar": []
+    },
+    "template": "La micul-dejun {1} ceai.",
+    "translation": "Ao pequeno-almoço bebemos chá.",
+    "options": [
+      {
+        "id": "a",
+        "text": "beau",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "bem",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "beți",
+        "correct": false
+      }
+    ],
+    "explanation": "«Bebemos» é «[[bem]]»: o [[-m]] é a marca de [[noi]]. [[Beau]] é «bebo» ou «eles bebem», e [[beți]] é «vocês bebem»."
+  },
+  {
+    "id": "a1-u10.ex.004",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u10.v.a-bea", "a1-u10.v.cafea", "a1-u10.v.lapte"],
+      "grammar": []
+    },
+    "template": "— Ce {1}, Rita?\n— O {2} cu lapte.",
+    "translation": "— O que bebes, Rita?\n— Um café com leite.",
+    "blanks": [
+      {
+        "answers": ["bei", "bei tu"]
+      },
+      {
+        "answers": ["cafea"]
+      }
+    ],
+    "explanation": "A pergunta é para [[tu]]: [[bei]]. [[Cafea]] é feminino e leva «[[o]]», que é «uma»: «um café» diz-se «[[o cafea]]»."
+  },
+  {
+    "id": "a1-u10.ex.005",
+    "type": "wordBank",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.mic-dejun",
+        "a1-u10.v.a-bea",
+        "a1-u10.v.ceai",
+        "a1-u10.v.zahar",
+        "a1-u09.v.fara"
+      ],
+      "grammar": []
+    },
+    "prompt": "Ao pequeno-almoço bebo chá sem açúcar.",
+    "bank": ["zahăr", "fără", "ceai", "la", "bea", "beau", "cafea", "mic-dejun", "micul-dejun"],
+    "answers": [
+      ["la", "micul-dejun", "beau", "ceai", "fără", "zahăr"],
+      ["beau", "ceai", "fără", "zahăr", "la", "micul-dejun"],
+      ["beau", "la", "micul-dejun", "ceai", "fără", "zahăr"]
+    ],
+    "sentence": "La micul-dejun beau ceai fără zahăr.",
+    "explanation": "[[La micul-dejun]] leva artigo. O chá e o açúcar não levam, porque se fala deles em geral. «Bebo» é [[beau]]; [[bea]] é «bebe»."
+  },
+  {
+    "id": "a1-u10.ex.006",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.cafea",
+        "a1-u10.v.ceai",
+        "a1-u10.v.lapte",
+        "a1-u10.v.zahar",
+        "a1-u10.v.apa",
+        "a1-u04.v.pahar"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Bună dimineața! Cafea sau ceai?",
+        "source": "Bom dia! Café ou chá?"
+      },
+      {
+        "target": "O cafea, vă rog.",
+        "source": "Um café, por favor."
+      },
+      {
+        "target": "Cu zahăr?",
+        "source": "Com açúcar?"
+      },
+      {
+        "target": "Nu, cu lapte. Și un pahar de apă.",
+        "source": "Não, com leite. E um copo de água."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Como quer o café?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Com açúcar",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Com leite",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Com leite e açúcar",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Que mais pede?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Um copo de leite",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Um chá",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Um copo de água",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "À pergunta do açúcar responde [[nu]]: quer o café [[cu lapte]]. O copo é de água, [[apă]], e não de leite."
+  },
+  {
+    "id": "a1-u10.ex.007",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u10.v.a-bea", "a1-u10.v.cafea", "a1-u10.v.lapte"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Bebes café com leite?",
+    "answers": ["Bei cafea cu lapte?", "(Tu bei|Bei tu|Bei) (cafea|o cafea|cafeaua) cu lapte?"],
+    "explanation": "«Bebes» é [[bei]]. Fala-se de café em geral, por isso não há artigo: [[cafea cu lapte]]."
+  },
+  {
+    "id": "a1-u10.ex.008",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u10.v.a-bea"],
+      "grammar": []
+    },
+    "lemma": "a bea",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["beau"]
+      },
+      {
+        "label": "tu",
+        "answers": ["bei"]
+      },
+      {
+        "label": "ea",
+        "answers": ["bea"]
+      },
+      {
+        "label": "noi",
+        "answers": ["bem"]
+      },
+      {
+        "label": "voi",
+        "answers": ["beți"]
+      }
+    ],
+    "explanation": "[[Beau]] tem três vogais seguidas; [[bea]] perde o [[u]]. Nas outras formas, a [[be-]] juntam-se [[-i]], [[-m]] e [[-ți]]."
+  },
+  {
+    "id": "a1-u10.ex.009",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u10.v.cafea", "a1-u10.v.ceai", "a1-u03.v.doi"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Două cafele și un ceai, vă rog.",
+      "source": "Dois cafés e um chá, por favor."
+    },
+    "alternatives": ["(Două|2) cafele și (un|1) ceai, vă rog."],
+    "explanation": "[[Cafea]] faz [[cafele]] no plural, como [[cafenea]], [[cafenele]]. É feminino: [[două]]. [[Ceai]] é neutro: [[un ceai]]."
+  },
+  {
+    "id": "a1-u10.ex.010",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u10.v.mic-dejun", "a1-u10.v.a-bea", "a1-u10.v.cafea", "a1-u10.v.lapte"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "La micul-dejun beau cafea cu lapte.",
+      "source": "Ao pequeno-almoço bebo café com leite."
+    },
+    "alternatives": ["La micul dejun beau cafea cu lapte."],
+    "explanation": "Em [[dejun]], a força está no fim e o «n» ouve-se: «dê-JUN». Em [[cafea]], também está no fim: «ca-FEA». [[Beau]] é uma só sílaba."
+  },
+  {
+    "id": "a1-u10.ex.011",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u10.v.a-manca", "a1-u10.v.ou", "a1-u10.v.branza"],
+      "grammar": []
+    },
+    "prompt": "Mănânc două ouă și brânză.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ele come dois ovos e queijo.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Como dois ovos e queijo.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Como dois ovos e carne.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Mănânc]] é «como»; «come» é [[mănâncă]]. [[Ouă]] é o plural de «[[ou]]», e [[brânză]] é «queijo». «Carne» escreve-se da mesma maneira: [[carne]]."
+  },
+  {
+    "id": "a1-u10.ex.012",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.ou",
+        "a1-u10.v.branza",
+        "a1-u10.v.carne",
+        "a1-u10.v.pui",
+        "a1-u10.v.peste",
+        "a1-u10.v.cina"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "ou",
+        "source": "ovo"
+      },
+      {
+        "target": "brânză",
+        "source": "queijo"
+      },
+      {
+        "target": "carne",
+        "source": "carne"
+      },
+      {
+        "target": "pui",
+        "source": "frango"
+      },
+      {
+        "target": "pește",
+        "source": "peixe"
+      },
+      {
+        "target": "cină",
+        "source": "jantar"
+      }
+    ],
+    "explanation": "Só [[carne]] é igual à nossa. [[Brânză]] e [[pui]] não se parecem com «queijo» e «frango»: decora-as."
+  },
+  {
+    "id": "a1-u10.ex.013",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u10.v.a-manca", "a1-u10.v.peste"],
+      "grammar": []
+    },
+    "template": "Sofia nu {1} pește.",
+    "translation": "A Sofia não come peixe.",
+    "options": [
+      {
+        "id": "a",
+        "text": "mănânc",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "mănâncă",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "mâncăm",
+        "correct": false
+      }
+    ],
+    "explanation": "Fala-se da Sofia: a forma acaba em [[-ă]], [[mănâncă]]. [[Mănânc]] é para [[eu]] e [[mâncăm]] para [[noi]]."
+  },
+  {
+    "id": "a1-u10.ex.014",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u10.v.ou", "a1-u10.v.peste", "a1-u10.v.pui", "a1-u03.v.doi"],
+      "grammar": ["a1-u04.g.neutro", "a1-u04.g.plural"]
+    },
+    "template": "un ou, două {1}; un pește, doi {2}; un pui, doi {3}",
+    "translation": "um ovo, dois ovos; um peixe, dois peixes; um frango, dois frangos",
+    "blanks": [
+      {
+        "answers": ["ouă"]
+      },
+      {
+        "answers": ["pești"]
+      },
+      {
+        "answers": ["pui"]
+      }
+    ],
+    "explanation": "São três plurais diferentes: «[[ou]]» junta [[-ă]], [[pește]] troca o [[-e]] por [[-i]] e [[pui]] não muda."
+  },
+  {
+    "id": "a1-u10.ex.015",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u10.v.pui", "a1-u10.v.a-manca", "a1-u09.v.pranz"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Ao almoço como frango.",
+    "answers": [
+      "La prânz mănânc pui.",
+      "La (prânz|masa de prânz) (eu )mănânc (pui|carne de pui).",
+      "Eu la (prânz|masa de prânz) mănânc (pui|carne de pui).",
+      "(Eu )mănânc (pui|carne de pui) la (prânz|masa de prânz).",
+      "(Eu )mănânc la (prânz|masa de prânz) (pui|carne de pui)."
+    ],
+    "explanation": "«Ao almoço» é [[la prânz]], sem artigo. «Como» é [[mănânc]], com [[ă]] na primeira sílaba e [[â]] na segunda."
+  },
+  {
+    "id": "a1-u10.ex.016",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u10.v.a-manca"],
+      "grammar": []
+    },
+    "lemma": "a mânca",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["mănânc"]
+      },
+      {
+        "label": "tu",
+        "answers": ["mănânci"]
+      },
+      {
+        "label": "ea",
+        "answers": ["mănâncă"]
+      },
+      {
+        "label": "noi",
+        "answers": ["mâncăm"]
+      },
+      {
+        "label": "voi",
+        "answers": ["mâncați"]
+      }
+    ],
+    "explanation": "Com [[eu]], [[tu]] e [[ea]], a raiz é [[mănânc-]]. Com [[noi]] e [[voi]], é mais curta, [[mânc-]], e os fins são os do costume: [[-ăm]] e [[-ați]]."
+  },
+  {
+    "id": "a1-u10.ex.017",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.a-manca",
+        "a1-u10.v.carne",
+        "a1-u10.v.peste",
+        "a1-u10.v.ou",
+        "a1-u10.v.branza",
+        "a1-u10.v.paine",
+        "a1-u06.v.in-fiecare-zi"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Mâncați carne?",
+        "source": "Come carne?"
+      },
+      {
+        "target": "Nu, dar mănânc pește și ouă.",
+        "source": "Não, mas como peixe e ovos."
+      },
+      {
+        "target": "Și brânză?",
+        "source": "E queijo?"
+      },
+      {
+        "target": "Da, pâine cu brânză, în fiecare zi!",
+        "source": "Sim, pão com queijo, todos os dias!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "O que é que esta pessoa não come?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Carne",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Peixe",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Ovos",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "O que come todos os dias?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ovos com queijo",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Pão com queijo",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Pão com carne",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "À pergunta da carne responde [[nu]]. Todos os dias, [[în fiecare zi]], é só [[pâine cu brânză]]."
+  },
+  {
+    "id": "a1-u10.ex.018",
+    "type": "wordBank",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.a-manca",
+        "a1-u10.v.paine",
+        "a1-u10.v.branza",
+        "a1-u10.v.cina",
+        "a1-u02.v.ei"
+      ],
+      "grammar": []
+    },
+    "prompt": "Eles comem pão com queijo ao jantar.",
+    "bank": ["la", "mănâncă", "brânza", "cu", "pâine", "ei", "cina", "mănânc", "cină", "brânză"],
+    "answers": [
+      ["ei", "mănâncă", "pâine", "cu", "brânză", "la", "cină"],
+      ["ei", "mănâncă", "la", "cină", "pâine", "cu", "brânză"],
+      ["la", "cină", "ei", "mănâncă", "pâine", "cu", "brânză"],
+      ["la", "cină", "mănâncă", "ei", "pâine", "cu", "brânză"],
+      ["mănâncă", "pâine", "cu", "brânză", "la", "cină"],
+      ["la", "cină", "mănâncă", "pâine", "cu", "brânză"],
+      ["mănâncă", "la", "cină", "pâine", "cu", "brânză"],
+      ["ei", "la", "cină", "mănâncă", "pâine", "cu", "brânză"]
+    ],
+    "sentence": "Ei mănâncă pâine cu brânză la cină.",
+    "explanation": "Com [[ei]], o verbo tem a forma de [[el]]: [[mănâncă]]. «Ao jantar» é [[la cină]], sem artigo, e a comida, em geral, também não o leva."
+  },
+  {
+    "id": "a1-u10.ex.019",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u10.v.ou", "a1-u10.v.a-manca", "a1-u10.v.mic-dejun", "a1-u04.v.cat"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Câte ouă mănânci la micul-dejun?",
+    "answers": [
+      "Quantos ovos comes ao pequeno-almoço?",
+      "Quantos ovos (comes|é que comes|comes tu|é que tu comes) (ao|no) pequeno-almoço?",
+      "(Ao|No) pequeno-almoço(,|) (comes quantos ovos|quantos ovos comes|quantos ovos é que comes)?",
+      "Comes quantos ovos (ao|no) pequeno-almoço?"
+    ],
+    "explanation": "[[Ouă]] é o plural de «[[ou]]» e pede [[câte]]. [[Mănânci]] é «comes», e [[la micul-dejun]] é «ao pequeno-almoço»."
+  },
+  {
+    "id": "a1-u10.ex.020",
+    "type": "dictation",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.a-manca",
+        "a1-u10.v.branza",
+        "a1-u10.v.a-bea",
+        "a1-u10.v.lapte",
+        "a1-u05.v.dar"
+      ],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Mănânc brânză, dar nu beau lapte.",
+      "source": "Como queijo, mas não bebo leite."
+    },
+    "alternatives": [],
+    "explanation": "[[Mănânc]] tem primeiro [[ă]] e depois [[â]]; [[brânză]], primeiro [[â]] e depois [[ă]]. [[Lapte]] acaba num «ê» que se ouve."
+  },
+  {
+    "id": "a1-u10.ex.021",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u10.v.cina", "a1-u10.v.a-manca", "a1-u10.v.peste", "a1-u10.v.pofta-buna"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "La cină mâncăm pește. Poftă bună!",
+      "source": "Ao jantar comemos peixe. Bom apetite!"
+    },
+    "alternatives": [],
+    "explanation": "Em [[mâncăm]], a força está no fim, e o «m» diz-se com os lábios fechados. [[Cină]] começa pelo «tch» de «tchau»."
+  },
+  {
+    "id": "a1-u10.ex.022",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u10.v.mi-e-sete", "a1-u10.v.mi-e-foame"],
+      "grammar": []
+    },
+    "prompt": "Está calor e a tua garrafa de água está vazia. O que dizes?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mi-e foame!",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Mi-e sete!",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Am sete!",
+        "correct": false
+      }
+    ],
+    "explanation": "«Tenho sede» não se diz com [[am]]: é uma frase fixa, [[mi-e sete]]. [[Mi-e foame]] é «tenho fome»."
+  },
+  {
+    "id": "a1-u10.ex.023",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u10.v.a-vrea", "a1-u10.v.ceai"],
+      "grammar": ["a1-u10.g.verbos-mesa"]
+    },
+    "template": "Ana {1} un ceai fără zahăr.",
+    "translation": "A Ana quer um chá sem açúcar.",
+    "options": [
+      {
+        "id": "a",
+        "text": "vrei",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "vrea",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "vor",
+        "correct": false
+      }
+    ],
+    "explanation": "Fala-se da Ana: [[vrea]], que se faz como [[bea]]. [[Vrei]] é para [[tu]] e [[vor]] é para [[ei]]."
+  },
+  {
+    "id": "a1-u10.ex.024",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u10.v.a-vrea"],
+      "grammar": ["a1-u10.g.verbos-mesa"]
+    },
+    "lemma": "a vrea",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["vreau"]
+      },
+      {
+        "label": "tu",
+        "answers": ["vrei"]
+      },
+      {
+        "label": "ea",
+        "answers": ["vrea"]
+      },
+      {
+        "label": "noi",
+        "answers": ["vrem"]
+      },
+      {
+        "label": "voi",
+        "answers": ["vreți"]
+      }
+    ],
+    "explanation": "Faz-se como [[a bea]], só muda o princípio: [[beau]], [[vreau]]; [[bei]], [[vrei]]; [[beți]], [[vreți]]."
+  },
+  {
+    "id": "a1-u10.ex.025",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u10.v.a-vrea", "a1-u10.v.ceai", "a1-u10.v.lapte", "a1-u04.v.pahar"],
+      "grammar": ["a1-u10.g.verbos-mesa"]
+    },
+    "template": "— {1} un ceai, Sofia?\n— Nu, {2} un pahar de lapte, te rog.",
+    "translation": "— Queres um chá, Sofia?\n— Não, quero um copo de leite, por favor.",
+    "blanks": [
+      {
+        "answers": ["Vrei", "Vrei tu", "Tu vrei", "Dorești"]
+      },
+      {
+        "answers": ["vreau", "eu vreau", "aș vrea", "doresc", "aș dori"]
+      }
+    ],
+    "explanation": "«Queres» é [[vrei]] e «quero» é [[vreau]]. No fim, [[te rog]] torna o pedido mais simpático."
+  },
+  {
+    "id": "a1-u10.ex.026",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u10.v.a-vrea", "a1-u10.v.ceai", "a1-u10.v.cald", "a1-u01.v.va-rog"],
+      "grammar": ["a1-u10.g.verbos-mesa", "a1-u05.g.adjetivo"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Quero um chá quente, por favor. (a um empregado)",
+    "answers": [
+      "Vreau un ceai cald, vă rog.",
+      "(Eu )(vreau|aș vrea|doresc|aș dori) un ceai (cald|fierbinte), vă rog( frumos|).",
+      "Vă rog( frumos|), (eu )(vreau|aș vrea|doresc|aș dori) un ceai (cald|fierbinte).",
+      "(Eu )(vreau|aș vrea|doresc|aș dori), vă rog( frumos|), un ceai (cald|fierbinte)."
+    ],
+    "explanation": "[[Ceai]] é neutro e, no singular, pede [[cald]], sem [[ă]]. O adjetivo vem depois do nome, e a um empregado diz-se [[vă rog]]."
+  },
+  {
+    "id": "a1-u10.ex.027",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.mi-e-foame",
+        "a1-u10.v.pui",
+        "a1-u10.v.rece",
+        "a1-u10.v.a-lua",
+        "a1-u10.v.ceai",
+        "a1-u10.v.paine",
+        "a1-u10.v.cald"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Mi-e foame! Ce avem?",
+        "source": "Estou com fome! O que temos?"
+      },
+      {
+        "target": "Pâine și pui rece.",
+        "source": "Pão e frango frio."
+      },
+      {
+        "target": "Foarte bine! Tu ce iei?",
+        "source": "Muito bem! E tu, o que vais tomar?"
+      },
+      {
+        "target": "Eu nu mănânc acum. Iau un ceai cald.",
+        "source": "Eu não como agora. Vou tomar um chá quente."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "O que há para comer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pão e peixe",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Pão e frango",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Frango quente",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "O que toma a outra pessoa?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Um chá",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Um copo de água",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Um café",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Pui rece]] é «frango frio». A outra pessoa não come: [[iau un ceai cald]], «vou tomar um chá quente»."
+  },
+  {
+    "id": "a1-u10.ex.028",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u10.v.a-lua", "a1-u08.v.autobuz", "a1-u03.v.opt"],
+      "grammar": ["a1-u10.g.verbos-mesa"]
+    },
+    "prompt": "Apanhamos o autocarro às oito.",
+    "bank": ["pe", "la", "luăm", "opt", "autobuz", "iau", "autobuzul"],
+    "answers": [
+      ["luăm", "autobuzul", "la", "opt"],
+      ["la", "opt", "luăm", "autobuzul"],
+      ["luăm", "la", "opt", "autobuzul"]
+    ],
+    "sentence": "Luăm autobuzul la opt.",
+    "explanation": "«Apanhar» um transporte é [[a lua]]. «Apanhamos» é [[luăm]]; [[iau]] é «apanho» ou «eles apanham». O autocarro leva artigo, [[autobuzul]], e a hora vem com [[la]]."
+  },
+  {
+    "id": "a1-u10.ex.029",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u10.v.mi-e-foame", "a1-u10.v.a-manca", "a1-u05.v.foarte"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Mi-e foarte foame. Mâncăm?",
+    "answers": [
+      "Tenho muita fome. Vamos comer?",
+      "(Tenho|Estou com) (muita|imensa) fome. (Vamos comer|Comemos)?",
+      "(Tenho|Estou com) uma fome enorme. (Vamos comer|Comemos)?",
+      "Estou (cheio de fome|cheia de fome|esfomeado|esfomeada). (Vamos comer|Comemos)?"
+    ],
+    "explanation": "[[Mi-e foame]] é «tenho fome», e [[foarte]] junta-lhe o «muita». [[Mâncăm?]] é «vamos comer?», tal como [[mergem?]] é «vamos?»."
+  },
+  {
+    "id": "a1-u10.ex.030",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u10.v.rece", "a1-u10.v.cafea"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "template": "Cafeaua este {1}.",
+    "translation": "O café está frio.",
+    "options": [
+      {
+        "id": "a",
+        "text": "recă",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "rece",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "reci",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Rece]] é igual no masculino e no feminino: não ganha [[ă]], mesmo com [[cafea]], que é feminino. [[Reci]] é plural."
+  },
+  {
+    "id": "a1-u10.ex.031",
+    "type": "dictation",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.a-vrea",
+        "a1-u10.v.apa",
+        "a1-u10.v.rece",
+        "a1-u10.v.lapte",
+        "a1-u10.v.cald"
+      ],
+      "grammar": ["a1-u10.g.verbos-mesa"]
+    },
+    "phrase": {
+      "target": "Ei vor apă rece, noi vrem lapte cald.",
+      "source": "Eles querem água fria, nós queremos leite quente."
+    },
+    "alternatives": [],
+    "explanation": "«Querem» é [[vor]] e «queremos» é [[vrem]]. [[Rece]] acaba em «tchê», e [[cald]] acaba mesmo em «ld», sem vogal nenhuma."
+  },
+  {
+    "id": "a1-u10.ex.032",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u10.v.a-vrea", "a1-u10.v.cafea", "a1-u01.v.va-rog"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Vreau o cafea, vă rog!",
+      "source": "Quero um café, por favor!"
+    },
+    "alternatives": [],
+    "explanation": "[[Vreau]] é uma só sílaba e rima com «miau». Em [[cafea]], a força está no fim."
+  },
+  {
+    "id": "a1-u10.ex.033",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u10.v.mar", "a1-u10.v.portocala", "a1-u03.v.doi"],
+      "grammar": []
+    },
+    "prompt": "două mere și o portocală",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "dois tomates e uma laranja",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "duas maçãs e um limão",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "duas maçãs e uma laranja",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Mere]] é o plural de [[măr]], «maçã»; «tomates» é [[roșii]]. [[Portocală]] é «laranja»: lembra-te de Portugal."
+  },
+  {
+    "id": "a1-u10.ex.034",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.mar",
+        "a1-u10.v.portocala",
+        "a1-u10.v.rosie",
+        "a1-u10.v.cartof",
+        "a1-u10.v.leguma",
+        "a1-u10.v.kilogram"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "măr",
+        "source": "maçã"
+      },
+      {
+        "target": "portocală",
+        "source": "laranja"
+      },
+      {
+        "target": "roșie",
+        "source": "tomate"
+      },
+      {
+        "target": "cartof",
+        "source": "batata"
+      },
+      {
+        "target": "legumă",
+        "source": "legume"
+      },
+      {
+        "target": "kilogram",
+        "source": "quilo"
+      }
+    ],
+    "explanation": "[[Măr]] é a maçã e não tem nada a ver com «mar». [[Roșie]] é o tomate, à letra «vermelha», e [[cartof]] é a batata."
+  },
+  {
+    "id": "a1-u10.ex.035",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u10.v.mar", "a1-u10.v.rosie", "a1-u10.v.cartof", "a1-u10.v.portocala"],
+      "grammar": ["a1-u04.g.plural", "a1-u04.g.neutro"]
+    },
+    "lemma": "măr, roșie, cartof, portocală",
+    "instruction": "Escreve o plural de cada palavra.",
+    "cells": [
+      {
+        "label": "un măr, două…",
+        "answers": ["mere", "două mere"]
+      },
+      {
+        "label": "o roșie, două…",
+        "answers": ["roșii", "două roșii"]
+      },
+      {
+        "label": "un cartof, doi…",
+        "answers": ["cartofi", "doi cartofi"]
+      },
+      {
+        "label": "o portocală, două…",
+        "answers": ["portocale", "două portocale"]
+      }
+    ],
+    "explanation": "Em [[mere]], o «[[ă]]» passa a «[[e]]». [[Roșie]] faz o plural em [[-ii]], como [[farmacie]]. [[Cartof]] é masculino e junta só [[-i]]."
+  },
+  {
+    "id": "a1-u10.ex.036",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u10.v.kilogram", "a1-u10.v.cartof", "a1-u08.v.a-face", "a1-u04.v.cat"],
+      "grammar": []
+    },
+    "template": "— Un kilogram {1} cartofi, vă rog. Cât {2}?\n— Șase lei.",
+    "translation": "— Um quilo de batatas, por favor. Quanto é?\n— Seis lei.",
+    "blanks": [
+      {
+        "answers": ["de"]
+      },
+      {
+        "answers": ["face", "costă", "este", "e"]
+      }
+    ],
+    "explanation": "Entre a medida e o nome vem «[[de]]». Para saber a conta, pergunta-se [[Cât face?]], à letra «quanto faz?»."
+  },
+  {
+    "id": "a1-u10.ex.037",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u10.v.portocala", "a1-u10.v.kilogram", "a1-u02.v.portugalia"],
+      "grammar": ["a1-u04.g.numeros-de"]
+    },
+    "transcript": [
+      {
+        "target": "Aveți portocale?",
+        "source": "Tem laranjas?"
+      },
+      {
+        "target": "Da, din Portugalia! Opt lei kilogramul.",
+        "source": "Tenho, de Portugal! Oito lei o quilo."
+      },
+      {
+        "target": "Trei kilograme, vă rog.",
+        "source": "Três quilos, por favor."
+      },
+      {
+        "target": "Douăzeci și patru de lei.",
+        "source": "Vinte e quatro lei."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "De onde são as laranjas?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Da Roménia",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "De Portugal",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Não se diz",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quanto custam três quilos?",
+        "options": [
+          {
+            "id": "a",
+            "text": "8 lei",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "24 lei",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "34 lei",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "As laranjas são [[din Portugalia]]. Um quilo custa oito lei, [[opt lei kilogramul]], e três são [[douăzeci și patru]], 24."
+  },
+  {
+    "id": "a1-u10.ex.038",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u10.v.cartof", "a1-u10.v.rosie", "a1-u03.v.doi"],
+      "grammar": []
+    },
+    "template": "Vreau {1} cartofi și {2} roșii, vă rog.",
+    "translation": "Quero duas batatas e dois tomates, por favor.",
+    "blanks": [
+      {
+        "answers": ["doi"]
+      },
+      {
+        "answers": ["două"]
+      }
+    ],
+    "explanation": "O género troca de uma língua para a outra. [[Cartof]] é masculino: [[doi cartofi]]. [[Roșie]] é feminino: [[două roșii]]."
+  },
+  {
+    "id": "a1-u10.ex.039",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u10.v.kilogram", "a1-u10.v.mar", "a1-u10.v.portocala", "a1-u01.v.va-rog"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Um quilo de maçãs e três laranjas, por favor. (no mercado)",
+    "answers": [
+      "Un kilogram de mere și trei portocale, vă rog.",
+      "(Un|1) (kilogram|kil|kilo|kg) de mere și (trei|3) portocale, vă rog( frumos|).",
+      "Vă rog( frumos|), (un|1) (kilogram|kil|kilo|kg) de mere și (trei|3) portocale.",
+      "(Un|1) (kilogram|kil|kilo|kg) de mere, vă rog( frumos|), și (trei|3) portocale.",
+      "(Trei|3) portocale și (un|1) (kilogram|kil|kilo|kg) de mere, vă rog( frumos|).",
+      "(Vreau|Aș vrea|Doresc|Aș dori) (un|1) (kilogram|kil|kilo|kg) de mere și (trei|3) portocale, vă rog( frumos|).",
+      "1kg de mere și (trei|3) portocale, vă rog( frumos|)."
+    ],
+    "explanation": "[[Măr]] faz [[mere]] e [[portocală]] faz [[portocale]]. A medida pede «[[de]]», mas com três laranjas não há nada no meio."
+  },
+  {
+    "id": "a1-u10.ex.040",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u10.v.mar", "a1-u10.v.rosie", "a1-u10.v.cartof", "a1-u10.v.kilogram"],
+      "grammar": []
+    },
+    "prompt": "Un kilogram:\nmere 5 lei\nroșii 9 lei\ncartofi 4 lei",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Um quilo de tomates são 5 lei.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "As maçãs são mais baratas do que as batatas.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Dois quilos de batatas são 8 lei.",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Cartofi]] são batatas: a 4 lei o quilo, dois quilos são 8. Os tomates, [[roșii]], custam 9 lei, e as maçãs, [[mere]], 5."
+  },
+  {
+    "id": "a1-u10.ex.041",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u10.v.niste", "a1-u10.v.leguma", "a1-u10.v.fruct", "a1-u05.v.dar"],
+      "grammar": ["a1-u03.g.a-avea"]
+    },
+    "prompt": "Temos uns legumes, mas não temos fruta.",
+    "bank": ["nu", "legume", "fruct", "fructe", "dar", "o", "avem", "avem", "niște", "legumă"],
+    "answers": [
+      ["avem", "niște", "legume", "dar", "nu", "avem", "fructe"],
+      ["nu", "avem", "fructe", "dar", "avem", "niște", "legume"]
+    ],
+    "sentence": "Avem niște legume, dar nu avem fructe.",
+    "explanation": "«Uns» é [[niște]], que não muda. [[Legume]] já é plural, e «fruta», em geral, diz-se também no plural: [[fructe]]."
+  },
+  {
+    "id": "a1-u10.ex.042",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u10.v.cartof", "a1-u10.v.niste", "a1-u10.v.portocala"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Doi cartofi și niște portocale.",
+      "source": "Duas batatas e umas laranjas."
+    },
+    "alternatives": ["(Doi|2) cartofi și niște portocale."],
+    "explanation": "[[Cartofi]] acaba em [[-i]], mesmo que mal se ouça, e pede [[doi]]. [[Niște]] escreve-se com [[ș]] e acaba em «ê»."
+  },
+  {
+    "id": "a1-u10.ex.043",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u10.v.kilogram", "a1-u10.v.rosie", "a1-u01.v.va-rog"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Un kilogram de roșii, vă rog!",
+      "source": "Um quilo de tomates, por favor!"
+    },
+    "alternatives": ["(Un|1) (kilogram|kg) de roșii, vă rog!"],
+    "explanation": "Em [[kilogram]], a força está no fim, e o «m» diz-se com os lábios fechados: «qui-lô-GRAM». [[Roșii]] acaba num «i» que se ouve bem."
+  },
+  {
+    "id": "a1-u10.ex.044",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u10.v.mult", "a1-u10.v.apa", "a1-u10.v.a-bea"],
+      "grammar": ["a1-u10.g.quantidades"]
+    },
+    "template": "Matei bea {1} apă.",
+    "translation": "O Matei bebe muita água.",
+    "options": [
+      {
+        "id": "a",
+        "text": "mult",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "foarte",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "multă",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Apă]] é feminino e pede [[multă]]. [[Mult]] é para masculinos e neutros, e [[foarte]] serve para adjetivos, como em [[foarte mare]]."
+  },
+  {
+    "id": "a1-u10.ex.045",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.lista-de-cumparaturi",
+        "a1-u10.v.putin",
+        "a1-u10.v.cartof",
+        "a1-u10.v.ou",
+        "a1-u10.v.lapte"
+      ],
+      "grammar": ["a1-u10.g.quantidades"]
+    },
+    "template": "{1} de cumpărături:\npuțin lapte,\n{2} cartofi,\n{3} ouă",
+    "translation": "Lista de compras:\npouco leite,\npoucas batatas,\npoucos ovos",
+    "blanks": [
+      {
+        "answers": ["Listă", "Lista"]
+      },
+      {
+        "answers": ["puțini"]
+      },
+      {
+        "answers": ["puține"]
+      }
+    ],
+    "explanation": "Conta o género romeno: [[cartofi]] é masculino, [[puțini]]; [[ouă]] é o plural de um neutro e pede a forma feminina, [[puține]]. No cimo da lista tanto se põe [[listă]] como [[lista]]."
+  },
+  {
+    "id": "a1-u10.ex.046",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u10.v.a-cumpara", "a1-u10.v.paine", "a1-u10.v.mult", "a1-u10.v.leguma"],
+      "grammar": ["a1-u10.g.quantidades"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Compro pão e muitos legumes.",
+    "answers": [
+      "Cumpăr pâine și multe legume.",
+      "(Eu )(cumpăr|iau) (pâine|o pâine|niște pâine) și (multe|o mulțime de|o grămadă de) legume.",
+      "(Eu )(cumpăr|iau) (multe|o mulțime de|o grămadă de) legume și (pâine|o pâine|niște pâine)."
+    ],
+    "explanation": "«Compro» é [[cumpăr]], sem terminação. [[Legume]] é feminino em romeno, por isso «muitos» é [[multe]]."
+  },
+  {
+    "id": "a1-u10.ex.047",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.a-cumpara",
+        "a1-u10.v.paine",
+        "a1-u10.v.lapte",
+        "a1-u10.v.ou",
+        "a1-u10.v.putin"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Cumperi pâine?",
+        "source": "Compras pão?"
+      },
+      {
+        "target": "Da. Avem lapte?",
+        "source": "Compro. Temos leite?"
+      },
+      {
+        "target": "Puțin. Și nu avem ouă!",
+        "source": "Pouco. E não temos ovos!"
+      },
+      {
+        "target": "Bine: pâine, lapte și zece ouă.",
+        "source": "Está bem: pão, leite e dez ovos."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "O que é que já não há em casa?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Leite",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Ovos",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Pão e leite",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quantos ovos vai comprar?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Dois",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Doze",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Dez",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Nu avem ouă]]: ovos não há. De leite ainda há [[puțin]]. [[Zece]] é dez; doze é [[douăsprezece]]."
+  },
+  {
+    "id": "a1-u10.ex.048",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.paine",
+        "a1-u10.v.mar",
+        "a1-u10.v.putin",
+        "a1-u10.v.branza",
+        "a1-u10.v.ou",
+        "a1-u10.v.lista-de-cumparaturi"
+      ],
+      "grammar": []
+    },
+    "prompt": "Listă de cumpărături:\n– două pâini\n– 1 kg de mere\n– puțină brânză\n– șase ouă",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "É preciso comprar muito queijo.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "É preciso comprar meia dúzia de ovos.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "É preciso comprar um só pão.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Șase ouă]] são seis ovos, meia dúzia. [[Puțină brânză]] é pouco queijo, e [[două pâini]] são dois pães."
+  },
+  {
+    "id": "a1-u10.ex.049",
+    "type": "translation",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.ou",
+        "a1-u10.v.branza",
+        "a1-u10.v.lapte",
+        "a1-u10.v.paine",
+        "a1-u10.v.kilogram",
+        "a1-u09.v.jumatate",
+        "a1-u04.v.doisprezece"
+      ],
+      "grammar": ["a1-u10.g.quantidades"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "doze ovos, meio quilo de queijo, leite e pão (a tua lista de compras)",
+    "answers": [
+      "douăsprezece ouă, o jumătate de kilogram de brânză, lapte și pâine",
+      "(douăsprezece|12) ouă, (o jumătate de|jumătate de|o jumate de|jumate de|1/2|½) (kilogram|kil|kilo|kg) de brânză, lapte și pâine",
+      "(douăsprezece|12) ouă, (0,5 kg|1/2kg|½kg|500 de grame|500 g|500g) de brânză, lapte și pâine",
+      "(douăsprezece|12) ouă, (1/2 kg|1/2kg|½ kg|½kg|0,5 kg|500 g|500g) brânză, lapte și pâine"
+    ],
+    "explanation": "[[Ouă]] é o plural de um neutro: «doze» é [[douăsprezece]]. «Meio quilo» é «uma metade de quilo», [[o jumătate de kilogram]], e o queijo liga-se com mais um «[[de]]». Numa lista, depois de [[kg]], o «[[de]]» salta muitas vezes; por extenso e a falar, fica."
+  },
+  {
+    "id": "a1-u10.ex.050",
+    "type": "wordBank",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.a-cumpara",
+        "a1-u10.v.putin",
+        "a1-u10.v.carne",
+        "a1-u10.v.mult",
+        "a1-u10.v.fruct"
+      ],
+      "grammar": ["a1-u10.g.quantidades"]
+    },
+    "prompt": "Compramos pouca carne e muita fruta.",
+    "bank": ["multe", "fructe", "multă", "puțin", "carne", "și", "cumpărăm", "puțină", "fruct"],
+    "answers": [
+      ["cumpărăm", "puțină", "carne", "și", "multe", "fructe"],
+      ["cumpărăm", "multe", "fructe", "și", "puțină", "carne"]
+    ],
+    "sentence": "Cumpărăm puțină carne și multe fructe.",
+    "explanation": "[[Carne]] é feminino: [[puțină]]. «Fruta» diz-se no plural, [[fructe]], e por isso «muita» é [[multe]]."
+  },
+  {
+    "id": "a1-u10.ex.051",
+    "type": "translation",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.lista-de-cumparaturi",
+        "a1-u10.v.a-cumpara",
+        "a1-u10.v.niste",
+        "a1-u10.v.branza",
+        "a1-u05.v.masa"
+      ],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Lista de cumpărături este pe masă. Cumperi niște brânză?",
+    "answers": [
+      "A lista de compras está na mesa. Compras algum queijo?",
+      "A lista (de|das) compras está (na|em cima da|sobre a) mesa. (Tu )(compras|vais comprar) (algum queijo|um pouco de queijo|um bocado de queijo|um bocadinho de queijo|queijo)?"
+    ],
+    "explanation": "[[Lista]] leva artigo, porque é dela que se fala. [[Niște]], antes do que não se conta, é «algum» ou «um pouco de»."
+  },
+  {
+    "id": "a1-u10.ex.052",
+    "type": "dictation",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.a-cumpara",
+        "a1-u10.v.mult",
+        "a1-u10.v.cartof",
+        "a1-u10.v.putin",
+        "a1-u10.v.rosie"
+      ],
+      "grammar": ["a1-u10.g.quantidades"]
+    },
+    "phrase": {
+      "target": "Cumpăr mulți cartofi și puține roșii.",
+      "source": "Compro muitas batatas e poucos tomates."
+    },
+    "alternatives": [],
+    "explanation": "[[Mulți]] e [[puține]] concordam com o género romeno: [[cartof]] é masculino e [[roșie]] é feminino. [[Mulți]] escreve-se com [[ț]]."
+  },
+  {
+    "id": "a1-u10.ex.053",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u10.v.a-cumpara", "a1-u10.v.fruct", "a1-u10.v.leguma", "a1-u07.v.piata"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Cumpăr fructe și legume de la piață.",
+      "source": "Compro fruta e legumes no mercado."
+    },
+    "alternatives": ["Cumpăr fructe și legume la piață."],
+    "explanation": "Em romeno, compra-se muitas vezes «do mercado»: [[de la piață]]. Também ouves [[din piață]]. Em [[cumpăr]], a força está no início, «CUM-păr»; em [[legume]], está no [[u]], e o [[e]] final ouve-se."
+  },
+  {
+    "id": "a1-u10.ex.054",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u10.v.a-lua"],
+      "grammar": ["a1-u10.g.verbos-mesa"]
+    },
+    "lemma": "a lua",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["iau"]
+      },
+      {
+        "label": "tu",
+        "answers": ["iei"]
+      },
+      {
+        "label": "el",
+        "answers": ["ia"]
+      },
+      {
+        "label": "noi",
+        "answers": ["luăm"]
+      },
+      {
+        "label": "voi",
+        "answers": ["luați"]
+      }
+    ],
+    "explanation": "As três primeiras não se parecem com o infinitivo: [[iau]], [[iei]], [[ia]]. Com [[noi]] e [[voi]], o [[lu-]] volta: [[luăm]], [[luați]]."
+  },
+  {
+    "id": "a1-u10.ex.055",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.mic-dejun",
+        "a1-u10.v.paine",
+        "a1-u10.v.branza",
+        "a1-u10.v.ou",
+        "a1-u10.v.ceai",
+        "a1-u10.v.cafea",
+        "a1-u10.v.pofta-buna",
+        "a1-u09.v.la-ce-ora"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "La ce oră este micul-dejun?",
+        "source": "A que horas é o pequeno-almoço?"
+      },
+      {
+        "target": "De la șapte până la zece.",
+        "source": "Das sete às dez."
+      },
+      {
+        "target": "Și ce aveți?",
+        "source": "E o que há?"
+      },
+      {
+        "target": "Pâine, brânză, ouă, cafea și ceai. Poftă bună!",
+        "source": "Pão, queijo, ovos, café e chá. Bom apetite!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Até que horas há pequeno-almoço?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Até às sete",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Até às nove",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Até às dez",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "O que não há?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Queijo",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Leite",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Chá",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Până la zece]] é «até às dez». Na lista há pão, queijo, ovos, café e chá, mas ninguém fala em [[lapte]], «leite»."
+  },
+  {
+    "id": "a1-u10.ex.056",
+    "type": "wordBank",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.a-manca",
+        "a1-u10.v.ou",
+        "a1-u10.v.a-bea",
+        "a1-u10.v.lapte",
+        "a1-u09.v.dimineata",
+        "a1-u04.v.pahar"
+      ],
+      "grammar": []
+    },
+    "prompt": "De manhã como dois ovos e bebo um copo de leite.",
+    "bank": [
+      "pahar",
+      "două",
+      "mănânc",
+      "beau",
+      "ouă",
+      "de",
+      "ou",
+      "și",
+      "un",
+      "bea",
+      "lapte",
+      "dimineața",
+      "doi"
+    ],
+    "answers": [
+      ["dimineața", "mănânc", "două", "ouă", "și", "beau", "un", "pahar", "de", "lapte"],
+      ["dimineața", "beau", "un", "pahar", "de", "lapte", "și", "mănânc", "două", "ouă"],
+      ["mănânc", "dimineața", "două", "ouă", "și", "beau", "un", "pahar", "de", "lapte"],
+      ["mănânc", "două", "ouă", "dimineața", "și", "beau", "un", "pahar", "de", "lapte"],
+      ["mănânc", "două", "ouă", "și", "beau", "un", "pahar", "de", "lapte", "dimineața"],
+      ["beau", "un", "pahar", "de", "lapte", "și", "mănânc", "două", "ouă", "dimineața"],
+      ["beau", "dimineața", "un", "pahar", "de", "lapte", "și", "mănânc", "două", "ouă"],
+      ["beau", "un", "pahar", "de", "lapte", "dimineața", "și", "mănânc", "două", "ouă"]
+    ],
+    "sentence": "Dimineața mănânc două ouă și beau un pahar de lapte.",
+    "explanation": "[[Ouă]] é o plural de um neutro: [[două ouă]]. «Como» é [[mănânc]] e «bebo» é [[beau]]. A medida liga-se com «[[de]]»: [[un pahar de lapte]]."
+  },
+  {
+    "id": "a1-u10.ex.057",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u10.v.mar", "a1-u10.v.a-vrea", "a1-u04.v.cat"],
+      "grammar": ["a1-u04.g.neutro"]
+    },
+    "template": "Câte {1} vrei?",
+    "translation": "Quantas maçãs queres?",
+    "options": [
+      {
+        "id": "a",
+        "text": "măr",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "mări",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "mere",
+        "correct": true
+      }
+    ],
+    "explanation": "Depois de [[câte]] vem o plural, e [[măr]] não junta [[-i]]: o «[[ă]]» passa a «[[e]]» e acaba em [[-e]], [[mere]]."
+  },
+  {
+    "id": "a1-u10.ex.058",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": [
+        "a1-u09.v.a-veni",
+        "a1-u10.v.mi-e-foame",
+        "a1-u10.v.pofta-buna",
+        "a1-u10.v.pui",
+        "a1-u10.v.cartof",
+        "a1-u05.v.masa"
+      ],
+      "grammar": ["a1-u09.g.irregulares"]
+    },
+    "template": "— {1} la masă? Avem pui cu cartofi.\n— Da, vin! Mi-e {2}!\n— {3} bună!",
+    "translation": "— Vens para a mesa? Temos frango com batatas.\n— Sim, vou já! Estou com fome!\n— Bom apetite!",
+    "blanks": [
+      {
+        "answers": ["Vii"]
+      },
+      {
+        "answers": ["foame"]
+      },
+      {
+        "answers": ["Poftă"]
+      }
+    ],
+    "explanation": "«Vens» é [[vii]], com dois [[i]], e responde-se com o mesmo verbo, [[vin]]. «Fome» é «[[foame]]»; «sede» é «[[sete]]». O apetite é feminino e acaba em [[ă]]: [[poftă bună]]."
+  },
+  {
+    "id": "a1-u10.ex.059",
+    "type": "translation",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.a-vrea",
+        "a1-u10.v.a-bea",
+        "a1-u10.v.cafea",
+        "a1-u10.v.lapte",
+        "a1-u10.v.cald"
+      ],
+      "grammar": ["a1-u10.g.verbos-mesa"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Ei nu vor cafea: beau lapte cald.",
+    "answers": [
+      "Eles não querem café: bebem leite quente.",
+      "(Eles )não querem café(,| e|, mas) (bebem|tomam|estão a beber|estão a tomar|vão beber|vão tomar) leite quente."
+    ],
+    "explanation": "Fala-se de [[ei]], e cada verbo tem a sua forma: [[vor]], mas [[beau]], que é também a de [[eu]]. [[Cald]] é «quente», e não «caldo»."
+  },
+  {
+    "id": "a1-u10.ex.060",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u10.v.mi-e-sete", "a1-u10.v.a-lua", "a1-u10.v.ceai", "a1-u10.v.rece"],
+      "grammar": ["a1-u10.g.verbos-mesa"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Tenho sede. Vamos tomar um chá frio?",
+    "answers": [
+      "Mi-e sete. Luăm un ceai rece?",
+      "(Mi-e|Îmi este|Îmi e) sete. (Luăm|Bem|Să luăm|Să bem|Hai să luăm|Hai să bem|Mergem să luăm|Mergem să bem) un ceai rece?"
+    ],
+    "explanation": "«Tenho sede» é [[mi-e sete]]. Para «vamos tomar?» chega o presente: [[luăm]]. [[Rece]] é igual nos dois géneros."
+  },
+  {
+    "id": "a1-u10.ex.061",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u10.v.cartof", "a1-u10.v.pui", "a1-u10.v.mar", "a1-u10.v.ou"],
+      "grammar": []
+    },
+    "prompt": "Cumpărături:\n– doi cartofi\n– patru mere\n– un pui\n– ouă",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "É preciso comprar um frango.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "É preciso comprar quatro batatas.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "É preciso comprar um ovo.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Un pui]] é «um frango». As batatas são duas, [[doi cartofi]]; quatro são as maçãs, [[mere]]. [[Ouă]] é plural: «ovos», e não «um ovo»."
+  },
+  {
+    "id": "a1-u10.ex.062",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u10.v.branza", "a1-u10.v.kilogram", "a1-u09.v.jumatate"],
+      "grammar": ["a1-u10.g.quantidades"]
+    },
+    "phrase": {
+      "target": "O jumătate de kilogram de brânză, vă rog.",
+      "source": "Meio quilo de queijo, por favor."
+    },
+    "alternatives": ["O jumătate de kg de brânză, vă rog."],
+    "explanation": "Há dois «[[de]]»: a metade é de um quilo, e o quilo é de queijo. [[Brânză]] tem [[â]] no meio e [[ă]] no fim."
+  },
+  {
+    "id": "a1-u10.ex.063",
+    "type": "wordBank",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.mult",
+        "a1-u10.v.leguma",
+        "a1-u10.v.niste",
+        "a1-u10.v.rosie",
+        "a1-u10.v.a-cumpara",
+        "a1-u07.v.piata"
+      ],
+      "grammar": ["a1-u10.g.quantidades"]
+    },
+    "prompt": "No mercado há muitos legumes: vou comprar uns tomates.",
+    "bank": [
+      "este",
+      "niște",
+      "la",
+      "legume",
+      "roșie",
+      "cumpăr",
+      "multe",
+      "roșii",
+      "piață",
+      "mulți",
+      "sunt"
+    ],
+    "answers": [
+      ["la", "piață", "sunt", "multe", "legume", "cumpăr", "niște", "roșii"],
+      ["sunt", "multe", "legume", "la", "piață", "cumpăr", "niște", "roșii"],
+      ["multe", "legume", "sunt", "la", "piață", "cumpăr", "niște", "roșii"],
+      ["sunt", "la", "piață", "multe", "legume", "cumpăr", "niște", "roșii"]
+    ],
+    "sentence": "La piață sunt multe legume: cumpăr niște roșii.",
+    "explanation": "[[Legume]] é feminino e está no plural: [[sunt multe]]. «Uns» é [[niște]], e «tomates» é [[roșii]], com dois [[i]]."
+  },
+  {
+    "id": "a1-u10.ex.064",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u10.v.a-manca", "a1-u10.v.carne"],
+      "grammar": ["a1-u10.g.verbos-mesa"]
+    },
+    "template": "Noi nu {1} carne.",
+    "translation": "Nós não comemos carne.",
+    "options": [
+      {
+        "id": "a",
+        "text": "mănâncă",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "mâncăm",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "mâncați",
+        "correct": false
+      }
+    ],
+    "explanation": "Com [[noi]], a raiz é a mais curta e a terminação é [[-ăm]]: [[mâncăm]]. [[Mâncați]] é para [[voi]] e [[mănâncă]] para [[el]] e [[ei]]."
+  },
+  {
+    "id": "a1-u10.ex.065",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.pui",
+        "a1-u10.v.peste",
+        "a1-u10.v.rosie",
+        "a1-u10.v.cartof",
+        "a1-u10.v.lapte",
+        "a1-u10.v.cina"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "pui",
+        "source": "frango"
+      },
+      {
+        "target": "pește",
+        "source": "peixe"
+      },
+      {
+        "target": "roșie",
+        "source": "tomate"
+      },
+      {
+        "target": "cartof",
+        "source": "batata"
+      },
+      {
+        "target": "lapte",
+        "source": "leite"
+      },
+      {
+        "target": "cină",
+        "source": "jantar"
+      }
+    ],
+    "explanation": "[[Pui]] é o frango e [[pește]] é o peixe. [[Roșie]] é o tomate. [[Cină]], com [[ă]], é o jantar; [[cine]], com [[e]], é «quem»."
+  },
+  {
+    "id": "a1-u10.ex.066",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u10.v.cafea", "a1-u10.v.zahar", "a1-u09.v.fara", "a1-u01.v.va-rog"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Um café sem açúcar, por favor. (num café)",
+    "answers": [
+      "O cafea fără zahăr, vă rog.",
+      "(O|1) cafea fără zahăr, vă rog( frumos|).",
+      "Vă rog( frumos|), (o|1) cafea fără zahăr.",
+      "(O|1) cafea, vă rog( frumos|), fără zahăr.",
+      "(Eu )(vreau|aș vrea|doresc|aș dori) (o|1) cafea fără zahăr, vă rog( frumos|).",
+      "Vă rog( frumos|), (vreau|aș vrea|doresc|aș dori) (o|1) cafea fără zahăr."
+    ],
+    "explanation": "[[Cafea]] é feminino e leva «[[o]]», que é «uma»: «um café» diz-se «[[o cafea]]». «Sem» é [[fără]], e o açúcar não leva artigo."
+  },
+  {
+    "id": "a1-u10.ex.067",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u10.v.mar", "a1-u10.v.kilogram", "a1-u10.v.rosie", "a1-u08.v.a-face"],
+      "grammar": ["a1-u04.g.numeros-de"]
+    },
+    "transcript": [
+      {
+        "target": "Două kilograme de mere, vă rog.",
+        "source": "Dois quilos de maçãs, por favor."
+      },
+      {
+        "target": "Și roșii?",
+        "source": "E tomates?"
+      },
+      {
+        "target": "Nu, mulțumesc. Cât face?",
+        "source": "Não, obrigado. Quanto é?"
+      },
+      {
+        "target": "Doisprezece lei.",
+        "source": "Doze lei."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "O que compra esta pessoa?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Só maçãs",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Maçãs e tomates",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Só tomates",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quanto paga?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2 lei",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "12 lei",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "20 lei",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "Aos tomates, [[roșii]], responde [[nu, mulțumesc]]. [[Doisprezece]] é 12; vinte é [[douăzeci]]."
+  },
+  {
+    "id": "a1-u10.ex.068",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u10.v.ou", "a1-u10.v.mar", "a1-u10.v.cartof", "a1-u10.v.fruct"],
+      "grammar": ["a1-u04.g.plural", "a1-u04.g.neutro"]
+    },
+    "lemma": "ou, măr, cartof, fruct",
+    "instruction": "Escreve o plural de cada palavra.",
+    "cells": [
+      {
+        "label": "un ou, două…",
+        "answers": ["ouă", "două ouă"]
+      },
+      {
+        "label": "un măr, două…",
+        "answers": ["mere", "două mere"]
+      },
+      {
+        "label": "un cartof, doi…",
+        "answers": ["cartofi", "doi cartofi"]
+      },
+      {
+        "label": "un fruct, două…",
+        "answers": ["fructe", "două fructe"]
+      }
+    ],
+    "explanation": "«[[Ou]]» junta [[-ă]], e em [[mere]] a vogal também muda. [[Fruct]] é neutro e junta [[-e]]; [[cartof]] é masculino e junta [[-i]]."
+  },
+  {
+    "id": "a1-u10.ex.069",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u10.v.mult", "a1-u10.v.cartof", "a1-u07.v.piata"],
+      "grammar": ["a1-u10.g.quantidades"]
+    },
+    "template": "La piață sunt {1} cartofi.",
+    "translation": "No mercado há muitas batatas.",
+    "options": [
+      {
+        "id": "a",
+        "text": "multe",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "mult",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "mulți",
+        "correct": true
+      }
+    ],
+    "explanation": "«Muitas batatas» é feminino em português, mas [[cartof]] é masculino: [[mulți]]. [[Mult]] é singular."
+  },
+  {
+    "id": "a1-u10.ex.070",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u10.v.a-vrea", "a1-u10.v.ceai", "a1-u10.v.a-lua", "a1-u10.v.cafea"],
+      "grammar": ["a1-u10.g.verbos-mesa"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Vrei un ceai sau iei o cafea?",
+    "answers": [
+      "Queres um chá ou tomas um café?",
+      "(Tu )queres (um chá|chá) ou (tomas|bebes|vais tomar|vais beber|levas) (um café|café)?"
+    ],
+    "explanation": "[[Vrei]] é «queres», e [[iei]] vem de [[a lua]], «tomar». As duas formas são de [[tu]]."
+  },
+  {
+    "id": "a1-u10.ex.071",
+    "type": "wordBank",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.cina",
+        "a1-u10.v.a-bea",
+        "a1-u10.v.apa",
+        "a1-u10.v.a-manca",
+        "a1-u10.v.putin",
+        "a1-u10.v.paine"
+      ],
+      "grammar": ["a1-u10.g.quantidades"]
+    },
+    "prompt": "Ao jantar bebemos água e comemos pouco pão.",
+    "bank": [
+      "mâncăm",
+      "la",
+      "cina",
+      "puțină",
+      "puțin",
+      "beau",
+      "bem",
+      "apă",
+      "cină",
+      "pâine",
+      "și"
+    ],
+    "answers": [
+      ["la", "cină", "bem", "apă", "și", "mâncăm", "puțină", "pâine"],
+      ["bem", "apă", "și", "mâncăm", "puțină", "pâine", "la", "cină"],
+      ["la", "cină", "mâncăm", "puțină", "pâine", "și", "bem", "apă"],
+      ["bem", "apă", "la", "cină", "și", "mâncăm", "puțină", "pâine"],
+      ["mâncăm", "puțină", "pâine", "și", "bem", "apă", "la", "cină"],
+      ["mâncăm", "puțină", "pâine", "la", "cină", "și", "bem", "apă"],
+      ["mâncăm", "la", "cină", "puțină", "pâine", "și", "bem", "apă"],
+      ["bem", "la", "cină", "apă", "și", "mâncăm", "puțină", "pâine"]
+    ],
+    "sentence": "La cină bem apă și mâncăm puțină pâine.",
+    "explanation": "[[Pâine]] é feminino: «pouco pão» é [[puțină pâine]]. «Bebemos» é «[[bem]]»; [[beau]] é «bebo». [[La cină]] não leva artigo."
+  },
+  {
+    "id": "a1-u10.ex.072",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.mi-e-sete",
+        "a1-u10.v.apa",
+        "a1-u10.v.rece",
+        "a1-u10.v.a-vrea",
+        "a1-u04.v.pahar"
+      ],
+      "grammar": []
+    },
+    "template": "Mi-e {1}. Vreau un pahar de {2} rece, vă rog.",
+    "translation": "Tenho sede. Quero um copo de água fria, por favor.",
+    "blanks": [
+      {
+        "answers": ["sete"]
+      },
+      {
+        "answers": ["apă"]
+      }
+    ],
+    "explanation": "«Sede» é «[[sete]]», que não é um número: 7 é [[șapte]]. Depois de «[[de]]», [[apă]] vem sem artigo, com [[ă]]."
+  },
+  {
+    "id": "a1-u10.ex.073",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.rosie",
+        "a1-u10.v.mult",
+        "a1-u10.v.fruct",
+        "a1-u10.v.putin",
+        "a1-u10.v.branza"
+      ],
+      "grammar": ["a1-u10.g.quantidades"]
+    },
+    "prompt": "Cumpărături:\n– 2 kg de roșii\n– multe fructe\n– puțină brânză",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Na lista há dois tomates.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Na lista há muita fruta.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Na lista há muito queijo.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Multe fructe]] é «muita fruta» e [[puțină brânză]] é «pouco queijo». Os tomates são dois quilos, e não dois."
+  },
+  {
+    "id": "a1-u10.ex.074",
+    "type": "translation",
+    "trains": {
+      "vocab": [
+        "a1-u10.v.a-cumpara",
+        "a1-u10.v.leguma",
+        "a1-u09.v.jumatate",
+        "a1-u10.v.kilogram",
+        "a1-u10.v.rosie"
+      ],
+      "grammar": ["a1-u10.g.quantidades"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Compro meio quilo de tomates e uns legumes.",
+    "answers": [
+      "Cumpăr o jumătate de kilogram de roșii și niște legume.",
+      "(Eu )(cumpăr|iau) (o jumătate|jumătate|o jumate|jumate) de (kilogram|kil|kilo|kg) de roșii și (niște|câteva) legume.",
+      "(Eu )(cumpăr|iau) (niște|câteva) legume și (o jumătate|jumătate|o jumate|jumate) de (kilogram|kil|kilo|kg) de roșii.",
+      "(Eu )(cumpăr|iau) (500 de grame|500 g|500g|1/2 kg|1/2kg|½ kg|0,5 kg) de roșii și (niște|câteva) legume.",
+      "(Eu )(cumpăr|iau) (niște|câteva) legume și (500 de grame|500 g|500g|1/2 kg|1/2kg|½ kg|0,5 kg) de roșii."
+    ],
+    "explanation": "«Meio quilo de» é [[o jumătate de kilogram de]], com dois «[[de]]». [[Roșie]] faz [[roșii]] no plural, e «uns» é [[niște]]."
+  },
+  {
+    "id": "a1-u10.ex.075",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u10.v.a-vrea", "a1-u10.v.cafea", "a1-u10.v.ceai"],
+      "grammar": ["a1-u10.g.verbos-mesa"]
+    },
+    "phrase": {
+      "target": "Ei vor două cafele și un ceai.",
+      "source": "Eles querem dois cafés e um chá."
+    },
+    "alternatives": ["Ei vor (două|2) cafele și (un|1) ceai."],
+    "explanation": "[[Vor]] é a forma de [[ei]]. [[Cafea]] faz [[cafele]] e é feminino: [[două]]. [[Ceai]] escreve-se com [[ce-]], para soar «tch»."
+  }
+]

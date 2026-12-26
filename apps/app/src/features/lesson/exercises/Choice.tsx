@@ -31,7 +31,8 @@ export function MultipleChoice({ exercise }: { exercise: ExerciseOf<'multipleCho
       <div className="@container my-auto py-6 sm:py-8">
         <SideText
           as="p"
-          size="form"
+          // Um texto de várias linhas é para ler: em letra grande, não cabia num telemóvel.
+          size={prompt.includes('\n') ? 'sentence' : 'form'}
           className="text-title text-pretty"
           text={prompt}
           side={promptSide}

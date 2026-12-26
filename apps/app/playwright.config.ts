@@ -1,8 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
+import { port, samplePort, sampleUrl, url } from './e2e/servers.ts';
 
-// Outra porta quando a 4173 está ocupada por outro projeto ou worktree.
-const port = process.env.PONTE_E2E_PORT ?? '4173';
-const url = `http://localhost:${port}/ponte/`;
+const server = { reuseExistingServer: !process.env.CI, timeout: 120_000 };
 
 export default defineConfig({
   testDir: 'e2e',
@@ -23,10 +22,13 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
   ],
   // Testa a versão compilada, a única com service worker.
-  webServer: {
-    command: `pnpm build && pnpm preview --port ${port} --strictPort`,
-    url,
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
+  webServer: [
+    { ...server, command: `pnpm build && pnpm preview --port ${port} --strictPort`, url },
+    // A mesma app com um curso pequeno que acaba com um exame de nível (`exam.spec.ts`).
+    {
+      ...server,
+      command: `pnpm build:sample && pnpm preview --mode e2e --port ${samplePort} --strictPort`,
+      url: sampleUrl,
+    },
+  ],
 });

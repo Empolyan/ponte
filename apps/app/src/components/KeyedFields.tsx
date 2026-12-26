@@ -7,9 +7,9 @@ import { CharacterKeys } from './CharacterKeys.tsx';
  */
 export function KeyedFields({ children }: { children: ReactNode }) {
   const areaRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
   useEffect(() => {
-    inputRef.current ??= areaRef.current?.querySelector('input') ?? null;
+    inputRef.current ??= areaRef.current?.querySelector('input, textarea') ?? null;
   }, []);
   return (
     <div className="@container flex flex-col gap-4">
@@ -21,7 +21,9 @@ export function KeyedFields({ children }: { children: ReactNode }) {
         ref={areaRef}
         className="flex flex-col gap-5"
         onFocus={({ target }) => {
-          if (target instanceof HTMLInputElement) inputRef.current = target;
+          if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
+            inputRef.current = target;
+          }
         }}
       >
         {children}

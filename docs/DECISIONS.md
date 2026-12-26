@@ -119,7 +119,18 @@
 
 - Nos exercícios de completar, a lacuna é o próprio campo e cresce com o que se escreve. A letra desce com o comprimento da frase e não muda ao verificar. As conjugações mantêm um campo por forma, porque são tabelas.
 - O que se escreveu e ainda não se verificou guarda-se em `sessionStorage`, só para o exercício que está no ecrã. É uma exceção ao `StorageAdapter`, como a cópia do tema (ADR-010): não é progresso, e perde-se ao fechar o separador.
+- Uma resposta comprida passa para a linha seguinte, com um traço por linha, para se ver tudo o que se escreveu. Por isso a lacuna é um `textarea`, e Enter continua a verificar.
+- «Não sei» corrige o que já se escreveu e só dá por perdido o que falta.
 
 ## ADR-023 — A página só corre código da própria app
 
 2026-12-26. A app não tem servidor nem contas, mas um script de fora podia ler o progresso ou mudar o que se vê. **Decisão:** uma Content-Security-Policy, escrita na página ao compilar, só deixa correr os ficheiros da app e não a deixa falar com outros sites. As ações do CI ficam presas a um commit exato, e o Dependabot propõe as atualizações. **Consequência:** qualquer serviço ou script externo novo obriga a mudar a regra em `vite.config.ts`. O GitHub Pages não deixa escolher cabeçalhos, por isso não dá para impedir que outro site mostre a app dentro de uma moldura. O APK fica sem a regra: em telemóveis antigos, o Capacitor põe um script seu na página.
+
+## ADR-024 — Mostrar onde está o erro
+
+2026-12-26. A explicação de um exercício é igual para todos: a quem falhava só a hora, falava de palavras certas. **Decisão:**
+
+- Na resposta certa, as palavras que falharam ficam sublinhadas, com uma faixa cinzenta. Uma palavra a mais aparece riscada no que a pessoa escreveu. Quando é a ordem que falha, a app di-lo.
+- Compara-se com a resposta aceite mais próxima, para nunca apontar uma palavra que também estava certa.
+- Não se aponta nada quando menos de metade das palavras coincide, nem numa resposta de uma só palavra: não ajudava.
+- Os sinais em falta continuam a ter o seu aviso próprio e não contam como diferença.

@@ -385,7 +385,7 @@
         "answers": ["ascultăm"]
       }
     ],
-    "explanation": "Este verbo não mete [[-ez]]: com [[eu]], acaba na consoante. Com [[tu]], o [[t]] passa a [[ț]]; com [[el]] junta-se [[-ă]] e com [[noi]], [[-ăm]]."
+    "explanation": "Este verbo não mete [[-ez]]: com [[eu]], acaba na consoante. Com [[tu]], o «[[t]]» passa a «[[ț]]»; com [[el]] junta-se [[-ă]] e com [[noi]], [[-ăm]]."
   },
   {
     "id": "a1-u06.ex.014",
@@ -420,7 +420,7 @@
       ["de", "luni", "până", "vineri", "lucrăm"]
     ],
     "sentence": "Lucrăm de luni până vineri.",
-    "explanation": "Com «nós», estes verbos acabam em [[-ăm]]. O nosso «de… a…» é [[de]]… [[până]]…: [[din]] sobra."
+    "explanation": "Com «nós», estes verbos acabam em [[-ăm]]. O nosso «de… a…» é «[[de]]… [[până]]…»: [[din]] sobra."
   },
   {
     "id": "a1-u06.ex.016",
@@ -699,7 +699,7 @@
         "answers": ["Ascult"]
       }
     ],
-    "explanation": "A pergunta é para [[tu]]: o [[t]] passa a [[ț]] e junta-se um [[i]]. A resposta é de [[eu]], sem terminação nenhuma."
+    "explanation": "A pergunta é para [[tu]]: o «[[t]]» passa a «[[ț]]» e junta-se um [[i]]. A resposta é de [[eu]], sem terminação nenhuma."
   },
   {
     "id": "a1-u06.ex.026",
@@ -1490,7 +1490,7 @@
     ],
     "answers": [["un", "an", "are", "cincizeci", "și", "două", "de", "săptămâni"]],
     "sentence": "Un an are cincizeci și două de săptămâni.",
-    "explanation": "[[Săptămână]] é feminino, por isso [[două]] e não [[doi]], e no plural faz [[săptămâni]]. A partir de vinte, entra [[de]] antes do nome."
+    "explanation": "[[Săptămână]] é feminino, por isso [[două]] e não [[doi]], e no plural faz [[săptămâni]]. A partir de vinte, entra «[[de]]» antes do nome."
   },
   {
     "id": "a1-u06.ex.053",
@@ -1760,7 +1760,7 @@
       ["este", "o", "zi", "obișnuită", "astăzi", "lucrez", "la", "birou"]
     ],
     "sentence": "Astăzi este o zi obișnuită: lucrez la birou.",
-    "explanation": "[[Zi]] é feminino, por isso [[o]] e [[obișnuită]]. [[Lucru]] é «coisa»; «trabalho», do verbo, é [[lucrez]]."
+    "explanation": "[[Zi]] é feminino, por isso «[[o]]» e [[obișnuită]]. [[Lucru]] é «coisa»; «trabalho», do verbo, é [[lucrez]]."
   },
   {
     "id": "a1-u06.ex.061",

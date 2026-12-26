@@ -1,7 +1,9 @@
-import { courseSchema, unitSchema, type Unit } from '@ponte/core';
+import { courseSchema, unitSchema, type LevelExam, type Unit } from '@ponte/core';
 import type { QueryClient } from '@tanstack/react-query';
 import {
   courseQuery,
+  examQuery,
+  examRefs,
   unitQuery,
   unitTitleQuery,
   type CourseData,
@@ -130,12 +132,14 @@ export function makeUnit(number: number): Unit {
 export interface CourseShape {
   plannedUnits?: number;
   inFirstLevel?: number;
+  /** Exame do A1. */
+  exam?: LevelExam | undefined;
 }
 
 /** Curso inventado. Não depende de quantas unidades tem o curso verdadeiro. */
 export function makeCourse(
   units: readonly Unit[],
-  { plannedUnits = units.length + 2, inFirstLevel = units.length }: CourseShape = {},
+  { plannedUnits = units.length + 2, inFirstLevel = units.length, exam }: CourseShape = {},
 ): CourseData {
   const levels = [
     { level: 'A1' as const, title: 'Primeiros passos', ids: units.slice(0, inFirstLevel) },
@@ -147,24 +151,26 @@ export function makeCourse(
       return { id, level: level.level, number: i + 1, folder };
     }),
   }));
+  const course = courseSchema.parse({
+    id: 'ro-pt-pt',
+    targetLanguage: 'ro',
+    sourceLanguage: 'pt-PT',
+    title: 'Curso inventado',
+    description: 'Para testes.',
+    levels: levels.map(({ level, title, refs }) => ({
+      level,
+      title,
+      description: title,
+      units: refs.map(({ folder }) => folder),
+      plannedUnits,
+      hasExam: level === exam?.level,
+    })),
+  });
   return {
-    course: courseSchema.parse({
-      id: 'ro-pt-pt',
-      targetLanguage: 'ro',
-      sourceLanguage: 'pt-PT',
-      title: 'Curso inventado',
-      description: 'Para testes.',
-      levels: levels.map(({ level, title, refs }) => ({
-        level,
-        title,
-        description: title,
-        units: refs.map(({ folder }) => folder),
-        plannedUnits,
-        hasExam: false,
-      })),
-    }),
+    course,
     language: languages,
     refs: levels.flatMap(({ refs }) => refs),
+    exams: examRefs(course, (level) => level === exam?.level),
   };
 }
 
@@ -172,6 +178,7 @@ export function makeCourse(
 export function seedCourse(client: QueryClient, units: readonly Unit[], shape?: CourseShape) {
   const data = makeCourse(units, shape);
   client.setQueryData(courseQuery.queryKey, data);
+  for (const ref of data.exams) client.setQueryData(examQuery(ref).queryKey, shape?.exam);
   for (const [i, ref] of data.refs.entries()) {
     const unit = units[i];
     if (!unit) continue;

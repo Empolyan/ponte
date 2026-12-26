@@ -32,6 +32,8 @@ interface TextFieldProps {
   isDisabled?: boolean;
   maxLength?: number;
   autoFocus?: boolean;
+  /** O que faz a tecla de Enter no teclado do telemóvel. */
+  enterKeyHint?: 'next' | 'done';
 }
 
 const growsAlone = typeof CSS !== 'undefined' && CSS.supports('field-sizing', 'content');
@@ -63,6 +65,7 @@ function BaseField({
   isDisabled = false,
   autoFocus = false,
   maxLength,
+  enterKeyHint,
   lang,
   targetProps,
 }: Omit<TextFieldProps, 'isTarget'> & { targetProps?: { lang: string; dir: string } }) {
@@ -92,6 +95,7 @@ function BaseField({
     } ${kind === 'multiline' ? 'field-sizing-content min-h-[2lh] box-content overflow-hidden' : 'min-h-touch'}`,
     onKeyDown: submit,
     maxLength,
+    ...(enterKeyHint && { enterKeyHint }),
     ...(lang && { lang }),
     ...targetProps,
     ...(targetProps && { spellCheck: false, autoCorrect: 'off', autoComplete: 'off' }),

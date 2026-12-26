@@ -10,8 +10,10 @@ import { BackupReminder } from '../backup/BackupReminder.tsx';
 import { useCourse } from '../course/content.ts';
 import { usePath, type PathItem, type PathUnit } from '../course/path.ts';
 import { usePathLabels } from '../course/usePathLabels.ts';
+import { useExamLabels } from '../exam/useExamLabels.ts';
 import { usePreferences } from '../preferences/preferences.ts';
 import { useProgress, useToday } from '../progress/progress.ts';
+import { useScoreFormat } from '../progress/useScoreFormat.ts';
 import { ReviewRow } from '../review/ReviewRow.tsx';
 import { useScreenTitle } from '../shell/screenTitle.ts';
 import { LevelPath } from './LevelPath.tsx';
@@ -20,7 +22,7 @@ export function HomeScreen() {
   const { i18n } = useLingui();
   const { source } = useCourseLanguage();
   const { course } = useCourse();
-  const { units, current, next } = usePath();
+  const { units, exams, current, next, detour } = usePath();
   const todayRef = useRef<HTMLParagraphElement>(null);
   useScreenTitle(i18n._('nav.home'));
   if (!current) return null;
@@ -32,7 +34,11 @@ export function HomeScreen() {
   return (
     <div className="max-w-book px-gutter mx-auto w-full pt-5 pb-10 lg:my-auto lg:py-10">
       <div className="lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-18">
-        <NextLesson unit={current} {...(next && { next })} />
+        {next?.kind === 'exam' ? (
+          <NextExam exam={next} detour={detour} />
+        ) : (
+          <NextLesson unit={current} {...(next && { next })} />
+        )}
         <div>
           <div className="lg:border-ink pt-4 lg:border-t-2">
             <ReviewRow />
@@ -45,6 +51,7 @@ export function HomeScreen() {
               key={level.level}
               level={level}
               units={units.filter(({ ref }) => ref.level === level.level)}
+              exam={exams.find((exam) => exam.level === level.level)}
               current={current}
               {...(next && { next })}
             />
@@ -71,13 +78,58 @@ export function HomeScreen() {
   );
 }
 
+/** Ao lado de um índice comprido, a ação principal fica sempre à vista. */
+const nextClass = 'lg:top-10 lg:self-start [@media(min-height:44rem)]:lg:sticky';
+
+/** O nível acabou: sugere o exame, e deixa seguir sem o fazer. */
+function NextExam({ exam, detour }: { exam: PathItem; detour: PathItem | undefined }) {
+  const { i18n } = useLingui();
+  const { source } = useCourseLanguage();
+  const { title, levelTitle } = useExamLabels();
+  const format = useScoreFormat();
+  const { id, level, minutes, isStarted, failed } = exam;
+  return (
+    <section className={nextClass}>
+      {minutes && <p className="text-note text-ink-soft">{i18n._('home.minutes', { minutes })}</p>}
+      <h1 className="text-heading font-strong">{title(level)}</h1>
+      <p lang={source} className="text-title">
+        {levelTitle(level)}
+      </p>
+      <p className="text-ink-soft mt-3 mb-4 text-pretty">
+        {isStarted
+          ? i18n._('home.examStarted')
+          : failed
+            ? i18n._('home.examFailed', {
+                best: format(failed.best),
+                needed: format(failed.needed),
+              })
+            : i18n._('home.exam', { level })}
+      </p>
+      <div className="flex flex-col gap-3 lg:w-64">
+        <ButtonLink to="/lesson/$lessonId" params={{ lessonId: id }}>
+          {isStarted
+            ? i18n._('exam.resume')
+            : failed
+              ? i18n._('exam.restart')
+              : i18n._('home.examStart')}
+        </ButtonLink>
+        {detour && (
+          <ButtonLink to="/lesson/$lessonId" params={{ lessonId: detour.id }} variant="secondary">
+            {i18n._('home.examSkip', { level: detour.level })}
+          </ButtonLink>
+        )}
+      </div>
+    </section>
+  );
+}
+
 /** A palavra da unidade em grande e o que se faz a seguir. */
 function NextLesson({ unit: { ref, unit }, next }: { unit: PathUnit; next?: PathItem }) {
   const { i18n } = useLingui();
   const { source } = useCourseLanguage();
   const { name } = usePathLabels();
   const hasStudied = Object.keys(useProgress().lessons).length > 0;
-  const percent = new Intl.NumberFormat(i18n.locale, { style: 'percent' });
+  const format = useScoreFormat();
   const failed = next?.isStarted ? null : next?.failed;
   const action = next?.isStarted
     ? i18n._('action.resume')
@@ -87,8 +139,7 @@ function NextLesson({ unit: { ref, unit }, next }: { unit: PathUnit; next?: Path
         ? i18n._('action.continue')
         : i18n._('action.start');
   return (
-    // Ao lado de um índice comprido, a ação principal fica sempre à vista.
-    <section className="lg:top-10 lg:self-start [@media(min-height:44rem)]:lg:sticky">
+    <section className={nextClass}>
       <p className="text-note flex flex-wrap justify-between gap-x-4">
         <strong className="font-strong">{i18n._('unit.number', { number: ref.number })}</strong>
         {next && (
@@ -125,8 +176,8 @@ function NextLesson({ unit: { ref, unit }, next }: { unit: PathUnit; next?: Path
               <p className="text-ink-soft text-pretty">
                 {failed
                   ? i18n._('home.testFailed', {
-                      best: percent.format(failed.best),
-                      needed: percent.format(failed.needed),
+                      best: format(failed.best),
+                      needed: format(failed.needed),
                     })
                   : i18n._('home.test')}
               </p>

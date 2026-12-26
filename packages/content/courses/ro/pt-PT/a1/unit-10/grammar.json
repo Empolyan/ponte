@@ -1,0 +1,108 @@
+[
+  {
+    "id": "a1-u10.g.verbos-mesa",
+    "title": "[[Mănânc]], [[beau]], [[iau]], [[vreau]]: os verbos da mesa",
+    "summary": "[[A mânca]], [[a bea]] e [[a lua]] são irregulares e aprendem-se de cor. [[A vrea]] faz-se como [[a bea]], menos com [[ei]]: «eles querem» é [[ei vor]].",
+    "explanation": [
+      "[[Beau]], [[iau]] e [[vreau]] são formas de [[eu]] e rimam com «miau». Com [[el]] cai o [[u]]: [[bea]], [[ia]], [[vrea]].",
+      "Em [[a mânca]], [[ei]] tem a forma de [[el]]: [[ei mănâncă]]. Em [[a bea]] e [[a lua]], tem a de [[eu]]: [[ei beau]], [[ei iau]].",
+      "Por agora, usa [[a vrea]] só com nomes: [[Vreau un ceai]]. «Quero comer» diz-se de outra maneira, que fica para mais tarde."
+    ],
+    "comparison": "Num café, nós pedimos com «queria», porque «quero» soa brusco. Em romeno, [[vreau]] é também direto: a forma equivalente a «queria» vem na próxima unidade, e até lá chega juntar [[vă rog]].",
+    "tables": [
+      {
+        "caption": "Comer, beber, tomar",
+        "headers": ["Pessoa", "[[a mânca]]", "[[a bea]]", "[[a lua]]"],
+        "rows": [
+          ["[[eu]]", "[[mănânc]]", "[[beau]]", "[[iau]]"],
+          ["[[tu]]", "[[mănânci]]", "[[bei]]", "[[iei]]"],
+          ["[[el]], [[ea]]", "[[mănâncă]]", "[[bea]]", "[[ia]]"],
+          ["[[noi]]", "[[mâncăm]]", "[[bem]]", "[[luăm]]"],
+          ["[[voi]], [[dumneavoastră]]", "[[mâncați]]", "[[beți]]", "[[luați]]"],
+          ["[[ei]], [[ele]]", "[[mănâncă]]", "[[beau]]", "[[iau]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Luăm micul-dejun la opt.",
+        "source": "Tomamos o pequeno-almoço às oito."
+      },
+      {
+        "target": "Ei iau metroul.",
+        "source": "Eles apanham o metro."
+      },
+      {
+        "target": "Vor două ceaiuri.",
+        "source": "Querem dois chás."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Noi mănâncăm acasă.",
+        "right": "Noi mâncăm acasă.",
+        "why": "Com [[noi]] e [[voi]], a raiz é mais curta: [[mânc-]]."
+      },
+      {
+        "wrong": "Tu ia un ceai?",
+        "right": "Tu iei un ceai?",
+        "why": "[[Ia]] é para [[el]] e [[ea]]. Com [[tu]], é [[iei]]."
+      },
+      {
+        "wrong": "Ei vreau două ceaiuri.",
+        "right": "Ei vor două ceaiuri.",
+        "why": "Com [[ei]], este verbo não faz como [[a bea]]: a forma é [[vor]]. Também vais ouvir [[ei vreau]], mas a norma só aceita [[vor]]."
+      }
+    ]
+  },
+  {
+    "id": "a1-u10.g.quantidades",
+    "title": "[[Un kilogram de mere]], [[multe mere]]: dizer quanto",
+    "summary": "Depois de uma medida vem «[[de]]»: [[un kilogram de mere]]. Sem medida, [[niște]] é «uns» e «umas» e não muda. [[Mult]] e [[puțin]] vêm logo antes do nome e concordam com ele.",
+    "explanation": [
+      "Uma medida pode ser um quilo, um copo ou uma metade: [[un pahar de lapte]], [[o jumătate de kilogram de brânză]].",
+      "O género é o da palavra romena, e os neutros seguem a regra do costume: masculino no singular, [[mult lapte]], e feminino no plural, [[multe ouă]].",
+      "«Fruta» não se conta em português, mas em romeno sim: «muita fruta» é [[multe fructe]].",
+      "[[Foarte]] vem antes de palavras como [[bun]], [[bine]] ou [[aproape]]: [[foarte bun]], [[foarte aproape]]. [[Mi-e foarte sete]] é uma frase fixa e foge a esta regra."
+    ],
+    "comparison": "É como em português: «muito açúcar», «muita água», «muitas maçãs». A diferença está em «muito grande» e «muito bem»: aí o romeno usa outra palavra, [[foarte]], que não muda.",
+    "tables": [
+      {
+        "caption": "«Muito» e «pouco» antes de um nome",
+        "headers": ["O nome é", "Muito", "Pouco"],
+        "rows": [
+          ["masculino ou neutro", "[[mult zahăr]]", "[[puțin zahăr]]"],
+          ["feminino", "[[multă brânză]]", "[[puțină brânză]]"],
+          ["plural masculino", "[[mulți ani]]", "[[puțini ani]]"],
+          ["plural feminino ou neutro", "[[multe mere]]", "[[puține mere]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "La piață sunt mulți oameni.",
+        "source": "No mercado há muita gente."
+      },
+      {
+        "target": "Vreau niște apă, vă rog.",
+        "source": "Quero um pouco de água, por favor."
+      },
+      {
+        "target": "Ei mănâncă puțină carne.",
+        "source": "Eles comem pouca carne."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Am mulți ouă.",
+        "right": "Am multe ouă.",
+        "why": "«Ovos» é masculino em português, mas [[ouă]] é o plural de um neutro e pede a forma feminina."
+      },
+      {
+        "wrong": "Cumpăr foarte mere.",
+        "right": "Cumpăr multe mere.",
+        "why": "[[Foarte]] é para adjetivos: [[foarte mare]]. Antes de um nome, «muito» é [[mult]] e concorda: [[multe]]."
+      }
+    ]
+  }
+]
