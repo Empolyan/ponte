@@ -90,15 +90,18 @@ export const longestSentences = (() => {
   );
 })();
 
-/** Uma lição deixada a meio, com o primeiro exercício de um tipo a seguir. */
-export function lessonAt<T extends Exercise['type']>(type: T) {
+/** Uma lição deixada a meio, com o primeiro exercício de um tipo, ou o que tiver este id, a seguir. */
+export function lessonAt<T extends Exercise['type']>(type: T, exerciseId?: string) {
   for (const unit of units) {
-    for (const { id, steps } of unit.lessons) {
+    for (const { id, steps } of [...unit.lessons, unit.review]) {
       const until = steps.findIndex(
         (step) =>
           step.type === 'exercise' &&
           unit.exercises.some(
-            (exercise) => exercise.id === step.exercise && exercise.type === type,
+            (exercise) =>
+              exercise.id === step.exercise &&
+              exercise.type === type &&
+              (!exerciseId || exercise.id === exerciseId),
           ),
       );
       const step = steps[until];
@@ -110,7 +113,7 @@ export function lessonAt<T extends Exercise['type']>(type: T) {
       return { exercise, ...openAt(unit, id, until) };
     }
   }
-  throw new Error(`Missing exercise: ${type}`);
+  throw new Error(`Missing exercise: ${exerciseId ?? type}`);
 }
 
 /** Põe o relógio em `NOW` e o que estiver em `entries` no armazenamento, antes de abrir a app. */

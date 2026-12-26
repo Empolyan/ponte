@@ -144,11 +144,14 @@ export function TargetText({
   );
 }
 
+/** O browser deixa partir a linha entre uma lacuna e a pontuação: a vírgula ficava sozinha em baixo. */
+const hasGapAndText = (word: Word) => word.length > 1 && word.some((piece) => 'gap' in piece);
+
 const joinWords = (words: readonly Word[], render: (word: Word) => ReactNode) =>
   words.map((word, index) => (
     <Fragment key={index}>
       {index > 0 && ' '}
-      {isKeptTogether(word) ? (
+      {isKeptTogether(word) || hasGapAndText(word) ? (
         <span className="whitespace-nowrap">{render(word)}</span>
       ) : (
         render(word)
@@ -173,9 +176,17 @@ function PieceText({
   }
   if (renderGap) return renderGap(piece.gap);
   const filled = gaps[piece.gap];
+  if (filled && isResolved) {
+    // Já sem traço, é texto como o resto: duas palavras podem ficar em duas linhas.
+    return (
+      <span key={filled} className="text-mark font-mark animate-enter whitespace-normal">
+        {filled}
+      </span>
+    );
+  }
   return (
     <span
-      className={`text-mark font-mark relative inline-block min-w-[1.05em] text-center leading-none ${
+      className={`text-mark font-mark relative inline-block min-w-[1.05em] text-center leading-none whitespace-normal ${
         isResolved
           ? ''
           : 'after:bg-mark after:absolute after:inset-x-0 after:top-[0.95em] after:h-[max(2px,0.035em)]'
