@@ -1,0 +1,1099 @@
+[
+  {
+    "id": "a1-u11.v.restaurant",
+    "target": "restaurant",
+    "translations": ["restaurante"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "restaurante",
+      "definite": "restaurantul",
+      "definite-plural": "restaurantele"
+    },
+    "marks": {
+      "target": "restaurant",
+      "plural": "restaurant[e]",
+      "definite": "restaurant[ul]",
+      "definite-plural": "restaurant[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Astăzi mâncăm la restaurant.",
+        "source": "Hoje comemos no restaurante."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São quatro sílabas, com a força na última: «rês-ta-u-RANT». O «s» é o de «sol», e o «n» e o «t» ouvem-se."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/restaurant"]
+  },
+  {
+    "id": "a1-u11.v.chelner",
+    "target": "chelner",
+    "translations": ["empregado de mesa"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "feminine": "chelneriță",
+      "plural": "chelneri",
+      "definite": "chelnerul",
+      "definite-plural": "chelnerii"
+    },
+    "marks": {
+      "target": "chelner",
+      "feminine": "chelner[iță]",
+      "plural": "chelner[i]",
+      "definite": "chelner[ul]",
+      "definite-plural": "chelner[ii]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Chelnerul vine acum.",
+        "source": "O empregado de mesa vem agora."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[ch]] soa como o «qu» de «quero», e a força está no início: «QUÊL-nêr»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/chelner",
+      "https://dexonline.ro/definitie/chelneri%C8%9B%C4%83"
+    ]
+  },
+  {
+    "id": "a1-u11.v.meniu",
+    "target": "meniu",
+    "translations": ["ementa"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "meniuri",
+      "definite": "meniul",
+      "definite-plural": "meniurile"
+    },
+    "marks": {
+      "target": "meniu",
+      "plural": "meniu[ri]",
+      "definite": "meniu[l]",
+      "definite-plural": "meniu[rile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Meniul este pe masă.",
+        "source": "A ementa está na mesa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São duas sílabas, com a força no fim: «mê-NIU»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/meniu"]
+  },
+  {
+    "id": "a1-u11.v.supa",
+    "target": "supă",
+    "translations": ["sopa"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "supe",
+      "definite": "supa",
+      "definite-plural": "supele"
+    },
+    "marks": {
+      "target": "sup[ă]",
+      "plural": "sup[e]",
+      "definite": "sup[a]",
+      "definite-plural": "sup[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Supa este caldă.",
+        "source": "A sopa está quente."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "O que leva dentro diz-se com [[de]]: [[supă de legume]], «sopa de legumes»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/sup%C4%83"]
+  },
+  {
+    "id": "a1-u11.v.pentru",
+    "target": "pentru",
+    "translations": ["para"],
+    "partOfSpeech": "preposition",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Un ceai pentru Matei, vă rog.",
+        "source": "Um chá para o Matei, por favor."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É o «para» de «para alguém» e «para que serve». Para um lugar, usa [[la]] ou [[spre]]: [[Merg la Cluj]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pentru"]
+  },
+  {
+    "id": "a1-u11.v.ce-doriti",
+    "target": "ce doriți?",
+    "translations": ["o que deseja?", "o que desejam?"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Bună ziua! Ce doriți?",
+        "source": "Boa tarde! O que deseja?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É a pergunta do costume num restaurante ou numa loja. Vem de [[a dori]], «desejar»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Doriți]] tem duas sílabas, com a força na última e um «i» final muito leve: «dô-RITS»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/dori"]
+  },
+  {
+    "id": "a1-u11.v.as-vrea",
+    "target": "aș vrea",
+    "translations": ["queria", "gostava de"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Aș vrea un ceai.",
+        "source": "Queria um chá."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É a maneira educada de pedir: [[vreau]] é «quero», [[aș vrea]] é «queria». Só serve quando falas de ti. Por agora, aprende a expressão inteira."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Aș]] soa «ach», e [[vrea]] é uma só sílaba: «ach VREA»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/vrea"]
+  },
+  {
+    "id": "a1-u11.v.poftiti",
+    "target": "poftiți",
+    "translations": ["faça favor", "aqui tem"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Poftiți meniul!",
+        "source": "Aqui tem a ementa!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Diz-se a quem se convida a entrar ou a sentar-se, e também ao dar-lhe alguma coisa. Também vais ouvir [[poftim]], que serve para o mesmo."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Tem duas sílabas, com a força na última e um «i» final muito leve: «pôf-TITS»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pofti", "https://dexonline.ro/definitie/poftim"]
+  },
+  {
+    "id": "a1-u11.v.ciorba",
+    "target": "ciorbă",
+    "translations": ["sopa ácida"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "ciorbe",
+      "definite": "ciorba",
+      "definite-plural": "ciorbele"
+    },
+    "marks": {
+      "target": "ciorb[ă]",
+      "plural": "ciorb[e]",
+      "definite": "ciorb[a]",
+      "definite-plural": "ciorb[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ciorba este foarte caldă.",
+        "source": "A sopa ácida está muito quente."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É a sopa típica da Roménia: leva legumes, muitas vezes carne ou peixe, e tem um toque ácido. A que não é ácida chama-se [[supă]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São só duas sílabas: «TCHÔR-bă»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ciorb%C4%83"]
+  },
+  {
+    "id": "a1-u11.v.friptura",
+    "target": "friptură",
+    "translations": ["carne assada", "carne grelhada"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "fripturi",
+      "definite": "friptura",
+      "definite-plural": "fripturile"
+    },
+    "marks": {
+      "target": "friptur[ă]",
+      "plural": "friptur[i]",
+      "definite": "friptur[a]",
+      "definite-plural": "friptur[ile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Friptura este foarte bună.",
+        "source": "A carne assada está muito boa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "O animal diz-se com [[de]]: [[friptură de pui]] é «frango assado» ou «frango grelhado»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/friptur%C4%83"]
+  },
+  {
+    "id": "a1-u11.v.orez",
+    "target": "orez",
+    "translations": ["arroz"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "definite": "orezul"
+    },
+    "marks": {
+      "target": "orez",
+      "definite": "orez[ul]"
+    },
+    "missingForms": ["plural"],
+    "examples": [
+      {
+        "target": "Mănânc pește cu orez.",
+        "source": "Como peixe com arroz."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim, e o [[z]] é mesmo o de «zebra»: «ô-RÊZ». Não soa «ch», como no nosso «arroz»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/orez"]
+  },
+  {
+    "id": "a1-u11.v.salata",
+    "target": "salată",
+    "translations": ["salada"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "salate",
+      "definite": "salata",
+      "definite-plural": "salatele"
+    },
+    "marks": {
+      "target": "salat[ă]",
+      "plural": "salat[e]",
+      "definite": "salat[a]",
+      "definite-plural": "salat[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Aș vrea și o salată.",
+        "source": "Queria também uma salada."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Também é o nome da alface."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/salat%C4%83"]
+  },
+  {
+    "id": "a1-u11.v.desert",
+    "target": "desert",
+    "translations": ["sobremesa"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "deserturi",
+      "definite": "desertul",
+      "definite-plural": "deserturile"
+    },
+    "marks": {
+      "target": "desert",
+      "plural": "desert[uri]",
+      "definite": "desert[ul]",
+      "definite-plural": "desert[urile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "La desert mănânc fructe.",
+        "source": "À sobremesa como fruta."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não é o deserto de areia: esse é [[deșert]], com [[ș]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim, e o «s» é o de «sol»: «dê-SÊRT»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/desert",
+      "https://dexonline.ro/definitie/de%C8%99ert"
+    ]
+  },
+  {
+    "id": "a1-u11.v.prajitura",
+    "target": "prăjitură",
+    "translations": ["bolo"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "prăjituri",
+      "definite": "prăjitura",
+      "definite-plural": "prăjiturile"
+    },
+    "marks": {
+      "target": "prăjitur[ă]",
+      "plural": "prăjitur[i]",
+      "definite": "prăjitur[a]",
+      "definite-plural": "prăjitur[ile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Vrei o prăjitură?",
+        "source": "Queres um bolo?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É o bolo de pastelaria, individual ou à fatia."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São quatro sílabas, com a força na terceira: «pră-ji-TU-ră»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pr%C4%83jitur%C4%83"]
+  },
+  {
+    "id": "a1-u11.v.vin",
+    "target": "vin",
+    "translations": ["vinho"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "vinuri",
+      "definite": "vinul",
+      "definite-plural": "vinurile"
+    },
+    "marks": {
+      "target": "vin",
+      "plural": "vin[uri]",
+      "definite": "vin[ul]",
+      "definite-plural": "vin[urile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Un pahar de vin, vă rog.",
+        "source": "Um copo de vinho, por favor."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Escreve-se como [[vin]], «venho». A frase mostra qual é: [[Vin cu vinul]] é «venho com o vinho»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O «n» ouve-se e a vogal não fica nasal."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/vin"]
+  },
+  {
+    "id": "a1-u11.v.bere",
+    "target": "bere",
+    "translations": ["cerveja"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "beri",
+      "definite": "berea",
+      "definite-plural": "berile"
+    },
+    "marks": {
+      "target": "ber[e]",
+      "plural": "ber[i]",
+      "definite": "ber[ea]",
+      "definite-plural": "ber[ile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "O bere rece, vă rog.",
+        "source": "Uma cerveja fresca, por favor."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Os dois [[e]] ouvem-se: «BÊ-rê». No plural, [[beri]] é uma só sílaba, com um «i» final muito leve."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/bere"]
+  },
+  {
+    "id": "a1-u11.v.farfurie",
+    "target": "farfurie",
+    "translations": ["prato"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "farfurii",
+      "definite": "farfuria",
+      "definite-plural": "farfuriile"
+    },
+    "marks": {
+      "target": "farfuri[e]",
+      "plural": "farfuri[i]",
+      "definite": "farfuri[a]",
+      "definite-plural": "farfuri[ile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Farfuria este mare.",
+        "source": "O prato é grande."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É o prato onde se come, e não a comida que se pede."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São quatro sílabas, com a força na terceira: «far-fu-RI-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/farfurie"]
+  },
+  {
+    "id": "a1-u11.v.furculita",
+    "target": "furculiță",
+    "translations": ["garfo"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "furculițe",
+      "definite": "furculița",
+      "definite-plural": "furculițele"
+    },
+    "marks": {
+      "target": "furculiț[ă]",
+      "plural": "furculiț[e]",
+      "definite": "furculiț[a]",
+      "definite-plural": "furculiț[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nu am furculiță.",
+        "source": "Não tenho garfo."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São quatro sílabas, com a força na terceira: «fur-cu-LI-tsă»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/furculi%C8%9B%C4%83"]
+  },
+  {
+    "id": "a1-u11.v.cutit",
+    "target": "cuțit",
+    "translations": ["faca"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "cuțite",
+      "definite": "cuțitul",
+      "definite-plural": "cuțitele"
+    },
+    "marks": {
+      "target": "cuțit",
+      "plural": "cuțit[e]",
+      "definite": "cuțit[ul]",
+      "definite-plural": "cuțit[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Este un cuțit bun.",
+        "source": "É uma boa faca."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim, e o «t» final ouve-se: «cu-TSIT»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/cu%C8%9Bit"]
+  },
+  {
+    "id": "a1-u11.v.lingura",
+    "target": "lingură",
+    "translations": ["colher"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "linguri",
+      "definite": "lingura",
+      "definite-plural": "lingurile"
+    },
+    "marks": {
+      "target": "lingur[ă]",
+      "plural": "lingur[i]",
+      "definite": "lingur[a]",
+      "definite-plural": "lingur[ile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "o lingură de zahăr",
+        "source": "uma colher de açúcar"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início, e o «n» ouve-se: «LIN-gu-ră»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/lingur%C4%83"]
+  },
+  {
+    "id": "a1-u11.v.a-aduce",
+    "target": "a aduce",
+    "translations": ["trazer"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "aduc",
+      "present-2sg": "aduci",
+      "present-3sg": "aduce",
+      "present-1pl": "aducem",
+      "present-2pl": "aduceți",
+      "present-3pl": "aduc"
+    },
+    "marks": {
+      "present-1sg": "aduc",
+      "present-2sg": "aduc[i]",
+      "present-3sg": "aduc[e]",
+      "present-1pl": "aduc[em]",
+      "present-2pl": "aduc[eți]",
+      "present-3pl": "aduc"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Chelnerul aduce supa.",
+        "source": "O empregado de mesa traz a sopa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Faz-se como [[a trece]]. Para pedir uma coisa ao empregado, chega dizer o nome dela: [[O lingură, vă rog!]] Também vais ouvir [[Îmi aduceți o lingură, vă rog?]], «Traz-me uma colher, por favor?». Por agora, aprende a frase inteira."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Em [[aduc]], o [[c]] soa «c». Em [[aduci]] e [[aduce]], soa «tch»: «a-DU-tchê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/aduce"]
+  },
+  {
+    "id": "a1-u11.v.a-comanda",
+    "target": "a comanda",
+    "translations": ["pedir (num restaurante)", "encomendar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "comand",
+      "present-2sg": "comanzi",
+      "present-3sg": "comandă",
+      "present-1pl": "comandăm",
+      "present-2pl": "comandați",
+      "present-3pl": "comandă"
+    },
+    "marks": {
+      "present-1sg": "comand",
+      "present-2sg": "comanz[i]",
+      "present-3sg": "comand[ă]",
+      "present-1pl": "comand[ăm]",
+      "present-2pl": "comand[ați]",
+      "present-3pl": "comand[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ce comanzi?",
+        "source": "O que vais pedir?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É do modelo de [[a asculta]], sem [[-ez]]. Com [[tu]], o [[d]] passa a [[z]]: [[comanzi]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Em [[comand]], [[comanzi]] e [[comandă]], a força está no [[a]] do meio, e o «n» ouve-se: «cô-MAND». Com [[noi]] e [[voi]], vai para o fim."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/comanda"]
+  },
+  {
+    "id": "a1-u11.v.leu",
+    "target": "leu",
+    "translations": ["leu (moeda)"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "lei",
+      "definite": "leul",
+      "definite-plural": "leii"
+    },
+    "marks": {
+      "target": "leu",
+      "plural": "le[i]",
+      "definite": "leu[l]",
+      "definite-plural": "le[ii]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am un leu.",
+        "source": "Tenho um leu."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Também quer dizer «leão». Nos bancos e nos câmbios, a moeda aparece como RON."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Leu]] e [[lei]] são uma só sílaba cada: «lêu», «lêi». [[Leii]] tem duas: «LÊ-i»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/leu"]
+  },
+  {
+    "id": "a1-u11.v.ban",
+    "target": "ban",
+    "translations": ["cêntimo do leu", "dinheiro (no plural)"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "bani",
+      "definite": "banul",
+      "definite-plural": "banii"
+    },
+    "marks": {
+      "target": "ban",
+      "plural": "ban[i]",
+      "definite": "ban[ul]",
+      "definite-plural": "ban[ii]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Un leu are o sută de bani.",
+        "source": "Um leu tem cem bani."
+      },
+      {
+        "target": "Nu am bani.",
+        "source": "Não tenho dinheiro."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Um [[ban]] está para o leu como o cêntimo para o euro. «Dinheiro» diz-se no plural, e o verbo também vai para o plural: [[Banii sunt aici]], «o dinheiro está aqui»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Bani]] é uma só sílaba, com um «i» final muito leve. [[Banii]] tem duas: «BA-ni»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ban"]
+  },
+  {
+    "id": "a1-u11.v.a-costa",
+    "target": "a costa",
+    "translations": ["custar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-3sg": "costă",
+      "present-3pl": "costă"
+    },
+    "marks": {
+      "present-3sg": "cost[ă]",
+      "present-3pl": "cost[ă]"
+    },
+    "missingForms": ["present-1sg", "present-2sg", "present-1pl", "present-2pl"],
+    "examples": [
+      {
+        "target": "Cât costă o bere?",
+        "source": "Quanto custa uma cerveja?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "[[Costă]] serve para uma coisa e para várias: [[Cât costă cartofii?]]"
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O «s» é o de «sol»: «CÔS-tă»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/costa"]
+  },
+  {
+    "id": "a1-u11.v.doua-sute",
+    "target": "două sute",
+    "translations": ["duzentos", "duzentas"],
+    "partOfSpeech": "numeral",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "două sute de oameni",
+        "source": "duzentas pessoas"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "As outras centenas fazem-se da mesma maneira: [[trei sute]], [[cinci sute]], [[nouă sute]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/sut%C4%83"]
+  },
+  {
+    "id": "a1-u11.v.o-mie",
+    "target": "o mie",
+    "translations": ["mil"],
+    "partOfSpeech": "numeral",
+    "forms": {
+      "plural": "mii"
+    },
+    "marks": {
+      "target": "[o] mie",
+      "plural": "mi[i]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "o mie de ani",
+        "source": "mil anos"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Leva [[o]], como [[o sută]]. «Dois mil» é [[două mii]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Mie]] tem duas sílabas, «MI-ê». [[Mii]] soa «mi», com o «i» bem ouvido."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/mie"]
+  },
+  {
+    "id": "a1-u11.v.gustos",
+    "target": "gustos",
+    "translations": ["saboroso"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "gustoasă",
+      "masculine-plural": "gustoși",
+      "feminine-plural": "gustoase"
+    },
+    "marks": {
+      "target": "gustos",
+      "feminine": "gustoas[ă]",
+      "masculine-plural": "gustoș[i]",
+      "feminine-plural": "gustoas[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Peștele este foarte gustos.",
+        "source": "O peixe está muito saboroso."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "No feminino, o [[o]] passa a [[oa]], como em [[profesoară]]: [[o supă gustoasă]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Os dois «s» são os de «sol», e a força está no fim: «gus-TÔS»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/gustos"]
+  },
+  {
+    "id": "a1-u11.v.sarat",
+    "target": "sărat",
+    "translations": ["salgado"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "sărată",
+      "masculine-plural": "sărați",
+      "feminine-plural": "sărate"
+    },
+    "marks": {
+      "target": "sărat",
+      "feminine": "sărat[ă]",
+      "masculine-plural": "săraț[i]",
+      "feminine-plural": "sărat[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Brânza este puțin sărată.",
+        "source": "O queijo está um pouco salgado."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Tanto é «salgado», por oposição a doce, como «com sal a mais»: a situação mostra qual é."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/s%C4%83rat"]
+  },
+  {
+    "id": "a1-u11.v.gata",
+    "target": "gata",
+    "translations": ["pronto", "pronta"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "gata",
+      "masculine-plural": "gata",
+      "feminine-plural": "gata"
+    },
+    "marks": {
+      "target": "gata",
+      "feminine": "gata",
+      "masculine-plural": "gata",
+      "feminine-plural": "gata"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Cina este gata!",
+        "source": "O jantar está pronto!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não é a gata: essa é [[pisică]]."
+      },
+      {
+        "kind": "usage",
+        "text": "Não muda com o género nem com o número. Sozinho, [[Gata!]] é «Já está!» ou «Pronto!»"
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/gata"]
+  },
+  {
+    "id": "a1-u11.v.imediat",
+    "target": "imediat",
+    "translations": ["já", "imediatamente"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Vin imediat!",
+        "source": "Vou já!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São quatro sílabas, com a força na última: «i-mê-di-AT»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/imediat"]
+  },
+  {
+    "id": "a1-u11.v.a-plati",
+    "target": "a plăti",
+    "translations": ["pagar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "plătesc",
+      "present-2sg": "plătești",
+      "present-3sg": "plătește",
+      "present-1pl": "plătim",
+      "present-2pl": "plătiți",
+      "present-3pl": "plătesc"
+    },
+    "marks": {
+      "present-1sg": "plăt[esc]",
+      "present-2sg": "plăt[ești]",
+      "present-3sg": "plăt[ește]",
+      "present-1pl": "plăt[im]",
+      "present-2pl": "plăt[iți]",
+      "present-3pl": "plăt[esc]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Astăzi plătesc eu.",
+        "source": "Hoje pago eu."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É do modelo de [[vorbesc]], [[vorbești]], com [[-esc]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pl%C4%83ti"]
+  },
+  {
+    "id": "a1-u11.v.nota-de-plata",
+    "target": "notă de plată",
+    "translations": ["conta (do restaurante)"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "note de plată",
+      "definite": "nota de plată",
+      "definite-plural": "notele de plată"
+    },
+    "marks": {
+      "target": "not[ă] de plată",
+      "plural": "not[e] de plată",
+      "definite": "not[a] de plată",
+      "definite-plural": "not[ele] de plată"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Unde este nota de plată?",
+        "source": "Onde está a conta?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "À letra, é «nota de pagamento». Nas conversas, diz-se só [[nota]]: [[Nota, vă rog!]]"
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/not%C4%83",
+      "https://dexonline.ro/definitie/plat%C4%83"
+    ]
+  },
+  {
+    "id": "a1-u11.v.card",
+    "target": "card",
+    "translations": ["cartão (para pagar)"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "carduri",
+      "definite": "cardul",
+      "definite-plural": "cardurile"
+    },
+    "marks": {
+      "target": "card",
+      "plural": "card[uri]",
+      "definite": "card[ul]",
+      "definite-plural": "card[urile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Plătesc cu cardul.",
+        "source": "Pago com cartão."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É com ele que se paga, por isso costuma levar artigo, como [[cu trenul]]. Pagar em dinheiro é [[cash]], que soa «quêch»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/card", "https://dexonline.ro/definitie/cash"]
+  }
+]

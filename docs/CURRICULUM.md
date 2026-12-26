@@ -410,7 +410,7 @@ Palavras-chave: _pâine_ «pão», _apă_ «água», _cafea_ «café», _ceai_ �
 
 **Vocabulário.** Ementa, pedidos, conta e números grandes.
 
-Palavras-chave: _meniu_ «ementa», _chelner_ «empregado de mesa», _supă_ «sopa», _salată_ «salada», _friptură_ «carne assada ou grelhada», _desert_ «sobremesa», _prăjitură_ «bolo», _bere_ «cerveja», _vin_ «vinho», _farfurie_ «prato», _furculiță_ «garfo», _cuțit_ «faca», _lingură_ «colher», _notă de plată_ «conta», _ban_ «moeda, dinheiro», _a plăti_ «pagar», _a costa_ «custar», _gata_ «pronto», _gustos_ «saboroso», _leu_ «leu (moeda)».
+Palavras-chave: _meniu_ «ementa», _chelner_ «empregado de mesa», _supă_ «sopa», _salată_ «salada», _friptură_ «carne assada ou grelhada», _desert_ «sobremesa», _prăjitură_ «bolo», _bere_ «cerveja», _vin_ «vinho», _farfurie_ «prato», _furculiță_ «garfo», _cuțit_ «faca», _lingură_ «colher», _notă de plată_ «conta», _ban_ «cêntimo do leu, dinheiro», _a plăti_ «pagar», _a costa_ «custar», _gata_ «pronto», _gustos_ «saboroso», _leu_ «leu (moeda)».
 
 **Gramática ensinada**
 
@@ -447,7 +447,7 @@ Palavras-chave: _film_ «filme», _vacanță_ «férias», _fotbal_ «futebol»,
 
 - _Îmi place filmul_, _Îmi plac filmele_: funciona como «agrada-me» e o nome leva artigo. Por agora só _îmi_ e _îți_, como fórmula.
 - Resumo das perguntas: _când, de ce, cât, cu cine, la ce oră, despre ce_; responder com _pentru că_.
-- _Pe 1 martie, pe 20 mai_: _pe_, o número e o mês, sem «de». O dia 1 lê-se _unu_ ou _întâi_; o 2 lê-se em geral no feminino: _pe două mai_.
+- _Pe 1 martie, pe 20 mai_: _pe_, o número e o mês, sem «de». O dia 1 lê-se _întâi_; também se ouve _unu_, mas a norma pede _întâi_. O curso mostra o 2, o 12 e o 22 no feminino, _pe două mai_; a norma aceita também o masculino, _pe doi mai_.
 
 **Fica para depois:** _îmi place să…_ (A2, unidade 5) e os restantes pronomes (A2, unidade 11).
 
@@ -468,10 +468,10 @@ Palavras-chave: _film_ «filme», _vacanță_ «férias», _fotbal_ «futebol»,
 
 Cerca de 30 exercícios, uns 25 minutos. Passa-se com 70 %.
 
-- **Ouvir:** números, horas, preços e direções em diálogos curtos.
+- **Ouvir:** números, horas, preços e direções em diálogos curtos; dois ditados.
 - **Ler:** ementa, horário, anúncio de apartamento, perfil de uma pessoa.
-- **Vocabulário e gramática:** género e plural, artigo indefinido e definido, presente, preposições de lugar, números com _de_.
-- **Escrever:** traduzir e completar frases; ditado curto.
+- **Vocabulário e gramática:** género e plural, artigo indefinido e definido, presente, adjetivos, preposições de lugar, números com _de_, _îmi place / îmi plac_.
+- **Escrever:** completar uma mensagem, um banco de palavras e traduzir frases, uma delas um pedido numa loja, com quantidade; no fim, apresentar-se em duas frases ligadas.
 - **Falar (opcional, sem contar para a nota):** apresentar-se em voz alta.
 
 ## 3. Nível A2

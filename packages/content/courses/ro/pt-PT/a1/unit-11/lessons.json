@@ -1,0 +1,399 @@
+[
+  {
+    "id": "a1-u11.l1",
+    "title": "Uma mesa livre",
+    "goal": "Entrar num restaurante, pedir uma mesa e a ementa.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u11.l1.s01",
+        "type": "vocab",
+        "items": ["a1-u11.v.restaurant", "a1-u11.v.chelner", "a1-u11.v.meniu", "a1-u11.v.supa"]
+      },
+      {
+        "id": "a1-u11.l1.s02",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.001"
+      },
+      {
+        "id": "a1-u11.l1.s03",
+        "type": "vocab",
+        "items": ["a1-u11.v.pentru", "a1-u11.v.ce-doriti", "a1-u11.v.as-vrea", "a1-u11.v.poftiti"]
+      },
+      {
+        "id": "a1-u11.l1.s04",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.002"
+      },
+      {
+        "id": "a1-u11.l1.s05",
+        "type": "dialogue",
+        "dialogue": "a1-u11.d.mesa"
+      },
+      {
+        "id": "a1-u11.l1.s06",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.003"
+      },
+      {
+        "id": "a1-u11.l1.s07",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.004"
+      },
+      {
+        "id": "a1-u11.l1.s08",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.005"
+      },
+      {
+        "id": "a1-u11.l1.s09",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.006"
+      },
+      {
+        "id": "a1-u11.l1.s10",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.007"
+      },
+      {
+        "id": "a1-u11.l1.s11",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.008"
+      },
+      {
+        "id": "a1-u11.l1.s12",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.009"
+      },
+      {
+        "id": "a1-u11.l1.s13",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.010"
+      },
+      {
+        "id": "a1-u11.l1.s14",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.011"
+      }
+    ]
+  },
+  {
+    "id": "a1-u11.l2",
+    "title": "O que vais pedir?",
+    "goal": "Pedir uma refeição completa, com bebida e sobremesa.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u11.l2.s01",
+        "type": "vocab",
+        "items": ["a1-u11.v.ciorba", "a1-u11.v.friptura", "a1-u11.v.orez", "a1-u11.v.salata"]
+      },
+      {
+        "id": "a1-u11.l2.s02",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.012"
+      },
+      {
+        "id": "a1-u11.l2.s03",
+        "type": "vocab",
+        "items": ["a1-u11.v.desert", "a1-u11.v.prajitura", "a1-u11.v.vin", "a1-u11.v.bere"]
+      },
+      {
+        "id": "a1-u11.l2.s04",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.013"
+      },
+      {
+        "id": "a1-u11.l2.s05",
+        "type": "tip",
+        "title": "«De» e «com»",
+        "body": "[[De]] diz de que é feita a comida, e [[cu]] diz o que vem ao lado: [[friptură de pui cu orez]]. É como em português. Com as bebidas, tanto ouves [[un pahar de vin]] como [[un pahar cu vin]]."
+      },
+      {
+        "id": "a1-u11.l2.s06",
+        "type": "dialogue",
+        "dialogue": "a1-u11.d.pedido"
+      },
+      {
+        "id": "a1-u11.l2.s07",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.014"
+      },
+      {
+        "id": "a1-u11.l2.s08",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.015"
+      },
+      {
+        "id": "a1-u11.l2.s09",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.016"
+      },
+      {
+        "id": "a1-u11.l2.s10",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.017"
+      },
+      {
+        "id": "a1-u11.l2.s11",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.018"
+      },
+      {
+        "id": "a1-u11.l2.s12",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.019"
+      },
+      {
+        "id": "a1-u11.l2.s13",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.020"
+      },
+      {
+        "id": "a1-u11.l2.s14",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.021"
+      },
+      {
+        "id": "a1-u11.l2.s15",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.022"
+      }
+    ]
+  },
+  {
+    "id": "a1-u11.l3",
+    "title": "Os copos e os pratos",
+    "goal": "Pôr a mesa e dizer «os» e «as» em romeno.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u11.l3.s01",
+        "type": "vocab",
+        "items": ["a1-u11.v.farfurie", "a1-u11.v.furculita", "a1-u11.v.cutit", "a1-u11.v.lingura"]
+      },
+      {
+        "id": "a1-u11.l3.s02",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.023"
+      },
+      {
+        "id": "a1-u11.l3.s03",
+        "type": "grammar",
+        "note": "a1-u11.g.artigo-plural"
+      },
+      {
+        "id": "a1-u11.l3.s04",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.025"
+      },
+      {
+        "id": "a1-u11.l3.s05",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.026"
+      },
+      {
+        "id": "a1-u11.l3.s06",
+        "type": "vocab",
+        "items": ["a1-u11.v.a-aduce", "a1-u11.v.a-comanda"]
+      },
+      {
+        "id": "a1-u11.l3.s07",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.027"
+      },
+      {
+        "id": "a1-u11.l3.s08",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.024"
+      },
+      {
+        "id": "a1-u11.l3.s09",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.028"
+      },
+      {
+        "id": "a1-u11.l3.s10",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.029"
+      },
+      {
+        "id": "a1-u11.l3.s11",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.030"
+      },
+      {
+        "id": "a1-u11.l3.s12",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.031"
+      },
+      {
+        "id": "a1-u11.l3.s13",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.032"
+      },
+      {
+        "id": "a1-u11.l3.s14",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.033"
+      },
+      {
+        "id": "a1-u11.l3.s15",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.034"
+      }
+    ]
+  },
+  {
+    "id": "a1-u11.l4",
+    "title": "Quanto custa?",
+    "goal": "Perguntar preços e dizer números acima de cem.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u11.l4.s01",
+        "type": "vocab",
+        "items": ["a1-u11.v.leu", "a1-u11.v.ban", "a1-u11.v.a-costa"]
+      },
+      {
+        "id": "a1-u11.l4.s02",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.035"
+      },
+      {
+        "id": "a1-u11.l4.s03",
+        "type": "vocab",
+        "items": ["a1-u11.v.doua-sute", "a1-u11.v.o-mie"]
+      },
+      {
+        "id": "a1-u11.l4.s04",
+        "type": "grammar",
+        "note": "a1-u11.g.numeros-grandes"
+      },
+      {
+        "id": "a1-u11.l4.s05",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.036"
+      },
+      {
+        "id": "a1-u11.l4.s06",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.037"
+      },
+      {
+        "id": "a1-u11.l4.s07",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.038"
+      },
+      {
+        "id": "a1-u11.l4.s08",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.039"
+      },
+      {
+        "id": "a1-u11.l4.s09",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.040"
+      },
+      {
+        "id": "a1-u11.l4.s10",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.041"
+      },
+      {
+        "id": "a1-u11.l4.s11",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.042"
+      },
+      {
+        "id": "a1-u11.l4.s12",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.043"
+      },
+      {
+        "id": "a1-u11.l4.s13",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.044"
+      }
+    ]
+  },
+  {
+    "id": "a1-u11.l5",
+    "title": "A conta, por favor!",
+    "goal": "Dizer se a comida está boa, pedir a conta e pagar.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u11.l5.s01",
+        "type": "vocab",
+        "items": ["a1-u11.v.gustos", "a1-u11.v.sarat", "a1-u11.v.gata", "a1-u11.v.imediat"]
+      },
+      {
+        "id": "a1-u11.l5.s02",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.045"
+      },
+      {
+        "id": "a1-u11.l5.s03",
+        "type": "vocab",
+        "items": ["a1-u11.v.a-plati", "a1-u11.v.nota-de-plata", "a1-u11.v.card"]
+      },
+      {
+        "id": "a1-u11.l5.s04",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.046"
+      },
+      {
+        "id": "a1-u11.l5.s05",
+        "type": "tip",
+        "title": "A gorjeta",
+        "body": "A gorjeta chama-se [[bacșiș]]. Não é obrigatória, mas é costume deixar cerca de 10 %. A conta traz um espaço para a escolheres: de 0 a 15 %, ou um valor em lei. Se pagares com cartão, diz logo ao empregado quanto queres deixar."
+      },
+      {
+        "id": "a1-u11.l5.s06",
+        "type": "dialogue",
+        "dialogue": "a1-u11.d.conta"
+      },
+      {
+        "id": "a1-u11.l5.s07",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.047"
+      },
+      {
+        "id": "a1-u11.l5.s08",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.048"
+      },
+      {
+        "id": "a1-u11.l5.s09",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.049"
+      },
+      {
+        "id": "a1-u11.l5.s10",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.050"
+      },
+      {
+        "id": "a1-u11.l5.s11",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.051"
+      },
+      {
+        "id": "a1-u11.l5.s12",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.052"
+      },
+      {
+        "id": "a1-u11.l5.s13",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.053"
+      },
+      {
+        "id": "a1-u11.l5.s14",
+        "type": "exercise",
+        "exercise": "a1-u11.ex.054"
+      }
+    ]
+  }
+]

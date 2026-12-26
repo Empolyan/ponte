@@ -1,0 +1,999 @@
+[
+  {
+    "id": "a1-u12.v.film",
+    "target": "film",
+    "translations": ["filme"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "filme",
+      "definite": "filmul",
+      "definite-plural": "filmele"
+    },
+    "marks": {
+      "target": "film",
+      "plural": "film[e]",
+      "definite": "film[ul]",
+      "definite-plural": "film[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Diseară vedem un film.",
+        "source": "Hoje à noite vemos um filme."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "É uma só sílaba, com o «l» e o «m» bem ditos: não se mete nenhuma vogal no fim."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/film"]
+  },
+  {
+    "id": "a1-u12.v.fotbal",
+    "target": "fotbal",
+    "translations": ["futebol"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "definite": "fotbalul"
+    },
+    "marks": {
+      "target": "fotbal",
+      "definite": "fotbal[ul]"
+    },
+    "missingForms": ["plural"],
+    "examples": [
+      {
+        "target": "La televizor este fotbal.",
+        "source": "Há futebol na televisão."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início: «FÔT-bal»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/fotbal"]
+  },
+  {
+    "id": "a1-u12.v.interesant",
+    "target": "interesant",
+    "translations": ["interessante"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "interesantă",
+      "masculine-plural": "interesanți",
+      "feminine-plural": "interesante"
+    },
+    "marks": {
+      "target": "interesant",
+      "feminine": "interesant[ă]",
+      "masculine-plural": "interesanț[i]",
+      "feminine-plural": "interesant[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Este o carte interesantă.",
+        "source": "É um livro interessante."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São quatro sílabas, com a força na última e o «s» de «sol»: «in-tê-rê-SANT». Os «n» e o «t» final ouvem-se."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/interesant"]
+  },
+  {
+    "id": "a1-u12.v.imi-place",
+    "target": "îmi place",
+    "translations": ["gosto de"],
+    "partOfSpeech": "expression",
+    "forms": {
+      "plural": "îmi plac"
+    },
+    "marks": {
+      "target": "îmi plac[e]",
+      "plural": "îmi plac"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Îmi place muzica.",
+        "source": "Gosto de música."
+      },
+      {
+        "target": "Îmi plac pisicile.",
+        "source": "Gosto de gatos."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "À letra, é «agrada-me». Para perguntar a quem tratas por «tu», é [[Îți place?]] ou [[Îți plac?]]"
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Îmi]] é uma só sílaba: «âm», com o «m» bem ouvido e um «i» muito leve. O «â» soa como o «e» de «de». Em [[place]], o [[c]] soa «tch»: «PLA-tchê». Em [[plac]], é o «c» de «casa»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pl%C4%83cea"]
+  },
+  {
+    "id": "a1-u12.v.a-juca",
+    "target": "a juca",
+    "translations": ["jogar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "joc",
+      "present-2sg": "joci",
+      "present-3sg": "joacă",
+      "present-1pl": "jucăm",
+      "present-2pl": "jucați",
+      "present-3pl": "joacă"
+    },
+    "marks": {
+      "present-1sg": "joc",
+      "present-2sg": "joc[i]",
+      "present-3sg": "joac[ă]",
+      "present-1pl": "juc[ăm]",
+      "present-2pl": "juc[ați]",
+      "present-3pl": "joac[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Copiii joacă fotbal în parc.",
+        "source": "As crianças jogam futebol no parque."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "O nome do jogo vem logo a seguir, sem preposição nem artigo: [[joc fotbal]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Em [[joci]], o [[c]] soa «tch»: é uma só sílaba, com um «i» final muito leve."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/juca"]
+  },
+  {
+    "id": "a1-u12.v.a-canta",
+    "target": "a cânta",
+    "translations": ["cantar", "tocar (um instrumento)"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "cânt",
+      "present-2sg": "cânți",
+      "present-3sg": "cântă",
+      "present-1pl": "cântăm",
+      "present-2pl": "cântați",
+      "present-3pl": "cântă"
+    },
+    "marks": {
+      "present-1sg": "cânt",
+      "present-2sg": "cânț[i]",
+      "present-3sg": "cânt[ă]",
+      "present-1pl": "cânt[ăm]",
+      "present-2pl": "cânt[ați]",
+      "present-3pl": "cânt[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Raluca cântă foarte bine.",
+        "source": "A Raluca canta muito bem."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Com [[la]] e um instrumento, é «tocar»: [[a cânta la radio]] é cantar na rádio, mas [[a cânta la chitară]] é tocar guitarra."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O «n» ouve-se, e o «â» soa como o «e» de «de»: «CÂN-tă»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/c%C3%A2nta"]
+  },
+  {
+    "id": "a1-u12.v.chitara",
+    "target": "chitară",
+    "translations": ["guitarra"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "chitare",
+      "definite": "chitara",
+      "definite-plural": "chitarele"
+    },
+    "marks": {
+      "target": "chitar[ă]",
+      "plural": "chitar[e]",
+      "definite": "chitar[a]",
+      "definite-plural": "chitar[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Bogdan cântă la chitară.",
+        "source": "O Bogdan toca guitarra."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[ch]] soa como o «qu» de «quero», e a força está no meio: «qui-TA-ră»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/chitar%C4%83"]
+  },
+  {
+    "id": "a1-u12.v.prieten",
+    "target": "prieten",
+    "translations": ["amigo"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "feminine": "prietenă",
+      "plural": "prieteni",
+      "definite": "prietenul",
+      "feminine-plural": "prietene",
+      "definite-plural": "prietenii"
+    },
+    "marks": {
+      "target": "prieten",
+      "feminine": "prieten[ă]",
+      "plural": "prieten[i]",
+      "definite": "prieten[ul]",
+      "feminine-plural": "prieten[e]",
+      "definite-plural": "prieten[ii]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Andrei este un prieten bun.",
+        "source": "O Andrei é um bom amigo."
+      },
+      {
+        "target": "Irina are o prietenă la București.",
+        "source": "A Irina tem uma amiga em Bucareste."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Conforme a situação, também pode querer dizer «namorado» ou «namorada»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São três sílabas, com a força na segunda e o «n» final bem ouvido: «pri-Ê-tên»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/prieten",
+      "https://dexonline.ro/definitie/prieten%C4%83"
+    ]
+  },
+  {
+    "id": "a1-u12.v.timp",
+    "target": "timp",
+    "translations": ["tempo (que passa)"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "timpuri",
+      "definite": "timpul",
+      "definite-plural": "timpurile"
+    },
+    "marks": {
+      "target": "timp",
+      "plural": "timp[uri]",
+      "definite": "timp[ul]",
+      "definite-plural": "timp[urile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nu am timp acum.",
+        "source": "Não tenho tempo agora."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É o tempo do relógio. Para o tempo que faz, sol ou chuva, usa-se sobretudo outra palavra, que vem mais tarde. [[Timp liber]] são os «tempos livres»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O «m» e o «p» ouvem-se: «timp»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/timp"]
+  },
+  {
+    "id": "a1-u12.v.cand",
+    "target": "când",
+    "translations": ["quando"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Când pleci?",
+        "source": "Quando partes?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O «n» e o «d» ouvem-se, e o «â» soa como o «e» de «de»: «când»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/c%C3%A2nd"]
+  },
+  {
+    "id": "a1-u12.v.de-ce",
+    "target": "de ce?",
+    "translations": ["porquê?"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "De ce nu dormi?",
+        "source": "Porque não dormes?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "São duas palavras, à letra «de quê». Só serve para perguntar."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O [[c]] soa «tch»: «dê TCHÊ»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ce"]
+  },
+  {
+    "id": "a1-u12.v.pentru-ca",
+    "target": "pentru că",
+    "translations": ["porque"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Plec pentru că este târziu.",
+        "source": "Vou-me embora porque é tarde."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É a resposta a [[De ce?]]: em romeno, «porquê» e «porque» não se parecem."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pentru"]
+  },
+  {
+    "id": "a1-u12.v.despre",
+    "target": "despre",
+    "translations": ["sobre (um tema)"],
+    "partOfSpeech": "preposition",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Citesc o carte despre România.",
+        "source": "Estou a ler um livro sobre a Roménia."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É o «sobre» de «falar sobre». Para «sobre a mesa», é [[pe]]: [[pe masă]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/despre"]
+  },
+  {
+    "id": "a1-u12.v.a-inota",
+    "target": "a înota",
+    "translations": ["nadar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "înot",
+      "present-2sg": "înoți",
+      "present-3sg": "înoată",
+      "present-1pl": "înotăm",
+      "present-2pl": "înotați",
+      "present-3pl": "înoată"
+    },
+    "marks": {
+      "present-1sg": "înot",
+      "present-2sg": "înoț[i]",
+      "present-3sg": "înoat[ă]",
+      "present-1pl": "înot[ăm]",
+      "present-2pl": "înot[ați]",
+      "present-3pl": "înoat[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Radu înoată foarte bine.",
+        "source": "O Radu nada muito bem."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Faz como [[a juca]]: com [[el]] e [[ei]], o [[o]] passa a [[oa]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O «n» ouve-se, e o «â» soa como o «e» de «de». Em [[înot]], a força está no [[o]]: «â-NÔT»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C3%AEnota"]
+  },
+  {
+    "id": "a1-u12.v.primavara",
+    "target": "primăvară",
+    "translations": ["primavera"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "primăveri",
+      "definite": "primăvara",
+      "definite-plural": "primăverile"
+    },
+    "marks": {
+      "target": "primăvar[ă]",
+      "plural": "primăver[i]",
+      "definite": "primăvar[a]",
+      "definite-plural": "primăver[ile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "O primăvară caldă.",
+        "source": "Uma primavera quente."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está logo no início: «PRI-mă-va-ră». O português leva-nos a pô-la mais à frente."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/prim%C4%83var%C4%83"]
+  },
+  {
+    "id": "a1-u12.v.vara",
+    "target": "vară",
+    "translations": ["verão"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "veri",
+      "definite": "vara",
+      "definite-plural": "verile"
+    },
+    "marks": {
+      "target": "var[ă]",
+      "plural": "ver[i]",
+      "definite": "var[a]",
+      "definite-plural": "ver[ile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Vara nu avem școală.",
+        "source": "No verão não temos escola."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não é uma vara de madeira. Também quer dizer «prima»."
+      },
+      {
+        "kind": "usage",
+        "text": "«No verão», quando é um hábito, é [[vara]], só com o artigo, como [[seara]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/var%C4%83"]
+  },
+  {
+    "id": "a1-u12.v.toamna",
+    "target": "toamnă",
+    "translations": ["outono"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "toamne",
+      "definite": "toamna",
+      "definite-plural": "toamnele"
+    },
+    "marks": {
+      "target": "toamn[ă]",
+      "plural": "toamn[e]",
+      "definite": "toamn[a]",
+      "definite-plural": "toamn[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Este toamnă.",
+        "source": "É outono."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São duas sílabas, com [[oa]] de uma só vez e o «m» bem ouvido: «TOAM-nă»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/toamn%C4%83"]
+  },
+  {
+    "id": "a1-u12.v.iarna",
+    "target": "iarnă",
+    "translations": ["inverno"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "ierni",
+      "definite": "iarna",
+      "definite-plural": "iernile"
+    },
+    "marks": {
+      "target": "iarn[ă]",
+      "plural": "iern[i]",
+      "definite": "iarn[a]",
+      "definite-plural": "iern[ile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Iarna dorm mult.",
+        "source": "No inverno durmo muito."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São duas sílabas: «IAR-nă». No plural, o [[a]] passa a [[e]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/iarn%C4%83"]
+  },
+  {
+    "id": "a1-u12.v.luna",
+    "target": "lună",
+    "translations": ["mês", "lua"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "luni",
+      "definite": "luna",
+      "definite-plural": "lunile"
+    },
+    "marks": {
+      "target": "lun[ă]",
+      "plural": "lun[i]",
+      "definite": "lun[a]",
+      "definite-plural": "lun[ile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Un an are douăsprezece luni.",
+        "source": "Um ano tem doze meses."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "O plural, [[luni]], escreve-se como «segunda-feira». A frase mostra qual é."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/lun%C4%83"]
+  },
+  {
+    "id": "a1-u12.v.vacanta",
+    "target": "vacanță",
+    "translations": ["férias"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "vacanțe",
+      "definite": "vacanța",
+      "definite-plural": "vacanțele"
+    },
+    "marks": {
+      "target": "vacanț[ă]",
+      "plural": "vacanț[e]",
+      "definite": "vacanț[a]",
+      "definite-plural": "vacanț[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem o săptămână de vacanță.",
+        "source": "Temos uma semana de férias."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "«Férias» é plural em português, mas [[vacanță]] é singular: [[Vacanța începe mâine]], «as férias começam amanhã». Para desejar boas férias: [[Vacanță plăcută!]]"
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Os «n» ouvem-se, e a força está no meio: «va-CAN-tsă»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/vacan%C8%9B%C4%83"]
+  },
+  {
+    "id": "a1-u12.v.plaja",
+    "target": "plajă",
+    "translations": ["praia"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "plaje",
+      "definite": "plaja",
+      "definite-plural": "plajele"
+    },
+    "marks": {
+      "target": "plaj[ă]",
+      "plural": "plaj[e]",
+      "definite": "plaj[a]",
+      "definite-plural": "plaj[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Plaja este mică.",
+        "source": "A praia é pequena."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[j]] é o de «já»: «PLA-jă»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/plaj%C4%83"]
+  },
+  {
+    "id": "a1-u12.v.munte",
+    "target": "munte",
+    "translations": ["montanha", "monte"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "munți",
+      "definite": "muntele",
+      "definite-plural": "munții"
+    },
+    "marks": {
+      "target": "munt[e]",
+      "plural": "munț[i]",
+      "definite": "munte[le]",
+      "definite-plural": "munț[ii]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Pe munte sunt două case.",
+        "source": "Na montanha há duas casas."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "«Ir à montanha», para passear ou esquiar, é [[a merge la munte]], no singular."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O «n» ouve-se: «MUN-tê». O plural, [[munți]], é uma só sílaba."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/munte"]
+  },
+  {
+    "id": "a1-u12.v.ianuarie",
+    "target": "ianuarie",
+    "translations": ["janeiro"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {},
+    "missingForms": ["plural", "definite"],
+    "examples": [
+      {
+        "target": "Este ianuarie.",
+        "source": "É janeiro."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Em romeno, os meses escrevem-se com minúscula, como em português."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São cinco sílabas, com a força na terceira: «ia-nu-A-ri-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ianuarie"]
+  },
+  {
+    "id": "a1-u12.v.februarie",
+    "target": "februarie",
+    "translations": ["fevereiro"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {},
+    "missingForms": ["plural", "definite"],
+    "examples": [
+      {
+        "target": "Februarie are douăzeci și opt de zile.",
+        "source": "Fevereiro tem vinte e oito dias."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no [[a]]: «fê-bru-A-ri-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/februarie"]
+  },
+  {
+    "id": "a1-u12.v.martie",
+    "target": "martie",
+    "translations": ["março"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {},
+    "missingForms": ["plural", "definite"],
+    "examples": [
+      {
+        "target": "În martie mergem la Sibiu.",
+        "source": "Em março vamos a Sibiu."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Não confundas com [[marți]], «terça-feira»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início: «MAR-ti-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/martie"]
+  },
+  {
+    "id": "a1-u12.v.aprilie",
+    "target": "aprilie",
+    "translations": ["abril"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {},
+    "missingForms": ["plural", "definite"],
+    "examples": [
+      {
+        "target": "În aprilie este primăvară.",
+        "source": "Em abril é primavera."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no primeiro [[i]]: «a-PRI-li-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/aprilie"]
+  },
+  {
+    "id": "a1-u12.v.mai",
+    "target": "mai",
+    "translations": ["maio"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {},
+    "missingForms": ["plural", "definite"],
+    "examples": [
+      {
+        "target": "Este luna mai.",
+        "source": "É o mês de maio."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É igual ao [[mai]] de [[Ce mai faci?]], mas não tem nada a ver."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "É uma só sílaba: «MAI»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/mai"]
+  },
+  {
+    "id": "a1-u12.v.iunie",
+    "target": "iunie",
+    "translations": ["junho"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {},
+    "missingForms": ["plural", "definite"],
+    "examples": [
+      {
+        "target": "Ei pleacă în iunie.",
+        "source": "Eles partem em junho."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Começa por «iu», e o «n» distingue-o de julho: «IU-ni-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/iunie"]
+  },
+  {
+    "id": "a1-u12.v.iulie",
+    "target": "iulie",
+    "translations": ["julho"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {},
+    "missingForms": ["plural", "definite"],
+    "examples": [
+      {
+        "target": "În iulie este vară.",
+        "source": "Em julho é verão."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Só o «l» o distingue de junho: «IU-li-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/iulie"]
+  },
+  {
+    "id": "a1-u12.v.august",
+    "target": "august",
+    "translations": ["agosto"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {},
+    "missingForms": ["plural", "definite"],
+    "examples": [
+      {
+        "target": "August este o lună foarte caldă.",
+        "source": "Agosto é um mês muito quente."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início, ao contrário de «agosto», e o «s» é o de «sol»: «AU-gust»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/august"]
+  },
+  {
+    "id": "a1-u12.v.septembrie",
+    "target": "septembrie",
+    "translations": ["setembro"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {},
+    "missingForms": ["plural", "definite"],
+    "examples": [
+      {
+        "target": "Lecțiile încep în septembrie.",
+        "source": "As aulas começam em setembro."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O «p» e o «m» ouvem-se: «sêp-TÊM-bri-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/septembrie"]
+  },
+  {
+    "id": "a1-u12.v.octombrie",
+    "target": "octombrie",
+    "translations": ["outubro"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {},
+    "missingForms": ["plural", "definite"],
+    "examples": [
+      {
+        "target": "În octombrie este toamnă.",
+        "source": "Em outubro é outono."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[c]] e o «m» ouvem-se: «ôc-TÔM-bri-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/octombrie"]
+  },
+  {
+    "id": "a1-u12.v.noiembrie",
+    "target": "noiembrie",
+    "translations": ["novembro"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {},
+    "missingForms": ["plural", "definite"],
+    "examples": [
+      {
+        "target": "Noiembrie are treizeci de zile.",
+        "source": "Novembro tem trinta dias."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Não tem «v»: «nô-IÊM-bri-ê», com o «m» bem dito."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/noiembrie"]
+  },
+  {
+    "id": "a1-u12.v.decembrie",
+    "target": "decembrie",
+    "translations": ["dezembro"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {},
+    "missingForms": ["plural", "definite"],
+    "examples": [
+      {
+        "target": "Decembrie este aproape.",
+        "source": "Dezembro está perto."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "[[1 Decembrie]], com maiúscula, é o dia nacional da Roménia. Lê-se [[întâi decembrie]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O [[c]] soa «tch», e o «m» ouve-se: «dê-TCHÊM-bri-ê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/decembrie"]
+  }
+]

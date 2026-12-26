@@ -1,0 +1,194 @@
+[
+  {
+    "id": "a1-u12.d.gostos",
+    "title": "De que gostas?",
+    "speakers": [
+      {
+        "id": "rita",
+        "name": "Rita"
+      },
+      {
+        "id": "bogdan",
+        "name": "Bogdan"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u12.d.gostos.l1",
+        "speaker": "rita",
+        "target": "Bogdan, îți place muzica?",
+        "source": "Bogdan, gostas de música?"
+      },
+      {
+        "id": "a1-u12.d.gostos.l2",
+        "speaker": "bogdan",
+        "target": "Da, foarte mult! Cânt la chitară.",
+        "source": "Gosto muito! Toco guitarra."
+      },
+      {
+        "id": "a1-u12.d.gostos.l3",
+        "speaker": "rita",
+        "target": "Și fotbalul?",
+        "source": "E de futebol?"
+      },
+      {
+        "id": "a1-u12.d.gostos.l4",
+        "speaker": "bogdan",
+        "target": "Nu, dar îmi plac filmele. Ce îți place?",
+        "source": "Não, mas gosto de filmes. E tu, de que gostas?"
+      },
+      {
+        "id": "a1-u12.d.gostos.l5",
+        "speaker": "rita",
+        "target": "Îmi plac cărțile și concertele.",
+        "source": "Gosto de livros e de concertos."
+      },
+      {
+        "id": "a1-u12.d.gostos.l6",
+        "speaker": "bogdan",
+        "target": "Joi cânt la o cafenea. Vii?",
+        "source": "Na quinta-feira toco num café. Vens?"
+      },
+      {
+        "id": "a1-u12.d.gostos.l7",
+        "speaker": "rita",
+        "target": "Cu plăcere!",
+        "source": "Com todo o gosto!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u12.d.convite",
+    "title": "Vamos ver um filme?",
+    "speakers": [
+      {
+        "id": "vlad",
+        "name": "Vlad"
+      },
+      {
+        "id": "mihai",
+        "name": "Mihai"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u12.d.convite.l1",
+        "speaker": "vlad",
+        "target": "Mihai, ești liber sâmbătă?",
+        "source": "Mihai, estás livre no sábado?"
+      },
+      {
+        "id": "a1-u12.d.convite.l2",
+        "speaker": "mihai",
+        "target": "Da. De ce?",
+        "source": "Estou. Porquê?"
+      },
+      {
+        "id": "a1-u12.d.convite.l3",
+        "speaker": "vlad",
+        "target": "Mergem la un film?",
+        "source": "Vamos ver um filme?"
+      },
+      {
+        "id": "a1-u12.d.convite.l4",
+        "speaker": "mihai",
+        "target": "Despre ce este?",
+        "source": "É sobre quê?"
+      },
+      {
+        "id": "a1-u12.d.convite.l5",
+        "speaker": "vlad",
+        "target": "Despre doi prieteni și o călătorie.",
+        "source": "Sobre dois amigos e uma viagem."
+      },
+      {
+        "id": "a1-u12.d.convite.l6",
+        "speaker": "mihai",
+        "target": "Cu cine mergi?",
+        "source": "Com quem vais?"
+      },
+      {
+        "id": "a1-u12.d.convite.l7",
+        "speaker": "vlad",
+        "target": "Cu Irina și o prietenă. Vii și tu?",
+        "source": "Com a Irina e uma amiga. Também vens?"
+      },
+      {
+        "id": "a1-u12.d.convite.l8",
+        "speaker": "mihai",
+        "target": "Sigur! Când începe?",
+        "source": "Claro! Quando começa?"
+      },
+      {
+        "id": "a1-u12.d.convite.l9",
+        "speaker": "vlad",
+        "target": "La opt. Ne vedem la șapte și jumătate!",
+        "source": "Às oito. Encontramo-nos às sete e meia!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u12.d.ferias",
+    "title": "Quando são as férias?",
+    "speakers": [
+      {
+        "id": "cristina",
+        "name": "Cristina"
+      },
+      {
+        "id": "elena",
+        "name": "Elena"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u12.d.ferias.l1",
+        "speaker": "cristina",
+        "target": "Elena, când pleci în vacanță?",
+        "source": "Elena, quando vais de férias?"
+      },
+      {
+        "id": "a1-u12.d.ferias.l2",
+        "speaker": "elena",
+        "target": "Pe întâi iulie. Mergem în Portugalia.",
+        "source": "No dia 1 de julho. Vamos a Portugal."
+      },
+      {
+        "id": "a1-u12.d.ferias.l3",
+        "speaker": "cristina",
+        "target": "La plajă?",
+        "source": "Para a praia?"
+      },
+      {
+        "id": "a1-u12.d.ferias.l4",
+        "speaker": "elena",
+        "target": "Da! Sofia înoată în fiecare zi. Și voi?",
+        "source": "Sim! A Sofia nada todos os dias. E vocês?"
+      },
+      {
+        "id": "a1-u12.d.ferias.l5",
+        "speaker": "cristina",
+        "target": "Noi mergem la munte, pe douăzeci august.",
+        "source": "Nós vamos à montanha, no dia 20 de agosto."
+      },
+      {
+        "id": "a1-u12.d.ferias.l6",
+        "speaker": "elena",
+        "target": "De ce în august?",
+        "source": "Porquê em agosto?"
+      },
+      {
+        "id": "a1-u12.d.ferias.l7",
+        "speaker": "cristina",
+        "target": "Pentru că în iulie lucrez.",
+        "source": "Porque em julho trabalho."
+      },
+      {
+        "id": "a1-u12.d.ferias.l8",
+        "speaker": "elena",
+        "target": "Vacanță plăcută!",
+        "source": "Boas férias!"
+      }
+    ]
+  }
+]
