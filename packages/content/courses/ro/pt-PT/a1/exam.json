@@ -830,7 +830,9 @@
             "Joi noi (lucrăm|muncim) până la (ora |)(cinci|5|5:00|șaptesprezece|17|17:00).",
             "(Noi |)(lucrăm|muncim) joi până la (ora |)(cinci|5|5:00|șaptesprezece|17|17:00).",
             "(Noi |)(lucrăm|muncim) până la (ora |)(cinci|5|5:00|șaptesprezece|17|17:00) joi.",
-            "Joi până la (ora |)(cinci|5|5:00|șaptesprezece|17|17:00) (lucrăm|muncim)."
+            "Joi până la (ora |)(cinci|5|5:00|șaptesprezece|17|17:00) (lucrăm|muncim).",
+            "(Noi |)joi (o să lucrăm|o să muncim|vom lucra|vom munci) până la (ora |)(cinci|5|5:00|șaptesprezece|17|17:00).",
+            "(Noi |)(o să lucrăm|o să muncim|vom lucra|vom munci) joi până la (ora |)(cinci|5|5:00|șaptesprezece|17|17:00)."
           ],
           "explanation": "[[Joi]] já é «na quinta-feira», sem preposição. «Trabalhamos» é [[lucrăm]]. «Até às cinco» é [[până la cinci]]: com as horas usa-se [[la]]."
         },
