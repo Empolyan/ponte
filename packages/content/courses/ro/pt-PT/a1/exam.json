@@ -283,7 +283,7 @@
               ]
             }
           ],
-          "explanation": "[[Nu avem friptură]]: não há carne assada. O empregado propõe [[pește cu orez]], peixe com arroz, e a resposta é [[da]]. [[O sută șaptesprezece]] é 117; 170 é [[o sută șaptezeci]]."
+          "explanation": "[[Nu avem friptură]]: não há carne assada. O empregado propõe [[pește cu orez]], peixe com arroz, e a resposta é «[[da]]». [[O sută șaptesprezece]] é 117; 170 é [[o sută șaptezeci]]."
         },
         {
           "id": "a1.exam.ex.007",
@@ -297,7 +297,7 @@
             "source": "Todos os dias, os rapazes bebem leite e comem ovos."
           },
           "alternatives": [],
-          "explanation": "«**Os** rapazes» é [[băieții]], com dois [[i]] no fim. «Bebem» é [[beau]], e «comem» é [[mănâncă]], com [[ă]], [[â]] e outra vez [[ă]]. O plural de [[ou]] é [[ouă]]."
+          "explanation": "«**Os** rapazes» é [[băieții]], com dois [[i]] no fim. «Bebem» é [[beau]], e «comem» é [[mănâncă]], com [[ă]], [[â]] e outra vez [[ă]]. O plural de «[[ou]]» é [[ouă]]."
         }
       ]
     },
@@ -558,7 +558,7 @@
               "correct": true
             }
           ],
-          "explanation": "«Livro» é masculino em português, mas [[carte]] é feminino e leva [[o]]. «Uma» diz-se [[o]], e não «una»."
+          "explanation": "«Livro» é masculino em português, mas [[carte]] é feminino e leva «[[o]]». «Uma» diz-se «[[o]]», e não «una»."
         },
         {
           "id": "a1.exam.ex.017",
@@ -637,7 +637,7 @@
               "correct": false
             }
           ],
-          "explanation": "Quando o número acaba em 10, o nome vem logo a seguir, sem [[de]] no meio: [[o sută zece minute]]. São vários, por isso [[minut]] vai para o plural."
+          "explanation": "Quando o número acaba em 10, o nome vem logo a seguir, sem «[[de]]» no meio: [[o sută zece minute]]. São vários, por isso [[minut]] vai para o plural."
         },
         {
           "id": "a1.exam.ex.020",
@@ -690,7 +690,7 @@
               "answers": ["trenuri", "două trenuri"]
             }
           ],
-          "explanation": "[[Coleg]] é masculino e faz o plural em [[-i]]: [[colegi]]. [[Cameră]] é feminino e aqui troca o [[ă]] por [[e]]: [[camere]]. [[Tren]] é neutro e junta [[-uri]]: [[trenuri]]."
+          "explanation": "[[Coleg]] é masculino e faz o plural em [[-i]]: [[colegi]]. [[Cameră]] é feminino e aqui troca o «[[ă]]» por «[[e]]»: [[camere]]. [[Tren]] é neutro e junta [[-uri]]: [[trenuri]]."
         },
         {
           "id": "a1.exam.ex.021",
@@ -737,7 +737,7 @@
               "answers": ["paharele"]
             }
           ],
-          "explanation": "O artigo cola-se ao fim. [[Munte]] é masculino e acaba em [[e]]: junta [[-le]]. Em [[cameră]], o [[ă]] passa a [[a]]. No plural, os neutros e os femininos juntam [[-le]]: [[paharele]]."
+          "explanation": "O artigo cola-se ao fim. [[Munte]] é masculino e acaba em [[e]]: junta [[-le]]. Em [[cameră]], o «[[ă]]» passa a «[[a]]». No plural, os neutros e os femininos juntam [[-le]]: [[paharele]]."
         },
         {
           "id": "a1.exam.ex.023",
@@ -813,7 +813,7 @@
             ["avem", "o", "mașină", "și", "o", "casă", "modernă"]
           ],
           "sentence": "Avem o casă modernă și o mașină.",
-          "explanation": "[[Casă]] é feminino, por isso «moderna» é [[modernă]]. «Carro» é masculino em português, mas [[mașină]] é feminino e leva [[o]]."
+          "explanation": "[[Casă]] é feminino, por isso «moderna» é [[modernă]]. «Carro» é masculino em português, mas [[mașină]] é feminino e leva «[[o]]»."
         },
         {
           "id": "a1.exam.ex.028",
@@ -895,7 +895,7 @@
             "(Aș|Eu aș) (vrea|dori|lua) (patru kilograme|patru kile|patru kilo|patru kg|4 kilograme|4 kg) de portocale, vă rog( frumos|), și o pâine.",
             "(Aș|Eu aș) (vrea|dori|lua) o pâine, vă rog( frumos|), și (patru kilograme|patru kile|patru kilo|patru kg|4 kilograme|4 kg) de portocale."
           ],
-          "explanation": "«Queria» é [[aș vrea]]. [[Kilogram]] faz [[kilograme]] no plural e pede [[de]] antes do que se compra. [[Pâine]] é feminino em romeno: [[o pâine]]. A um empregado, «por favor» é [[vă rog]]."
+          "explanation": "«Queria» é [[aș vrea]]. [[Kilogram]] faz [[kilograme]] no plural e pede «[[de]]» antes do que se compra. [[Pâine]] é feminino em romeno: [[o pâine]]. A um empregado, «por favor» é [[vă rog]]."
         },
         {
           "id": "a1.exam.ex.029",
@@ -911,7 +911,7 @@
             "(Eu |)am (treizeci și doi|32) de ani și (am |)(doi|2) (copii|băieți|fii).",
             "(Eu |)am (doi|2) (copii|băieți|fii) și (am |)(treizeci și doi|32) de ani."
           ],
-          "explanation": "A partir de vinte entra [[de]] antes do nome: [[treizeci și doi de ani]]. Até dezanove não: [[doi copii]]. [[Copil]] é masculino, por isso «dois» é [[doi]]."
+          "explanation": "A partir de vinte entra «[[de]]» antes do nome: [[treizeci și doi de ani]]. Até dezanove não: [[doi copii]]. [[Copil]] é masculino, por isso «dois» é [[doi]]."
         },
         {
           "id": "a1.exam.ex.030",

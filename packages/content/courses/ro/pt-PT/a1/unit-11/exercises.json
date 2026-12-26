@@ -190,7 +190,7 @@
       ["la", "fereastră", "aș", "vrea", "o", "masă", "pentru", "trei"]
     ],
     "sentence": "Aș vrea o masă pentru trei, la fereastră.",
-    "explanation": "«Queria» é [[aș vrea]]; [[vreau]] é «quero». [[Masă]] é feminino e pede [[o]]. Depois de [[la]], [[fereastră]] fica sem artigo."
+    "explanation": "«Queria» é [[aș vrea]]; [[vreau]] é «quero». [[Masă]] é feminino e pede «[[o]]». Depois de [[la]], [[fereastră]] fica sem artigo."
   },
   {
     "id": "a1-u11.ex.008",
@@ -548,7 +548,7 @@
       "Vă rog( frumos|), (aș|eu aș) (vrea|dori|lua) (o|1) bere și (o|1) (supă|ciorbă).",
       "(Aș|Eu aș) (vrea|dori|lua), vă rog( frumos|), (o supă și o bere|o ciorbă și o bere|o bere și o supă|o bere și o ciorbă)."
     ],
-    "explanation": "«Queria» é [[aș vrea]]. [[Supă]] e [[bere]] são femininos, por isso «uma» é [[o]] as duas vezes. A um empregado, «por favor» é [[vă rog]]."
+    "explanation": "«Queria» é [[aș vrea]]. [[Supă]] e [[bere]] são femininos, por isso «uma» é «[[o]]» as duas vezes. A um empregado, «por favor» é [[vă rog]]."
   },
   {
     "id": "a1-u11.ex.018",
@@ -939,7 +939,7 @@
         "answers": ["comand", "iau"]
       }
     ],
-    "explanation": "A pergunta é para [[tu]]: o [[d]] passa a [[z]], [[comanzi]]. Com [[eu]], o verbo acaba na consoante, sem [[-ez]]: [[comand]]."
+    "explanation": "A pergunta é para [[tu]]: o «[[d]]» passa a «[[z]]», [[comanzi]]. Com [[eu]], o verbo acaba na consoante, sem [[-ez]]: [[comand]]."
   },
   {
     "id": "a1-u11.ex.033",
@@ -1059,7 +1059,7 @@
         "correct": true
       }
     ],
-    "explanation": "O número acaba em 15: até 19 não há [[de]], mesmo depois das centenas. [[Leu]] é um só."
+    "explanation": "O número acaba em 15: até 19 não há «[[de]]», mesmo depois das centenas. [[Leu]] é um só."
   },
   {
     "id": "a1-u11.ex.038",
@@ -1078,7 +1078,7 @@
         "answers": ["de"]
       }
     ],
-    "explanation": "«Mil» é [[o mie]]; [[mii]] é o plural. 1300 acaba em 00, e por isso entra [[de]] antes de [[lei]]."
+    "explanation": "«Mil» é [[o mie]]; [[mii]] é o plural. 1300 acaba em 00, e por isso entra «[[de]]» antes de [[lei]]."
   },
   {
     "id": "a1-u11.ex.039",
@@ -1203,7 +1203,7 @@
       ["două", "sute", "douăzeci", "și", "cinci", "de", "lei", "costă", "geanta"]
     ],
     "sentence": "Geanta costă două sute douăzeci și cinci de lei.",
-    "explanation": "Entre as centenas e as dezenas não há [[și]], ao contrário de «duzentos **e** vinte». Só há um, entre [[douăzeci]] e [[cinci]]. O número acaba em 25: entra [[de]]."
+    "explanation": "Entre as centenas e as dezenas não há [[și]], ao contrário de «duzentos **e** vinte». Só há um, entre [[douăzeci]] e [[cinci]]. O número acaba em 25: entra «[[de]]»."
   },
   {
     "id": "a1-u11.ex.042",
@@ -1232,7 +1232,7 @@
         "answers": ["trei mii de lei"]
       }
     ],
-    "explanation": "110 acaba em 10 e não leva [[de]]. 150, 300 e 3000 acabam em 50 e em 00: levam. [[Trei]] não muda, mas [[sută]] passa a [[sute]] e [[mie]] passa a [[mii]]."
+    "explanation": "110 acaba em 10 e não leva «[[de]]». 150, 300 e 3000 acabam em 50 e em 00: levam. [[Trei]] não muda, mas [[sută]] passa a [[sute]] e [[mie]] passa a [[mii]]."
   },
   {
     "id": "a1-u11.ex.043",
@@ -1674,7 +1674,7 @@
         "answers": ["comandați"]
       }
     ],
-    "explanation": "É do modelo de [[a asculta]]: nada com [[eu]], [[-ă]] com [[ea]], [[-ăm]] e [[-ați]]. Só com [[tu]] é que o [[d]] passa a [[z]]."
+    "explanation": "É do modelo de [[a asculta]]: nada com [[eu]], [[-ă]] com [[ea]], [[-ăm]] e [[-ați]]. Só com [[tu]] é que o «[[d]]» passa a «[[z]]»."
   },
   {
     "id": "a1-u11.ex.059",
@@ -1773,7 +1773,7 @@
       "source": "Custa trezentos e vinte lei."
     },
     "alternatives": ["Costă 320 de lei."],
-    "explanation": "[[Trei sute]] são 300, e a seguir vem logo [[douăzeci]], sem [[și]]. O número acaba em 20: ouve-se [[de]] antes de [[lei]]."
+    "explanation": "[[Trei sute]] são 300, e a seguir vem logo [[douăzeci]], sem [[și]]. O número acaba em 20: ouve-se «[[de]]» antes de [[lei]]."
   },
   {
     "id": "a1-u11.ex.064",
@@ -1790,7 +1790,7 @@
       "(Aș|Eu aș) (vrea|dori), vă rog( frumos|), (o lingură și o furculiță|o furculiță și o lingură|1 lingură și 1 furculiță|1 furculiță și 1 lingură).",
       "Vă rog( frumos|), (aș|eu aș) (vrea|dori) (o lingură și o furculiță|o furculiță și o lingură|1 lingură și 1 furculiță|1 furculiță și 1 lingură)."
     ],
-    "explanation": "[[Lingură]] e [[furculiță]] são ambos femininos em romeno: [[o]] nos dois, mesmo que «garfo» seja masculino em português."
+    "explanation": "[[Lingură]] e [[furculiță]] são ambos femininos em romeno: «[[o]]» nos dois, mesmo que «garfo» seja masculino em português."
   },
   {
     "id": "a1-u11.ex.065",
@@ -1896,7 +1896,7 @@
         "answers": ["de"]
       }
     ],
-    "explanation": "[[Sută]] faz [[sute]] no plural. 200 acaba em 00: é preciso [[de]] antes de [[lei]]."
+    "explanation": "[[Sută]] faz [[sute]] no plural. 200 acaba em 00: é preciso «[[de]]» antes de [[lei]]."
   },
   {
     "id": "a1-u11.ex.069",
@@ -1967,7 +1967,7 @@
         ]
       }
     ],
-    "explanation": "[[O sută doisprezece]] é 112; 120 é [[o sută douăzeci]], com [[de]] antes de [[lei]]. [[Cu cardul]] é «com cartão»."
+    "explanation": "[[O sută doisprezece]] é 112; 120 é [[o sută douăzeci]], com «[[de]]» antes de [[lei]]. [[Cu cardul]] é «com cartão»."
   },
   {
     "id": "a1-u11.ex.070",
@@ -2011,7 +2011,7 @@
       "Os bolos custam cento e noventa lei.",
       "Os bolos (custam|são) (cento e noventa|190) (lei|leus)."
     ],
-    "explanation": "[[Prăjiturile]] é «os bolos», no plural e com artigo. [[O sută nouăzeci]] é 190, e o [[de]] não se traduz."
+    "explanation": "[[Prăjiturile]] é «os bolos», no plural e com artigo. [[O sută nouăzeci]] é 190, e o «[[de]]» não se traduz."
   },
   {
     "id": "a1-u11.ex.072",

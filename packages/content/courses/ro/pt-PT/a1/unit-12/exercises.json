@@ -162,7 +162,7 @@
         "answers": ["jucați"]
       }
     ],
-    "explanation": "Com [[el]], o [[o]] passa a [[oa]]: [[joacă]]. Com [[noi]] e [[voi]], a força vai para o fim e a vogal é [[u]]: [[jucăm]], [[jucați]]."
+    "explanation": "Com [[el]], o «[[o]]» passa a «[[oa]]»: [[joacă]]. Com [[noi]] e [[voi]], a força vai para o fim e a vogal é [[u]]: [[jucăm]], [[jucați]]."
   },
   {
     "id": "a1-u12.ex.007",
@@ -563,7 +563,7 @@
         "answers": ["înotați"]
       }
     ],
-    "explanation": "Com [[tu]], o [[t]] passa a [[ț]]: [[înoți]]. Com [[ea]], o [[o]] passa a [[oa]]: [[înoată]]. Com [[noi]] e [[voi]], o [[o]] volta."
+    "explanation": "Com [[tu]], o «[[t]]» passa a «[[ț]]»: [[înoți]]. Com [[ea]], o «[[o]]» passa a «[[oa]]»: [[înoată]]. Com [[noi]] e [[voi]], o «[[o]]» volta."
   },
   {
     "id": "a1-u12.ex.021",
@@ -820,7 +820,7 @@
         "answers": ["iarna"]
       }
     ],
-    "explanation": "É como [[seara]]: em vez de «no» ou «na», o [[ă]] final passa a [[a]]."
+    "explanation": "É como [[seara]]: em vez de «no» ou «na», o «[[ă]]» final passa a «[[a]]»."
   },
   {
     "id": "a1-u12.ex.030",
@@ -956,7 +956,7 @@
         "correct": false
       }
     ],
-    "explanation": "É [[pe]], o número e o mês. Na data não há [[de]], nem mesmo depois de vinte."
+    "explanation": "É [[pe]], o número e o mês. Na data não há «[[de]]», nem mesmo depois de vinte."
   },
   {
     "id": "a1-u12.ex.036",
@@ -1113,7 +1113,7 @@
       ["pe", "douăzeci", "iulie", "vacanța", "începe"]
     ],
     "sentence": "Vacanța începe pe douăzeci iulie.",
-    "explanation": "[[Vacanța]] é singular: [[începe]]. Entre o número e o mês não entra [[de]], porque é uma data. Julho é [[iulie]], com «l»."
+    "explanation": "[[Vacanța]] é singular: [[începe]]. Entre o número e o mês não entra «[[de]]», porque é uma data. Julho é [[iulie]], com «l»."
   },
   {
     "id": "a1-u12.ex.041",
@@ -1159,7 +1159,7 @@
         "answers": ["treizeci ianuarie"]
       }
     ],
-    "explanation": "O dia 1 é [[întâi]]: [[unu]] ouve-se, mas a norma pede [[întâi]]. Para 2 e 12, o curso usa o feminino, [[două]] e [[douăsprezece]], e a norma aceita também [[doi]] e [[doisprezece]]. Depois de [[treizeci]] não há [[de]]."
+    "explanation": "O dia 1 é [[întâi]]: [[unu]] ouve-se, mas a norma pede [[întâi]]. Para 2 e 12, o curso usa o feminino, [[două]] e [[douăsprezece]], e a norma aceita também [[doi]] e [[doisprezece]]. Depois de [[treizeci]] não há «[[de]]»."
   },
   {
     "id": "a1-u12.ex.043",
@@ -1294,7 +1294,7 @@
       ["am", "douăzeci", "și", "șapte", "de", "ani", "și", "mă", "numesc", "Rita"]
     ],
     "sentence": "Mă numesc Rita și am douăzeci și șapte de ani.",
-    "explanation": "A idade diz-se com [[am]], «tenho», e não com [[sunt]]. A partir de vinte, entra [[de]] antes de [[ani]]."
+    "explanation": "A idade diz-se com [[am]], «tenho», e não com [[sunt]]. A partir de vinte, entra «[[de]]» antes de [[ani]]."
   },
   {
     "id": "a1-u12.ex.048",
@@ -1307,7 +1307,7 @@
     "prompt": "Sou de Portugal, mas moro em Cluj.",
     "answers": [
       "Sunt din Portugalia, dar locuiesc la Cluj.",
-      "(Eu )sunt din Portugalia(,|) (dar|însă) (eu )(locuiesc|stau|trăiesc) (la|în) Cluj."
+      "(Eu )sunt din Portugalia, (dar|însă) (eu )(locuiesc|stau|trăiesc) (la|în) Cluj."
     ],
     "explanation": "A terra de onde vens leva [[din]]. «Moro» é [[locuiesc]], e com uma cidade tanto serve [[la]] como [[în]]."
   },
@@ -1510,7 +1510,7 @@
       "source": "Eles vêm em novembro ou dezembro."
     },
     "alternatives": [],
-    "explanation": "Em [[noiembrie]], a seguir ao [[o]] vem logo «ie», sem «v». [[Decembrie]] escreve-se com [[c]] e ouve-se «tch»."
+    "explanation": "Em [[noiembrie]], a seguir ao «[[o]]» vem logo «ie», sem «v». [[Decembrie]] escreve-se com [[c]] e ouve-se «tch»."
   },
   {
     "id": "a1-u12.ex.055",
@@ -1713,7 +1713,7 @@
         "answers": ["cântați"]
       }
     ],
-    "explanation": "É do modelo de [[a asculta]]: nada com [[eu]], [[-ă]] com [[ea]], [[-ăm]] e [[-ați]]. Com [[tu]], o [[t]] passa a [[ț]]."
+    "explanation": "É do modelo de [[a asculta]]: nada com [[eu]], [[-ă]] com [[ea]], [[-ăm]] e [[-ați]]. Com [[tu]], o «[[t]]» passa a «[[ț]]»."
   },
   {
     "id": "a1-u12.ex.061",
@@ -1759,7 +1759,7 @@
       "Ana are în Portugalia (o|1) (prietenă|amică).",
       "În Portugalia(,|) (Ana are|are Ana) o (prietenă|amică)."
     ],
-    "explanation": "«Amiga» é [[prietenă]], com [[o]]. «Em» um país é [[în]], e «tem» é [[are]]."
+    "explanation": "«Amiga» é [[prietenă]], com «[[o]]». «Em» um país é [[în]], e «tem» é [[are]]."
   },
   {
     "id": "a1-u12.ex.063",

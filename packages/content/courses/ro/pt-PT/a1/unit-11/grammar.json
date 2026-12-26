@@ -68,11 +68,11 @@
   {
     "id": "a1-u11.g.numeros-grandes",
     "title": "[[O sută]], [[două mii]]: os números acima de cem",
-    "summary": "[[Sută]] e [[mie]] são femininos e contam-se: [[o sută]], [[două sute]]; [[o mie]], [[două mii]]. Para o [[de]], olha para os dois últimos algarismos: de 01 a 19 não há; com 00 ou de 20 a 99, há.",
+    "summary": "[[Sută]] e [[mie]] são femininos e contam-se: [[o sută]], [[două sute]]; [[o mie]], [[două mii]]. Para o «[[de]]», olha para os dois últimos algarismos: de 01 a 19 não há; com 00 ou de 20 a 99, há.",
     "explanation": [
       "Entre as centenas e o resto não entra nada: [[o sută cinci]] é «cento e cinco». O [[și]] só liga as dezenas às unidades: [[o sută treizeci și cinci]].",
-      "A regra do [[de]] é a que já conheces de [[nouăsprezece lei]] e [[douăzeci de lei]]. Os milhares e as centenas que estão antes não contam: [[o mie o sută zece lei]].",
-      "Numa ementa ou num talão, escreve-se muitas vezes só «120 lei». Ao ler, diz-se o [[de]]."
+      "A regra do «[[de]]» é a que já conheces de [[nouăsprezece lei]] e [[douăzeci de lei]]. Os milhares e as centenas que estão antes não contam: [[o mie o sută zece lei]].",
+      "Numa ementa ou num talão, escreve-se muitas vezes só «120 lei». Ao ler, diz-se o «[[de]]»."
     ],
     "comparison": "Nós mudamos a palavra: «cem», «cento», «duzentos», «quinhentos». Em romeno, é sempre [[sută]] ou [[sute]]. E, onde nós dizemos só «mil», o romeno diz «uma mil»: [[o mie]].",
     "tables": [
@@ -88,7 +88,7 @@
         ]
       },
       {
-        "caption": "Com ou sem [[de]]?",
+        "caption": "Com ou sem «[[de]]»?",
         "headers": ["Fim do número", "[[De]]", "Exemplo"],
         "rows": [
           ["01 a 19", "não", "104: [[o sută patru lei]]"],
@@ -120,12 +120,12 @@
       {
         "wrong": "două sute lei",
         "right": "două sute de lei",
-        "why": "O número acaba em 00: é preciso [[de]] antes do nome."
+        "why": "O número acaba em 00: é preciso «[[de]]» antes do nome."
       },
       {
         "wrong": "mie de lei",
         "right": "o mie de lei",
-        "why": "«Mil lei» não leva «um» em português. Em romeno, [[mie]] pede [[o]]."
+        "why": "«Mil lei» não leva «um» em português. Em romeno, [[mie]] pede «[[o]]»."
       }
     ]
   }
