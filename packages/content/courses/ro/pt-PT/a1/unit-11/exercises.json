@@ -705,7 +705,7 @@
         "answers": ["aduceți"]
       }
     ],
-    "explanation": "Faz-se como [[a trece]]: nada com [[eu]], e depois [[-i]], [[-e]], [[-em]] e [[-eți]]. A força fica sempre no [[u]]."
+    "explanation": "Faz-se como [[a trece]]: sem terminação com [[eu]], e depois [[-i]], [[-e]], [[-em]] e [[-eți]]. A força fica sempre no [[u]]."
   },
   {
     "id": "a1-u11.ex.025",
@@ -1354,7 +1354,7 @@
       "(Noi )(plătim|achităm) cu (cardul|card) (nota de plată|nota).",
       "(Nota de plată|Nota) o (plătim|achităm) cu (cardul|card)."
     ],
-    "explanation": "«Pagamos» é [[plătim]], em [[-im]], como [[vorbim]]. A conta de que se fala leva artigo: [[nota]]. Depois de [[cu]], o cartão também costuma levá-lo: [[cu cardul]]."
+    "explanation": "«Pagamos» é [[plătim]], em [[-im]], como [[vorbim]]. A conta de que se fala leva artigo: [[nota]]. Com o cartão, tanto se diz [[cu cardul]] como [[cu card]]."
   },
   {
     "id": "a1-u11.ex.049",
@@ -1674,7 +1674,7 @@
         "answers": ["comandați"]
       }
     ],
-    "explanation": "É do modelo de [[a asculta]]: nada com [[eu]], [[-ă]] com [[ea]], [[-ăm]] e [[-ați]]. Só com [[tu]] é que o «[[d]]» passa a «[[z]]»."
+    "explanation": "É do modelo de [[a asculta]]: sem terminação com [[eu]], [[-ă]] com [[ea]], [[-ăm]] e [[-ați]]. Só com [[tu]] é que o «[[d]]» passa a «[[z]]»."
   },
   {
     "id": "a1-u11.ex.059",

@@ -3,7 +3,7 @@
     "id": "a1-u12.l1",
     "title": "De que gostas?",
     "goal": "Dizer de que gostas e perguntar o mesmo a um amigo.",
-    "minutes": 10,
+    "minutes": 12,
     "steps": [
       {
         "id": "a1-u12.l1.s01",
@@ -402,6 +402,12 @@
         "id": "a1-u12.l5.s13",
         "type": "exercise",
         "exercise": "a1-u12.ex.055"
+      },
+      {
+        "id": "a1-u12.l5.s14",
+        "type": "tip",
+        "title": "Agora é a tua vez",
+        "body": "Diz em voz alta seis a oito frases sobre ti. Podes começar assim: [[Mă numesc…]] [[Am … ani.]] [[Sunt din…]] [[Locuiesc la…]] [[Îmi place…]] [[Nu îmi place…]] [[Vara…]] Aqui não há correção: se faltar uma palavra, volta à lição onde a aprendeste."
       }
     ]
   }

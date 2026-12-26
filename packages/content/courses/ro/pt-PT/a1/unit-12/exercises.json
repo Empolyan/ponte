@@ -797,7 +797,7 @@
       "grammar": []
     },
     "lemma": "primăvară, vară, toamnă, iarnă",
-    "instruction": "Escreve em romeno. Pensa numa coisa que acontece todos os anos.",
+    "instruction": "Escreve em romeno, para uma coisa que acontece todos os anos.",
     "cells": [
       {
         "label": "na primavera",
@@ -855,6 +855,7 @@
       "As férias estão muito perto!",
       "As férias estão (muito|mesmo) (perto|próximas)!",
       "As férias estão (mesmo |quase |)(a chegar|à porta)!",
+      "As férias estão (mesmo |)quase aí!",
       "Estão (muito|mesmo) (perto|próximas) as férias!"
     ],
     "explanation": "[[Vacanța]] é singular em romeno, com [[este]]. «Férias» é plural em português: «estão»."
@@ -1139,7 +1140,7 @@
       "vocab": ["a1-u12.v.ianuarie", "a1-u12.v.februarie", "a1-u12.v.martie", "a1-u12.v.mai"],
       "grammar": ["a1-u12.g.datas"]
     },
-    "lemma": "1 martie, 2 februarie, 12 mai, 30 ianuarie",
+    "lemma": "1 martie, 2 februarie, 12 mai, 30 ianuarie",
     "instruction": "Escreve a data por extenso.",
     "cells": [
       {
@@ -1713,7 +1714,7 @@
         "answers": ["cântați"]
       }
     ],
-    "explanation": "É do modelo de [[a asculta]]: nada com [[eu]], [[-ă]] com [[ea]], [[-ăm]] e [[-ați]]. Com [[tu]], o «[[t]]» passa a «[[ț]]»."
+    "explanation": "É do modelo de [[a asculta]]: sem terminação com [[eu]], [[-ă]] com [[ea]], [[-ăm]] e [[-ați]]. Com [[tu]], o «[[t]]» passa a «[[ț]]»."
   },
   {
     "id": "a1-u12.ex.061",
