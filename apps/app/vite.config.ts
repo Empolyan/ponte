@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { lingui } from '@lingui/vite-plugin';
@@ -16,6 +17,37 @@ const spaFallback = (): Plugin => ({
   apply: 'build',
   writeBundle({ dir }) {
     if (dir) copyFileSync(join(dir, 'index.html'), join(dir, '404.html'));
+  },
+});
+
+/**
+ * Só corre código da própria app, e ela não fala com mais nenhum site (ADR-023). O GitHub Pages não deixa
+ * escolher cabeçalhos, por isso a regra vai na página. Em desenvolvimento, o Vite precisa de mais.
+ */
+const contentPolicy = (): Plugin => ({
+  name: 'ponte:content-policy',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'post',
+    handler(html) {
+      const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
+        ([, code = '']) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`,
+      );
+      const policy = [
+        "default-src 'self'",
+        `script-src 'self' ${inline.join(' ')}`,
+        // O React Aria põe estilos na página enquanto corre.
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data:",
+        "object-src 'none'",
+        "base-uri 'none'",
+        "form-action 'none'",
+      ].join('; ');
+      return html.replace(
+        '<meta charset="UTF-8" />',
+        `$&\n    <meta http-equiv="Content-Security-Policy" content="${policy}" />`,
+      );
+    },
   },
 });
 
@@ -62,6 +94,8 @@ export default defineConfig(({ mode }) => ({
         globIgnores: ['404.html'],
       },
     }),
+    // No APK, o Capacitor pode ter de pôr um script seu na página.
+    mode !== 'android' && contentPolicy(),
     spaFallback(),
   ],
   test: {

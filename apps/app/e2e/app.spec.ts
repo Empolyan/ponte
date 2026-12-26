@@ -36,6 +36,28 @@ test('o manifest permite instalar a app', async ({ page, request, baseURL }) => 
   }
 });
 
+test('só corre código da própria app e não fala com outros sites', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const { blocked, hasRun } = await page.evaluate(async () => {
+    const blocked: string[] = [];
+    document.addEventListener('securitypolicyviolation', ({ effectiveDirective }) => {
+      blocked.push(effectiveDirective);
+    });
+    const inline = document.createElement('script');
+    inline.textContent = 'window.hasRun = true';
+    const foreign = document.createElement('script');
+    foreign.src = 'https://example.com/a.js';
+    document.head.append(inline, foreign);
+    await fetch('https://example.com/').catch(() => undefined);
+    // O browser avisa logo a seguir.
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    return { blocked: blocked.sort(), hasRun: 'hasRun' in window };
+  });
+  expect(hasRun).toBe(false);
+  expect(blocked).toEqual(['connect-src', 'script-src-elem', 'script-src-elem']);
+});
+
 for (const width of [320, 390, 1280]) {
   for (const fontSize of ['100%', '200%']) {
     test(`textos longos cabem a ${width} px com letra a ${fontSize}`, async ({ page }) => {

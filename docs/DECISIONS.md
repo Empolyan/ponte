@@ -112,3 +112,7 @@
 - No fim, mostra o resultado de cada parte e as unidades com mais palavras e notas falhadas.
 - Abre quando se chega ao fim do nível e fica fora da sequência do curso: não tranca o nível seguinte. Os exercícios não entram na revisão diária, mas as respostas contam para a memória das palavras.
 - No A1, a parte de ler usa `multipleChoice` com o texto no enunciado. O tipo `reading` só chega no B1.
+
+## ADR-023 — A página só corre código da própria app
+
+2026-12-26. A app não tem servidor nem contas, mas um script de fora podia ler o progresso ou mudar o que se vê. **Decisão:** uma Content-Security-Policy, escrita na página ao compilar, só deixa correr os ficheiros da app e não a deixa falar com outros sites. As ações do CI ficam presas a um commit exato, e o Dependabot propõe as atualizações. **Consequência:** qualquer serviço ou script externo novo obriga a mudar a regra em `vite.config.ts`. O GitHub Pages não deixa escolher cabeçalhos, por isso não dá para impedir que outro site mostre a app dentro de uma moldura. O APK fica sem a regra: em telemóveis antigos, o Capacitor põe um script seu na página.

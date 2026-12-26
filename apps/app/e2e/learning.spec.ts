@@ -20,6 +20,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
     // Um tema em cada tamanho de ecrã: o contraste não depende da largura.
     test.skip((project.name === 'desktop') !== (colorScheme === 'dark'));
     test.setTimeout(300_000);
+    // A regra de segurança da página não pode travar nada que a app use.
+    const refused: string[] = [];
+    page.on('console', (message) => {
+      if (message.text().includes('Content Security Policy')) refused.push(message.text());
+    });
     await fakeVoice(page);
     await page.emulateMedia({ colorScheme });
     await page.goto('./');
@@ -60,6 +65,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
     await expect(page.getByText('Lições feitas').locator('..')).toContainText('4');
     await expect(page.getByText(/^1 de \d+ unidades feitas$/)).toBeVisible();
+    expect(refused).toEqual([]);
   });
 }
 
