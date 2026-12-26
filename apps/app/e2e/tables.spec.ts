@@ -87,11 +87,12 @@ test('uma conjugação de três verbos lê-se inteira num telemóvel', async ({ 
   const [note] = unit?.grammar ?? [];
   if (!unit || !note) throw new Error('Missing note');
   const grammar = unit.grammar.map((entry) => (entry === note ? { ...note, tables: wide } : entry));
-  await page.route(/\/grammar[^/]*\.js/, async (route) => {
+  await page.route(/\/unit-[^/]*\.js/, async (route) => {
     const response = await route.fetch();
+    // O ficheiro só com o título da unidade não traz as notas.
     const isUnit = (await response.text()).includes(note.id);
     if (!isUnit) return route.fulfill({ response });
-    const body = `export default ${JSON.stringify(grammar)};`;
+    const body = `export default ${JSON.stringify({ ...unit, grammar })};`;
     return route.fulfill({ contentType: 'text/javascript', body });
   });
   await openNote(page, note.id);
