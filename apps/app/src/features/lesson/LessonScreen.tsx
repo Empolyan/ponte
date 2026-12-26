@@ -35,6 +35,7 @@ import { LessonSummary } from './LessonSummary.tsx';
 import type { SessionSource } from './sessionSource.ts';
 import { StepContext, type StepControls } from './step.ts';
 import { TestIntro } from './TestIntro.tsx';
+import { useDoubleTap } from './useDoubleTap.ts';
 
 interface LessonScreenProps {
   unit: Unit;
@@ -134,6 +135,8 @@ function SessionRun({ source, opened }: { source: SessionSource; opened: Positio
   const { plan, session, grade, notice } = position;
   const { unit } = source;
   const { kind } = plan;
+  const stepKey = `${session.startedAt}:${session.position}`;
+  const { isStrayTap, handlers } = useDoubleTap(`${stepKey}:${grade ? 'result' : 'question'}`);
 
   const titles = {
     lesson: i18n._('lesson.title'),
@@ -183,22 +186,27 @@ function SessionRun({ source, opened }: { source: SessionSource; opened: Positio
   const controls: Omit<StepControls, 'isRepeat'> = {
     grade,
     answer: (response: ExerciseResponse) => {
+      if (isStrayTap()) return;
       const answered = answerStep(session, plan, response, Date.now());
       go(answered.session, answered.grade);
     },
     next: () => {
+      if (isStrayTap()) return;
       advance(continueSession(session, plan, Date.now()));
     },
     retry: () => {
+      if (isStrayTap()) return;
       setPosition({ ...position, grade: null });
     },
     skip: () => {
+      if (isStrayTap()) return;
       const now = Date.now();
       const skipped = skipStep(session, plan, now);
       // Depois de uma primeira tentativa já não há o que saltar: segue em frente.
       advance(skipped === session ? continueSession(session, plan, now) : skipped);
     },
     skipSound: () => {
+      if (isStrayTap()) return;
       isMuted.current = true;
       advance(skipStep(session, plan, Date.now()));
     },
@@ -232,7 +240,6 @@ function SessionRun({ source, opened }: { source: SessionSource; opened: Positio
   }, [store]);
 
   // Ao mudar de passo, o ecrã recomeça em cima e o título novo é lido.
-  const stepKey = `${session.startedAt}:${session.position}`;
   const shownKey = useRef(stepKey);
   useEffect(() => {
     if (shownKey.current === stepKey) return;
@@ -264,7 +271,10 @@ function SessionRun({ source, opened }: { source: SessionSource; opened: Positio
 
   return (
     // Com letra muito grande, uma palavra comprida parte-se em vez de sair do ecrã.
-    <main className="lesson-screen max-w-lesson @container mx-auto flex min-h-dvh w-full flex-col wrap-break-word">
+    <main
+      className="lesson-screen max-w-lesson @container mx-auto flex min-h-dvh w-full flex-col wrap-break-word"
+      {...handlers}
+    >
       <div className="lesson-bar bg-paper pr-gutter flex items-center gap-3 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-1 pl-[calc(var(--spacing-gutter)-0.75rem)]">
         {/* Sai sem deixar a lição no histórico: «Voltar» abria uma tentativa nova. */}
         <IconLink to="/" replace icon="close" aria-label={i18n._('lesson.close', { kind })} />
@@ -309,6 +319,7 @@ function SessionRun({ source, opened }: { source: SessionSource; opened: Positio
               unit={unit}
               isSaved={problem === null && progress.lessons[plan.id] !== undefined}
               onRestart={() => {
+                if (isStrayTap()) return;
                 isMuted.current = false;
                 restart();
               }}

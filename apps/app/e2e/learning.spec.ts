@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { expectNothingCut, expectNoViolations, waitForOffline } from './checks.ts';
+import { lessonAt, seed } from './study.ts';
 import { fakeVoice, sequence, walkLesson, type Outcome } from './unit.ts';
 
 // Cada teste faz a unidade quase toda: em paralelo demora uma fração do tempo.
@@ -154,5 +155,32 @@ for (const lesson of sequence) {
     await walkLesson(page, lesson, { outcome: mixed, onScreen });
     await expect(page.getByText(/à primeira/)).toBeVisible();
     await onScreen(`${lesson.id} resumo`);
+  });
+}
+
+for (const pointer of ['dedo', 'rato'] as const) {
+  test(`um toque duplo em «Verificar» com o ${pointer} não esconde a correção`, async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, 'No ecrã largo, «Continuar» não aparece no sítio de «Verificar».');
+    const { path, exercise, entries } = lessonAt('multipleChoice');
+    await seed(page, entries);
+    await page.goto(path);
+    const wrong = exercise.options.find(({ correct }) => !correct);
+    await page.getByRole('radio', { name: wrong?.text ?? '', exact: true }).press('Space');
+    const box = await page.getByRole('button', { name: 'Verificar', exact: true }).boundingBox();
+    if (!box) throw new Error('Missing button');
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    if (pointer === 'dedo') {
+      await page.touchscreen.tap(x, y);
+      await page.touchscreen.tap(x, y);
+    } else {
+      await page.mouse.dblclick(x, y, { delay: 40 });
+    }
+    const result = page.getByText('Ainda não.', { exact: true });
+    await expect(result).toBeVisible();
+    await page.getByRole('button', { name: 'Continuar', exact: true }).click();
+    await expect(result).toHaveCount(0);
   });
 }
