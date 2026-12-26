@@ -74,7 +74,8 @@ it('abre um progresso da Fase 3 sem perder nada, e retoma a lição a meio', asy
   const today = minutes(seconds['2026-03-23'] ?? 0);
   expect(screen.getByText(`Hoje: ${today} de 15 min`)).toBeVisible();
   await userEvent.click(screen.getByRole('link', { name: 'Retomar' }));
-  expect(await screen.findByText('Continuas onde ficaste.')).toBeVisible();
+  // É a primeira lição que se abre: carrega o código do ecrã, e num computador ocupado demora.
+  expect(await screen.findByText('Continuas onde ficaste.', {}, { timeout: 15_000 })).toBeVisible();
   expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuetext', `${until} de ${total}`);
 
   // Ao avançar, grava na versão nova, com tudo o que vinha da antiga.
