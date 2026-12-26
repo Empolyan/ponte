@@ -24,7 +24,7 @@ interface SoundGateProps {
 export function SoundGate({ exercise, instruction, children }: SoundGateProps) {
   const { i18n } = useLingui();
   const { target } = useCourseLanguage();
-  const { grade, skip, skipSound } = useStep();
+  const { grade, skip, skipSound, isStrayTap } = useStep();
   const { status } = useVoice();
   /** `null` enquanto a pessoa não disser nada; `false` se mudou de ideias. */
   const [isQuiet, setIsQuiet] = useState<boolean | null>(null);
@@ -38,7 +38,7 @@ export function SoundGate({ exercise, instruction, children }: SoundGateProps) {
     return (
       <GateContext
         value={() => {
-          setIsQuiet(true);
+          if (!isStrayTap()) setIsQuiet(true);
         }}
       >
         {children}
@@ -66,7 +66,7 @@ export function SoundGate({ exercise, instruction, children }: SoundGateProps) {
           <Button
             variant="quiet"
             onPress={() => {
-              setIsQuiet(false);
+              if (!isStrayTap()) setIsQuiet(false);
             }}
           >
             {i18n._('sound.back')}

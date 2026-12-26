@@ -1,4 +1,5 @@
 import { readAtoms, rulesOf, type Atom, type Rules } from './atoms.ts';
+import { distanceTo } from './distance.ts';
 import { compareAtoms, type WritingLanguage } from './gradeWritten.ts';
 import { expandVariants } from './variants.ts';
 
@@ -58,21 +59,26 @@ export function findDifferences(
   const written = place(given, rules);
   const target = place(shown, rules);
 
-  let closest: { atoms: PlacedAtom[]; path: Alignment; distance: number } | undefined;
+  const isRepeated = (a: PlacedAtom, b: PlacedAtom) => a.key === b.key;
+  const costTo = distanceTo(written, (atom, base) => isSame(base, atom), isRepeated);
+  const distanceToShown = distanceTo(target, isSame, isRepeated);
+
+  let closest: { atoms: PlacedAtom[]; cost: number; distance: number } | undefined;
   for (const answer of new Set([shown, ...answers.flatMap(expandVariants)])) {
     const atoms = place(answer, rules);
     // Só as palavras a mais ou a menos já davam uma distância maior: nem vale a pena comparar.
-    if (closest && Math.abs(atoms.length - written.length) > closest.path.cost) continue;
-    const path = align(written, atoms, isSame);
-    if (closest && path.cost > closest.path.cost) continue;
+    if (closest && Math.abs(atoms.length - written.length) > closest.cost) continue;
+    const cost = costTo(atoms);
+    if (closest && cost > closest.cost) continue;
     // Em caso de empate, a mais parecida com a que se mostra.
-    const distance = align(atoms, target, isSame).cost;
-    if (!closest || path.cost < closest.path.cost || distance < closest.distance) {
-      closest = { atoms, path, distance };
+    const distance = distanceToShown(atoms);
+    if (!closest || cost < closest.cost || distance < closest.distance) {
+      closest = { atoms, cost, distance };
     }
   }
   if (!closest) return [];
-  const { atoms, path } = closest;
+  const { atoms } = closest;
+  const path = align(written, atoms, isSame);
   if (path.matched * 2 < Math.max(written.length, atoms.length, 1)) return [];
 
   const wrong = kindsOf(path);

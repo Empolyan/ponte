@@ -41,15 +41,20 @@ function tidy(text: string, isUpper: boolean): string {
     : clean;
 }
 
+const hasText = (text: string) => /[\p{L}\p{N}]/u.test(text);
+
 /** Tem parênteses certos, sem grupos vazios nem uns dentro dos outros, e não dá respostas a mais. */
 export function isValidPattern(pattern: string): boolean {
-  if (/[()|]/.test(pattern.replace(new RegExp(GROUP, 'g'), ''))) return false;
-  const groups = [...pattern.matchAll(new RegExp(GROUP, 'g'))].map(([, group = '']) => group);
-  if (groups.some((group) => group.split('|').every((choice) => choice === ''))) return false;
-  const count = groups.reduce((total, group) => total * Math.max(2, group.split('|').length), 1);
-  return (
-    count <= MAX_VARIANTS && expandVariants(pattern).every((text) => /[\p{L}\p{N}]/u.test(text))
+  const outside = pattern.replace(new RegExp(GROUP, 'g'), '');
+  if (/[()|]/.test(outside)) return false;
+  const groups = [...pattern.matchAll(new RegExp(GROUP, 'g'))].map(([, group = '']) =>
+    group.includes('|') ? group.split('|') : [group, ''],
   );
+  if (groups.some((choices) => choices.every((choice) => choice === ''))) return false;
+  const count = groups.reduce((total, choices) => total * choices.length, 1);
+  // Nenhuma variante fica sem letras: ou as há fora dos grupos, ou em todas as escolhas de um deles.
+  const isNeverEmpty = hasText(outside) || groups.some((choices) => choices.every(hasText));
+  return count <= MAX_VARIANTS && isNeverEmpty;
 }
 
 export const hasVariants = (pattern: string) => GROUP.test(pattern);

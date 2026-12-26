@@ -88,19 +88,26 @@ export function resumeSession(
   plan: SessionPlan,
   options: StartOptions,
 ): { session: Session; isResumed: boolean } {
-  const { data } = sessionSchema.safeParse(saved);
-  if (
-    !data ||
-    data.plan !== plan.id ||
-    data.fingerprint !== plan.fingerprint ||
-    data.queue.some((id) => !plan.steps.some((step) => step.id === id)) ||
-    isFinished(data)
-  ) {
+  const data = readSession(saved, plan);
+  if (!data || isFinished(data)) {
     return { session: startSession(plan, options), isResumed: false };
   }
   // Se já tinha respondido, viu a correção: segue para o passo seguinte.
   const position = data.log.length;
   return { session: { ...data, position, clock: options.now }, isResumed: true };
+}
+
+/** Uma sessão guardada que já acabou, para voltar a ver o resultado. `null` se o conteúdo mudou. */
+export function finishedSession(saved: unknown, plan: SessionPlan): Session | null {
+  const data = readSession(saved, plan);
+  return data && isFinished(data) ? data : null;
+}
+
+/** `null` se estiver estragada, for de outro plano ou se o conteúdo tiver mudado. */
+function readSession(saved: unknown, plan: SessionPlan): Session | null {
+  const { data } = sessionSchema.safeParse(saved);
+  if (!data || data.plan !== plan.id || data.fingerprint !== plan.fingerprint) return null;
+  return data.queue.every((id) => plan.steps.some((step) => step.id === id)) ? data : null;
 }
 
 export const isFinished = ({ position, queue }: Session) => position >= queue.length;

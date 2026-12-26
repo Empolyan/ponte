@@ -1,0 +1,2092 @@
+[
+  {
+    "id": "a1-u11.ex.001",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u11.v.restaurant", "a1-u09.v.deschis"],
+      "grammar": []
+    },
+    "prompt": "Scuzați-mă, restaurantul este deschis?",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Desculpe, o restaurante está fechado?",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Desculpe, há aqui um restaurante?",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Desculpe, o restaurante está aberto?",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Deschis]] é «aberto»; «fechado» é [[închis]]. [[Restaurantul]] tem artigo: fala-se de um restaurante certo."
+  },
+  {
+    "id": "a1-u11.ex.002",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u11.v.chelner",
+        "a1-u11.v.meniu",
+        "a1-u11.v.supa",
+        "a1-u11.v.pentru",
+        "a1-u11.v.as-vrea",
+        "a1-u11.v.poftiti"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "chelner",
+        "source": "empregado de mesa"
+      },
+      {
+        "target": "meniu",
+        "source": "ementa"
+      },
+      {
+        "target": "supă",
+        "source": "sopa"
+      },
+      {
+        "target": "pentru",
+        "source": "para"
+      },
+      {
+        "target": "aș vrea",
+        "source": "queria"
+      },
+      {
+        "target": "poftiți",
+        "source": "aqui tem"
+      }
+    ],
+    "explanation": "[[Poftiți]] é o que diz quem te dá alguma coisa, e [[aș vrea]] é como tu pedes. [[Chelner]] é quem serve às mesas."
+  },
+  {
+    "id": "a1-u11.ex.003",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u11.v.as-vrea", "a1-u11.v.supa", "a1-u01.v.va-rog"],
+      "grammar": []
+    },
+    "prompt": "Estás num restaurante e queres pedir uma sopa com bons modos. O que dizes?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Aș vrea o supă, vă rog.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Vrei o supă, te rog?",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Ce doriți, vă rog?",
+        "correct": false
+      }
+    ],
+    "explanation": "«Queria» é [[aș vrea]]. [[Vrei]] é «queres», e [[Ce doriți?]] é a pergunta do empregado, e não a tua."
+  },
+  {
+    "id": "a1-u11.ex.004",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u11.v.pentru", "a1-u05.v.masa"],
+      "grammar": []
+    },
+    "template": "O masă {1} patru, vă rog.",
+    "translation": "Uma mesa para quatro, por favor.",
+    "options": [
+      {
+        "id": "a",
+        "text": "spre",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "pentru",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "la",
+        "correct": false
+      }
+    ],
+    "explanation": "«Para» alguém é [[pentru]]. [[Spre]] é para um lugar, e [[la patru]] seria «às quatro»."
+  },
+  {
+    "id": "a1-u11.ex.005",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u11.v.ce-doriti", "a1-u11.v.as-vrea", "a1-u11.v.supa"],
+      "grammar": []
+    },
+    "template": "— Bună ziua! Ce {1}?\n— Aș {2} o supă de legume, vă rog.",
+    "translation": "— Boa tarde! O que deseja?\n— Queria uma sopa de legumes, por favor.",
+    "blanks": [
+      {
+        "answers": ["doriți", "vreți"]
+      },
+      {
+        "answers": ["vrea", "dori", "lua"]
+      }
+    ],
+    "explanation": "O empregado trata-te com cortesia, e o verbo acaba em [[-ți]]: [[doriți]]. «Queria» são duas palavras: [[aș vrea]]."
+  },
+  {
+    "id": "a1-u11.ex.006",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u11.v.chelner", "a1-u11.v.meniu", "a1-u09.v.a-veni"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Chelnerul vine cu meniul.",
+    "answers": [
+      "O empregado vem com a ementa.",
+      "O (empregado de mesa|empregado) (vem|vem aí|está a vir) com (a ementa|o menu|a carta|a lista).",
+      "O (empregado de mesa|empregado) (traz|está a trazer) (a ementa|o menu|a carta|a lista)."
+    ],
+    "explanation": "[[Chelner]] é «empregado de mesa» e [[meniu]] é «ementa». Os dois levam artigo, [[-ul]] e [[-l]]: depois de [[cu]], uma coisa certa mantém o artigo, e esta é a ementa do restaurante."
+  },
+  {
+    "id": "a1-u11.ex.007",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u11.v.as-vrea", "a1-u11.v.pentru", "a1-u05.v.masa", "a1-u05.v.fereastra"],
+      "grammar": []
+    },
+    "prompt": "Queria uma mesa para três, à janela.",
+    "bank": [
+      "pentru",
+      "o",
+      "masă",
+      "aș",
+      "la",
+      "un",
+      "trei",
+      "vreau",
+      "vrea",
+      "fereastră",
+      "fereastra"
+    ],
+    "answers": [
+      ["aș", "vrea", "o", "masă", "pentru", "trei", "la", "fereastră"],
+      ["aș", "vrea", "o", "masă", "la", "fereastră", "pentru", "trei"],
+      ["aș", "vrea", "la", "fereastră", "o", "masă", "pentru", "trei"],
+      ["la", "fereastră", "aș", "vrea", "o", "masă", "pentru", "trei"]
+    ],
+    "sentence": "Aș vrea o masă pentru trei, la fereastră.",
+    "explanation": "«Queria» é [[aș vrea]]; [[vreau]] é «quero». [[Masă]] é feminino e pede «[[o]]». Depois de [[la]], [[fereastră]] fica sem artigo."
+  },
+  {
+    "id": "a1-u11.ex.008",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u11.v.poftiti", "a1-u04.v.cat", "a1-u05.v.langa", "a1-u08.v.liber"],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Bună seara! Aveți o masă liberă?",
+        "source": "Boa noite! Tem uma mesa livre?"
+      },
+      {
+        "target": "Câți sunteți?",
+        "source": "Quantos são?"
+      },
+      {
+        "target": "Suntem cinci.",
+        "source": "Somos cinco."
+      },
+      {
+        "target": "Poftiți, lângă ușă.",
+        "source": "Façam favor, ao lado da porta."
+      },
+      {
+        "target": "Mulțumesc!",
+        "source": "Obrigado!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quantas pessoas são?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Três",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Quatro",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Cinco",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Onde fica a mesa?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ao lado da janela",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Ao lado da porta",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "No centro",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Câți sunteți?]] é «quantos são?», e a resposta é [[cinci]]. A mesa fica [[lângă ușă]]; a janela é [[fereastră]]."
+  },
+  {
+    "id": "a1-u11.ex.009",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u11.v.meniu", "a1-u01.v.va-rog"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "A ementa, por favor! (a um empregado)",
+    "answers": ["Meniul, vă rog!", "Meniul, vă rog frumos!", "Vă rog( frumos|), meniul!"],
+    "explanation": "[[Meniu]] já acaba em [[-u]]: o artigo é só [[-l]]. A um empregado diz-se [[vă rog]]."
+  },
+  {
+    "id": "a1-u11.ex.010",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u11.v.as-vrea", "a1-u11.v.meniu", "a1-u01.v.va-rog"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Aș vrea un meniu, vă rog.",
+      "source": "Queria uma ementa, por favor."
+    },
+    "alternatives": ["Aș vrea (un|1) meniu, vă rog."],
+    "explanation": "[[Aș]] escreve-se com [[ș]] e separado de [[vrea]]. Depois de [[un]], [[meniu]] não leva artigo no fim: acaba em [[u]], sem [[l]]."
+  },
+  {
+    "id": "a1-u11.ex.011",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u11.v.pentru", "a1-u05.v.masa", "a1-u01.v.va-rog"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "O masă pentru doi, vă rog!",
+      "source": "Uma mesa para dois, por favor!"
+    },
+    "alternatives": ["O masă pentru 2, vă rog!"],
+    "explanation": "Em [[pentru]], a força está no [[e]], e o «n» ouve-se: «PÊN-tru». [[Masă]] acaba no «a» fechado de «casa»."
+  },
+  {
+    "id": "a1-u11.ex.012",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u11.v.friptura", "a1-u11.v.orez", "a1-u11.v.salata", "a1-u10.v.pui"],
+      "grammar": []
+    },
+    "prompt": "friptură de pui cu orez și salată",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "frango assado com batatas e salada",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "frango assado com arroz e salada",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "sopa de frango com arroz e salada",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Orez]] é «arroz»; «batatas» é [[cartofi]]. [[Friptură]] é carne assada ou grelhada, e a sopa é [[supă]] ou [[ciorbă]]."
+  },
+  {
+    "id": "a1-u11.ex.013",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u11.v.ciorba",
+        "a1-u11.v.friptura",
+        "a1-u11.v.orez",
+        "a1-u11.v.desert",
+        "a1-u11.v.prajitura",
+        "a1-u11.v.bere"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "ciorbă",
+        "source": "sopa ácida"
+      },
+      {
+        "target": "friptură",
+        "source": "carne assada"
+      },
+      {
+        "target": "orez",
+        "source": "arroz"
+      },
+      {
+        "target": "desert",
+        "source": "sobremesa"
+      },
+      {
+        "target": "prăjitură",
+        "source": "bolo"
+      },
+      {
+        "target": "bere",
+        "source": "cerveja"
+      }
+    ],
+    "explanation": "[[Friptură]] e [[prăjitură]] acabam da mesma maneira: a primeira é de carne e a segunda é doce. [[Desert]] é a sobremesa."
+  },
+  {
+    "id": "a1-u11.ex.014",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u11.v.bere", "a1-u03.v.doi"],
+      "grammar": ["a1-u04.g.plural"]
+    },
+    "template": "Două {1}, vă rog!",
+    "translation": "Duas cervejas, por favor!",
+    "options": [
+      {
+        "id": "a",
+        "text": "beri",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "bere",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "berile",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Bere]] é feminino e faz o plural em [[-i]]: [[beri]]. [[Bere]] é uma só, e [[berile]] é «as cervejas»."
+  },
+  {
+    "id": "a1-u11.ex.015",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u11.v.desert", "a1-u11.v.prajitura", "a1-u11.v.as-vrea"],
+      "grammar": []
+    },
+    "template": "La {1} aș vrea o {2} și o cafea.",
+    "translation": "À sobremesa queria um bolo e um café.",
+    "blanks": [
+      {
+        "answers": ["desert"]
+      },
+      {
+        "answers": ["prăjitură"]
+      }
+    ],
+    "explanation": "[[La desert]] não leva artigo, tal como [[la prânz]] e [[la cină]]. [[Prăjitură]] é feminino: [[o prăjitură]] é «um bolo»."
+  },
+  {
+    "id": "a1-u11.ex.016",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u11.v.ciorba",
+        "a1-u11.v.friptura",
+        "a1-u11.v.desert",
+        "a1-u11.v.vin",
+        "a1-u10.v.cartof"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Ce doriți?",
+        "source": "O que deseja?"
+      },
+      {
+        "target": "Aș vrea o ciorbă și friptură de pui cu cartofi.",
+        "source": "Queria uma sopa ácida e frango assado com batatas."
+      },
+      {
+        "target": "Beți o bere?",
+        "source": "Bebe uma cerveja?"
+      },
+      {
+        "target": "Nu, un pahar de vin, vă rog.",
+        "source": "Não, um copo de vinho, por favor."
+      },
+      {
+        "target": "Și la desert?",
+        "source": "E à sobremesa?"
+      },
+      {
+        "target": "Nu, mulțumesc.",
+        "source": "Não, obrigado."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "O que vem com o frango?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Arroz",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Salada",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Batatas",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "O que bebe esta pessoa?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Vinho",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Cerveja",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Água",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "O que é que não quer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sopa",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Sobremesa",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Frango",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "Quer [[friptură cu cartofi]]. À cerveja, [[bere]], responde [[nu]] e pede [[un pahar de vin]]. À sobremesa, também diz que não."
+  },
+  {
+    "id": "a1-u11.ex.017",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u11.v.supa", "a1-u11.v.bere", "a1-u11.v.as-vrea", "a1-u01.v.va-rog"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Queria uma sopa e uma cerveja, por favor. (a um empregado)",
+    "answers": [
+      "Aș vrea o supă și o bere, vă rog.",
+      "(Aș|Eu aș) (vrea|dori|lua) (o|1) (supă|ciorbă) și (o|1) bere, vă rog( frumos|).",
+      "(Aș|Eu aș) (vrea|dori|lua) (o|1) bere și (o|1) (supă|ciorbă), vă rog( frumos|).",
+      "Vă rog( frumos|), (aș|eu aș) (vrea|dori|lua) (o|1) (supă|ciorbă) și (o|1) bere.",
+      "Vă rog( frumos|), (aș|eu aș) (vrea|dori|lua) (o|1) bere și (o|1) (supă|ciorbă).",
+      "(Aș|Eu aș) (vrea|dori|lua), vă rog( frumos|), (o supă și o bere|o ciorbă și o bere|o bere și o supă|o bere și o ciorbă)."
+    ],
+    "explanation": "«Queria» é [[aș vrea]]. [[Supă]] e [[bere]] são femininos, por isso «uma» é «[[o]]» as duas vezes. A um empregado, «por favor» é [[vă rog]]."
+  },
+  {
+    "id": "a1-u11.ex.018",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u11.v.friptura", "a1-u11.v.orez", "a1-u11.v.salata", "a1-u11.v.as-vrea"],
+      "grammar": []
+    },
+    "prompt": "Queria carne assada com arroz e uma salada.",
+    "bank": ["orez", "aș", "un", "friptură", "cu", "o", "și", "salată", "vrea", "orezul", "salata"],
+    "answers": [
+      ["aș", "vrea", "friptură", "cu", "orez", "și", "o", "salată"],
+      ["aș", "vrea", "o", "salată", "și", "friptură", "cu", "orez"]
+    ],
+    "sentence": "Aș vrea friptură cu orez și o salată.",
+    "explanation": "Aqui, [[cu]] junta um acompanhamento, e não se fala de nenhum arroz em especial: [[orez]] fica sem artigo, como em [[cafea cu lapte]]. [[Salată]] é feminino: [[o salată]]."
+  },
+  {
+    "id": "a1-u11.ex.019",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u11.v.vin", "a1-u11.v.bere", "a1-u04.v.pahar", "a1-u10.v.rece"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Un pahar de vin și o bere rece, vă rog.",
+    "answers": [
+      "Um copo de vinho e uma cerveja fresca, por favor.",
+      "Um copo de vinho e uma cerveja (fresca|fria|gelada|bem fresca), (por favor|se faz favor|faz favor|se fizer favor).",
+      "(Por favor|Se faz favor|Faz favor|Se fizer favor), um copo de vinho e uma cerveja (fresca|fria|gelada|bem fresca)."
+    ],
+    "explanation": "Aqui, [[vin]] é «vinho», e não «venho»: vem depois de [[un pahar de]]. [[Rece]] é «frio», e de uma cerveja dizemos «fresca»."
+  },
+  {
+    "id": "a1-u11.ex.020",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u11.v.ciorba", "a1-u11.v.vin", "a1-u10.v.cald", "a1-u10.v.rece"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Ciorba este caldă și vinul este rece.",
+      "source": "A sopa ácida está quente e o vinho está frio."
+    },
+    "alternatives": [],
+    "explanation": "[[Ciorba]] acaba em [[a]], porque tem artigo, e pede [[caldă]], no feminino. Em [[vinul]], ouve-se bem o «n»."
+  },
+  {
+    "id": "a1-u11.ex.021",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u11.v.friptura", "a1-u11.v.orez", "a1-u11.v.as-vrea"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Aș vrea friptură cu orez, vă rog.",
+      "source": "Queria carne assada com arroz, por favor."
+    },
+    "alternatives": [],
+    "explanation": "Em [[friptură]], a força está no [[u]], e o «p» ouve-se: «frip-TU-ră». [[Orez]] acaba no «z» de «zebra»."
+  },
+  {
+    "id": "a1-u11.ex.022",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": [
+        "a1-u11.v.meniu",
+        "a1-u11.v.friptura",
+        "a1-u11.v.salata",
+        "a1-u11.v.prajitura",
+        "a1-u11.v.supa"
+      ],
+      "grammar": []
+    },
+    "prompt": "Meniu\nSupă: 20 lei\nFriptură: 45 lei\nSalată: 15 lei\nPrăjitură: 25 lei",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Uma carne assada e uma salada são 60 lei.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "O bolo é mais barato do que a sopa.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Uma sopa e um bolo são 40 lei.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Friptură]], 45, e [[salată]], 15, dão 60. A sopa, [[supă]], custa 20 lei e o bolo, [[prăjitură]], custa 25: juntos, são 45. Numa ementa escreve-se muitas vezes só «20 lei»; a falar, diz-se [[douăzeci de lei]]."
+  },
+  {
+    "id": "a1-u11.ex.023",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u11.v.lingura", "a1-u11.v.cutit", "a1-u11.v.furculita"],
+      "grammar": []
+    },
+    "prompt": "O empregado trouxe-te a sopa, mas falta uma coisa para a comeres. O que pedes?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Un cuțit, vă rog!",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "O lingură, vă rog!",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "O furculiță, vă rog!",
+        "correct": false
+      }
+    ],
+    "explanation": "A sopa come-se com colher: [[lingură]]. [[Cuțit]] é a faca e [[furculiță]] é o garfo."
+  },
+  {
+    "id": "a1-u11.ex.024",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u11.v.a-aduce"],
+      "grammar": []
+    },
+    "lemma": "a aduce",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["aduc"]
+      },
+      {
+        "label": "tu",
+        "answers": ["aduci"]
+      },
+      {
+        "label": "ea",
+        "answers": ["aduce"]
+      },
+      {
+        "label": "noi",
+        "answers": ["aducem"]
+      },
+      {
+        "label": "voi",
+        "answers": ["aduceți"]
+      }
+    ],
+    "explanation": "Faz-se como [[a trece]]: sem terminação com [[eu]], e depois [[-i]], [[-e]], [[-em]] e [[-eți]]. A força fica sempre no [[u]]."
+  },
+  {
+    "id": "a1-u11.ex.025",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u11.v.farfurie"],
+      "grammar": ["a1-u11.g.artigo-plural"]
+    },
+    "template": "{1} sunt în dulap.",
+    "translation": "Os pratos estão no armário.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Farfurii",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Farfuria",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Farfuriile",
+        "correct": true
+      }
+    ],
+    "explanation": "«**Os** pratos» tem artigo e está no plural: a [[farfurii]] junta-se [[-le]]. [[Farfurii]] é só «pratos», e [[farfuria]] é «o prato»."
+  },
+  {
+    "id": "a1-u11.ex.026",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u11.v.chelner", "a1-u11.v.lingura", "a1-u11.v.cutit", "a1-u10.v.cartof"],
+      "grammar": ["a1-u11.g.artigo-plural"]
+    },
+    "lemma": "chelneri, linguri, cuțite, cartofi",
+    "instruction": "Junta o artigo a cada plural.",
+    "cells": [
+      {
+        "label": "chelneri",
+        "answers": ["chelnerii"]
+      },
+      {
+        "label": "linguri",
+        "answers": ["lingurile"]
+      },
+      {
+        "label": "cuțite",
+        "answers": ["cuțitele"]
+      },
+      {
+        "label": "cartofi",
+        "answers": ["cartofii"]
+      }
+    ],
+    "explanation": "[[Chelneri]] e [[cartofi]] são masculinos e juntam [[-i]]. [[Linguri]] também acaba em [[-i]], mas é feminino: leva [[-le]], tal como o neutro [[cuțite]]."
+  },
+  {
+    "id": "a1-u11.ex.027",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u11.v.a-aduce", "a1-u11.v.farfurie", "a1-u11.v.lingura", "a1-u11.v.supa"],
+      "grammar": ["a1-u11.g.artigo-plural"]
+    },
+    "transcript": [
+      {
+        "target": "Unde sunt paharele?",
+        "source": "Onde estão os copos?"
+      },
+      {
+        "target": "În bucătărie. Aduc și farfuriile?",
+        "source": "Na cozinha. Trago também os pratos?"
+      },
+      {
+        "target": "Da, și lingurile: mâncăm supă.",
+        "source": "Sim, e as colheres: vamos comer sopa."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "O que está na cozinha?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Os copos",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "As facas",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "As cadeiras",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Porque são precisas as colheres?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Há arroz",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Há sopa",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Há sobremesa",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Paharele]] são os copos. Pedem-se as colheres, [[lingurile]], porque [[mâncăm supă]]."
+  },
+  {
+    "id": "a1-u11.ex.028",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u03.v.copil", "a1-u05.v.masa"],
+      "grammar": ["a1-u11.g.artigo-plural"]
+    },
+    "template": "Avem doi {1}. {2} sunt la masă.",
+    "translation": "Temos dois filhos. As crianças estão à mesa.",
+    "blanks": [
+      {
+        "answers": ["copii"]
+      },
+      {
+        "answers": ["Copiii"]
+      }
+    ],
+    "explanation": "Depois de um número não há artigo: [[doi copii]], com dois [[i]]. «**As** crianças» tem artigo, e o artigo é mais um [[i]]: [[copiii]]."
+  },
+  {
+    "id": "a1-u11.ex.029",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u11.v.cutit", "a1-u02.v.unde"],
+      "grammar": ["a1-u11.g.artigo-plural"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Onde estão os copos e as facas?",
+    "answers": [
+      "Unde sunt paharele și cuțitele?",
+      "Unde (sunt|se află) (paharele și cuțitele|cuțitele și paharele)?",
+      "(Paharele și cuțitele|Cuțitele și paharele) unde sunt?"
+    ],
+    "explanation": "Os dois nomes são neutros e, no plural, fazem como os femininos: a [[pahare]] e a [[cuțite]] junta-se [[-le]]."
+  },
+  {
+    "id": "a1-u11.ex.030",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u11.v.chelner", "a1-u11.v.a-aduce", "a1-u11.v.farfurie", "a1-u11.v.lingura"],
+      "grammar": ["a1-u11.g.artigo-plural"]
+    },
+    "prompt": "O empregado traz os pratos e as colheres.",
+    "bank": [
+      "farfuriile",
+      "lingurile",
+      "aduc",
+      "și",
+      "chelnerul",
+      "linguri",
+      "farfurii",
+      "aduce",
+      "chelnerii"
+    ],
+    "answers": [
+      ["chelnerul", "aduce", "farfuriile", "și", "lingurile"],
+      ["chelnerul", "aduce", "lingurile", "și", "farfuriile"],
+      ["aduce", "chelnerul", "farfuriile", "și", "lingurile"],
+      ["aduce", "chelnerul", "lingurile", "și", "farfuriile"]
+    ],
+    "sentence": "Chelnerul aduce farfuriile și lingurile.",
+    "explanation": "«O empregado» é um só: [[chelnerul aduce]]. [[Chelnerii]] são vários e pedem [[aduc]]. Os pratos e as colheres levam artigo no fim: [[-le]]."
+  },
+  {
+    "id": "a1-u11.ex.031",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u03.v.copil", "a1-u03.v.doi"],
+      "grammar": ["a1-u11.g.artigo-plural"]
+    },
+    "template": "Doi {1} sunt în parc.",
+    "translation": "Duas crianças estão no parque.",
+    "options": [
+      {
+        "id": "a",
+        "text": "copiii",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "copil",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "copii",
+        "correct": true
+      }
+    ],
+    "explanation": "Depois de um número não há artigo: [[doi copii]], com dois [[i]]. [[Copiii]] é «**as** crianças», e [[copil]] é uma só."
+  },
+  {
+    "id": "a1-u11.ex.032",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u11.v.a-comanda", "a1-u11.v.salata"],
+      "grammar": []
+    },
+    "template": "— Ce {1}, Ana?\n— Eu {2} o salată.",
+    "translation": "— O que vais pedir, Ana?\n— Vou pedir uma salada.",
+    "blanks": [
+      {
+        "answers": ["comanzi", "iei"]
+      },
+      {
+        "answers": ["comand", "iau"]
+      }
+    ],
+    "explanation": "A pergunta é para [[tu]]: o «[[d]]» passa a «[[z]]», [[comanzi]]. Com [[eu]], o verbo acaba na consoante, sem [[-ez]]: [[comand]]."
+  },
+  {
+    "id": "a1-u11.ex.033",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u10.v.a-manca"],
+      "grammar": ["a1-u11.g.artigo-plural"]
+    },
+    "phrase": {
+      "target": "Copiii mănâncă ouăle.",
+      "source": "As crianças comem os ovos."
+    },
+    "alternatives": [],
+    "explanation": "Há dois artigos: o terceiro [[i]] de [[copiii]] e o [[-le]] de [[ouăle]]. Uma frase que começa por «**as** crianças» pede três [[i]]."
+  },
+  {
+    "id": "a1-u11.ex.034",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u11.v.farfurie", "a1-u02.v.unde"],
+      "grammar": ["a1-u11.g.artigo-plural"]
+    },
+    "phrase": {
+      "target": "Unde sunt farfuriile?",
+      "source": "Onde estão os pratos?"
+    },
+    "alternatives": [],
+    "explanation": "Em [[farfuriile]], a força está no primeiro [[i]], e o segundo também se ouve: «far-fu-RI-i-lê»."
+  },
+  {
+    "id": "a1-u11.ex.035",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u11.v.a-costa", "a1-u10.v.mar"],
+      "grammar": ["a1-u11.g.artigo-plural"]
+    },
+    "prompt": "Estás no mercado e queres saber o preço das maçãs. O que perguntas?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Câte mere costă?",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Cât costă merele?",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Cât e ceasul?",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Cât costă?]] é «quanto custa?» e também «quanto custam?». As maçãs levam artigo: [[merele]]. [[Câte mere]] é «quantas maçãs»."
+  },
+  {
+    "id": "a1-u11.ex.036",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": ["a1-u11.v.doua-sute", "a1-u11.v.o-mie"],
+      "grammar": ["a1-u11.g.numeros-grandes"]
+    },
+    "pairs": [
+      {
+        "target": "două sute",
+        "source": "200"
+      },
+      {
+        "target": "o sută doi",
+        "source": "102"
+      },
+      {
+        "target": "o sută doisprezece",
+        "source": "112"
+      },
+      {
+        "target": "o sută douăzeci",
+        "source": "120"
+      },
+      {
+        "target": "două mii",
+        "source": "2000"
+      },
+      {
+        "target": "o mie două sute",
+        "source": "1200"
+      }
+    ],
+    "explanation": "Repara no princípio e no fim: [[două sute]] são duas centenas, e [[o sută doi]] é uma centena e mais dois. [[Mii]] são milhares."
+  },
+  {
+    "id": "a1-u11.ex.037",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u11.v.leu", "a1-u11.v.a-costa", "a1-u10.v.cina"],
+      "grammar": ["a1-u11.g.numeros-grandes"]
+    },
+    "template": "Cina costă o sută cincisprezece {1}.",
+    "translation": "O jantar custa cento e quinze lei.",
+    "options": [
+      {
+        "id": "a",
+        "text": "de lei",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "leu",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "lei",
+        "correct": true
+      }
+    ],
+    "explanation": "O número acaba em 15: até 19 não há «[[de]]», mesmo depois das centenas. [[Leu]] é um só."
+  },
+  {
+    "id": "a1-u11.ex.038",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u11.v.o-mie", "a1-u11.v.leu", "a1-u04.v.bilet"],
+      "grammar": ["a1-u11.g.numeros-grandes"]
+    },
+    "template": "Avem o {1} de lei, dar biletul costă o mie trei sute {2} lei.",
+    "translation": "Temos mil lei, mas o bilhete custa mil e trezentos lei.",
+    "blanks": [
+      {
+        "answers": ["mie"]
+      },
+      {
+        "answers": ["de"]
+      }
+    ],
+    "explanation": "«Mil» é [[o mie]]; [[mii]] é o plural. 1300 acaba em 00, e por isso entra «[[de]]» antes de [[lei]]."
+  },
+  {
+    "id": "a1-u11.ex.039",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u11.v.a-costa",
+        "a1-u11.v.doua-sute",
+        "a1-u11.v.o-mie",
+        "a1-u11.v.leu",
+        "a1-u04.v.telefon",
+        "a1-u05.v.televizor"
+      ],
+      "grammar": ["a1-u11.g.numeros-grandes"]
+    },
+    "transcript": [
+      {
+        "target": "Bună ziua! Cât costă telefonul?",
+        "source": "Boa tarde! Quanto custa o telemóvel?"
+      },
+      {
+        "target": "O mie două sute de lei.",
+        "source": "Mil e duzentos lei."
+      },
+      {
+        "target": "Și televizorul?",
+        "source": "E a televisão?"
+      },
+      {
+        "target": "Două mii cinci sute.",
+        "source": "Dois mil e quinhentos."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quanto custa o telemóvel?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1020 lei",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "1200 lei",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "2100 lei",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quanto custa a televisão?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2050 lei",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "5200 lei",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "2500 lei",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "[[O mie două sute]] é 1000 mais 200. [[Două mii cinci sute]] é 2000 mais 500: [[cinci sute]] são 500, e não 50."
+  },
+  {
+    "id": "a1-u11.ex.040",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u11.v.a-costa", "a1-u11.v.prajitura", "a1-u04.v.cat"],
+      "grammar": ["a1-u11.g.artigo-plural"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Quanto custam os bolos?",
+    "answers": [
+      "Cât costă prăjiturile?",
+      "Prăjiturile cât costă?",
+      "Cât (fac|sunt) prăjiturile?",
+      "Ce preț au prăjiturile?"
+    ],
+    "explanation": "[[Costă]] é igual para um e para vários. «**Os** bolos» tem artigo: a [[prăjituri]], que é feminino, junta-se [[-le]]."
+  },
+  {
+    "id": "a1-u11.ex.041",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u11.v.doua-sute", "a1-u11.v.a-costa", "a1-u11.v.leu", "a1-u04.v.geanta"],
+      "grammar": ["a1-u11.g.numeros-grandes"]
+    },
+    "prompt": "A mala custa duzentos e vinte e cinco lei.",
+    "bank": [
+      "douăzeci",
+      "lei",
+      "geantă",
+      "sute",
+      "și",
+      "cinci",
+      "costă",
+      "de",
+      "geanta",
+      "și",
+      "două",
+      "sută"
+    ],
+    "answers": [
+      ["geanta", "costă", "două", "sute", "douăzeci", "și", "cinci", "de", "lei"],
+      ["costă", "geanta", "două", "sute", "douăzeci", "și", "cinci", "de", "lei"],
+      ["două", "sute", "douăzeci", "și", "cinci", "de", "lei", "costă", "geanta"]
+    ],
+    "sentence": "Geanta costă două sute douăzeci și cinci de lei.",
+    "explanation": "Entre as centenas e as dezenas não há [[și]], ao contrário de «duzentos **e** vinte». Só há um, entre [[douăzeci]] e [[cinci]]. O número acaba em 25: entra «[[de]]»."
+  },
+  {
+    "id": "a1-u11.ex.042",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u11.v.leu", "a1-u11.v.doua-sute", "a1-u11.v.o-mie"],
+      "grammar": ["a1-u11.g.numeros-grandes"]
+    },
+    "lemma": "un leu, doi lei",
+    "instruction": "Escreve os preços por extenso.",
+    "cells": [
+      {
+        "label": "110 lei",
+        "answers": ["o sută zece lei"]
+      },
+      {
+        "label": "150 lei",
+        "answers": ["o sută cincizeci de lei"]
+      },
+      {
+        "label": "300 lei",
+        "answers": ["trei sute de lei"]
+      },
+      {
+        "label": "3000 lei",
+        "answers": ["trei mii de lei"]
+      }
+    ],
+    "explanation": "110 acaba em 10 e não leva «[[de]]». 150, 300 e 3000 acabam em 50 e em 00: levam. [[Trei]] não muda, mas [[sută]] passa a [[sute]] e [[mie]] passa a [[mii]]."
+  },
+  {
+    "id": "a1-u11.ex.043",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u11.v.ban", "a1-u04.v.geanta"],
+      "grammar": ["a1-u11.g.artigo-plural"]
+    },
+    "phrase": {
+      "target": "Banii sunt în geantă.",
+      "source": "O dinheiro está na mala."
+    },
+    "alternatives": [],
+    "explanation": "«Dinheiro» é plural em romeno, e aqui tem artigo: [[banii]], com dois [[i]], e o verbo é [[sunt]]. Depois de [[în]], [[geantă]] fica sem artigo."
+  },
+  {
+    "id": "a1-u11.ex.044",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u11.v.a-costa", "a1-u11.v.doua-sute", "a1-u11.v.leu"],
+      "grammar": ["a1-u11.g.numeros-grandes"]
+    },
+    "phrase": {
+      "target": "Costă două sute de lei.",
+      "source": "Custa duzentos lei."
+    },
+    "alternatives": ["Costă 200 de lei."],
+    "explanation": "Em [[costă]], o «s» é o de «sol»: «CÔS-tă». [[Sute]] também começa pelo «s» de «sol», e o [[e]] final ouve-se."
+  },
+  {
+    "id": "a1-u11.ex.045",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u11.v.gustos", "a1-u11.v.ciorba"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "template": "Ciorba este foarte {1}.",
+    "translation": "A sopa ácida está muito saborosa.",
+    "options": [
+      {
+        "id": "a",
+        "text": "gustos",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "gustoasă",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "gustoase",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Ciorbă]] é feminino e está no singular: [[gustoasă]], com [[oa]]. [[Gustos]] é para masculinos e neutros, e [[gustoase]] é plural."
+  },
+  {
+    "id": "a1-u11.ex.046",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u11.v.nota-de-plata", "a1-u01.v.va-rog"],
+      "grammar": []
+    },
+    "prompt": "Acabaste de jantar e queres pagar. O que dizes ao empregado?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Meniul, vă rog!",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Poftiți, vă rog!",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Nota de plată, vă rog!",
+        "correct": true
+      }
+    ],
+    "explanation": "A conta é [[nota de plată]]. [[Meniul]] é a ementa, e [[poftiți]] é o que o empregado te diz quando a traz."
+  },
+  {
+    "id": "a1-u11.ex.047",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u11.v.gata", "a1-u11.v.imediat", "a1-u09.v.a-veni"],
+      "grammar": []
+    },
+    "template": "— Ești {1}, Vlad?\n— Da, vin {2}!",
+    "translation": "— Estás pronto, Vlad?\n— Sim, vou já!",
+    "blanks": [
+      {
+        "answers": ["gata", "pregătit"]
+      },
+      {
+        "answers": ["imediat", "acum", "îndată"]
+      }
+    ],
+    "explanation": "«Pronto» é [[gata]], que é igual para homens e mulheres. «Já», no sentido de «neste momento», é [[imediat]]."
+  },
+  {
+    "id": "a1-u11.ex.048",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u11.v.a-plati", "a1-u11.v.nota-de-plata", "a1-u11.v.card"],
+      "grammar": ["a1-u08.g.artigo-preposicao"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Pagamos a conta com cartão.",
+    "answers": [
+      "Plătim nota de plată cu cardul.",
+      "(Noi )(plătim|achităm) (nota de plată|nota) cu (cardul|card).",
+      "Cu (cardul|card) (plătim|achităm) (nota de plată|nota).",
+      "(Noi )(plătim|achităm) cu (cardul|card) (nota de plată|nota).",
+      "(Nota de plată|Nota) o (plătim|achităm) cu (cardul|card)."
+    ],
+    "explanation": "«Pagamos» é [[plătim]], em [[-im]], como [[vorbim]]. A conta de que se fala leva artigo: [[nota]]. Com o cartão, tanto se diz [[cu cardul]] como [[cu card]]."
+  },
+  {
+    "id": "a1-u11.ex.049",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u11.v.sarat", "a1-u11.v.friptura", "a1-u11.v.vin"],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Este bună friptura?",
+        "source": "A carne está boa?"
+      },
+      {
+        "target": "Este puțin sărată.",
+        "source": "Está um pouco salgada."
+      },
+      {
+        "target": "Îmi pare rău! Și vinul?",
+        "source": "Peço desculpa! E o vinho?"
+      },
+      {
+        "target": "Vinul este foarte bun. Nota, vă rog!",
+        "source": "O vinho é muito bom. A conta, por favor!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Como está a carne?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fria",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Um pouco salgada",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Muito saborosa",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "O que pede o cliente no fim?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A conta",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "A ementa",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Mais vinho",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Puțin sărată]] é «um pouco salgada». O vinho é que está bom. [[Nota]] é a forma curta de [[nota de plată]]."
+  },
+  {
+    "id": "a1-u11.ex.050",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u11.v.a-plati"],
+      "grammar": []
+    },
+    "lemma": "a plăti",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["plătesc"]
+      },
+      {
+        "label": "tu",
+        "answers": ["plătești"]
+      },
+      {
+        "label": "el",
+        "answers": ["plătește"]
+      },
+      {
+        "label": "noi",
+        "answers": ["plătim"]
+      },
+      {
+        "label": "voi",
+        "answers": ["plătiți"]
+      }
+    ],
+    "explanation": "É do modelo de [[vorbesc]]: [[-esc]], [[-ești]], [[-ește]], e depois [[-im]] e [[-iți]]."
+  },
+  {
+    "id": "a1-u11.ex.051",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u11.v.ban", "a1-u11.v.a-plati", "a1-u11.v.card"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Nu am bani: plătesc cu cardul.",
+    "answers": [
+      "Não tenho dinheiro: pago com cartão.",
+      "(Eu )não tenho dinheiro(:|, por isso|, então|;) (eu )(pago|vou pagar) com (cartão|o cartão).",
+      "(Eu )(estou sem|não trago) dinheiro(:|, por isso) (pago|vou pagar) com (cartão|o cartão)."
+    ],
+    "explanation": "[[Bani]], no plural, é «dinheiro». [[Plătesc]] é «pago» e, em romeno, o cartão leva artigo: [[cu cardul]]."
+  },
+  {
+    "id": "a1-u11.ex.052",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u11.v.sarat", "a1-u10.v.cartof", "a1-u05.v.bun"],
+      "grammar": ["a1-u11.g.artigo-plural", "a1-u05.g.adjetivo"]
+    },
+    "prompt": "As batatas estão salgadas, mas boas.",
+    "bank": ["sărați", "cartofii", "buni", "dar", "cartofi", "sărate", "sunt", "bune", "este"],
+    "answers": [
+      ["cartofii", "sunt", "sărați", "dar", "buni"],
+      ["sunt", "sărați", "cartofii", "dar", "buni"]
+    ],
+    "sentence": "Cartofii sunt sărați, dar buni.",
+    "explanation": "«As batatas» é feminino em português, mas [[cartof]] é masculino: [[cartofii]], [[sărați]], [[buni]]. [[Cartofi]], com um só [[i]], é «batatas», sem artigo. [[Sărate]] e [[bune]] são femininos."
+  },
+  {
+    "id": "a1-u11.ex.053",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u11.v.nota-de-plata", "a1-u11.v.gata"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Nota de plată este gata.",
+      "source": "A conta está pronta."
+    },
+    "alternatives": [],
+    "explanation": "[[Nota]] acaba em [[a]], porque leva artigo, e [[plată]] acaba em [[ă]]. [[Gata]] não muda com o género e acaba sempre em [[a]]."
+  },
+  {
+    "id": "a1-u11.ex.054",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u11.v.a-plati", "a1-u11.v.card"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Nota, vă rog! Plătesc cu cardul.",
+      "source": "A conta, por favor! Pago com cartão."
+    },
+    "alternatives": ["Nota, vă rog! Plătesc cu card."],
+    "explanation": "Em [[plătesc]], a força está no fim, e o «s» é o de «sol»: «plă-TÊSC». Em [[cardul]], ouve-se bem o «d»."
+  },
+  {
+    "id": "a1-u11.ex.055",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u11.v.ce-doriti",
+        "a1-u11.v.as-vrea",
+        "a1-u11.v.salata",
+        "a1-u11.v.bere",
+        "a1-u10.v.peste"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Bună seara! Ce doriți?",
+        "source": "Boa noite! O que deseja?"
+      },
+      {
+        "target": "Aș vrea pește cu salată.",
+        "source": "Queria peixe com salada."
+      },
+      {
+        "target": "Și o bere?",
+        "source": "E uma cerveja?"
+      },
+      {
+        "target": "Nu, un pahar de apă, vă rog.",
+        "source": "Não, um copo de água, por favor."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "O que come esta pessoa?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Peixe",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Frango",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Sopa",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "O que bebe?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Cerveja",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Vinho",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Água",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "Pede [[pește cu salată]]. À cerveja, [[bere]], responde [[nu]] e pede [[un pahar de apă]]."
+  },
+  {
+    "id": "a1-u11.ex.056",
+    "type": "wordBank",
+    "trains": {
+      "vocab": [
+        "a1-u11.v.imediat",
+        "a1-u11.v.chelner",
+        "a1-u11.v.a-aduce",
+        "a1-u11.v.nota-de-plata"
+      ],
+      "grammar": []
+    },
+    "prompt": "O empregado traz já a conta.",
+    "bank": ["de", "nota", "aduce", "plată", "chelnerul", "notă", "imediat", "aduc", "chelner"],
+    "answers": [
+      ["chelnerul", "aduce", "imediat", "nota", "de", "plată"],
+      ["chelnerul", "aduce", "nota", "de", "plată", "imediat"],
+      ["imediat", "chelnerul", "aduce", "nota", "de", "plată"],
+      ["imediat", "aduce", "chelnerul", "nota", "de", "plată"],
+      ["aduce", "imediat", "chelnerul", "nota", "de", "plată"],
+      ["aduce", "chelnerul", "imediat", "nota", "de", "plată"],
+      ["aduce", "chelnerul", "nota", "de", "plată", "imediat"],
+      ["chelnerul", "imediat", "aduce", "nota", "de", "plată"]
+    ],
+    "sentence": "Chelnerul aduce imediat nota de plată.",
+    "explanation": "O empregado e a conta levam artigo: [[chelnerul]], [[nota]]. Em [[nota de plată]], só a primeira palavra o leva. «Traz» é [[aduce]]."
+  },
+  {
+    "id": "a1-u11.ex.057",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u11.v.poftiti", "a1-u11.v.meniu", "a1-u08.v.liber"],
+      "grammar": []
+    },
+    "template": "— {1}, masa este liberă.\n— Mulțumesc! {2}, vă rog!",
+    "translation": "— Faça favor, a mesa está livre.\n— Obrigado! A ementa, por favor!",
+    "blanks": [
+      {
+        "answers": ["Poftiți", "Poftim"]
+      },
+      {
+        "answers": ["Meniul"]
+      }
+    ],
+    "explanation": "[[Poftiți]] convida-te a sentar. A ementa que pedes é a do restaurante, por isso leva artigo: [[meniul]]."
+  },
+  {
+    "id": "a1-u11.ex.058",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u11.v.a-comanda"],
+      "grammar": ["a1-u06.g.verbos-a"]
+    },
+    "lemma": "a comanda",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["comand"]
+      },
+      {
+        "label": "tu",
+        "answers": ["comanzi"]
+      },
+      {
+        "label": "ea",
+        "answers": ["comandă"]
+      },
+      {
+        "label": "noi",
+        "answers": ["comandăm"]
+      },
+      {
+        "label": "voi",
+        "answers": ["comandați"]
+      }
+    ],
+    "explanation": "É do modelo de [[a asculta]]: sem terminação com [[eu]], [[-ă]] com [[ea]], [[-ăm]] e [[-ați]]. Com [[tu]], junta-se [[-i]] e o «[[d]]» passa a «[[z]]»."
+  },
+  {
+    "id": "a1-u11.ex.059",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u11.v.supa", "a1-u11.v.salata", "a1-u11.v.bere", "a1-u11.v.leu"],
+      "grammar": []
+    },
+    "prompt": "2 supe: 40 lei\n2 salate: 30 lei\n2 beri: 30 lei\nTotal: 100 lei",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cada sopa custa 40 lei.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Cada cerveja custa 15 lei.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "As saladas são mais caras do que as sopas.",
+        "correct": false
+      }
+    ],
+    "explanation": "As duas cervejas, [[două beri]], são 30 lei: 15 cada. As duas sopas, [[două supe]], são 40 lei, mais do que as duas saladas."
+  },
+  {
+    "id": "a1-u11.ex.060",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u11.v.bere", "a1-u10.v.a-vrea", "a1-u03.v.doi"],
+      "grammar": ["a1-u11.g.artigo-plural"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Os rapazes querem duas cervejas.",
+    "answers": ["Băieții vor două beri.", "Băieții (vor|doresc) (două|2) beri."],
+    "explanation": "«**Os** rapazes» é [[băieții]], com dois [[i]]: um do plural e outro do artigo. Com [[ei]], o verbo é [[vor]]. [[Bere]] é feminino: [[două beri]]."
+  },
+  {
+    "id": "a1-u11.ex.061",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u11.v.supa", "a1-u11.v.gustos"],
+      "grammar": ["a1-u11.g.artigo-plural"]
+    },
+    "template": "{1} sunt foarte gustoase.",
+    "translation": "As sopas estão muito saborosas.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Supe",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Supa",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Supele",
+        "correct": true
+      }
+    ],
+    "explanation": "«**As** sopas» tem artigo: a [[supe]] junta-se [[-le]]. [[Supa]] é uma só e pediria «[[este]]»."
+  },
+  {
+    "id": "a1-u11.ex.062",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u11.v.restaurant", "a1-u09.v.inchis", "a1-u10.v.a-manca"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O restaurante está fechado: comemos em casa?",
+    "answers": [
+      "Restaurantul este închis: mâncăm acasă?",
+      "Restaurantul( este| e|-i) închis: (noi |)mâncăm acasă?",
+      "(Este|E) închis restaurantul: (noi |)mâncăm acasă?"
+    ],
+    "explanation": "«O restaurante» leva artigo no fim: [[restaurantul]]. «Fechado» é [[închis]], sem mudar nada, porque [[restaurant]] é neutro e está no singular. [[Acasă]] já quer dizer «em casa»."
+  },
+  {
+    "id": "a1-u11.ex.063",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u11.v.a-costa", "a1-u11.v.leu"],
+      "grammar": ["a1-u11.g.numeros-grandes"]
+    },
+    "phrase": {
+      "target": "Costă trei sute douăzeci de lei.",
+      "source": "Custa trezentos e vinte lei."
+    },
+    "alternatives": ["Costă 320 de lei."],
+    "explanation": "[[Trei sute]] são 300, e a seguir vem logo [[douăzeci]], sem [[și]]. O número acaba em 20: ouve-se «[[de]]» antes de [[lei]]."
+  },
+  {
+    "id": "a1-u11.ex.064",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u11.v.lingura", "a1-u11.v.furculita", "a1-u11.v.as-vrea", "a1-u01.v.va-rog"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Queria uma colher e um garfo, por favor. (a um empregado)",
+    "answers": [
+      "Aș vrea o lingură și o furculiță, vă rog.",
+      "(Aș|Eu aș) (vrea|dori) (o lingură și o furculiță|o furculiță și o lingură|1 lingură și 1 furculiță|1 furculiță și 1 lingură), vă rog( frumos|).",
+      "(Aș|Eu aș) (vrea|dori), vă rog( frumos|), (o lingură și o furculiță|o furculiță și o lingură|1 lingură și 1 furculiță|1 furculiță și 1 lingură).",
+      "Vă rog( frumos|), (aș|eu aș) (vrea|dori) (o lingură și o furculiță|o furculiță și o lingură|1 lingură și 1 furculiță|1 furculiță și 1 lingură)."
+    ],
+    "explanation": "[[Lingură]] e [[furculiță]] são ambos femininos em romeno: «[[o]]» nos dois, mesmo que «garfo» seja masculino em português."
+  },
+  {
+    "id": "a1-u11.ex.065",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u03.v.copil", "a1-u07.v.parc"],
+      "grammar": ["a1-u11.g.artigo-plural"]
+    },
+    "template": "{1} sunt în parc cu Elena.",
+    "translation": "As crianças estão no parque com a Elena.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Copii",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Copiii",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Copilul",
+        "correct": false
+      }
+    ],
+    "explanation": "«**As** crianças» tem artigo e leva três [[i]]: [[copiii]]. [[Copii]] é só «crianças», e [[copilul]] é «a criança»."
+  },
+  {
+    "id": "a1-u11.ex.066",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u11.v.chelner",
+        "a1-u11.v.farfurie",
+        "a1-u11.v.furculita",
+        "a1-u11.v.cutit",
+        "a1-u11.v.lingura",
+        "a1-u11.v.desert"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "chelner",
+        "source": "empregado de mesa"
+      },
+      {
+        "target": "farfurie",
+        "source": "prato"
+      },
+      {
+        "target": "furculiță",
+        "source": "garfo"
+      },
+      {
+        "target": "cuțit",
+        "source": "faca"
+      },
+      {
+        "target": "lingură",
+        "source": "colher"
+      },
+      {
+        "target": "desert",
+        "source": "sobremesa"
+      }
+    ],
+    "explanation": "[[Farfurie]] é o prato onde se come. [[Furculiță]] é o garfo, [[cuțit]] é a faca e [[lingură]] é a colher."
+  },
+  {
+    "id": "a1-u11.ex.067",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u11.v.as-vrea", "a1-u11.v.salata", "a1-u10.v.peste", "a1-u01.v.va-rog"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Queria peixe com salada, por favor. (a um empregado)",
+    "answers": [
+      "Aș vrea pește cu salată, vă rog.",
+      "(Aș|Eu aș) (vrea|dori|lua) (pește|un pește) cu salată, vă rog( frumos|).",
+      "(Aș|Eu aș) (vrea|dori|lua), vă rog( frumos|), (pește|un pește) cu salată.",
+      "Vă rog( frumos|), (aș|eu aș) (vrea|dori|lua) (pește|un pește) cu salată."
+    ],
+    "explanation": "«Queria» é [[aș vrea]]. O acompanhamento vem com [[cu]] e sem artigo: [[cu salată]]."
+  },
+  {
+    "id": "a1-u11.ex.068",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u11.v.doua-sute", "a1-u11.v.leu", "a1-u10.v.cina"],
+      "grammar": ["a1-u11.g.numeros-grandes"]
+    },
+    "template": "Cina costă două {1} {2} lei.",
+    "translation": "O jantar custa duzentos lei.",
+    "blanks": [
+      {
+        "answers": ["sute"]
+      },
+      {
+        "answers": ["de"]
+      }
+    ],
+    "explanation": "[[Sută]] faz [[sute]] no plural. 200 acaba em 00: é preciso «[[de]]» antes de [[lei]]."
+  },
+  {
+    "id": "a1-u11.ex.069",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u11.v.a-plati", "a1-u11.v.card", "a1-u11.v.ciorba", "a1-u11.v.friptura"],
+      "grammar": ["a1-u11.g.numeros-grandes"]
+    },
+    "transcript": [
+      {
+        "target": "Cât face, vă rog?",
+        "source": "Quanto é, por favor?"
+      },
+      {
+        "target": "O ciorbă, o friptură și un vin: o sută doisprezece lei.",
+        "source": "Uma sopa ácida, uma carne assada e um vinho: cento e doze lei."
+      },
+      {
+        "target": "Plătesc cu cardul.",
+        "source": "Pago com cartão."
+      },
+      {
+        "target": "Imediat!",
+        "source": "É para já!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quanto é a conta?",
+        "options": [
+          {
+            "id": "a",
+            "text": "102 lei",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "112 lei",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "120 lei",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Como paga o cliente?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Com cartão",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Em dinheiro",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Não se diz",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[O sută doisprezece]] é 112; 120 é [[o sută douăzeci]], com «[[de]]» antes de [[lei]]. [[Cu cardul]] é «com cartão»."
+  },
+  {
+    "id": "a1-u11.ex.070",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u11.v.ban", "a1-u11.v.farfurie", "a1-u10.v.peste", "a1-u04.v.bilet"],
+      "grammar": ["a1-u11.g.artigo-plural"]
+    },
+    "lemma": "bani, farfurii, pești, bilete",
+    "instruction": "Junta o artigo a cada plural.",
+    "cells": [
+      {
+        "label": "bani",
+        "answers": ["banii"]
+      },
+      {
+        "label": "farfurii",
+        "answers": ["farfuriile"]
+      },
+      {
+        "label": "pești",
+        "answers": ["peștii"]
+      },
+      {
+        "label": "bilete",
+        "answers": ["biletele"]
+      }
+    ],
+    "explanation": "[[Bani]] e [[pești]] são masculinos: mais um [[i]]. [[Farfurii]] é feminino e [[bilete]] é neutro: [[-le]]."
+  },
+  {
+    "id": "a1-u11.ex.071",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u11.v.a-costa", "a1-u11.v.leu"],
+      "grammar": ["a1-u11.g.numeros-grandes"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Prăjiturile costă o sută nouăzeci de lei.",
+    "answers": [
+      "Os bolos custam cento e noventa lei.",
+      "Os bolos (custam|são) (cento e noventa|190) (lei|leus)."
+    ],
+    "explanation": "[[Prăjiturile]] é «os bolos», no plural e com artigo. [[O sută nouăzeci]] é 190, e o «[[de]]» não se traduz."
+  },
+  {
+    "id": "a1-u11.ex.072",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u11.v.meniu", "a1-u11.v.ciorba", "a1-u11.v.bere", "a1-u11.v.desert"],
+      "grammar": []
+    },
+    "prompt": "Meniu\nCiorbă: 30 lei\nPește: 60 lei\nDesert: 20 lei\nBere: 15 lei",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "A cerveja é mais cara do que a sobremesa.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Uma sopa e um peixe são 80 lei.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Uma sopa e uma sobremesa são 50 lei.",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Ciorbă]], 30, e [[desert]], 20, dão 50. A sopa e o peixe, [[pește]], são 90. A cerveja, [[bere]], é a mais barata."
+  },
+  {
+    "id": "a1-u11.ex.073",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u11.v.supa", "a1-u11.v.gustos", "a1-u10.v.cald", "a1-u05.v.foarte"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "prompt": "A sopa está quente e muito saborosa.",
+    "bank": ["gustoasă", "caldă", "supă", "foarte", "supa", "gustos", "este", "și", "cald"],
+    "answers": [
+      ["supa", "este", "caldă", "și", "foarte", "gustoasă"],
+      ["supa", "este", "foarte", "gustoasă", "și", "caldă"],
+      ["este", "caldă", "și", "foarte", "gustoasă", "supa"]
+    ],
+    "sentence": "Supa este caldă și foarte gustoasă.",
+    "explanation": "A sopa de que se fala leva artigo: [[supa]]. É feminino e pede [[caldă]] e [[gustoasă]]. «Muito», antes de um adjetivo, é [[foarte]]."
+  },
+  {
+    "id": "a1-u11.ex.074",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u11.v.a-plati", "a1-u11.v.card", "a1-u08.v.a-face"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Pagamos com cartão. Quanto é?",
+    "answers": [
+      "Plătim cu cardul. Cât face?",
+      "(Noi )(plătim|achităm) cu (cardul|card). Cât (face|costă|este|e|avem de plată|avem de plătit|e nota|este nota)?",
+      "Cu (cardul|card) (plătim|achităm). Cât (face|costă|este|e|avem de plată|avem de plătit|e nota|este nota)?"
+    ],
+    "explanation": "«Pagamos» é [[plătim]], e «com cartão» é [[cu cardul]], quase sempre com artigo. «Quanto é?», para a conta, é [[Cât face?]]"
+  },
+  {
+    "id": "a1-u11.ex.075",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u11.v.chelner", "a1-u11.v.a-aduce", "a1-u11.v.salata"],
+      "grammar": ["a1-u11.g.artigo-plural"]
+    },
+    "phrase": {
+      "target": "Chelnerii aduc salatele.",
+      "source": "Os empregados trazem as saladas."
+    },
+    "alternatives": [],
+    "explanation": "[[Chelnerii]] tem dois [[i]]: é «**os** empregados», e por isso o verbo é [[aduc]]. [[Salată]] é feminino e junta [[-le]]: [[salatele]]."
+  }
+]

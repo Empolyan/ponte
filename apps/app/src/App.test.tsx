@@ -36,7 +36,7 @@ describe('Início', () => {
     expect(later).toHaveTextContent('A2Vida quotidiana');
   });
 
-  it('o curso verdadeiro abre na primeira unidade e diz quantas faltam', async () => {
+  it('o curso verdadeiro abre na primeira unidade e acaba no que falta ou no exame', async () => {
     await renderApp('/');
     expect(await screen.findByRole('link', { name: 'Começar' })).toHaveAttribute(
       'href',
@@ -47,8 +47,10 @@ describe('Início', () => {
     const rows = within(path() ?? document.body).getAllByRole('listitem');
     const units = rows.filter((row) => row.parentElement === rows[0]?.parentElement);
     const missing = (level?.plannedUnits ?? 0) - (level?.units.length ?? 0);
-    expect(units).toHaveLength((level?.units.length ?? 0) + (missing > 0 ? 1 : 0));
-    if (missing > 0) expect(units.at(-1)).toHaveTextContent(String(missing));
+    // A última linha diz quantas faltam ou, com o nível completo, é o exame.
+    const hasLast = missing > 0 || (level?.hasExam ?? false);
+    expect(units).toHaveLength((level?.units.length ?? 0) + (hasLast ? 1 : 0));
+    if (hasLast) expect(units.at(-1)).toHaveTextContent(missing > 0 ? String(missing) : 'Exame');
   });
 
   it('com progresso, abre a lição seguinte e conta os dias e os minutos de hoje', async () => {

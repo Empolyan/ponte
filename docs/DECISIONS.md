@@ -109,7 +109,7 @@
 - O exame vive em `<nível>/exam.json`, com exercícios próprios. Tem quatro partes que contam para a nota (ouvir, ler, vocabulário e gramática, escrever) e uma de falar, opcional, que não conta.
 - Segue as regras do teste de unidade (ADR-013): não repete os erros, retoma-se a meio, pode repetir-se, e o que se salta não conta como erro. Uma parte toda saltada aparece como não feita.
 - Guardam-se a melhor nota e a última. O progresso continua na versão 2, com um campo opcional. O campo entrou antes de a versão 2 ser publicada: nenhuma app publicada o desconhece.
-- No fim, mostra o resultado de cada parte e as unidades com mais palavras e notas falhadas.
+- No fim, mostra o resultado de cada parte e as unidades com mais palavras e notas falhadas. O último resultado volta a ver-se a partir da entrada do exame, no mesmo dispositivo, até se começar outro.
 - Abre quando se chega ao fim do nível e fica fora da sequência do curso: não tranca o nível seguinte. Os exercícios não entram na revisão diária, mas as respostas contam para a memória das palavras.
 - No A1, a parte de ler usa `multipleChoice` com o texto no enunciado. O tipo `reading` só chega no B1.
 
@@ -134,3 +134,7 @@
 - Compara-se com a resposta aceite mais próxima, para nunca apontar uma palavra que também estava certa.
 - Não se aponta nada quando menos de metade das palavras coincide, nem numa resposta de uma só palavra: não ajudava.
 - Os sinais em falta continuam a ter o seu aviso próprio e não contam como diferença.
+
+## ADR-025 — O conteúdo é validado na compilação
+
+2026-12-26. Ao abrir, a app carregava e voltava a validar todas as unidades já começadas. Num telemóvel lento simulado, demorava 2,2 s com doze unidades, e o tempo crescia com o curso. **Decisão:** a compilação junta os seis ficheiros de cada unidade (ADR-006) num só, já validado por `unitSchema`, e a app confia nele. Das unidades fechadas continua a ler só o título. Com doze unidades, passou a abrir em cerca de 1,2 s, perto do que demora com três. **Consequência:** uma unidade com erros faz falhar a compilação, em vez de falhar no dispositivo. O exame e os dados do curso, que são pequenos, continuam a validar-se ao abrir.

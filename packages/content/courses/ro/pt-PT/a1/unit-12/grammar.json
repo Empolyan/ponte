@@ -1,0 +1,172 @@
+[
+  {
+    "id": "a1-u12.g.imi-place",
+    "title": "[[Îmi place]], [[îmi plac]]: dizer de que gostas",
+    "summary": "[[Îmi place]] é, à letra, «agrada-me». O verbo concorda com aquilo de que gostas: [[place]] para uma coisa, [[plac]] para várias. O nome leva artigo, e com «tu» [[îmi]] passa a [[îți]].",
+    "explanation": [
+      "Quem manda no verbo é o filme, e não tu: [[Îmi place filmul]] é «agrada-me o filme», e [[Îmi plac filmele]] é «agradam-me os filmes».",
+      "O artigo está lá mesmo quando se fala em geral: «gosto de café» é [[Îmi place cafeaua]].",
+      "Para dizer que não, [[nu]] vem antes de tudo: [[Nu îmi place]]. A falar, diz-se muitas vezes [[Nu-mi place]]. «Muito» é [[foarte mult]] e vem depois do verbo: [[Îmi place foarte mult]].",
+      "Por agora, usa estas frases só com «eu» e «tu» e só com nomes. «Ele gosta» e «gosto de nadar» dizem-se de outra maneira, que fica para mais tarde."
+    ],
+    "comparison": "Nós dizemos «gosto **de** música»: quem gosta é o sujeito, há um «de» e não há artigo. Em romeno é tudo ao contrário: não há «de», há artigo, e o verbo muda com a coisa. É como «agrada-me» e «agradam-me».",
+    "tables": [
+      {
+        "caption": "Uma coisa ou várias?",
+        "headers": ["De que se gosta", "Eu", "Tu"],
+        "rows": [
+          ["uma coisa", "[[îmi place filmul]]", "[[îți place filmul]]"],
+          ["várias coisas", "[[îmi plac filmele]]", "[[îți plac filmele]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Îmi place foarte mult orașul.",
+        "source": "Gosto muito da cidade."
+      },
+      {
+        "target": "Nu îmi place cafeaua.",
+        "source": "Não gosto de café."
+      },
+      {
+        "target": "Îți plac fructele?",
+        "source": "Gostas de fruta?"
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Îmi place filmele.",
+        "right": "Îmi plac filmele.",
+        "why": "Os filmes são vários: «agrada**m**-me os filmes»."
+      },
+      {
+        "wrong": "Îmi place muzică.",
+        "right": "Îmi place muzica.",
+        "why": "Em «gosto de música» não há artigo. Em romeno há: [[muzica]]."
+      },
+      {
+        "wrong": "Eu plac muzica.",
+        "right": "Îmi place muzica.",
+        "why": "«Eu gosto» não se diz com [[eu]]: a música é que me agrada, [[îmi place]]."
+      },
+      {
+        "wrong": "Îmi place de muzică.",
+        "right": "Îmi place muzica.",
+        "why": "O «de» de «gosto **de**» não passa para o romeno: a música é o que agrada e vem sem preposição, com artigo. Com pessoas também vais ouvir [[îmi place de]], que fica para mais tarde."
+      }
+    ]
+  },
+  {
+    "id": "a1-u12.g.perguntas",
+    "title": "[[Când]], [[de ce]], [[cu cine]]: todas as perguntas",
+    "summary": "A palavra da pergunta vem em geral no início, com o verbo logo a seguir: [[Când vii?]] Se houver uma preposição, é ela que começa: [[cu cine]], [[la ce oră]], [[despre ce]]. À pergunta [[De ce?]] responde-se com [[pentru că]].",
+    "explanation": [
+      "Em romeno não há nada parecido com o nosso «é que»: «quando é que vens?» é só [[Când vii?]]",
+      "Se disseres quem faz a ação, a pessoa vem quase sempre depois do verbo: [[Când vine Ana?]]",
+      "[[Cât]] concorda com o nome, como «quanto»: [[câți ani]], [[câte ore]]. As outras, por agora, não mudam."
+    ],
+    "comparison": "A preposição fica no princípio, como em português: «**com** quem», «**a** que horas». A diferença está em «porque»: nós usamos quase a mesma palavra para perguntar e para responder, e o romeno tem duas que não se parecem, [[de ce]] e [[pentru că]].",
+    "tables": [
+      {
+        "caption": "As perguntas",
+        "headers": ["Em romeno", "Em português"],
+        "rows": [
+          ["[[cine]], [[cu cine]]", "quem, com quem"],
+          ["[[ce]], [[despre ce]]", "o quê, sobre quê"],
+          ["[[unde]], [[de unde]]", "onde, de onde"],
+          ["[[când]], [[la ce oră]]", "quando, a que horas"],
+          ["[[cum]]", "como"],
+          ["[[cât]], [[câtă]], [[câți]], [[câte]]", "quanto, quanta, quantos, quantas"],
+          ["[[de ce]]", "porquê"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Cu cine vorbești?",
+        "source": "Com quem estás a falar?"
+      },
+      {
+        "target": "Când vine trenul?",
+        "source": "Quando vem o comboio?"
+      },
+      {
+        "target": "— De ce mergi pe jos? — Pentru că este aproape.",
+        "source": "— Porque vais a pé? — Porque é perto."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Când este că vii?",
+        "right": "Când vii?",
+        "why": "«Quando **é que** vens?» tem um «é que» que não se traduz."
+      },
+      {
+        "wrong": "De ce sunt ocupat.",
+        "right": "Pentru că sunt ocupat.",
+        "why": "[[De ce]] só pergunta. Para dar a razão, é [[pentru că]]."
+      },
+      {
+        "wrong": "Ce oră pleci?",
+        "right": "La ce oră pleci?",
+        "why": "«**A** que horas» também tem preposição em romeno: [[la]]."
+      }
+    ]
+  },
+  {
+    "id": "a1-u12.g.datas",
+    "title": "[[Pe 5 martie]]: dizer a data",
+    "summary": "«No dia 5 de março» é [[pe 5 martie]]: [[pe]], o número e o mês, sem nenhum «de». O dia 1 lê-se [[întâi]]. Os outros são os números de contar, no feminino se acabarem em 2: [[pe două mai]].",
+    "explanation": [
+      "Para dizer que dia é hoje, não há [[pe]]: [[Astăzi este 5 martie]]. Com o mês sozinho, usa-se [[în]]: [[în martie]].",
+      "Para o dia 2, também ouves [[pe doi mai]], e a norma aceita as duas formas. O mesmo vale para 12 e 22. Para o dia 1, também se ouve [[unu]], mas a norma pede [[întâi]].",
+      "Um mês escreve-se com minúscula, a não ser que a data seja o nome de uma festa: [[1 Mai]] é o Dia do Trabalhador."
+    ],
+    "comparison": "Nós dizemos «no dia vinte **de** maio». Em romeno, esse «de» não existe, e a regra de [[douăzeci de lei]] também não vale aqui: não se contam vinte maios, diz-se só que dia é. Por isso, é [[pe douăzeci mai]].",
+    "tables": [
+      {
+        "caption": "Escrever e ler",
+        "headers": ["Escreve-se", "Lê-se"],
+        "rows": [
+          ["[[pe 1 mai]]", "[[pe întâi mai]]"],
+          ["[[pe 2 mai]]", "[[pe două mai]]"],
+          ["[[pe 12 mai]]", "[[pe douăsprezece mai]]"],
+          ["[[pe 21 mai]]", "[[pe douăzeci și unu mai]]"],
+          ["[[pe 30 mai]]", "[[pe treizeci mai]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Ana vine pe 3 aprilie.",
+        "source": "A Ana vem no dia 3 de abril."
+      },
+      {
+        "target": "Astăzi este 16 iunie.",
+        "source": "Hoje é dia 16 de junho."
+      },
+      {
+        "target": "În august stăm acasă.",
+        "source": "Em agosto ficamos em casa."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Plec pe 20 de mai.",
+        "right": "Plec pe 20 mai.",
+        "why": "Na data não há «de»: nem o português, nem o de [[douăzeci de lei]]."
+      },
+      {
+        "wrong": "Vin pe unu mai.",
+        "right": "Vin pe întâi mai.",
+        "why": "Nós dizemos «dia **um**», com o número de contar. Em romeno, o primeiro dia do mês é [[întâi]], mesmo que às vezes ouças [[unu]]."
+      },
+      {
+        "wrong": "Astăzi este pe 5 martie.",
+        "right": "Astăzi este 5 martie.",
+        "why": "[[Pe]] diz quando uma coisa acontece. Para dizer que dia é hoje, não faz falta."
+      }
+    ]
+  }
+]

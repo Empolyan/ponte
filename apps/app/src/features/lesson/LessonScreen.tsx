@@ -3,6 +3,7 @@ import {
   answerStep,
   continueSession,
   currentStep,
+  finishedSession,
   isFinished,
   planSession,
   resumeSession,
@@ -226,6 +227,7 @@ function SessionRun({ source, opened }: { source: SessionSource; opened: Positio
       isMuted.current = true;
       advance(skipStep(session, plan, Date.now()));
     },
+    isStrayTap,
   };
 
   const latest = useRef({ advance, canResume, followOther, plan, session });
@@ -279,6 +281,7 @@ function SessionRun({ source, opened }: { source: SessionSource; opened: Positio
   const done = Math.min(sessionProgress(session).done, total);
   const isRepeat = current?.type === 'exercise' && current.attempt > 1;
   const isIntro = plan.kind === 'test' && !hasBegun && session.log.length === 0;
+  const lastTaken = isIntro && exam ? finishedSession(store.savedSession(plan.id), plan) : null;
   const notices: Record<Notice, string> = {
     resumed: i18n._('lesson.resumed'),
     changed: i18n._('lesson.changed', { kind }),
@@ -340,6 +343,13 @@ function SessionRun({ source, opened }: { source: SessionSource; opened: Positio
             isMuted.current = options.isMuted;
             begin();
           }}
+          onShowLast={
+            lastTaken &&
+            (() => {
+              setHasBegun(true);
+              setPosition({ plan, session: lastTaken, grade: null, notice: null });
+            })
+          }
         />
       ) : (
         <StepContext key={stepKey} value={{ ...controls, isRepeat }}>

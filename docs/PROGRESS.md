@@ -15,14 +15,41 @@
 
 ## Fase 4 — A1 completo (em curso)
 
-| Entrega | Conteúdo                                            | Estado                        |
-| ------- | --------------------------------------------------- | ----------------------------- |
-| 1       | Unidades 2 a 4, revisão diária, exportar e importar | Aprovada e publicada          |
-| 2       | Unidades 5 a 7                                      | Aprovada e publicada          |
-| 3       | Unidades 8 a 10                                     | Pronta, à espera de aprovação |
-| 4       | Unidades 11 e 12, exame de nível                    | Escrita, em revisão           |
+| Entrega | Conteúdo                                            | Estado               |
+| ------- | --------------------------------------------------- | -------------------- |
+| 1       | Unidades 2 a 4, revisão diária, exportar e importar | Aprovada e publicada |
+| 2       | Unidades 5 a 7                                      | Aprovada e publicada |
+| 3       | Unidades 8 a 10                                     | Aprovada e publicada |
+| 4       | Unidades 11 e 12, exame de nível                    | Pronta, por aprovar  |
 
-### Entrega 3
+### Entrega 4 (por aprovar)
+
+**Feito**
+
+- Unidades 11 e 12 («La restaurant», «Timp liber»): 68 palavras, 10 lições, 5 notas, 6 diálogos e 150 exercícios, com revisão e teste em cada uma. Dois revisores leram-nas, um depois do outro (`content-audit/a1-u11.md` e `a1-u12.md`).
+- Exame do A1: 31 perguntas que contam (ouvir, ler, vocabulário e gramática, escrever) e 3 de falar, que não contam. Passa-se com 70 %. Dois revisores leram-no (`content-audit/a1-exame.md`). Com ele, o A1 fica completo: 12 unidades e exame.
+- O resultado diz como correu cada parte, que unidades rever e o que falhou. Pode voltar a ver-se depois.
+- A app abre mais depressa com muitas unidades começadas: cerca de 1,2 s em vez de 2,2 s, num telemóvel lento simulado (ADR-025).
+- Corrigir uma resposta errada demora 4 a 6 vezes menos nos exercícios com muitas respostas aceites.
+- O validador do conteúdo demora 2 s em vez de 50.
+- Unidades e exame feitos do princípio ao fim pelo `tester`, como aluno, com os reparos importantes corrigidos.
+
+**Como testar**
+
+1. Se ainda não chegaste à unidade 11, abre diretamente `/ponte/lesson/a1-u11.l1` (ou `a1-u12.l1`).
+2. Na unidade 11, lê a nota do artigo no plural. Percebes quando se escreve _copii_ e quando se escreve _copiii_?
+3. Na unidade 12, faz a lição 5. No fim, tenta apresentar-te em voz alta com o guião.
+4. O exame abre no fim da unidade 12. Faz pelo menos a parte de ouvir e a de escrever. O tempo prometido (25 min) está certo?
+5. Falha algumas perguntas de propósito. No fim, as unidades sugeridas fazem sentido?
+6. Abre uma dessas unidades, volta ao exame e toca em «Ver o último resultado».
+
+**Para mais tarde**
+
+- _La plaja_ em vez de _la plajă_ conta como «quase certo», porque só falta um sinal. Esconde um erro de artigo.
+- No exame, «Agora não posso ouvir» deixa saltar uma pergunta depois de a ouvir, e o que se salta não conta como erro.
+- Um só erro numa frase comprida sugere rever todas as unidades dessa frase.
+
+### Entrega 3 (aprovada)
 
 **Feito**
 
@@ -32,10 +59,6 @@
 - Uma resposta comprida numa lacuna passa para a linha seguinte, e a lacuna em uso tem uma faixa azul.
 - As palavras romenas curtas que se liam como português («o», «de») levam aspas, nas unidades 1 a 10.
 - Unidades feitas do princípio ao fim pelo `tester`, como aluno, com os reparos importantes corrigidos.
-
-**Falta**
-
-- [ ] Aprovação do dono do produto para publicar.
 
 **Como testar**
 
@@ -98,11 +121,9 @@
 
 **Para as próximas entregas**
 
-- Exame de nível: o motor e o ecrã estão feitos (ADR-021). O ecrã só aparece quando houver perguntas (entrega 4).
 - Primeira utilização (objetivo diário e teste de colocação), lembretes de estudo e língua da interface.
 - Motor: quando um esquema ganha um valor por omissão, quem tem uma lição a meio recomeça-a. A pista da palavra escrita devia vir em dados, e não em texto.
-- App: numa resposta errada com quase mil variantes aceites (`a1-u09.ex.049`), um telemóvel lento demora perto de 0,8 s a corrigir. São dois ou três exercícios em 144.
-- App: com dezenas de unidades começadas, o arranque pode pesar e o filtro por unidade em «Palavras» fica comprido.
+- App: com dezenas de unidades começadas, o filtro por unidade em «Palavras» fica comprido.
 - Validador: respostas que juntam formas que não concordam, peças a mais que montam outra frase certa, palavras que o aluno nunca escreve e factos das personagens.
 - Por testar: telemóvel real, iPhone, leitor de ecrã, voz romena e microfone verdadeiros, APK instalado e a partilha do ficheiro no APK.
 

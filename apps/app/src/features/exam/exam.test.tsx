@@ -1,7 +1,7 @@
 import { emptyProgress, readProgress, type LessonProgress, type Progress } from '@ponte/core';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryStorage } from '../../storage/memoryStorage.ts';
 import type { StorageAdapter } from '../../storage/storageAdapter.ts';
 import { makeUnit, type CourseShape } from '../../test/course.ts';
@@ -100,6 +100,16 @@ describe('no percurso', () => {
     expect(within(lastRow()).getByRole('img', { name: 'feito' })).toBeVisible();
   });
 
+  it('passado, e sem mais nada para fazer, o Início dá os parabéns pelo exame', async () => {
+    const only = { units: units.slice(0, 2) };
+    await renderApp('/', progressAt({ ...levelDone, 'a1.exam': attempt({}) }), {
+      ...shape,
+      ...only,
+    });
+    expect(await screen.findByText(/^Passaste no exame do A1\./)).toBeVisible();
+    expect(screen.queryByText(/Chegaste ao fim da unidade/)).toBeNull();
+  });
+
   it('por passar não tranca nada, e a nota não se arredonda para cima', async () => {
     const failed = attempt({ doneAt: null, bestScore: 0.696 });
     await openHome({ ...levelDone, 'a1.exam': failed });
@@ -179,7 +189,9 @@ describe('entrada', () => {
     ).toBeVisible();
     expect(screen.getByText('Falar é opcional e não conta para a nota.')).toBeVisible();
     expect(screen.getByText(/Passa-se com 70\s?%/)).toBeVisible();
-    expect(screen.getByText(/os erros não voltam/)).toBeVisible();
+    expect(screen.getByText(/vês logo a correção, e os erros não voltam/)).toBeVisible();
+    expect(screen.getByText(/A primeira parte precisa de som/)).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Ver o último resultado' })).toBeNull();
     expect(screen.getByText(/continuar depois/)).toBeVisible();
     expect(screen.queryByText(/não tem uma voz/)).toBeNull();
     expect(part()).toBeUndefined();
@@ -201,6 +213,20 @@ describe('entrada', () => {
 });
 
 describe('durante', () => {
+  it('um toque duplo em «Começar» não cai em «Agora não posso ouvir»', async () => {
+    await openExam();
+    const clock = vi.spyOn(Event.prototype, 'timeStamp', 'get').mockReturnValue(1000);
+    const touch = (name: string) =>
+      userEvent.pointer({ keys: '[TouchA]', target: screen.getByRole('button', { name }) });
+    await touch('Começar o exame');
+    await touch('Agora não posso ouvir');
+    expect(screen.queryByText('Sem som, por agora')).toBeNull();
+    clock.mockReturnValue(2000);
+    await touch('Agora não posso ouvir');
+    expect(screen.getByText('Sem som, por agora')).toBeVisible();
+    clock.mockRestore();
+  });
+
   it('o cabeçalho diz sempre a parte, e a que mudou', async () => {
     installRecognition(() => ({ heard: ['zzz'] }));
     await openExam();
@@ -281,6 +307,25 @@ describe('resultado', () => {
     await press('Repetir o exame');
     expect(part()).toBe('Parte 1: Ouvir');
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuetext', '0 de 8');
+  });
+
+  it('depois de sair, o último resultado volta a ver-se', async () => {
+    const storage = progressAt(levelDone);
+    const first = await openExam(storage);
+    await take([2]);
+    await waitFor(async () => {
+      expect((await saved(storage)).lessons['a1.exam']?.recorded.isFinished).toBe(true);
+    });
+    first.unmount();
+
+    await openExam(storage);
+    expect(heading('Exame do A1')).toBeVisible();
+    await press('Ver o último resultado');
+    expect(heading('Passaste no exame do A1')).toHaveFocus();
+    expect(screen.getByText('6 de 7 respostas certas.')).toBeVisible();
+    expect((await saved(storage)).lessons['a1.exam']).toMatchObject({ runs: 1 });
+    await press('Repetir o exame');
+    expect(part()).toBe('Parte 1: Ouvir');
   });
 
   it('uma parte não feita não é uma parte falhada', async () => {

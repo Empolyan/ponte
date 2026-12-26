@@ -4,6 +4,9 @@ export type Piece = MarkedSegment | { gap: number };
 /** Pedaços sem espaços entre si: nunca se partem entre duas linhas. */
 export type Word = Piece[];
 
+/** Espaços onde a linha se pode partir. O que não quebra (`12\u00a0mai`) fica dentro da palavra. */
+const BREAKING_SPACE = /[^\S\u00a0]+/;
+
 /** Divide um texto com `[marcas]` e `{lacunas}` em palavras. */
 export function splitWords(text: string): Word[] {
   const words: Word[] = [[]];
@@ -14,7 +17,7 @@ export function splitWords(text: string): Word[] {
       return;
     }
     for (const segment of parseMarks(part)) {
-      segment.text.split(/\s+/).forEach((chunk, position) => {
+      segment.text.split(BREAKING_SPACE).forEach((chunk, position) => {
         if (position > 0) words.push([]);
         if (chunk) words.at(-1)?.push({ ...segment, text: chunk });
       });

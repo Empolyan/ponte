@@ -19,6 +19,7 @@ import type { z } from 'zod';
 import { checkWordBank, checkWrongOptions } from './alternatives.ts';
 import { checkAgainstCourse, checkGrading, checkTrainedWords } from './consistency.ts';
 import { createCoverage, noteRichTexts, type Coverage } from './coverage.ts';
+import { checkExam } from './exam.ts';
 import { createKnown, type Known } from './known.ts';
 import { checkRhythm } from './rhythm.ts';
 import { hasBrokenMarkup, normalise } from './text.ts';
@@ -108,6 +109,7 @@ export function validateContent(root: string): Issue[] {
 
     for (const { level, units, hasExam } of course.levels) {
       const levelPath = `${base}/${level.toLowerCase()}`;
+      const taught: Unit[] = [];
       for (const folder of units) {
         const unitPath = `${levelPath}/${folder}`;
         const data = readUnit(unitPath, readJson);
@@ -118,6 +120,7 @@ export function validateContent(root: string): Issue[] {
         checkIdPrefix(unitPath, unit, `${level.toLowerCase()}-u${folder.slice(-2)}`, report);
         coverage.startUnit(`${unitPath}/unit.json`, unit);
         known.addUnit(unit);
+        taught.push(unit);
         for (const item of unit.vocab) items.set(item.id, item);
         checked.push(
           ...unit.exercises.map((exercise) => ({ file: `${unitPath}/exercises.json`, exercise })),
@@ -151,6 +154,7 @@ export function validateContent(root: string): Issue[] {
           checkWordBank(examFile, exercise, known, language.code, report);
           checkRichText(examFile, exercise.id, [exercise.explanation], report);
         }
+        checkExam(examFile, exam, taught, report);
         checkAudio(examFile, exam, join(root, base, 'audio'), report);
       }
     }

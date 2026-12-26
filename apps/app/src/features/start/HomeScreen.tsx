@@ -37,7 +37,11 @@ export function HomeScreen() {
         {next?.kind === 'exam' ? (
           <NextExam exam={next} detour={detour} />
         ) : (
-          <NextLesson unit={current} {...(next && { next })} />
+          <NextLesson
+            unit={current}
+            hasPassedExam={exams.some(({ level }) => level === current.ref.level)}
+            {...(next && { next })}
+          />
         )}
         <div>
           <div className="lg:border-ink pt-4 lg:border-t-2">
@@ -124,7 +128,16 @@ function NextExam({ exam, detour }: { exam: PathItem; detour: PathItem | undefin
 }
 
 /** A palavra da unidade em grande e o que se faz a seguir. */
-function NextLesson({ unit: { ref, unit }, next }: { unit: PathUnit; next?: PathItem }) {
+function NextLesson({
+  unit: { ref, unit },
+  next,
+  hasPassedExam,
+}: {
+  unit: PathUnit;
+  next?: PathItem;
+  /** O nível tem exame: sem nada a seguir, é porque já está passado. */
+  hasPassedExam: boolean;
+}) {
   const { i18n } = useLingui();
   const { source } = useCourseLanguage();
   const { name } = usePathLabels();
@@ -190,7 +203,11 @@ function NextLesson({ unit: { ref, unit }, next }: { unit: PathUnit; next?: Path
           </div>
         </>
       ) : (
-        <p className="mt-3 mb-4 text-pretty">{i18n._('home.unitDone', { number: ref.number })}</p>
+        <p className="mt-3 mb-4 text-pretty">
+          {hasPassedExam
+            ? i18n._('home.examPassed', { level: ref.level })
+            : i18n._('home.unitDone', { number: ref.number })}
+        </p>
       )}
     </section>
   );

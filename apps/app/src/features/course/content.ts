@@ -22,7 +22,7 @@ import {
 import type { z } from 'zod';
 import type { CourseLanguage } from '../../components/courseLanguage.ts';
 
-type Files = Record<string, () => Promise<unknown>>;
+type Files<T = unknown> = Record<string, () => Promise<T>>;
 
 // Cada ficheiro é um pedaço próprio da app: só se carrega quando é preciso, e o service worker
 // guarda-os todos, por isso também existem sem internet. `#content` está em `vite.config.ts`.
@@ -30,17 +30,22 @@ const contentFiles: Files = {
   ...import.meta.glob<unknown>('#content/languages/*.json', { import: 'default' }),
   ...import.meta.glob<unknown>('#content/courses/*/*/course.json', { import: 'default' }),
 };
-const unitFiles: Files = import.meta.glob<unknown>('#content/courses/*/*/*/unit-*/*.json', {
+// A unidade inteira vem num só ficheiro, validada na compilação (`wholeUnit`, em `vite.config.ts`).
+const unitFiles: Files<Unit> = import.meta.glob<Unit>('#content/courses/*/*/*/unit-*/unit.json', {
+  import: 'default',
+  query: '?whole',
+});
+const unitTitleFiles: Files = import.meta.glob<unknown>('#content/courses/*/*/*/unit-*/unit.json', {
   import: 'default',
 });
 const examFiles: Files = import.meta.glob<unknown>('#content/courses/*/*/*/exam.json', {
   import: 'default',
 });
 
-const findFile = (files: Files, path: string) =>
+const findFile = <T>(files: Files<T>, path: string) =>
   Object.entries(files).find(([file]) => file.endsWith(`/${path}`))?.[1];
 
-function loadFile(files: Files, path: string) {
+function loadFile<T>(files: Files<T>, path: string) {
   const load = findFile(files, path);
   if (!load) throw new Error(`Content not found: ${path}`);
   return load();
@@ -118,20 +123,10 @@ async function loadCourse(): Promise<CourseData> {
   };
 }
 
-const loadPart = ({ folder }: UnitRef, part: string) =>
-  loadFile(unitFiles, `${coursePath(activeCourse)}/${folder}/${part}.json`);
+const unitPath = ({ folder }: UnitRef) => `${coursePath(activeCourse)}/${folder}/unit.json`;
 
-/** Junta os seis ficheiros da unidade (ADR-006) e valida o conjunto. */
 async function loadUnit(ref: UnitRef): Promise<Unit> {
-  const [base, vocab, grammar, dialogues, exercises, lessons] = await Promise.all(
-    ['unit', 'vocab', 'grammar', 'dialogues', 'exercises', 'lessons'].map((part) =>
-      loadPart(ref, part),
-    ),
-  );
-  const unit = unitSchema.parse({
-    ...(base as object),
-    ...{ vocab, grammar, dialogues, exercises, lessons },
-  });
+  const unit = await loadFile(unitFiles, unitPath(ref));
   if (unit.id !== ref.id) throw new Error(`Unexpected unit id: ${unit.id}`);
   return unit;
 }
@@ -155,11 +150,11 @@ export const unitQuery = (ref: UnitRef) =>
 export const examQuery = (ref: ExamRef) =>
   queryOptions({ queryKey: ['exam', ref.id], queryFn: () => loadExam(ref), ...local });
 
-/** Só o título, de um dos seis ficheiros: chega para mostrar uma unidade que ainda não abriu. */
+/** Só o título, de um ficheiro pequeno: chega para mostrar uma unidade que ainda não abriu. */
 export const unitTitleQuery = (ref: UnitRef) =>
   queryOptions({
     queryKey: ['unit-title', ref.id],
-    queryFn: async () => unitTitleSchema.parse(await loadPart(ref, 'unit')),
+    queryFn: async () => unitTitleSchema.parse(await loadFile(unitTitleFiles, unitPath(ref))),
     ...local,
   });
 

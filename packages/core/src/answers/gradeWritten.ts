@@ -1,5 +1,6 @@
 import type { LanguageConfig } from '../schemas/language.ts';
 import { readAtoms, rulesOf, type Atom, type Rules } from './atoms.ts';
+import { distanceTo } from './distance.ts';
 import { expandVariants } from './variants.ts';
 
 export type AnswerResult = 'correct' | 'almost' | 'wrong';
@@ -85,15 +86,16 @@ export function gradeWritten(
     return { result: count === 0 ? 'correct' : 'almost', answer, words };
   }
 
-  const typed = plain(given, rules);
-  const scoreOf = ({ atoms }: { atoms: Atom[] }) => similarity(typed, plain(atoms, rules));
+  const similarityToTyped = similarityTo(plain(given));
+  const scoreOf = ({ atoms }: { atoms: Atom[] }) => similarityToTyped(plain(atoms));
   const [main, ...others] = candidates;
   // Uma palavra aceite que o curso talvez não ensine só se mostra a quem a escreveu.
-  const known = [...given, ...(main?.atoms ?? [])].map((atom) => plain([atom], rules));
+  const known = [...given, ...(main?.atoms ?? [])].map((atom) => similarityTo(plain([atom])));
   const isKnown = ({ atoms }: { atoms: Atom[] }) =>
-    atoms.every((atom) =>
-      known.some((word) => similarity(word, plain([atom], rules)) >= SAME_WORD),
-    );
+    atoms.every((atom) => {
+      const word = plain([atom]);
+      return known.some((similarity) => similarity(word) >= SAME_WORD);
+    });
   let answer = main?.answer ?? '';
   let closest = Math.max(MIN_SIMILARITY, (main ? scoreOf(main) : 0) + CLEARLY_CLOSER);
   for (const candidate of others) {
@@ -150,27 +152,12 @@ export function compareAtoms(given: Atom[], expected: Atom[], rules: Rules): Wor
   return rest === '' ? words.filter(({ missing }) => missing.length > 0) : null;
 }
 
-const plain = (atoms: Atom[], { fold, locale }: Rules) =>
-  Array.from(
-    atoms.map(({ letters }) => letters.join('').toLocaleLowerCase(locale)).join(' '),
-    fold,
-  ).slice(0, MAX_COMPARED);
+/** O texto todo sem sinais, letra a letra. */
+const plain = (atoms: readonly Atom[]) =>
+  atoms.flatMap((atom, i) => (i > 0 ? [' ', ...atom.plain] : atom.plain)).slice(0, MAX_COMPARED);
 
 /** De 0 (nada em comum) a 1 (iguais), pela distância de Levenshtein. */
-function similarity(a: string[], b: string[]): number {
-  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
-  for (const [i, charA] of a.entries()) {
-    const next = [i + 1];
-    for (const [j, charB] of b.entries()) {
-      next.push(
-        Math.min(
-          (row[j] ?? 0) + (charA === charB ? 0 : 1),
-          (row[j + 1] ?? 0) + 1,
-          (next[j] ?? 0) + 1,
-        ),
-      );
-    }
-    row = next;
-  }
-  return 1 - (row[b.length] ?? 0) / Math.max(a.length, b.length, 1);
+function similarityTo(base: string[]): (text: string[]) => number {
+  const distance = distanceTo(base, (a, b) => a === b);
+  return (text) => 1 - distance(text) / Math.max(base.length, text.length, 1);
 }
