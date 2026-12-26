@@ -14,7 +14,10 @@ beforeAll(async () => {
     throw new Error(`Missing translation: ${id}`);
   });
 });
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  sessionStorage.clear();
+});
 
 // O jsdom não desenha páginas, por isso não sabe deslizar.
 Element.prototype.scrollIntoView = () => undefined;

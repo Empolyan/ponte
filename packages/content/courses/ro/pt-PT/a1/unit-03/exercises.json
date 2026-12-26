@@ -129,7 +129,12 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Tenho uma irmã no Porto.",
-    "answers": ["Am o soră la Porto.", "(Eu )am o soră (la|în) Porto.", "(La|În) Porto am o soră."],
+    "answers": [
+      "Am o soră la Porto.",
+      "(Eu )am o soră (la|în) Porto.",
+      "(La|În) Porto am o soră.",
+      "(Eu )am (la|în) Porto o soră."
+    ],
     "explanation": "«Tenho» é [[am]] e «uma» é [[o]]. Com uma cidade usa-se [[la]]."
   },
   {

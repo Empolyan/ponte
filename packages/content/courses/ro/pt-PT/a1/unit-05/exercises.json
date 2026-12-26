@@ -1,0 +1,2108 @@
+[
+  {
+    "id": "a1-u05.ex.001",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u05.v.apartament", "a1-u05.v.camera", "a1-u03.v.a-avea"],
+      "grammar": []
+    },
+    "prompt": "Avem un apartament cu trei camere.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Temos um apartamento com três camas.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Temos um apartamento com três divisões.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Têm um apartamento com três divisões.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Camere]] lembra «camas», mas são divisões da casa. [[Avem]] é «temos»; «têm» seria [[au]] ou [[aveți]]."
+  },
+  {
+    "id": "a1-u05.ex.002",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u05.v.casa", "a1-u05.v.camera", "a1-u03.v.a-avea"],
+      "grammar": ["a1-u04.g.plural"]
+    },
+    "prompt": "Tenho uma casa com quatro divisões.",
+    "bank": ["camere", "am", "casă", "un", "o", "patru", "avem", "cameră", "cu"],
+    "answers": [["am", "o", "casă", "cu", "patru", "camere"]],
+    "sentence": "Am o casă cu patru camere.",
+    "explanation": "[[Casă]] é feminino e leva [[o]]. Depois de [[patru]], o nome vai para o plural: [[cameră]] passa a [[camere]]. [[Avem]] seria «temos»."
+  },
+  {
+    "id": "a1-u05.ex.003",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u05.v.casa",
+        "a1-u05.v.apartament",
+        "a1-u05.v.camera",
+        "a1-u05.v.bucatarie",
+        "a1-u05.v.baie",
+        "a1-u05.v.sufragerie"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "casă",
+        "source": "casa"
+      },
+      {
+        "target": "apartament",
+        "source": "apartamento"
+      },
+      {
+        "target": "cameră",
+        "source": "divisão"
+      },
+      {
+        "target": "bucătărie",
+        "source": "cozinha"
+      },
+      {
+        "target": "baie",
+        "source": "casa de banho"
+      },
+      {
+        "target": "sufragerie",
+        "source": "sala"
+      }
+    ],
+    "explanation": "[[Baie]] é «casa de banho» e [[bucătărie]] é «cozinha». [[Cameră]] é uma divisão em geral, muitas vezes o quarto."
+  },
+  {
+    "id": "a1-u05.ex.004",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u05.v.in", "a1-u05.v.bucatarie"],
+      "grammar": []
+    },
+    "template": "Elena este {1}.",
+    "translation": "A Elena está na cozinha.",
+    "options": [
+      {
+        "id": "a",
+        "text": "în bucătăria",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "în bucătărie",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "bucătăria",
+        "correct": false
+      }
+    ],
+    "explanation": "Nós dizemos «n**a** cozinha», com o artigo lá dentro. Em romeno, depois de [[în]], o nome sozinho fica sem artigo; [[bucătăria]] já o tem, colado ao fim."
+  },
+  {
+    "id": "a1-u05.ex.005",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u05.v.apartament", "a1-u05.v.camera", "a1-u05.v.baie"],
+      "grammar": ["a1-u04.g.plural", "a1-u04.g.neutro"]
+    },
+    "template": "un apartament, două {1}; o cameră, trei {2}; o baie, două {3}",
+    "translation": "um apartamento, dois apartamentos; uma divisão, três divisões; uma casa de banho, duas casas de banho",
+    "blanks": [
+      {
+        "answers": ["apartamente"]
+      },
+      {
+        "answers": ["camere"]
+      },
+      {
+        "answers": ["băi"]
+      }
+    ],
+    "explanation": "Os dois primeiros acabam em [[-e]] no plural. [[Baie]] é diferente: perde o fim e o [[a]] passa a [[ă]]."
+  },
+  {
+    "id": "a1-u05.ex.006",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u05.v.acasa"],
+      "grammar": []
+    },
+    "prompt": "Um amigo telefona-te e pergunta onde estás. Estás em casa. O que respondes?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Am o casă.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Sunt casă.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Sunt acasă.",
+        "correct": true
+      }
+    ],
+    "explanation": "«Em casa» é uma só palavra, que começa por [[a]]: [[acasă]]. [[Am o casă]] é «tenho uma casa»."
+  },
+  {
+    "id": "a1-u05.ex.007",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u05.v.acasa", "a1-u05.v.sufragerie", "a1-u05.v.in"],
+      "grammar": ["a1-u02.g.a-fi-plural"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Estamos em casa, na sala.",
+    "answers": [
+      "Suntem acasă, în sufragerie.",
+      "(Noi )suntem acasă, în (sufragerie|living|camera de zi|salon).",
+      "(Noi )suntem în (sufragerie|living|camera de zi|salon), acasă."
+    ],
+    "explanation": "[[Suntem]] é «estamos»; [[sunt]] seria «estou» ou «estão». «Em casa» é uma só palavra, sem nada antes. Já «na sala» pede [[în]], e o nome fica sem artigo."
+  },
+  {
+    "id": "a1-u05.ex.008",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u05.v.acasa", "a1-u05.v.camera", "a1-u05.v.in", "a1-u02.v.unde"],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Bună, Irina! Unde ești?",
+        "source": "Olá, Irina! Onde estás?"
+      },
+      {
+        "target": "Acasă, în cameră. Tu?",
+        "source": "Em casa, no quarto. E tu?"
+      },
+      {
+        "target": "Eu sunt la Brașov, cu Ioana.",
+        "source": "Eu estou em Brașov, com a Ioana."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u05.ex.008.q1",
+        "question": "Onde está a Irina?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Em casa, na cozinha",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Em casa, no quarto",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Em Brașov",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u05.ex.008.q2",
+        "question": "E onde está quem lhe telefonou?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Em Brașov",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Em casa, no quarto",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Em casa da Irina",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "A Irina responde [[acasă, în cameră]]. Quem diz [[eu sunt la Brașov]] já é a outra pessoa."
+  },
+  {
+    "id": "a1-u05.ex.009",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u05.v.casa", "a1-u05.v.baie"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Avem o casă cu două băi.",
+      "source": "Temos uma casa com duas casas de banho."
+    },
+    "alternatives": ["Avem o casă cu (două|2) băi."],
+    "explanation": "[[Casă]] acaba em [[ă]] e escreve-se com um só [[s]]. O plural de [[baie]] também tem [[ă]]: [[băi]]."
+  },
+  {
+    "id": "a1-u05.ex.010",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u05.v.acasa", "a1-u05.v.bucatarie", "a1-u05.v.in"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Sunt acasă, în bucătărie.",
+      "source": "Estou em casa, na cozinha."
+    },
+    "alternatives": [],
+    "explanation": "Em [[acasă]], a força está no segundo [[a]] e o [[s]] é o de «sol». Em [[bucătărie]], a força está no [[i]]."
+  },
+  {
+    "id": "a1-u05.ex.011",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u05.v.masa", "a1-u05.v.scaun", "a1-u03.v.patru"],
+      "grammar": []
+    },
+    "prompt": "o masă și patru scaune",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "uma mesa e quatro camas",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "uma massa e quatro copos",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "uma mesa e quatro cadeiras",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Masă]] é «mesa», não «massa», e [[scaun]] é «cadeira». «Cama» seria [[pat]]."
+  },
+  {
+    "id": "a1-u05.ex.012",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u05.v.scaun", "a1-u05.v.bucatarie"],
+      "grammar": ["a1-u05.g.ha"]
+    },
+    "template": "În bucătărie {1} patru scaune.",
+    "translation": "Na cozinha há quatro cadeiras.",
+    "options": [
+      {
+        "id": "a",
+        "text": "este",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "sunt",
+        "correct": true
+      }
+    ],
+    "explanation": "O nosso «há» não muda, mas o romeno concorda com o que há: quatro cadeiras pedem o verbo no plural."
+  },
+  {
+    "id": "a1-u05.ex.013",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u05.v.camera", "a1-u05.v.scaun"],
+      "grammar": ["a1-u05.g.ha"]
+    },
+    "template": "În apartament {1} patru camere. În baie {2} un scaun.",
+    "translation": "No apartamento há quatro divisões. Na casa de banho há uma cadeira.",
+    "blanks": [
+      {
+        "answers": ["sunt", "există", "se află"]
+      },
+      {
+        "answers": ["este", "e", "există", "se află"]
+      }
+    ],
+    "explanation": "Conta as coisas: quatro divisões pedem [[sunt]], uma cadeira pede [[este]]."
+  },
+  {
+    "id": "a1-u05.ex.014",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u05.v.pat",
+        "a1-u05.v.masa",
+        "a1-u05.v.dulap",
+        "a1-u05.v.usa",
+        "a1-u05.v.fereastra",
+        "a1-u05.v.lampa"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "pat",
+        "source": "cama"
+      },
+      {
+        "target": "masă",
+        "source": "mesa"
+      },
+      {
+        "target": "dulap",
+        "source": "armário"
+      },
+      {
+        "target": "ușă",
+        "source": "porta"
+      },
+      {
+        "target": "fereastră",
+        "source": "janela"
+      },
+      {
+        "target": "lampă",
+        "source": "candeeiro"
+      }
+    ],
+    "explanation": "[[Pat]] não é «pato» e [[lampă]] não é «lâmpada». [[Ușă]] é por onde se entra; [[fereastră]] é por onde se vê a rua."
+  },
+  {
+    "id": "a1-u05.ex.015",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u05.v.usa", "a1-u05.v.fereastra", "a1-u05.v.sufragerie"],
+      "grammar": ["a1-u05.g.ha"]
+    },
+    "prompt": "Na sala há duas portas e três janelas.",
+    "bank": ["două", "ferestre", "trei", "în", "și", "uși", "sunt", "doi", "este", "sufragerie"],
+    "answers": [
+      ["în", "sufragerie", "sunt", "două", "uși", "și", "trei", "ferestre"],
+      ["în", "sufragerie", "sunt", "trei", "ferestre", "și", "două", "uși"],
+      ["sunt", "două", "uși", "și", "trei", "ferestre", "în", "sufragerie"],
+      ["sunt", "trei", "ferestre", "și", "două", "uși", "în", "sufragerie"],
+      ["sunt", "în", "sufragerie", "două", "uși", "și", "trei", "ferestre"],
+      ["sunt", "în", "sufragerie", "trei", "ferestre", "și", "două", "uși"],
+      ["două", "uși", "și", "trei", "ferestre", "sunt", "în", "sufragerie"],
+      ["trei", "ferestre", "și", "două", "uși", "sunt", "în", "sufragerie"]
+    ],
+    "sentence": "În sufragerie sunt două uși și trei ferestre.",
+    "explanation": "São várias coisas, por isso o verbo é [[sunt]]. [[Ușă]] é feminino e pede [[două]], não [[doi]]."
+  },
+  {
+    "id": "a1-u05.ex.016",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u05.v.dulap", "a1-u05.v.camera", "a1-u05.v.in"],
+      "grammar": ["a1-u05.g.ha"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "No quarto há um armário.",
+    "answers": [
+      "În cameră este un dulap.",
+      "(În cameră|În dormitor) (este|e|există|se află) un dulap.",
+      "(Este|E|Există) un dulap (în cameră|în dormitor).",
+      "(Este|E|Există) (în cameră|în dormitor) un dulap.",
+      "Un dulap (este|e|se află) (în cameră|în dormitor)."
+    ],
+    "explanation": "É só um armário: o verbo fica no singular. «No quarto» é [[în cameră]], sem artigo."
+  },
+  {
+    "id": "a1-u05.ex.017",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u05.v.scaun", "a1-u05.v.masa", "a1-u05.v.lampa"],
+      "grammar": ["a1-u05.g.ha"]
+    },
+    "transcript": [
+      {
+        "target": "Câte scaune sunt în bucătărie?",
+        "source": "Quantas cadeiras há na cozinha?"
+      },
+      {
+        "target": "Trei. Și o masă.",
+        "source": "Três. E uma mesa."
+      },
+      {
+        "target": "Și în sufragerie?",
+        "source": "E na sala?"
+      },
+      {
+        "target": "În sufragerie sunt două lămpi și șase scaune.",
+        "source": "Na sala há dois candeeiros e seis cadeiras."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u05.ex.017.q1",
+        "question": "Quantas cadeiras há na cozinha?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Duas",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Três",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Seis",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u05.ex.017.q2",
+        "question": "O que há na sala, além das cadeiras?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Uma mesa",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Duas mesas",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Dois candeeiros",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "Na cozinha há três cadeiras e uma mesa: [[trei]] e [[o masă]]. As seis cadeiras e os dois candeeiros, [[două lămpi]], estão na sala."
+  },
+  {
+    "id": "a1-u05.ex.018",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u05.v.masa", "a1-u05.v.dulap", "a1-u05.v.usa", "a1-u05.v.fereastra"],
+      "grammar": ["a1-u04.g.plural", "a1-u04.g.neutro"]
+    },
+    "lemma": "masă, dulap, ușă, fereastră",
+    "instruction": "Escreve o plural de cada palavra.",
+    "cells": [
+      {
+        "label": "o masă, două…",
+        "answers": ["mese", "două mese"]
+      },
+      {
+        "label": "un dulap, două…",
+        "answers": ["dulapuri", "două dulapuri"]
+      },
+      {
+        "label": "o ușă, două…",
+        "answers": ["uși", "două uși"]
+      },
+      {
+        "label": "o fereastră, două…",
+        "answers": ["ferestre", "două ferestre"]
+      }
+    ],
+    "explanation": "[[Dulap]] é neutro e junta [[-uri]]; [[ușă]] faz o plural em [[-i]]. Em [[mese]], o [[a]] passa a [[e]]; em [[ferestre]], [[ea]] passa a [[e]]."
+  },
+  {
+    "id": "a1-u05.ex.019",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u05.v.scaun", "a1-u05.v.bucatarie"],
+      "grammar": ["a1-u05.g.ha"]
+    },
+    "direction": "targetToSource",
+    "prompt": "În bucătărie nu sunt scaune.",
+    "answers": [
+      "Na cozinha não há cadeiras.",
+      "Na cozinha não (há|existem) (cadeiras|cadeiras nenhumas|nenhumas cadeiras).",
+      "Na cozinha não (há|existe) nenhuma cadeira.",
+      "Não (há|existem) (cadeiras|cadeiras nenhumas|nenhumas cadeiras) na cozinha.",
+      "Não (há|existe) nenhuma cadeira na cozinha."
+    ],
+    "explanation": "[[Nu sunt]] é aqui «não há»: o verbo está no plural porque se fala de cadeiras. Tal como em português, não há artigo."
+  },
+  {
+    "id": "a1-u05.ex.020",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u05.v.lampa"],
+      "grammar": ["a1-u05.g.ha"]
+    },
+    "phrase": {
+      "target": "În cameră sunt două lămpi.",
+      "source": "No quarto há dois candeeiros."
+    },
+    "alternatives": ["În cameră sunt (două|2) lămpi."],
+    "explanation": "No plural, [[lampă]] muda no meio e no fim: [[lămpi]]. É feminino, por isso leva [[două]]."
+  },
+  {
+    "id": "a1-u05.ex.021",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u05.v.sub", "a1-u05.v.masa"],
+      "grammar": ["a1-u05.g.ha"]
+    },
+    "prompt": "Sub masă este o cheie.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Em cima da mesa há uma chave.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Debaixo da mesa há uma chave.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Ao lado da mesa há uma chave.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Sub]] é «debaixo de». «Em cima de» diz-se [[pe]] e «ao lado de» diz-se [[lângă]]."
+  },
+  {
+    "id": "a1-u05.ex.022",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u05.v.pe", "a1-u05.v.scaun"],
+      "grammar": []
+    },
+    "template": "{1} scaun este un ziar.",
+    "translation": "Na cadeira há um jornal.",
+    "options": [
+      {
+        "id": "a",
+        "text": "În",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Pe",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Sub",
+        "correct": false
+      }
+    ],
+    "explanation": "O jornal está em cima da cadeira, e para isso serve [[pe]]. [[În]] é para dentro de um espaço, como [[în dulap]]."
+  },
+  {
+    "id": "a1-u05.ex.023",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u05.v.sub", "a1-u04.v.cheie"],
+      "grammar": ["a1-u05.g.lugar"]
+    },
+    "template": "Sub {1} sunt două chei.",
+    "translation": "Debaixo do armário há duas chaves.",
+    "options": [
+      {
+        "id": "a",
+        "text": "dulap",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "dulapul",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "dulapuri",
+        "correct": false
+      }
+    ],
+    "explanation": "Dizemos «debaixo d**o** armário», mas depois de [[sub]] o nome sozinho não leva artigo. [[Dulapul]] tem o artigo no fim e [[dulapuri]] é plural."
+  },
+  {
+    "id": "a1-u05.ex.024",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u05.v.pe",
+        "a1-u05.v.sub",
+        "a1-u05.v.langa",
+        "a1-u05.v.la",
+        "a1-u05.v.din",
+        "a1-u05.v.in"
+      ],
+      "grammar": ["a1-u05.g.lugar"]
+    },
+    "pairs": [
+      {
+        "target": "pe masă",
+        "source": "na mesa"
+      },
+      {
+        "target": "sub masă",
+        "source": "debaixo da mesa"
+      },
+      {
+        "target": "lângă masă",
+        "source": "ao lado da mesa"
+      },
+      {
+        "target": "la ușă",
+        "source": "à porta"
+      },
+      {
+        "target": "în bucătărie",
+        "source": "na cozinha"
+      },
+      {
+        "target": "din bucătărie",
+        "source": "da cozinha"
+      }
+    ],
+    "explanation": "[[În]] diz onde está; [[din]] diz de onde é. [[Pe]] é para cima da mesa e [[sub]] para debaixo dela."
+  },
+  {
+    "id": "a1-u05.ex.025",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u05.v.pe", "a1-u05.v.sub", "a1-u05.v.in", "a1-u05.v.canapea"],
+      "grammar": ["a1-u05.g.lugar"]
+    },
+    "template": "Pufi nu este {1} canapea și nu este {2} pat. Este {3} dulap.",
+    "translation": "O Pufi não está no sofá e não está debaixo da cama. Está no armário.",
+    "blanks": [
+      {
+        "answers": ["pe"]
+      },
+      {
+        "answers": ["sub"]
+      },
+      {
+        "answers": ["în"]
+      }
+    ],
+    "explanation": "Num sofá está-se em cima: [[pe]]. «Debaixo de» é [[sub]], e dentro do armário é [[în]]."
+  },
+  {
+    "id": "a1-u05.ex.026",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u05.v.cana", "a1-u05.v.pe"],
+      "grammar": ["a1-u05.g.ha", "a1-u05.g.lugar"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Na mesa há duas canecas.",
+    "answers": [
+      "Pe masă sunt două căni.",
+      "Pe masă (sunt|există|se află) (două|2) căni.",
+      "(Sunt|Există) (două|2) căni pe masă.",
+      "(Două|2) căni sunt pe masă.",
+      "(Sunt|Există) pe masă (două|2) căni."
+    ],
+    "explanation": "As canecas estão em cima da mesa: [[pe masă]], sem artigo. São duas, por isso [[sunt]]. [[Cană]] é feminino: pede [[două]] e faz o plural em [[căni]]."
+  },
+  {
+    "id": "a1-u05.ex.027",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u05.v.pe", "a1-u05.v.langa", "a1-u05.v.aici", "a1-u05.v.in"],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Ana, ai un pix?",
+        "source": "Ana, tens uma esferográfica?"
+      },
+      {
+        "target": "Da, pe masă, lângă telefon.",
+        "source": "Sim, na mesa, ao lado do telemóvel."
+      },
+      {
+        "target": "Nu este aici.",
+        "source": "Não está aqui."
+      },
+      {
+        "target": "Scuze, este în geantă!",
+        "source": "Desculpa, está na mala!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u05.ex.027.q1",
+        "question": "Onde está, afinal, a esferográfica?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Na mesa",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Na mala",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Debaixo do telemóvel",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u05.ex.027.q2",
+        "question": "E o que disse a Ana primeiro?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Que estava na mesa",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Que estava debaixo da mesa",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Que não tinha nenhuma",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "A Ana diz primeiro [[pe masă, lângă telefon]], mas depois corrige: [[în geantă]]."
+  },
+  {
+    "id": "a1-u05.ex.028",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u05.v.langa", "a1-u05.v.canapea", "a1-u05.v.lampa"],
+      "grammar": ["a1-u05.g.ha"]
+    },
+    "prompt": "Ao lado do sofá há um candeeiro.",
+    "bank": ["este", "o", "canapea", "lampă", "sub", "un", "lângă", "din"],
+    "answers": [
+      ["lângă", "canapea", "este", "o", "lampă"],
+      ["este", "o", "lampă", "lângă", "canapea"],
+      ["este", "lângă", "canapea", "o", "lampă"],
+      ["o", "lampă", "este", "lângă", "canapea"]
+    ],
+    "sentence": "Lângă canapea este o lampă.",
+    "explanation": "[[Lângă]] já vale por «ao lado de»: vem logo antes do nome. «Um candeeiro» é feminino em romeno: [[o lampă]]."
+  },
+  {
+    "id": "a1-u05.ex.029",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u05.v.aici", "a1-u05.v.la", "a1-u05.v.in"],
+      "grammar": ["a1-u05.g.lugar"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Nu sunt la Iași, sunt aici, în bucătărie.",
+    "answers": [
+      "Não estou em Iași, estou aqui, na cozinha.",
+      "(Eu )não estou em Iași(,|, mas) estou (aqui|cá) na cozinha.",
+      "(Eles |Elas |)não estão em Iași(,|, mas) estão (aqui|cá) na cozinha."
+    ],
+    "explanation": "[[Nu sunt]] é «não estou» ou «não estão», e [[aici]] é «aqui». [[La]] serve para a cidade e [[în]] para dentro da cozinha; em português, os dois valem por «em»."
+  },
+  {
+    "id": "a1-u05.ex.030",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u05.v.aici", "a1-u05.v.langa", "a1-u05.v.fereastra"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Matei este aici, lângă fereastră.",
+      "source": "O Matei está aqui, ao lado da janela."
+    },
+    "alternatives": [],
+    "explanation": "[[Lângă]] tem [[â]] no meio e [[ă]] no fim. Em [[fereastră]], escreve-se [[ea]], que se ouve como uma só sílaba. O verbo ouve-se por inteiro: [[este]], em vez de [[e]]."
+  },
+  {
+    "id": "a1-u05.ex.031",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u05.v.aici", "a1-u05.v.la", "a1-u05.v.usa"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Unde ești? Sunt aici, la ușă!",
+      "source": "Onde estás? Estou aqui, à porta!"
+    },
+    "alternatives": [],
+    "explanation": "Em [[aici]], a força está no primeiro [[i]] e o último mal se ouve. O [[ș]] de [[ușă]] é o «ch» de «chá»."
+  },
+  {
+    "id": "a1-u05.ex.032",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u05.v.mic", "a1-u05.v.apartament"],
+      "grammar": []
+    },
+    "prompt": "Avem un apartament mic.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Temos um apartamento novo.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Temos um apartamento grande.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Temos um apartamento pequeno.",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Mic]] é «pequeno». «Grande» é [[mare]] e «novo» é [[nou]]."
+  },
+  {
+    "id": "a1-u05.ex.033",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u05.v.nou", "a1-u05.v.casa"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "template": "Avem o casă {1}.",
+    "translation": "Temos uma casa nova.",
+    "options": [
+      {
+        "id": "a",
+        "text": "nou",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "noi",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "nouă",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Casă]] é feminino e está no singular. [[Nou]] é para masculinos e neutros, e [[noi]] é a forma do plural."
+  },
+  {
+    "id": "a1-u05.ex.034",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u05.v.mic"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "lemma": "mic",
+    "instruction": "Completa com a forma certa do adjetivo.",
+    "cells": [
+      {
+        "label": "un câine…",
+        "answers": ["mic", "un câine mic"]
+      },
+      {
+        "label": "o pisică…",
+        "answers": ["mică", "o pisică mică"]
+      },
+      {
+        "label": "doi copii…",
+        "answers": ["mici", "doi copii mici"]
+      },
+      {
+        "label": "două mese…",
+        "answers": ["mici", "două mese mici"]
+      }
+    ],
+    "explanation": "No singular há duas formas, uma para [[un câine]] e outra, com [[ă]], para [[o pisică]]. No plural, uma só serve para todos."
+  },
+  {
+    "id": "a1-u05.ex.035",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u05.v.vechi"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "template": "un ceas {1}, o geantă {2} și două scaune {3}",
+    "translation": "um relógio velho, uma mala velha e duas cadeiras velhas",
+    "blanks": [
+      {
+        "answers": ["vechi"]
+      },
+      {
+        "answers": ["veche"]
+      },
+      {
+        "answers": ["vechi"]
+      }
+    ],
+    "explanation": "Só o feminino singular tem forma própria, acabada em [[-e]]. Para o resto serve sempre [[vechi]]."
+  },
+  {
+    "id": "a1-u05.ex.036",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u05.v.foarte", "a1-u05.v.mic", "a1-u05.v.dar", "a1-u05.v.nou"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "prompt": "É um apartamento muito pequeno, mas novo.",
+    "bank": ["nouă", "mică", "nou", "foarte", "și", "mic", "este", "apartament", "un", "dar"],
+    "answers": [["este", "un", "apartament", "foarte", "mic", "dar", "nou"]],
+    "sentence": "Este un apartament foarte mic, dar nou.",
+    "explanation": "[[Foarte]] vem antes do adjetivo, como o nosso «muito». [[Apartament]] é neutro: no singular pede [[mic]] e [[nou]]."
+  },
+  {
+    "id": "a1-u05.ex.037",
+    "type": "translation",
+    "trains": {
+      "vocab": [
+        "a1-u05.v.vechi",
+        "a1-u05.v.dar",
+        "a1-u05.v.foarte",
+        "a1-u05.v.mare",
+        "a1-u05.v.casa"
+      ],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Este o casă veche, dar foarte mare.",
+    "answers": [
+      "É uma casa velha, mas muito grande.",
+      "(É|Esta é|Isto é) uma casa (velha|antiga), mas (é )(muito grande|enorme|grandíssima)."
+    ],
+    "explanation": "[[Dar]] é «mas» e [[foarte]] é «muito»: não te deixes levar pela semelhança com «dar» e «forte»."
+  },
+  {
+    "id": "a1-u05.ex.038",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u05.v.mic",
+        "a1-u05.v.nou",
+        "a1-u05.v.dar",
+        "a1-u05.v.bun",
+        "a1-u05.v.foarte",
+        "a1-u05.v.mare"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Ioana, ai o casă mare?",
+        "source": "Ioana, tens uma casa grande?"
+      },
+      {
+        "target": "Nu, am un apartament mic, dar nou.",
+        "source": "Não, tenho um apartamento pequeno, mas novo."
+      },
+      {
+        "target": "Și ai o bucătărie bună?",
+        "source": "E tens uma boa cozinha?"
+      },
+      {
+        "target": "Da! Este foarte mare.",
+        "source": "Sim! É muito grande."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u05.ex.038.q1",
+        "question": "Como é o apartamento da Ioana?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Grande e novo",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Pequeno e velho",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Pequeno e novo",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "a1-u05.ex.038.q2",
+        "question": "O que é grande?",
+        "options": [
+          {
+            "id": "a",
+            "text": "O quarto",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "A cozinha",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "A sala",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Mic, dar nou]] fala do apartamento. [[Foarte mare]] é a resposta sobre a cozinha."
+  },
+  {
+    "id": "a1-u05.ex.039",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u05.v.camera", "a1-u05.v.mic"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Temos dois quartos pequenos.",
+    "answers": ["Avem două camere mici.", "(Noi )avem (două|2) (camere|dormitoare) mici."],
+    "explanation": "«Quarto» é masculino em português, mas [[cameră]] é feminino: [[două]]. No plural, «pequenos» e «pequenas» são ambos [[mici]]."
+  },
+  {
+    "id": "a1-u05.ex.040",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u05.v.nou", "a1-u05.v.dulap"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "template": "În cameră sunt două dulapuri {1}.",
+    "translation": "No quarto há dois armários novos.",
+    "options": [
+      {
+        "id": "a",
+        "text": "noi",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "noue",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "nou",
+        "correct": false
+      }
+    ],
+    "explanation": "O nome está no plural e, no plural, este adjetivo tem uma só forma: [[noi]]. Não ganha [[-e]], ao contrário de [[bune]]."
+  },
+  {
+    "id": "a1-u05.ex.041",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u05.v.cana", "a1-u05.v.mic", "a1-u05.v.mare"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Am o cană mică și două căni mari.",
+      "source": "Tenho uma caneca pequena e duas canecas grandes."
+    },
+    "alternatives": ["Am o cană mică și (două|2) căni mari."],
+    "explanation": "Uma caneca é [[mică]], com [[ă]]. Duas são [[căni mari]], com um [[i]] final que mal se ouve."
+  },
+  {
+    "id": "a1-u05.ex.042",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u05.v.nou", "a1-u05.v.foarte", "a1-u05.v.mare", "a1-u05.v.bucatarie"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Avem o bucătărie nouă și foarte mare.",
+      "source": "Temos uma cozinha nova e muito grande."
+    },
+    "alternatives": [],
+    "explanation": "Em [[foarte]], [[oa]] diz-se de uma só vez, como em [[noapte]], e o [[e]] final ouve-se."
+  },
+  {
+    "id": "a1-u05.ex.043",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u05.v.garsoniera",
+        "a1-u05.v.mobilat",
+        "a1-u05.v.modern",
+        "a1-u05.v.televizor",
+        "a1-u05.v.canapea",
+        "a1-u05.v.cana"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "garsonieră",
+        "source": "estúdio"
+      },
+      {
+        "target": "mobilat",
+        "source": "mobilado"
+      },
+      {
+        "target": "modern",
+        "source": "moderno"
+      },
+      {
+        "target": "televizor",
+        "source": "televisão"
+      },
+      {
+        "target": "canapea",
+        "source": "sofá"
+      },
+      {
+        "target": "cană",
+        "source": "caneca"
+      }
+    ],
+    "explanation": "[[Garsonieră]] é um estúdio, o nosso T0. [[Cană]] e [[canapea]] começam da mesma maneira, mas uma serve para beber e a outra para sentar."
+  },
+  {
+    "id": "a1-u05.ex.044",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u05.v.apartament", "a1-u05.v.baie", "a1-u05.v.nou", "a1-u05.v.mobilat"],
+      "grammar": []
+    },
+    "prompt": "Apartament în Brașov:\ntrei camere,\nbucătărie mare,\nbaie nouă,\nmobilat.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tem uma cozinha nova e está mobilado.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Tem uma casa de banho nova e está mobilado.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Tem uma casa de banho nova, mas não está mobilado.",
+        "correct": false
+      }
+    ],
+    "explanation": "Nova é a casa de banho, [[baie nouă]]; a cozinha é grande, [[mare]]. Nos anúncios, os artigos caem, como em português, e com cidades tanto se diz [[în Brașov]] como [[la Brașov]]."
+  },
+  {
+    "id": "a1-u05.ex.045",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u05.v.garsoniera",
+        "a1-u05.v.apartament",
+        "a1-u05.v.mobilat",
+        "a1-u05.v.modern"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Bună ziua! Aveți o garsonieră la Iași?",
+        "source": "Boa tarde! Tem um estúdio em Iași?"
+      },
+      {
+        "target": "Nu, îmi pare rău. Avem un apartament cu două camere.",
+        "source": "Não, lamento. Temos um apartamento com duas divisões."
+      },
+      {
+        "target": "Este mobilat?",
+        "source": "Está mobilado?"
+      },
+      {
+        "target": "Nu, dar are o bucătărie modernă.",
+        "source": "Não, mas tem uma cozinha moderna."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u05.ex.045.q1",
+        "question": "O que há em Iași?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Um estúdio",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Um apartamento com duas divisões",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Um apartamento com duas casas de banho",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u05.ex.045.q2",
+        "question": "Que mais se diz dele?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Está mobilado e tem uma cozinha moderna",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Não está mobilado, mas tem uma cozinha moderna",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Não está mobilado e não tem cozinha",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "Estúdio não há: a resposta começa por [[nu, îmi pare rău]]. A cozinha é [[modernă]], mas à pergunta [[Este mobilat?]] respondem que não."
+  },
+  {
+    "id": "a1-u05.ex.046",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u05.v.mobilat", "a1-u05.v.garsoniera"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "template": "Bogdan are o garsonieră {1}.",
+    "translation": "O Bogdan tem um estúdio mobilado.",
+    "blanks": [
+      {
+        "answers": ["mobilată"]
+      }
+    ],
+    "explanation": "Nós dizemos «um estúdio», mas [[garsonieră]] é feminino, por isso o adjetivo acaba em [[ă]]."
+  },
+  {
+    "id": "a1-u05.ex.047",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": [
+        "a1-u05.v.garsoniera",
+        "a1-u05.v.modern",
+        "a1-u05.v.vechi",
+        "a1-u05.v.televizor",
+        "a1-u05.v.langa"
+      ],
+      "grammar": []
+    },
+    "prompt": "Am o garsonieră nouă și modernă.\nLângă fereastră este o masă veche.\nNu am televizor.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "O estúdio é moderno, mas a mesa é velha.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "O estúdio é velho e a mesa é moderna.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Na mesa há uma televisão.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Modernă]] fala do estúdio e [[veche]] fala da mesa. Em [[nu am televizor]], o [[nu]] diz que não tem televisão."
+  },
+  {
+    "id": "a1-u05.ex.048",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u05.v.dar", "a1-u05.v.pe", "a1-u05.v.camera"],
+      "grammar": ["a1-u05.g.ha"]
+    },
+    "template": "Am o cameră mică, {1} modernă.\nLângă ușă {2} două dulapuri.\n{3} masă este un televizor.\nNu am canapea.",
+    "translation": "Tenho um quarto pequeno, mas moderno.\nAo lado da porta há dois armários.\nNa mesa há uma televisão.\nNão tenho sofá.",
+    "blanks": [
+      {
+        "answers": ["dar", "însă"]
+      },
+      {
+        "answers": ["sunt", "există", "se află"]
+      },
+      {
+        "answers": ["Pe"]
+      }
+    ],
+    "explanation": "«Mas» é [[dar]]. Dois armários pedem o verbo no plural, e a televisão está em cima da mesa."
+  },
+  {
+    "id": "a1-u05.ex.049",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u05.v.scaun", "a1-u05.v.pat", "a1-u05.v.bun", "a1-u05.v.vechi"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "prompt": "O Vlad tem duas cadeiras velhas e uma cama boa.",
+    "bank": [
+      "are",
+      "două",
+      "pat",
+      "veche",
+      "un",
+      "și",
+      "doi",
+      "bună",
+      "vechi",
+      "scaune",
+      "bun",
+      "Vlad"
+    ],
+    "answers": [
+      ["Vlad", "are", "două", "scaune", "vechi", "și", "un", "pat", "bun"],
+      ["Vlad", "are", "un", "pat", "bun", "și", "două", "scaune", "vechi"]
+    ],
+    "sentence": "Vlad are două scaune vechi și un pat bun.",
+    "explanation": "[[Scaun]] e [[pat]] são neutros: no singular pedem o masculino, [[bun]]; no plural, o feminino, [[două]]. [[Veche]] é só para o feminino singular."
+  },
+  {
+    "id": "a1-u05.ex.050",
+    "type": "translation",
+    "trains": {
+      "vocab": [
+        "a1-u05.v.garsoniera",
+        "a1-u05.v.mic",
+        "a1-u05.v.pat",
+        "a1-u05.v.nou",
+        "a1-u05.v.dulap",
+        "a1-u05.v.televizor"
+      ],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Tenho um estúdio pequeno. Tenho uma cama nova e dois armários. Não tenho televisão.",
+    "answers": [
+      "Am o garsonieră mică. Am un pat nou și două dulapuri. Nu am televizor.",
+      "(Eu )am (o garsonieră mică|un studio mic). Am (un pat nou și două dulapuri|două dulapuri și un pat nou). (Nu am|N-am) (televizor|un televizor).",
+      "(Eu )am (o garsonieră mică|un studio mic). Am (un pat nou și 2 dulapuri|2 dulapuri și un pat nou). (Nu am|N-am) (televizor|un televizor)."
+    ],
+    "explanation": "[[Garsonieră]] é feminino: [[mică]]. [[Pat]] e [[dulap]] são neutros: [[un pat nou]], mas [[două dulapuri]]. Em [[nu am televizor]], o artigo não faz falta."
+  },
+  {
+    "id": "a1-u05.ex.051",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u05.v.camera", "a1-u05.v.mobilat", "a1-u05.v.televizor"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Avem o cameră mobilată, cu televizor.",
+      "source": "Temos um quarto mobilado, com televisão."
+    },
+    "alternatives": [],
+    "explanation": "[[Mobilată]] acaba em [[ă]], porque concorda com [[cameră]]. [[Televizor]] escreve-se com [[z]]."
+  },
+  {
+    "id": "a1-u05.ex.052",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u05.v.garsoniera", "a1-u05.v.mic", "a1-u05.v.dar", "a1-u05.v.modern"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Este o garsonieră mică, dar modernă.",
+      "source": "É um estúdio pequeno, mas moderno."
+    },
+    "alternatives": ["E o garsonieră mică, dar modernă."],
+    "explanation": "Em [[garsonieră]], a força está no [[e]] e não se engole nenhuma vogal. Em [[modernă]], ouve-se bem o [[r]]."
+  },
+  {
+    "id": "a1-u05.ex.053",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u05.v.din", "a1-u05.v.scaun", "a1-u05.v.sufragerie"],
+      "grammar": ["a1-u05.g.lugar", "a1-u05.g.ha"]
+    },
+    "prompt": "Na sala há duas cadeiras da cozinha.",
+    "bank": ["bucătărie", "două", "în", "scaune", "sunt", "doi", "este", "din", "sufragerie", "la"],
+    "answers": [
+      ["în", "sufragerie", "sunt", "două", "scaune", "din", "bucătărie"],
+      ["sunt", "două", "scaune", "din", "bucătărie", "în", "sufragerie"],
+      ["sunt", "în", "sufragerie", "două", "scaune", "din", "bucătărie"],
+      ["două", "scaune", "din", "bucătărie", "sunt", "în", "sufragerie"]
+    ],
+    "sentence": "În sufragerie sunt două scaune din bucătărie.",
+    "explanation": "Duas cadeiras pedem [[sunt]] e, como [[scaun]] é neutro, [[două]]. [[Din]] diz de onde são as cadeiras e [[în]] diz onde estão agora."
+  },
+  {
+    "id": "a1-u05.ex.054",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u05.v.pe", "a1-u05.v.masa", "a1-u04.v.carte"],
+      "grammar": ["a1-u05.g.ha"]
+    },
+    "prompt": "Perguntam-te o que há em cima da mesa. São três livros. O que respondes?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pe masă este trei cărți.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Sub masă sunt trei cărți.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Pe masă sunt trei cărți.",
+        "correct": true
+      }
+    ],
+    "explanation": "Três livros pedem o verbo no plural. [[Sub masă]] seria «debaixo da mesa»."
+  },
+  {
+    "id": "a1-u05.ex.055",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u05.v.la", "a1-u05.v.usa", "a1-u02.v.unde"],
+      "grammar": ["a1-u05.g.lugar"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Onde está a Ana? Está à porta?",
+    "answers": [
+      "Unde este Ana? Este la ușă?",
+      "Unde( este| e|-i) Ana? (Este|E|Stă) la ușă?",
+      "Ana unde( este| e|-i)? (Este|E|Stă) la ușă?"
+    ],
+    "explanation": "Para um ponto, como a porta ou a janela, usa-se [[la]]. Os nomes de pessoas não têm artigo, e aqui a porta também não: [[ușă]], e não [[ușa]]."
+  },
+  {
+    "id": "a1-u05.ex.056",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u05.v.cana", "a1-u05.v.lampa", "a1-u05.v.canapea", "a1-u05.v.usa"],
+      "grammar": ["a1-u04.g.plural"]
+    },
+    "lemma": "cană, lampă, canapea, ușă",
+    "instruction": "Escreve o plural de cada palavra.",
+    "cells": [
+      {
+        "label": "o cană, două…",
+        "answers": ["căni", "două căni"]
+      },
+      {
+        "label": "o lampă, două…",
+        "answers": ["lămpi", "două lămpi"]
+      },
+      {
+        "label": "o canapea, două…",
+        "answers": ["canapele", "două canapele"]
+      },
+      {
+        "label": "o ușă, două…",
+        "answers": ["uși", "două uși"]
+      }
+    ],
+    "explanation": "[[Cană]], [[lampă]] e [[ușă]] fazem o plural em [[-i]]; nas duas primeiras, o [[a]] passa a [[ă]]. As palavras em [[-ea]], como [[canapea]], fazem o plural em [[-ele]]."
+  },
+  {
+    "id": "a1-u05.ex.057",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a1-u05.v.camera",
+        "a1-u05.v.sufragerie",
+        "a1-u05.v.baie",
+        "a1-u05.v.mare",
+        "a1-u05.v.mic",
+        "a1-u05.v.vechi",
+        "a1-u05.v.nou"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Câte camere aveți?",
+        "source": "Quantas divisões têm?"
+      },
+      {
+        "target": "Patru. Avem o sufragerie mare și trei camere mici.",
+        "source": "Quatro. Temos uma sala grande e três quartos pequenos."
+      },
+      {
+        "target": "Și câte băi?",
+        "source": "E quantas casas de banho?"
+      },
+      {
+        "target": "Două: o baie veche și o baie nouă.",
+        "source": "Duas: uma casa de banho velha e uma casa de banho nova."
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u05.ex.057.q1",
+        "question": "Como são os quartos?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pequenos",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Grandes",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Novos",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "a1-u05.ex.057.q2",
+        "question": "Quantas casas de banho são novas?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nenhuma",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Uma",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Duas",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "A sala é [[mare]] e os quartos são [[mici]]. Das duas casas de banho, uma é [[veche]] e a outra é [[nouă]]."
+  },
+  {
+    "id": "a1-u05.ex.058",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u05.v.mare", "a1-u05.v.mic", "a1-u05.v.modern", "a1-u05.v.foarte"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "template": "— Ai o bucătărie {1}?\n— Nu, am o bucătărie {2}, dar foarte {3}.",
+    "translation": "— Tens uma cozinha grande?\n— Não, tenho uma cozinha pequena, mas muito moderna.",
+    "blanks": [
+      {
+        "answers": ["mare"]
+      },
+      {
+        "answers": ["mică"]
+      },
+      {
+        "answers": ["modernă"]
+      }
+    ],
+    "explanation": "[[Bucătărie]] é feminino, por isso «pequena» e «moderna» acabam em [[ă]]. [[Mare]] é igual para os dois géneros."
+  },
+  {
+    "id": "a1-u05.ex.059",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u05.v.sub", "a1-u05.v.scaun", "a1-u05.v.mic"],
+      "grammar": ["a1-u05.g.ha", "a1-u05.g.lugar"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Sub scaun este un câine mic.",
+    "answers": [
+      "Debaixo da cadeira há um cão pequeno.",
+      "(Debaixo da|Por baixo da|Sob a) cadeira (há|está) um (cão pequeno|pequeno cão|cãozinho).",
+      "(Há|Está) um (cão pequeno|pequeno cão|cãozinho) (debaixo da|por baixo da|sob a) cadeira.",
+      "Um (cão pequeno|pequeno cão|cãozinho) está (debaixo da|por baixo da|sob a) cadeira."
+    ],
+    "explanation": "[[Sub]] é «debaixo de». Quando a frase começa pelo lugar, [[este]] vale muitas vezes por «há»."
+  },
+  {
+    "id": "a1-u05.ex.060",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u05.v.acasa", "a1-u05.v.sufragerie"],
+      "grammar": []
+    },
+    "template": "— Unde este Nuno?\n— Este {1}, în sufragerie.",
+    "translation": "— Onde está o Nuno?\n— Está em casa, na sala.",
+    "options": [
+      {
+        "id": "a",
+        "text": "casă",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "acasă",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "în casa",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Casă]] sozinho é só «casa». «Em casa» é [[acasă]], numa palavra e sem [[în]]."
+  },
+  {
+    "id": "a1-u05.ex.061",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": [
+        "a1-u05.v.garsoniera",
+        "a1-u05.v.modern",
+        "a1-u05.v.televizor",
+        "a1-u05.v.canapea",
+        "a1-u05.v.dulap"
+      ],
+      "grammar": []
+    },
+    "prompt": "Garsonieră în Cluj:\nmică, dar modernă,\npat, dulap, televizor.\nNu are canapea.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "O estúdio é grande e tem sofá.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "O estúdio tem sofá, mas não tem cama.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "O estúdio tem cama e televisão, mas não tem sofá.",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Nu are canapea]] é «não tem sofá». O que tem vem antes: cama, armário e televisão. [[Mică]] é «pequena»."
+  },
+  {
+    "id": "a1-u05.ex.062",
+    "type": "translation",
+    "trains": {
+      "vocab": [
+        "a1-u05.v.aici",
+        "a1-u05.v.bucatarie",
+        "a1-u05.v.pe",
+        "a1-u05.v.cana",
+        "a1-u05.v.vechi"
+      ],
+      "grammar": ["a1-u05.g.ha", "a1-u05.g.lugar"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Estou aqui, na cozinha. Na mesa há uma caneca velha.",
+    "answers": [
+      "Sunt aici, în bucătărie. Pe masă este o cană veche.",
+      "(Eu )sunt aici, (în|la) bucătărie. Pe masă (este|e|există|se află) o cană veche.",
+      "(Eu )sunt aici, (în|la) bucătărie. (Este|E|Există) o cană veche pe masă.",
+      "(Eu )sunt aici, (în|la) bucătărie. (Este|E|Există) pe masă o cană veche.",
+      "(Eu )sunt (în|la) bucătărie, aici. Pe masă (este|e|există|se află) o cană veche.",
+      "(Eu )sunt (în|la) bucătărie, aici. (Este|E|Există) o cană veche pe masă.",
+      "(Eu )sunt aici, (în|la) bucătărie. O cană veche (este|e|se află) pe masă."
+    ],
+    "explanation": "«Em» muda conforme o lugar: [[în]] para dentro da cozinha, [[pe]] para cima da mesa. Os dois nomes ficam sem artigo. [[Cană]] é feminino: [[veche]]."
+  },
+  {
+    "id": "a1-u05.ex.063",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a1-u05.v.langa", "a1-u05.v.pat", "a1-u05.v.lampa", "a1-u05.v.nou"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Lângă pat sunt două lămpi noi.",
+      "source": "Ao lado da cama há dois candeeiros novos."
+    },
+    "alternatives": ["Lângă pat sunt (două|2) lămpi noi."],
+    "explanation": "[[Lămpi]] e [[noi]] estão no plural. Aqui [[noi]] não é «nós»: é «novos»."
+  },
+  {
+    "id": "a1-u05.ex.064",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u05.v.in", "a1-u05.v.sufragerie"],
+      "grammar": []
+    },
+    "prompt": "Telefonam-te e perguntam onde estás. Estás na sala. O que respondes?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sunt pe sufragerie.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Sunt în sufragerie.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Sunt din sufragerie.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Sunt în baie.",
+        "correct": false
+      }
+    ],
+    "explanation": "Estás dentro da sala: [[în]]. [[Pe]] é para cima de uma coisa e [[din]] diz de onde alguém é."
+  },
+  {
+    "id": "a1-u05.ex.065",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u05.v.fereastra"],
+      "grammar": ["a1-u05.g.ha"]
+    },
+    "template": "În cameră {1} trei ferestre.",
+    "translation": "No quarto há três janelas.",
+    "options": [
+      {
+        "id": "a",
+        "text": "sunt",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "este",
+        "correct": false
+      }
+    ],
+    "explanation": "São três janelas, por isso o verbo vai para o plural."
+  },
+  {
+    "id": "a1-u05.ex.066",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u05.v.masa",
+        "a1-u05.v.pat",
+        "a1-u05.v.usa",
+        "a1-u05.v.scaun",
+        "a1-u05.v.dulap",
+        "a1-u05.v.cana"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "masă",
+        "source": "mesa"
+      },
+      {
+        "target": "pat",
+        "source": "cama"
+      },
+      {
+        "target": "ușă",
+        "source": "porta"
+      },
+      {
+        "target": "scaun",
+        "source": "cadeira"
+      },
+      {
+        "target": "dulap",
+        "source": "armário"
+      },
+      {
+        "target": "cană",
+        "source": "caneca"
+      }
+    ],
+    "explanation": "Três palavras enganam um português: [[masă]] não é «massa», [[pat]] não é «pato» e [[cană]] não é «cana»."
+  },
+  {
+    "id": "a1-u05.ex.067",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u05.v.bucatarie", "a1-u05.v.masa", "a1-u05.v.mare"],
+      "grammar": ["a1-u05.g.ha"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Na cozinha há uma mesa grande.",
+    "answers": [
+      "În bucătărie este o masă mare.",
+      "(În|La) bucătărie (este|e|există|se află) o masă mare.",
+      "(Este|E|Există) o masă mare (în|la) bucătărie.",
+      "(Este|E|Există) (în|la) bucătărie o masă mare.",
+      "O masă mare (este|e|se află) (în|la) bucătărie."
+    ],
+    "explanation": "É uma só mesa: [[este]]. «Na cozinha» é [[în bucătărie]], sem artigo. [[Mare]] vem depois do nome e é igual no feminino."
+  },
+  {
+    "id": "a1-u05.ex.068",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u05.v.nou"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "lemma": "nou",
+    "instruction": "Completa com a forma certa do adjetivo.",
+    "cells": [
+      {
+        "label": "un telefon…",
+        "answers": ["nou", "un telefon nou"]
+      },
+      {
+        "label": "o cană…",
+        "answers": ["nouă", "o cană nouă"]
+      },
+      {
+        "label": "doi colegi…",
+        "answers": ["noi", "doi colegi noi"]
+      },
+      {
+        "label": "două scaune…",
+        "answers": ["noi", "două scaune noi"]
+      }
+    ],
+    "explanation": "No singular, o feminino junta [[ă]]. No plural há uma só forma, igual à palavra que quer dizer «nós»."
+  },
+  {
+    "id": "a1-u05.ex.069",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u05.v.aici", "a1-u05.v.langa", "a1-u05.v.usa"],
+      "grammar": ["a1-u05.g.lugar"]
+    },
+    "transcript": [
+      {
+        "target": "Unde este Sofia?",
+        "source": "Onde está a Sofia?"
+      },
+      {
+        "target": "Nu este în cameră și nu este în baie.",
+        "source": "Não está no quarto e não está na casa de banho."
+      },
+      {
+        "target": "Este aici, lângă ușă, cu un câine!",
+        "source": "Está aqui, ao lado da porta, com um cão!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "a1-u05.ex.069.q1",
+        "question": "Onde está a Sofia?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No quarto",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Na casa de banho",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Ao lado da porta",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "a1-u05.ex.069.q2",
+        "question": "Com quem está?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Com um cão",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Com um gato",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Com uma criança",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "As duas primeiras hipóteses são negadas com [[nu]]. A resposta certa vem no fim: [[aici, lângă ușă]]."
+  },
+  {
+    "id": "a1-u05.ex.070",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u05.v.masa", "a1-u05.v.pe"],
+      "grammar": ["a1-u05.g.lugar"]
+    },
+    "template": "Am două cărți pe {1}.",
+    "translation": "Tenho dois livros na mesa.",
+    "options": [
+      {
+        "id": "a",
+        "text": "masa",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "mese",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "masă",
+        "correct": true
+      }
+    ],
+    "explanation": "Depois de [[pe]], o nome sozinho não leva artigo. [[Masa]] já tem artigo e [[mese]] é plural."
+  },
+  {
+    "id": "a1-u05.ex.071",
+    "type": "wordBank",
+    "trains": {
+      "vocab": [
+        "a1-u05.v.casa",
+        "a1-u05.v.vechi",
+        "a1-u05.v.dar",
+        "a1-u05.v.foarte",
+        "a1-u05.v.bun"
+      ],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "prompt": "É uma casa velha, mas muito boa.",
+    "bank": ["dar", "casă", "foarte", "și", "este", "o", "vechi", "veche", "bun", "bună"],
+    "answers": [["este", "o", "casă", "veche", "dar", "foarte", "bună"]],
+    "sentence": "Este o casă veche, dar foarte bună.",
+    "explanation": "[[Casă]] é feminino: pede [[veche]] e [[bună]]. «Mas» é [[dar]]."
+  },
+  {
+    "id": "a1-u05.ex.072",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u05.v.sub", "a1-u05.v.pat", "a1-u05.v.vechi"],
+      "grammar": ["a1-u05.g.ha"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Sub pat sunt două genți vechi.",
+    "answers": [
+      "Debaixo da cama há duas malas velhas.",
+      "(Debaixo da|Por baixo da|Sob a) cama (há|estão) duas (malas|bolsas|carteiras) (velhas|antigas).",
+      "(Debaixo da|Por baixo da|Sob a) cama (há|estão) dois sacos (velhos|antigos).",
+      "(Há|Estão) duas (malas|bolsas|carteiras) (velhas|antigas) (debaixo da|por baixo da|sob a) cama.",
+      "(Há|Estão) dois sacos (velhos|antigos) (debaixo da|por baixo da|sob a) cama.",
+      "Duas (malas|bolsas|carteiras) (velhas|antigas) estão (debaixo da|por baixo da|sob a) cama.",
+      "Dois sacos (velhos|antigos) estão (debaixo da|por baixo da|sob a) cama."
+    ],
+    "explanation": "[[Sub pat]] é «debaixo da cama» e [[genți]] é o plural de [[geantă]]. [[Sunt]] vale aqui por «há»."
+  },
+  {
+    "id": "a1-u05.ex.073",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u05.v.in", "a1-u05.v.pe", "a1-u05.v.langa", "a1-u05.v.canapea"],
+      "grammar": ["a1-u05.g.lugar"]
+    },
+    "template": "Pufi nu este {1} dulap. Este {2} canapea, {3} Matei.",
+    "translation": "O Pufi não está no armário. Está no sofá, ao lado do Matei.",
+    "blanks": [
+      {
+        "answers": ["în"]
+      },
+      {
+        "answers": ["pe"]
+      },
+      {
+        "answers": ["lângă", "alături de"]
+      }
+    ],
+    "explanation": "Dentro do armário é [[în]] e em cima do sofá é [[pe]]. «Ao lado de» é [[lângă]]."
+  },
+  {
+    "id": "a1-u05.ex.074",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u05.v.apartament", "a1-u05.v.mic", "a1-u05.v.dar", "a1-u05.v.modern"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "É um apartamento pequeno, mas moderno.",
+    "answers": [
+      "Este un apartament mic, dar modern.",
+      "(Este|E) un apartament mic, (dar|însă) (este |e |)modern."
+    ],
+    "explanation": "[[Apartament]] é neutro e no singular pede as formas do masculino: [[mic]], [[modern]]."
+  },
+  {
+    "id": "a1-u05.ex.075",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u05.v.apartament", "a1-u05.v.baie", "a1-u05.v.mobilat"],
+      "grammar": []
+    },
+    "prompt": "Apartament în Timișoara:\ntrei camere, două băi,\nbucătărie mică.\nNu este mobilat.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tem duas casas de banho e não está mobilado.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Tem três casas de banho e está mobilado.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Tem uma cozinha grande e não está mobilado.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Două băi]] são duas casas de banho. A cozinha é [[mică]], e [[nu este mobilat]] quer dizer que vem sem móveis."
+  }
+]

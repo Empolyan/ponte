@@ -113,6 +113,13 @@
 - Abre quando se chega ao fim do nível e fica fora da sequência do curso: não tranca o nível seguinte. Os exercícios não entram na revisão diária, mas as respostas contam para a memória das palavras.
 - No A1, a parte de ler usa `multipleChoice` com o texto no enunciado. O tipo `reading` só chega no B1.
 
+## ADR-022 — Escrever dentro da frase
+
+2026-12-25. Num telemóvel, com o teclado aberto, a frase por completar e os campos por baixo não cabiam no ecrã ao mesmo tempo. **Decisão:**
+
+- Nos exercícios de completar, a lacuna é o próprio campo e cresce com o que se escreve. A letra desce com o comprimento da frase e não muda ao verificar. As conjugações mantêm um campo por forma, porque são tabelas.
+- O que se escreveu e ainda não se verificou guarda-se em `sessionStorage`, só para o exercício que está no ecrã. É uma exceção ao `StorageAdapter`, como a cópia do tema (ADR-010): não é progresso, e perde-se ao fechar o separador.
+
 ## ADR-023 — A página só corre código da própria app
 
 2026-12-26. A app não tem servidor nem contas, mas um script de fora podia ler o progresso ou mudar o que se vê. **Decisão:** uma Content-Security-Policy, escrita na página ao compilar, só deixa correr os ficheiros da app e não a deixa falar com outros sites. As ações do CI ficam presas a um commit exato, e o Dependabot propõe as atualizações. **Consequência:** qualquer serviço ou script externo novo obriga a mudar a regra em `vite.config.ts`. O GitHub Pages não deixa escolher cabeçalhos, por isso não dá para impedir que outro site mostre a app dentro de uma moldura. O APK fica sem a regra: em telemóveis antigos, o Capacitor põe um script seu na página.

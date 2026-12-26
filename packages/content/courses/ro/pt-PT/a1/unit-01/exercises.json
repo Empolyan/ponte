@@ -876,7 +876,14 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Como te chamas?",
-    "answers": ["Cum te numești?", "Tu cum te numești?", "Cum te numești tu?", "Cum te cheamă?"],
+    "answers": [
+      "Cum te numești?",
+      "Tu cum te numești?",
+      "Cum te numești tu?",
+      "Cum te cheamă?",
+      "Pe tine cum te cheamă?",
+      "Cum te cheamă pe tine?"
+    ],
     "explanation": "«Como te chamas?» é [[cum te numești?]] O som «ch» escreve-se [[ș]]."
   },
   {

@@ -31,8 +31,10 @@ function readUnit(folder: string): Unit {
     lessons: part('lessons'),
   });
 }
+/** O curso todo, só para procurar nele os casos mais difíceis. */
+export const allUnits = course.levels[0]?.units.map(readUnit) ?? [];
 /** As primeiras unidades. Chegam para tudo, e o tempo dos testes não cresce com o curso. */
-export const units = (course.levels[0]?.units ?? []).slice(0, 4).map(readUnit);
+export const units = allUnits.slice(0, 4);
 const exercises = new Map(
   units.flatMap((unit) => unit.exercises).map((exercise) => [exercise.id, exercise]),
 );

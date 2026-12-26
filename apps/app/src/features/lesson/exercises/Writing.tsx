@@ -1,5 +1,4 @@
 import { useLingui } from '@lingui/react';
-import { useState } from 'react';
 import { useCourseLanguage } from '../../../components/courseLanguage.ts';
 import { parseLetterHint } from '../../../components/parseLetterHint.ts';
 import { LetterHint, LetterHintText } from '../../../components/LetterHint.tsx';
@@ -9,6 +8,7 @@ import { baseLanguage, languageName } from '../../../i18n/index.ts';
 import { ListenButtons } from '../../speech/ListenButtons.tsx';
 import { ExerciseFrame } from '../ExerciseFrame.tsx';
 import { useStep, type ExerciseOf } from '../step.ts';
+import { useDraft } from '../useDraft.ts';
 import { WrittenAnswer } from '../WrittenAnswer.tsx';
 import { CannotListen, SoundGate } from './SoundGate.tsx';
 
@@ -18,7 +18,7 @@ export function Translation({ exercise }: { exercise: ExerciseOf<'translation'> 
   const { i18n } = useLingui();
   const { target, source } = useCourseLanguage();
   const { grade } = useStep();
-  const [text, setText] = useState('');
+  const { text, setText } = useDraft(exercise);
   const { type, prompt, direction } = exercise;
   const isTarget = direction === 'sourceToTarget';
   const language = languageName(isTarget ? target.code : baseLanguage(source), i18n.locale);
@@ -65,7 +65,7 @@ export function Recall({ exercise }: { exercise: ExerciseOf<'fillBlanks'> }) {
   const { i18n } = useLingui();
   const { target, source } = useCourseLanguage();
   const { grade } = useStep();
-  const [text, setText] = useState('');
+  const { text, setText } = useDraft(exercise);
   const { type, translation, blanks } = exercise;
   const field = grade?.fields[0];
   const hint = parseLetterHint(blanks[0]?.hint ?? '');
@@ -107,7 +107,7 @@ export function Dictation({ exercise }: { exercise: ExerciseOf<'dictation'> }) {
   const { i18n } = useLingui();
   const { source } = useCourseLanguage();
   const { grade } = useStep();
-  const [text, setText] = useState('');
+  const { text, setText } = useDraft(exercise);
   const { type, phrase } = exercise;
   const field = grade?.fields[0];
   const instruction = i18n._('exercise.dictation');

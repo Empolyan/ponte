@@ -68,7 +68,7 @@ async function answer(isRight = true, scope = document.body) {
   if (title === 'Escolhe a forma certa.') {
     await userEvent.click(here.getByRole('radio', { name: isRight ? 'un' : 'o' }));
   } else if (title === 'Escreve o que ouves.') {
-    await userEvent.click(here.getByRole('button', { name: 'Ouvir' }));
+    await userEvent.click(here.getByRole('button', { name: /^Ouvir / }));
     await userEvent.type(here.getByRole('textbox'), synth.spoken.at(-1)?.text ?? '');
   } else {
     const asked = words.find(
