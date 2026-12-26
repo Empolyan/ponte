@@ -18,7 +18,7 @@ export function FillBlanks({ exercise }: { exercise: ExerciseOf<'fillBlanks'> })
   const { source } = useCourseLanguage();
   const { grade } = useStep();
   const { type, template, translation, blanks } = exercise;
-  const { texts, setText, isComplete } = useDraft(exercise, blanks.length);
+  const { texts, setText, isComplete, isPartial, enterKeyHint } = useDraft(exercise, blanks.length);
   const answers = grade?.fields.map(({ answer }) => answer);
   const label = (index: number) =>
     blanks.length === 1
@@ -34,7 +34,8 @@ export function FillBlanks({ exercise }: { exercise: ExerciseOf<'fillBlanks'> })
       exercise={exercise}
       instruction={i18n._('exercise.fillBlanks')}
       response={isComplete ? { type, texts } : null}
-      blank={{ type, texts: blanks.map(() => '') }}
+      blank={{ type, texts }}
+      isPartial={isPartial}
       listen={answers ? fillTemplate(template, answers).split('\n') : null}
     >
       <div className="my-auto pt-4 pb-6">
@@ -63,6 +64,7 @@ export function FillBlanks({ exercise }: { exercise: ExerciseOf<'fillBlanks'> })
                     label={label(index)}
                     hint={blanks[index]?.hint}
                     maxLength={MAX_LENGTH}
+                    enterKeyHint={enterKeyHint(index)}
                     value={texts[index] ?? ''}
                     onChange={(text) => {
                       setText(text, index);
@@ -90,13 +92,14 @@ export function Inflection({ exercise }: { exercise: ExerciseOf<'inflection'> })
   const { source } = useCourseLanguage();
   const { grade } = useStep();
   const { type, lemma, instruction, cells } = exercise;
-  const { texts, setText, isComplete } = useDraft(exercise, cells.length);
+  const { texts, setText, isComplete, isPartial, enterKeyHint } = useDraft(exercise, cells.length);
   return (
     <ExerciseFrame
       exercise={exercise}
       instruction={<span lang={source}>{instruction}</span>}
       response={isComplete ? { type, texts } : null}
-      blank={{ type, texts: cells.map(() => '') }}
+      blank={{ type, texts }}
+      isPartial={isPartial}
       listen={
         grade?.fields.map(({ answer }, index) => {
           const cell = cells[index];
@@ -128,6 +131,7 @@ export function Inflection({ exercise }: { exercise: ExerciseOf<'inflection'> })
               isTarget
               hasKeys={false}
               maxLength={MAX_LENGTH}
+              enterKeyHint={enterKeyHint(index)}
               label={<SideText text={label} side={labelSide} />}
               value={texts[index] ?? ''}
               onChange={(text) => {

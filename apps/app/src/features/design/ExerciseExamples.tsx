@@ -181,6 +181,7 @@ export function FieldResultsExample({ demo }: { demo: Demo }) {
     answer,
     side: 'target',
     words: [],
+    differences: [],
   });
   return (
     <FieldResults

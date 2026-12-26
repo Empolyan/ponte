@@ -1,6 +1,7 @@
 import { useLingui } from '@lingui/react';
 import type { FieldGrade } from '@ponte/core';
 import type { ReactNode } from 'react';
+import { DifferenceNote } from './DifferenceNote.tsx';
 import { Icon } from './Icon.tsx';
 import { SideText } from './SideText.tsx';
 
@@ -22,7 +23,7 @@ export function FieldResults({ label, rows }: FieldResultsProps) {
   };
   return (
     <ul aria-label={label} className="border-ink border-t-2">
-      {rows.map(({ label: name, field: { result, given, answer, side } }, index) => (
+      {rows.map(({ label: name, field: { result, given, answer, side, differences } }, index) => (
         <li key={index} className="border-rule @container flex gap-3 border-b py-3">
           <span className={`mt-0.5 ${tones[result]}`}>
             <Icon name={result} label={names[result]} />
@@ -31,13 +32,25 @@ export function FieldResults({ label, rows }: FieldResultsProps) {
             <div className="flex flex-wrap items-baseline justify-between gap-x-4">
               <span className="text-ink-soft">{name}</span>{' '}
               <span className="font-strong">
-                <SideText text={answer} side={side} size="index" />
+                <SideText
+                  text={answer}
+                  side={side}
+                  size="index"
+                  differences={differences.filter(({ kind }) => kind !== 'extra')}
+                />
               </span>
             </div>
             {result !== 'correct' && (
               <p className="text-note text-ink-soft">
                 {given ? i18n._('feedback.given') : i18n._('feedback.noAnswer')}{' '}
-                {given && <SideText text={given} side={side} />}
+                {given && (
+                  <SideText
+                    text={given}
+                    side={side}
+                    differences={differences.filter(({ kind }) => kind === 'extra')}
+                  />
+                )}{' '}
+                <DifferenceNote isExtraStruck differences={differences} side={side} />
               </p>
             )}
           </div>

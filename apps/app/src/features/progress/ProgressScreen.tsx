@@ -1,5 +1,6 @@
 import { useLingui } from '@lingui/react';
 import { itemState, LEARNED_INTERVAL, minutesByDay, reviewForecast } from '@ponte/core';
+import { Fragment } from 'react';
 import { EmptyState } from '../../components/EmptyState.tsx';
 import { Page } from '../../components/Page.tsx';
 import { ProgressThread } from '../../components/ProgressThread.tsx';
@@ -13,6 +14,7 @@ import { FORECAST_DAYS } from '../review/todayReview.ts';
 import { useAgenda } from '../review/useAgenda.ts';
 import { ScreenHeader } from '../shell/ScreenHeader.tsx';
 import { useProgress, useToday } from './progress.ts';
+import { useScoreFormat } from './useScoreFormat.ts';
 import { WeekChart } from './WeekChart.tsx';
 
 export function ProgressScreen() {
@@ -20,7 +22,8 @@ export function ProgressScreen() {
   const progress = useProgress();
   const agenda = useAgenda();
   const today = useToday();
-  const { units } = usePath();
+  const { units, exams } = usePath();
+  const formatScore = useScoreFormat();
   const goal = usePreferences().preferences.dailyGoalMinutes;
   const week = minutesByDay(progress, today, 7);
   const total = week.reduce((sum, minutes) => sum + minutes, 0);
@@ -70,6 +73,20 @@ export function ProgressScreen() {
               {new Intl.NumberFormat(i18n.locale, { style: 'percent' }).format(right / answered)}
             </StatRow>
           )}
+          {exams.map(({ id, level, best }) => {
+            if (best === null) return null;
+            const last = progress.lessons[id]?.last?.score ?? best;
+            return (
+              <Fragment key={id}>
+                <StatRow label={i18n._('progress.examBest', { level })}>
+                  {formatScore(best)}
+                </StatRow>
+                <StatRow label={i18n._('progress.examLast', { level })}>
+                  {formatScore(last)}
+                </StatRow>
+              </Fragment>
+            );
+          })}
           <StatRow label={i18n._('progress.totalTime')}>
             {i18n._('progress.duration', {
               hours: Math.floor(totalMinutes / 60),

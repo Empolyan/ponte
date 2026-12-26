@@ -5,7 +5,7 @@ import { createRootRouteWithContext, Outlet, useLocation, useRouter } from '@tan
 import { useEffect } from 'react';
 import { CourseLanguageContext } from '../components/courseLanguage.ts';
 import { NotFoundScreen } from '../components/StatusScreens.tsx';
-import { courseQuery, openUnitRefs, unitQuery, useCourse } from '../features/course/content.ts';
+import { courseQuery, loadOpen, useCourse } from '../features/course/content.ts';
 import { ProgressContext } from '../features/progress/progress.ts';
 import type { ProgressStore } from '../features/progress/progressStore.ts';
 import { SaveNotice } from '../features/progress/SaveNotice.tsx';
@@ -23,15 +23,14 @@ interface RouterContext {
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   loader: async ({ context: { queryClient, progress } }) => {
-    const [{ refs }] = await Promise.all([
+    const [course] = await Promise.all([
       queryClient.query(courseQuery),
       progress.load(),
       // Uma revisão a meio aparece no Início e em «Rever».
       progress.loadSession(DAILY_REVIEW_ID),
     ]);
-    // As unidades abertas ficam prontas antes do primeiro ecrã.
-    const open = openUnitRefs(refs, progress.getState().progress);
-    await Promise.all(open.map((ref) => queryClient.query(unitQuery(ref))));
+    // O que está aberto fica pronto antes do primeiro ecrã.
+    await loadOpen(queryClient, course, progress.getState().progress);
   },
   staleTime: Infinity,
   pendingComponent: Pending,

@@ -77,6 +77,15 @@ export const samples = {
     translation: 'Olá! Chamo-me Rita.',
     blanks: [{ answers: ['Bună'], hint: 'acaba em ă' }, { answers: ['Mă'] }],
   },
+  fillPhrases: {
+    id: 't-u01.ex.phrases',
+    type: 'fillBlanks',
+    trains,
+    explanation,
+    template: 'Ei {1} aici, voi {2} și eu {3}.',
+    translation: 'Eles saem aqui, vocês descem e eu saio.',
+    blanks: [{ answers: ['se dau jos'] }, { answers: ['coborâți'] }, { answers: ['cobor'] }],
+  },
   matchPairs: {
     id: 't-u01.ex.pairs',
     type: 'matchPairs',

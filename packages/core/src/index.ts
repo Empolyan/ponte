@@ -7,7 +7,17 @@ export * from './language/characters.ts';
 export * from './schemas/demo.ts';
 export * from './language/marks.ts';
 export * from './answers/gradeText.ts';
-export * from './answers/gradeWritten.ts';
+export {
+  gradeWritten,
+  type AnswerResult,
+  type LetterSign,
+  type MissingMark,
+  type TargetLanguage,
+  type WordIssue,
+  type WritingLanguage,
+  type WrittenGrade,
+} from './answers/gradeWritten.ts';
+export type { WordDifference } from './answers/differences.ts';
 export { expandVariants } from './answers/variants.ts';
 export * from './answers/gradeExercise.ts';
 export {
