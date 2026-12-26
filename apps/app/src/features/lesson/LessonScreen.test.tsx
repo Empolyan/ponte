@@ -32,6 +32,14 @@ const returnToTab = () =>
   });
 
 describe('toque duplo', () => {
+  // O relógio dos eventos só anda quando o teste manda: um computador lento não afasta os toques.
+  let now = 1000;
+  beforeEach(() => {
+    vi.spyOn(Event.prototype, 'timeStamp', 'get').mockImplementation(() => now);
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
   const touch = (name: string) =>
     userEvent.pointer({ keys: '[TouchA]', target: screen.getByRole('button', { name }) });
   const words = (id: string, item: string) => ({ id, type: 'vocab', items: [item] });
@@ -44,6 +52,15 @@ describe('toque duplo', () => {
     await touch('Continuar');
     expect(screen.getByText('Ainda não.')).toBeVisible();
     await press('Continuar');
+    expect(screen.queryByText('Ainda não.')).toBeNull();
+  });
+
+  it('um segundo toque com tempo para ler continua', async () => {
+    await renderLesson(testUnit('multipleChoice', 'chooseForm'));
+    await choose('Adeus!');
+    await touch('Verificar');
+    now += 400;
+    await touch('Continuar');
     expect(screen.queryByText('Ainda não.')).toBeNull();
   });
 
@@ -60,7 +77,7 @@ describe('toque duplo', () => {
     const { router } = await renderLesson(testUnit('multipleChoice'));
     await answer('Olá!');
     // O tempo de ler o resultado.
-    await new Promise((resolve) => setTimeout(resolve, 450));
+    now += 1000;
     const main = within(screen.getByRole('main'));
     const next = () => main.getByRole('link', { name: 'Voltar ao início' });
     await touch('Continuar');
