@@ -120,8 +120,8 @@
     "comparison": "Em português fazemos isto com «milhão» e «dezena»: «um milhão **de** pessoas», «duas dezenas **de** anos». O romeno faz o mesmo com todos os números de vinte a cem.",
     "tables": [
       {
-        "caption": "Com e sem [[de]]",
-        "headers": ["Número", "Sem [[de]]", "Com [[de]]"],
+        "caption": "Com e sem «[[de]]»",
+        "headers": ["Número", "Sem «[[de]]»", "Com «[[de]]»"],
         "rows": [
           ["de 1 a 19", "[[doi ani]], [[nouăsprezece ani]]", "—"],
           ["de 20 a 100", "—", "[[douăzeci de ani]], [[treizeci și doi de ani]]"]

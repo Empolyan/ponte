@@ -5,7 +5,7 @@
     "summary": "Depois de uma preposição, o nome de uma coisa ou de um lugar, quando está sozinho, não leva artigo: [[la gară]]. Com [[cu]], o meio de transporte leva-o: [[cu trenul]]. E, se o nome vier acompanhado de alguma coisa que diz qual é, o artigo também fica: [[la gara din Brașov]].",
     "explanation": [
       "A regra do nome sozinho já a conheces: [[la gară]], [[în oraș]], [[pe masă]].",
-      "[[Cu]] é diferente quando diz em que se viaja ou com que se faz uma coisa: [[cu trenul]], [[cu mașina]], [[cu pixul]]. O artigo está lá, mesmo sem se falar de nenhum comboio em especial. Quando diz de que maneira se faz, não há artigo: [[cu plăcere]]. Também não o há com o nome de uma pessoa nem com um ingrediente: [[cu Ana]], [[cu lapte]] («com leite»).",
+      "[[Cu]] é diferente quando diz em que se viaja ou com que instrumento se faz uma coisa: [[cu trenul]], [[cu mașina]], [[cu pixul]]. O artigo está lá, mesmo sem se falar de nenhum comboio em especial. Quando diz de que maneira se faz, não há artigo: [[cu plăcere]]. Também não o há com um nome próprio nem com um ingrediente: [[cu Ana]], [[cu lapte]] («com leite»).",
       "Um nome vem acompanhado quando outra palavra diz de qual se trata: [[la gara din Brașov]], [[lângă Parcul Central]], [[în camera mare]]."
     ],
     "comparison": "É quase o contrário do português. Nós dizemos «n**a** estação», com artigo, e «**de** comboio», sem ele. Em romeno, é [[la gară]] sem artigo e [[cu trenul]] com artigo.",
@@ -16,7 +16,7 @@
         "rows": [
           ["sozinho", "[[la gară]]", "na estação"],
           ["transporte, com [[cu]]", "[[cu trenul]]", "de comboio"],
-          ["nome de pessoa, com [[cu]]", "[[cu Ana]]", "com a Ana"],
+          ["nome próprio, com [[cu]]", "[[cu Ana]]", "com a Ana"],
           ["acompanhado", "[[la gara din Brașov]]", "na estação de Brașov"]
         ]
       }

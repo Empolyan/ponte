@@ -108,7 +108,7 @@ Os exemplos e as tabelas usam só palavras já dadas. Se a nota precisa de uma p
 
 Construções úteis ainda não ensinadas podem aparecer como **expressão fixa**, sem análise. Assinala-o no texto: «Por agora, aprende a frase inteira.»
 
-Marcação permitida nas explicações, títulos de notas e tabelas: `**negrito**`, `*itálico*` e `[[texto em romeno]]`. No curso, o romeno vai sempre dentro de `[[ ]]`, para receber a pronúncia certa. Uma palavra romena curta que também existe em português (_o, de, ou, ele, este, e_) lê-se como gralha no meio da frase: põe-lhe aspas, `«[[o]]»`, ou muda a frase. O mesmo para letras: «o «o» passa a «oa»».
+Marcação permitida nas explicações, títulos de notas e tabelas: `**negrito**`, `*itálico*` e `[[texto em romeno]]`. No curso, o romeno vai sempre dentro de `[[ ]]`, para receber a pronúncia certa. Uma palavra romena curta que também existe em português (_o, de, ou, ele, este, e_) lê-se como gralha no meio da frase: põe-lhe aspas, `«[[o]]»`, ou muda a frase. Vale também nas tabelas e nas legendas. O mesmo para letras: «o «o» passa a «oa»».
 
 Nas palavras em destaque, `[ ]` marca o que muda: `[o] cas[ă]`, `cas[e]`, `cas[a]`. Marca-se só o artigo e a terminação, mesmo quando o meio da palavra também muda: `frat[e]`, `fraț[i]`, `frate[le]`; `sor[ă]`, `suror[i]`, `sor[a]`. Se quase tudo ficar marcado, a cor deixa de ensinar. A mudança no meio explica-se numa nota, quando surpreende. Nos títulos das unidades marca-se só o artigo: `[O] familie`. Nas palavras, as marcas vão no campo `marks`, com as chaves `target` ou o nome da forma:
 

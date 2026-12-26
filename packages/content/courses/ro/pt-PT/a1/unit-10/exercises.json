@@ -1146,7 +1146,7 @@
       "Vă rog( frumos|), (un|1) (kilogram|kil|kilo|kg) de mere și (trei|3) portocale.",
       "(Un|1) (kilogram|kil|kilo|kg) de mere, vă rog( frumos|), și (trei|3) portocale.",
       "(Trei|3) portocale și (un|1) (kilogram|kil|kilo|kg) de mere, vă rog( frumos|).",
-      "(Vreau|Aș vrea) (un|1) (kilogram|kil|kilo|kg) de mere și (trei|3) portocale, vă rog( frumos|).",
+      "(Vreau|Aș vrea|Doresc|Aș dori) (un|1) (kilogram|kil|kilo|kg) de mere și (trei|3) portocale, vă rog( frumos|).",
       "1kg de mere și (trei|3) portocale, vă rog( frumos|)."
     ],
     "explanation": "[[Măr]] faz [[mere]] e [[portocală]] faz [[portocale]]. A medida pede «[[de]]», mas com três laranjas não há nada no meio."
@@ -1722,7 +1722,7 @@
         "answers": ["Poftă"]
       }
     ],
-    "explanation": "«Vens» é [[vii]], com dois [[i]], e responde-se com o mesmo verbo, [[vin]]. «Fome» é [[foame]]; «sede» é [[sete]]. O apetite é feminino e acaba em [[ă]]: [[poftă bună]]."
+    "explanation": "«Vens» é [[vii]], com dois [[i]], e responde-se com o mesmo verbo, [[vin]]. «Fome» é «[[foame]]»; «sede» é «[[sete]]». O apetite é feminino e acaba em [[ă]]: [[poftă bună]]."
   },
   {
     "id": "a1-u10.ex.059",

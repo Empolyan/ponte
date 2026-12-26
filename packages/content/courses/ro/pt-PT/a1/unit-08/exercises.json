@@ -745,7 +745,8 @@
       "Două bilete până la Iași, vă rog.",
       "(Vreau |Aș vrea |)(două|2) bilete (de tren |)(până la|la|spre|pentru|către) Iași, vă rog( frumos|).",
       "Vă rog( frumos|), (vreau |aș vrea |)(două|2) bilete (de tren |)(până la|la|spre|pentru|către) Iași.",
-      "(Două|2) bilete( de tren|), vă rog( frumos|), (până la|la|spre|pentru|către) Iași."
+      "(Două|2) bilete( de tren|), vă rog( frumos|), (până la|la|spre|pentru|către) Iași.",
+      "(Doresc|Aș dori) (două|2) bilete (de tren |)(până la|la|spre|pentru|către) Iași, vă rog( frumos|)."
     ],
     "explanation": "Em romeno, o bilhete vai «até» à cidade: [[până la Iași]]. [[Bilet]] é neutro e no plural pede [[două]]: [[două bilete]]."
   },
@@ -1929,7 +1930,8 @@
       "(Un|1) bilet (dus-întors|dus și întors|cu dus și întors), vă rog( frumos|), (până la|la|spre|pentru|către) Cluj.",
       "(Un|1) bilet (până la|la|spre|pentru|către) Cluj, vă rog( frumos|), (dus-întors|dus și întors|cu dus și întors).",
       "(Vreau|Aș vrea) (un|1) bilet (dus-întors|dus și întors|cu dus și întors) (până la|la|spre|pentru|către) Cluj, vă rog( frumos|).",
-      "(Vreau|Aș vrea) (un|1) bilet (până la|la|spre|pentru|către) Cluj, (dus-întors|dus și întors|cu dus și întors), vă rog( frumos|)."
+      "(Vreau|Aș vrea) (un|1) bilet (până la|la|spre|pentru|către) Cluj, (dus-întors|dus și întors|cu dus și întors), vă rog( frumos|).",
+      "(Doresc|Aș dori) (un|1) bilet (dus-întors|dus și întors|cu dus și întors) (până la|la|spre|pentru|către) Cluj, vă rog( frumos|)."
     ],
     "explanation": "«De ida e volta» é [[dus-întors]], com hífen e sem nenhum «de» antes. O bilhete vai «até» à cidade: [[până la Cluj]]. Na bilheteira usa-se a cortesia: [[vă rog]]."
   },
