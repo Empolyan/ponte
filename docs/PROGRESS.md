@@ -7,11 +7,31 @@
 | 2    | Design                     | Aprovada    |
 | 3    | Fatia vertical (unidade 1) | Aprovada    |
 | 4    | A1 completo                | Aprovada    |
-| 5    | Áudio                      | Por começar |
+| 5    | Áudio                      | Plano feito |
 | 6    | A2 completo                | Por começar |
 | 7    | B1 completo                | Por começar |
 | 8    | B2 completo                | Por começar |
 | 9    | Polimento final            | Por começar |
+
+## Fase 5 — Áudio (plano, por aprovar)
+
+**O que se sabe** (confirmado a 2026-12-26)
+
+- A voz `ro_RO-mihai-medium` é CC0: pode usar-se e publicar-se sem pedir licença. Vai na mesma para os créditos ([ficha da voz](https://huggingface.co/rhasspy/piper-voices/blob/main/ro/ro_RO/mihai/medium/MODEL_CARD)). É uma só voz, de homem, e é a única em romeno no repositório do Piper.
+- O Piper (`OHF-Voice/piper1-gpl`, 1.9.2) é GPL. Só corre no computador que gera os ficheiros: não entra na app.
+- O A1 tem cerca de 2 800 textos diferentes para ler. São uns 84 minutos e 20 a 25 MB em MP3 (estimativa, por medir). O curso todo pode passar dos 100 MB.
+
+| Entrega | Conteúdo                                                                                                         | Estado      |
+| ------- | ---------------------------------------------------------------------------------------------------------------- | ----------- |
+| 1       | Ouvir a voz: a unidade 1 e as frases mais difíceis (datas, horas, números, _copii_ e _copiii_), normal e devagar | Por começar |
+| 2       | Gerar o A1 sem repetir o que já existe, e verificar a pronúncia e os ficheiros que faltam                        | Por começar |
+| 3       | A app toca os ficheiros, guarda os das unidades abertas para usar sem internet e recorre à voz do dispositivo    | Por começar |
+
+**Decidido, se o plano for aprovado**
+
+- MP3, porque toca em todos os telemóveis, incluindo iPhones antigos.
+- O áudio só se descarrega quando a unidade abre. Quem começa não espera pelo curso inteiro.
+- Se a voz não convencer na entrega 1, a fase para aí e a app continua com a voz do dispositivo.
 
 ## Fase 4 — A1 completo (aprovada)
 
