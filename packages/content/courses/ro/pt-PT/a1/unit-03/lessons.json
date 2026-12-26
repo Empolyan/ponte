@@ -1,0 +1,393 @@
+[
+  {
+    "id": "a1-u03.l1",
+    "title": "Tens irmãos?",
+    "goal": "Dizer se tens um irmão ou uma irmã e perguntar o mesmo.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u03.l1.s01",
+        "type": "vocab",
+        "items": ["a1-u03.v.un", "a1-u03.v.frate", "a1-u03.v.sora"]
+      },
+      {
+        "id": "a1-u03.l1.s02",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.001"
+      },
+      {
+        "id": "a1-u03.l1.s03",
+        "type": "vocab",
+        "items": ["a1-u03.v.a-avea"]
+      },
+      {
+        "id": "a1-u03.l1.s04",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.002"
+      },
+      {
+        "id": "a1-u03.l1.s05",
+        "type": "grammar",
+        "note": "a1-u03.g.a-avea"
+      },
+      {
+        "id": "a1-u03.l1.s06",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.003"
+      },
+      {
+        "id": "a1-u03.l1.s07",
+        "type": "vocab",
+        "items": ["a1-u03.v.sau", "a1-u03.v.familie"]
+      },
+      {
+        "id": "a1-u03.l1.s08",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.004"
+      },
+      {
+        "id": "a1-u03.l1.s09",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.005"
+      },
+      {
+        "id": "a1-u03.l1.s10",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.006"
+      },
+      {
+        "id": "a1-u03.l1.s11",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.007"
+      },
+      {
+        "id": "a1-u03.l1.s12",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.008"
+      },
+      {
+        "id": "a1-u03.l1.s13",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.009"
+      },
+      {
+        "id": "a1-u03.l1.s14",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.010"
+      }
+    ]
+  },
+  {
+    "id": "a1-u03.l2",
+    "title": "Um cão, um gato e um filho",
+    "goal": "Usar «un» e «o» com pessoas e animais.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u03.l2.s01",
+        "type": "vocab",
+        "items": ["a1-u03.v.caine", "a1-u03.v.pisica", "a1-u03.v.animal"]
+      },
+      {
+        "id": "a1-u03.l2.s02",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.011"
+      },
+      {
+        "id": "a1-u03.l2.s03",
+        "type": "grammar",
+        "note": "a1-u03.g.generos"
+      },
+      {
+        "id": "a1-u03.l2.s04",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.012"
+      },
+      {
+        "id": "a1-u03.l2.s05",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.013"
+      },
+      {
+        "id": "a1-u03.l2.s06",
+        "type": "vocab",
+        "items": ["a1-u03.v.copil", "a1-u03.v.baiat", "a1-u03.v.fata"]
+      },
+      {
+        "id": "a1-u03.l2.s07",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.014"
+      },
+      {
+        "id": "a1-u03.l2.s08",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.015"
+      },
+      {
+        "id": "a1-u03.l2.s09",
+        "type": "dialogue",
+        "dialogue": "a1-u03.d.parque"
+      },
+      {
+        "id": "a1-u03.l2.s10",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.016"
+      },
+      {
+        "id": "a1-u03.l2.s11",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.017"
+      },
+      {
+        "id": "a1-u03.l2.s12",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.018"
+      },
+      {
+        "id": "a1-u03.l2.s13",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.019"
+      },
+      {
+        "id": "a1-u03.l2.s14",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.020"
+      },
+      {
+        "id": "a1-u03.l2.s15",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.021"
+      }
+    ]
+  },
+  {
+    "id": "a1-u03.l3",
+    "title": "De zero a cinco",
+    "goal": "Contar até cinco e perceber um código.",
+    "minutes": 9,
+    "steps": [
+      {
+        "id": "a1-u03.l3.s01",
+        "type": "vocab",
+        "items": ["a1-u03.v.zero", "a1-u03.v.unu", "a1-u03.v.doi"]
+      },
+      {
+        "id": "a1-u03.l3.s02",
+        "type": "vocab",
+        "items": ["a1-u03.v.trei", "a1-u03.v.patru", "a1-u03.v.cinci"]
+      },
+      {
+        "id": "a1-u03.l3.s03",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.022"
+      },
+      {
+        "id": "a1-u03.l3.s04",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.023"
+      },
+      {
+        "id": "a1-u03.l3.s05",
+        "type": "vocab",
+        "items": ["a1-u03.v.numar"]
+      },
+      {
+        "id": "a1-u03.l3.s06",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.024"
+      },
+      {
+        "id": "a1-u03.l3.s07",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.025"
+      },
+      {
+        "id": "a1-u03.l3.s08",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.026"
+      },
+      {
+        "id": "a1-u03.l3.s09",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.027"
+      },
+      {
+        "id": "a1-u03.l3.s10",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.028"
+      },
+      {
+        "id": "a1-u03.l3.s11",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.029"
+      },
+      {
+        "id": "a1-u03.l3.s12",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.030"
+      },
+      {
+        "id": "a1-u03.l3.s13",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.031"
+      }
+    ]
+  },
+  {
+    "id": "a1-u03.l4",
+    "title": "Pais, avós e casais",
+    "goal": "Apresentar a tua família mais próxima.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u03.l4.s01",
+        "type": "vocab",
+        "items": ["a1-u03.v.mama", "a1-u03.v.tata"]
+      },
+      {
+        "id": "a1-u03.l4.s02",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.032"
+      },
+      {
+        "id": "a1-u03.l4.s03",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.033"
+      },
+      {
+        "id": "a1-u03.l4.s04",
+        "type": "vocab",
+        "items": ["a1-u03.v.sot", "a1-u03.v.sotie", "a1-u03.v.bunic", "a1-u03.v.bunica"]
+      },
+      {
+        "id": "a1-u03.l4.s05",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.034"
+      },
+      {
+        "id": "a1-u03.l4.s06",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.035"
+      },
+      {
+        "id": "a1-u03.l4.s07",
+        "type": "dialogue",
+        "dialogue": "a1-u03.d.colegas"
+      },
+      {
+        "id": "a1-u03.l4.s08",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.036"
+      },
+      {
+        "id": "a1-u03.l4.s09",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.037"
+      },
+      {
+        "id": "a1-u03.l4.s10",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.038"
+      },
+      {
+        "id": "a1-u03.l4.s11",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.039"
+      },
+      {
+        "id": "a1-u03.l4.s12",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.040"
+      },
+      {
+        "id": "a1-u03.l4.s13",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.041"
+      }
+    ]
+  },
+  {
+    "id": "a1-u03.l5",
+    "title": "De seis a dez",
+    "goal": "Contar até dez, perceber um número de telefone e falar de pessoas.",
+    "minutes": 9,
+    "steps": [
+      {
+        "id": "a1-u03.l5.s01",
+        "type": "vocab",
+        "items": ["a1-u03.v.sase", "a1-u03.v.sapte", "a1-u03.v.opt"]
+      },
+      {
+        "id": "a1-u03.l5.s02",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.042"
+      },
+      {
+        "id": "a1-u03.l5.s03",
+        "type": "vocab",
+        "items": ["a1-u03.v.noua", "a1-u03.v.zece"]
+      },
+      {
+        "id": "a1-u03.l5.s04",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.043"
+      },
+      {
+        "id": "a1-u03.l5.s05",
+        "type": "grammar",
+        "note": "a1-u03.g.numeros"
+      },
+      {
+        "id": "a1-u03.l5.s15",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.072"
+      },
+      {
+        "id": "a1-u03.l5.s06",
+        "type": "dialogue",
+        "dialogue": "a1-u03.d.numero"
+      },
+      {
+        "id": "a1-u03.l5.s07",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.044"
+      },
+      {
+        "id": "a1-u03.l5.s08",
+        "type": "tip",
+        "title": "Números de telemóvel",
+        "body": "Os telemóveis romenos começam por 07, por isso vais ouvir muitas vezes [[zero, șapte]] no início. Se não tiveres a certeza do que ouviste, faz como o Bogdan: diz [[Scuze]] e repete os algarismos em tom de pergunta."
+      },
+      {
+        "id": "a1-u03.l5.s09",
+        "type": "vocab",
+        "items": ["a1-u03.v.om", "a1-u03.v.femeie"]
+      },
+      {
+        "id": "a1-u03.l5.s11",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.046"
+      },
+      {
+        "id": "a1-u03.l5.s10",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.045"
+      },
+      {
+        "id": "a1-u03.l5.s12",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.047"
+      },
+      {
+        "id": "a1-u03.l5.s13",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.048"
+      },
+      {
+        "id": "a1-u03.l5.s14",
+        "type": "exercise",
+        "exercise": "a1-u03.ex.049"
+      }
+    ]
+  }
+]

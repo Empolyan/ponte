@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useCourseLanguage } from '../../../components/courseLanguage.ts';
 import { FieldResults } from '../../../components/FieldResults.tsx';
 import { KeyedFields } from '../../../components/KeyedFields.tsx';
+import { SideText } from '../../../components/SideText.tsx';
 import { TargetText } from '../../../components/TargetText.tsx';
 import { TextField } from '../../../components/TextField.tsx';
 import { ExerciseFrame } from '../ExerciseFrame.tsx';
@@ -47,7 +48,7 @@ export function FillBlanks({ exercise }: { exercise: ExerciseOf<'fillBlanks'> })
           isResolved={grade !== null}
           isLive={grade === null}
         />
-        <p lang={source} className="mt-2 whitespace-pre-line">
+        <p lang={source} className="whitespace-pre-line">
           {translation}
         </p>
       </div>
@@ -91,7 +92,10 @@ export function Inflection({ exercise }: { exercise: ExerciseOf<'inflection'> })
       response={isComplete ? { type, texts } : null}
       blank={{ type, texts: cells.map(() => '') }}
       listen={
-        grade?.fields.map(({ answer }, index) => `${cells[index]?.label ?? ''} ${answer}`) ?? null
+        grade?.fields.map(({ answer }, index) => {
+          const cell = cells[index];
+          return cell?.labelSide === 'target' ? `${cell.label} ${answer}` : answer;
+        }) ?? null
       }
     >
       <div className="my-auto py-4">
@@ -101,19 +105,24 @@ export function Inflection({ exercise }: { exercise: ExerciseOf<'inflection'> })
         <FieldResults
           label={i18n._('feedback.fields')}
           rows={grade.fields.map((field, index) => ({
-            label: <TargetText text={cells[index]?.label ?? ''} />,
+            label: (
+              <SideText
+                text={cells[index]?.label ?? ''}
+                side={cells[index]?.labelSide ?? 'target'}
+              />
+            ),
             field,
           }))}
         />
       ) : (
         <KeyedFields>
-          {cells.map(({ label }, index) => (
+          {cells.map(({ label, labelSide }, index) => (
             <TextField
               key={index}
               isTarget
               hasKeys={false}
               maxLength={MAX_LENGTH}
-              label={<TargetText text={label} />}
+              label={<SideText text={label} side={labelSide} />}
               value={texts[index] ?? ''}
               onChange={(text) => {
                 setText(index, text);

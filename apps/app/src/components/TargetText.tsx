@@ -1,7 +1,15 @@
 import { useLingui } from '@lingui/react';
 import { Fragment, type CSSProperties } from 'react';
 import { useCourseLanguage } from './courseLanguage.ts';
-import { fitLines, longestWord, splitWords, type Piece, type Word } from './fitText.ts';
+import {
+  fitLines,
+  INLINE_SIZE,
+  isKeptTogether,
+  longestWord,
+  splitWords,
+  type Piece,
+  type Word,
+} from './fitText.ts';
 
 /** Largura máxima do texto gigante, em percentagem do espaço. Ex.: 37 → «O / familie». */
 const GIANT = { word: 29, title: 37, hero: 61.5 } as const;
@@ -72,10 +80,16 @@ export function TargetText({
     );
   }
 
-  if (size === 'inline' || size === 'inherit') {
-    // Ysabeau parece mais pequena do que Commissioner: no meio de uma frase cresce um pouco.
-    const fontSize =
-      size === 'inline' ? `min(1.1875em, ${100 / longestWord(words, gaps)}cqi)` : undefined;
+  if (size === 'inherit') {
+    return (
+      <Tag {...shared} className={`font-target ${weight}`}>
+        {joinWords(words, pieces)}
+      </Tag>
+    );
+  }
+  if (size === 'inline') {
+    // A altura da linha continua a ser a do parágrafo.
+    const fontSize = `min(${INLINE_SIZE}em, ${100 / longestWord(words, gaps)}cqi)`;
     return (
       <Tag {...shared} className={`font-target ${weight} leading-none`} style={{ fontSize }}>
         {joinWords(words, pieces)}
@@ -93,7 +107,7 @@ export function TargetText({
       className={`font-target ${weight} ${isBlock ? '@container block w-full' : ''}`}
     >
       <span
-        className={`target-flow ${isBlock ? 'block' : ''}`}
+        className="target-flow"
         style={
           {
             '--fit': longestWord(words, gaps),
@@ -119,7 +133,11 @@ const joinWords = (words: readonly Word[], render: (word: Word) => React.ReactNo
   words.map((word, index) => (
     <Fragment key={index}>
       {index > 0 && ' '}
-      {render(word)}
+      {isKeptTogether(word) ? (
+        <span className="whitespace-nowrap">{render(word)}</span>
+      ) : (
+        render(word)
+      )}
     </Fragment>
   ));
 

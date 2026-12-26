@@ -136,8 +136,8 @@ export const samples = {
     lemma: 'a fi',
     instruction: 'Escreve a forma certa do presente.',
     cells: [
-      { label: 'eu', answers: ['sunt'] },
-      { label: 'tu', answers: ['ești'] },
+      { label: 'eu', labelSide: 'target', answers: ['sunt'] },
+      { label: 'tu', labelSide: 'target', answers: ['ești'] },
     ],
   },
   speaking: {

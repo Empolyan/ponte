@@ -80,7 +80,7 @@ describe('tradução', () => {
     await renderLesson(testUnit('toTarget'));
     await type('A tua resposta', 'Am un frate si o soră{Enter}');
     expect(verdict('Quase certo.')).toBeVisible();
-    expect(screen.getByText('Falta a vírgula por baixo do «s».')).toBeVisible();
+    expect(screen.getByText(/^Falta a vírgula/)).toHaveTextContent('por baixo do «s»: «ș».');
     expect(screen.getByText('si', { selector: '.underline' })).toBeVisible();
     expect(report().texto).not.toContain('frate si o');
   });
@@ -100,7 +100,7 @@ describe('tradução', () => {
     expect(screen.getByRole('textbox')).toHaveAttribute('lang', 'pt-PT');
     await type('A tua resposta', 'tenho uma irma{Enter}');
     expect(verdict('Quase certo.')).toBeVisible();
-    expect(screen.getByText('Falta o til no «a».')).toBeVisible();
+    expect(screen.getByText(/^Falta o til/)).toHaveTextContent('no «a»: «ã».');
     expect(screen.getByText('Tenho uma irmã.')).toHaveAttribute('lang', 'pt-PT');
   });
 
@@ -161,7 +161,7 @@ describe('lacunas e conjugação', () => {
     expect(within(first as HTMLElement).getByRole('img', { name: 'Quase certo.' })).toBeVisible();
     expect(first).toHaveTextContent('A tua resposta: Buna');
     expect(within(last as HTMLElement).getByRole('img', { name: 'Certo.' })).toBeVisible();
-    expect(screen.getByText('Falta o arco por cima do «a».')).toBeVisible();
+    expect(screen.getByText(/^Falta o arco/)).toHaveTextContent('por cima do «a»: «ă».');
   });
 
   it('conjugação: certo e errado em cada forma', async () => {
@@ -208,6 +208,50 @@ describe('pares', () => {
   });
 });
 
+describe('pares só com o teclado', () => {
+  const column = (name: string) =>
+    within(screen.getByRole('list', { name })).getAllByRole('button');
+  const sourceOf = (target?: HTMLElement) => {
+    const pair = samples.matchPairs.pairs.find(
+      (entry) => entry.target === target?.textContent.trim(),
+    );
+    return screen.getByRole('button', { name: pair?.source ?? '' });
+  };
+  const pressKey = async (element?: HTMLElement) => {
+    element?.focus();
+    await userEvent.keyboard('{Enter}');
+  };
+
+  it('depois de cada par, o foco vai para a primeira palavra da esquerda por ligar', async () => {
+    await renderLesson(testUnit('matchPairs'));
+    const [first, second, third] = column('romeno');
+    // Um par errado não mexe no foco: a palavra está assinalada ali.
+    await pressKey(first);
+    await pressKey(sourceOf(second));
+    expect(sourceOf(second)).toHaveFocus();
+
+    await pressKey(third);
+    await pressKey(sourceOf(third));
+    expect(first).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await pressKey(sourceOf(first));
+    expect(second).toHaveFocus();
+    // O que já está feito fica fora do caminho do Tab.
+    await userEvent.tab();
+    expect(sourceOf(second)).toHaveFocus();
+  });
+
+  it('com o rato, o foco fica onde se carregou', async () => {
+    await renderLesson(testUnit('matchPairs'));
+    const [first] = column('romeno');
+    if (!first) throw new Error('Missing word');
+    await userEvent.click(first);
+    const source = sourceOf(first);
+    await userEvent.click(source);
+    expect(source).toHaveFocus();
+  });
+});
+
 describe('ouvir', () => {
   it('ditado: o texto só aparece depois da resposta', async () => {
     const { container } = await renderLesson(testUnit('dictation'));
@@ -248,7 +292,7 @@ describe('ouvir', () => {
     ).toBeVisible();
     expect(screen.queryByRole('textbox')).toBeNull();
     expect(report().item).toBe('t-u01.ex.dictation');
-    await press('Saltar todos os que precisam de som nesta lição');
+    await press('Saltar todos os que precisam de som');
     await choose('un');
     await press('Verificar');
     await press('Continuar');
@@ -264,6 +308,7 @@ describe('ouvir', () => {
     await press('Agora não posso ouvir');
     await press('Afinal posso ouvir');
     expect(screen.getByRole('textbox')).toBeInTheDocument();
+    expect(heading('Escreve o que ouves.')).toHaveFocus();
     await press('Agora não posso ouvir');
     await press('Saltar este exercício');
     expect(heading('Escolhe a forma certa.')).toBeInTheDocument();
@@ -288,6 +333,8 @@ describe('falar', () => {
     expect(screen.queryByRole('button', { name: 'Falar' })).toBeNull();
     await press('Aceito e quero falar');
     expect(starts).not.toHaveBeenCalled();
+    // O botão do acordo desapareceu: o foco passa para o que veio no lugar dele.
+    expect(screen.getByRole('button', { name: 'Falar' })).toHaveFocus();
     await press('Falar');
     expect(starts).toHaveBeenCalledWith('ro-RO');
     const heard = await screen.findByText('bună ziua');
@@ -313,6 +360,7 @@ describe('falar', () => {
     expect(screen.getByText('A frase é:').nextElementSibling).toHaveTextContent('Bună ziua!');
     answer = { heard: ['bună ziua'] };
     await press('Tentar outra vez');
+    expect(screen.getByRole('button', { name: 'Falar' })).toHaveFocus();
     await press('Falar');
     await screen.findByText('bună ziua');
     await press('Verificar');

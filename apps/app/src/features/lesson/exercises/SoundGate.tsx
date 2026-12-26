@@ -1,12 +1,12 @@
 import { useLingui } from '@lingui/react';
 import type { SupportedExercise } from '@ponte/core';
-import { createContext, use, useState, type ReactNode } from 'react';
+import { createContext, use, useEffect, useState, type ReactNode } from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { useCourseLanguage } from '../../../components/courseLanguage.ts';
 import { languageName } from '../../../i18n/index.ts';
+import { focusHeading } from '../../shell/screenTitle.ts';
 import { useVoice } from '../../speech/speech.ts';
-import { ReportLink } from '../ReportLink.tsx';
-import { exerciseText } from '../reportText.ts';
+import { ExerciseReportLink } from '../ReportLink.tsx';
 import { useStep } from '../step.ts';
 
 const GateContext = createContext<() => void>(() => undefined);
@@ -26,8 +26,13 @@ export function SoundGate({ exercise, instruction, children }: SoundGateProps) {
   const { target } = useCourseLanguage();
   const { grade, skip, skipSound } = useStep();
   const { status } = useVoice();
-  const [isQuiet, setIsQuiet] = useState(false);
+  /** `null` enquanto a pessoa não disser nada; `false` se mudou de ideias. */
+  const [isQuiet, setIsQuiet] = useState<boolean | null>(null);
   const isMissing = status === 'missing';
+  // Voltar atrás troca o ecrã todo: como num passo novo, o foco vai para o título.
+  useEffect(() => {
+    if (isQuiet === false) focusHeading();
+  }, [isQuiet]);
 
   if (grade || (!isMissing && !isQuiet)) {
     return (
@@ -51,7 +56,7 @@ export function SoundGate({ exercise, instruction, children }: SoundGateProps) {
         <p>{isMissing ? i18n._('sound.missing.body', { language }) : i18n._('sound.quiet.body')}</p>
       </div>
       <div className="flex flex-col items-center gap-2">
-        <Button autoFocus={isQuiet} onPress={skip}>
+        <Button autoFocus={isQuiet === true} onPress={skip}>
           {i18n._('sound.skip')}
         </Button>
         <Button variant="quiet" onPress={skipSound}>
@@ -67,7 +72,7 @@ export function SoundGate({ exercise, instruction, children }: SoundGateProps) {
             {i18n._('sound.back')}
           </Button>
         )}
-        <ReportLink id={exercise.id} text={exerciseText(exercise)} />
+        <ExerciseReportLink exercise={exercise} />
       </div>
     </div>
   );

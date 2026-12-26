@@ -1,0 +1,404 @@
+[
+  {
+    "id": "a1-u04.l1",
+    "title": "Tenho onze anos",
+    "goal": "Perguntar e dizer a idade, até aos catorze anos.",
+    "minutes": 9,
+    "steps": [
+      {
+        "id": "a1-u04.l1.s01",
+        "type": "vocab",
+        "items": ["a1-u04.v.an", "a1-u04.v.cat"]
+      },
+      {
+        "id": "a1-u04.l1.s02",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.001"
+      },
+      {
+        "id": "a1-u04.l1.s03",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.002"
+      },
+      {
+        "id": "a1-u04.l1.s04",
+        "type": "vocab",
+        "items": [
+          "a1-u04.v.unsprezece",
+          "a1-u04.v.doisprezece",
+          "a1-u04.v.treisprezece",
+          "a1-u04.v.paisprezece"
+        ]
+      },
+      {
+        "id": "a1-u04.l1.s05",
+        "type": "tip",
+        "title": "Um número em cima de dez",
+        "body": "Repara no fim de todos eles: [[-sprezece]]. À letra, [[unsprezece]] é «um sobre dez». Ouve bem o início, porque é só ele que muda."
+      },
+      {
+        "id": "a1-u04.l1.s06",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.003"
+      },
+      {
+        "id": "a1-u04.l1.s07",
+        "type": "dialogue",
+        "dialogue": "a1-u04.d.irmaos"
+      },
+      {
+        "id": "a1-u04.l1.s08",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.004"
+      },
+      {
+        "id": "a1-u04.l1.s09",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.005"
+      },
+      {
+        "id": "a1-u04.l1.s10",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.006"
+      },
+      {
+        "id": "a1-u04.l1.s11",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.007"
+      },
+      {
+        "id": "a1-u04.l1.s12",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.008"
+      },
+      {
+        "id": "a1-u04.l1.s13",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.009"
+      }
+    ]
+  },
+  {
+    "id": "a1-u04.l2",
+    "title": "Dois irmãos, duas irmãs",
+    "goal": "Pôr no plural pessoas e coisas do dia a dia.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u04.l2.s01",
+        "type": "vocab",
+        "items": ["a1-u04.v.carte", "a1-u04.v.cheie", "a1-u04.v.geanta"]
+      },
+      {
+        "id": "a1-u04.l2.s02",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.010"
+      },
+      {
+        "id": "a1-u04.l2.s03",
+        "type": "grammar",
+        "note": "a1-u04.g.plural"
+      },
+      {
+        "id": "a1-u04.l2.s05",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.012"
+      },
+      {
+        "id": "a1-u04.l2.s04",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.011"
+      },
+      {
+        "id": "a1-u04.l2.s15",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.075"
+      },
+      {
+        "id": "a1-u04.l2.s06",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.013"
+      },
+      {
+        "id": "a1-u04.l2.s07",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.014"
+      },
+      {
+        "id": "a1-u04.l2.s08",
+        "type": "vocab",
+        "items": ["a1-u04.v.cincisprezece", "a1-u04.v.saisprezece", "a1-u04.v.saptesprezece"]
+      },
+      {
+        "id": "a1-u04.l2.s09",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.015"
+      },
+      {
+        "id": "a1-u04.l2.s10",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.016"
+      },
+      {
+        "id": "a1-u04.l2.s11",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.017"
+      },
+      {
+        "id": "a1-u04.l2.s13",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.019"
+      },
+      {
+        "id": "a1-u04.l2.s14",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.020"
+      }
+    ]
+  },
+  {
+    "id": "a1-u04.l3",
+    "title": "Dois bilhetes, por favor!",
+    "goal": "Pedir e contar coisas com o plural dos neutros.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u04.l3.s01",
+        "type": "vocab",
+        "items": ["a1-u04.v.caiet", "a1-u04.v.pix", "a1-u04.v.lucru"]
+      },
+      {
+        "id": "a1-u04.l3.s02",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.021"
+      },
+      {
+        "id": "a1-u04.l3.s03",
+        "type": "vocab",
+        "items": ["a1-u04.v.bilet", "a1-u04.v.ceas", "a1-u04.v.pahar"]
+      },
+      {
+        "id": "a1-u04.l3.s04",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.022"
+      },
+      {
+        "id": "a1-u04.l3.s05",
+        "type": "grammar",
+        "note": "a1-u04.g.neutro"
+      },
+      {
+        "id": "a1-u04.l3.s07",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.024"
+      },
+      {
+        "id": "a1-u04.l3.s06",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.023"
+      },
+      {
+        "id": "a1-u04.l3.s08",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.025"
+      },
+      {
+        "id": "a1-u04.l3.s09",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.026"
+      },
+      {
+        "id": "a1-u04.l3.s10",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.027"
+      },
+      {
+        "id": "a1-u04.l3.s11",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.028"
+      },
+      {
+        "id": "a1-u04.l3.s12",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.029"
+      },
+      {
+        "id": "a1-u04.l3.s13",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.030"
+      },
+      {
+        "id": "a1-u04.l3.s14",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.031"
+      }
+    ]
+  },
+  {
+    "id": "a1-u04.l4",
+    "title": "Tenho trinta e quatro anos",
+    "goal": "Dizer a idade de um adulto, com o «de» no sítio certo.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u04.l4.s01",
+        "type": "vocab",
+        "items": ["a1-u04.v.optsprezece", "a1-u04.v.nouasprezece"]
+      },
+      {
+        "id": "a1-u04.l4.s02",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.032"
+      },
+      {
+        "id": "a1-u04.l4.s03",
+        "type": "vocab",
+        "items": ["a1-u04.v.douazeci", "a1-u04.v.treizeci"]
+      },
+      {
+        "id": "a1-u04.l4.s04",
+        "type": "grammar",
+        "note": "a1-u04.g.numeros-de"
+      },
+      {
+        "id": "a1-u04.l4.s05",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.033"
+      },
+      {
+        "id": "a1-u04.l4.s06",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.034"
+      },
+      {
+        "id": "a1-u04.l4.s07",
+        "type": "vocab",
+        "items": ["a1-u04.v.patruzeci", "a1-u04.v.cincizeci"]
+      },
+      {
+        "id": "a1-u04.l4.s08",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.035"
+      },
+      {
+        "id": "a1-u04.l4.s09",
+        "type": "dialogue",
+        "dialogue": "a1-u04.d.inscricao"
+      },
+      {
+        "id": "a1-u04.l4.s10",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.036"
+      },
+      {
+        "id": "a1-u04.l4.s11",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.037"
+      },
+      {
+        "id": "a1-u04.l4.s17",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.076"
+      },
+      {
+        "id": "a1-u04.l4.s12",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.038"
+      },
+      {
+        "id": "a1-u04.l4.s13",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.039"
+      },
+      {
+        "id": "a1-u04.l4.s15",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.041"
+      }
+    ]
+  },
+  {
+    "id": "a1-u04.l5",
+    "title": "Preços e malas",
+    "goal": "Perceber um preço e dizer que aparelhos levas contigo.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u04.l5.s01",
+        "type": "vocab",
+        "items": ["a1-u04.v.telefon", "a1-u04.v.calculator", "a1-u04.v.ziar"]
+      },
+      {
+        "id": "a1-u04.l5.s02",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.043"
+      },
+      {
+        "id": "a1-u04.l5.s03",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.044"
+      },
+      {
+        "id": "a1-u04.l5.s04",
+        "type": "vocab",
+        "items": ["a1-u04.v.saizeci", "a1-u04.v.saptezeci"]
+      },
+      {
+        "id": "a1-u04.l5.s05",
+        "type": "vocab",
+        "items": ["a1-u04.v.optzeci", "a1-u04.v.nouazeci", "a1-u04.v.o-suta"]
+      },
+      {
+        "id": "a1-u04.l5.s06",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.045"
+      },
+      {
+        "id": "a1-u04.l5.s07",
+        "type": "tip",
+        "title": "A moeda romena",
+        "body": "Na Roménia paga-se em [[lei]]. No singular diz-se [[un leu]]. O [[de]] também entra nos preços: [[cinci lei]], mas [[cincizeci de lei]]."
+      },
+      {
+        "id": "a1-u04.l5.s08",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.046"
+      },
+      {
+        "id": "a1-u04.l5.s09",
+        "type": "dialogue",
+        "dialogue": "a1-u04.d.aeroporto"
+      },
+      {
+        "id": "a1-u04.l5.s10",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.047"
+      },
+      {
+        "id": "a1-u04.l5.s11",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.048"
+      },
+      {
+        "id": "a1-u04.l5.s12",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.049"
+      },
+      {
+        "id": "a1-u04.l5.s13",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.050"
+      },
+      {
+        "id": "a1-u04.l5.s14",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.051"
+      },
+      {
+        "id": "a1-u04.l5.s15",
+        "type": "exercise",
+        "exercise": "a1-u04.ex.052"
+      }
+    ]
+  }
+]

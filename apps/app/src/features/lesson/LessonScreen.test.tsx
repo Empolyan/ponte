@@ -31,6 +31,49 @@ const returnToTab = () =>
     await new Promise((resolve) => setTimeout(resolve, 10));
   });
 
+describe('toque duplo', () => {
+  const touch = (name: string) =>
+    userEvent.pointer({ keys: '[TouchA]', target: screen.getByRole('button', { name }) });
+  const words = (id: string, item: string) => ({ id, type: 'vocab', items: [item] });
+
+  it('em «Verificar» não salta a correção', async () => {
+    await renderLesson(testUnit('multipleChoice', 'chooseForm'));
+    await choose('Adeus!');
+    await touch('Verificar');
+    // «Continuar» aparece no sítio onde estava «Verificar»: é lá que cai o segundo toque.
+    await touch('Continuar');
+    expect(screen.getByText('Ainda não.')).toBeVisible();
+    await press('Continuar');
+    expect(screen.queryByText('Ainda não.')).toBeNull();
+  });
+
+  it('em «Continuar» não salta o passo seguinte', async () => {
+    await renderLesson(
+      testUnit(words('s.1', 't-u01.v.frate'), words('s.2', 't-u01.v.sora'), 'chooseForm'),
+    );
+    await touch('Continuar');
+    await touch('Continuar');
+    expect(screen.getByRole('heading', { name: 'soră' })).toBeVisible();
+  });
+
+  it('no último passo não sai do resumo', async () => {
+    const { router } = await renderLesson(testUnit('multipleChoice'));
+    await answer('Olá!');
+    // O tempo de ler o resultado.
+    await new Promise((resolve) => setTimeout(resolve, 450));
+    const main = within(screen.getByRole('main'));
+    const next = () => main.getByRole('link', { name: 'Voltar ao início' });
+    await touch('Continuar');
+    await userEvent.pointer({ keys: '[TouchA]', target: next() });
+    expect(heading('Lição terminada')).toBeVisible();
+    expect(router.state.location.pathname).toBe('/run');
+    await userEvent.click(next());
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/');
+    });
+  });
+});
+
 describe('passos de conteúdo', () => {
   it('palavras, gramática, diálogo e dica, com «Reportar erro» em todos', async () => {
     await renderLesson(
@@ -55,6 +98,15 @@ describe('passos de conteúdo', () => {
     await press('Continuar');
     expect(heading(/Um e uma/)).toHaveFocus();
     expect(report().get('item')).toBe('s.g');
+    // O essencial à vista; a explicação toda, só para quem a quiser.
+    for (const text of ['Dois artigos.', 'um irmão', 'É masculino.']) {
+      expect(screen.getByText(text)).toBeVisible();
+    }
+    expect(screen.getByText('Assim.')).not.toBeVisible();
+    expect(screen.getByText('Igual.')).not.toBeVisible();
+    await userEvent.click(screen.getByText('Ver a explicação completa'));
+    expect(screen.getByText('Assim.')).toBeVisible();
+    expect(screen.getByText('Igual.')).toBeVisible();
 
     await press('Continuar');
     expect(screen.getByText('Olá, Ana!')).toBeVisible();

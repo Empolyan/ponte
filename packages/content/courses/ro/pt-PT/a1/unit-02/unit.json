@@ -1,0 +1,140 @@
+{
+  "id": "a1-u02",
+  "title": "De unde ești?",
+  "titleTranslation": "De onde és?",
+  "description": "Dizer de onde és, a tua nacionalidade, as línguas que falas e a tua profissão.",
+  "objectives": [
+    {
+      "id": "a1-u02.o1",
+      "skill": "interaction",
+      "text": "Consigo perguntar e dizer de onde sou."
+    },
+    {
+      "id": "a1-u02.o2",
+      "skill": "speaking",
+      "text": "Consigo apresentar-me: nome, nacionalidade e profissão."
+    },
+    {
+      "id": "a1-u02.o3",
+      "skill": "listening",
+      "text": "Consigo perceber se uma frase é pergunta ou afirmação pela entoação."
+    },
+    {
+      "id": "a1-u02.o4",
+      "skill": "interaction",
+      "text": "Consigo escolher entre «tu» e «dumneavoastră» conforme a pessoa."
+    }
+  ],
+  "extraWords": [
+    "Ana",
+    "Andrei",
+    "Bogdan",
+    "Elena",
+    "Ioana",
+    "Irina",
+    "Marta",
+    "Mihai",
+    "Pedro",
+    "Pop",
+    "Radu",
+    "Raluca",
+    "Reis",
+    "Rita",
+    "Tiago",
+    "Vlad",
+    "oa",
+    "București",
+    "Brașov",
+    "Cluj",
+    "Iași",
+    "Lisabona",
+    "Porto",
+    "Timișoara",
+    "e",
+    "română",
+    "roman",
+    "în"
+  ],
+  "review": {
+    "id": "a1-u02.rev",
+    "title": "Revisão",
+    "goal": "Juntar tudo: origem, nacionalidade, profissão e perguntas.",
+    "minutes": 9,
+    "steps": [
+      {
+        "id": "a1-u02.rev.s01",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.051"
+      },
+      {
+        "id": "a1-u02.rev.s02",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.052"
+      },
+      {
+        "id": "a1-u02.rev.s03",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.053"
+      },
+      {
+        "id": "a1-u02.rev.s11",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.074"
+      },
+      {
+        "id": "a1-u02.rev.s04",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.054"
+      },
+      {
+        "id": "a1-u02.rev.s05",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.055"
+      },
+      {
+        "id": "a1-u02.rev.s06",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.056"
+      },
+      {
+        "id": "a1-u02.rev.s07",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.057"
+      },
+      {
+        "id": "a1-u02.rev.s08",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.058"
+      },
+      {
+        "id": "a1-u02.rev.s09",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.059"
+      },
+      {
+        "id": "a1-u02.rev.s10",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.060"
+      }
+    ]
+  },
+  "test": {
+    "id": "a1-u02.test",
+    "passingScore": 0.7,
+    "exercises": [
+      "a1-u02.ex.061",
+      "a1-u02.ex.062",
+      "a1-u02.ex.063",
+      "a1-u02.ex.064",
+      "a1-u02.ex.065",
+      "a1-u02.ex.066",
+      "a1-u02.ex.067",
+      "a1-u02.ex.068",
+      "a1-u02.ex.069",
+      "a1-u02.ex.070",
+      "a1-u02.ex.071",
+      "a1-u02.ex.072",
+      "a1-u02.ex.073"
+    ]
+  }
+}

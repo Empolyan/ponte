@@ -5,6 +5,8 @@ import { Icon, type IconName } from './Icon.tsx';
 
 interface BaseProps extends Omit<AriaButtonProps, 'className' | 'style' | 'children'> {
   ref?: Ref<HTMLButtonElement>;
+  /** Já está a fazer o que diz: não responde, mas fica com o foco. Desativado, o browser tirava-lho. */
+  isBusy?: boolean;
 }
 interface SoundProps {
   isSlow?: boolean;
@@ -21,7 +23,11 @@ type ButtonProps = BaseProps &
     | { variant: 'icon'; icon: IconName; isPlaying?: boolean; 'aria-label': string }
   );
 
-export function Button(props: ButtonProps) {
+export function Button({ isBusy = false, onPress, ...others }: ButtonProps) {
+  const props = {
+    ...others,
+    ...(isBusy ? { 'aria-disabled': true } : onPress && { onPress }),
+  };
   if (props.variant === 'sound' || props.variant === 'soundLarge') {
     const { variant, isSlow = false, isPlaying = false, children, ...rest } = props;
     return (

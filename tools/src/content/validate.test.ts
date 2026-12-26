@@ -16,14 +16,25 @@ const write = (file: string, data: unknown) => {
   writeFileSync(join(root, file), JSON.stringify(data));
 };
 const range = (count: number) => Array.from({ length: count }, (_, index) => index + 1);
+/** Todos os exercícios treinam as dez palavras: a unidade mínima só tem oito fora do teste. */
+const allWords = range(10).map((n) => `v-${n}`);
 const translation = (n: number): Exercise => ({
   id: `ex-${n}`,
   type: 'translation',
   direction: 'sourceToTarget',
-  trains: { vocab: ['v-1'], grammar: [] },
+  trains: { vocab: allWords, grammar: n === 3 ? ['g-1'] : [] },
   explanation: 'explicação',
   prompt: 'casa',
   answers: ['casă'],
+});
+
+const dictation = (n: number): Exercise => ({
+  id: `ex-${n}`,
+  type: 'dictation',
+  trains: { vocab: allWords, grammar: [] },
+  explanation: 'explicação',
+  phrase: { target: 'casă', source: 'casa' },
+  alternatives: [],
 });
 
 /** Unidade mínima válida: 10 palavras, 4 lições e 20 exercícios. */
@@ -58,7 +69,12 @@ function makeUnit(): Unit {
       gender: 'feminine',
       forms: { plural: 'case', definite: 'casa' },
       missingForms: [],
-      examples: [{ target: 'O casă.', source: 'Uma casa.' }],
+      // As da lição 2 têm outra frase, porque os exercícios vêm logo a seguir.
+      examples: [
+        n <= 5
+          ? { target: 'O casă.', source: 'Uma casa.' }
+          : { target: 'O casă, o casă.', source: 'Uma casa, uma casa.' },
+      ],
       notes: [],
       sources: [],
     })),
@@ -75,14 +91,16 @@ function makeUnit(): Unit {
       },
     ],
     dialogues: [],
-    exercises: range(20).map(translation),
+    exercises: range(20).map((n) => (n % 2 === 1 ? translation(n) : dictation(n))),
     lessons: [
       lesson('l-1', [
         { id: 'st-v-1', type: 'vocab', items: range(5).map((n) => `v-${n}`) },
-        { id: 'st-v-2', type: 'vocab', items: range(5).map((n) => `v-${n + 5}`) },
         { id: 'st-g-1', type: 'grammar', note: 'g-1' },
       ]),
-      lesson('l-2', range(5).map(exerciseStep)),
+      lesson('l-2', [
+        { id: 'st-v-2', type: 'vocab', items: range(5).map((n) => `v-${n + 5}`) },
+        ...range(5).map(exerciseStep),
+      ]),
       lesson('l-3', [exerciseStep(6)]),
       lesson('l-4', [exerciseStep(7)]),
     ],
@@ -95,6 +113,38 @@ function firstWord(unit: Unit) {
   const [word] = unit.vocab;
   if (!word) throw new Error('a unidade não tem vocabulário');
   return word;
+}
+
+/** Junta a palavra `mare`, ensinada na lição 2 e praticada em dois exercícios. */
+function addMare(unit: Unit) {
+  unit.vocab.push({
+    ...firstWord(unit),
+    id: 'v-11',
+    target: 'mare',
+    translations: ['grande'],
+    partOfSpeech: 'adverb',
+    gender: undefined,
+    forms: {},
+    examples: [{ target: 'O casă mare.', source: 'Uma casa grande.' }],
+  });
+  const step = unit.lessons[1]?.steps[0];
+  if (step?.type === 'vocab') step.items = ['v-6', 'v-7', 'v-8', 'v-11'];
+  unit.lessons[2]?.steps.unshift({ id: 'st-v-3', type: 'vocab', items: ['v-9', 'v-10'] });
+  for (const { trains } of unit.exercises) {
+    trains.vocab = trains.vocab.filter((id) => id !== 'v-9' && id !== 'v-10');
+  }
+  for (const n of [1, 3]) {
+    setExercise(unit, {
+      ...translation(n),
+      trains: { vocab: ['v-1', 'v-11'], grammar: n === 3 ? ['g-1'] : [] },
+      prompt: 'casa grande',
+      answers: ['casă mare'],
+    } as Exercise);
+  }
+  for (const n of [6, 7, 8]) {
+    const exercise = n % 2 === 1 ? translation(n) : dictation(n);
+    setExercise(unit, exercise);
+  }
 }
 
 function setExercise(unit: Unit, exercise: Exercise) {
@@ -124,6 +174,53 @@ const wordBank = (bank: string[], answers: string[][], prompt = 'Uma casa.'): Ex
   answers,
   sentence: 'O casă.',
 });
+const tip = () => ({ id: 'st-t-1', type: 'tip' as const, title: 'dica', body: 'Lê isto.' });
+/** Passa um passo de uma lição para outra. */
+function moveStep(unit: Unit, id: string, from: number, to: number) {
+  const steps = unit.lessons[from]?.steps ?? [];
+  const index = steps.findIndex((step) => step.id === id);
+  unit.lessons[to]?.steps.push(...steps.splice(index, 1));
+}
+const toSource = (prompt: string, answers: string[]) =>
+  ({ ...translation(1), direction: 'targetToSource', prompt, answers }) as Exercise;
+const options = (right: string, wrong: string) => [
+  { id: 'a', text: right, correct: true },
+  { id: 'b', text: wrong, correct: false },
+];
+const choice = (right: string, wrong: string): Exercise => ({
+  ...base(),
+  type: 'multipleChoice',
+  prompt: 'O casă.',
+  promptSide: 'target',
+  optionsSide: 'source',
+  options: options(right, wrong),
+});
+const article = (right: string, wrong: string): Exercise => ({
+  ...base(),
+  type: 'chooseForm',
+  template: '{1} casă.',
+  translation: 'Uma casa.',
+  options: options(right, wrong),
+});
+const blank = (answers: string[]): Exercise => ({
+  ...base(),
+  type: 'fillBlanks',
+  template: 'O {1}.',
+  translation: 'Uma casa.',
+  blanks: [{ answers }],
+});
+const pairs = (...list: [target: string, source: string][]): Exercise => ({
+  ...base(),
+  type: 'matchPairs',
+  pairs: list.map(([target, source]) => ({ target, source })),
+});
+/** Manda escrever a frase de exemplo das palavras da lição 2. */
+const writeExample = (n: number) =>
+  ({
+    ...translation(n),
+    prompt: 'Uma casa, uma casa!',
+    answers: ['O casă, o casă!'],
+  }) as Exercise;
 function addStep(unit: Unit, step: Unit['review']['steps'][number]) {
   unit.lessons[1]?.steps.push(step);
 }
@@ -147,7 +244,16 @@ const firstNote = (unit: Unit) => {
   return note;
 };
 
-function writeUnit(unit: Unit) {
+/** Aqui os ids são curtos; no curso começam pelo da unidade. */
+const withPrefix = (unit: Unit) =>
+  JSON.parse(
+    JSON.stringify(unit)
+      .replace('"u-1"', '"a1-u01"')
+      .replace(/"((?:d|ex|g|l|o|st|t|v)-[^"]+)"/g, '"a1-u01.$1"'),
+  ) as Unit;
+
+function writeUnit(plain: Unit) {
+  const unit = withPrefix(plain);
   const { vocab, grammar, dialogues, exercises, lessons, ...main } = unit;
   write(`${unitPath}/unit.json`, main);
   for (const [name, data] of Object.entries({ vocab, grammar, dialogues, exercises, lessons })) {
@@ -167,7 +273,14 @@ beforeEach(() => {
     title: 'curso',
     description: 'descrição',
     levels: [
-      { level: 'A1', title: 'A1', description: 'nível', units: ['unit-01'], hasExam: false },
+      {
+        level: 'A1',
+        title: 'A1',
+        description: 'nível',
+        units: ['unit-01'],
+        plannedUnits: 1,
+        hasExam: false,
+      },
     ],
   });
 });
@@ -176,7 +289,8 @@ afterEach(() => {
 });
 
 describe('validateContent', () => {
-  it('aceita o conteúdo real do repositório', () => {
+  // Demora mais a cada unidade; com a máquina ocupada, os 5 segundos do Vitest não chegam.
+  it('aceita o conteúdo real do repositório', { timeout: 60_000 }, () => {
     expect(validateContent(contentRoot)).toEqual([]);
   });
 
@@ -190,8 +304,18 @@ describe('validateContent', () => {
   });
 
   const cases: [string, (unit: Unit) => void, RegExp][] = [
+    [
+      'id da unidade',
+      (u) => (u.id = 'a1-u02'),
+      /o id da unidade é "a1-u02", mas devia ser "a1-u01"/,
+    ],
+    [
+      'ids sem o prefixo da unidade',
+      (u) => (u.test.id = 'teste'),
+      /o id "teste" tem de começar por "a1-u01\."/,
+    ],
     ['cedilhas', (u) => (u.title = 'Bucureşti'), /carácter proibido "ş" \(usa "ș"\)/],
-    ['ids repetidos', (u) => (u.test.id = 'l-1'), /id repetido: l-1/],
+    ['ids repetidos', (u) => (u.test.id = 'l-1'), /id repetido: a1-u01\.l-1/],
     ['textos vazios', (u) => (u.title = ' '), /title: texto vazio/],
     ['áudio em falta', (u) => (firstWord(u).audio = 'a1/x.opus'), /áudio em falta: a1\/x\.opus/],
     ['género em falta', (u) => delete firstWord(u).gender, /v-1: falta o género/],
@@ -199,13 +323,21 @@ describe('validateContent', () => {
     [
       'vocabulário usado antes de ser introduzido',
       (u) => u.lessons.reverse(),
-      /treina "v-1", que ainda não foi introduzido/,
+      /treina "a1-u01\.v-1", que ainda não foi introduzido/,
+    ],
+    [
+      'nota sem exercício para a revisão diária',
+      (u) => {
+        for (const { trains } of u.exercises) trains.grammar = [];
+      },
+      /g-1: falta um exercício sem som/,
     ],
     [
       'exercícios que nunca aparecem',
       (u) => u.test.exercises.pop(),
-      /exercise "ex-20" nunca aparece/,
+      /exercise "a1-u01\.ex-20" nunca aparece/,
     ],
+    ['teste curto de mais', (u) => u.test.exercises.splice(0, 4), /o teste tem 8 exercícios/],
     [
       'contagens fora dos limites',
       (u) => (u.exercises = u.exercises.slice(0, 3)),
@@ -237,7 +369,7 @@ describe.each<[string, RegExp, Change, Change]>([
       setExercise(u, { ...translation(1), answers: ['pâine'] } as Exercise);
     },
     (u) => {
-      setExercise(u, { ...translation(1), answers: ['O casă.'] } as Exercise);
+      setExercise(u, { ...translation(1), prompt: 'Uma casa.', answers: ['O casă.'] } as Exercise);
     },
   ],
   [
@@ -255,6 +387,7 @@ describe.each<[string, RegExp, Change, Change]>([
     (u) => (firstWord(u).examples = [{ target: 'Casă mare.', source: 'Casa grande.' }]),
     (u) => {
       firstWord(u).target = 'casă mare';
+      firstWord(u).translations = ['casa grande'];
       firstWord(u).examples = [{ target: 'Casă mare.', source: 'Casa grande.' }];
     },
   ],
@@ -385,6 +518,209 @@ describe.each<[string, RegExp, Change, Change]>([
           ],
         ),
       );
+    },
+  ],
+  [
+    'resposta certa que o motor não aceita',
+    /ex-1: a app daria errado a "o ca să", que está em respostas certas/,
+    (u) => {
+      setExercise(u, wordBank(['o', 'ca', 'să'], [['o', 'ca', 'să']]));
+    },
+    (u) => {
+      setExercise(u, wordBank(['o', 'casă'], [['o', 'casă']]));
+    },
+  ],
+  [
+    'tradução que recusa uma frase ensinada no curso',
+    /ex-1: não aceita "O casă\.", que a1-u01\.v-1 dá como tradução de "Uma casa\."/,
+    (u) => {
+      setExercise(u, { ...translation(1), prompt: 'Uma casa.', answers: ['Casa.'] } as Exercise);
+    },
+    (u) => {
+      const answers = ['Casa.', '(O )casă.'];
+      setExercise(u, { ...translation(1), prompt: 'Uma casa.', answers } as Exercise);
+    },
+  ],
+  [
+    'tradução para a língua de origem que recusa a do curso',
+    /ex-1: não aceita "Uma casa\.", que a1-u01\.v-1 dá como tradução de "O casă\."/,
+    (u) => {
+      setExercise(u, toSource('O casă.', ['A casa.']));
+    },
+    (u) => {
+      setExercise(u, toSource('O casă.', ['Uma casa.']));
+    },
+  ],
+  [
+    'contexto entre parênteses separa duas traduções',
+    /ex-1: não aceita "O casă\."/,
+    (u) => {
+      setExercise(u, { ...translation(1), prompt: 'Uma casa.', answers: ['Case.'] } as Exercise);
+    },
+    (u) => {
+      const prompt = 'Uma casa. (à letra)';
+      setExercise(u, { ...translation(1), prompt, answers: ['Case.'] } as Exercise);
+    },
+  ],
+  [
+    'palavra em trains que não está no exercício',
+    /ex-1: diz que treina "mare" \(a1-u01\.v-11\), mas a palavra não está no exercício/,
+    (u) => {
+      addMare(u);
+      setExercise(u, { ...translation(1), trains: { vocab: ['v-11'], grammar: [] } });
+    },
+    (u) => {
+      addMare(u);
+    },
+  ],
+  [
+    'nota que mostra uma palavra por ensinar',
+    /g-1: mostra "mare", que só se ensina mais à frente nesta unidade \(a1-u01\.v-11\)/,
+    (u) => {
+      addMare(u);
+      firstNote(u).explanation = ['Também [[casă mare]].'];
+    },
+    (u) => {
+      addMare(u);
+      firstNote(u).explanation = ['Também [[o casă]].'];
+    },
+  ],
+  [
+    'palavra pouco praticada',
+    /v-10: só 1 exercício\(s\) treinam esta palavra fora do teste; o mínimo é 2/,
+    (u) => {
+      for (const { id, trains } of u.exercises) {
+        if (id !== 'ex-1') trains.vocab = trains.vocab.filter((item) => item !== 'v-10');
+      }
+    },
+    (u) => {
+      for (const { id, trains } of u.exercises) {
+        if (id !== 'ex-1' && id !== 'ex-2') {
+          trains.vocab = trains.vocab.filter((item) => item !== 'v-10');
+        }
+      }
+    },
+  ],
+  [
+    'opção errada que o curso dá como tradução certa',
+    /ex-1: a opção "Uma casa\." está como errada, mas a1-u01\.v-1 dá-a como tradução/,
+    (u) => {
+      setExercise(u, choice('A casa.', 'Uma casa.'));
+    },
+    (u) => {
+      setExercise(u, choice('Uma casa.', 'A casa.'));
+    },
+  ],
+  [
+    'forma errada que dá uma frase certa do curso',
+    /ex-1: "o casă\." está como errada, mas a1-u01\.v-1 dá-a como tradução de "Uma casa\."/,
+    (u) => {
+      setExercise(u, article('case', 'o'));
+    },
+    (u) => {
+      setExercise(u, article('o', 'case'));
+    },
+  ],
+  [
+    'lacuna que recusa a palavra ensinada no curso',
+    /ex-1: não aceita "casă" nas lacunas, mas a1-u01\.v-1 traduz "Uma casa\." por "O casă\."/,
+    (u) => {
+      setExercise(u, blank(['case']));
+    },
+    (u) => {
+      setExercise(u, blank(['casă']));
+    },
+  ],
+  [
+    'pares que se podem trocar',
+    /ex-1: "casă" também serve para "casa" \(a1-u01\.v-1\)/,
+    (u) => {
+      setExercise(u, pairs(['casă', 'lar'], ['case', 'casa'], ['casa', 'a casa']));
+    },
+    (u) => {
+      setExercise(u, pairs(['casă', 'casa'], ['case', 'casas'], ['casa', 'a casa']));
+    },
+  ],
+  [
+    'palavras novas a mais numa lição',
+    /l-1: 10 palavras novas; o máximo por lição é 8/,
+    (u) => {
+      moveStep(u, 'st-v-2', 1, 0);
+    },
+    () => undefined,
+  ],
+  [
+    'passos a mais sem exercício',
+    /l-1: 3 passos seguidos sem exercício, até a1-u01\.st-t-1/,
+    (u) => {
+      u.lessons[0]?.steps.push(tip());
+    },
+    (u) => {
+      setExercise(u, {
+        ...translation(7),
+        trains: { vocab: allWords.slice(0, 5), grammar: [] },
+      });
+      u.lessons[0]?.steps.push({ id: 'st-ex-7', type: 'exercise', exercise: 'ex-7' }, tip());
+      u.lessons[3]?.steps.splice(0, 1, { id: 'st-t-2', type: 'tip', title: 'dica', body: 'x' });
+    },
+  ],
+  [
+    'exercícios seguidos do mesmo tipo',
+    /l-2: 3 exercícios seguidos do tipo translation, até a1-u01\.ex-3/,
+    (u) => {
+      setExercise(u, translation(2));
+    },
+    (u) => {
+      setExercise(u, translation(2));
+      u.lessons[1]?.steps.splice(2, 0, tip());
+    },
+  ],
+  [
+    'a mesma frase em exercícios seguidos',
+    /l-2: a1-u01\.ex-1 e a1-u01\.ex-2 usam a mesma frase \("o casă"\)/,
+    (u) => {
+      setExercise(u, toSource('O casă.', ['Uma casa.']));
+      setExercise(u, {
+        ...dictation(2),
+        phrase: { target: 'O casă!', source: 'Uma casa!' },
+      } as Exercise);
+    },
+    (u) => {
+      setExercise(u, toSource('O casă.', ['Uma casa.']));
+      setExercise(u, {
+        ...dictation(4),
+        phrase: { target: 'O casă!', source: 'Uma casa!' },
+      } as Exercise);
+    },
+  ],
+  [
+    'um exemplo que dá a resposta de um dos exercícios seguintes',
+    /l-2: a1-u01\.ex-1 pede "o casă o casă", que a1-u01\.st-v-2 acabou de mostrar/,
+    (u) => {
+      setExercise(u, writeExample(1));
+    },
+    (u) => {
+      // Reconhecê-la pode ser logo a seguir; escrevê-la, só mais tarde.
+      setExercise(u, toSource('O casă, o casă!', ['Uma casa, uma casa!']));
+      setExercise(u, writeExample(3));
+    },
+  ],
+  [
+    'a primeira lição com o título da unidade',
+    /l-1: o título "Unidade!" repete o da unidade/,
+    (u) => {
+      if (u.lessons[0]) u.lessons[0].title = 'Unidade!';
+    },
+    () => undefined,
+  ],
+  [
+    'uma nota de gramática longa demais',
+    /g-1: a explicação tem 5 parágrafos; o máximo é 4/,
+    (u) => {
+      firstNote(u).explanation = range(5).map((n) => `Parágrafo ${n}.`);
+    },
+    (u) => {
+      firstNote(u).explanation = range(4).map((n) => `Parágrafo ${n}.`);
     },
   ],
   [

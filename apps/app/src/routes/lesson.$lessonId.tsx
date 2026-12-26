@@ -9,7 +9,12 @@ export const Route = createFileRoute('/lesson/$lessonId')({
     const { refs } = await queryClient.query(courseQuery);
     const ref = findUnitRef(refs, lessonId);
     if (!ref) throw notFound();
-    const unit = await queryClient.query(unitQuery(ref));
+    // A unidade seguinte também: abre quando esta começa, e o resumo já a mostra.
+    const following = refs.slice(refs.indexOf(ref) + 1, refs.indexOf(ref) + 2);
+    const [unit] = await Promise.all([
+      queryClient.query(unitQuery(ref)),
+      ...following.map((next) => queryClient.query(unitQuery(next))),
+    ]);
     if (!unitSequence(unit).includes(lessonId)) throw notFound();
     await progress.loadSession(lessonId);
     return unit;

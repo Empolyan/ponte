@@ -17,6 +17,7 @@ import { Route as AppProgressRouteImport } from './routes/_app/progress'
 import { Route as AppReviewRouteImport } from './routes/_app/review'
 import { Route as AppSettingsRouteImport } from './routes/_app/settings'
 import { Route as LessonLessonIdRouteImport } from './routes/lesson.$lessonId'
+import { Route as LessonDailyReviewRouteImport } from './routes/lesson.daily-review'
 import { Route as AppGrammarIndexRouteImport } from './routes/_app/grammar/index'
 import { Route as AppGrammarNoteIdRouteImport } from './routes/_app/grammar/$noteId'
 import { Route as AppWordsIndexRouteImport } from './routes/_app/words/index'
@@ -61,6 +62,11 @@ const LessonLessonIdRoute = LessonLessonIdRouteImport.update({
   path: '/lesson/$lessonId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LessonDailyReviewRoute = LessonDailyReviewRouteImport.update({
+  id: '/lesson/daily-review',
+  path: '/lesson/daily-review',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppGrammarIndexRoute = AppGrammarIndexRouteImport.update({
   id: '/grammar/',
   path: '/grammar/',
@@ -90,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/review': typeof AppReviewRoute
   '/settings': typeof AppSettingsRoute
   '/lesson/$lessonId': typeof LessonLessonIdRoute
+  '/lesson/daily-review': typeof LessonDailyReviewRoute
   '/grammar/$noteId': typeof AppGrammarNoteIdRoute
   '/words/$wordId': typeof AppWordsWordIdRoute
   '/grammar/': typeof AppGrammarIndexRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/review': typeof AppReviewRoute
   '/settings': typeof AppSettingsRoute
   '/lesson/$lessonId': typeof LessonLessonIdRoute
+  '/lesson/daily-review': typeof LessonDailyReviewRoute
   '/': typeof AppIndexRoute
   '/grammar/$noteId': typeof AppGrammarNoteIdRoute
   '/words/$wordId': typeof AppWordsWordIdRoute
@@ -117,6 +125,7 @@ export interface FileRoutesById {
   '/_app/review': typeof AppReviewRoute
   '/_app/settings': typeof AppSettingsRoute
   '/lesson/$lessonId': typeof LessonLessonIdRoute
+  '/lesson/daily-review': typeof LessonDailyReviewRoute
   '/_app/': typeof AppIndexRoute
   '/_app/grammar/$noteId': typeof AppGrammarNoteIdRoute
   '/_app/words/$wordId': typeof AppWordsWordIdRoute
@@ -133,6 +142,7 @@ export interface FileRouteTypes {
     | '/review'
     | '/settings'
     | '/lesson/$lessonId'
+    | '/lesson/daily-review'
     | '/grammar/$noteId'
     | '/words/$wordId'
     | '/grammar/'
@@ -145,6 +155,7 @@ export interface FileRouteTypes {
     | '/review'
     | '/settings'
     | '/lesson/$lessonId'
+    | '/lesson/daily-review'
     | '/'
     | '/grammar/$noteId'
     | '/words/$wordId'
@@ -159,6 +170,7 @@ export interface FileRouteTypes {
     | '/_app/review'
     | '/_app/settings'
     | '/lesson/$lessonId'
+    | '/lesson/daily-review'
     | '/_app/'
     | '/_app/grammar/$noteId'
     | '/_app/words/$wordId'
@@ -169,6 +181,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   LessonLessonIdRoute: typeof LessonLessonIdRoute
+  LessonDailyReviewRoute: typeof LessonDailyReviewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -227,6 +240,13 @@ declare module '@tanstack/react-router' {
       path: '/lesson/$lessonId'
       fullPath: '/lesson/$lessonId'
       preLoaderRoute: typeof LessonLessonIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lesson/daily-review': {
+      id: '/lesson/daily-review'
+      path: '/lesson/daily-review'
+      fullPath: '/lesson/daily-review'
+      preLoaderRoute: typeof LessonDailyReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app/grammar/': {
@@ -291,6 +311,7 @@ const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   LessonLessonIdRoute: LessonLessonIdRoute,
+  LessonDailyReviewRoute: LessonDailyReviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -16,13 +16,11 @@ import {
   type VocabItem,
 } from '@ponte/core';
 import type { z } from 'zod';
-import {
-  addTranslations,
-  checkWordBank,
-  checkWrongOptions,
-  type Translations,
-} from './alternatives.ts';
+import { checkWordBank, checkWrongOptions } from './alternatives.ts';
+import { checkAgainstCourse, checkGrading, checkTrainedWords } from './consistency.ts';
 import { createCoverage, noteRichTexts, type Coverage } from './coverage.ts';
+import { createKnown, type Known } from './known.ts';
+import { checkRhythm } from './rhythm.ts';
 import { hasBrokenMarkup, normalise } from './text.ts';
 
 export interface Issue {
@@ -32,6 +30,12 @@ export interface Issue {
 
 /** Limites por unidade. Máximo de palavras: 6 lições × 8 palavras (docs/CONTENT_GUIDE.md). */
 export const UNIT_LIMITS = { vocab: [10, 48], exercises: [15, 120] } as const;
+
+/** Vezes que uma palavra se pratica na unidade que a ensina, sem contar o teste. */
+export const MIN_PRACTICE = 2;
+
+/** Parágrafos da explicação de uma nota. Mais do que isto, passa-se os olhos. */
+export const MAX_NOTE_PARAGRAPHS = 4;
 
 /** Ficheiros de cada unidade; `unit.json` tem os restantes campos. */
 const UNIT_PARTS = ['vocab', 'grammar', 'dialogues', 'exercises', 'lessons'] as const;
@@ -96,7 +100,11 @@ export function validateContent(root: string): Issue[] {
     const ids = new Map<string, string>();
     const introduced: Introduced = { vocab: new Set(), grammar: new Set() };
     const coverage = createCoverage(language.code, report);
-    const known: Translations = new Map();
+    const known = createKnown(language.code, course.sourceLanguage);
+    const languages = { target: language, source: course.sourceLanguage };
+    /** Tudo o que há para confrontar com as traduções do curso, depois de o ler todo. */
+    const checked: { file: string; exercise: Exercise }[] = [];
+    const items = new Map<string, VocabItem>();
 
     for (const { level, units, hasExam } of course.levels) {
       const levelPath = `${base}/${level.toLowerCase()}`;
@@ -107,9 +115,15 @@ export function validateContent(root: string): Issue[] {
         const unit = parse(unitPath, unitSchema, data);
         if (!unit) continue;
         checkUniqueIds(unitPath, unitIds(unit), ids, report);
+        checkIdPrefix(unitPath, unit, `${level.toLowerCase()}-u${folder.slice(-2)}`, report);
         coverage.startUnit(`${unitPath}/unit.json`, unit);
-        addTranslations(known, unit, language.code);
+        known.addUnit(unit);
+        for (const item of unit.vocab) items.set(item.id, item);
+        checked.push(
+          ...unit.exercises.map((exercise) => ({ file: `${unitPath}/exercises.json`, exercise })),
+        );
         checkUnit(unitPath, unit, language, introduced, coverage, report);
+        checkRhythm(`${unitPath}/lessons.json`, unit, language.code, report);
         checkMarkup(unitPath, unit, report);
         checkAlternatives(unitPath, unit, language, known, report);
         checkAudio(unitPath, unit, join(root, base, 'audio'), report);
@@ -132,12 +146,19 @@ export function validateContent(root: string): Issue[] {
         for (const exercise of exercises) {
           checkTrains(examFile, exercise, introduced, report);
           coverage.exercise(exercise, examFile);
+          checked.push({ file: examFile, exercise });
           checkWrongOptions(examFile, exercise, language.code, report);
           checkWordBank(examFile, exercise, known, language.code, report);
           checkRichText(examFile, exercise.id, [exercise.explanation], report);
         }
         checkAudio(examFile, exam, join(root, base, 'audio'), report);
       }
+    }
+    // Uma unidade pode ensinar mais tarde outra tradução: os exercícios antigos também a aceitam.
+    for (const { file, exercise } of checked) {
+      checkGrading(file, exercise, languages, report);
+      checkTrainedWords(file, exercise, items, language.code, report);
+      checkAgainstCourse(file, exercise, known, languages, report);
     }
     coverage.reportUnusedExtras();
   }
@@ -200,6 +221,16 @@ function checkUniqueIds(file: string, found: string[], ids: Map<string, string>,
     const previous = ids.get(id);
     if (previous !== undefined) report(file, `id repetido: ${id} (já usado em ${previous})`);
     ids.set(id, file);
+  }
+}
+
+/** A app descobre a unidade de um item pelo início do id. */
+function checkIdPrefix(file: string, unit: Unit, expected: string, report: Report) {
+  if (unit.id !== expected)
+    report(file, `o id da unidade é "${unit.id}", mas devia ser "${expected}"`);
+  for (const id of unitIds(unit).slice(1)) {
+    if (!id.startsWith(`${expected}.`))
+      report(file, `o id "${id}" tem de começar por "${expected}."`);
   }
 }
 
@@ -281,6 +312,39 @@ function checkUnit(
   walk(unit.review);
   for (const id of unit.test.exercises) useExercise(id, unit.test.id);
 
+  const inTest = new Set(unit.test.exercises);
+  for (const item of unit.vocab) {
+    const count = unit.exercises.filter(
+      ({ id, trains }) => !inTest.has(id) && trains.vocab.includes(item.id),
+    ).length;
+    if (count < MIN_PRACTICE) {
+      report(
+        file,
+        `${item.id}: só ${count} exercício(s) treinam esta palavra fora do teste; ` +
+          `o mínimo é ${MIN_PRACTICE}`,
+      );
+    }
+  }
+  // A revisão diária só usa exercícios de lições e revisões, e a pessoa pode não ter voz.
+  for (const note of unit.grammar) {
+    const isReviewed = unit.exercises.some(
+      (exercise) =>
+        !inTest.has(exercise.id) &&
+        !SOUND_TYPES.has(exercise.type) &&
+        exercise.trains.grammar.includes(note.id),
+    );
+    if (!isReviewed) {
+      report(file, `${note.id}: falta um exercício sem som, fora do teste, que treine esta nota`);
+    }
+    const { length } = note.explanation;
+    if (length > MAX_NOTE_PARAGRAPHS) {
+      report(
+        file,
+        `${note.id}: a explicação tem ${length} parágrafos; o máximo é ${MAX_NOTE_PARAGRAPHS}`,
+      );
+    }
+  }
+
   for (const [kind, ids] of Object.entries(unused)) {
     for (const id of ids) report(file, `${kind} "${id}" nunca aparece numa lição`);
   }
@@ -318,7 +382,7 @@ function checkAlternatives(
   file: string,
   unit: Unit,
   language: LanguageConfig,
-  known: Translations,
+  known: Known,
   report: Report,
 ) {
   for (const exercise of unit.exercises) {
@@ -353,6 +417,8 @@ function checkMarks(file: string, item: VocabItem, report: Report) {
     }
   }
 }
+
+const SOUND_TYPES: ReadonlySet<string> = new Set(['dictation', 'listening', 'speaking']);
 
 function checkForms(file: string, item: VocabItem, language: LanguageConfig, report: Report) {
   checkMarks(file, item, report);

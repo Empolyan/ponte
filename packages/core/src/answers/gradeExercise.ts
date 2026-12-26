@@ -109,7 +109,7 @@ export function gradeExercise(
       if (exercise.direction === 'sourceToTarget') {
         return overall([inTarget(text, exercise.answers)]);
       }
-      const grade = gradeWritten(text, exercise.answers, { source });
+      const grade = gradeWritten(text, exercise.answers, { source, names: target });
       return overall([{ ...grade, given: text, side: 'source' }]);
     }
     case 'dictation': {
@@ -122,9 +122,9 @@ export function gradeExercise(
         exercise.sentence,
         ...exercise.answers.slice(1).map(joinPieces),
       ]);
-      if (field.result === 'correct') return overall([field]);
       // As peças já vêm escritas: uma sem o sinal certo é uma escolha errada.
-      return overall([{ ...field, result: 'wrong', answer: exercise.sentence, words: [] }]);
+      const result = field.result === 'correct' ? 'correct' : 'wrong';
+      return overall([{ ...field, result, answer: exercise.sentence, words: [] }]);
     }
     case 'fillBlanks': {
       const { texts } = responseTo(exercise.type, response);
@@ -200,8 +200,14 @@ export interface RecapLine {
   side: Side;
 }
 
-/** O essencial de um exercício, com a resposta certa: para o resumo e a lista «Para rever». */
-export function recapExercise(exercise: SupportedExercise): RecapLine[] {
+/**
+ * O essencial de um exercício, com a resposta certa: para o resumo e a lista «Para rever». Com o
+ * resultado de cada campo, dos pares mostra só os que falharam.
+ */
+export function recapExercise(
+  exercise: SupportedExercise,
+  results: readonly AnswerResult[] = [],
+): RecapLine[] {
   const both = (target: string, source: string): RecapLine[] => [
     { text: target, side: 'target' },
     { text: source, side: 'source' },
@@ -241,7 +247,9 @@ export function recapExercise(exercise: SupportedExercise): RecapLine[] {
       return phrases([exercise.phrase], '');
     case 'listening':
       return phrases(exercise.transcript, ' ');
-    case 'matchPairs':
-      return phrases(exercise.pairs, ', ');
+    case 'matchPairs': {
+      const missed = exercise.pairs.filter((_pair, i) => (results[i] ?? 'correct') !== 'correct');
+      return phrases(missed.length > 0 ? missed : exercise.pairs, ', ');
+    }
   }
 }

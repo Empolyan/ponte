@@ -164,11 +164,11 @@
       },
       "unitNumber": 3,
       "state": "learning",
-      "headword": "copi[l]",
+      "headword": "copil",
       "forms": [
         {
           "form": "singular",
-          "target": "[un] copi[l]",
+          "target": "[un] copil",
           "source": "uma criança"
         },
         {
@@ -178,11 +178,11 @@
         },
         {
           "form": "definite",
-          "target": "copi[lul]",
+          "target": "copil[ul]",
           "source": "a criança"
         }
       ],
-      "example": "Au [un] copi[l]."
+      "example": "Au [un] copil."
     },
     {
       "item": {
@@ -250,25 +250,25 @@
       },
       "unitNumber": 3,
       "state": "known",
-      "headword": "fra[te]",
+      "headword": "frat[e]",
       "forms": [
         {
           "form": "singular",
-          "target": "[un] fra[te]",
+          "target": "[un] frat[e]",
           "source": "um irmão"
         },
         {
           "form": "plural",
-          "target": "fra[ți]",
+          "target": "fraț[i]",
           "source": "irmãos"
         },
         {
           "form": "definite",
-          "target": "fra[tele]",
+          "target": "frate[le]",
           "source": "o irmão"
         }
       ],
-      "example": "Am [un] fra[te]."
+      "example": "Am [un] frat[e]."
     },
     {
       "item": {

@@ -15,9 +15,15 @@ export const courseSchema = z
         description: textSchema,
         /** Pastas das unidades, pela ordem do curso (ex.: `unit-01`). */
         units: z.array(z.string().regex(/^unit-\d{2}$/)),
+        /** Unidades que o nível vai ter ao todo, para mostrar o que ainda falta. */
+        plannedUnits: z.int().positive(),
         hasExam: z.boolean(),
       }),
     ),
+  })
+  .refine(({ levels }) => levels.every((l) => l.units.length <= l.plannedUnits), {
+    path: ['levels'],
+    error: 'há mais unidades do que plannedUnits',
   })
   .refine(({ levels }) => new Set(levels.map((l) => l.level)).size === levels.length, {
     path: ['levels'],

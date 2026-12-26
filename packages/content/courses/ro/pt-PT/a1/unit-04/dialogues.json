@@ -1,0 +1,152 @@
+[
+  {
+    "id": "a1-u04.d.irmaos",
+    "title": "O Matei e a Sofia",
+    "speakers": [
+      {
+        "id": "bogdan",
+        "name": "Bogdan"
+      },
+      {
+        "id": "matei",
+        "name": "Matei"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u04.d.irmaos.l1",
+        "speaker": "bogdan",
+        "target": "Câți ani ai, Matei?",
+        "source": "Quantos anos tens, Matei?"
+      },
+      {
+        "id": "a1-u04.d.irmaos.l2",
+        "speaker": "matei",
+        "target": "Am unsprezece ani.",
+        "source": "Tenho onze anos."
+      },
+      {
+        "id": "a1-u04.d.irmaos.l3",
+        "speaker": "bogdan",
+        "target": "Și Sofia?",
+        "source": "E a Sofia?"
+      },
+      {
+        "id": "a1-u04.d.irmaos.l4",
+        "speaker": "matei",
+        "target": "Ea are paisprezece ani.",
+        "source": "Ela tem catorze anos."
+      },
+      {
+        "id": "a1-u04.d.irmaos.l5",
+        "speaker": "bogdan",
+        "target": "Și ai o pisică?",
+        "source": "E tens um gato?"
+      },
+      {
+        "id": "a1-u04.d.irmaos.l6",
+        "speaker": "matei",
+        "target": "Da! Are doi ani.",
+        "source": "Sim! Tem dois anos."
+      }
+    ]
+  },
+  {
+    "id": "a1-u04.d.inscricao",
+    "title": "Uma inscrição",
+    "speakers": [
+      {
+        "id": "rececionista",
+        "name": "Rececionista"
+      },
+      {
+        "id": "sorin",
+        "name": "Sorin"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u04.d.inscricao.l1",
+        "speaker": "rececionista",
+        "target": "Câți ani aveți, vă rog?",
+        "source": "Que idade tem, por favor?"
+      },
+      {
+        "id": "a1-u04.d.inscricao.l2",
+        "speaker": "sorin",
+        "target": "Patruzeci și opt de ani.",
+        "source": "Quarenta e oito anos."
+      },
+      {
+        "id": "a1-u04.d.inscricao.l3",
+        "speaker": "rececionista",
+        "target": "Aveți copii?",
+        "source": "Tem filhos?"
+      },
+      {
+        "id": "a1-u04.d.inscricao.l4",
+        "speaker": "sorin",
+        "target": "Da, doi. Ilinca are nouăsprezece ani și Dan are douăzeci de ani.",
+        "source": "Sim, dois. A Ilinca tem dezanove anos e o Dan tem vinte anos."
+      },
+      {
+        "id": "a1-u04.d.inscricao.l5",
+        "speaker": "rececionista",
+        "target": "Mulțumesc!",
+        "source": "Obrigada!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u04.d.aeroporto",
+    "title": "No aeroporto",
+    "speakers": [
+      {
+        "id": "funcionaria",
+        "name": "Funcionária"
+      },
+      {
+        "id": "tiago",
+        "name": "Tiago"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u04.d.aeroporto.l1",
+        "speaker": "funcionaria",
+        "target": "Bună ziua! Câte genți aveți?",
+        "source": "Boa tarde! Quantas malas tem?"
+      },
+      {
+        "id": "a1-u04.d.aeroporto.l2",
+        "speaker": "tiago",
+        "target": "Am două genți.",
+        "source": "Tenho duas malas."
+      },
+      {
+        "id": "a1-u04.d.aeroporto.l3",
+        "speaker": "funcionaria",
+        "target": "Aveți un calculator sau un telefon?",
+        "source": "Tem um computador ou um telemóvel?"
+      },
+      {
+        "id": "a1-u04.d.aeroporto.l4",
+        "speaker": "tiago",
+        "target": "Da, am un calculator și două telefoane.",
+        "source": "Sim, tenho um computador e dois telemóveis."
+      },
+      {
+        "id": "a1-u04.d.aeroporto.l5",
+        "speaker": "funcionaria",
+        "target": "Mulțumesc. Aveți bilet?",
+        "source": "Obrigada. Tem bilhete?"
+      },
+      {
+        "id": "a1-u04.d.aeroporto.l6",
+        "speaker": "tiago",
+        "target": "Da. Un bilet… și trei cărți!",
+        "source": "Sim. Um bilhete… e três livros!"
+      }
+    ]
+  }
+]

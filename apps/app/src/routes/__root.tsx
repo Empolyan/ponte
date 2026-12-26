@@ -1,4 +1,5 @@
 import { useLingui } from '@lingui/react';
+import { DAILY_REVIEW_ID } from '@ponte/core';
 import type { QueryClient } from '@tanstack/react-query';
 import { createRootRouteWithContext, Outlet, useLocation, useRouter } from '@tanstack/react-router';
 import { useEffect } from 'react';
@@ -11,15 +12,23 @@ import { SaveNotice } from '../features/progress/SaveNotice.tsx';
 import { UpdatePrompt } from '../features/pwa/UpdatePrompt.tsx';
 import { AppShell } from '../features/shell/AppShell.tsx';
 import { focusHeadingOnNavigation } from '../features/shell/screenTitle.ts';
+import type { StorageAdapter } from '../storage/storageAdapter.ts';
+import { StorageContext } from '../storage/storageContext.ts';
 
 interface RouterContext {
   queryClient: QueryClient;
+  storage: StorageAdapter;
   progress: ProgressStore;
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   loader: async ({ context: { queryClient, progress } }) => {
-    const [{ refs }] = await Promise.all([queryClient.query(courseQuery), progress.load()]);
+    const [{ refs }] = await Promise.all([
+      queryClient.query(courseQuery),
+      progress.load(),
+      // Uma revisão a meio aparece no Início e em «Rever».
+      progress.loadSession(DAILY_REVIEW_ID),
+    ]);
     // As unidades abertas ficam prontas antes do primeiro ecrã.
     const open = openUnitRefs(refs, progress.getState().progress);
     await Promise.all(open.map((ref) => queryClient.query(unitQuery(ref))));
@@ -45,14 +54,16 @@ function Pending() {
 
 function RootLayout() {
   const { language } = useCourse();
-  const { progress } = Route.useRouteContext();
+  const { progress, storage } = Route.useRouteContext();
   const router = useRouter();
   const isLesson = useLocation({ select: ({ pathname }) => pathname.startsWith('/lesson/') });
   useEffect(() => focusHeadingOnNavigation(router), [router]);
   useEffect(() => {
     // Ao voltar à app, traz o que se fez noutro separador.
     const refresh = () => {
-      if (document.visibilityState === 'visible') void progress.refresh();
+      if (document.visibilityState !== 'visible') return;
+      void progress.loadSession(DAILY_REVIEW_ID);
+      void progress.refresh();
     };
     document.addEventListener('visibilitychange', refresh);
     return () => {
@@ -60,13 +71,15 @@ function RootLayout() {
     };
   }, [progress]);
   return (
-    <ProgressContext value={progress}>
-      <CourseLanguageContext value={language}>
-        {/* A meio de uma lição, o aviso espera (ADR-004). */}
-        <UpdatePrompt isPaused={isLesson} />
-        <SaveNotice />
-        <Outlet />
-      </CourseLanguageContext>
-    </ProgressContext>
+    <StorageContext value={storage}>
+      <ProgressContext value={progress}>
+        <CourseLanguageContext value={language}>
+          {/* A meio de uma lição, o aviso espera (ADR-004). */}
+          <UpdatePrompt isPaused={isLesson} />
+          <SaveNotice />
+          <Outlet />
+        </CourseLanguageContext>
+      </ProgressContext>
+    </StorageContext>
   );
 }

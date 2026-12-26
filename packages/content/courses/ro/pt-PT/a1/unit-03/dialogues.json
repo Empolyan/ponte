@@ -1,0 +1,138 @@
+[
+  {
+    "id": "a1-u03.d.parque",
+    "title": "No parque",
+    "speakers": [
+      {
+        "id": "nuno",
+        "name": "Nuno"
+      },
+      {
+        "id": "cristina",
+        "name": "Cristina"
+      },
+      {
+        "id": "matei",
+        "name": "Matei"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u03.d.parque.l1",
+        "speaker": "nuno",
+        "target": "Bună ziua! Aveți un copil?",
+        "source": "Boa tarde! Tem um filho?"
+      },
+      {
+        "id": "a1-u03.d.parque.l2",
+        "speaker": "cristina",
+        "target": "Da, am un băiat. El este Matei. Și dumneavoastră?",
+        "source": "Sim, tenho um filho. Ele é o Matei. E o senhor?"
+      },
+      {
+        "id": "a1-u03.d.parque.l3",
+        "speaker": "nuno",
+        "target": "Eu am o fată, Sofia. Bună, Matei! Ai un câine?",
+        "source": "Eu tenho uma filha, a Sofia. Olá, Matei! Tens um cão?"
+      },
+      {
+        "id": "a1-u03.d.parque.l4",
+        "speaker": "matei",
+        "target": "Nu, nu am un câine. Am o pisică!",
+        "source": "Não, não tenho um cão. Tenho um gato!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u03.d.colegas",
+    "title": "Ao almoço, entre colegas",
+    "speakers": [
+      {
+        "id": "ioana",
+        "name": "Ioana"
+      },
+      {
+        "id": "pedro",
+        "name": "Pedro"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u03.d.colegas.l1",
+        "speaker": "ioana",
+        "target": "Pedro, ai familie la Lisabona?",
+        "source": "Pedro, tens família em Lisboa?"
+      },
+      {
+        "id": "a1-u03.d.colegas.l2",
+        "speaker": "pedro",
+        "target": "Da, am un frate și o bunică la Lisabona.",
+        "source": "Sim, tenho um irmão e uma avó em Lisboa."
+      },
+      {
+        "id": "a1-u03.d.colegas.l3",
+        "speaker": "ioana",
+        "target": "Și la Brașov?",
+        "source": "E em Brașov?"
+      },
+      {
+        "id": "a1-u03.d.colegas.l4",
+        "speaker": "pedro",
+        "target": "Am o soție româncă și o fată. Ele sunt la Cluj.",
+        "source": "Tenho uma mulher romena e uma filha. Elas estão em Cluj."
+      },
+      {
+        "id": "a1-u03.d.colegas.l5",
+        "speaker": "ioana",
+        "target": "Soție și fată? Eu am o pisică!",
+        "source": "Mulher e filha? Eu tenho um gato!"
+      }
+    ]
+  },
+  {
+    "id": "a1-u03.d.numero",
+    "title": "Que número tens?",
+    "speakers": [
+      {
+        "id": "bogdan",
+        "name": "Bogdan"
+      },
+      {
+        "id": "rita",
+        "name": "Rita"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a1-u03.d.numero.l1",
+        "speaker": "bogdan",
+        "target": "Rita, ce număr ai?",
+        "source": "Rita, que número tens?"
+      },
+      {
+        "id": "a1-u03.d.numero.l2",
+        "speaker": "rita",
+        "target": "Nouă, unu, trei, cinci, șapte, opt.",
+        "source": "Nove, um, três, cinco, sete, oito."
+      },
+      {
+        "id": "a1-u03.d.numero.l3",
+        "speaker": "bogdan",
+        "target": "Scuze, cinci, șase, opt?",
+        "source": "Desculpa, cinco, seis, oito?"
+      },
+      {
+        "id": "a1-u03.d.numero.l4",
+        "speaker": "rita",
+        "target": "Nu, cinci, șapte, opt.",
+        "source": "Não, cinco, sete, oito."
+      },
+      {
+        "id": "a1-u03.d.numero.l5",
+        "speaker": "bogdan",
+        "target": "Mulțumesc!",
+        "source": "Obrigado!"
+      }
+    ]
+  }
+]

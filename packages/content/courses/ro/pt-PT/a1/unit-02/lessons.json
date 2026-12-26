@@ -1,0 +1,404 @@
+[
+  {
+    "id": "a1-u02.l1",
+    "title": "Sou de Portugal",
+    "goal": "Dizer de que país e de que cidade és, e perguntar o mesmo.",
+    "minutes": 9,
+    "steps": [
+      {
+        "id": "a1-u02.l1.s01",
+        "type": "vocab",
+        "items": ["a1-u02.v.romania", "a1-u02.v.portugalia", "a1-u02.v.sunt-din"]
+      },
+      {
+        "id": "a1-u02.l1.s02",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.001"
+      },
+      {
+        "id": "a1-u02.l1.s03",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.002"
+      },
+      {
+        "id": "a1-u02.l1.s04",
+        "type": "vocab",
+        "items": ["a1-u02.v.de-unde-esti"]
+      },
+      {
+        "id": "a1-u02.l1.s05",
+        "type": "tip",
+        "title": "Cidades",
+        "body": "[[Sunt din]] também serve para a tua cidade. Lisboa é [[Lisabona]]: «li-sa-BÔ-na», com o «s» de «sol» e não o de «casa». Bucareste é [[București]]: «bu-cu-RÊCHT», com um «i» final muito leve. O Porto diz-se [[Porto]], sem artigo e com «ô» no fim, não «u»: [[Sunt din Porto]]."
+      },
+      {
+        "id": "a1-u02.l1.s06",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.003"
+      },
+      {
+        "id": "a1-u02.l1.s07",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.004"
+      },
+      {
+        "id": "a1-u02.l1.s08",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.005"
+      },
+      {
+        "id": "a1-u02.l1.s09",
+        "type": "vocab",
+        "items": ["a1-u02.v.tara", "a1-u02.v.ce"]
+      },
+      {
+        "id": "a1-u02.l1.s10",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.006"
+      },
+      {
+        "id": "a1-u02.l1.s11",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.007"
+      },
+      {
+        "id": "a1-u02.l1.s12",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.008"
+      },
+      {
+        "id": "a1-u02.l1.s13",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.009"
+      },
+      {
+        "id": "a1-u02.l1.s14",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.010"
+      }
+    ]
+  },
+  {
+    "id": "a1-u02.l2",
+    "title": "Romeno ou romena?",
+    "goal": "Dizer a tua nacionalidade e a de outras pessoas, e responder que não.",
+    "minutes": 9,
+    "steps": [
+      {
+        "id": "a1-u02.l2.s01",
+        "type": "vocab",
+        "items": ["a1-u02.v.roman", "a1-u02.v.romanca"]
+      },
+      {
+        "id": "a1-u02.l2.s02",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.011"
+      },
+      {
+        "id": "a1-u02.l2.s03",
+        "type": "vocab",
+        "items": ["a1-u02.v.portughez", "a1-u02.v.portugheza"]
+      },
+      {
+        "id": "a1-u02.l2.s05",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.012"
+      },
+      {
+        "id": "a1-u02.l2.s06",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.013"
+      },
+      {
+        "id": "a1-u02.l2.s07",
+        "type": "vocab",
+        "items": ["a1-u02.v.el", "a1-u02.v.ea"]
+      },
+      {
+        "id": "a1-u02.l2.s08",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.014"
+      },
+      {
+        "id": "a1-u02.l2.s09",
+        "type": "tip",
+        "title": "Dizer que não",
+        "body": "[[Nu]] vem antes do verbo, tal como o nosso «não»: [[Nu sunt român]]. Se te fizerem uma pergunta, a resposta completa tem [[nu]] duas vezes: [[Nu, nu sunt român]]."
+      },
+      {
+        "id": "a1-u02.l2.s10",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.015"
+      },
+      {
+        "id": "a1-u02.l2.s11",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.016"
+      },
+      {
+        "id": "a1-u02.l2.s12",
+        "type": "dialogue",
+        "dialogue": "a1-u02.d.cafe"
+      },
+      {
+        "id": "a1-u02.l2.s13",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.017"
+      },
+      {
+        "id": "a1-u02.l2.s14",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.018"
+      },
+      {
+        "id": "a1-u02.l2.s15",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.019"
+      },
+      {
+        "id": "a1-u02.l2.s16",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.020"
+      }
+    ]
+  },
+  {
+    "id": "a1-u02.l3",
+    "title": "Nós, vocês e a senhora",
+    "goal": "Falar de várias pessoas e tratar alguém com cortesia.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u02.l3.s01",
+        "type": "vocab",
+        "items": ["a1-u02.v.noi", "a1-u02.v.voi", "a1-u02.v.si"]
+      },
+      {
+        "id": "a1-u02.l3.s02",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.021"
+      },
+      {
+        "id": "a1-u02.l3.s03",
+        "type": "vocab",
+        "items": ["a1-u02.v.ei", "a1-u02.v.ele"]
+      },
+      {
+        "id": "a1-u02.l3.s04",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.022"
+      },
+      {
+        "id": "a1-u02.l3.s09",
+        "type": "vocab",
+        "items": ["a1-u02.v.dumneavoastra"]
+      },
+      {
+        "id": "a1-u02.l3.s05",
+        "type": "grammar",
+        "note": "a1-u02.g.a-fi-plural"
+      },
+      {
+        "id": "a1-u02.l3.s06",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.023"
+      },
+      {
+        "id": "a1-u02.l3.s07",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.024"
+      },
+      {
+        "id": "a1-u02.l3.s08",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.025"
+      },
+      {
+        "id": "a1-u02.l3.s10",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.026"
+      },
+      {
+        "id": "a1-u02.l3.s11",
+        "type": "dialogue",
+        "dialogue": "a1-u02.d.congresso"
+      },
+      {
+        "id": "a1-u02.l3.s12",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.027"
+      },
+      {
+        "id": "a1-u02.l3.s13",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.028"
+      },
+      {
+        "id": "a1-u02.l3.s14",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.029"
+      },
+      {
+        "id": "a1-u02.l3.s15",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.030"
+      }
+    ]
+  },
+  {
+    "id": "a1-u02.l4",
+    "title": "O que fazes na vida?",
+    "goal": "Dizer a tua profissão ou que és estudante, e falar de colegas.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u02.l4.s01",
+        "type": "vocab",
+        "items": ["a1-u02.v.student", "a1-u02.v.studenta"]
+      },
+      {
+        "id": "a1-u02.l4.s02",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.031"
+      },
+      {
+        "id": "a1-u02.l4.s03",
+        "type": "vocab",
+        "items": ["a1-u02.v.profesor", "a1-u02.v.profesoara"]
+      },
+      {
+        "id": "a1-u02.l4.s14",
+        "type": "grammar",
+        "note": "a1-u02.g.pares"
+      },
+      {
+        "id": "a1-u02.l4.s04",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.032"
+      },
+      {
+        "id": "a1-u02.l4.s05",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.033"
+      },
+      {
+        "id": "a1-u02.l4.s06",
+        "type": "vocab",
+        "items": ["a1-u02.v.doctor", "a1-u02.v.inginer", "a1-u02.v.coleg"]
+      },
+      {
+        "id": "a1-u02.l4.s07",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.034"
+      },
+      {
+        "id": "a1-u02.l4.s08",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.035"
+      },
+      {
+        "id": "a1-u02.l4.s09",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.036"
+      },
+      {
+        "id": "a1-u02.l4.s10",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.037"
+      },
+      {
+        "id": "a1-u02.l4.s11",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.038"
+      },
+      {
+        "id": "a1-u02.l4.s12",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.039"
+      },
+      {
+        "id": "a1-u02.l4.s13",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.040"
+      }
+    ]
+  },
+  {
+    "id": "a1-u02.l5",
+    "title": "Quem é ela?",
+    "goal": "Perguntar por outras pessoas e dizer onde moras e que línguas falas.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a1-u02.l5.s01",
+        "type": "vocab",
+        "items": ["a1-u02.v.cine", "a1-u02.v.unde"]
+      },
+      {
+        "id": "a1-u02.l5.s02",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.041"
+      },
+      {
+        "id": "a1-u02.l5.s03",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.042"
+      },
+      {
+        "id": "a1-u02.l5.s04",
+        "type": "dialogue",
+        "dialogue": "a1-u02.d.fotografia"
+      },
+      {
+        "id": "a1-u02.l5.s05",
+        "type": "grammar",
+        "note": "a1-u02.g.perguntas"
+      },
+      {
+        "id": "a1-u02.l5.s06",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.043"
+      },
+      {
+        "id": "a1-u02.l5.s07",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.044"
+      },
+      {
+        "id": "a1-u02.l5.s08",
+        "type": "vocab",
+        "items": ["a1-u02.v.limba", "a1-u02.v.vorbesc-romaneste", "a1-u02.v.locuiesc-la"]
+      },
+      {
+        "id": "a1-u02.l5.s09",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.045"
+      },
+      {
+        "id": "a1-u02.l5.s10",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.046"
+      },
+      {
+        "id": "a1-u02.l5.s11",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.047"
+      },
+      {
+        "id": "a1-u02.l5.s12",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.048"
+      },
+      {
+        "id": "a1-u02.l5.s13",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.049"
+      },
+      {
+        "id": "a1-u02.l5.s14",
+        "type": "exercise",
+        "exercise": "a1-u02.ex.050"
+      }
+    ]
+  }
+]

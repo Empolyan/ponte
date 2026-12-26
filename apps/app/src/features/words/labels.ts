@@ -1,26 +1,22 @@
 import { useLingui } from '@lingui/react';
-import type { PartOfSpeech, Progress, VocabItem } from '@ponte/core';
+import type { ItemState, PartOfSpeech, VocabItem } from '@ponte/core';
 
-/** «Aprendida» chega com a repetição espaçada, que é quem o pode dizer (Fase 4). */
-export const WORD_STATES = ['new', 'learning'] as const;
-export type WordState = (typeof WORD_STATES)[number];
-
-/** Nova: já apareceu mas ainda não se treinou. */
-export const wordState = ({ answers }: Progress, id: string): WordState =>
-  answers[id] ? 'learning' : 'new';
+/** Nova: já apareceu numa lição, mas ainda não se treinou. */
+export const WORD_STATES = ['new', 'learning', 'learned'] as const satisfies readonly ItemState[];
 
 export interface Word {
   item: VocabItem;
   unitNumber: number;
-  state: WordState;
+  state: ItemState;
 }
 
 /** Nomes de estados, formas e classes, na língua da interface. */
 export function useWordLabels() {
   const { i18n } = useLingui();
-  const states: Record<WordState, string> = {
+  const states: Record<ItemState, string> = {
     new: i18n._('word.new'),
     learning: i18n._('word.learning'),
+    learned: i18n._('word.learned'),
   };
   // As formas e os géneros são declarados por cada língua: sem nome aqui, simplesmente não aparecem.
   const forms: Partial<Record<string, string>> = {

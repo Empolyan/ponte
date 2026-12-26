@@ -23,6 +23,12 @@ export interface PathUnit {
   ref: UnitRef;
   unit: Unit;
   items: PathItem[];
+  /** Com tudo feito, o teste incluído. */
+  isDone: boolean;
+  /** Ainda não abriu. */
+  isLocked: boolean;
+  /** Teste já feito, mas ainda por passar. */
+  failedTest: PathItem | undefined;
 }
 
 /** Percurso das unidades abertas e o que vem a seguir. */
@@ -61,7 +67,15 @@ export function usePath(): { units: PathUnit[]; current?: PathUnit; next?: PathI
   });
   const units = open.map(({ ref, unit }): PathUnit => {
     const ids = new Set([...unit.lessons, unit.review, unit.test].map(({ id }) => id));
-    return { ref, unit, items: items.filter(({ id }) => ids.has(id)) };
+    const own = items.filter(({ id }) => ids.has(id));
+    return {
+      ref,
+      unit,
+      items: own,
+      isDone: own.every(({ state }) => state === 'done'),
+      isLocked: own.every(({ state }) => state === 'locked'),
+      failedTest: own.find(({ failed }) => failed),
+    };
   });
   const available = items.filter(({ state }) => state === 'open');
   // Um teste por passar não segura o percurso: só fica à frente se não houver mais nada.

@@ -4,7 +4,8 @@ import { ChooseForm, MultipleChoice } from './exercises/Choice.tsx';
 import { FillBlanks, Inflection } from './exercises/Fields.tsx';
 import { Listening } from './exercises/Listening.tsx';
 import { Speaking } from './exercises/Speaking.tsx';
-import { Dictation, Translation } from './exercises/Writing.tsx';
+import { Dictation, Recall, Translation } from './exercises/Writing.tsx';
+import { recalledWord } from './recalledWord.ts';
 
 export function ExerciseStep({ step }: { step: Extract<SessionStep, { type: 'exercise' }> }) {
   const { exercise, columns } = step;
@@ -20,7 +21,11 @@ export function ExerciseStep({ step }: { step: Extract<SessionStep, { type: 'exe
     case 'listening':
       return <Listening exercise={exercise} />;
     case 'fillBlanks':
-      return <FillBlanks exercise={exercise} />;
+      return recalledWord(exercise) ? (
+        <Recall exercise={exercise} />
+      ) : (
+        <FillBlanks exercise={exercise} />
+      );
     case 'inflection':
       return <Inflection exercise={exercise} />;
     case 'wordBank':
