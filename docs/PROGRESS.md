@@ -18,11 +18,11 @@
 | Entrega | Conteúdo                                            | Estado                        |
 | ------- | --------------------------------------------------- | ----------------------------- |
 | 1       | Unidades 2 a 4, revisão diária, exportar e importar | Aprovada e publicada          |
-| 2       | Unidades 5 a 7                                      | Pronta, à espera de aprovação |
+| 2       | Unidades 5 a 7                                      | Aprovada e publicada          |
 | 3       | Unidades 8 a 10                                     | Escrita e revista, por testar |
 | 4       | Unidades 11 e 12, exame de nível                    | A escrever                    |
 
-### Entrega 2
+### Entrega 2 (aprovada)
 
 **Feito**
 
@@ -34,10 +34,6 @@
 - A pontuação já não fica sozinha no início de uma linha, a seguir a uma lacuna.
 - Mais respostas certas aceites nas unidades 1 a 3, sobretudo com outra ordem das palavras.
 - Unidades feitas do princípio ao fim pelo `tester`, como aluno, com os reparos importantes corrigidos.
-
-**Falta**
-
-- [ ] Aprovação do dono do produto para publicar.
 
 **Como testar**
 
