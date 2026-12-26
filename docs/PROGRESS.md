@@ -15,14 +15,14 @@
 
 ## Fase 4 — A1 completo (em curso)
 
-| Entrega | Conteúdo                                            | Estado                        |
-| ------- | --------------------------------------------------- | ----------------------------- |
-| 1       | Unidades 2 a 4, revisão diária, exportar e importar | Aprovada e publicada          |
-| 2       | Unidades 5 a 7                                      | Aprovada e publicada          |
-| 3       | Unidades 8 a 10                                     | Pronta, à espera de aprovação |
-| 4       | Unidades 11 e 12, exame de nível                    | Escrita, em revisão           |
+| Entrega | Conteúdo                                            | Estado               |
+| ------- | --------------------------------------------------- | -------------------- |
+| 1       | Unidades 2 a 4, revisão diária, exportar e importar | Aprovada e publicada |
+| 2       | Unidades 5 a 7                                      | Aprovada e publicada |
+| 3       | Unidades 8 a 10                                     | Aprovada e publicada |
+| 4       | Unidades 11 e 12, exame de nível                    | Escrita, em revisão  |
 
-### Entrega 3
+### Entrega 3 (aprovada)
 
 **Feito**
 
@@ -32,10 +32,6 @@
 - Uma resposta comprida numa lacuna passa para a linha seguinte, e a lacuna em uso tem uma faixa azul.
 - As palavras romenas curtas que se liam como português («o», «de») levam aspas, nas unidades 1 a 10.
 - Unidades feitas do princípio ao fim pelo `tester`, como aluno, com os reparos importantes corrigidos.
-
-**Falta**
-
-- [ ] Aprovação do dono do produto para publicar.
 
 **Como testar**
 
