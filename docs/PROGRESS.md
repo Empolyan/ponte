@@ -6,14 +6,14 @@
 | 1    | Currículo e guia           | Aprovada    |
 | 2    | Design                     | Aprovada    |
 | 3    | Fatia vertical (unidade 1) | Aprovada    |
-| 4    | A1 completo                | Em curso    |
+| 4    | A1 completo                | Aprovada    |
 | 5    | Áudio                      | Por começar |
 | 6    | A2 completo                | Por começar |
 | 7    | B1 completo                | Por começar |
 | 8    | B2 completo                | Por começar |
 | 9    | Polimento final            | Por começar |
 
-## Fase 4 — A1 completo (em curso)
+## Fase 4 — A1 completo (aprovada)
 
 | Entrega | Conteúdo                                            | Estado               |
 | ------- | --------------------------------------------------- | -------------------- |
