@@ -36,6 +36,9 @@
 - O progresso guardado pela versão anterior passa para a nova sem perdas.
 - Validador mais exigente: ritmo das lições, prática de cada palavra, palavras por ensinar, exemplos que dão a resposta e coerência entre unidades. `pnpm answers` lista todas as respostas aceites, para se reverem uma a uma.
 - Entrega feita do princípio ao fim pelo `tester`, como aluno, com os reparos corrigidos.
+- Dois toques rápidos em «Verificar» ou «Continuar» já não saltam a correção, um passo nem o resumo.
+- Segurança: a página só corre código da própria app, as ações do CI estão presas a um commit exato e as dependências não têm avisos (ADR-023).
+- «Sobre» explica o que fica no dispositivo e o que sai dele. A política de privacidade completa continua na Fase 9.
 
 **Falta**
 
@@ -67,6 +70,8 @@
 6. Em «Definições», toca em «Exportar». Abre o Ponte noutro telemóvel ou browser, toca em «Importar», escolhe o ficheiro e confirma em «Juntar».
 7. Falha de propósito o teste de uma unidade. A unidade seguinte deve continuar aberta.
 8. Ativa o modo de avião e faz uma lição ou uma revisão.
+9. Numa lição, erra de propósito e toca duas vezes seguidas em «Verificar». A correção deve ficar à vista.
+10. Em «Definições», abre «Sobre o Ponte» e lê «Privacidade». Percebe-se tudo?
 
 ## Fase 3 — Fatia vertical (aprovada)
 
