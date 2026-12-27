@@ -231,7 +231,11 @@
       "(Eu )comprei peixe na semana passada.",
       "(Nós )comprámos peixe na semana passada.",
       "Na semana passada(,|) (eu |)comprei peixe.",
-      "Na semana passada(,|) (nós |)comprámos peixe."
+      "Na semana passada(,|) (nós |)comprámos peixe.",
+      "(Eu )comprei peixe a semana passada.",
+      "(Nós )comprámos peixe a semana passada.",
+      "A semana passada(,|) (eu |)comprei peixe.",
+      "A semana passada(,|) (nós |)comprámos peixe."
     ],
     "explanation": "[[Am cumpărat]] pode ser «comprei» ou «comprámos». [[Săptămâna trecută]] é «na semana passada»."
   },
@@ -663,10 +667,10 @@
     "prompt": "Perdi a chave ontem à noite.",
     "answers": [
       "Am pierdut cheia aseară.",
-      "(Aseară|Ieri seară) (eu |)(am|mi-am) pierdut cheia.",
-      "(Eu )(am|mi-am) pierdut cheia (aseară|ieri seară).",
-      "(Eu )(am|mi-am) pierdut (aseară|ieri seară) cheia.",
-      "Eu (aseară|ieri seară) (am|mi-am) pierdut cheia."
+      "(Aseară|Ieri-seară) (eu |)(am|mi-am) pierdut cheia.",
+      "(Eu )(am|mi-am) pierdut cheia (aseară|ieri-seară).",
+      "(Eu )(am|mi-am) pierdut (aseară|ieri-seară) cheia.",
+      "Eu (aseară|ieri-seară) (am|mi-am) pierdut cheia."
     ],
     "explanation": "«Perdi» é [[am pierdut]]. «A chave» leva artigo no fim: [[cheia]]."
   },
@@ -1271,7 +1275,7 @@
       "Deja a plecat trenul.",
       "A (plecat deja|și plecat) trenul."
     ],
-    "explanation": "[[Deja]] vem depois do particípio, e não entre «[[a]]» e [[plecat]]. No meio, «já» é [[și]]: [[a și plecat]]."
+    "explanation": "[[Deja]] vem depois do particípio ou antes de «[[a]]», e não entre os dois. No meio, «já» é [[și]]: [[a și plecat]]."
   },
   {
     "id": "a2-u03.ex.049",
@@ -1316,7 +1320,7 @@
         "answers": ["nu au uitat", "n-au uitat"]
       }
     ],
-    "explanation": "As duas maneiras estão certas: [[nu am uitat]] e [[n-am uitat]]. O [[nu]] vem logo antes de [[am]], [[ai]], «[[a]]»."
+    "explanation": "As duas maneiras estão certas: [[nu am uitat]] e [[n-am uitat]]. O [[nu]] vem antes de [[am]], [[ai]], «[[a]]»."
   },
   {
     "id": "a2-u03.ex.051",
@@ -1572,7 +1576,7 @@
         "correct": true
       }
     ],
-    "explanation": "[[Azi-noapte]] é a noite que acabou hoje de manhã. A que ainda vem é [[diseară]]."
+    "explanation": "[[Azi-noapte]] é a noite que acabou hoje de manhã. «Hoje à noite» é [[diseară]]."
   },
   {
     "id": "a2-u03.ex.060",
@@ -1585,10 +1589,10 @@
     "prompt": "Hoje de manhã li o jornal.",
     "answers": [
       "Azi-dimineață am citit ziarul.",
-      "(Azi-dimineață|Azi dimineață|Astăzi dimineață|În dimineața asta|În dimineața aceasta) (eu |)am citit ziarul.",
-      "(Eu )am citit ziarul (azi-dimineață|azi dimineață|astăzi dimineață|în dimineața asta|în dimineața aceasta).",
-      "(Eu )am citit (azi-dimineață|azi dimineață|astăzi dimineață|în dimineața asta|în dimineața aceasta) ziarul.",
-      "Eu (azi-dimineață|azi dimineață|astăzi dimineață|în dimineața asta|în dimineața aceasta) am citit ziarul."
+      "(Azi-dimineață|Astăzi dimineață|În dimineața asta|În dimineața aceasta) (eu |)am citit ziarul.",
+      "(Eu )am citit ziarul (azi-dimineață|astăzi dimineață|în dimineața asta|în dimineața aceasta).",
+      "(Eu )am citit (azi-dimineață|astăzi dimineață|în dimineața asta|în dimineața aceasta) ziarul.",
+      "Eu (azi-dimineață|astăzi dimineață|în dimineața asta|în dimineața aceasta) am citit ziarul."
     ],
     "explanation": "«Hoje de manhã» é [[azi-dimineață]], com hífen. «**O** jornal» leva artigo: [[ziarul]]."
   },
@@ -1632,7 +1636,7 @@
     "prompt": "Spectacolul a fost prost, dar muzica a fost bună.",
     "answers": [
       "O espetáculo foi mau, mas a música foi boa.",
-      "O espetáculo foi (mau|fraco), mas a música (foi|era) boa."
+      "O espetáculo (foi|era) (mau|fraco), mas a música (foi|era) boa."
     ],
     "explanation": "[[A fost]] é «foi», com masculino e feminino. [[Prost]] é «mau» ou «fraco»."
   },
@@ -1796,14 +1800,14 @@
     "prompt": "Ontem à noite vi um jogo de futebol.",
     "answers": [
       "Aseară am văzut un meci de fotbal.",
-      "(Aseară|Ieri seară) (eu |)am văzut un meci de fotbal.",
-      "(Eu )am văzut un meci de fotbal (aseară|ieri seară).",
-      "(Eu )am văzut (aseară|ieri seară) un meci de fotbal.",
-      "Eu (aseară|ieri seară) am văzut un meci de fotbal.",
-      "(Aseară|Ieri seară) (eu |)m-am uitat la un meci de fotbal.",
-      "(Eu )m-am uitat la un meci de fotbal (aseară|ieri seară).",
-      "(Eu )m-am uitat (aseară|ieri seară) la un meci de fotbal.",
-      "Eu (aseară|ieri seară) m-am uitat la un meci de fotbal."
+      "(Aseară|Ieri-seară) (eu |)am văzut un meci de fotbal.",
+      "(Eu )am văzut un meci de fotbal (aseară|ieri-seară).",
+      "(Eu )am văzut (aseară|ieri-seară) un meci de fotbal.",
+      "Eu (aseară|ieri-seară) am văzut un meci de fotbal.",
+      "(Aseară|Ieri-seară) (eu |)m-am uitat la un meci de fotbal.",
+      "(Eu )m-am uitat la un meci de fotbal (aseară|ieri-seară).",
+      "(Eu )m-am uitat (aseară|ieri-seară) la un meci de fotbal.",
+      "Eu (aseară|ieri-seară) m-am uitat la un meci de fotbal."
     ],
     "explanation": "«Vi» é [[am văzut]]. Um jogo entre duas equipas é [[un meci]]."
   },
@@ -2058,9 +2062,9 @@
     },
     "checklist": [
       "Escrevi duas palavras para cada ação: a que muda com a pessoa e o particípio.",
-      "Quando falei de outra pessoa, usei a forma curta de «ele» e «ela», e não a do verbo «ter».",
+      "Quando falei de outra pessoa ou de uma coisa, usei «a» («a fost»), e não «are».",
       "Usei pelo menos duas palavras de ordem, como «primeiro», «depois» ou «no fim».",
-      "Na frase negativa, pus o «não» antes de tudo.",
+      "Na frase negativa, pus «nu» antes de «am», ou escrevi «n-am».",
       "Não usei verbos com pronome, como «acordar» ou «deitar-se»: no passado, aprendem-se na próxima unidade."
     ],
     "explanation": "Não há uma só resposta certa. Compara com o exemplo as formas do passado, [[am gătit]] e [[a fost]], e o lugar de [[apoi]] e [[la sfârșit]]."
@@ -2256,7 +2260,7 @@
       },
       {
         "id": "q2",
-        "question": "O que diz ele?",
+        "question": "O que correu menos bem?",
         "options": [
           {
             "id": "a",
@@ -2434,21 +2438,21 @@
       },
       {
         "id": "q2",
-        "question": "O que se esqueceu o Pedro de fazer?",
+        "question": "De que se esqueceu o Pedro?",
         "options": [
           {
             "id": "a",
-            "text": "Procurar a chave",
+            "text": "De procurar a chave",
             "correct": false
           },
           {
             "id": "b",
-            "text": "Fechar a porta",
+            "text": "De fechar a porta",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Abrir o carro",
+            "text": "De abrir o carro",
             "correct": false
           }
         ]
@@ -2467,10 +2471,10 @@
     "prompt": "Ontem à noite escrevi duas mensagens.",
     "answers": [
       "Aseară am scris două mesaje.",
-      "(Aseară|Ieri seară) (eu |)am scris (două|2) (mesaje|SMS-uri).",
-      "(Eu )am scris (două|2) (mesaje|SMS-uri) (aseară|ieri seară).",
-      "(Eu )am scris (aseară|ieri seară) (două|2) (mesaje|SMS-uri).",
-      "Eu (aseară|ieri seară) am scris (două|2) (mesaje|SMS-uri)."
+      "(Aseară|Ieri-seară) (eu |)am scris (două|2) (mesaje|SMS-uri).",
+      "(Eu )am scris (două|2) (mesaje|SMS-uri) (aseară|ieri-seară).",
+      "(Eu )am scris (aseară|ieri-seară) (două|2) (mesaje|SMS-uri).",
+      "Eu (aseară|ieri-seară) am scris (două|2) (mesaje|SMS-uri)."
     ],
     "explanation": "«Ontem à noite» é [[aseară]], e «escrevi» é [[am scris]]. [[Mesaj]] é neutro: [[două mesaje]]."
   },
@@ -2661,12 +2665,12 @@
         "options": [
           {
             "id": "a",
-            "text": "O Matei gostou, apesar de o jogo ter sido fraco",
+            "text": "O jogo foi fraco, mas o Matei esteve bem-disposto",
             "correct": true
           },
           {
             "id": "b",
-            "text": "O jogo foi bom, mas o Matei não gostou",
+            "text": "O jogo foi bom, mas o Matei esteve aborrecido",
             "correct": false
           },
           {

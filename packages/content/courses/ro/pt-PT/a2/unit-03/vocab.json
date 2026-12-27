@@ -324,7 +324,7 @@
     "notes": [
       {
         "kind": "pronunciation",
-        "text": "«[[Au]]» é uma só sílaba com [[eu]]: «CAUT». No particípio, a força vai para o fim: «că-u-TAT»."
+        "text": "Com [[eu]], «[[au]]» é uma só sílaba: «CAUT». No particípio, a força vai para o fim: «că-u-TAT»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/c%C4%83uta/paradigma"]
@@ -591,8 +591,8 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Farmacia deschide la opt.",
-        "source": "A farmácia abre às oito."
+        "target": "Deschid ușa.",
+        "source": "Abro a porta."
       }
     ],
     "notes": [
@@ -738,7 +738,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "Vem quase sempre depois do verbo. É o contrário de [[nu… încă]]."
+        "text": "Vem muitas vezes depois do verbo. Antes de [[am]] também está certo: [[deja am mâncat]]. É o contrário de [[nu… încă]]."
       },
       {
         "kind": "pronunciation",
@@ -756,8 +756,8 @@
     "missingForms": [],
     "examples": [
       {
-        "target": "Nu am terminat încă.",
-        "source": "Ainda não acabei."
+        "target": "Nu știu încă.",
+        "source": "Ainda não sei."
       }
     ],
     "notes": [
@@ -795,7 +795,7 @@
         "text": "Não o confundas com [[mai]], o mês."
       }
     ],
-    "sources": ["https://dexonline.ro/definitie/%C3%AEnc%C4%83/json"]
+    "sources": ["https://dexonline.ro/definitie/mai/json"]
   },
   {
     "id": "a2-u03.v.tot",
@@ -814,6 +814,10 @@
       {
         "kind": "usage",
         "text": "Mostra que a ação se repetiu ou não parou. Em português, muitas vezes repetimos o verbo: «procurei, procurei»."
+      },
+      {
+        "kind": "usage",
+        "text": "Aqui é só o [[tot]] que vem entre [[am]] e o particípio. Sozinho, [[tot]] também quer dizer «tudo», e é da família de [[toată]]."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/tot/json"]
@@ -855,7 +859,7 @@
       },
       {
         "kind": "usage",
-        "text": "Não há «de»: [[am uitat biletul]]."
+        "text": "Não há «de»: [[am uitat cartea]]."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/uita/paradigma"]
@@ -1006,7 +1010,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "É a noite que acabou hoje de manhã, a de dormir. [[Aseară]] é antes, ao serão. A noite que aí vem é [[diseară]]."
+        "text": "É a noite que acabou hoje de manhã, a de dormir. [[Aseară]] é antes, ao serão, e [[diseară]] é o serão que aí vem."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/azi-noapte/json"]
@@ -1203,7 +1207,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "Diz o momento em que uma coisa aconteceu, ou o que se fez por causa disso."
+        "text": "Diz o momento em que uma coisa aconteceu: «nessa altura», «foi então que». Numa conversa, também quer dizer «nesse caso»."
       },
       {
         "kind": "pronunciation",

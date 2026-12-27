@@ -214,7 +214,7 @@
       "examples": [
         {
           "target": "Am coborât la gară.",
-          "source": "Desci na estação."
+          "source": "Saí na estação."
         }
       ]
     },
@@ -223,9 +223,6 @@
       "item": "a1-u01.v.a-fi",
       "forms": {
         "participle": "fost"
-      },
-      "marks": {
-        "participle": "fo[st]"
       },
       "examples": [
         {
