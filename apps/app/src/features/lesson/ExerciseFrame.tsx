@@ -6,6 +6,7 @@ import { Chip } from '../../components/Chip.tsx';
 import { Feedback } from '../../components/Feedback.tsx';
 import { MissingMarks } from '../../components/MissingMarks.tsx';
 import { ListenButtons } from '../speech/ListenButtons.tsx';
+import { OtherWords } from '../words/OtherWords.tsx';
 import { recalledWord } from './recalledWord.ts';
 import { ExerciseReportLink } from './ReportLink.tsx';
 import { useStep } from './step.ts';
@@ -150,6 +151,9 @@ export function ExerciseFrame({
           }
         >
           {grade && <MissingMarks fields={grade.fields} />}
+          {grade?.fields.some(({ words }) => words.length > 0) && (
+            <OtherWords fields={grade.fields} />
+          )}
           {listen && <ListenButtons text={listen} whenMissing="hide" />}
         </Feedback>
       </div>

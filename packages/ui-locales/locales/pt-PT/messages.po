@@ -1031,6 +1031,10 @@ msgid "mark.apostrophe"
 msgstr "Falta o apóstrofo depois de «{before}»."
 
 #. js-lingui-explicit-id
+msgid "mark.baseForm"
+msgstr "«{typed}» também existe, mas é a forma do dicionário: {word}."
+
+#. js-lingui-explicit-id
 msgid "mark.breve"
 msgstr "{count, plural, one {Falta o arco por cima do «{base}»: «{letter}».} other {Faltam # arcos por cima do «{base}»: «{letter}».}}"
 
@@ -1057,6 +1061,14 @@ msgstr "Falta o hífen depois de «{before}»."
 #. js-lingui-explicit-id
 msgid "mark.other"
 msgstr "{count, plural, one {Falta um sinal: «{letter}» em vez de «{base}».} other {Faltam # sinais: «{letter}» em vez de «{base}».}}"
+
+#. js-lingui-explicit-id
+msgid "mark.otherForm"
+msgstr "«{typed}» também existe, mas é outra forma da palavra: {form}."
+
+#. js-lingui-explicit-id
+msgid "mark.otherWord"
+msgstr "«{typed}» também existe, mas é outra palavra: «{translation}»."
 
 #. js-lingui-explicit-id
 msgid "mark.tilde"

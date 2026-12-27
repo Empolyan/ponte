@@ -17,6 +17,7 @@ export {
   type WritingLanguage,
   type WrittenGrade,
 } from './answers/gradeWritten.ts';
+export { findOtherWord, type OtherWord } from './answers/otherWord.ts';
 export type { WordDifference } from './answers/differences.ts';
 export { expandVariants } from './answers/variants.ts';
 export * from './answers/gradeExercise.ts';
