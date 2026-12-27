@@ -73,14 +73,17 @@ export function useSoundStatus(texts?: readonly string[]) {
   return isRecorded ? 'ready' : status;
 }
 
+/** O que está a tocar em toda a app: um botão novo cala o anterior, esteja onde estiver. */
+let latest: object | null = null;
 const stopAll = () => {
+  latest = null;
   stopPlayer();
   getEngine().stop();
 };
 
 /**
- * Lê uma ou várias falas seguidas, com os sons gravados ou, se faltar algum, com a voz do dispositivo. Em `playing`, `key` diz qual dos botões do ecrã está a tocar e
- * `index` em que fala vai.
+ * Lê uma ou várias falas seguidas, com os sons gravados ou, se faltar algum, com a voz do dispositivo.
+ * Em `playing`, `key` diz qual dos botões do ecrã está a tocar e `index` em que fala vai.
  */
 export function useSpeech() {
   const { voiceId } = useVoice();
@@ -103,12 +106,16 @@ export function useSpeech() {
 
   const speak = (texts: readonly string[], speed: SpeechSpeed = 'normal', key = '') => {
     stopAll();
-    if (texts.some((text) => recordingOf(text))) preparePlayer();
+    if (texts.some((text) => recordingOf(text))) {
+      preparePlayer();
+      if (voiceId) getEngine().prepare?.();
+    }
     const request = {};
+    latest = request;
     // Ao recomeçar, a frase anterior ainda avisa que acabou: só conta a atual.
-    const isCurrent = () => current.current === request;
+    const isCurrent = () => latest === request;
     const finish = (failed: boolean) => {
-      if (!isCurrent()) return;
+      if (current.current !== request) return;
       current.current = null;
       setPlaying(null);
       setHasFailed(failed);
@@ -118,26 +125,27 @@ export function useSpeech() {
     setPlaying({ key, speed, index: 0 });
     const rateOf = (source: keyof typeof SLOW_FACTOR) =>
       RATES[audioSpeed] * (speed === 'slow' ? SLOW_FACTOR[source] : 1);
-    const say = async (text: string) => {
+    /** Falso se alguma coisa o parou a meio. */
+    const say = async (text: string): Promise<boolean> => {
       const file = recordingOf(text);
       if (file) {
         try {
-          await playSound(file, rateOf('recording'));
-          return;
+          return (await playSound(file, rateOf('recording'))) === 'ended';
         } catch (error) {
           if (!voiceId) throw error;
         }
-        if (!isCurrent()) return;
+        if (!isCurrent()) return false;
       }
       if (!voiceId) throw new Error('No sound');
       await getEngine().speak({ text, voiceId, rate: rateOf('voice') });
+      return true;
     };
     const read = async () => {
       for (const [index, text] of texts.entries()) {
         if (index > 0) await new Promise((resolve) => setTimeout(resolve, PAUSE));
         if (!isCurrent()) return;
         setPlaying({ key, speed, index });
-        await say(text);
+        if (!(await say(text))) return;
       }
     };
     read().then(

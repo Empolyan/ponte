@@ -23,24 +23,32 @@ export function stopPlayer() {
   element?.pause();
 }
 
-/** Toca um som gravado. Resolve no fim ou se for interrompido; falha se não o conseguir ir buscar. */
-export async function playSound(file: string, rate: number): Promise<void> {
+/** `stopped`: parado pela app ou pelo telemóvel (uma chamada, o ecrã bloqueado, outra app). */
+export type SoundEnd = 'ended' | 'stopped';
+
+/** Toca um som gravado e diz como acabou. Falha se não o conseguir ir buscar. */
+export async function playSound(file: string, rate: number): Promise<SoundEnd> {
   stopPlayer();
   let isInterrupted = false;
-  const stopped = new Promise<void>((resolve) => {
+  const stopped = new Promise<SoundEnd>((resolve) => {
     interrupt = () => {
       isInterrupted = true;
-      resolve();
+      resolve('stopped');
     };
   });
-  const play = async () => {
+  const stop = interrupt;
+  const play = async (): Promise<SoundEnd> => {
     const url = URL.createObjectURL(await loadSound(file));
     try {
-      if (isInterrupted) return;
+      if (isInterrupted) return 'stopped';
       const audio = (element ??= new Audio());
-      const ended = new Promise<void>((resolve, reject) => {
+      const ended = new Promise<SoundEnd>((resolve, reject) => {
         audio.onended = () => {
-          resolve();
+          resolve('ended');
+        };
+        // No fim também há uma pausa, mas essa não conta.
+        audio.onpause = () => {
+          if (audio.paused && !audio.ended) stop();
         };
         audio.onerror = () => {
           reject(new Error(`Sound not playable: ${file}`));
@@ -51,16 +59,17 @@ export async function playSound(file: string, rate: number): Promise<void> {
       audio.defaultPlaybackRate = rate;
       audio.playbackRate = rate;
       await audio.play();
-      await Promise.race([ended, stopped]);
+      return await Promise.race([ended, stopped]);
     } finally {
       URL.revokeObjectURL(url);
     }
   };
-  await Promise.race([
+  return Promise.race([
     stopped,
     play().catch((error: unknown) => {
       // Parar a meio também faz falhar o `play()`.
       if (!isInterrupted) throw error;
+      return 'stopped' as const;
     }),
   ]);
 }

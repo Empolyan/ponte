@@ -1,6 +1,6 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { addRecordings } from './recordings.ts';
-import { keepSounds, loadSound } from './soundFiles.ts';
+import { keepSounds, loadSound, removeUnused } from './soundFiles.ts';
 
 const url = (name: string) => new URL(`/audio/${name}.mp3`, location.href).href;
 let stored: Map<string, Response>;
@@ -38,12 +38,12 @@ it('o que se ouviu uma vez ouve-se depois sem internet', async () => {
   await expect(loadSound('b.mp3')).rejects.toThrow('offline');
 });
 
-it('guarda só os que faltam e apaga os que já não se usam', async () => {
+it('guarda só os que faltam e deixa os das outras unidades', async () => {
   stored.set(url('a'), new Response('a'));
-  stored.set(url('antigo'), new Response('antigo'));
+  stored.set(url('outra'), new Response('outra'));
   await keepSounds();
-  expect([...stored.keys()].sort()).toEqual([url('a'), url('b')]);
-  expect(get.mock.calls).toEqual([[url('b')]]);
+  expect([...stored.keys()].sort()).toEqual([url('a'), url('b'), url('outra')]);
+  expect(get.mock.calls).toEqual([[url('b'), expect.anything()]]);
 });
 
 it('sem internet, fica com o que já tinha', async () => {
@@ -51,4 +51,39 @@ it('sem internet, fica com o que já tinha', async () => {
   online = false;
   await expect(keepSounds()).rejects.toThrow('offline');
   expect([...stored.keys()]).toEqual([url('a')]);
+});
+
+it('apaga só os que nenhum texto do curso usa', async () => {
+  stored.set(url('a'), new Response('a'));
+  stored.set(url('antigo'), new Response('antigo'));
+  await removeUnused(new Set(['a.mp3', 'outra.mp3']));
+  expect([...stored.keys()]).toEqual([url('a')]);
+  // Se não se conseguiu ler a lista, não se apaga nada.
+  await removeUnused(new Set());
+  expect([...stored.keys()]).toEqual([url('a')]);
+});
+
+it('com pouco espaço, deixa-o para o progresso', async () => {
+  const estimate = vi.fn(() => Promise.resolve({ quota: 60e6, usage: 20e6 }));
+  vi.stubGlobal('navigator', { storage: { estimate } });
+  await keepSounds();
+  expect(stored.size).toBe(0);
+  vi.unstubAllGlobals();
+});
+
+it('sem resposta do site, desiste ao fim de uns segundos', async () => {
+  vi.useFakeTimers();
+  vi.stubGlobal(
+    'fetch',
+    (_: string, { signal }: RequestInit) =>
+      new Promise((_resolve, reject) => {
+        signal?.addEventListener('abort', () => {
+          reject(new Error('timeout'));
+        });
+      }),
+  );
+  const result = expect(loadSound('a.mp3')).rejects.toThrow('timeout');
+  await vi.advanceTimersByTimeAsync(10_000);
+  await result;
+  vi.useRealTimers();
 });

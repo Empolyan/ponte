@@ -155,5 +155,7 @@
 - Cada unidade tem um `audio.json` com o ficheiro de cada texto. Os campos `audio` do conteúdo saíram dos esquemas: nunca se usaram, e o mesmo texto aparece em muitos sítios.
 - Se um texto não tiver som gravado, ou não se conseguir ir buscá-lo, lê-o a voz do dispositivo. É o que acontece com respostas certas diferentes da principal, que são milhares e não se gravam.
 - Os sons de uma unidade guardam-se no dispositivo quando ela abre, uns segundos depois de a app arrancar: cerca de 2 MB por unidade. Com a poupança de dados ligada, guarda-se só o que se ouve. O service worker não os inclui: quem começa não espera pelo curso inteiro.
+- Os sons nunca ocupam os últimos 50 MB do espaço da app, que ficam para o progresso. Só se apagam os que já nenhum texto do curso usa.
+- Se o som demorar mais de 6 segundos a chegar, lê a voz do dispositivo. Uma chamada ou outra app a tocar param a leitura.
 - É a app que os guarda e toca, e não o service worker: o Safari pede o som aos bocados, e o service worker teria de saber responder assim.
 - O APK traz os sons lá dentro e cresce cerca de 25 MB por nível. Quando houver mais níveis, volta-se a decidir.

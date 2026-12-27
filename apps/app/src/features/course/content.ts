@@ -133,8 +133,14 @@ async function loadCourse(): Promise<CourseData> {
 
 /** Sem este ficheiro ouve-se a voz do dispositivo: nunca impede de estudar. */
 async function loadAudio(path: string) {
-  const sounds = await findFile(audioFiles, path)?.();
+  const sounds = await findFile(audioFiles, path)?.().catch(() => undefined);
   if (sounds) addRecordings(sounds);
+}
+
+/** Os ficheiros de som de todo o curso, abertos ou não. */
+export async function allSoundFiles(): Promise<ReadonlySet<string>> {
+  const maps = await Promise.all(Object.values(audioFiles).map((load) => load()));
+  return new Set(maps.flatMap((sounds) => Object.values(sounds)));
 }
 
 const unitPath = ({ folder }: UnitRef) => `${coursePath(activeCourse)}/${folder}/unit.json`;

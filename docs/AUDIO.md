@@ -38,7 +38,7 @@ Os sons não vão para o repositório (ADR-026). Cada nível é um pacote numa R
 
 As Releases antigas não se apagam: são precisas para voltar a compilar versões anteriores.
 
-O validador do conteúdo falha se uma unidade com `audio.json` tiver um texto sem som: depois de mudar o romeno, corre `pnpm audio` e publica um pacote novo. Um nível ainda sem sons não falha, e a app usa a voz do dispositivo.
+O validador do conteúdo falha se uma unidade com `audio.json` tiver um texto sem som: depois de mudar o romeno, corre `pnpm audio` e publica um pacote novo. Enquanto se escreve, uma unidade nova pode não ter sons. Para a publicar, tem de os ter: o teste que mostra todos os passos do curso confirma-o, e o CI falha se faltar o pacote.
 
 ## Corrigir a pronúncia
 

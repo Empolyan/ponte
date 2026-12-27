@@ -52,7 +52,7 @@
 
 **Limites conhecidos**
 
-- Nunca se testou num iPhone nem num APK instalado.
+- Nunca se testou num iPhone nem num APK instalado. No iPhone, falta ver sobretudo o primeiro toque sem internet e bloquear o ecrã a meio de um diálogo.
 - Uma resposta certa diferente da principal é lida pela voz do dispositivo. Sem ela, não aparece o botão de ouvir.
 
 ### Entrega 2 (aprovada)

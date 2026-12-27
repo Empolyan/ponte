@@ -66,6 +66,12 @@ function unpack(name: string) {
 async function fetchPacks() {
   mkdirSync(sounds, { recursive: true });
   mkdirSync(packs, { recursive: true });
+  for (const map of globSync('*/*/*/{unit-*/audio,exam-audio}.json', { cwd: courses })) {
+    const level = join(courses, ...map.split(/[\\/]/).slice(0, 3));
+    if (!existsSync(join(level, 'audio-pack.json'))) {
+      throw new Error(`${level.slice(courses.length + 1)} tem sons por publicar: corre audio:pack`);
+    }
+  }
   for (const file of globSync('*/*/*/audio-pack.json', { cwd: courses })) {
     const level = join(courses, dirname(file));
     const { name, sha256: expected } = packSchema.parse(read(join(courses, file)));

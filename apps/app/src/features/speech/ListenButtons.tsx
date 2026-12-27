@@ -110,17 +110,17 @@ export function VoiceNotice() {
 
 interface ListenIconProps {
   text: string;
-  /** Som partilhado por várias falas e a posição desta. */
-  shared?: { speech: Speech; line: number };
+  speech: Speech;
+  /** Posição da fala, num som partilhado por várias. */
+  line?: number;
 }
 
 /** Botão só com o ícone, ao lado da frase que lê. */
-export function ListenIcon({ text, shared }: ListenIconProps) {
+export function ListenIcon({ text, speech, line = 0 }: ListenIconProps) {
   const { i18n } = useLingui();
-  const own = useSpeech();
-  const { playing, speak } = shared?.speech ?? own;
+  const { playing, speak } = speech;
   const status = useSoundStatus([text]);
-  const key = String(shared?.line ?? 0);
+  const key = String(line);
   if (status === 'missing') return null;
   return (
     <Button
