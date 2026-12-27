@@ -2,6 +2,8 @@
 Alterações decididas pelo dono do produto depois da versão original (têm prioridade sobre o texto abaixo):
 - 2026-12-23: o repositório é público desde o início e o uso é NÃO COMERCIAL.
   Licenças: PolyForm Noncommercial 1.0.0 (código) e CC BY-NC-SA 4.0 (conteúdo). Ver ADR-002 em DECISIONS.md.
+- 2026-12-27: ler textos com perguntas e escrever textos curtos, com resposta-modelo e autoavaliação,
+  começam no A2 e não no B1. Ver ADR-028.
 -->
 
 # Projeto Ponte — app de aprendizagem de línguas (romeno para falantes de português de Portugal)
