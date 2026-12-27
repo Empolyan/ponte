@@ -21,7 +21,7 @@ export const languages: CourseLanguages = {
 const course = courseSchema.parse(read('courses/ro/pt-PT/course.json'));
 
 function readUnit(folder: string): Unit {
-  const part = (name: string) => read(`courses/ro/pt-PT/a1/${folder}/${name}.json`);
+  const part = (name: string) => read(`courses/ro/pt-PT/${folder}/${name}.json`);
   return unitSchema.parse({
     ...(part('unit') as object),
     vocab: part('vocab'),
@@ -32,7 +32,9 @@ function readUnit(folder: string): Unit {
   });
 }
 /** O curso todo, só para procurar nele os casos mais difíceis. */
-export const allUnits = course.levels[0]?.units.map(readUnit) ?? [];
+export const allUnits = course.levels.flatMap(({ level, units: folders }) =>
+  folders.map((folder) => readUnit(`${level.toLowerCase()}/${folder}`)),
+);
 /** As primeiras unidades. Chegam para tudo, e o tempo dos testes não cresce com o curso. */
 export const units = allUnits.slice(0, 4);
 const exercises = new Map(

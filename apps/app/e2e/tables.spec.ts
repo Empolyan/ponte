@@ -1,7 +1,7 @@
 import type { GrammarNote } from '@ponte/core';
 import { expect, test, type Page } from '@playwright/test';
 import { expectNoViolations } from './checks.ts';
-import { units } from './unit.ts';
+import { allUnits, units } from './unit.ts';
 
 test.describe.configure({ mode: 'parallel' });
 // O service worker entregava o conteúdo sem passar pelo `route`.
@@ -45,7 +45,7 @@ test('as tabelas do curso leem-se inteiras num telemóvel, também com letra a 2
   page,
 }) => {
   test.slow();
-  for (const { id, tables } of units.flatMap(({ grammar }) => grammar)) {
+  for (const { id, tables } of allUnits.flatMap(({ grammar }) => grammar)) {
     if (tables.length === 0) continue;
     await openNote(page, id);
     await expectTablesFit(page, id);
