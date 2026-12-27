@@ -50,6 +50,7 @@ São estimativas nossas, não medições. As lições contam 7,5 minutos cada, o
 | _aș vrea_                                 | a1-u11     | b1-u06       |
 | _Îmi place, Îmi plac_                     | a1-u12     | a2-u11       |
 | _Îmi pare rău_                            | a1-u01     | a2-u11       |
+| _Mi-e somn_                               | a2-u01     | a2-u11       |
 | _Ai mei (os meus)_                        | a2-u02     | a2-u12       |
 | _Vii cu mine?_                            | a2-u05     | b1-u03       |
 | _Mi-e frig_                               | a2-u06     | a2-u11       |

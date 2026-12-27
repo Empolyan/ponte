@@ -1,0 +1,1145 @@
+[
+  {
+    "id": "a2-u01.v.a-se-trezi",
+    "target": "a se trezi",
+    "translations": ["acordar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "mă trezesc",
+      "present-2sg": "te trezești",
+      "present-3sg": "se trezește",
+      "present-1pl": "ne trezim",
+      "present-2pl": "vă treziți",
+      "present-3pl": "se trezesc"
+    },
+    "marks": {
+      "present-1sg": "[mă] trez[esc]",
+      "present-2sg": "[te] trez[ești]",
+      "present-3sg": "[se] trez[ește]",
+      "present-1pl": "[ne] trez[im]",
+      "present-2pl": "[vă] trez[iți]",
+      "present-3pl": "[se] trez[esc]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nuno se trezește devreme.",
+        "source": "O Nuno acorda cedo."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "«Acordar» não leva pronome em português, mas em romeno leva. Sem ele, acorda-se outra pessoa: [[trezesc un copil]] é «acordo uma criança»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/trezi/paradigma"]
+  },
+  {
+    "id": "a2-u01.v.a-se-culca",
+    "target": "a se culca",
+    "translations": ["deitar-se"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "mă culc",
+      "present-2sg": "te culci",
+      "present-3sg": "se culcă",
+      "present-1pl": "ne culcăm",
+      "present-2pl": "vă culcați",
+      "present-3pl": "se culcă"
+    },
+    "marks": {
+      "present-1sg": "[mă] culc",
+      "present-2sg": "[te] culc[i]",
+      "present-3sg": "[se] culc[ă]",
+      "present-1pl": "[ne] culc[ăm]",
+      "present-2pl": "[vă] culc[ați]",
+      "present-3pl": "[se] culc[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Copilul se culcă la nouă.",
+        "source": "A criança deita-se às nove."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "O presente chega para «vou-me deitar»: [[Mă culc!]]"
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Em [[culci]], o segundo [[c]] soa «tch»: é uma só sílaba, com um «i» final muito leve."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/culca/paradigma"]
+  },
+  {
+    "id": "a2-u01.v.de-obicei",
+    "target": "de obicei",
+    "translations": ["normalmente"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "De obicei beau ceai dimineața.",
+        "source": "Normalmente bebo chá de manhã."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "São duas palavras, à letra «de hábito». Vem no início da frase ou depois do verbo: [[Beau de obicei ceai]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O [[c]] soa «tch», e a força está no fim: «dê ô-bi-TCHÊI»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/obicei/json"]
+  },
+  {
+    "id": "a2-u01.v.a-se-imbraca",
+    "target": "a se îmbrăca",
+    "translations": ["vestir-se"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "mă îmbrac",
+      "present-2sg": "te îmbraci",
+      "present-3sg": "se îmbracă",
+      "present-1pl": "ne îmbrăcăm",
+      "present-2pl": "vă îmbrăcați",
+      "present-3pl": "se îmbracă"
+    },
+    "marks": {
+      "present-1sg": "[mă] îmbrac",
+      "present-2sg": "[te] îmbrac[i]",
+      "present-3sg": "[se] îmbrac[ă]",
+      "present-1pl": "[ne] îmbrăc[ăm]",
+      "present-2pl": "[vă] îmbrăc[ați]",
+      "present-3pl": "[se] îmbrac[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Matei se îmbracă singur.",
+        "source": "O Matei veste-se sozinho."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "O «[[a]]» do meio só passa a «[[ă]]» quando a força vai para o fim: [[mă îmbrac]], mas [[ne îmbrăcăm]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Começa pelo «â», que soa como o «e» de «de», e o «m» ouve-se: «âm-BRAC»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C3%AEmbr%C4%83ca/paradigma"]
+  },
+  {
+    "id": "a2-u01.v.repede",
+    "target": "repede",
+    "translations": ["depressa"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Autobuzul vine repede.",
+        "source": "O autocarro vem depressa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início: «RÊ-pê-dê». Nenhum [[e]] se engole."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/repede/json"]
+  },
+  {
+    "id": "a2-u01.v.mi-e-somn",
+    "target": "mi-e somn",
+    "translations": ["tenho sono", "estou com sono"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Mi-e somn!",
+        "source": "Tenho sono!"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Faz-se como [[mi-e foame]]: à letra, é «é-me sono». Por agora, aprende a frase inteira."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Somn]] é uma só sílaba, e ouvem-se o «m» e o «n», um a seguir ao outro."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/somn/json"]
+  },
+  {
+    "id": "a2-u01.v.a-se-odihni",
+    "target": "a se odihni",
+    "translations": ["descansar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "mă odihnesc",
+      "present-2sg": "te odihnești",
+      "present-3sg": "se odihnește",
+      "present-1pl": "ne odihnim",
+      "present-2pl": "vă odihniți",
+      "present-3pl": "se odihnesc"
+    },
+    "marks": {
+      "present-1sg": "[mă] odihn[esc]",
+      "present-2sg": "[te] odihn[ești]",
+      "present-3sg": "[se] odihn[ește]",
+      "present-1pl": "[ne] odihn[im]",
+      "present-2pl": "[vă] odihn[iți]",
+      "present-3pl": "[se] odihn[esc]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Elena se odihnește pe canapea.",
+        "source": "A Elena está a descansar no sofá."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É outro verbo com pronome só em romeno: «descanso» é [[mă odihnesc]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O [[h]] ouve-se, como um sopro antes do «n»: «ô-dih-NÊSC»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/odihni/paradigma"]
+  },
+  {
+    "id": "a2-u01.v.a-se-spala",
+    "target": "a se spăla",
+    "translations": ["lavar-se"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "mă spăl",
+      "present-2sg": "te speli",
+      "present-3sg": "se spală",
+      "present-1pl": "ne spălăm",
+      "present-2pl": "vă spălați",
+      "present-3pl": "se spală"
+    },
+    "marks": {
+      "present-1sg": "[mă] spăl",
+      "present-2sg": "[te] spel[i]",
+      "present-3sg": "[se] spal[ă]",
+      "present-1pl": "[ne] spăl[ăm]",
+      "present-2pl": "[vă] spăl[ați]",
+      "present-3pl": "[se] spal[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Mă spăl cu apă rece.",
+        "source": "Lavo-me com água fria."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Sem pronome, lava-se outra coisa: [[spăl mașina]] é «lavo o carro»."
+      },
+      {
+        "kind": "usage",
+        "text": "A vogal do meio muda: [[spăl]], [[speli]], [[spală]]. A próxima lição explica porquê."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/sp%C4%83la/paradigma",
+      "https://elon.io/grammar/romanian/verb-reference/a-se-spala"
+    ]
+  },
+  {
+    "id": "a2-u01.v.dus",
+    "target": "duș",
+    "translations": ["duche"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "dușuri",
+      "definite": "dușul",
+      "definite-plural": "dușurile"
+    },
+    "marks": {
+      "target": "duș",
+      "plural": "duș[uri]",
+      "definite": "duș[ul]",
+      "definite-plural": "duș[urile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Dușul este liber.",
+        "source": "O duche está livre."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "«Tomar duche» é [[a face duș]] ou [[a face un duș]], com o verbo «fazer»: [[Fac duș seara]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O [[ș]] é o «ch» de «chá», e a palavra acaba aí: «duch», numa só sílaba."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/du%C8%99/paradigma",
+      "https://learnwitholiver.com/romanian/translate-sentence-243"
+    ]
+  },
+  {
+    "id": "a2-u01.v.sapun",
+    "target": "săpun",
+    "translations": ["sabonete", "sabão"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "săpunuri",
+      "definite": "săpunul",
+      "definite-plural": "săpunurile"
+    },
+    "marks": {
+      "target": "săpun",
+      "plural": "săpun[uri]",
+      "definite": "săpun[ul]",
+      "definite-plural": "săpun[urile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Avem săpun?",
+        "source": "Temos sabonete?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim, e o «n» ouve-se sem tornar o «u» nasal: «să-PUN»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/s%C4%83pun/paradigma"]
+  },
+  {
+    "id": "a2-u01.v.prosop",
+    "target": "prosop",
+    "translations": ["toalha"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "prosoape",
+      "definite": "prosopul",
+      "definite-plural": "prosoapele"
+    },
+    "marks": {
+      "target": "prosop",
+      "plural": "prosoap[e]",
+      "definite": "prosop[ul]",
+      "definite-plural": "prosoap[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Prosopul este cald.",
+        "source": "A toalha está quente."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É a toalha para te limpares. A toalha da mesa tem outro nome."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O «s» é o de «sol», e a força está no fim: «prô-SÔP». No plural, o «[[o]]» passa a «[[oa]]»: [[prosoape]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/prosop/paradigma"]
+  },
+  {
+    "id": "a2-u01.v.ma-spal-pe-dinti",
+    "target": "mă spăl pe dinți",
+    "translations": ["lavo os dentes"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Te speli pe dinți?",
+        "source": "Lavas os dentes?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "À letra, é «lavo-me nos dentes». Só mudam o pronome e o verbo: [[te speli pe dinți]], [[se spală pe dinți]]."
+      }
+    ],
+    "sources": ["https://elon.io/grammar/romanian/verb-reference/a-se-spala"]
+  },
+  {
+    "id": "a2-u01.v.pasta-de-dinti",
+    "target": "pastă de dinți",
+    "translations": ["pasta de dentes"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "paste de dinți",
+      "definite": "pasta de dinți",
+      "definite-plural": "pastele de dinți"
+    },
+    "marks": {
+      "target": "past[ă] de dinți",
+      "plural": "past[e] de dinți",
+      "definite": "past[a] de dinți",
+      "definite-plural": "past[ele] de dinți"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Pasta de dinți este în baie.",
+        "source": "A pasta de dentes está na casa de banho."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "[[Dinți]] é «dentes». Só a primeira palavra muda: [[pasta de dinți]], «a pasta de dentes»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/past%C4%83/paradigma",
+      "https://elon.io/learn-romanian/lesson/personal-care"
+    ]
+  },
+  {
+    "id": "a2-u01.v.periuta-de-dinti",
+    "target": "periuță de dinți",
+    "translations": ["escova de dentes"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "periuțe de dinți",
+      "definite": "periuța de dinți",
+      "definite-plural": "periuțele de dinți"
+    },
+    "marks": {
+      "target": "periuț[ă] de dinți",
+      "plural": "periuț[e] de dinți",
+      "definite": "periuț[a] de dinți",
+      "definite-plural": "periuț[ele] de dinți"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am o periuță de dinți nouă.",
+        "source": "Tenho uma escova de dentes nova."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São quatro sílabas, com a força no [[u]]: «pê-ri-U-tsă»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/periu%C8%9B%C4%83/paradigma",
+      "https://en.wiktionary.org/wiki/periu%C8%9B%C4%83"
+    ]
+  },
+  {
+    "id": "a2-u01.v.a-se-scula",
+    "target": "a se scula",
+    "translations": ["levantar-se"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "mă scol",
+      "present-2sg": "te scoli",
+      "present-3sg": "se scoală",
+      "present-1pl": "ne sculăm",
+      "present-2pl": "vă sculați",
+      "present-3pl": "se scoală"
+    },
+    "marks": {
+      "present-1sg": "[mă] scol",
+      "present-2sg": "[te] scol[i]",
+      "present-3sg": "[se] scoal[ă]",
+      "present-1pl": "[ne] scul[ăm]",
+      "present-2pl": "[vă] scul[ați]",
+      "present-3pl": "[se] scoal[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Duminică mă scol târziu.",
+        "source": "No domingo levanto-me tarde."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É sair da cama. Muita gente usa-o também para «acordar», como [[a se trezi]]."
+      },
+      {
+        "kind": "usage",
+        "text": "Uma vírgula muda tudo: [[scoală]] é do verbo, e [[școală]] é «escola»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/scula/paradigma"]
+  },
+  {
+    "id": "a2-u01.v.a-alerga",
+    "target": "a alerga",
+    "translations": ["correr"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "alerg",
+      "present-2sg": "alergi",
+      "present-3sg": "aleargă",
+      "present-1pl": "alergăm",
+      "present-2pl": "alergați",
+      "present-3pl": "aleargă"
+    },
+    "marks": {
+      "present-1sg": "alerg",
+      "present-2sg": "alerg[i]",
+      "present-3sg": "alearg[ă]",
+      "present-1pl": "alerg[ăm]",
+      "present-2pl": "alerg[ați]",
+      "present-3pl": "alearg[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "De ce alergi?",
+        "source": "Porque estás a correr?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Em [[alergi]], o [[g]] soa «dj». Nas outras formas, é o «g» de «gato»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/alerga/paradigma"]
+  },
+  {
+    "id": "a2-u01.v.a-se-pieptana",
+    "target": "a se pieptăna",
+    "translations": ["pentear-se"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "mă pieptăn",
+      "present-2sg": "te piepteni",
+      "present-3sg": "se piaptănă",
+      "present-1pl": "ne pieptănăm",
+      "present-2pl": "vă pieptănați",
+      "present-3pl": "se piaptănă"
+    },
+    "marks": {
+      "present-1sg": "[mă] pieptăn",
+      "present-2sg": "[te] piepten[i]",
+      "present-3sg": "[se] piaptăn[ă]",
+      "present-1pl": "[ne] pieptăn[ăm]",
+      "present-2pl": "[vă] pieptăn[ați]",
+      "present-3pl": "[se] piaptăn[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ioana se piaptănă repede.",
+        "source": "A Ioana penteia-se depressa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "Com [[eu]], a força está no início: «PIÊP-tăn». Com [[noi]] e [[voi]], vai para o fim: «piêp-tă-NĂM»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/piept%C4%83na/paradigma"]
+  },
+  {
+    "id": "a2-u01.v.oglinda",
+    "target": "oglindă",
+    "translations": ["espelho"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "oglinzi",
+      "definite": "oglinda",
+      "definite-plural": "oglinzile"
+    },
+    "marks": {
+      "target": "oglind[ă]",
+      "plural": "oglinz[i]",
+      "definite": "oglind[a]",
+      "definite-plural": "oglinz[ile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "În baie este o oglindă mare.",
+        "source": "Na casa de banho há um espelho grande."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "No plural, o «[[d]]» passa a «[[z]]»: [[două oglinzi]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no meio, e o «n» ouve-se: «ô-GLIN-dă»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/oglind%C4%83/paradigma"]
+  },
+  {
+    "id": "a2-u01.v.sampon",
+    "target": "șampon",
+    "translations": ["champô"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "șampoane",
+      "definite": "șamponul",
+      "definite-plural": "șampoanele"
+    },
+    "marks": {
+      "target": "șampon",
+      "plural": "șampoan[e]",
+      "definite": "șampon[ul]",
+      "definite-plural": "șampoan[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Aveți șampon?",
+        "source": "Tem champô?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O «m» e o «n» ouvem-se: «cham-PÔN»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C8%99ampon/paradigma"]
+  },
+  {
+    "id": "a2-u01.v.a-se-grabi",
+    "target": "a se grăbi",
+    "translations": ["apressar-se", "estar com pressa"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "mă grăbesc",
+      "present-2sg": "te grăbești",
+      "present-3sg": "se grăbește",
+      "present-1pl": "ne grăbim",
+      "present-2pl": "vă grăbiți",
+      "present-3pl": "se grăbesc"
+    },
+    "marks": {
+      "present-1sg": "[mă] grăb[esc]",
+      "present-2sg": "[te] grăb[ești]",
+      "present-3sg": "[se] grăb[ește]",
+      "present-1pl": "[ne] grăb[im]",
+      "present-2pl": "[vă] grăb[iți]",
+      "present-3pl": "[se] grăb[esc]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Radu este ocupat și se grăbește.",
+        "source": "O Radu está ocupado e tem pressa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Em português «temos» ou «estamos com» pressa. Em romeno é um verbo: [[ne grăbim]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/gr%C4%83bi/paradigma"]
+  },
+  {
+    "id": "a2-u01.v.intotdeauna",
+    "target": "întotdeauna",
+    "translations": ["sempre"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Irina vine întotdeauna pe jos.",
+        "source": "A Irina vem sempre a pé."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Quer dizer o mesmo que [[mereu]], e podes usar um ou outro."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São cinco sílabas, com a força na quarta: «ân-tôt-dea-U-na». O «â» soa como o «e» de «de»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C3%AEntotdeauna/json"]
+  },
+  {
+    "id": "a2-u01.v.uneori",
+    "target": "uneori",
+    "translations": ["às vezes"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Uneori mâncăm la restaurant.",
+        "source": "Às vezes comemos no restaurante."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São três sílabas, com a força no fim e um «i» muito leve: «u-nê-ÔR»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/uneori/json"]
+  },
+  {
+    "id": "a2-u01.v.niciodata",
+    "target": "niciodată",
+    "translations": ["nunca"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nu beau niciodată bere.",
+        "source": "Nunca bebo cerveja."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "O verbo leva sempre [[nu]]. A nota desta lição explica porquê."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O [[c]] soa «tch»: «ni-tchô-DA-tă», com quatro sílabas."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/niciodat%C4%83/json"]
+  },
+  {
+    "id": "a2-u01.v.nimeni",
+    "target": "nimeni",
+    "translations": ["ninguém"],
+    "partOfSpeech": "pronoun",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nu este nimeni în casă.",
+        "source": "Não está ninguém em casa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início, e o «i» final é muito leve: «NI-mên», com o «n» bem dito."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/nimeni/json"]
+  },
+  {
+    "id": "a2-u01.v.nimic",
+    "target": "nimic",
+    "translations": ["nada"],
+    "partOfSpeech": "pronoun",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nu văd nimic.",
+        "source": "Não vejo nada."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim: «ni-MIC»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/nimic/json"]
+  },
+  {
+    "id": "a2-u01.v.nici",
+    "target": "nici",
+    "translations": ["nem", "também não"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nici ea nu știe.",
+        "source": "Ela também não sabe."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "«Eu também» é [[și eu]], mas «eu também não» é [[nici eu]], à letra «nem eu»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "É uma só sílaba: «nitch», com um «i» final muito leve."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/nici/json"]
+  },
+  {
+    "id": "a2-u01.v.a-intarzia",
+    "target": "a întârzia",
+    "translations": ["atrasar-se", "chegar atrasado"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "întârzii",
+      "present-2sg": "întârzii",
+      "present-3sg": "întârzie",
+      "present-1pl": "întârziem",
+      "present-2pl": "întârziați",
+      "present-3pl": "întârzie"
+    },
+    "marks": {
+      "present-1sg": "întârzi[i]",
+      "present-2sg": "întârzi[i]",
+      "present-3sg": "întârzi[e]",
+      "present-1pl": "întârzi[em]",
+      "present-2pl": "întârzi[ați]",
+      "present-3pl": "întârzi[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Trenul întârzie.",
+        "source": "O comboio está atrasado."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Aqui é ao contrário: «atrasar-se» leva pronome em português, e [[a întârzia]] não."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Em [[întârzii]], os dois [[i]] ouvem-se como um «i» bem dito: «ân-TÂR-zi». Os «â» soam como o «e» de «de»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C3%AEnt%C3%A2rzia/paradigma"]
+  },
+  {
+    "id": "a2-u01.v.des",
+    "target": "des",
+    "translations": ["muitas vezes"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Raluca cântă des.",
+        "source": "A Raluca canta muitas vezes."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "«Com que frequência?» pergunta-se com [[Cât de des?]]"
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O «s» final é o de «sol»: «dês»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/des/json"]
+  },
+  {
+    "id": "a2-u01.v.rar",
+    "target": "rar",
+    "translations": ["raramente"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Vlad vine rar la bibliotecă.",
+        "source": "O Vlad raramente vem à biblioteca."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Vem normalmente depois do verbo. Ao contrário de [[niciodată]], não pede [[nu]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/rar/json"]
+  },
+  {
+    "id": "a2-u01.v.o-data",
+    "target": "o dată",
+    "translations": ["uma vez"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Plătesc o dată pe lună.",
+        "source": "Pago uma vez por mês."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "«Por» dia, semana ou mês é [[pe]]: [[o dată pe zi]], [[o dată pe săptămână]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/dat%C4%83/json"]
+  },
+  {
+    "id": "a2-u01.v.de-doua-ori",
+    "target": "de două ori",
+    "translations": ["duas vezes"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Pisica mănâncă de două ori pe zi.",
+        "source": "O gato come duas vezes por dia."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "De duas em diante, leva «[[de]]» e um número no feminino: [[de trei ori]], [[de zece ori]]. Não confundas [[ori]] com [[ore]], «horas»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/oar%C4%83/json"]
+  },
+  {
+    "id": "a2-u01.v.a-se-uita",
+    "target": "a se uita",
+    "translations": ["ver (televisão)", "olhar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "mă uit",
+      "present-2sg": "te uiți",
+      "present-3sg": "se uită",
+      "present-1pl": "ne uităm",
+      "present-2pl": "vă uitați",
+      "present-3pl": "se uită"
+    },
+    "marks": {
+      "present-1sg": "[mă] uit",
+      "present-2sg": "[te] uiț[i]",
+      "present-3sg": "[se] uit[ă]",
+      "present-1pl": "[ne] uit[ăm]",
+      "present-2pl": "[vă] uit[ați]",
+      "present-3pl": "[se] uit[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ne uităm la televizor.",
+        "source": "Estamos a ver televisão."
+      },
+      {
+        "target": "Pisica se uită la pește.",
+        "source": "O gato está a olhar para o peixe."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Leva sempre [[la]] antes daquilo que se vê. [[A vedea]] também é «ver», mas é dar por uma coisa: [[Văd un tren]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/uita/paradigma"]
+  },
+  {
+    "id": "a2-u01.v.iar",
+    "target": "iar",
+    "translations": ["e (para comparar)"],
+    "partOfSpeech": "conjunction",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Eu sunt din Porto, iar ea este din Cluj.",
+        "source": "Eu sou do Porto e ela é de Cluj."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Põe duas pessoas ou duas coisas lado a lado: «eu isto, e ela aquilo». Leva uma vírgula antes. Para juntar sem comparar, é [[și]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/iar/json"]
+  },
+  {
+    "id": "a2-u01.v.dupa",
+    "target": "după",
+    "translations": ["depois de"],
+    "partOfSpeech": "preposition",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "După lecție merg acasă.",
+        "source": "Depois da aula vou para casa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Já a viste em [[după-amiază]]. O nome vem logo a seguir, sem «de» e, se estiver sozinho, sem artigo: [[după lecție]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/dup%C4%83/json"]
+  },
+  {
+    "id": "a2-u01.v.inainte-de",
+    "target": "înainte de",
+    "translations": ["antes de"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Înainte de lecție bem o cafea.",
+        "source": "Antes da aula bebemos um café."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Aqui o «[[de]]» faz falta, ao contrário de [[după]]. Sem ele, [[înainte]] é «em frente»: [[drept înainte]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São quatro sílabas, com a força na terceira: «â-na-IN-tê». Os «n» ouvem-se."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C3%AEnainte/json"]
+  },
+  {
+    "id": "a2-u01.v.pe-urma",
+    "target": "pe urmă",
+    "translations": ["depois", "a seguir"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Citesc puțin și pe urmă dorm.",
+        "source": "Leio um pouco e depois durmo."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Vem sozinho e leva à ação seguinte: [[pe urmă dorm]]. Com um nome, é [[după]]: [[după cină]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/urm%C4%83/json"]
+  },
+  {
+    "id": "a2-u01.v.a-se-duce",
+    "target": "a se duce",
+    "translations": ["ir"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "mă duc",
+      "present-2sg": "te duci",
+      "present-3sg": "se duce",
+      "present-1pl": "ne ducem",
+      "present-2pl": "vă duceți",
+      "present-3pl": "se duc"
+    },
+    "marks": {
+      "present-1sg": "[mă] duc",
+      "present-2sg": "[te] duc[i]",
+      "present-3sg": "[se] duc[e]",
+      "present-1pl": "[ne] duc[em]",
+      "present-2pl": "[vă] duc[eți]",
+      "present-3pl": "[se] duc"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Unde te duci?",
+        "source": "Aonde vais?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Para dizer aonde vais, serve tão bem como [[a merge]]: [[mă duc acasă]], [[merg acasă]]. Ouve-se muito na conversa."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Em [[duci]] e [[duce]], o [[c]] soa «tch». Em [[duc]], é o «c» de «casa»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/duce/json"]
+  },
+  {
+    "id": "a2-u01.v.miezul-noptii",
+    "target": "miezul nopții",
+    "translations": ["meia-noite"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "La miezul nopții plec acasă.",
+        "source": "À meia-noite vou para casa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "À letra, é «o meio da noite». «À meia-noite» é [[la miezul nopții]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O [[z]] é o de «zebra», e o «i» final ouve-se bem: «MIÊ-zul NÔP-tsi»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/miez/json"]
+  }
+]

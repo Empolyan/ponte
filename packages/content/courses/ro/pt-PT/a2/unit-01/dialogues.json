@@ -1,0 +1,246 @@
+[
+  {
+    "id": "a2-u01.d.acordar",
+    "title": "A que horas acordas?",
+    "speakers": [
+      {
+        "id": "ana",
+        "name": "Ana"
+      },
+      {
+        "id": "mihai",
+        "name": "Mihai"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a2-u01.d.acordar.l1",
+        "speaker": "ana",
+        "target": "Mihai, la ce oră te trezești?",
+        "source": "Mihai, a que horas acordas?"
+      },
+      {
+        "id": "a2-u01.d.acordar.l2",
+        "speaker": "mihai",
+        "target": "De obicei, la șase.",
+        "source": "Normalmente, às seis."
+      },
+      {
+        "id": "a2-u01.d.acordar.l3",
+        "speaker": "ana",
+        "target": "La șase! Și la ce oră te culci?",
+        "source": "Às seis! E a que horas te deitas?"
+      },
+      {
+        "id": "a2-u01.d.acordar.l4",
+        "speaker": "mihai",
+        "target": "La zece, pentru că mi-e somn. Și tu?",
+        "source": "Às dez, porque tenho sono. E tu?"
+      },
+      {
+        "id": "a2-u01.d.acordar.l5",
+        "speaker": "ana",
+        "target": "Eu mă trezesc la opt. Mă îmbrac repede și plec.",
+        "source": "Eu acordo às oito. Visto-me depressa e saio."
+      },
+      {
+        "id": "a2-u01.d.acordar.l6",
+        "speaker": "mihai",
+        "target": "Și micul-dejun?",
+        "source": "E o pequeno-almoço?"
+      },
+      {
+        "id": "a2-u01.d.acordar.l7",
+        "speaker": "ana",
+        "target": "Beau un ceai la birou.",
+        "source": "Bebo um chá no escritório."
+      }
+    ]
+  },
+  {
+    "id": "a2-u01.d.pressa",
+    "title": "Estamos com pressa!",
+    "speakers": [
+      {
+        "id": "nuno",
+        "name": "Nuno"
+      },
+      {
+        "id": "sofia",
+        "name": "Sofia"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a2-u01.d.pressa.l1",
+        "speaker": "nuno",
+        "target": "Sofia, ești în baie?",
+        "source": "Sofia, estás na casa de banho?"
+      },
+      {
+        "id": "a2-u01.d.pressa.l2",
+        "speaker": "sofia",
+        "target": "Da, fac duș! Unde este șamponul?",
+        "source": "Estou, estou a tomar duche! Onde está o champô?"
+      },
+      {
+        "id": "a2-u01.d.pressa.l3",
+        "speaker": "nuno",
+        "target": "În dulap, lângă oglindă. Ne grăbim, Sofia!",
+        "source": "No armário, ao lado do espelho. Estamos com pressa, Sofia!"
+      },
+      {
+        "id": "a2-u01.d.pressa.l4",
+        "speaker": "sofia",
+        "target": "De ce?",
+        "source": "Porquê?"
+      },
+      {
+        "id": "a2-u01.d.pressa.l5",
+        "speaker": "nuno",
+        "target": "Pentru că autobuzul pleacă la opt fără un sfert!",
+        "source": "Porque o autocarro parte às oito menos um quarto!"
+      },
+      {
+        "id": "a2-u01.d.pressa.l6",
+        "speaker": "sofia",
+        "target": "Bine! Mă îmbrac, mă pieptăn și vin.",
+        "source": "Está bem! Visto-me, penteio-me e vou."
+      },
+      {
+        "id": "a2-u01.d.pressa.l7",
+        "speaker": "nuno",
+        "target": "Și micul-dejun?",
+        "source": "E o pequeno-almoço?"
+      },
+      {
+        "id": "a2-u01.d.pressa.l8",
+        "speaker": "sofia",
+        "target": "Nu mi-e foame!",
+        "source": "Não tenho fome!"
+      }
+    ]
+  },
+  {
+    "id": "a2-u01.d.nada",
+    "title": "Não comes nada?",
+    "speakers": [
+      {
+        "id": "irina",
+        "name": "Irina"
+      },
+      {
+        "id": "vlad",
+        "name": "Vlad"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a2-u01.d.nada.l1",
+        "speaker": "irina",
+        "target": "Vlad, bei o cafea?",
+        "source": "Vlad, bebes um café?"
+      },
+      {
+        "id": "a2-u01.d.nada.l2",
+        "speaker": "vlad",
+        "target": "Nu, mulțumesc. Nu beau niciodată cafea.",
+        "source": "Não, obrigado. Nunca bebo café."
+      },
+      {
+        "id": "a2-u01.d.nada.l3",
+        "speaker": "irina",
+        "target": "Și dimineața ce mănânci?",
+        "source": "E de manhã, o que comes?"
+      },
+      {
+        "id": "a2-u01.d.nada.l4",
+        "speaker": "vlad",
+        "target": "Dimineața nu mănânc nimic.",
+        "source": "De manhã não como nada."
+      },
+      {
+        "id": "a2-u01.d.nada.l5",
+        "speaker": "irina",
+        "target": "Nimic? Și colegii?",
+        "source": "Nada? E os teus colegas?"
+      },
+      {
+        "id": "a2-u01.d.nada.l6",
+        "speaker": "vlad",
+        "target": "Nici ei. Nimeni nu ia micul-dejun: ne trezim târziu.",
+        "source": "Eles também não. Ninguém toma o pequeno-almoço: acordamos tarde."
+      },
+      {
+        "id": "a2-u01.d.nada.l7",
+        "speaker": "irina",
+        "target": "Și nu întârziați la lecții?",
+        "source": "E não chegam atrasados às aulas?"
+      },
+      {
+        "id": "a2-u01.d.nada.l8",
+        "speaker": "vlad",
+        "target": "Uneori…",
+        "source": "Às vezes…"
+      }
+    ]
+  },
+  {
+    "id": "a2-u01.d.habitos",
+    "title": "Com que frequência corres?",
+    "speakers": [
+      {
+        "id": "rita",
+        "name": "Rita"
+      },
+      {
+        "id": "andrei",
+        "name": "Andrei"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a2-u01.d.habitos.l1",
+        "speaker": "rita",
+        "target": "Andrei, cât de des alergi?",
+        "source": "Andrei, com que frequência corres?"
+      },
+      {
+        "id": "a2-u01.d.habitos.l2",
+        "speaker": "andrei",
+        "target": "De două ori pe săptămână, marțea și joia. Și tu?",
+        "source": "Duas vezes por semana, às terças e às quintas. E tu?"
+      },
+      {
+        "id": "a2-u01.d.habitos.l3",
+        "speaker": "rita",
+        "target": "Eu alerg rar. O dată pe lună!",
+        "source": "Eu raramente corro. Uma vez por mês!"
+      },
+      {
+        "id": "a2-u01.d.habitos.l4",
+        "speaker": "andrei",
+        "target": "Și seara ce faci?",
+        "source": "E à noite, o que fazes?"
+      },
+      {
+        "id": "a2-u01.d.habitos.l5",
+        "speaker": "rita",
+        "target": "Citesc sau mă uit la un film.",
+        "source": "Leio ou vejo um filme."
+      },
+      {
+        "id": "a2-u01.d.habitos.l6",
+        "speaker": "andrei",
+        "target": "Eu nu mă uit niciodată la televizor. Ascult des muzică.",
+        "source": "Eu nunca vejo televisão. Ouço muitas vezes música."
+      },
+      {
+        "id": "a2-u01.d.habitos.l7",
+        "speaker": "rita",
+        "target": "Tu alergi, iar eu citesc. Dar muzică ascult și eu!",
+        "source": "Tu corres e eu leio. Mas música também eu ouço!"
+      }
+    ]
+  }
+]

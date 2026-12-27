@@ -1,0 +1,2816 @@
+[
+  {
+    "id": "a2-u01.ex.001",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-trezi"],
+      "grammar": []
+    },
+    "prompt": "Mă trezesc la șapte.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Deito-me às sete.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Acordo às sete.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Acordo às seis.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Mă trezesc]] é «acordo», e [[șapte]] é sete. «Deito-me» é [[mă culc]]."
+  },
+  {
+    "id": "a2-u01.ex.002",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-culca"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "template": "Noi {1} culcăm la unsprezece.",
+    "translation": "Nós deitamo-nos às onze.",
+    "options": [
+      {
+        "id": "a",
+        "text": "mă",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "ne",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "se",
+        "correct": false
+      }
+    ],
+    "explanation": "Com [[noi]], o pronome é [[ne]], como «nos», mas vem antes do verbo. [[Mă]] é para [[eu]], e [[se]] para [[el]], [[ea]], [[ei]] e [[ele]]."
+  },
+  {
+    "id": "a2-u01.ex.003",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-trezi", "a2-u01.v.a-se-culca"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "pairs": [
+      {
+        "target": "mă trezesc",
+        "source": "acordo"
+      },
+      {
+        "target": "te trezești",
+        "source": "acordas"
+      },
+      {
+        "target": "se trezește",
+        "source": "ele acorda"
+      },
+      {
+        "target": "mă culc",
+        "source": "deito-me"
+      },
+      {
+        "target": "ne culcăm",
+        "source": "deitamo-nos"
+      },
+      {
+        "target": "vă culcați",
+        "source": "vocês deitam-se"
+      }
+    ],
+    "explanation": "O pronome diz de quem se fala: [[mă]], [[te]] e [[se]] são «eu», «tu» e «ele», e [[ne]] e [[vă]] são «nós» e «vocês»."
+  },
+  {
+    "id": "a2-u01.ex.004",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-trezi", "a2-u01.v.a-se-culca"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "template": "— La ce oră {1} trezești, Mihai?\n— La șase. Și la zece {2} culc.",
+    "translation": "— A que horas acordas, Mihai?\n— Às seis. E às dez deito-me.",
+    "blanks": [
+      {
+        "answers": ["te"]
+      },
+      {
+        "answers": ["mă"]
+      }
+    ],
+    "explanation": "O verbo mostra a pessoa: [[trezești]] é de [[tu]] e pede [[te]], [[culc]] é de [[eu]] e pede [[mă]]."
+  },
+  {
+    "id": "a2-u01.ex.005",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u01.v.de-obicei", "a2-u01.v.a-se-culca"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "prompt": "Normalmente deito-me às onze.",
+    "bank": ["culc", "la", "de", "se", "obicei", "unsprezece", "mă", "culcă"],
+    "answers": [
+      ["de", "obicei", "mă", "culc", "la", "unsprezece"],
+      ["mă", "culc", "de", "obicei", "la", "unsprezece"],
+      ["mă", "culc", "la", "unsprezece", "de", "obicei"],
+      ["la", "unsprezece", "mă", "culc", "de", "obicei"],
+      ["de", "obicei", "la", "unsprezece", "mă", "culc"]
+    ],
+    "sentence": "De obicei mă culc la unsprezece.",
+    "explanation": "«Normalmente» são duas palavras: [[de obicei]]. [[Mă]] fica logo antes de [[culc]]. [[Se culcă]] é «deita-se»."
+  },
+  {
+    "id": "a2-u01.ex.006",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-trezi"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Acordo às seis e meia.",
+    "answers": [
+      "Mă trezesc la șase și jumătate.",
+      "(Eu )mă (trezesc|scol|deștept) la (șase și jumătate|ora șase și jumătate|șase și treizeci|6 și jumătate|6:30|ora 6:30).",
+      "La (șase și jumătate|ora șase și jumătate|șase și treizeci|6 și jumătate|6:30|ora 6:30) mă (trezesc|scol|deștept)."
+    ],
+    "explanation": "Em português não há pronome, mas em romeno é [[mă trezesc]]. «Às seis e meia» é [[la șase și jumătate]]."
+  },
+  {
+    "id": "a2-u01.ex.007",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-odihni", "a1-u06.v.duminica"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "template": "Ei {1} duminică.",
+    "translation": "Eles descansam no domingo.",
+    "options": [
+      {
+        "id": "a",
+        "text": "se odihnește",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "se odihnim",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "se odihnesc",
+        "correct": true
+      }
+    ],
+    "explanation": "[[A se odihni]] faz como [[a vorbi]]: com [[ei]], a forma é igual à de [[eu]], [[odihnesc]]. O que muda é o pronome: [[mă odihnesc]], [[ei se odihnesc]]."
+  },
+  {
+    "id": "a2-u01.ex.008",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.mi-e-somn", "a2-u01.v.a-se-culca"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Mi-e somn și mă culc.",
+    "answers": [
+      "Tenho sono e vou deitar-me.",
+      "(Eu )(tenho|estou com) sono e (vou deitar-me|vou-me deitar|deito-me|vou para a cama|vou dormir)."
+    ],
+    "explanation": "[[Mi-e somn]] é «tenho sono», sem o verbo «ter». [[Mă culc]] é «deito-me» ou «vou deitar-me»."
+  },
+  {
+    "id": "a2-u01.ex.009",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-trezi", "a2-u01.v.a-se-culca", "a2-u01.v.a-se-odihni"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "transcript": [
+      {
+        "target": "La ce oră te culci, Rita?",
+        "source": "A que horas te deitas, Rita?"
+      },
+      {
+        "target": "La unsprezece. Și mă trezesc la șapte.",
+        "source": "Às onze. E acordo às sete."
+      },
+      {
+        "target": "Și duminică?",
+        "source": "E no domingo?"
+      },
+      {
+        "target": "Duminică mă odihnesc: mă trezesc la zece.",
+        "source": "No domingo descanso: acordo às dez."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "A que horas se deita a Rita?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Às sete",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Às dez",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Às onze",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "O que faz ela no domingo?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Acorda mais tarde",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Deita-se mais cedo",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Acorda às sete",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Mă culc]] é deitar-se e [[mă trezesc]] é acordar. No domingo, [[mă odihnesc]], «descanso», e só acorda às dez."
+  },
+  {
+    "id": "a2-u01.ex.010",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-imbraca"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "lemma": "a se îmbrăca",
+    "instruction": "Escreve o pronome e o verbo no presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["mă îmbrac"]
+      },
+      {
+        "label": "tu",
+        "answers": ["te îmbraci"]
+      },
+      {
+        "label": "el",
+        "answers": ["se îmbracă"]
+      },
+      {
+        "label": "noi",
+        "answers": ["ne îmbrăcăm"]
+      },
+      {
+        "label": "voi",
+        "answers": ["vă îmbrăcați"]
+      }
+    ],
+    "explanation": "O pronome muda com a pessoa. Com [[noi]] e [[voi]], a força vai para o fim, e o «[[a]]» do meio passa a «[[ă]]»: [[îmbrăcăm]], [[îmbrăcați]]."
+  },
+  {
+    "id": "a2-u01.ex.011",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-imbraca", "a2-u01.v.repede"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O Vlad veste-se depressa.",
+    "answers": ["Vlad se îmbracă repede.", "Vlad se îmbracă (repede|rapid|iute)."],
+    "explanation": "Em «veste-**se**», o pronome vem depois. Em romeno vem antes: [[se îmbracă]]. «Depressa» é [[repede]]."
+  },
+  {
+    "id": "a2-u01.ex.012",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-culca", "a1-u09.v.tarziu"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "prompt": "Não nos deitamos tarde.",
+    "bank": ["târziu", "ne", "culcați", "nu", "culcăm", "devreme", "se"],
+    "answers": [
+      ["nu", "ne", "culcăm", "târziu"],
+      ["târziu", "nu", "ne", "culcăm"]
+    ],
+    "sentence": "Nu ne culcăm târziu.",
+    "explanation": "A ordem é a do português: [[nu]], o pronome e o verbo. «Tarde» é [[târziu]], e [[devreme]] é «cedo»."
+  },
+  {
+    "id": "a2-u01.ex.013",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-odihni", "a1-u06.v.sambata", "a1-u06.v.duminica"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "phrase": {
+      "target": "Ne odihnim sâmbătă și duminică.",
+      "source": "Descansamos no sábado e no domingo."
+    },
+    "alternatives": [],
+    "explanation": "[[Odihnim]] tem um [[h]], que se ouve antes do «n». Os dias vêm sozinhos, sem preposição."
+  },
+  {
+    "id": "a2-u01.ex.014",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a2-u01.v.de-obicei", "a2-u01.v.a-se-trezi"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "phrase": {
+      "target": "De obicei mă trezesc la șapte.",
+      "source": "Normalmente acordo às sete."
+    },
+    "alternatives": ["De obicei mă trezesc la (7|ora 7|ora șapte)."],
+    "explanation": "Em [[obicei]], o [[c]] soa «tch». [[Mă]] diz-se sem força, colado a [[trezesc]]."
+  },
+  {
+    "id": "a2-u01.ex.015",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u01.v.dus",
+        "a2-u01.v.sapun",
+        "a2-u01.v.prosop",
+        "a1-u05.v.baie",
+        "a1-u10.v.apa",
+        "a1-u05.v.usa"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "duș",
+        "source": "duche"
+      },
+      {
+        "target": "săpun",
+        "source": "sabonete"
+      },
+      {
+        "target": "prosop",
+        "source": "toalha"
+      },
+      {
+        "target": "baie",
+        "source": "casa de banho"
+      },
+      {
+        "target": "apă",
+        "source": "água"
+      },
+      {
+        "target": "ușă",
+        "source": "porta"
+      }
+    ],
+    "explanation": "[[Duș]] e [[săpun]] parecem-se com «duche» e «sabão». [[Prosop]] não se parece com nada: decora-o."
+  },
+  {
+    "id": "a2-u01.ex.016",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u01.v.prosop", "a2-u01.v.dus"],
+      "grammar": []
+    },
+    "template": "{1} este lângă duș.",
+    "translation": "A toalha está ao lado do duche.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Prosop",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Prosoape",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Prosopul",
+        "correct": true
+      }
+    ],
+    "explanation": "«**A** toalha» leva artigo, que se cola ao fim: [[prosopul]]. [[Prosop]] é «toalha», e [[prosoape]] é «toalhas»."
+  },
+  {
+    "id": "a2-u01.ex.017",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u01.v.dus", "a1-u08.v.a-face", "a1-u10.v.apa"],
+      "grammar": []
+    },
+    "template": "— {1} duș dimineața sau seara?\n— Dimineața, cu {2} caldă.",
+    "translation": "— Tomas duche de manhã ou à noite?\n— De manhã, com água quente.",
+    "blanks": [
+      {
+        "answers": ["Faci"]
+      },
+      {
+        "answers": ["apă"]
+      }
+    ],
+    "explanation": "«Tomar duche» diz-se com [[a face]]: [[faci duș]], à letra «fazes duche». [[Apă]] fica sem artigo depois de [[cu]]."
+  },
+  {
+    "id": "a2-u01.ex.018",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-spala", "a2-u01.v.sapun", "a1-u10.v.cald"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "prompt": "Lavo-me com água quente e sabonete.",
+    "bank": ["apă", "mă", "săpun", "cald", "cu", "spăl", "și", "caldă", "se"],
+    "answers": [
+      ["mă", "spăl", "cu", "apă", "caldă", "și", "săpun"],
+      ["mă", "spăl", "cu", "săpun", "și", "apă", "caldă"],
+      ["cu", "apă", "caldă", "și", "săpun", "mă", "spăl"],
+      ["cu", "săpun", "și", "apă", "caldă", "mă", "spăl"]
+    ],
+    "sentence": "Mă spăl cu apă caldă și săpun.",
+    "explanation": "O pronome vem antes: [[mă spăl]]. [[Apă]] é feminino, por isso é [[caldă]], com «[[ă]]»."
+  },
+  {
+    "id": "a2-u01.ex.019",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u01.v.ma-spal-pe-dinti"],
+      "grammar": []
+    },
+    "template": "Mă spăl {1} dinți.",
+    "translation": "Lavo os dentes.",
+    "options": [
+      {
+        "id": "a",
+        "text": "în",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "pe",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "de",
+        "correct": false
+      }
+    ],
+    "explanation": "À letra, é «lavo-me **nos** dentes», mas a preposição é [[pe]], e não [[în]]. A frase aprende-se inteira."
+  },
+  {
+    "id": "a2-u01.ex.020",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u01.v.pasta-de-dinti", "a2-u01.v.sapun", "a2-u01.v.periuta-de-dinti"],
+      "grammar": []
+    },
+    "prompt": "Tens a escova na mão, mas falta-te o que se põe em cima dela. O que procuras?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Săpunul.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Periuța de dinți.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Pasta de dinți.",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Pasta de dinți]] é «a pasta de dentes». [[Periuța de dinți]] é a escova, e [[săpunul]] é o sabonete."
+  },
+  {
+    "id": "a2-u01.ex.021",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.ma-spal-pe-dinti"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Lavo os dentes de manhã e à noite.",
+    "answers": [
+      "Mă spăl pe dinți dimineața și seara.",
+      "(Eu )(mă spăl pe dinți|îmi spăl dinții) (dimineața și seara|seara și dimineața).",
+      "(Dimineața și seara|Seara și dimineața) (eu |)(mă spăl pe dinți|îmi spăl dinții).",
+      "Eu (dimineața și seara|seara și dimineața) (mă spăl pe dinți|îmi spăl dinții)."
+    ],
+    "explanation": "«Lavo os dentes» é [[mă spăl pe dinți]]. As partes do dia vêm com artigo e sem preposição: [[dimineața]], [[seara]]."
+  },
+  {
+    "id": "a2-u01.ex.022",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a2-u01.v.periuta-de-dinti",
+        "a2-u01.v.pasta-de-dinti",
+        "a2-u01.v.sapun",
+        "a1-u11.v.a-costa"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Bună ziua! Aveți periuțe de dinți?",
+        "source": "Boa tarde! Tem escovas de dentes?"
+      },
+      {
+        "target": "Da, acolo, lângă săpunuri.",
+        "source": "Tenho, ali, ao lado dos sabonetes."
+      },
+      {
+        "target": "Și cât costă pasta de dinți?",
+        "source": "E quanto custa a pasta de dentes?"
+      },
+      {
+        "target": "Doisprezece lei.",
+        "source": "Doze lei."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Onde estão as escovas de dentes?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ao lado das toalhas",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Ao lado dos sabonetes",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Ao lado da porta",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quanto custa a pasta de dentes?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2 lei",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "20 lei",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "12 lei",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Lângă săpunuri]] é «ao lado dos sabonetes». [[Doisprezece]] é 12: 2 é [[doi]] e 20 é [[douăzeci]]."
+  },
+  {
+    "id": "a2-u01.ex.023",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u01.v.sapun", "a2-u01.v.prosop", "a2-u01.v.dus", "a2-u01.v.periuta-de-dinti"],
+      "grammar": ["a1-u04.g.neutro"]
+    },
+    "lemma": "săpun, prosop, duș, periuță de dinți",
+    "instruction": "Escreve o plural.",
+    "cells": [
+      {
+        "label": "săpun",
+        "answers": ["săpunuri"]
+      },
+      {
+        "label": "prosop",
+        "answers": ["prosoape"]
+      },
+      {
+        "label": "duș",
+        "answers": ["dușuri"]
+      },
+      {
+        "label": "periuță de dinți",
+        "answers": ["periuțe de dinți"]
+      }
+    ],
+    "explanation": "[[Săpun]] e [[duș]] fazem o plural em [[-uri]]. Em [[prosoape]], a terminação é [[-e]], e o «[[o]]» passa a «[[oa]]». Na escova só muda a primeira palavra: [[periuțe de dinți]]."
+  },
+  {
+    "id": "a2-u01.ex.024",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.ma-spal-pe-dinti", "a1-u09.v.seara"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Te speli pe dinți seara?",
+    "answers": [
+      "Lavas os dentes à noite?",
+      "(Tu )(lavas|escovas) os( teus|) dentes (à noite|de noite)?",
+      "À noite(,|) (tu |)(lavas|escovas) os( teus|) dentes?"
+    ],
+    "explanation": "[[Te speli pe dinți]] é «lavas os dentes»: em português, o pronome e o [[pe]] desaparecem. [[Seara]] é «à noite»."
+  },
+  {
+    "id": "a2-u01.ex.025",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u01.v.periuta-de-dinti", "a2-u01.v.pasta-de-dinti"],
+      "grammar": []
+    },
+    "template": "Unde {1} periuța de dinți și {2} de dinți?",
+    "translation": "Onde estão a escova de dentes e a pasta de dentes?",
+    "blanks": [
+      {
+        "answers": ["sunt", "se află"]
+      },
+      {
+        "answers": ["pasta"]
+      }
+    ],
+    "explanation": "São duas coisas: [[sunt]]. «**A** pasta» leva artigo, [[pasta]], com um «[[a]]» no fim."
+  },
+  {
+    "id": "a2-u01.ex.026",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u01.v.prosop", "a2-u01.v.dus"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Prosoapele sunt lângă duș.",
+      "source": "As toalhas estão ao lado do duche."
+    },
+    "alternatives": [],
+    "explanation": "No plural, o «[[o]]» do meio passa a «[[oa]]», e o artigo é [[-le]]: [[prosoapele]]. [[Duș]] escreve-se com [[ș]], de som «ch»."
+  },
+  {
+    "id": "a2-u01.ex.027",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a2-u01.v.dus", "a1-u09.v.dimineata"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Fac duș în fiecare dimineață.",
+      "source": "Tomo duche todas as manhãs."
+    },
+    "alternatives": ["Fac un duș în fiecare dimineață."],
+    "explanation": "[[Duș]] acaba no som «ch», sem mais nada. Depois de [[fiecare]], o nome fica no singular e sem artigo: [[dimineață]]."
+  },
+  {
+    "id": "a2-u01.ex.028",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-scula"],
+      "grammar": ["a2-u01.g.trocas"]
+    },
+    "template": "Elena se {1} la șase.",
+    "translation": "A Elena levanta-se às seis.",
+    "options": [
+      {
+        "id": "a",
+        "text": "scoală",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "scolă",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "scol",
+        "correct": false
+      }
+    ],
+    "explanation": "Com [[ea]], o verbo acaba em [[-ă]], e o «[[o]]» passa a «[[oa]]»: [[se scoală]]. [[Scol]] é a forma de [[eu]]."
+  },
+  {
+    "id": "a2-u01.ex.029",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": ["a2-u01.v.a-alerga", "a2-u01.v.a-se-spala", "a1-u08.v.a-dormi"],
+      "grammar": ["a2-u01.g.trocas"]
+    },
+    "pairs": [
+      {
+        "target": "alergi",
+        "source": "corres"
+      },
+      {
+        "target": "aleargă",
+        "source": "ela corre"
+      },
+      {
+        "target": "te speli",
+        "source": "lavas-te"
+      },
+      {
+        "target": "se spală",
+        "source": "ela lava-se"
+      },
+      {
+        "target": "dormi",
+        "source": "dormes"
+      },
+      {
+        "target": "doarme",
+        "source": "ela dorme"
+      }
+    ],
+    "explanation": "Com [[ea]], a vogal do meio abre: [[aleargă]], [[spală]], [[doarme]]. Com [[tu]], a forma acaba em [[-i]]: [[alergi]], [[speli]], [[dormi]]."
+  },
+  {
+    "id": "a2-u01.ex.030",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-spala"],
+      "grammar": ["a2-u01.g.trocas", "a2-u01.g.reflexivos"]
+    },
+    "lemma": "a se spăla",
+    "instruction": "Escreve o pronome e o verbo no presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["mă spăl"]
+      },
+      {
+        "label": "tu",
+        "answers": ["te speli"]
+      },
+      {
+        "label": "ea",
+        "answers": ["se spală"]
+      },
+      {
+        "label": "noi",
+        "answers": ["ne spălăm"]
+      },
+      {
+        "label": "voi",
+        "answers": ["vă spălați"]
+      }
+    ],
+    "explanation": "A vogal do meio é «[[ă]]» com [[eu]], «[[e]]» com [[tu]] e «[[a]]» com [[ea]]. Com [[noi]] e [[voi]], volta o «[[ă]]»."
+  },
+  {
+    "id": "a2-u01.ex.031",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.a-alerga", "a1-u07.v.parc"],
+      "grammar": ["a2-u01.g.trocas"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O Andrei corre no parque.",
+    "answers": [
+      "Andrei aleargă în parc.",
+      "Andrei aleargă (în|prin) parc.",
+      "În parc aleargă Andrei."
+    ],
+    "explanation": "«Corre» é [[aleargă]]: antes de [[-ă]], o «[[e]]» passa a «[[ea]]». Depois de [[în]], [[parc]] fica sem artigo."
+  },
+  {
+    "id": "a2-u01.ex.032",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-grabi", "a1-u08.v.a-pleca"],
+      "grammar": []
+    },
+    "prompt": "Ne grăbim: trenul pleacă la opt!",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Estamos a descansar: o comboio parte às oito!",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Estás com pressa: o comboio parte às oito!",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Estamos com pressa: o comboio parte às oito!",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Ne grăbim]] é «estamos com pressa»: [[ne]] mostra que somos nós. «Descansamos» é [[ne odihnim]]."
+  },
+  {
+    "id": "a2-u01.ex.033",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-grabi", "a1-u08.v.a-pleca"],
+      "grammar": ["a2-u01.g.trocas"]
+    },
+    "template": "— De ce te {1}, Sofia?\n— Pentru că autobuzul {2} la opt fără un sfert!",
+    "translation": "— Porque estás com pressa, Sofia?\n— Porque o autocarro parte às oito menos um quarto!",
+    "blanks": [
+      {
+        "answers": ["grăbești"]
+      },
+      {
+        "answers": ["pleacă"]
+      }
+    ],
+    "explanation": "Com [[te]], o verbo é o de [[tu]]: [[grăbești]]. «Parte» é [[pleacă]]: antes de [[-ă]], o «[[e]]» passa a «[[ea]]»."
+  },
+  {
+    "id": "a2-u01.ex.034",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-pieptana"],
+      "grammar": ["a2-u01.g.trocas", "a2-u01.g.reflexivos"]
+    },
+    "lemma": "a se pieptăna",
+    "instruction": "Escreve o pronome e o verbo no presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["mă pieptăn"]
+      },
+      {
+        "label": "tu",
+        "answers": ["te piepteni"]
+      },
+      {
+        "label": "ea",
+        "answers": ["se piaptănă"]
+      },
+      {
+        "label": "noi",
+        "answers": ["ne pieptănăm"]
+      },
+      {
+        "label": "voi",
+        "answers": ["vă pieptănați"]
+      }
+    ],
+    "explanation": "Mudam duas vogais. Com [[tu]], a segunda passa a «[[e]]»: [[piepteni]]. Com [[ea]], a primeira passa a «[[ia]]»: [[piaptănă]]."
+  },
+  {
+    "id": "a2-u01.ex.035",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.sampon", "a2-u01.v.oglinda", "a1-u05.v.langa"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O champô está ao lado do espelho.",
+    "answers": [
+      "Șamponul este lângă oglindă.",
+      "Șamponul (este|e|se află) lângă oglindă.",
+      "Lângă oglindă (este|e|se află) șamponul."
+    ],
+    "explanation": "«**O** champô» leva artigo: [[șamponul]]. Depois de [[lângă]], [[oglindă]] fica sem ele, com «[[ă]]» no fim."
+  },
+  {
+    "id": "a2-u01.ex.036",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-scula", "a1-u08.v.a-dormi", "a1-u09.v.tarziu"],
+      "grammar": ["a2-u01.g.trocas"]
+    },
+    "phrase": {
+      "target": "Bogdan doarme mult și se scoală târziu.",
+      "source": "O Bogdan dorme muito e levanta-se tarde."
+    },
+    "alternatives": [],
+    "explanation": "Ouve-se «oa» nos dois verbos: [[doarme]] e [[scoală]]. [[Scoală]] escreve-se com «s»; com [[ș]], seria «escola»."
+  },
+  {
+    "id": "a2-u01.ex.037",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-pieptana", "a2-u01.v.a-se-grabi"],
+      "grammar": ["a2-u01.g.trocas", "a2-u01.g.reflexivos"]
+    },
+    "prompt": "O Radu está com pressa e não se penteia.",
+    "bank": ["pieptăn", "se", "nu", "Radu", "grăbesc", "și", "grăbește", "piaptănă", "se"],
+    "answers": [
+      ["Radu", "se", "grăbește", "și", "nu", "se", "piaptănă"],
+      ["se", "grăbește", "Radu", "și", "nu", "se", "piaptănă"],
+      ["Radu", "nu", "se", "piaptănă", "și", "se", "grăbește"]
+    ],
+    "sentence": "Radu se grăbește și nu se piaptănă.",
+    "explanation": "Cada verbo leva o seu [[se]], e o [[nu]] vem antes dele. [[Grăbesc]] e [[pieptăn]] são formas de [[eu]]."
+  },
+  {
+    "id": "a2-u01.ex.038",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a2-u01.v.a-alerga", "a2-u01.v.a-se-scula"],
+      "grammar": ["a2-u01.g.trocas"]
+    },
+    "transcript": [
+      {
+        "target": "Andrei, când alergi?",
+        "source": "Andrei, quando corres?"
+      },
+      {
+        "target": "Dimineața, în parc.",
+        "source": "De manhã, no parque."
+      },
+      {
+        "target": "Și la ce oră te scoli?",
+        "source": "E a que horas te levantas?"
+      },
+      {
+        "target": "La șase fără un sfert.",
+        "source": "Às seis menos um quarto."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quando é que o Andrei corre?",
+        "options": [
+          {
+            "id": "a",
+            "text": "De manhã",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "À tarde",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "À noite",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "A que horas se levanta?",
+        "options": [
+          {
+            "id": "a",
+            "text": "6:15",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "5:45",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "6:45",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Dimineața]] é «de manhã». [[Șase fără un sfert]] é um quarto de hora antes das seis: 5:45."
+  },
+  {
+    "id": "a2-u01.ex.039",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-scula", "a2-u01.v.a-se-pieptana"],
+      "grammar": ["a2-u01.g.trocas", "a2-u01.g.reflexivos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Levanto-me às sete e penteio-me.",
+    "answers": [
+      "Mă scol la șapte și mă pieptăn.",
+      "(Eu )mă (scol|ridic|scol din pat|ridic din pat|dau jos din pat) la (șapte|ora șapte|7|7:00|ora 7) și mă pieptăn.",
+      "La (șapte|ora șapte|7|7:00|ora 7) mă (scol|ridic|scol din pat|ridic din pat|dau jos din pat) și mă pieptăn."
+    ],
+    "explanation": "O pronome repete-se nos dois verbos e vem antes de cada um: [[mă scol]], [[mă pieptăn]]. Com [[eu]], a vogal ainda não muda."
+  },
+  {
+    "id": "a2-u01.ex.040",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-spala", "a2-u01.v.a-se-pieptana"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "phrase": {
+      "target": "Mă spăl, mă pieptăn și plec.",
+      "source": "Lavo-me, penteio-me e vou-me embora."
+    },
+    "alternatives": [],
+    "explanation": "Em [[pieptăn]], a força está no início: «PIÊP-tăn». [[Mă]] diz-se sempre sem força."
+  },
+  {
+    "id": "a2-u01.ex.041",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u01.v.intotdeauna",
+        "a2-u01.v.uneori",
+        "a2-u01.v.niciodata",
+        "a2-u01.v.de-obicei",
+        "a1-u09.v.devreme",
+        "a1-u09.v.acum"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "întotdeauna",
+        "source": "sempre"
+      },
+      {
+        "target": "de obicei",
+        "source": "normalmente"
+      },
+      {
+        "target": "uneori",
+        "source": "às vezes"
+      },
+      {
+        "target": "niciodată",
+        "source": "nunca"
+      },
+      {
+        "target": "devreme",
+        "source": "cedo"
+      },
+      {
+        "target": "acum",
+        "source": "agora"
+      }
+    ],
+    "explanation": "[[Întotdeauna]] é «sempre» e [[niciodată]] é «nunca». No meio ficam [[de obicei]], «normalmente», e [[uneori]], «às vezes»."
+  },
+  {
+    "id": "a2-u01.ex.042",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u01.v.nimeni", "a1-u09.v.a-sti"],
+      "grammar": ["a2-u01.g.dupla-negacao"]
+    },
+    "prompt": "Ninguém sabe.",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nimeni știe.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Nimeni nu știe.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Nu nimeni știe.",
+        "correct": false
+      }
+    ],
+    "explanation": "«Ninguém» já nega em português, mas em romeno o verbo leva também [[nu]], mesmo antes dele: [[nimeni nu știe]]."
+  },
+  {
+    "id": "a2-u01.ex.043",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u01.v.nimic"],
+      "grammar": ["a2-u01.g.dupla-negacao"]
+    },
+    "template": "Dimineața nu mănânc {1}.",
+    "translation": "De manhã não como nada.",
+    "options": [
+      {
+        "id": "a",
+        "text": "nimeni",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "nici",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "nimic",
+        "correct": true
+      }
+    ],
+    "explanation": "«Nada» é [[nimic]]. [[Nimeni]] é «ninguém», e [[nici]] é «nem» ou «também não»."
+  },
+  {
+    "id": "a2-u01.ex.044",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u01.v.a-intarzia", "a2-u01.v.niciodata"],
+      "grammar": ["a2-u01.g.dupla-negacao"]
+    },
+    "prompt": "Nunca chego atrasado.",
+    "bank": ["întârzii", "nimeni", "niciodată", "întârzie", "nu"],
+    "answers": [
+      ["nu", "întârzii", "niciodată"],
+      ["niciodată", "nu", "întârzii"]
+    ],
+    "sentence": "Nu întârzii niciodată.",
+    "explanation": "«Nunca» pode vir antes ou depois, mas o verbo leva sempre [[nu]]. [[Întârzii]] é a forma de [[eu]]; [[întârzie]] é de [[el]]."
+  },
+  {
+    "id": "a2-u01.ex.045",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.nimic", "a1-u09.v.a-sti"],
+      "grammar": ["a2-u01.g.dupla-negacao"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Não sei nada.",
+    "answers": ["Nu știu nimic.", "(Eu )nu știu nimic.", "Nimic nu știu."],
+    "explanation": "«Nada» é [[nimic]]. Aqui o português também nega duas vezes: «**não** sei **nada**», [[nu știu nimic]]."
+  },
+  {
+    "id": "a2-u01.ex.046",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u01.v.nici", "a2-u01.v.intotdeauna"],
+      "grammar": ["a2-u01.g.dupla-negacao"]
+    },
+    "template": "— Nu beau cafea dimineața.\n— {1} eu. Beau {2} ceai.",
+    "translation": "— Não bebo café de manhã.\n— Nem eu. Bebo sempre chá.",
+    "blanks": [
+      {
+        "answers": ["Nici"]
+      },
+      {
+        "answers": ["întotdeauna", "mereu", "totdeauna"]
+      }
+    ],
+    "explanation": "«Nem eu» e «eu também não» são [[nici eu]]. «Sempre» é [[întotdeauna]] ou [[mereu]]."
+  },
+  {
+    "id": "a2-u01.ex.047",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a2-u01.v.a-intarzia", "a2-u01.v.niciodata", "a2-u01.v.uneori"],
+      "grammar": ["a2-u01.g.dupla-negacao"]
+    },
+    "transcript": [
+      {
+        "target": "Mihai, tu ajungi târziu la birou?",
+        "source": "Mihai, tu chegas tarde ao escritório?"
+      },
+      {
+        "target": "Eu? Nu întârzii niciodată!",
+        "source": "Eu? Nunca chego atrasado!"
+      },
+      {
+        "target": "Și Ana?",
+        "source": "E a Ana?"
+      },
+      {
+        "target": "Ana întârzie uneori. Vine cu autobuzul.",
+        "source": "A Ana às vezes chega atrasada. Vem de autocarro."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Com que frequência se atrasa o Mihai?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sempre",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Às vezes",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Nunca",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "E a Ana?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Às vezes",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Sempre",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Nunca",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Nu întârzii niciodată]] é «nunca chego atrasado». [[Uneori]] é «às vezes»."
+  },
+  {
+    "id": "a2-u01.ex.048",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.nimeni", "a1-u06.v.a-lucra", "a1-u06.v.duminica"],
+      "grammar": ["a2-u01.g.dupla-negacao"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Ninguém trabalha no domingo.",
+    "answers": [
+      "Nimeni nu lucrează duminică.",
+      "(Duminică|Duminica) nimeni nu (lucrează|muncește).",
+      "Nimeni nu (lucrează|muncește) (duminică|duminica).",
+      "(Duminică|Duminica) nu (lucrează|muncește) nimeni.",
+      "Nu (lucrează|muncește) nimeni (duminică|duminica).",
+      "Nu (lucrează|muncește) (duminică|duminica) nimeni."
+    ],
+    "explanation": "O verbo leva [[nu]], mesmo depois de [[nimeni]]. O dia vem sozinho, sem preposição."
+  },
+  {
+    "id": "a2-u01.ex.049",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u01.v.a-intarzia"],
+      "grammar": []
+    },
+    "lemma": "a întârzia",
+    "instruction": "Escreve a forma certa do presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["întârzii"]
+      },
+      {
+        "label": "tu",
+        "answers": ["întârzii"]
+      },
+      {
+        "label": "el",
+        "answers": ["întârzie"]
+      },
+      {
+        "label": "noi",
+        "answers": ["întârziem"]
+      },
+      {
+        "label": "voi",
+        "answers": ["întârziați"]
+      }
+    ],
+    "explanation": "[[Eu]] e [[tu]] têm a mesma forma, com dois [[i]]. Com [[noi]], a terminação é [[-em]], e não [[-ăm]]: [[întârziem]]."
+  },
+  {
+    "id": "a2-u01.ex.050",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.uneori", "a2-u01.v.a-se-trezi", "a1-u09.v.tarziu"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Às vezes acordo tarde.",
+    "answers": [
+      "Uneori mă trezesc târziu.",
+      "(Uneori|Câteodată) (eu |)mă (trezesc|scol|deștept) târziu.",
+      "(Eu )mă (trezesc|scol|deștept) (uneori|câteodată) târziu.",
+      "(Eu )mă (trezesc|scol|deștept) târziu (uneori|câteodată).",
+      "Eu (uneori|câteodată) mă (trezesc|scol|deștept) târziu."
+    ],
+    "explanation": "«Às vezes» é uma só palavra: [[uneori]]. Não pede [[nu]], porque não nega nada. O pronome fica antes do verbo: [[mă trezesc]]."
+  },
+  {
+    "id": "a2-u01.ex.051",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u01.v.nici", "a1-u10.v.carne"],
+      "grammar": ["a2-u01.g.dupla-negacao"]
+    },
+    "prompt": "Nici eu nu mănânc carne.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Eu também não como carne.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Eu também como carne.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Eu nunca como carne.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Nici eu nu]] é «eu também não». «Eu também» é [[și eu]], e «nunca» é [[niciodată]]."
+  },
+  {
+    "id": "a2-u01.ex.052",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u01.v.niciodata", "a2-u01.v.a-se-culca"],
+      "grammar": ["a2-u01.g.dupla-negacao", "a2-u01.g.reflexivos"]
+    },
+    "phrase": {
+      "target": "Sofia nu se culcă niciodată devreme.",
+      "source": "A Sofia nunca se deita cedo."
+    },
+    "alternatives": [],
+    "explanation": "A ordem é [[nu]], [[se]] e o verbo. [[Niciodată]] é uma só palavra, com «cio» no meio, que soa «tchô»."
+  },
+  {
+    "id": "a2-u01.ex.053",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a2-u01.v.nimeni", "a1-u05.v.acasa"],
+      "grammar": ["a2-u01.g.dupla-negacao"]
+    },
+    "phrase": {
+      "target": "Nimeni nu este acasă.",
+      "source": "Não está ninguém em casa."
+    },
+    "alternatives": ["Nimeni nu e acasă.", "Nimeni nu-i acasă."],
+    "explanation": "Em [[nimeni]], a força está no início, e o «i» final quase não se ouve: «NI-mên»."
+  },
+  {
+    "id": "a2-u01.ex.054",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u01.v.de-doua-ori", "a2-u01.v.a-alerga"],
+      "grammar": []
+    },
+    "prompt": "Alerg de două ori pe săptămână.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Corro uma vez por semana.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Corro às duas, todas as semanas.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Corro duas vezes por semana.",
+        "correct": true
+      }
+    ],
+    "explanation": "[[De două ori]] é «duas vezes». Às duas horas seria [[la două]], e «uma vez» é [[o dată]]."
+  },
+  {
+    "id": "a2-u01.ex.055",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u06.v.vineri", "a1-u06.v.a-lucra"],
+      "grammar": []
+    },
+    "template": "{1} lucrez de acasă.",
+    "translation": "Às sextas-feiras trabalho a partir de casa.",
+    "options": [
+      {
+        "id": "a",
+        "text": "La vineri",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Vinerea",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "În vineri",
+        "correct": false
+      }
+    ],
+    "explanation": "É uma coisa que se repete todas as semanas: o dia leva artigo e vem sem preposição, [[vinerea]]."
+  },
+  {
+    "id": "a2-u01.ex.056",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u01.v.des",
+        "a2-u01.v.rar",
+        "a2-u01.v.o-data",
+        "a2-u01.v.de-doua-ori",
+        "a2-u01.v.niciodata",
+        "a1-u06.v.in-fiecare-zi"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "în fiecare zi",
+        "source": "todos os dias"
+      },
+      {
+        "target": "des",
+        "source": "muitas vezes"
+      },
+      {
+        "target": "de două ori pe lună",
+        "source": "duas vezes por mês"
+      },
+      {
+        "target": "o dată pe lună",
+        "source": "uma vez por mês"
+      },
+      {
+        "target": "rar",
+        "source": "raramente"
+      },
+      {
+        "target": "niciodată",
+        "source": "nunca"
+      }
+    ],
+    "explanation": "[[Des]] é «muitas vezes» e [[rar]] é o contrário. Com [[o dată]] e [[de două ori]], «por» é [[pe]]."
+  },
+  {
+    "id": "a2-u01.ex.057",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-uita", "a2-u01.v.iar"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "template": "Seara, Ana se {1} la televizor, {2} Mihai citește.",
+    "translation": "À noite, a Ana vê televisão e o Mihai lê.",
+    "blanks": [
+      {
+        "answers": ["uită"]
+      },
+      {
+        "answers": ["iar", "și"]
+      }
+    ],
+    "explanation": "«Ver televisão» é [[a se uita la televizor]]. Para comparar duas pessoas, «e» é [[iar]]; [[și]] também está certo, mas só junta."
+  },
+  {
+    "id": "a2-u01.ex.058",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u06.v.luni", "a1-u06.v.miercuri", "a1-u06.v.joi", "a1-u06.v.sambata"],
+      "grammar": []
+    },
+    "lemma": "luni, miercuri, joi, sâmbătă",
+    "instruction": "Escreve em romeno, para uma coisa que acontece todas as semanas.",
+    "cells": [
+      {
+        "label": "às segundas-feiras",
+        "labelSide": "source",
+        "answers": ["lunea", "în fiecare luni"]
+      },
+      {
+        "label": "às quartas-feiras",
+        "labelSide": "source",
+        "answers": ["miercurea", "în fiecare miercuri"]
+      },
+      {
+        "label": "às quintas-feiras",
+        "labelSide": "source",
+        "answers": ["joia", "în fiecare joi"]
+      },
+      {
+        "label": "aos sábados",
+        "labelSide": "source",
+        "answers": ["sâmbăta", "în fiecare sâmbătă"]
+      }
+    ],
+    "explanation": "O dia leva o artigo feminino: [[lunea]], [[miercurea]], [[joia]]. Em [[sâmbătă]], o «[[ă]]» final passa a «[[a]]»."
+  },
+  {
+    "id": "a2-u01.ex.059",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.rar", "a2-u01.v.a-se-uita"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Raramente vejo televisão.",
+    "answers": [
+      "Mă uit rar la televizor.",
+      "(Eu )mă uit (rar|rareori) la (televizor|TV).",
+      "(Rar|Rareori) mă uit la (televizor|TV).",
+      "(Eu )mă uit la (televizor|TV) (rar|rareori).",
+      "Eu (rar|rareori) mă uit la (televizor|TV)."
+    ],
+    "explanation": "«Vejo televisão» é [[mă uit la televizor]], com pronome e com [[la]]. [[Rar]] vem normalmente depois do verbo e não pede [[nu]]."
+  },
+  {
+    "id": "a2-u01.ex.060",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a2-u01.v.o-data", "a2-u01.v.des", "a1-u06.v.sambata"],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Cristina, cât de des mergi la piață?",
+        "source": "Cristina, com que frequência vais ao mercado?"
+      },
+      {
+        "target": "O dată pe săptămână, sâmbăta.",
+        "source": "Uma vez por semana, aos sábados."
+      },
+      {
+        "target": "Și la supermarket?",
+        "source": "E ao supermercado?"
+      },
+      {
+        "target": "Des! De trei ori pe săptămână.",
+        "source": "Muitas vezes! Três vezes por semana."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quando vai a Cristina ao mercado?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Todos os dias",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Aos sábados",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Três vezes por semana",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "E ao supermercado?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Três vezes por semana",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Uma vez por semana",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Raramente",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "Ao mercado vai [[o dată pe săptămână]], «uma vez por semana». Ao supermercado vai [[de trei ori]], «três vezes»."
+  },
+  {
+    "id": "a2-u01.ex.061",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u01.v.o-data", "a2-u01.v.a-alerga", "a1-u06.v.marti"],
+      "grammar": ["a2-u01.g.trocas"]
+    },
+    "prompt": "O Tiago corre uma vez por semana, às terças-feiras.",
+    "bank": ["pe", "o", "Tiago", "marțea", "ori", "aleargă", "dată", "alerg", "săptămână", "în"],
+    "answers": [
+      ["Tiago", "aleargă", "o", "dată", "pe", "săptămână", "marțea"],
+      ["marțea", "Tiago", "aleargă", "o", "dată", "pe", "săptămână"],
+      ["o", "dată", "pe", "săptămână", "Tiago", "aleargă", "marțea"],
+      ["Tiago", "aleargă", "marțea", "o", "dată", "pe", "săptămână"],
+      ["o", "dată", "pe", "săptămână", "marțea", "Tiago", "aleargă"],
+      ["marțea", "o", "dată", "pe", "săptămână", "Tiago", "aleargă"],
+      ["o", "dată", "pe", "săptămână", "marțea", "aleargă", "Tiago"],
+      ["marțea", "aleargă", "Tiago", "o", "dată", "pe", "săptămână"]
+    ],
+    "sentence": "Tiago aleargă o dată pe săptămână, marțea.",
+    "explanation": "«Uma vez» é [[o dată]], e «por semana» é [[pe săptămână]]. «Às terças» é só [[marțea]]. Com o Tiago, o verbo é [[aleargă]]."
+  },
+  {
+    "id": "a2-u01.ex.062",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-uita"],
+      "grammar": ["a2-u01.g.reflexivos", "a2-u01.g.trocas"]
+    },
+    "lemma": "a se uita",
+    "instruction": "Escreve o pronome e o verbo no presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["mă uit"]
+      },
+      {
+        "label": "tu",
+        "answers": ["te uiți"]
+      },
+      {
+        "label": "ea",
+        "answers": ["se uită"]
+      },
+      {
+        "label": "noi",
+        "answers": ["ne uităm"]
+      },
+      {
+        "label": "ei",
+        "answers": ["se uită"]
+      }
+    ],
+    "explanation": "Com [[tu]], o «[[t]]» passa a «[[ț]]»: [[te uiți]]. [[Ea]] e [[ei]] têm a mesma forma: [[se uită]]."
+  },
+  {
+    "id": "a2-u01.ex.063",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.des", "a2-u01.v.a-se-uita", "a1-u12.v.film"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Mă uit des la filme.",
+    "answers": [
+      "Vejo filmes muitas vezes.",
+      "(Eu )vejo filmes (muitas vezes|frequentemente|com frequência|com muita frequência).",
+      "(Eu )vejo (muitas vezes|frequentemente|com frequência|com muita frequência) filmes.",
+      "(Muitas vezes|Frequentemente|Com frequência|Com muita frequência)(,|) (eu |)vejo filmes."
+    ],
+    "explanation": "[[Mă uit la]] é «vejo» ou «olho para», e [[des]] é «muitas vezes»."
+  },
+  {
+    "id": "a2-u01.ex.064",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.iar", "a2-u01.v.a-se-trezi", "a1-u09.v.devreme"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Eu acordo cedo e tu acordas tarde.",
+    "answers": [
+      "Eu mă trezesc devreme, iar tu te trezești târziu.",
+      "(Eu )mă (trezesc|scol|deștept) devreme, (iar|și) tu te (trezești|scoli|deștepți) târziu.",
+      "(Eu )mă (trezesc|scol|deștept) devreme, iar tu târziu."
+    ],
+    "explanation": "Comparam-se duas pessoas: «e» é [[iar]], e [[și]] também serve. Cada verbo leva o seu pronome: [[mă]] com [[eu]], [[te]] com [[tu]]."
+  },
+  {
+    "id": "a2-u01.ex.065",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u01.v.des", "a2-u01.v.iar", "a2-u01.v.de-doua-ori", "a2-u01.v.a-intarzia"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Bogdan întârzie des, iar Rita întârzie de două ori pe an.",
+      "source": "O Bogdan atrasa-se muitas vezes, e a Rita atrasa-se duas vezes por ano."
+    },
+    "alternatives": ["Bogdan întârzie des, iar Rita întârzie de 2 ori pe an."],
+    "explanation": "[[Întârzie]] tem [[î]] no início e [[â]] no meio, com o mesmo som. [[De două ori]] são três palavras, e [[ori]] acaba num «i» muito leve."
+  },
+  {
+    "id": "a2-u01.ex.066",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-uita", "a1-u06.v.joi", "a1-u12.v.film"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "phrase": {
+      "target": "Joia mă uit la un film.",
+      "source": "Às quintas-feiras vejo um filme."
+    },
+    "alternatives": [],
+    "explanation": "[[Joia]] começa pelo «j» de «já». Em [[uit]], o «u» e o «i» ficam juntos, numa só sílaba."
+  },
+  {
+    "id": "a2-u01.ex.067",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u01.v.dupa", "a2-u01.v.ma-spal-pe-dinti", "a1-u10.v.cina"],
+      "grammar": []
+    },
+    "template": "Mă spăl pe dinți {1} cină.",
+    "translation": "Lavo os dentes depois do jantar.",
+    "options": [
+      {
+        "id": "a",
+        "text": "pe urmă",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "înainte",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "după",
+        "correct": true
+      }
+    ],
+    "explanation": "Antes de um nome, «depois de» é [[după]]. [[Pe urmă]] vem sozinho, e a [[înainte]] falta o «[[de]]»."
+  },
+  {
+    "id": "a2-u01.ex.068",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u01.v.inainte-de", "a2-u01.v.dus", "a1-u10.v.mic-dejun"],
+      "grammar": []
+    },
+    "prompt": "Tomo duche antes do pequeno-almoço.",
+    "bank": ["de", "duș", "micul-dejun", "fac", "după", "înainte", "face"],
+    "answers": [
+      ["fac", "duș", "înainte", "de", "micul-dejun"],
+      ["înainte", "de", "micul-dejun", "fac", "duș"]
+    ],
+    "sentence": "Fac duș înainte de micul-dejun.",
+    "explanation": "«Antes de» é [[înainte de]], com «[[de]]». [[După]] é «depois de». «Tomo duche» é [[fac duș]]; [[face]] é «ele faz»."
+  },
+  {
+    "id": "a2-u01.ex.069",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u01.v.pe-urma", "a2-u01.v.a-se-duce"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "template": "Mă îmbrac și pe {1} {2} duc la birou.",
+    "translation": "Visto-me e depois vou para o escritório.",
+    "blanks": [
+      {
+        "answers": ["urmă"]
+      },
+      {
+        "answers": ["mă"]
+      }
+    ],
+    "explanation": "[[Pe urmă]] é «depois», quando vem outra ação. [[A se duce]] leva pronome: [[mă duc]]."
+  },
+  {
+    "id": "a2-u01.ex.070",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u01.v.miezul-noptii", "a2-u01.v.a-se-duce"],
+      "grammar": []
+    },
+    "prompt": "Se duce acasă la miezul nopții.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vai para casa à meia-noite.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Vai para casa ao meio-dia.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Sai de casa à meia-noite.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Se duce acasă]] é «vai para casa». [[Miezul nopții]] é «meia-noite», à letra «o meio da noite»."
+  },
+  {
+    "id": "a2-u01.ex.071",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-duce"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "lemma": "a se duce",
+    "instruction": "Escreve o pronome e o verbo no presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["mă duc"]
+      },
+      {
+        "label": "tu",
+        "answers": ["te duci"]
+      },
+      {
+        "label": "el",
+        "answers": ["se duce"]
+      },
+      {
+        "label": "noi",
+        "answers": ["ne ducem"]
+      },
+      {
+        "label": "voi",
+        "answers": ["vă duceți"]
+      },
+      {
+        "label": "ei",
+        "answers": ["se duc"]
+      }
+    ],
+    "explanation": "É do modelo de [[a merge]]: [[-i]], [[-e]], [[-em]], [[-eți]]. [[Eu]] e [[ei]] têm a mesma forma, [[duc]], e só o pronome muda."
+  },
+  {
+    "id": "a2-u01.ex.072",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.dupa", "a2-u01.v.a-se-odihni", "a1-u09.v.pranz"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Depois do almoço descanso uma hora.",
+    "answers": [
+      "După prânz mă odihnesc o oră.",
+      "După (prânz|masa de prânz|masă) (eu |)mă odihnesc (o oră|1 oră|timp de o oră).",
+      "(Eu )mă odihnesc (o oră|1 oră|timp de o oră) după (prânz|masa de prânz|masă).",
+      "Eu după (prânz|masa de prânz|masă) mă odihnesc (o oră|1 oră|timp de o oră)."
+    ],
+    "explanation": "«Depois do almoço» é [[după prânz]], sem «de» nem artigo. «Descanso» leva pronome: [[mă odihnesc]]."
+  },
+  {
+    "id": "a2-u01.ex.073",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a2-u01.v.dupa", "a2-u01.v.inainte-de", "a2-u01.v.pe-urma"],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Sofia, ce faci după școală?",
+        "source": "Sofia, o que fazes depois da escola?"
+      },
+      {
+        "target": "Mănânc, pe urmă învăț.",
+        "source": "Como, depois estudo."
+      },
+      {
+        "target": "Și când cânți la chitară?",
+        "source": "E quando tocas guitarra?"
+      },
+      {
+        "target": "Înainte de cină.",
+        "source": "Antes do jantar."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "O que faz a Sofia depois de comer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Estuda",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Toca guitarra",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Janta",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quando toca guitarra?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Depois do jantar",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Antes da escola",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Antes do jantar",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Pe urmă]] leva à ação seguinte: come e depois estuda. [[Înainte de cină]] é «antes do jantar», e [[după]] é «depois de»."
+  },
+  {
+    "id": "a2-u01.ex.074",
+    "type": "reading",
+    "trains": {
+      "vocab": [
+        "a2-u01.v.a-se-duce",
+        "a2-u01.v.a-intarzia",
+        "a2-u01.v.a-se-scula",
+        "a2-u01.v.inainte-de",
+        "a2-u01.v.pe-urma",
+        "a2-u01.v.a-se-odihni"
+      ],
+      "grammar": ["a2-u01.g.dupla-negacao"]
+    },
+    "title": "Publicação da Ioana sobre a semana dela",
+    "paragraphs": [
+      {
+        "target": "Lunea și marțea mă scol la șase, fac duș și mă duc la birou. Nu întârzii niciodată!",
+        "source": "Às segundas e às terças levanto-me às seis, tomo duche e vou para o escritório. Nunca chego atrasada!"
+      },
+      {
+        "target": "Miercurea, joia și vinerea lucrez de acasă. Mă scol la opt, iar la nouă sunt la calculator.",
+        "source": "Às quartas, às quintas e às sextas trabalho a partir de casa. Levanto-me às oito, e às nove estou ao computador."
+      },
+      {
+        "target": "De două ori pe săptămână alerg înainte de cină. Pe urmă mă odihnesc pe canapea, cu pisica.",
+        "source": "Duas vezes por semana corro antes do jantar. Depois descanso no sofá, com o gato."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Em que dias se levanta mais cedo?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nos dias em que trabalha em casa",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Nos dias em que vai ao escritório",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Todos os dias à mesma hora",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Como é a manhã de quarta-feira?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Apanha o autocarro às oito",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Descansa até às nove",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Uma hora depois de se levantar, já trabalha",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "O que faz nos dias em que corre?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Corre logo de manhã",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Fica no sofá depois de correr",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Corre depois do jantar",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "Vai ao escritório [[lunea și marțea]] e levanta-se às seis. Em casa, levanta-se às oito e às nove já está ao computador. [[Înainte de cină]] é «antes do jantar», e [[pe urmă]] é o que vem depois."
+  },
+  {
+    "id": "a2-u01.ex.075",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u01.v.inainte-de", "a2-u01.v.miezul-noptii", "a2-u01.v.mi-e-somn"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Înainte de miezul nopții nu mi-e somn.",
+      "source": "Antes da meia-noite não tenho sono."
+    },
+    "alternatives": [],
+    "explanation": "[[Nopții]] acaba em dois [[i]]. O [[nu]] vem antes de [[mi-e]], que se escreve com hífen."
+  },
+  {
+    "id": "a2-u01.ex.076",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-duce", "a2-u01.v.dupa"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "phrase": {
+      "target": "După micul-dejun mă duc la birou.",
+      "source": "Depois do pequeno-almoço vou para o escritório."
+    },
+    "alternatives": ["După micul dejun mă duc la birou."],
+    "explanation": "Em [[duc]], o [[c]] é o de «casa». [[După]] tem a força no início: «DU-pă»."
+  },
+  {
+    "id": "a2-u01.ex.077",
+    "type": "freeWriting",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-scula", "a2-u01.v.a-se-duce", "a2-u01.v.a-se-culca"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "prompt": "A Ana quer saber como é a tua vida. Escolhe um dia normal da tua semana e conta-lhe, em romeno: a que horas te levantas e o que fazes de manhã; para onde vais e o que lá fazes; como passas a noite e quando te deitas.",
+    "minWords": 40,
+    "maxWords": 50,
+    "modelAnswer": {
+      "target": "Lunea mă scol la șapte. Fac duș, mă îmbrac repede și beau o cafea. La opt mă duc la birou cu autobuzul. Lucrez până la cinci. Seara alerg în parc sau mă uit la un film. Nu mă culc niciodată înainte de miezul nopții.",
+      "source": "Às segundas levanto-me às sete. Tomo duche, visto-me depressa e bebo um café. Às oito vou para o escritório de autocarro. Trabalho até às cinco. À noite corro no parque ou vejo um filme. Nunca me deito antes da meia-noite."
+    },
+    "checklist": [
+      "Disse que dia é e pus-lhe o artigo, porque é um hábito.",
+      "Pus o pronome antes do verbo em «levanto-me», «visto-me» e «deito-me».",
+      "Contei as ações por ordem e disse pelo menos duas horas.",
+      "Se usei «nunca», «nada» ou «ninguém», pus também o «não» antes do verbo."
+    ],
+    "explanation": "Não há uma só resposta certa. Compara com o exemplo o lugar dos pronomes e a maneira de dizer as horas: [[la șapte]], [[până la cinci]]."
+  },
+  {
+    "id": "a2-u01.ex.078",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-grabi", "a2-u01.v.a-se-duce", "a2-u01.v.sampon"],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Unde te duci, Tiago? Te grăbești?",
+        "source": "Aonde vais, Tiago? Estás com pressa?"
+      },
+      {
+        "target": "Da, mă duc la supermarket. Nu avem șampon.",
+        "source": "Estou, vou ao supermercado. Não temos champô."
+      },
+      {
+        "target": "Este deschis până la nouă.",
+        "source": "Está aberto até às nove."
+      },
+      {
+        "target": "Știu, dar este nouă fără zece!",
+        "source": "Eu sei, mas são nove menos dez!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "O que vai o Tiago comprar?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sabonete",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Champô",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Pasta de dentes",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Porque é que está com pressa?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A loja fecha daqui a pouco",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "O autocarro está a chegar",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Está atrasado para o trabalho",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Nu avem șampon]] é «não temos champô». O supermercado fecha às nove, e são [[nouă fără zece]]."
+  },
+  {
+    "id": "a2-u01.ex.079",
+    "type": "inflection",
+    "trains": {
+      "vocab": [
+        "a2-u01.v.a-alerga",
+        "a2-u01.v.a-se-spala",
+        "a2-u01.v.a-se-scula",
+        "a1-u08.v.a-dormi",
+        "a1-u08.v.a-vedea"
+      ],
+      "grammar": ["a2-u01.g.trocas"]
+    },
+    "lemma": "a alerga, a se spăla, a se scula, a dormi, a vedea",
+    "instruction": "Escreve a forma de «ela» no presente.",
+    "cells": [
+      {
+        "label": "a alerga",
+        "answers": ["aleargă"]
+      },
+      {
+        "label": "a se spăla",
+        "answers": ["se spală"]
+      },
+      {
+        "label": "a se scula",
+        "answers": ["se scoală"]
+      },
+      {
+        "label": "a dormi",
+        "answers": ["doarme"]
+      },
+      {
+        "label": "a vedea",
+        "answers": ["vede"]
+      }
+    ],
+    "explanation": "A vogal do meio abre em [[aleargă]], [[spală]], [[scoală]] e [[doarme]]. [[Vede]] acaba em [[-e]] e fica com «[[e]]»."
+  },
+  {
+    "id": "a2-u01.ex.080",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.sapun", "a2-u01.v.prosop", "a1-u05.v.baie"],
+      "grammar": []
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O sabonete e a toalha estão na casa de banho.",
+    "answers": [
+      "Săpunul și prosopul sunt în baie.",
+      "(Săpunul și prosopul|Prosopul și săpunul) (sunt|se află) în baie.",
+      "În baie (sunt|se află) (săpunul și prosopul|prosopul și săpunul)."
+    ],
+    "explanation": "Os dois nomes levam [[-ul]]: [[săpunul]], [[prosopul]]. São duas coisas, por isso [[sunt]]. Depois de [[în]], [[baie]] fica sem artigo."
+  },
+  {
+    "id": "a2-u01.ex.081",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u01.v.niciodata", "a1-u10.v.peste"],
+      "grammar": ["a2-u01.g.dupla-negacao"]
+    },
+    "template": "Sofia {1} mănâncă niciodată pește.",
+    "translation": "A Sofia nunca come peixe.",
+    "options": [
+      {
+        "id": "a",
+        "text": "nici",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "nu",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "nimic",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Niciodată]] não chega para negar: o verbo leva também [[nu]]."
+  },
+  {
+    "id": "a2-u01.ex.082",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u01.v.nimeni", "a2-u01.v.a-se-grabi"],
+      "grammar": ["a2-u01.g.dupla-negacao", "a2-u01.g.reflexivos"]
+    },
+    "prompt": "De manhã ninguém está com pressa.",
+    "bank": ["se", "nimeni", "grăbesc", "dimineața", "nimic", "nu", "grăbește"],
+    "answers": [
+      ["dimineața", "nimeni", "nu", "se", "grăbește"],
+      ["nimeni", "nu", "se", "grăbește", "dimineața"],
+      ["dimineața", "nu", "se", "grăbește", "nimeni"],
+      ["nu", "se", "grăbește", "nimeni", "dimineața"],
+      ["nu", "se", "grăbește", "dimineața", "nimeni"],
+      ["nimeni", "dimineața", "nu", "se", "grăbește"]
+    ],
+    "sentence": "Dimineața nimeni nu se grăbește.",
+    "explanation": "[[Nimeni]] pede [[nu]] e um verbo no singular: [[se grăbește]]. [[Se]] fica entre o [[nu]] e o verbo."
+  },
+  {
+    "id": "a2-u01.ex.083",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.dupa", "a2-u01.v.a-se-uita", "a1-u10.v.cina"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "direction": "targetToSource",
+    "prompt": "După cină ne uităm la un film.",
+    "answers": [
+      "Depois do jantar vemos um filme.",
+      "(Depois do|Depois de|A seguir ao|Após o) jantar(,|) (nós |)(vemos|vamos ver|estamos a ver) um filme.",
+      "(Nós )(vemos|vamos ver|estamos a ver) um filme (depois do|depois de|a seguir ao|após o) jantar."
+    ],
+    "explanation": "[[După cină]] é «depois do jantar». [[Ne uităm la]] é «vemos»: em português, o pronome e a preposição desaparecem."
+  },
+  {
+    "id": "a2-u01.ex.084",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": [
+        "a2-u01.v.pasta-de-dinti",
+        "a2-u01.v.prosop",
+        "a2-u01.v.sampon",
+        "a1-u10.v.a-cumpara"
+      ],
+      "grammar": []
+    },
+    "template": "Cumpăr șampon, o {1} de dinți și două {2}.",
+    "translation": "Compro champô, uma pasta de dentes e duas toalhas.",
+    "blanks": [
+      {
+        "answers": ["pastă"]
+      },
+      {
+        "answers": ["prosoape"]
+      }
+    ],
+    "explanation": "Depois de «[[o]]», [[pastă]] fica sem artigo no fim. O plural de [[prosop]] é [[prosoape]], com «[[oa]]»."
+  },
+  {
+    "id": "a2-u01.ex.085",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-scula", "a2-u01.v.a-se-imbraca"],
+      "grammar": ["a2-u01.g.trocas", "a2-u01.g.reflexivos"]
+    },
+    "phrase": {
+      "target": "Ne sculăm, ne îmbrăcăm și plecăm.",
+      "source": "Levantamo-nos, vestimo-nos e saímos."
+    },
+    "alternatives": [],
+    "explanation": "Com [[noi]], a força está no fim: [[sculăm]], com «[[u]]», e [[îmbrăcăm]], com «[[ă]]» no meio."
+  },
+  {
+    "id": "a2-u01.ex.086",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.miezul-noptii", "a2-u01.v.a-se-culca"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Deitamo-nos à meia-noite.",
+    "answers": [
+      "Ne culcăm la miezul nopții.",
+      "(Noi )ne culcăm la (miezul nopții|douăsprezece noaptea|ora douăsprezece noaptea|12 noaptea|ora 12 noaptea|ora 24).",
+      "La (miezul nopții|douăsprezece noaptea|ora douăsprezece noaptea|12 noaptea|ora 12 noaptea) (noi |)ne culcăm."
+    ],
+    "explanation": "«À meia-noite» é [[la miezul nopții]]. Também se diz [[la douăsprezece noaptea]]. O pronome vem antes: [[ne culcăm]]."
+  },
+  {
+    "id": "a2-u01.ex.087",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u01.v.oglinda",
+        "a2-u01.v.periuta-de-dinti",
+        "a2-u01.v.sampon",
+        "a2-u01.v.repede",
+        "a2-u01.v.de-obicei",
+        "a2-u01.v.uneori"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "oglindă",
+        "source": "espelho"
+      },
+      {
+        "target": "periuță de dinți",
+        "source": "escova de dentes"
+      },
+      {
+        "target": "șampon",
+        "source": "champô"
+      },
+      {
+        "target": "repede",
+        "source": "depressa"
+      },
+      {
+        "target": "de obicei",
+        "source": "normalmente"
+      },
+      {
+        "target": "uneori",
+        "source": "às vezes"
+      }
+    ],
+    "explanation": "[[Oglindă]] é «espelho». [[Uneori]] é «às vezes», menos do que [[de obicei]], «normalmente»."
+  },
+  {
+    "id": "a2-u01.ex.088",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-scula"],
+      "grammar": ["a2-u01.g.trocas"]
+    },
+    "template": "Voi vă {1} devreme?",
+    "translation": "Vocês levantam-se cedo?",
+    "options": [
+      {
+        "id": "a",
+        "text": "scoală",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "sculați",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "sculăm",
+        "correct": false
+      }
+    ],
+    "explanation": "Com [[voi]], a terminação é [[-ați]], e a raiz leva «[[u]]»: [[sculați]]. [[Scoală]] é de [[el]] e de [[ei]], e [[sculăm]] é de [[noi]]."
+  },
+  {
+    "id": "a2-u01.ex.089",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a2-u01.v.a-se-trezi",
+        "a2-u01.v.uneori",
+        "a2-u01.v.niciodata",
+        "a2-u01.v.a-se-culca"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Bogdan, tu te trezești devreme?",
+        "source": "Bogdan, tu acordas cedo?"
+      },
+      {
+        "target": "Niciodată! Mă trezesc la zece.",
+        "source": "Nunca! Acordo às dez."
+      },
+      {
+        "target": "Și la ce oră te culci?",
+        "source": "E a que horas te deitas?"
+      },
+      {
+        "target": "La unu noaptea, uneori la două.",
+        "source": "À uma da manhã, às vezes às duas."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quando é que o Bogdan acorda?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sempre cedo",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Às dez",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "À uma",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "E quando se deita?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Entre a uma e as duas da manhã",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Sempre às dez da noite",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Antes da meia-noite",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Niciodată]] é «nunca»: acorda às dez. Deita-se [[la unu noaptea]], à uma da manhã, e [[uneori]], «às vezes», às duas."
+  },
+  {
+    "id": "a2-u01.ex.090",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.de-obicei", "a2-u01.v.a-se-trezi", "a2-u01.v.dus"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Normalmente acordo às seis e tomo duche.",
+    "answers": [
+      "De obicei mă trezesc la șase și fac duș.",
+      "(De obicei|De regulă) (eu |)mă (trezesc|scol|deștept) la (șase|ora șase|6|6:00|ora 6) și fac (duș|un duș).",
+      "(În general|În mod normal) (eu |)mă (trezesc|scol|deștept) la (șase|ora șase|6|6:00|ora 6) și fac (duș|un duș).",
+      "(Eu )mă (trezesc|scol|deștept) (de obicei|de regulă|în general) la (șase|ora șase|6|6:00|ora 6) și fac (duș|un duș).",
+      "Eu (de obicei|de regulă|în general) mă (trezesc|scol|deștept) la (șase|ora șase|6|6:00|ora 6) și fac (duș|un duș).",
+      "(Eu )mă (trezesc|scol|deștept) la (șase|ora șase|6|6:00|ora 6) de obicei și fac (duș|un duș)."
+    ],
+    "explanation": "«Normalmente» é [[de obicei]]. «Acordo» leva pronome, [[mă trezesc]], e «tomo duche» é [[fac duș]]."
+  },
+  {
+    "id": "a2-u01.ex.091",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u01.v.prosop",
+        "a2-u01.v.oglinda",
+        "a2-u01.v.sapun",
+        "a2-u01.v.pasta-de-dinti",
+        "a2-u01.v.sampon",
+        "a2-u01.v.dus"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "prosop",
+        "source": "toalha"
+      },
+      {
+        "target": "oglindă",
+        "source": "espelho"
+      },
+      {
+        "target": "săpun",
+        "source": "sabonete"
+      },
+      {
+        "target": "pastă de dinți",
+        "source": "pasta de dentes"
+      },
+      {
+        "target": "șampon",
+        "source": "champô"
+      },
+      {
+        "target": "duș",
+        "source": "duche"
+      }
+    ],
+    "explanation": "[[Prosop]] é «toalha» e [[oglindă]] é «espelho». As outras parecem-se com as portuguesas."
+  },
+  {
+    "id": "a2-u01.ex.092",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u01.v.nimic", "a2-u01.v.nici"],
+      "grammar": ["a2-u01.g.dupla-negacao"]
+    },
+    "template": "— Eu nu mănânc {1} dimineața. Și tu?\n— {2} eu.",
+    "translation": "— Eu não como nada de manhã. E tu?\n— Eu também não.",
+    "blanks": [
+      {
+        "answers": ["nimic"]
+      },
+      {
+        "answers": ["Nici"]
+      }
+    ],
+    "explanation": "«Nada» é [[nimic]], e o verbo leva [[nu]]. «Eu também não» é [[nici eu]]; [[și eu]] é «eu também»."
+  },
+  {
+    "id": "a2-u01.ex.093",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u01.v.a-alerga", "a2-u01.v.de-doua-ori"],
+      "grammar": ["a2-u01.g.trocas"]
+    },
+    "prompt": "A Irina corre duas vezes por semana.",
+    "bank": ["ori", "Irina", "două", "alerg", "pe", "săptămână", "aleargă", "doi", "de"],
+    "answers": [
+      ["Irina", "aleargă", "de", "două", "ori", "pe", "săptămână"],
+      ["de", "două", "ori", "pe", "săptămână", "Irina", "aleargă"],
+      ["de", "două", "ori", "pe", "săptămână", "aleargă", "Irina"],
+      ["Irina", "de", "două", "ori", "pe", "săptămână", "aleargă"]
+    ],
+    "sentence": "Irina aleargă de două ori pe săptămână.",
+    "explanation": "«Corre» é [[aleargă]], com «[[ea]]». «Duas vezes» é [[de două ori]], no feminino, e «por semana» é [[pe săptămână]]."
+  },
+  {
+    "id": "a2-u01.ex.094",
+    "type": "reading",
+    "trains": {
+      "vocab": [
+        "a2-u01.v.niciodata",
+        "a2-u01.v.dus",
+        "a2-u01.v.ma-spal-pe-dinti",
+        "a2-u01.v.a-se-culca",
+        "a2-u01.v.dupa",
+        "a2-u01.v.a-se-odihni"
+      ],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "title": "Mensagem da Cristina para a Elena",
+    "paragraphs": [
+      {
+        "target": "Bună, Elena! Sâmbătă lucrez, iar Matei vine la voi. Mulțumesc mult!",
+        "source": "Olá, Elena! No sábado trabalho, e o Matei vai para vossa casa. Muito obrigada!"
+      },
+      {
+        "target": "El mănâncă bine, dar nu bea niciodată lapte. După prânz se odihnește puțin și pe urmă învață.",
+        "source": "Ele come bem, mas nunca bebe leite. Depois do almoço descansa um pouco e a seguir estuda."
+      },
+      {
+        "target": "Seara face duș, se spală pe dinți și se culcă la nouă și jumătate. Uneori citește înainte de somn.",
+        "source": "À noite toma duche, lava os dentes e deita-se às nove e meia. Às vezes lê antes de dormir."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Porque é que a Cristina escreve à Elena?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Vai jantar a casa dela",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "O Matei vai ficar em casa da Elena",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "O Matei está sozinho em casa",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "O que não se deve dar ao Matei?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Carne",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Água",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Leite",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "O que faz o Matei logo depois do duche?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Lava os dentes",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Deita-se",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Janta",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Matei vine la voi]] é «o Matei vai para vossa casa». [[Nu bea niciodată lapte]] é «nunca bebe leite». À noite, a ordem é [[face duș]], [[se spală pe dinți]] e [[se culcă]]."
+  },
+  {
+    "id": "a2-u01.ex.095",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-trezi"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "lemma": "a se trezi",
+    "instruction": "Escreve o pronome e o verbo no presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["mă trezesc"]
+      },
+      {
+        "label": "tu",
+        "answers": ["te trezești"]
+      },
+      {
+        "label": "el",
+        "answers": ["se trezește"]
+      },
+      {
+        "label": "noi",
+        "answers": ["ne trezim"]
+      },
+      {
+        "label": "voi",
+        "answers": ["vă treziți"]
+      }
+    ],
+    "explanation": "Os pronomes são [[mă]], [[te]], [[se]], [[ne]] e [[vă]], sempre antes do verbo. As terminações são as de [[a vorbi]]."
+  },
+  {
+    "id": "a2-u01.ex.096",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.niciodata", "a2-u01.v.a-se-grabi"],
+      "grammar": ["a2-u01.g.dupla-negacao"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Nu ne grăbim niciodată.",
+    "answers": [
+      "Nunca temos pressa.",
+      "(Nós )nunca (temos pressa|estamos com pressa|andamos com pressa|nos apressamos).",
+      "(Nós )não (temos pressa|estamos com pressa|andamos com pressa|nos apressamos) nunca."
+    ],
+    "explanation": "[[Ne grăbim]] é «temos pressa». Com «nunca» antes do verbo, o nosso «não» desaparece; em romeno, o [[nu]] fica."
+  },
+  {
+    "id": "a2-u01.ex.097",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u01.v.uneori", "a2-u01.v.a-se-duce", "a1-u08.v.pe-jos"],
+      "grammar": ["a2-u01.g.reflexivos"]
+    },
+    "phrase": {
+      "target": "Uneori mă duc la birou pe jos.",
+      "source": "Às vezes vou a pé para o escritório."
+    },
+    "alternatives": [],
+    "explanation": "[[Uneori]] escreve-se numa só palavra. [[Mă duc]] é «vou», com o pronome antes."
+  },
+  {
+    "id": "a2-u01.ex.098",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.nimeni", "a2-u01.v.a-se-culca", "a1-u09.v.devreme"],
+      "grammar": ["a2-u01.g.dupla-negacao", "a2-u01.g.reflexivos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Ninguém se deita cedo.",
+    "answers": [
+      "Nimeni nu se culcă devreme.",
+      "Nu se culcă nimeni devreme.",
+      "Nu se culcă devreme nimeni.",
+      "Devreme nu se culcă nimeni."
+    ],
+    "explanation": "«Ninguém» pede [[nu]] antes do verbo, e o [[se]] fica entre os dois: [[nimeni nu se culcă]]. «Cedo» é [[devreme]]."
+  },
+  {
+    "id": "a2-u01.ex.099",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-scula", "a2-u01.v.pe-urma", "a2-u01.v.dus"],
+      "grammar": []
+    },
+    "prompt": "Mă scol, fac duș și pe urmă iau micul-dejun.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Come antes de se lavar.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Toma duche antes de comer.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Volta para a cama depois do duche.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Pe urmă]] mostra o que vem a seguir: primeiro [[fac duș]], depois [[iau micul-dejun]]."
+  },
+  {
+    "id": "a2-u01.ex.100",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u01.v.a-se-uita", "a2-u01.v.iar", "a1-u08.v.a-dormi", "a1-u06.v.sambata"],
+      "grammar": ["a2-u01.g.trocas", "a2-u01.g.reflexivos"]
+    },
+    "template": "Sâmbăta, Mihai {1} mult, iar seara se {2} la un film.",
+    "translation": "Aos sábados, o Mihai dorme muito, e à noite vê um filme.",
+    "blanks": [
+      {
+        "answers": ["doarme"]
+      },
+      {
+        "answers": ["uită"]
+      }
+    ],
+    "explanation": "Com [[el]], o «[[o]]» passa a «[[oa]]»: [[doarme]]. «Vê» é [[se uită la]], com «[[ă]]» no fim."
+  }
+]
