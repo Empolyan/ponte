@@ -15,7 +15,7 @@ import { trainedItems } from './trainedItems.ts';
  */
 export function planExam(
   { id, passingScore, sections }: LevelExam,
-  units: readonly Pick<Unit, 'id' | 'vocab' | 'grammar'>[],
+  units: readonly Pick<Unit, 'id' | 'vocab' | 'newForms' | 'grammar'>[],
   languages: CourseLanguages,
 ): SessionPlan {
   const supported = sections.map(({ skill, exercises }) => ({
@@ -35,6 +35,7 @@ export function planExam(
     exercises: new Map(exercises.map((exercise) => [exercise.id, exercise])),
     passingScore,
     vocab: units.flatMap(({ vocab }) => vocab),
+    newForms: units.flatMap(({ newForms }) => newForms),
     languages,
     exam: {
       parts: supported.map((section) => ({

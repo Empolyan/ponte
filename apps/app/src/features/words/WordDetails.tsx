@@ -9,7 +9,7 @@ export function WordFormList({
   item,
   isCompact = false,
 }: {
-  item: VocabItem;
+  item: Pick<VocabItem, 'forms' | 'marks'>;
   isCompact?: boolean;
 }) {
   const labels = useWordLabels().forms;

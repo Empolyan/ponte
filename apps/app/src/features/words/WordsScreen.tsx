@@ -8,7 +8,7 @@ import { SegmentedControl } from '../../components/SegmentedControl.tsx';
 import { TextField } from '../../components/TextField.tsx';
 import { useCourseLanguage } from '../../components/courseLanguage.ts';
 import { EmptyState } from '../../components/EmptyState.tsx';
-import { learnedIds } from '../course/learned.ts';
+import { knownWords, learnedIds } from '../course/learned.ts';
 import { useOpenUnits, useProgress } from '../progress/progress.ts';
 import { useAgenda } from '../review/useAgenda.ts';
 import { matches } from '../search/matches.ts';
@@ -46,10 +46,15 @@ export function WordsScreen({ filters }: { filters: WordFilters }) {
   // Só o que já apareceu nas lições.
   const seen = useMemo(() => {
     const ids = learnedIds(open, progress, language);
+    const words = knownWords(open, ids);
     return open.flatMap(({ ref, unit: { vocab } }): Word[] =>
       vocab
         .filter(({ id }) => ids.has(id))
-        .map((item) => ({ item, unitNumber: ref.number, state: itemState(agenda, item.id) })),
+        .map((item) => ({
+          item: words.get(item.id) ?? item,
+          unitNumber: ref.number,
+          state: itemState(agenda, item.id),
+        })),
     );
   }, [open, progress, agenda, language]);
   const units = [...new Set(seen.map(({ unitNumber }) => unitNumber))];

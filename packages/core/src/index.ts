@@ -56,6 +56,7 @@ export {
 } from './progress/progress.ts';
 export { dayOf, minutesByDay, studyDays } from './progress/calendar.ts';
 export * from './progress/path.ts';
+export { wordsWithForms } from './progress/words.ts';
 export {
   buildAgenda,
   dueItems,

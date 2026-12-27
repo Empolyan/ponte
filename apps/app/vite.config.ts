@@ -198,6 +198,8 @@ export default defineConfig(({ mode }) => ({
     include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: ['src/test/setup.ts'],
     testTimeout: 20_000,
+    // `wholeUnit` junta seis ficheiros e o esquema: a cache só olhava para um e dava conteúdo antigo.
+    fsModuleCache: false,
     alias: {
       'virtual:pwa-register/react': join(import.meta.dirname, 'src/test/pwa-register.ts'),
     },

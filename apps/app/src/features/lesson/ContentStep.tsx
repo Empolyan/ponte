@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react';
-import type { Dialogue, SessionStep, Unit, VocabItem } from '@ponte/core';
+import type { Dialogue, NewForm, SessionStep, Unit, VocabItem } from '@ponte/core';
 import { useState, type ReactNode } from 'react';
 import { Button } from '../../components/Button.tsx';
 import { useCourseLanguage } from '../../components/courseLanguage.ts';
@@ -8,17 +8,18 @@ import { PhraseLine } from '../../components/PhraseLine.tsx';
 import { targetParts } from '../../components/plainRichText.ts';
 import { RichText } from '../../components/RichText.tsx';
 import { TargetText } from '../../components/TargetText.tsx';
+import { refsOfForms, useCourse, useUnits } from '../course/content.ts';
 import { GrammarNoteBody } from '../grammar/GrammarNoteScreen.tsx';
 import { ListenButtons, VoiceNotice } from '../speech/ListenButtons.tsx';
 import { useSpeech } from '../speech/speech.ts';
 import { WordFormList, WordNotes } from '../words/WordDetails.tsx';
 import { ReportLink } from './ReportLink.tsx';
-import { dialogueText, grammarText, vocabText } from './reportText.ts';
+import { dialogueText, formsText, grammarText, vocabText } from './reportText.ts';
 import { useStep } from './step.ts';
 
 type ContentStepData = Extract<SessionStep, { type: 'content' }>['step'];
 
-/** Passos para ler e ouvir: palavras, gramática, diálogo e dica. */
+/** Passos para ler e ouvir: palavras, formas novas, gramática, diálogo e dica. */
 export function ContentStep({ step, unit }: { step: ContentStepData; unit: Unit }) {
   const { i18n } = useLingui();
   switch (step.type) {
@@ -31,6 +32,10 @@ export function ContentStep({ step, unit }: { step: ContentStepData; unit: Unit 
           <VoiceNotice />
         </ContentFrame>
       );
+    }
+    case 'forms': {
+      const entries = step.items.flatMap((id) => unit.newForms.find((f) => f.id === id) ?? []);
+      return <FormsStep id={step.id} entries={entries} />;
     }
     case 'grammar': {
       const note = unit.grammar.find(({ id }) => id === step.note);
@@ -115,6 +120,51 @@ function VocabList({ items }: { items: readonly VocabItem[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Formas novas de palavras que já se conhecem, muitas delas de unidades anteriores. */
+function FormsStep({ id, entries }: { id: string; entries: readonly NewForm[] }) {
+  const { i18n } = useLingui();
+  const { source } = useCourseLanguage();
+  const { refs } = useCourse();
+  // A rota da lição já as carregou, mesmo que não estejam abertas.
+  const units = useUnits(refsOfForms(refs, entries));
+  const words = new Map(units.flatMap(({ unit }) => unit.vocab).map((item) => [item.id, item]));
+  const found = entries.flatMap((entry) => {
+    const word = words.get(entry.item);
+    return word ? [{ entry, word }] : [];
+  });
+  return (
+    <ContentFrame id={id} text={formsText(found)}>
+      <h1 className="font-strong mb-4">{i18n._('step.forms', { count: found.length })}</h1>
+      <ul className="border-ink border-t-2">
+        {found.map(({ entry, word }) => (
+          <li key={entry.id} className="border-rule @container border-b pt-4 pb-5">
+            <TargetText as="h2" size="index" text={word.marks?.target ?? word.target} />
+            <p lang={source} className="text-ink-soft">
+              {word.translations.join(', ')}
+            </p>
+            <WordFormList item={entry} isCompact />
+            <ListenButtons
+              text={Object.values(entry.forms)}
+              whenMissing="hide"
+              about={{ text: Object.values(entry.forms).join(', '), side: 'target' }}
+            />
+            {entry.examples.length > 0 && (
+              <ul className="mt-3 flex flex-col gap-3">
+                {entry.examples.map((example) => (
+                  <li key={example.target}>
+                    <PhraseLine phrase={example} size="index" />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+      <VoiceNotice />
+    </ContentFrame>
   );
 }
 

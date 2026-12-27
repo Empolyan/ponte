@@ -39,6 +39,23 @@ export const vocabItemSchema = z.strictObject({
 });
 export type VocabItem = z.infer<typeof vocabItemSchema>;
 
+/**
+ * Formas de uma palavra já ensinada, que só agora se aprendem (o particípio de um verbo do nível
+ * anterior). Aparecem num passo `forms`; até lá, a ficha da palavra não as mostra.
+ */
+export const newFormSchema = z.strictObject({
+  id: idSchema,
+  /** Palavra a que se juntam, desta unidade ou de uma anterior. */
+  item: idSchema,
+  forms: vocabItemSchema.shape.forms.refine(
+    (forms) => Object.keys(forms).length > 0,
+    'falta pelo menos uma forma',
+  ),
+  marks: vocabItemSchema.shape.marks,
+  examples: z.array(phraseSchema),
+});
+export type NewForm = z.infer<typeof newFormSchema>;
+
 export const grammarNoteSchema = z.strictObject({
   id: idSchema,
   title: richTextSchema,
@@ -85,6 +102,12 @@ export const stepSchema = z.discriminatedUnion('type', [
     type: z.literal('vocab'),
     items: z.array(idSchema).min(1).max(5),
   }),
+  /** Formas novas de palavras já dadas: ids de `newForms`. */
+  z.strictObject({
+    id: idSchema,
+    type: z.literal('forms'),
+    items: z.array(idSchema).min(1).max(6),
+  }),
   z.strictObject({ id: idSchema, type: z.literal('grammar'), note: idSchema }),
   z.strictObject({ id: idSchema, type: z.literal('dialogue'), dialogue: idSchema }),
   z.strictObject({
@@ -125,6 +148,7 @@ export const unitSchema = z.strictObject({
     )
     .min(2),
   vocab: z.array(vocabItemSchema).min(1),
+  newForms: z.array(newFormSchema).default([]),
   grammar: z.array(grammarNoteSchema).min(1),
   dialogues: z.array(dialogueSchema),
   exercises: z.array(exerciseSchema).min(1),

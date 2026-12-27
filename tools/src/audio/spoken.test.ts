@@ -28,6 +28,13 @@ describe('spokenTexts', () => {
     ]);
   });
 
+  it('lê as formas novas de palavras antigas, uma a uma, e os exemplos', () => {
+    const newForms = [
+      { forms: { plural: 'bune', feminine: 'bună' }, examples: [phrase('Sunt bune.')] },
+    ];
+    expect(spokenTexts({ ...unit(), newForms }).slice(4, 6)).toEqual(['bune', 'Sunt bune.']);
+  });
+
   it('lê a resposta certa de uma escolha, e o enunciado só se for na língua-alvo', () => {
     const options = [
       { id: 'a', text: 'noapte', correct: false },

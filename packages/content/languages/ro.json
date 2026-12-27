@@ -31,7 +31,14 @@
     "present-1pl",
     "present-2pl",
     "present-3pl",
-    "participle"
+    "participle",
+    "subjunctive-1sg",
+    "subjunctive-2sg",
+    "subjunctive-3",
+    "subjunctive-1pl",
+    "subjunctive-2pl",
+    "imperative-2sg",
+    "imperative-2pl"
   ],
   "requiredForms": {
     "noun": ["plural", "definite"],

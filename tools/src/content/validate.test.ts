@@ -90,6 +90,7 @@ function makeUnit(): Unit {
         commonMistakes: [{ wrong: 'un casă', right: 'o casă', why: 'feminino' }],
       },
     ],
+    newForms: [],
     dialogues: [],
     exercises: range(20).map((n) => (n % 2 === 1 ? translation(n) : dictation(n))),
     lessons: [
@@ -244,12 +245,33 @@ const firstNote = (unit: Unit) => {
   return note;
 };
 
+/** Junta o particípio `cases` a uma palavra já dada, num passo da lição 2. */
+function addNewForm(unit: Unit, change: Partial<Unit['newForms'][number]> = {}) {
+  unit.newForms.push({
+    id: 'f-1',
+    item: 'v-1',
+    forms: { participle: 'cases' },
+    examples: [{ target: 'O cases.', source: 'Uma feita.' }],
+    ...change,
+  });
+  addStep(unit, { id: 'st-f-1', type: 'forms', items: ['f-1'] });
+  const { item, forms } = unit.newForms[0] ?? { item: '', forms: {} };
+  setExercise(unit, {
+    ...writeCases(),
+    trains: { vocab: [item], grammar: [] },
+    answers: Object.values(forms),
+  } as Exercise);
+}
+/** Um exercício da lição 3 que precisa da forma nova. */
+const writeCases = (): Exercise =>
+  ({ ...translation(6), prompt: 'feita', answers: ['cases'] }) as Exercise;
+
 /** Aqui os ids são curtos; no curso começam pelo da unidade. */
 const withPrefix = (unit: Unit) =>
   JSON.parse(
     JSON.stringify(unit)
       .replace('"u-1"', '"a1-u01"')
-      .replace(/"((?:d|ex|g|l|o|st|t|v)-[^"]+)"/g, '"a1-u01.$1"'),
+      .replace(/"((?:d|ex|f|g|l|o|st|t|v)-[^"]+)"/g, '"a1-u01.$1"'),
   ) as Unit;
 
 function writeUnit(plain: Unit) {
@@ -723,6 +745,81 @@ describe.each<[string, RegExp, Change, Change]>([
     },
   ],
   [
+    'forma nova usada antes do passo que a ensina',
+    /ex-5: a palavra "cases" ainda não foi ensinada/,
+    (u) => {
+      addNewForm(u);
+      setExercise(u, { ...writeCases(), id: 'ex-5' });
+    },
+    (u) => {
+      addNewForm(u);
+    },
+  ],
+  [
+    'forma nova de uma palavra que ainda não se ensinou',
+    /f-1: a palavra "a1-u01\.v-9" ainda não foi ensinada/,
+    (u) => {
+      addMare(u);
+      addNewForm(u, { item: 'v-9' });
+    },
+    (u) => {
+      addMare(u);
+      addNewForm(u, { item: 'v-8' });
+    },
+  ],
+  [
+    'forma nova que a palavra já tem',
+    /f-1: "casă" já tem a forma "plural"/,
+    (u) => {
+      addNewForm(u, { forms: { plural: 'cases' } });
+    },
+    (u) => {
+      addNewForm(u, { forms: { 'genitive-dative': 'cases' } });
+    },
+  ],
+  [
+    'forma nova que a língua não tem',
+    /f-1: forma desconhecida "supine"/,
+    (u) => {
+      addNewForm(u, { forms: { supine: 'cases' } });
+    },
+    (u) => {
+      addNewForm(u, { marks: { participle: 'cas[es]' } });
+    },
+  ],
+  [
+    'marcas de uma forma nova que mudam o texto',
+    /f-1: marks\.participle é "cas\[e\]", mas sem as marcas tem de dar "cases"/,
+    (u) => {
+      addNewForm(u, { marks: { participle: 'cas[e]' } });
+    },
+    (u) => {
+      addNewForm(u, { marks: { participle: 'cas[es]' } });
+    },
+  ],
+  [
+    'forma nova que nunca se pratica',
+    /f-1: nenhum exercício fora do teste treina "cases"/,
+    (u) => {
+      addNewForm(u);
+      setExercise(u, dictation(6));
+    },
+    (u) => {
+      addNewForm(u);
+    },
+  ],
+  [
+    'forma nova que nunca aparece numa lição',
+    /newForms "a1-u01\.f-1" nunca aparece numa lição/,
+    (u) => {
+      addNewForm(u);
+      u.lessons[1]?.steps.pop();
+    },
+    (u) => {
+      addNewForm(u);
+    },
+  ],
+  [
     'marcação mal fechada',
     /st-t-1: marcação mal fechada/,
     (u) => {
@@ -745,6 +842,15 @@ describe.each<[string, RegExp, Change, Change]>([
   it('passa com conteúdo certo', () => {
     expect(messagesAfter(right)).toBe('');
   });
+});
+
+it('uma forma nova conta para a palavra em trains', () => {
+  expect(
+    messagesAfter((u) => {
+      addMare(u);
+      addNewForm(u, { item: 'v-11', forms: { plural: 'mari' }, examples: [] });
+    }),
+  ).toBe('');
 });
 
 it('uma palavra curta que só difere nos sinais conta como variante', () => {

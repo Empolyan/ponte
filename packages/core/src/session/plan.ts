@@ -3,7 +3,7 @@ import {
   type CourseLanguages,
   type SupportedExercise,
 } from '../answers/gradeExercise.ts';
-import type { ExamSkill, Step, Unit, VocabItem } from '../schemas/content.ts';
+import type { ExamSkill, NewForm, Step, Unit, VocabItem } from '../schemas/content.ts';
 import { hashText } from './random.ts';
 
 export type SessionKind = 'lesson' | 'review' | 'test';
@@ -68,6 +68,7 @@ export function planSession(
     exercises,
     passingScore: isTest ? test.passingScore : null,
     vocab: unit.vocab,
+    newForms: unit.newForms,
     languages,
   });
 }
@@ -75,16 +76,25 @@ export function planSession(
 /** Junta as partes de uma sessão. Serve as lições, a revisão diária e o exame. */
 export function buildPlan({
   vocab,
+  newForms = [],
   exam = null,
   ...plan
 }: Omit<SessionPlan, 'wordTexts' | 'fingerprint' | 'exam'> & {
   vocab: readonly VocabItem[];
+  /** Formas de palavras que podem não estar em `vocab`, por serem de outra unidade. */
+  newForms?: readonly NewForm[];
   exam?: ExamOutline | null;
 }): SessionPlan {
+  const wordTexts = new Map(
+    vocab.map((item) => [item.id, [item.target, ...Object.values(item.forms)]]),
+  );
+  for (const { item, forms } of newForms) {
+    wordTexts.set(item, [...(wordTexts.get(item) ?? []), ...Object.values(forms)]);
+  }
   return {
     ...plan,
     exam,
-    wordTexts: new Map(vocab.map((item) => [item.id, [item.target, ...Object.values(item.forms)]])),
+    wordTexts,
     fingerprint: hashText(JSON.stringify([plan.steps, [...plan.exercises.values()]])).toString(36),
   };
 }

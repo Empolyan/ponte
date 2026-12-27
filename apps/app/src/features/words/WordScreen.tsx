@@ -6,6 +6,7 @@ import { useCourseLanguage } from '../../components/courseLanguage.ts';
 import { PhraseLine } from '../../components/PhraseLine.tsx';
 import { TargetText } from '../../components/TargetText.tsx';
 import { IconLink } from '../../components/TextLink.tsx';
+import { useKnownWords } from '../course/learned.ts';
 import { relativeDay } from '../review/relativeDay.ts';
 import { useAgenda } from '../review/useAgenda.ts';
 import { useScreenTitle } from '../shell/screenTitle.ts';
@@ -13,11 +14,13 @@ import { ListenButtons } from '../speech/ListenButtons.tsx';
 import { useWordLabels } from './labels.ts';
 import { WordFormList, WordNotes } from './WordDetails.tsx';
 
-export function WordScreen({ item, unitNumber }: { item: VocabItem; unitNumber: number }) {
+export function WordScreen({ item: word, unitNumber }: { item: VocabItem; unitNumber: number }) {
   const { i18n } = useLingui();
   const { source } = useCourseLanguage();
   const { states, grammar } = useWordLabels();
   const agenda = useAgenda();
+  // Com as formas que as unidades seguintes lhe juntaram, até onde a pessoa chegou.
+  const item = useKnownWords().get(word.id) ?? word;
   const state = itemState(agenda, item.id);
   useScreenTitle(item.target);
 

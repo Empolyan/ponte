@@ -7,6 +7,7 @@ import {
 } from '../answers/gradeExercise.ts';
 import { dayOf } from '../progress/calendar.ts';
 import { DAILY_REVIEW_ID, PRACTICED_DAYS, type Progress } from '../progress/progress.ts';
+import { wordsWithForms } from '../progress/words.ts';
 import type { Step, Unit, VocabItem } from '../schemas/content.ts';
 import { buildPlan, type SessionPlan } from '../session/plan.ts';
 import { hashText } from '../session/random.ts';
@@ -74,7 +75,7 @@ export function planDailyReview({
   isAvailable = () => true,
   isExtra = false,
 }: ReviewOptions): DailyReview {
-  const vocab = new Map(units.flatMap((unit) => unit.vocab).map((item) => [item.id, item]));
+  const vocab = wordsWithForms(units);
   const notes = new Set(units.flatMap((unit) => unit.grammar).map(({ id }) => id));
   const byItem = new Map<string, SupportedExercise[]>();
   for (const exercise of knownExercises(units, progress)) {
@@ -135,7 +136,7 @@ export function restoreDailyReview(
   ) {
     return null;
   }
-  const vocab = new Map(units.flatMap((unit) => unit.vocab).map((item) => [item.id, item]));
+  const vocab = wordsWithForms(units);
   const all = new Map(units.flatMap((unit) => unit.exercises).map((entry) => [entry.id, entry]));
   const exercises: SupportedExercise[] = [];
   for (const id of new Set(data.queue)) {

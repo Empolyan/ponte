@@ -14,6 +14,10 @@ type Spoken = { target: string };
 /** O que é preciso de uma unidade para saber o que se ouve nela. */
 export interface SpokenUnit {
   vocab: readonly (Spoken & { examples: readonly Spoken[] })[];
+  newForms?: readonly {
+    forms: Readonly<Record<string, string>>;
+    examples: readonly Spoken[];
+  }[];
   grammar: readonly { examples: readonly Spoken[] }[];
   dialogues: readonly { lines: readonly Spoken[] }[];
   lessons: readonly Pick<Unit['review'], 'steps'>[];
@@ -31,6 +35,10 @@ export function spokenTexts(unit: SpokenUnit): string[] {
       ...unit.vocab.flatMap(({ target, examples }) => [target, ...targets(examples)]),
       ...unit.grammar.flatMap(({ examples }) => targets(examples)),
       ...unit.dialogues.flatMap(({ lines }) => targets(lines)),
+      ...(unit.newForms ?? []).flatMap(({ forms, examples }) => [
+        ...Object.values(forms),
+        ...targets(examples),
+      ]),
       ...steps.flatMap((step) => (step.type === 'tip' ? firstTarget(step.body) : [])),
       ...unit.exercises.flatMap(spokenInExercise),
     ]),

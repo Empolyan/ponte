@@ -591,6 +591,14 @@ msgid "form.genitiveDative"
 msgstr "Genitivo e dativo"
 
 #. js-lingui-explicit-id
+msgid "form.imperative2pl"
+msgstr "Imperativo: vocês"
+
+#. js-lingui-explicit-id
+msgid "form.imperative2sg"
+msgstr "Imperativo: tu"
+
+#. js-lingui-explicit-id
 msgid "form.masculinePlural"
 msgstr "Masculino plural"
 
@@ -629,6 +637,26 @@ msgstr "Ele, ela"
 #. js-lingui-explicit-id
 msgid "form.singular"
 msgstr "Singular"
+
+#. js-lingui-explicit-id
+msgid "form.subjunctive1pl"
+msgstr "Conjuntivo: nós"
+
+#. js-lingui-explicit-id
+msgid "form.subjunctive1sg"
+msgstr "Conjuntivo: eu"
+
+#. js-lingui-explicit-id
+msgid "form.subjunctive2pl"
+msgstr "Conjuntivo: vocês"
+
+#. js-lingui-explicit-id
+msgid "form.subjunctive2sg"
+msgstr "Conjuntivo: tu"
+
+#. js-lingui-explicit-id
+msgid "form.subjunctive3"
+msgstr "Conjuntivo: ele, ela, eles, elas"
 
 #. js-lingui-explicit-id
 msgid "gender.feminine"
@@ -1553,6 +1581,10 @@ msgstr "Este dispositivo não tem uma voz em {language}. Talvez a possas instala
 #. js-lingui-explicit-id
 msgid "step.dialogue"
 msgstr "Diálogo"
+
+#. js-lingui-explicit-id
+msgid "step.forms"
+msgstr "{count, plural, one {Uma forma nova de uma palavra que já conheces} other {Formas novas de palavras que já conheces}}"
 
 #. js-lingui-explicit-id
 msgid "step.tip"

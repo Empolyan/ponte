@@ -40,6 +40,9 @@ export function createKnown(targetLocale: string, sourceLocale: string) {
         for (const translation of item.translations) add(translation, item.target, item.id);
         for (const { source, target } of item.examples) add(source, target, item.id);
       }
+      for (const { id, examples } of unit.newForms) {
+        for (const { source, target } of examples) add(source, target, id);
+      }
       for (const note of unit.grammar) {
         for (const { source, target } of note.examples) add(source, target, note.id);
       }

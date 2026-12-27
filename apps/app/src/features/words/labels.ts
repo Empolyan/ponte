@@ -35,6 +35,13 @@ export function useWordLabels() {
     'present-2pl': i18n._('form.present2pl'),
     'present-3pl': i18n._('form.present3pl'),
     participle: i18n._('form.participle'),
+    'subjunctive-1sg': i18n._('form.subjunctive1sg'),
+    'subjunctive-2sg': i18n._('form.subjunctive2sg'),
+    'subjunctive-3': i18n._('form.subjunctive3'),
+    'subjunctive-1pl': i18n._('form.subjunctive1pl'),
+    'subjunctive-2pl': i18n._('form.subjunctive2pl'),
+    'imperative-2sg': i18n._('form.imperative2sg'),
+    'imperative-2pl': i18n._('form.imperative2pl'),
   };
   const partsOfSpeech: Record<PartOfSpeech, string> = {
     noun: i18n._('pos.noun'),

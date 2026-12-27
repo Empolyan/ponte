@@ -1,4 +1,4 @@
-import type { Exercise, GrammarNote, Unit, VocabItem } from '@ponte/core';
+import type { Exercise, GrammarNote, NewForm, Unit, VocabItem } from '@ponte/core';
 import { exerciseTexts } from './exercise-texts.ts';
 import { isVariant, targetParts, tokenize } from './text.ts';
 
@@ -88,6 +88,20 @@ export function createCoverage(locale: string, report: Report) {
         for (const example of item.examples) check(example.target, place);
         for (const note of item.notes) checkRich(note.text, place);
       }
+    },
+
+    /** Formas novas de uma palavra já dada: contam como ensinadas a partir daqui. */
+    forms({ id, item, forms, examples }: NewForm, file: string) {
+      const words = Object.values(forms).flatMap((text) => tokenize(text, locale));
+      items.set(item, [...(items.get(item) ?? []), ...words]);
+      for (const word of words) taught.add(word);
+      for (const example of examples) check(example.target, { file, id });
+    },
+
+    /** Algum destes textos está, inteiro, em `text`? */
+    hasAny(text: string, wanted: readonly string[]) {
+      const words = ` ${tokenize(text, locale).join(' ')} `;
+      return wanted.some((other) => words.includes(` ${tokenize(other, locale).join(' ')} `));
     },
 
     /** Uma nota pode mostrar as formas que ela própria apresenta entre `[[ ]]`. */

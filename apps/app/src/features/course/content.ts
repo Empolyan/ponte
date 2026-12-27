@@ -11,6 +11,7 @@ import {
   type CefrLevel,
   type Course,
   type LevelExam,
+  type NewForm,
   type Progress,
   type Unit,
 } from '@ponte/core';
@@ -190,6 +191,12 @@ export const useCourse = () => useSuspenseQuery(courseQuery).data;
 /** Unidade a que pertence um id do curso: `a1-u01.l1` → `a1-u01`. */
 export const findUnitRef = (refs: readonly UnitRef[], id: string) =>
   refs.find((ref) => ref.id === id.split('.')[0]);
+
+/** Unidades que ensinaram as palavras a que uma unidade junta formas novas. */
+export const refsOfForms = (
+  refs: readonly UnitRef[],
+  newForms: readonly Pick<NewForm, 'item'>[],
+): UnitRef[] => [...new Set(newForms.flatMap(({ item }) => findUnitRef(refs, item) ?? []))];
 
 type Lessons = Pick<Progress, 'lessons'>;
 

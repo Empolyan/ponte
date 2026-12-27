@@ -1,6 +1,12 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { unitSequence } from '@ponte/core';
-import { courseQuery, examQuery, findUnitRef, unitQuery } from '../features/course/content.ts';
+import {
+  courseQuery,
+  examQuery,
+  findUnitRef,
+  refsOfForms,
+  unitQuery,
+} from '../features/course/content.ts';
 import { ExamScreen } from '../features/exam/ExamScreen.tsx';
 import { LessonScreen } from '../features/lesson/LessonScreen.tsx';
 
@@ -35,7 +41,11 @@ export const Route = createFileRoute('/lesson/$lessonId')({
         .map((next) => queryClient.query(examQuery(next))),
     ]);
     if (!unitSequence(unit).includes(lessonId)) throw notFound();
-    await progress.loadSession(lessonId);
+    await Promise.all([
+      progress.loadSession(lessonId),
+      // As palavras antigas que aqui ganham formas podem ser de unidades ainda por abrir.
+      ...refsOfForms(refs, unit.newForms).map((old) => queryClient.query(unitQuery(old))),
+    ]);
     return { unit };
   },
   component: function LessonRoute() {

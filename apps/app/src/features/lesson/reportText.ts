@@ -2,6 +2,7 @@ import {
   BLANK_PATTERN,
   type Dialogue,
   type GrammarNote,
+  type NewForm,
   type SupportedExercise,
   type VocabItem,
 } from '@ponte/core';
@@ -57,6 +58,14 @@ export const vocabText = (items: readonly VocabItem[]) =>
       `${id}: ${target} = ${translations.join(', ')}`,
       ...phrases(examples),
       ...notes.map(({ text }) => text),
+    ])
+    .join('\n');
+
+export const formsText = (list: readonly { entry: NewForm; word: VocabItem }[]) =>
+  list
+    .flatMap(({ entry: { id, forms, examples }, word }) => [
+      `${id}: ${word.target} → ${Object.values(forms).join(', ')}`,
+      ...phrases(examples),
     ])
     .join('\n');
 

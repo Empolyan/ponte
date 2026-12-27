@@ -258,6 +258,40 @@ describe('escrever de memória', () => {
     expect(exerciseAfter(3, recognised)?.id).not.toBe(recallExerciseId(wordId));
     expect(exerciseAfter(4, recognised)?.id).toBe(recallExerciseId(wordId));
   });
+
+  it('escrever uma forma que outra unidade juntou à palavra também é lembrar-se dela', () => {
+    const [first] = recognised.lessons;
+    if (!first) throw new Error('sem lições');
+    const fill = {
+      id: 't-u01.ex.new-form',
+      type: 'fillBlanks' as const,
+      trains: { vocab: [wordId], grammar: [] },
+      explanation: 'Assim.',
+      template: '{1}!',
+      translation: 'Feito!',
+      blanks: [{ answers: ['formanouă'] }],
+    };
+    const newForm = {
+      id: 't-u01.f.w',
+      item: wordId,
+      forms: { participle: 'formanouă' },
+      examples: [],
+    };
+    const from = {
+      ...recognised,
+      exercises: [...recognised.exercises, fill],
+      newForms: [newForm],
+      lessons: recognised.lessons.map((lesson) =>
+        lesson === first
+          ? {
+              ...lesson,
+              steps: [...lesson.steps, { id: 's.f', type: 'exercise' as const, exercise: fill.id }],
+            }
+          : lesson,
+      ),
+    };
+    expect(exerciseAfter(2, from)?.id).toBe(fill.id);
+  });
 });
 
 describe('sem exercício adequado', () => {
