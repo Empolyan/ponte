@@ -8,6 +8,7 @@
     "typecheck": "tsc -p .",
     "android:icons": "tsx src/android-icons.ts",
     "answers": "tsx src/list-answers.ts",
+    "audio": "tsx src/generate-audio.ts",
     "validate:content": "tsx src/validate-content.ts",
     "audit:privacy": "tsx src/audit-privacy.ts"
   },
