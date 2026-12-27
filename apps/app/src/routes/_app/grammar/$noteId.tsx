@@ -9,7 +9,7 @@ export const Route = createFileRoute('/_app/grammar/$noteId')({
     const unit = ref && (await queryClient.query(unitQuery(ref)));
     const note = unit?.grammar.find(({ id }) => id === noteId);
     if (!ref || !note) throw notFound();
-    return { note, unitNumber: ref.number };
+    return { note, unit: ref };
   },
   component: function GrammarNoteRoute() {
     return <GrammarNoteScreen {...Route.useLoaderData()} />;

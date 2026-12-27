@@ -1,12 +1,14 @@
 import { useLingui } from '@lingui/react';
 import type { ItemState, PartOfSpeech, VocabItem } from '@ponte/core';
+import type { UnitRef } from '../course/content.ts';
 
 /** Nova: já apareceu numa lição, mas ainda não se treinou. */
 export const WORD_STATES = ['new', 'learning', 'learned'] as const satisfies readonly ItemState[];
 
 export interface Word {
   item: VocabItem;
-  unitNumber: number;
+  /** Unidade que a ensina. */
+  unit: UnitRef;
   state: ItemState;
 }
 

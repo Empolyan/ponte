@@ -1715,6 +1715,10 @@ msgid "theme.system"
 msgstr "Sistema"
 
 #. js-lingui-explicit-id
+msgid "unit.inLevel"
+msgstr "{level} · Unidade {number}"
+
+#. js-lingui-explicit-id
 msgid "unit.number"
 msgstr "Unidade {number}"
 
@@ -1763,6 +1767,10 @@ msgid "words.all"
 msgstr "Todas"
 
 #. js-lingui-explicit-id
+msgid "words.allLevels"
+msgstr "Todos"
+
+#. js-lingui-explicit-id
 msgid "words.back"
 msgstr "Voltar às palavras"
 
@@ -1777,6 +1785,10 @@ msgstr "{count, plural, =0 {Nenhuma palavra encontrada} one {# palavra} other {#
 #. js-lingui-explicit-id
 msgid "words.empty"
 msgstr "As palavras aparecem aqui à medida que as encontras nas lições."
+
+#. js-lingui-explicit-id
+msgid "words.level"
+msgstr "Nível"
 
 #. js-lingui-explicit-id
 msgid "words.search"

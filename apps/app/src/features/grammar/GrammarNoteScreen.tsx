@@ -9,17 +9,20 @@ import { plainRichText, targetParts } from '../../components/plainRichText.ts';
 import { RichText } from '../../components/RichText.tsx';
 import { TargetText } from '../../components/TargetText.tsx';
 import { IconLink } from '../../components/TextLink.tsx';
+import type { UnitRef } from '../course/content.ts';
+import { usePathLabels } from '../course/usePathLabels.ts';
 import { useScreenTitle } from '../shell/screenTitle.ts';
 import { NoteTable } from './NoteTable.tsx';
 
-export function GrammarNoteScreen({ note, unitNumber }: { note: GrammarNote; unitNumber: number }) {
+export function GrammarNoteScreen({ note, unit }: { note: GrammarNote; unit: UnitRef }) {
   const { i18n } = useLingui();
+  const pathLabels = usePathLabels();
   useScreenTitle(plainRichText(note.title));
 
   return (
     <>
       <BackBar back={<IconLink to="/grammar" icon="back" aria-label={i18n._('grammar.back')} />}>
-        <Chip>{i18n._('unit.number', { number: unitNumber })}</Chip>
+        <Chip>{pathLabels.unit(unit)}</Chip>
       </BackBar>
       <article className="max-w-lesson px-gutter @container mx-auto w-full pb-10 lg:pb-16">
         <GrammarNoteBody note={note} />
