@@ -45,7 +45,7 @@ export interface CoursePath {
   units: PathUnit[];
   /** Um por nível, só nos níveis com as unidades todas escritas. */
   exams: PathItem[];
-  /** Unidade do que vem a seguir. Antes de um exame, é a última do nível. */
+  /** Unidade do que vem a seguir. Antes do exame do nível em que se está, é a última dele. */
   current?: PathUnit;
   next?: PathItem;
   /** Quando o que vem a seguir é um exame: o que já se pode começar sem o fazer. */
@@ -121,7 +121,9 @@ export function usePath(): CoursePath {
       : undefined;
   const current =
     units.find((entry) => next && entry.items.includes(next)) ??
-    units.findLast(({ ref }) => next?.kind === 'exam' && ref.level === next.level) ??
+    units.findLast(
+      ({ ref }) => next?.kind === 'exam' && !isLeft(next) && ref.level === next.level,
+    ) ??
     units.at(-1);
   return {
     units,
