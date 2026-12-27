@@ -1,25 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { exerciseSchema } from '../schemas/exercise.ts';
+import { exerciseSchema, type Exercise } from '../schemas/exercise.ts';
 import { base, languages } from '../testing/fixtures.ts';
 import {
+  countWords,
   fillTemplate,
   spokenCell,
   gradeExercise,
-  isSupportedExercise,
   joinPieces,
   recapExercise,
   type ExerciseResponse,
-  type SupportedExercise,
 } from './gradeExercise.ts';
 
-const make = (data: Record<string, unknown>): SupportedExercise => {
+const make = (data: Record<string, unknown>): Exercise => {
   const exercise = exerciseSchema.parse({ ...base, id: 'e', ...data });
-  if (!isSupportedExercise(exercise)) throw new Error('tipo não suportado');
   return exercise;
 };
-const grade = (exercise: SupportedExercise, response: ExerciseResponse) =>
+const grade = (exercise: Exercise, response: ExerciseResponse) =>
   gradeExercise(exercise, response, languages);
-const results = (exercise: SupportedExercise, response: ExerciseResponse) => {
+const results = (exercise: Exercise, response: ExerciseResponse) => {
   const { result, fields } = grade(exercise, response);
   return [result, ...fields.map((field) => field.result)];
 };
@@ -252,7 +250,7 @@ describe('vários campos', () => {
 });
 
 describe('onde está o erro', () => {
-  const differences = (exercise: SupportedExercise, response: ExerciseResponse) =>
+  const differences = (exercise: Exercise, response: ExerciseResponse) =>
     grade(exercise, response).fields.map((field) => field.differences.map(({ word }) => word));
 
   it('na tradução e no ditado, só quando a resposta está errada', () => {
@@ -363,21 +361,77 @@ describe('ditado e fala', () => {
   });
 });
 
-describe('tipos por suportar e respostas trocadas', () => {
-  it('leitura e escrita livre são do B1', () => {
-    const writing = exerciseSchema.parse({
-      ...base,
-      id: 'e',
-      type: 'freeWriting',
-      prompt: 'Escreve.',
-      minWords: 1,
-      maxWords: 9,
-      modelAnswer: { target: 'Bună!', source: 'Olá!' },
-      checklist: ['Um', 'Dois'],
-    });
-    expect(isSupportedExercise(writing)).toBe(false);
+describe('ler um texto', () => {
+  const question = (id: string, right: string) => ({
+    id,
+    question: `Pergunta ${id}`,
+    options: [
+      { id: 'a', text: right, correct: true },
+      { id: 'b', text: 'outra coisa', correct: false },
+    ],
+  });
+  const exercise = make({
+    type: 'reading',
+    title: 'Anúncio',
+    paragraphs: [
+      { target: 'Am un frate.', source: 'Tenho um irmão.' },
+      { target: 'Bine!', source: 'Bem!' },
+    ],
+    questions: [question('q1', 'um'), question('q2', 'dois')],
   });
 
+  it('corrige cada pergunta', () => {
+    const answer = (q2: string): ExerciseResponse => ({
+      type: 'reading',
+      options: { q1: 'a', q2 },
+    });
+    expect(results(exercise, answer('a'))).toEqual(['correct', 'correct', 'correct']);
+    expect(results(exercise, answer('b'))).toEqual(['wrong', 'correct', 'wrong']);
+  });
+
+  it('o resumo mostra as perguntas falhadas e o texto', () => {
+    expect(recapExercise(exercise, ['correct', 'wrong'])).toEqual([
+      { text: 'Pergunta q2', side: 'source' },
+      { text: 'dois', side: 'source' },
+      { text: 'Am un frate. Bine!', side: 'target' },
+    ]);
+  });
+});
+
+describe('escrever um texto', () => {
+  const exercise = make({
+    type: 'freeWriting',
+    prompt: 'Apresenta-te.',
+    minWords: 1,
+    maxWords: 9,
+    modelAnswer: { target: 'Bună!', source: 'Olá!' },
+    checklist: ['Um', 'Dois'],
+  });
+
+  it('nunca diz que está errado: devolve o texto e a resposta-modelo para comparar', () => {
+    for (const text of ['Buna, sunt Ana', 'xyz', '']) {
+      const { result, fields } = grade(exercise, { type: 'freeWriting', text });
+      expect(result).toBe('correct');
+      expect(fields).toEqual([
+        {
+          result: 'correct',
+          given: text,
+          answer: 'Bună!',
+          side: 'target',
+          words: [],
+          differences: [],
+        },
+      ]);
+    }
+  });
+
+  it('conta palavras como numa redação', () => {
+    expect(countWords('')).toBe(0);
+    expect(countWords(' Mă trezesc la 7, ca de obicei.\nN-am timp! ')).toBe(9);
+  });
+});
+
+describe('respostas trocadas', () => {
   it('uma resposta de outro tipo é um erro de programação', () => {
     const exercise = make({
       type: 'dictation',

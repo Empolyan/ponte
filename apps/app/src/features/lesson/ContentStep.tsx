@@ -15,7 +15,7 @@ import { useSpeech } from '../speech/speech.ts';
 import { WordFormList, WordNotes } from '../words/WordDetails.tsx';
 import { ReportLink } from './ReportLink.tsx';
 import { dialogueText, formsText, grammarText, vocabText } from './reportText.ts';
-import { useStep } from './step.ts';
+import { StepFrame } from './StepFrame.tsx';
 
 type ContentStepData = Extract<SessionStep, { type: 'content' }>['step'];
 
@@ -77,21 +77,15 @@ export function ContentStep({ step, unit }: { step: ContentStepData; unit: Unit 
   }
 }
 
-function ContentFrame({ id, text, children }: { id: string; text: string; children: ReactNode }) {
-  const { i18n } = useLingui();
-  const { next } = useStep();
-  return (
-    <>
-      <div className="px-gutter flex flex-1 flex-col pt-6 pb-8 sm:flex-none sm:pt-12">
-        <div className="@container my-auto">{children}</div>
-      </div>
-      <div className="px-gutter flex flex-col items-center gap-1 pb-[max(var(--spacing-gutter),env(safe-area-inset-bottom))] sm:flex-row-reverse sm:flex-wrap sm:justify-between sm:[&>button]:w-auto sm:[&>button]:min-w-56">
-        <Button onPress={next}>{i18n._('action.continue')}</Button>
-        <ReportLink id={id} text={text} />
-      </div>
-    </>
-  );
-}
+const ContentFrame = ({
+  id,
+  text,
+  children,
+}: {
+  id: string;
+  text: string;
+  children: ReactNode;
+}) => <StepFrame report={<ReportLink id={id} text={text} />}>{children}</StepFrame>;
 
 function VocabList({ items }: { items: readonly VocabItem[] }) {
   const { source } = useCourseLanguage();

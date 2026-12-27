@@ -19,6 +19,8 @@ interface TextFieldProps {
   onChange: (value: string) => void;
   /** `multiline` cresce com o texto. */
   kind?: 'text' | 'multiline' | 'search';
+  /** Para um texto, e não para uma frase: letra mais pequena e mais linhas. Só com `multiline`. */
+  isLong?: boolean;
   /** Escreve-se na língua-alvo: muda a letra, põe `lang` e desliga o corretor. */
   isTarget?: boolean;
   /** Teclas de letras especiais por cima do campo. Por omissão, aparecem com `isTarget`. */
@@ -58,6 +60,7 @@ function BaseField({
   value,
   onChange,
   kind = 'text',
+  isLong = false,
   hasKeys = false,
   isLabelHidden = false,
   description,
@@ -90,9 +93,13 @@ function BaseField({
   const field = {
     className: `border-outline focus:border-ink block w-full resize-none border-b-2 bg-transparent py-2 outline-none focus:shadow-[0_2px_0_var(--color-ink)] disabled:text-ink-soft [&::-webkit-search-cancel-button]:hidden ${
       targetProps
-        ? 'font-target font-medium text-[length:min(var(--text-target-phrase),11.5cqi)] leading-(--leading-target)'
+        ? `font-target font-medium leading-(--leading-target) ${
+            isLong
+              ? 'text-[length:min(var(--text-target-index),11.5cqi)]'
+              : 'text-[length:min(var(--text-target-phrase),11.5cqi)]'
+          }`
         : 'text-title'
-    } ${kind === 'multiline' ? 'field-sizing-content min-h-[2lh] box-content overflow-hidden' : 'min-h-touch'}`,
+    } ${kind === 'multiline' ? `field-sizing-content box-content overflow-hidden ${isLong ? 'min-h-[4lh]' : 'min-h-[2lh]'}` : 'min-h-touch'}`,
     onKeyDown: submit,
     maxLength,
     ...(enterKeyHint && { enterKeyHint }),

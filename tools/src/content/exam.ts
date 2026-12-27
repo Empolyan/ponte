@@ -1,7 +1,6 @@
 import {
   expandVariants,
   fillTemplate,
-  isSupportedExercise,
   plainText,
   type Exercise,
   type GrammarNote,
@@ -48,6 +47,8 @@ function phrasesOf(exercise: Exercise): string[] {
       return [exercise.sentence];
     case 'listening':
       return exercise.transcript.map(({ target }) => target);
+    case 'reading':
+      return exercise.paragraphs.flatMap(({ target }) => target.split('\n'));
     case 'fillBlanks':
       return fillTemplate(
         exercise.template,
@@ -74,8 +75,9 @@ export function checkExam(
   report: Report,
 ) {
   const all = sections.flatMap(({ exercises }) => exercises);
-  for (const { id, type } of all.filter((exercise) => !isSupportedExercise(exercise))) {
-    report(file, `${id}: o motor ainda não corrige o tipo "${type}", e a app deixava-o de fora`);
+  for (const { id, type } of all) {
+    if (type !== 'freeWriting') continue;
+    report(file, `${id}: um texto livre não tem nota, por isso não entra num exame`);
   }
 
   const graded = sections.flatMap(({ skill, exercises }) =>
@@ -116,7 +118,7 @@ export function checkExam(
   const positions = graded.flatMap((exercise) =>
     exercise.type === 'multipleChoice' || exercise.type === 'chooseForm'
       ? [exercise.options.findIndex(({ correct }) => correct)]
-      : exercise.type === 'listening'
+      : exercise.type === 'listening' || exercise.type === 'reading'
         ? exercise.questions.map(({ options }) => options.findIndex(({ correct }) => correct))
         : [],
   );

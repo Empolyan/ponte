@@ -1,4 +1,4 @@
-import { BLANK_PATTERN, type Exercise } from '../schemas/exercise.ts';
+import { BLANK_PATTERN, type Exercise, type ExerciseType } from '../schemas/exercise.ts';
 import { findDifferences, type WordDifference } from './differences.ts';
 import {
   gradeWritten,
@@ -23,13 +23,13 @@ interface ResponseFields {
   matchPairs: { matches: readonly { target: string; source: string }[] };
   /** Opção escolhida em cada pergunta, por id da pergunta. */
   listening: { options: Readonly<Record<string, string>> };
+  reading: { options: Readonly<Record<string, string>> };
+  freeWriting: { text: string };
   /** Hipóteses do reconhecimento de voz, da mais para a menos provável. */
   speaking: { transcripts: readonly string[] };
 }
 
-export type SupportedExerciseType = keyof ResponseFields;
-export type SupportedExercise = Extract<Exercise, { type: SupportedExerciseType }>;
-export type ExerciseResponse<T extends SupportedExerciseType = SupportedExerciseType> = {
+export type ExerciseResponse<T extends ExerciseType = ExerciseType> = {
   [K in T]: { type: K } & ResponseFields[K];
 }[T];
 
@@ -41,7 +41,7 @@ export interface FieldGrade {
   given: string;
   /** Resposta certa mais próxima. */
   answer: string;
-  /** Língua de `given` e `answer`. `null` se o conteúdo não a indicar (compreensão oral). */
+  /** Língua de `given` e `answer`. */
   side: Side;
   /** Palavras com sinais em falta, quando `result` é `almost`. */
   words: WordIssue[];
@@ -62,26 +62,9 @@ export interface CourseLanguages {
   source: string;
 }
 
-/** Leitura com perguntas e escrita livre são do B1 e ainda não têm avaliação. */
-const SUPPORTED: Record<SupportedExerciseType, true> = {
-  multipleChoice: true,
-  chooseForm: true,
-  translation: true,
-  dictation: true,
-  wordBank: true,
-  fillBlanks: true,
-  inflection: true,
-  matchPairs: true,
-  listening: true,
-  speaking: true,
-};
-
-export const isSupportedExercise = (exercise: Exercise): exercise is SupportedExercise =>
-  exercise.type in SUPPORTED;
-
 /** Avalia uma resposta. O `type` da resposta tem de ser o do exercício. */
 export function gradeExercise(
-  exercise: SupportedExercise,
+  exercise: Exercise,
   response: ExerciseResponse,
   { target, source }: CourseLanguages,
 ): ExerciseGrade {
@@ -109,7 +92,8 @@ export function gradeExercise(
       const { option } = responseTo(exercise.type, response);
       return overall([gradeChoice(exercise.options, option, 'target')]);
     }
-    case 'listening': {
+    case 'listening':
+    case 'reading': {
       const { options } = responseTo(exercise.type, response);
       return overall(
         exercise.questions.map((question) =>
@@ -166,6 +150,14 @@ export function gradeExercise(
         }),
       );
     }
+    // Ninguém a corrige: a pessoa compara o que escreveu com a resposta-modelo (ADR-028).
+    case 'freeWriting': {
+      const { text } = responseTo(exercise.type, response);
+      const answer = exercise.modelAnswer.target;
+      return overall([
+        { result: 'correct', given: text, answer, side: 'target', words: [], differences: [] },
+      ]);
+    }
     case 'speaking': {
       const { transcripts } = responseTo(exercise.type, response);
       const answers = [exercise.phrase.target, ...exercise.alternatives];
@@ -185,7 +177,7 @@ const overall = (fields: FieldGrade[]): ExerciseGrade => ({
   fields,
 });
 
-function responseTo<T extends SupportedExerciseType>(type: T, response: ExerciseResponse) {
+function responseTo<T extends ExerciseType>(type: T, response: ExerciseResponse) {
   const isExpected = (value: ExerciseResponse): value is Extract<ExerciseResponse, { type: T }> =>
     value.type === type;
   if (isExpected(response)) return response;
@@ -216,6 +208,10 @@ export const joinPieces = (pieces: readonly string[]) =>
 export const fillTemplate = (template: string, texts: readonly string[]) =>
   template.replace(BLANK_PATTERN, (blank, number: string) => texts[Number(number) - 1] ?? blank);
 
+/** Palavras de um texto escrito pela pessoa: `n-am` é uma, e um número também. */
+export const countWords = (text: string) =>
+  text.match(/[\p{L}\p{M}\p{N}]+(?:['’-][\p{L}\p{M}\p{N}]+)*/gu)?.length ?? 0;
+
 /** O que se ouve num campo de um quadro. «110 lei» não se lê: a resposta já o diz por extenso. */
 export const spokenCell = (
   { label, labelSide }: { label: string; labelSide: Side },
@@ -232,7 +228,7 @@ export interface RecapLine {
  * resultado de cada campo, dos pares e das perguntas mostra só os que falharam.
  */
 export function recapExercise(
-  exercise: SupportedExercise,
+  exercise: Exercise,
   results: readonly AnswerResult[] = [],
 ): RecapLine[] {
   const both = (target: string, source: string): RecapLine[] => [
@@ -272,8 +268,12 @@ export function recapExercise(
     case 'dictation':
     case 'speaking':
       return phrases([exercise.phrase], '');
-    case 'listening': {
-      const { transcript, questions } = exercise;
+    case 'freeWriting':
+      return both(exercise.modelAnswer.target, exercise.prompt);
+    case 'listening':
+    case 'reading': {
+      const { questions } = exercise;
+      const text = exercise.type === 'reading' ? exercise.paragraphs : exercise.transcript;
       const missed = questions.filter((_question, i) => (results[i] ?? 'correct') !== 'correct');
       return [
         ...(missed.length > 0 ? missed : questions).flatMap(
@@ -282,7 +282,7 @@ export function recapExercise(
             { text: right(options), side: optionsSide },
           ],
         ),
-        { text: transcript.map(({ target }) => target).join(' '), side: 'target' },
+        { text: text.map(({ target }) => target).join(' '), side: 'target' },
       ];
     }
     case 'matchPairs': {

@@ -65,6 +65,9 @@ export function createKnown(targetLocale: string, sourceLocale: string) {
           case 'listening':
             for (const { source, target } of exercise.transcript) add(source, target, exercise.id);
             break;
+          case 'reading':
+            for (const { source, target } of exercise.paragraphs) add(source, target, exercise.id);
+            break;
           case 'wordBank':
             add(exercise.prompt, exercise.sentence, exercise.id);
             break;

@@ -471,12 +471,20 @@ msgid "exercise.fillBlanks"
 msgstr "Completa a frase."
 
 #. js-lingui-explicit-id
+msgid "exercise.freeWriting"
+msgstr "Escreve um texto em {language}."
+
+#. js-lingui-explicit-id
 msgid "exercise.listening"
 msgstr "Ouve e responde."
 
 #. js-lingui-explicit-id
 msgid "exercise.matchPairs"
 msgstr "Junta os pares: toca numa palavra e no que lhe corresponde."
+
+#. js-lingui-explicit-id
+msgid "exercise.reading"
+msgstr "Lê o texto e responde."
 
 #. js-lingui-explicit-id
 msgid "exercise.speaking"
@@ -1801,3 +1809,47 @@ msgstr "Estado"
 #. js-lingui-explicit-id
 msgid "words.unit"
 msgstr "Unidade"
+
+#. js-lingui-explicit-id
+msgid "writing.checklist"
+msgstr "Relê o teu texto e assinala o que já está:"
+
+#. js-lingui-explicit-id
+msgid "writing.compare"
+msgstr "Comparar"
+
+#. js-lingui-explicit-id
+msgid "writing.compareTitle"
+msgstr "Compara com um exemplo"
+
+#. js-lingui-explicit-id
+msgid "writing.edit"
+msgstr "Mudar o meu texto"
+
+#. js-lingui-explicit-id
+msgid "writing.model"
+msgstr "Um exemplo"
+
+#. js-lingui-explicit-id
+msgid "writing.noText"
+msgstr "Não escreveste nada desta vez."
+
+#. js-lingui-explicit-id
+msgid "writing.onlyModel"
+msgstr "Ver só o exemplo"
+
+#. js-lingui-explicit-id
+msgid "writing.start"
+msgstr "Afinal quero escrever"
+
+#. js-lingui-explicit-id
+msgid "writing.ungraded"
+msgstr "A app não corrige este texto, e ele não conta para a nota."
+
+#. js-lingui-explicit-id
+msgid "writing.words"
+msgstr "{count, plural, one {# palavra} other {# palavras}}. O objetivo é escrever {min} a {max}."
+
+#. js-lingui-explicit-id
+msgid "writing.yourText"
+msgstr "O teu texto"

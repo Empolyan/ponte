@@ -15,6 +15,7 @@ import {
   summarizeSession,
   type Session,
 } from './session.ts';
+import { trainedItems } from './trainedItems.ts';
 
 const T0 = Date.UTC(2026, 0, 5, 20, 0, 0);
 const plan = (id: string, from = unit): SessionPlan => {
@@ -34,7 +35,7 @@ const reply = (session: Session, of: SessionPlan, response: ExerciseResponse, no
 const stepId = (session: Session, of: SessionPlan) => currentStep(session, of)?.step.id;
 
 describe('planSession', () => {
-  it('encontra lições, revisão e teste; ignora exercícios por suportar', () => {
+  it('encontra lições, revisão e teste', () => {
     expect(plan('l.1').steps.map(({ id }) => id)).toEqual([
       's.v',
       's.e.1',
@@ -303,4 +304,72 @@ it('falar sem ser percebido não conta como erro, não volta e fica fora do resu
   expect(grade.result).toBe('wrong');
   expect(next.queue).toEqual(session.queue);
   expect(summarizeSession(next, p)).toEqual(before);
+});
+
+describe('escrever um texto', () => {
+  const writing = {
+    id: 'e.4',
+    type: 'freeWriting' as const,
+    trains: { vocab: ['t.v.frate'], grammar: [] },
+    explanation: 'Porque sim.',
+    prompt: 'Escreve.',
+    minWords: 1,
+    maxWords: 9,
+    modelAnswer: { target: 'Un frate.', source: 'Um irmão.' },
+    checklist: ['Um', 'Dois'],
+  };
+  const p = plan('l.3', {
+    ...unit,
+    exercises: unit.exercises.map((exercise) => (exercise.id === 'e.4' ? writing : exercise)),
+  });
+  const write = (minutes: number) => {
+    const session = startSession(p, { now: T0, seed: 1 });
+    return answerStep(session, p, { type: 'freeWriting', text: 'xyz' }, T0 + minutes * 60_000)
+      .session;
+  };
+
+  it('fica como visto: não conta para a nota nem para a memória, e não volta', () => {
+    const session = continueSession(write(1), p, T0);
+    expect(isFinished(session)).toBe(true);
+    expect(session.log[0]).toMatchObject({ outcome: 'seen' });
+    expect(session.log.flatMap((entry) => trainedItems(entry, p))).toEqual([]);
+    expect(summarizeSession(session, p)).toMatchObject({ total: 0, score: null, toReview: [] });
+  });
+
+  it('demora mais do que os outros: o tempo a escrever conta como estudo', () => {
+    expect(summarizeSession(write(8), p).seconds).toBe(480);
+    expect(summarizeSession(write(60), p).seconds).toBe(900);
+  });
+});
+
+it('ler um texto: as opções vêm baralhadas', () => {
+  const reading = {
+    id: 'e.4',
+    type: 'reading' as const,
+    trains: { vocab: ['t.v.frate'], grammar: [] },
+    explanation: 'Porque sim.',
+    title: 'Texto',
+    paragraphs: [{ target: 'Un frate.', source: 'Um irmão.' }],
+    questions: [
+      {
+        id: 'q',
+        question: 'Quem?',
+        questionSide: 'source' as const,
+        optionsSide: 'source' as const,
+        options: ['a', 'b', 'c', 'd'].map((id) => ({ id, text: id, correct: id === 'a' })),
+      },
+    ],
+  };
+  const p = plan('l.3', {
+    ...unit,
+    exercises: unit.exercises.map((exercise) => (exercise.id === 'e.4' ? reading : exercise)),
+  });
+  const orders = Array.from({ length: 8 }, (_, seed) => {
+    const current = currentStep(startSession(p, { now: T0, seed }), p);
+    const exercise = current?.type === 'exercise' ? current.exercise : undefined;
+    return (
+      exercise?.type === 'reading' && exercise.questions[0]?.options.map(({ id }) => id).join()
+    );
+  });
+  expect(new Set(orders).size).toBeGreaterThan(1);
 });

@@ -1,4 +1,4 @@
-import type { SupportedExercise } from '@ponte/core';
+import type { Exercise } from '@ponte/core';
 import { useState } from 'react';
 import { useStep } from './step.ts';
 
@@ -37,7 +37,7 @@ function writeDraft(id: string, texts: readonly string[]) {
 }
 
 /** Texto de cada campo de um exercício de escrita, a começar pelo rascunho, se houver. */
-export function useDraft({ id }: SupportedExercise, count = 1) {
+export function useDraft({ id }: Exercise, count = 1) {
   const { sessionId } = useStep();
   const key = `${sessionId} ${id}`;
   const [texts, setTexts] = useState<readonly string[]>(

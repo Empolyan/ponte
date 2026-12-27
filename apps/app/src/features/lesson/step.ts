@@ -1,12 +1,7 @@
-import type {
-  ExerciseGrade,
-  ExerciseResponse,
-  SupportedExercise,
-  SupportedExerciseType,
-} from '@ponte/core';
+import type { ExerciseGrade, ExerciseResponse, Exercise, ExerciseType } from '@ponte/core';
 import { createContext, use } from 'react';
 
-export type ExerciseOf<T extends SupportedExerciseType> = Extract<SupportedExercise, { type: T }>;
+export type ExerciseOf<T extends ExerciseType> = Extract<Exercise, { type: T }>;
 
 /** O que um passo pode fazer. Quem manda é `LessonScreen`. */
 export interface StepControls {

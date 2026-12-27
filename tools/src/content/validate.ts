@@ -4,6 +4,7 @@ import {
   audioMapSchema,
   coursePath,
   courseSchema,
+  countWords,
   findForbiddenCharacters,
   languageConfigSchema,
   plainText,
@@ -359,10 +360,12 @@ function checkUnit(
   for (const id of unit.test.exercises) useExercise(id, unit.test.id);
 
   const inTest = new Set(unit.test.exercises);
+  /** O que se pratica: um texto livre não tem correção, por isso ninguém dá pelo erro. */
+  const practice = unit.exercises.filter(
+    ({ id, type }) => !inTest.has(id) && type !== 'freeWriting',
+  );
   for (const item of unit.vocab) {
-    const count = unit.exercises.filter(
-      ({ id, trains }) => !inTest.has(id) && trains.vocab.includes(item.id),
-    ).length;
+    const count = practice.filter(({ trains }) => trains.vocab.includes(item.id)).length;
     if (count < MIN_PRACTICE) {
       report(
         file,
@@ -373,9 +376,8 @@ function checkUnit(
   }
   for (const { id, item, forms } of unit.newForms) {
     const texts = Object.values(forms);
-    const isPractised = unit.exercises.some(
+    const isPractised = practice.some(
       (exercise) =>
-        !inTest.has(exercise.id) &&
         exercise.trains.vocab.includes(item) &&
         exerciseTexts(exercise).some(({ text }) => coverage.hasAny(text, texts)),
     );
@@ -389,11 +391,8 @@ function checkUnit(
   }
   // A revisão diária só usa exercícios de lições e revisões, e a pessoa pode não ter voz.
   for (const note of unit.grammar) {
-    const isReviewed = unit.exercises.some(
-      (exercise) =>
-        !inTest.has(exercise.id) &&
-        !SOUND_TYPES.has(exercise.type) &&
-        exercise.trains.grammar.includes(note.id),
+    const isReviewed = practice.some(
+      (exercise) => !SOUND_TYPES.has(exercise.type) && exercise.trains.grammar.includes(note.id),
     );
     if (!isReviewed) {
       report(file, `${note.id}: falta um exercício sem som, fora do teste, que treine esta nota`);
@@ -403,6 +402,21 @@ function checkUnit(
       report(
         file,
         `${note.id}: a explicação tem ${length} parágrafos; o máximo é ${MAX_NOTE_PARAGRAPHS}`,
+      );
+    }
+  }
+
+  for (const exercise of unit.exercises) {
+    if (exercise.type !== 'freeWriting') continue;
+    const { id, modelAnswer, minWords, maxWords } = exercise;
+    if (inTest.has(id)) {
+      report(file, `${id}: um texto livre não tem nota, por isso não entra num teste`);
+    }
+    const count = countWords(modelAnswer.target);
+    if (count < minWords || count > maxWords) {
+      report(
+        file,
+        `${id}: a resposta-modelo tem ${count} palavras; pedem-se ${minWords} a ${maxWords}`,
       );
     }
   }

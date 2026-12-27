@@ -245,6 +245,32 @@ const firstNote = (unit: Unit) => {
   return note;
 };
 
+const writing = (n: number, model: string, maxWords = 9): Exercise => ({
+  ...base(`ex-${n}`),
+  trains: { vocab: allWords, grammar: [] },
+  type: 'freeWriting',
+  prompt: 'Escreve sobre a casa.',
+  minWords: 2,
+  maxWords,
+  modelAnswer: { target: model, source: 'Uma casa.' },
+  checklist: ['Um', 'Dois'],
+});
+const reading = (target: string, wrong: string): Exercise => ({
+  ...base('ex-6'),
+  type: 'reading',
+  title: 'Anúncio',
+  paragraphs: [{ target, source: 'Uma casa.' }],
+  questions: [
+    {
+      id: 'q-1',
+      question: 'O que é?',
+      questionSide: 'source',
+      optionsSide: 'source',
+      options: options('Uma casa', wrong),
+    },
+  ],
+});
+
 /** Junta o particípio `cases` a uma palavra já dada, num passo da lição 2. */
 function addNewForm(unit: Unit, change: Partial<Unit['newForms'][number]> = {}) {
   unit.newForms.push({
@@ -817,6 +843,51 @@ describe.each<[string, RegExp, Change, Change]>([
     },
     (u) => {
       addNewForm(u);
+    },
+  ],
+  [
+    'texto para ler com uma palavra por ensinar',
+    /ex-6: a palavra "pâine" ainda não foi ensinada/,
+    (u) => {
+      setExercise(u, reading('O pâine.', 'Uma mesa'));
+    },
+    (u) => {
+      setExercise(u, reading('O casă, o casă.', 'Uma mesa'));
+    },
+  ],
+  [
+    'resposta-modelo fora do tamanho pedido',
+    /ex-6: a resposta-modelo tem 4 palavras; pedem-se 2 a 3/,
+    (u) => {
+      setExercise(u, writing(6, 'O casă, o casă.', 3));
+    },
+    (u) => {
+      setExercise(u, writing(6, 'O casă, o casă.', 4));
+    },
+  ],
+  [
+    'texto livre num teste',
+    /ex-9: um texto livre não tem nota, por isso não entra num teste/,
+    (u) => {
+      setExercise(u, writing(9, 'O casă.'));
+    },
+    (u) => {
+      setExercise(u, writing(6, 'O casă.'));
+    },
+  ],
+  [
+    'texto livre a fazer de prática de uma palavra',
+    /v-10: só 1 exercício\(s\) treinam esta palavra fora do teste/,
+    (u) => {
+      setExercise(u, writing(6, 'O casă.'));
+      for (const { id, trains } of u.exercises) {
+        if (id !== 'ex-1' && id !== 'ex-6') {
+          trains.vocab = trains.vocab.filter((item) => item !== 'v-10');
+        }
+      }
+    },
+    (u) => {
+      setExercise(u, writing(6, 'O casă.'));
     },
   ],
   [

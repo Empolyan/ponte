@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react';
-import type { SupportedExercise } from '@ponte/core';
+import type { Exercise } from '@ponte/core';
 import { ExternalLink } from '../../components/TextLink.tsx';
 import { plainRichText } from '../../components/plainRichText.ts';
 import { recalledWord } from './recalledWord.ts';
@@ -24,6 +24,6 @@ export function ReportLink({ id, text }: { id: string; text: string }) {
 }
 
 /** Num exercício gerado, o que se corrige no curso é a palavra: é ela que vai no relatório. */
-export function ExerciseReportLink({ exercise }: { exercise: SupportedExercise }) {
+export function ExerciseReportLink({ exercise }: { exercise: Exercise }) {
   return <ReportLink id={recalledWord(exercise) ?? exercise.id} text={exerciseText(exercise)} />;
 }

@@ -105,6 +105,35 @@ describe('escolher os exercícios', () => {
     }
   });
 
+  it('escrever um texto não mede a memória: fica fora da revisão', () => {
+    const from = {
+      ...u1,
+      exercises: u1.exercises.map((exercise) =>
+        exercise.id === 't-u01.ex.0-t0'
+          ? {
+              id: exercise.id,
+              trains: exercise.trains,
+              explanation: exercise.explanation,
+              type: 'freeWriting' as const,
+              prompt: 'Escreve.',
+              minWords: 1,
+              maxWords: 9,
+              modelAnswer: { target: 'Bună!', source: 'Olá!' },
+              checklist: ['Um', 'Dois'],
+            }
+          : exercise,
+      ),
+    };
+    for (let day = 1; day < 20; day++) {
+      const { plan } = review(progress, T0 + day * DAY, {
+        units: [from],
+        limit: 30,
+        isExtra: true,
+      });
+      expect(plan && typesOf(plan)).not.toContain('freeWriting');
+    }
+  });
+
   it('não repete frases na mesma sessão e varia os tipos', () => {
     const { plan } = review(progress, now, { limit: 30 });
     const phrases = [...(plan?.exercises.values() ?? [])].map((exercise) =>

@@ -94,10 +94,10 @@ function spokenInExercise(exercise: Exercise): string[] {
       return targets(exercise.transcript);
     case 'inflection':
       return exercise.cells.map((cell) => spokenCell(cell, first(cell.answers)));
-    // Ainda não têm ecrã.
     case 'reading':
+      return targets(exercise.paragraphs);
     case 'freeWriting':
-      return [];
+      return [exercise.modelAnswer.target];
   }
 }
 

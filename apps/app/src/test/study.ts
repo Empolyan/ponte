@@ -15,7 +15,7 @@ import {
   type Progress,
   type Session,
   type SessionPlan,
-  type SupportedExercise,
+  type Exercise,
   type Unit,
 } from '@ponte/core';
 
@@ -23,7 +23,7 @@ export const DAY = 86_400_000;
 export const timeZone = 'Europe/Lisbon';
 
 /** Resposta certa, ou errada, a um exercício. */
-export function respond(exercise: SupportedExercise, isRight: boolean): ExerciseResponse {
+export function respond(exercise: Exercise, isRight: boolean): ExerciseResponse {
   const no = 'zzz';
   const { type } = exercise;
   const choose = (options: readonly { id: string; correct: boolean }[]) =>
@@ -35,6 +35,7 @@ export function respond(exercise: SupportedExercise, isRight: boolean): Exercise
     case 'chooseForm':
       return { type, option: choose(exercise.options) };
     case 'listening':
+    case 'reading':
       return {
         type,
         options: Object.fromEntries(
@@ -43,6 +44,8 @@ export function respond(exercise: SupportedExercise, isRight: boolean): Exercise
       };
     case 'translation':
       return { type, text: isRight ? (exercise.answers[0] ?? '') : no };
+    case 'freeWriting':
+      return { type, text: isRight ? exercise.modelAnswer.target : no };
     case 'dictation':
       return { type, text: isRight ? exercise.phrase.target : no };
     case 'speaking':
@@ -66,7 +69,7 @@ export function respond(exercise: SupportedExercise, isRight: boolean): Exercise
 
 interface RunOptions {
   /** Só conta na primeira vez de cada exercício: nas repetições acerta-se sempre. */
-  isRight?: (exercise: SupportedExercise) => boolean;
+  isRight?: (exercise: Exercise) => boolean;
   /** Para depois deste número de passos. */
   until?: number;
 }
