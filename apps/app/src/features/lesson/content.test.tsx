@@ -29,7 +29,8 @@ const { refs } = await queryClient.query(courseQuery);
  * O percurso completo, no browser, faz-se só numa unidade. Nas outras, basta mostrar cada passo: um
  * tipo sem componente, um id sem tradução ou um texto que rebente aparecem aqui.
  */
-describe('todos os passos do curso se mostram', () => {
+// Mostra uma unidade inteira duas vezes: num computador ocupado demora.
+describe('todos os passos do curso se mostram', { timeout: 120_000 }, () => {
   it.each(refs)('$id', async (ref) => {
     const unit = await queryClient.query(unitQuery(ref));
     for (const id of unitSequence(unit)) {

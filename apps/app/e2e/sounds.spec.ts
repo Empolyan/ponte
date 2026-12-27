@@ -19,6 +19,8 @@ const watchSounds = (page: Page) =>
       return play.call(this);
     };
   });
+/** Com vários browsers ao mesmo tempo, o arranque do som chega a demorar 8 segundos. */
+const SLOW_START = { timeout: 20_000 };
 const finished = (page: Page) =>
   page.evaluate(
     () => (window as unknown as { finished: { seconds: number; rate: number }[] }).finished,
@@ -28,9 +30,9 @@ test('toca o som gravado, normal e devagar, sem voz no dispositivo', async ({ pa
   await watchSounds(page);
   await page.goto('./words/a1-u01.v.buna');
   await page.getByRole('button', { name: 'Ouvir bună', exact: true }).click();
-  await expect.poll(() => finished(page)).toHaveLength(1);
+  await expect.poll(() => finished(page), SLOW_START).toHaveLength(1);
   await page.getByRole('button', { name: 'Ouvir devagar bună', exact: true }).click();
-  await expect.poll(() => finished(page)).toHaveLength(2);
+  await expect.poll(() => finished(page), SLOW_START).toHaveLength(2);
   const [normal, slow] = await finished(page);
   expect(normal).toMatchObject({ rate: 1 });
   expect(normal?.seconds).toBeGreaterThan(0.3);
@@ -51,5 +53,5 @@ test('os sons das unidades abertas ficam guardados e tocam sem internet', async 
   await context.setOffline(true);
   await page.goto('./words/a1-u01.v.buna');
   await page.getByRole('button', { name: 'Ouvir bună', exact: true }).click();
-  await expect.poll(() => finished(page)).toHaveLength(1);
+  await expect.poll(() => finished(page), SLOW_START).toHaveLength(1);
 });

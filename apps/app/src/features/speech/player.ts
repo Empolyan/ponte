@@ -43,15 +43,16 @@ export async function playSound(file: string, rate: number): Promise<SoundEnd> {
       if (isInterrupted) return 'stopped';
       const audio = (element ??= new Audio());
       const ended = new Promise<SoundEnd>((resolve, reject) => {
+        // Os avisos do som anterior podem chegar já depois de trocar o ficheiro: confirma-se no elemento.
         audio.onended = () => {
-          resolve('ended');
+          if (audio.ended) resolve('ended');
         };
         // No fim também há uma pausa, mas essa não conta.
         audio.onpause = () => {
           if (audio.paused && !audio.ended) stop();
         };
         audio.onerror = () => {
-          reject(new Error(`Sound not playable: ${file}`));
+          if (audio.error) reject(new Error(`Sound not playable: ${file}`));
         };
       });
       audio.src = url;
