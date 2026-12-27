@@ -125,6 +125,7 @@ async function fill(page: Page, exercise: Exercise, outcome: Outcome) {
     case 'chooseForm':
       return choose(page, exercise.options);
     case 'listening':
+    case 'reading':
       for (const [index, { options }] of exercise.questions.entries()) {
         await choose(page.getByRole('radiogroup').nth(index), options);
       }
@@ -166,9 +167,8 @@ async function fill(page: Page, exercise: Exercise, outcome: Outcome) {
       if (await accept.isVisible()) await accept.click();
       return button(page, 'Falar').click();
     }
-    case 'reading':
     case 'freeWriting':
-      throw new Error(`Exercise not supported: ${exercise.type}`);
+      return write([exercise.modelAnswer.target]);
   }
 }
 
@@ -218,6 +218,14 @@ export async function walkLesson(
     const wanted = isRepeat ? 'right' : outcome(index);
     if (!isRepeat) await onScreen?.(`${exercise.id} ${exercise.type}`);
     await fill(page, exercise, wanted);
+    if (exercise.type === 'freeWriting') {
+      // Não há certo nem errado: compara-se com o exemplo.
+      await button(page, 'Comparar').click();
+      await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
+      await onScreen?.(`${exercise.id} freeWriting: comparar`);
+      await next.click();
+      continue;
+    }
     if (exercise.type !== 'matchPairs') await button(page, 'Verificar').click();
     const verdict = page.getByText(/^(Certo|Quase certo|Ainda não)\.$/).and(page.locator('p'));
     await expect(verdict).toBeVisible();
