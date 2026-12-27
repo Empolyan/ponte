@@ -135,11 +135,16 @@ function FormsStep({ id, entries }: { id: string; entries: readonly NewForm[] })
       <ul className="border-ink border-t-2">
         {found.map(({ entry, word }) => (
           <li key={entry.id} className="border-rule @container border-b pt-4 pb-5">
-            <TargetText as="h2" size="index" text={word.marks?.target ?? word.target} />
-            <p lang={source} className="text-ink-soft">
-              {word.translations.join(', ')}
-            </p>
-            <WordFormList item={entry} isCompact />
+            {/* Lado a lado, quando cabem: vê-se logo o que mudou, e seis palavras não enchem três ecrãs. */}
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] items-end gap-x-6">
+              <div className="@container">
+                <TargetText as="h2" size="index" text={word.marks?.target ?? word.target} />
+                <p lang={source} className="text-ink-soft">
+                  {word.translations.join(', ')}
+                </p>
+              </div>
+              <WordFormList item={entry} isCompact />
+            </div>
             <ListenButtons
               text={Object.values(entry.forms)}
               whenMissing="hide"
