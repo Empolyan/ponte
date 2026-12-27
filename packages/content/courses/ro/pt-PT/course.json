@@ -30,7 +30,7 @@
       "level": "A2",
       "title": "Vida quotidiana",
       "description": "Contar o que fizeste, fazer planos e resolver situações práticas.",
-      "units": ["unit-01"],
+      "units": ["unit-01", "unit-02"],
       "plannedUnits": 12,
       "hasExam": false
     },

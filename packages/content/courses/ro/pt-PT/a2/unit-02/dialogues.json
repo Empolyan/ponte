@@ -1,0 +1,216 @@
+[
+  {
+    "id": "a2-u02.d.fotografia",
+    "title": "Quem são eles?",
+    "speakers": [
+      {
+        "id": "andrei",
+        "name": "Andrei"
+      },
+      {
+        "id": "rita",
+        "name": "Rita"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a2-u02.d.fotografia.l1",
+        "speaker": "andrei",
+        "target": "Rita, cine sunt ei?",
+        "source": "Rita, quem são eles?"
+      },
+      {
+        "id": "a2-u02.d.fotografia.l2",
+        "speaker": "rita",
+        "target": "Sunt părinții mei. Și el este fratele meu, doctorul.",
+        "source": "São os meus pais. E ele é o meu irmão, o médico."
+      },
+      {
+        "id": "a2-u02.d.fotografia.l3",
+        "speaker": "andrei",
+        "target": "Și ea? Este sora ta?",
+        "source": "E ela? É a tua irmã?"
+      },
+      {
+        "id": "a2-u02.d.fotografia.l4",
+        "speaker": "rita",
+        "target": "Nu, este mătușa noastră. Locuiește la Lisabona.",
+        "source": "Não, é a nossa tia. Mora em Lisboa."
+      },
+      {
+        "id": "a2-u02.d.fotografia.l5",
+        "speaker": "andrei",
+        "target": "Și sora voastră unde este?",
+        "source": "E a vossa irmã, onde está?"
+      },
+      {
+        "id": "a2-u02.d.fotografia.l6",
+        "speaker": "rita",
+        "target": "Ea întârzie mereu!",
+        "source": "Ela atrasa-se sempre!"
+      }
+    ]
+  },
+  {
+    "id": "a2-u02.d.primos",
+    "title": "Primos em dois países",
+    "speakers": [
+      {
+        "id": "matei",
+        "name": "Matei"
+      },
+      {
+        "id": "sofia",
+        "name": "Sofia"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a2-u02.d.primos.l1",
+        "speaker": "matei",
+        "target": "Sofia, ai veri în România?",
+        "source": "Sofia, tens primos na Roménia?"
+      },
+      {
+        "id": "a2-u02.d.primos.l2",
+        "speaker": "sofia",
+        "target": "Da, am un văr și două verișoare la Brașov.",
+        "source": "Tenho, tenho um primo e duas primas em Brașov."
+      },
+      {
+        "id": "a2-u02.d.primos.l3",
+        "speaker": "matei",
+        "target": "Și în Portugalia?",
+        "source": "E em Portugal?"
+      },
+      {
+        "id": "a2-u02.d.primos.l4",
+        "speaker": "sofia",
+        "target": "Acolo sunt bunicii mei și un unchi.",
+        "source": "Lá estão os meus avós e um tio."
+      },
+      {
+        "id": "a2-u02.d.primos.l5",
+        "speaker": "matei",
+        "target": "Mergi des la bunicii tăi?",
+        "source": "Vais muitas vezes a casa dos teus avós?"
+      },
+      {
+        "id": "a2-u02.d.primos.l6",
+        "speaker": "sofia",
+        "target": "Da, în fiecare vară. Și tu, ai veri?",
+        "source": "Vou, todos os verões. E tu, tens primos?"
+      },
+      {
+        "id": "a2-u02.d.primos.l7",
+        "speaker": "matei",
+        "target": "Eu nu am veri, dar am o pisică!",
+        "source": "Eu não tenho primos, mas tenho um gato!"
+      }
+    ]
+  },
+  {
+    "id": "a2-u02.d.irmaos",
+    "title": "São irmãos?",
+    "speakers": [
+      {
+        "id": "irina",
+        "name": "Irina"
+      },
+      {
+        "id": "mihai",
+        "name": "Mihai"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a2-u02.d.irmaos.l1",
+        "speaker": "irina",
+        "target": "Mihai, cine este cu Vlad?",
+        "source": "Mihai, quem está com o Vlad?"
+      },
+      {
+        "id": "a2-u02.d.irmaos.l2",
+        "speaker": "mihai",
+        "target": "Este sora lui, Ioana.",
+        "source": "É a irmã dele, a Ioana."
+      },
+      {
+        "id": "a2-u02.d.irmaos.l3",
+        "speaker": "irina",
+        "target": "Sora lui? Nu seamănă!",
+        "source": "A irmã dele? Não são parecidos!"
+      },
+      {
+        "id": "a2-u02.d.irmaos.l4",
+        "speaker": "mihai",
+        "target": "Vlad seamănă cu tatăl lor, iar Ioana seamănă cu mama lor.",
+        "source": "O Vlad é parecido com o pai deles, e a Ioana é parecida com a mãe deles."
+      },
+      {
+        "id": "a2-u02.d.irmaos.l5",
+        "speaker": "irina",
+        "target": "Și el? Este soțul ei?",
+        "source": "E ele? É o marido dela?"
+      },
+      {
+        "id": "a2-u02.d.irmaos.l6",
+        "speaker": "mihai",
+        "target": "Nu, este Pedro, colegul ei. Soția lui este la Cluj.",
+        "source": "Não, é o Pedro, o colega dela. A mulher dele está em Cluj."
+      }
+    ]
+  },
+  {
+    "id": "a2-u02.d.estacao",
+    "title": "Alguém para ir buscar à estação",
+    "speakers": [
+      {
+        "id": "ana",
+        "name": "Ana"
+      },
+      {
+        "id": "mihai",
+        "name": "Mihai"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a2-u02.d.estacao.l1",
+        "speaker": "ana",
+        "target": "Mihai, verișoara mea ajunge la gară la șase, dar eu lucrez.",
+        "source": "Mihai, a minha prima chega à estação às seis, mas eu estou a trabalhar."
+      },
+      {
+        "id": "a2-u02.d.estacao.l2",
+        "speaker": "mihai",
+        "target": "Eu sunt liber la șase. Cum arată?",
+        "source": "Eu estou livre às seis. Como é ela?"
+      },
+      {
+        "id": "a2-u02.d.estacao.l3",
+        "speaker": "ana",
+        "target": "Este înaltă și brunetă și are ochi mari.",
+        "source": "É alta e morena e tem olhos grandes."
+      },
+      {
+        "id": "a2-u02.d.estacao.l4",
+        "speaker": "mihai",
+        "target": "Câți ani are?",
+        "source": "Quantos anos tem?"
+      },
+      {
+        "id": "a2-u02.d.estacao.l5",
+        "speaker": "ana",
+        "target": "Douăzeci. Și are o chitară!",
+        "source": "Vinte. E tem uma guitarra!"
+      },
+      {
+        "id": "a2-u02.d.estacao.l6",
+        "speaker": "mihai",
+        "target": "Bine, merg eu la gară!",
+        "source": "Está bem, vou eu à estação!"
+      }
+    ]
+  }
+]

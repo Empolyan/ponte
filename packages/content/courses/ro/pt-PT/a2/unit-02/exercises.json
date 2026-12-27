@@ -1,0 +1,2671 @@
+[
+  {
+    "id": "a2-u02.ex.001",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u02.v.meu", "a1-u03.v.frate"],
+      "grammar": []
+    },
+    "prompt": "Fratele meu este la Porto.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "O teu irmão está no Porto.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "O meu irmão está no Porto.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "O meu irmão é do Porto.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Meu]] é «meu»; «teu» é [[tău]]. «É do Porto» seria [[este din Porto]]."
+  },
+  {
+    "id": "a2-u02.ex.002",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u02.v.tau", "a1-u03.v.sora"],
+      "grammar": []
+    },
+    "template": "Unde este sora {1}?",
+    "translation": "Onde está a tua irmã?",
+    "options": [
+      {
+        "id": "a",
+        "text": "tău",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "tăi",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "ta",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Sora]] é feminino e singular, por isso «tua» é [[ta]]. [[Tău]] é «teu», e [[tăi]] é «teus»."
+  },
+  {
+    "id": "a2-u02.ex.003",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u02.v.meu",
+        "a2-u02.v.tau",
+        "a2-u02.v.nostru",
+        "a2-u02.v.vostru",
+        "a1-u04.v.telefon",
+        "a1-u04.v.geanta",
+        "a1-u05.v.casa",
+        "a1-u02.v.profesor"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "telefonul meu",
+        "source": "o meu telemóvel"
+      },
+      {
+        "target": "geanta ta",
+        "source": "a tua mala"
+      },
+      {
+        "target": "casa noastră",
+        "source": "a nossa casa"
+      },
+      {
+        "target": "profesorul vostru",
+        "source": "o vosso professor"
+      },
+      {
+        "target": "caietul tău",
+        "source": "o teu caderno"
+      }
+    ],
+    "explanation": "O possessivo vem depois do nome. [[Noastră]] é «nossa», e [[vostru]] é «vosso»: só muda a primeira letra, como em português."
+  },
+  {
+    "id": "a2-u02.ex.004",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u02.v.meu", "a1-u12.v.prieten"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "template": "Prietenii {1} sunt în parc.",
+    "translation": "Os meus amigos estão no parque.",
+    "options": [
+      {
+        "id": "a",
+        "text": "meu",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "mei",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "mele",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Prietenii]] é masculino e plural: [[mei]]. [[Meu]] é para um só amigo, e [[mele]] é para amigas."
+  },
+  {
+    "id": "a2-u02.ex.005",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u02.v.meu"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "lemma": "meu",
+    "instruction": "Escreve a forma de «meu» que concorda com cada nome.",
+    "cells": [
+      {
+        "label": "prietenul",
+        "answers": ["meu"]
+      },
+      {
+        "label": "prietena",
+        "answers": ["mea"]
+      },
+      {
+        "label": "prietenii",
+        "answers": ["mei"]
+      },
+      {
+        "label": "prietenele",
+        "answers": ["mele"]
+      }
+    ],
+    "explanation": "São as quatro formas: [[meu]], [[mea]], [[mei]], [[mele]]. A terminação do nome diz qual é."
+  },
+  {
+    "id": "a2-u02.ex.006",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u02.v.nostru", "a1-u08.v.tren", "a1-u08.v.a-ajunge"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "prompt": "O nosso comboio chega às nove.",
+    "bank": ["la", "nostru", "tren", "nouă", "ajunge", "trenul", "noastră"],
+    "answers": [
+      ["trenul", "nostru", "ajunge", "la", "nouă"],
+      ["la", "nouă", "ajunge", "trenul", "nostru"]
+    ],
+    "sentence": "Trenul nostru ajunge la nouă.",
+    "explanation": "Com possessivo, o nome leva artigo: [[trenul nostru]]. [[Noastră]] é para nomes femininos."
+  },
+  {
+    "id": "a2-u02.ex.007",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.nostru", "a1-u05.v.casa"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "A nossa casa é pequena.",
+    "answers": ["Casa noastră este mică.", "Casa noastră (este|e) (mică|micuță)."],
+    "explanation": "[[Casa]] já traz o artigo, e o possessivo concorda: [[noastră]], com «[[oa]]». O adjetivo também vai para o feminino: [[mică]]."
+  },
+  {
+    "id": "a2-u02.ex.008",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u02.v.parinti",
+        "a2-u02.v.unchi",
+        "a2-u02.v.matusa",
+        "a1-u03.v.sot",
+        "a1-u03.v.sotie"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "părinți",
+        "source": "pais"
+      },
+      {
+        "target": "unchi",
+        "source": "tio"
+      },
+      {
+        "target": "mătușă",
+        "source": "tia"
+      },
+      {
+        "target": "soț",
+        "source": "marido"
+      },
+      {
+        "target": "soție",
+        "source": "mulher (esposa)"
+      }
+    ],
+    "explanation": "[[Părinți]] são o pai e a mãe, e não os parentes. [[Unchi]] é «tio» e [[mătușă]] é «tia»."
+  },
+  {
+    "id": "a2-u02.ex.009",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.unchi", "a2-u02.v.meu", "a1-u02.v.inginer"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Unchiul meu este inginer.",
+    "answers": ["O meu tio é engenheiro."],
+    "explanation": "[[Unchiul]] é «o tio», com o artigo no fim. O nosso «o» vem antes do possessivo: «**o** meu tio»."
+  },
+  {
+    "id": "a2-u02.ex.010",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u02.v.tau", "a2-u02.v.unchi", "a2-u02.v.matusa"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "template": "Mătușa {1} și {2} tău locuiesc la Iași?",
+    "translation": "A tua tia e o teu tio moram em Iași?",
+    "blanks": [
+      {
+        "answers": ["ta"]
+      },
+      {
+        "answers": ["unchiul"]
+      }
+    ],
+    "explanation": "[[Mătușa]] é feminino: [[ta]]. Antes de [[tău]], o nome leva artigo: [[unchiul]]."
+  },
+  {
+    "id": "a2-u02.ex.011",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.parinti", "a2-u02.v.meu", "a1-u05.v.acasa"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Os meus pais estão em casa.",
+    "answers": ["Părinții mei sunt acasă.", "(Părinții mei|Ai mei) sunt acasă."],
+    "explanation": "«Os meus pais» é [[părinții mei]], com dois [[i]]: um do plural e outro do artigo. «Em casa» é só [[acasă]]."
+  },
+  {
+    "id": "a2-u02.ex.012",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u02.v.matusa", "a2-u02.v.vostru", "a1-u03.v.pisica"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "phrase": {
+      "target": "Mătușa voastră are două pisici?",
+      "source": "A vossa tia tem dois gatos?"
+    },
+    "alternatives": ["Mătușa voastră are 2 pisici?"],
+    "explanation": "[[Voastră]] tem «[[oa]]» e acaba em [[ă]]. Em [[mătușa]], só o último «a» não leva sinal: é o artigo."
+  },
+  {
+    "id": "a2-u02.ex.013",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a2-u02.v.parinti", "a2-u02.v.vostru"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "phrase": {
+      "target": "Părinții voștri sunt în România?",
+      "source": "Os vossos pais estão na Roménia?"
+    },
+    "alternatives": [],
+    "explanation": "[[Părinții]] acaba num «i» bem ouvido. Em [[voștri]], o [[ș]] é o «ch» de «chá»."
+  },
+  {
+    "id": "a2-u02.ex.014",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u02.v.meu",
+        "a1-u03.v.frate",
+        "a1-u03.v.sora",
+        "a1-u02.v.coleg",
+        "a1-u03.v.copil",
+        "a1-u03.v.bunic"
+      ],
+      "grammar": ["a2-u02.g.possessivos", "a1-u11.g.artigo-plural"]
+    },
+    "pairs": [
+      {
+        "target": "frații mei",
+        "source": "os meus irmãos"
+      },
+      {
+        "target": "surorile mele",
+        "source": "as minhas irmãs"
+      },
+      {
+        "target": "colegii mei",
+        "source": "os meus colegas"
+      },
+      {
+        "target": "copiii mei",
+        "source": "os meus filhos"
+      },
+      {
+        "target": "bunicii mei",
+        "source": "os meus avós"
+      }
+    ],
+    "explanation": "Com masculinos no plural, [[mei]]; com femininos, [[mele]]. [[Bunicii]] são o avô e a avó juntos."
+  },
+  {
+    "id": "a2-u02.ex.015",
+    "type": "inflection",
+    "trains": {
+      "vocab": [
+        "a1-u03.v.frate",
+        "a1-u03.v.sora",
+        "a1-u02.v.coleg",
+        "a1-u03.v.copil",
+        "a1-u03.v.bunic"
+      ],
+      "grammar": ["a1-u11.g.artigo-plural"]
+    },
+    "lemma": "frate, soră, coleg, copil, bunic",
+    "instruction": "Escreve o plural com artigo, como em «os irmãos».",
+    "cells": [
+      {
+        "label": "frate",
+        "answers": ["frații"]
+      },
+      {
+        "label": "soră",
+        "answers": ["surorile"]
+      },
+      {
+        "label": "coleg",
+        "answers": ["colegii"]
+      },
+      {
+        "label": "copil",
+        "answers": ["copiii"]
+      },
+      {
+        "label": "bunic",
+        "answers": ["bunicii"]
+      }
+    ],
+    "explanation": "Os masculinos juntam um [[i]] ao plural: [[frați]], [[frații]]; [[copii]], [[copiii]]. [[Soră]] junta [[-le]]: [[surorile]]."
+  },
+  {
+    "id": "a2-u02.ex.016",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.nostru", "a1-u03.v.copil", "a1-u07.v.scoala"],
+      "grammar": ["a2-u02.g.possessivos", "a1-u11.g.artigo-plural"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Os nossos filhos estão na escola.",
+    "answers": ["Copiii noștri sunt la școală.", "(Copiii|Băieții|Fiii) noștri sunt la școală."],
+    "explanation": "«Os filhos» é [[copiii]], com três [[i]], e pede [[noștri]]. Depois de [[la]], [[școală]] fica sem artigo."
+  },
+  {
+    "id": "a2-u02.ex.017",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u02.v.nepot", "a1-u03.v.bunic"],
+      "grammar": []
+    },
+    "prompt": "Bunicul are un nepot și o nepoată.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "O avô tem um primo e uma prima.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "O avô tem um filho e uma filha.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "O avô tem um neto e uma neta.",
+        "correct": true
+      }
+    ],
+    "explanation": "Aqui é um avô que os tem, por isso [[nepot]] é «neto» e [[nepoată]] é «neta». «Primo» é [[văr]]."
+  },
+  {
+    "id": "a2-u02.ex.018",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u02.v.var", "a2-u02.v.verisoara", "a2-u02.v.meu", "a1-u12.v.vacanta"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "template": "Verii {1} și verișoarele {2} sunt în vacanță.",
+    "translation": "Os meus primos e as minhas primas estão de férias.",
+    "blanks": [
+      {
+        "answers": ["mei"]
+      },
+      {
+        "answers": ["mele"]
+      }
+    ],
+    "explanation": "[[Verii]] é masculino e pede [[mei]]. [[Verișoarele]] é feminino e pede [[mele]]."
+  },
+  {
+    "id": "a2-u02.ex.019",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a2-u02.v.nepot", "a2-u02.v.nepoata", "a2-u02.v.meu"],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Maria, aveți nepoți?",
+        "source": "Maria, tem netos?"
+      },
+      {
+        "target": "Da, un nepot și o nepoată.",
+        "source": "Tenho, um neto e uma neta."
+      },
+      {
+        "target": "Câți ani au?",
+        "source": "Que idade têm?"
+      },
+      {
+        "target": "Nepotul meu are opt ani, iar nepoata mea are cinci.",
+        "source": "O meu neto tem oito anos, e a minha neta tem cinco."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quantos netos tem a Maria?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Dois rapazes",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Um rapaz e uma rapariga",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Oito",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quem é mais novo?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A neta",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "O neto",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Têm a mesma idade",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Un nepot și o nepoată]]: um neto e uma neta. Ele tem [[opt ani]] e ela tem [[cinci]]."
+  },
+  {
+    "id": "a2-u02.ex.020",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u02.v.var", "a2-u02.v.meu", "a1-u06.v.a-lucra", "a1-u07.v.banca"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "prompt": "O meu primo trabalha num banco.",
+    "bank": ["bancă", "mea", "la", "vărul", "lucrează", "văr", "o", "meu", "un"],
+    "answers": [
+      ["vărul", "meu", "lucrează", "la", "o", "bancă"],
+      ["la", "o", "bancă", "lucrează", "vărul", "meu"]
+    ],
+    "sentence": "Vărul meu lucrează la o bancă.",
+    "explanation": "«O meu primo» leva artigo: [[vărul meu]]. [[Bancă]] é feminino: [[o bancă]]."
+  },
+  {
+    "id": "a2-u02.ex.021",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.verisoara", "a2-u02.v.meu", "a1-u06.v.a-vorbi", "a1-u06.v.franceza"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "A minha prima fala francês.",
+    "answers": [
+      "Verișoara mea vorbește franceză.",
+      "(Verișoara|Vara) mea vorbește (franceză|franceza|limba franceză|franțuzește)."
+    ],
+    "explanation": "«A prima» é [[verișoara]], e «minha» é [[mea]], depois do nome. As línguas ficam sem artigo: [[franceză]]."
+  },
+  {
+    "id": "a2-u02.ex.022",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u02.v.fiica", "a2-u02.v.nostru"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "template": "{1} noastră are doi ani.",
+    "translation": "A nossa filha tem dois anos.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Fiul",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Fiică",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Fiica",
+        "correct": true
+      }
+    ],
+    "explanation": "Com possessivo, o nome leva artigo: [[fiica]]. [[Fiul]] é «o filho» e pedia [[nostru]]."
+  },
+  {
+    "id": "a2-u02.ex.023",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u02.v.fiu", "a2-u02.v.fiica"],
+      "grammar": []
+    },
+    "template": "Sorin are un {1} și o {2}.",
+    "translation": "O Sorin tem um filho e uma filha.",
+    "blanks": [
+      {
+        "answers": ["fiu", "băiat"]
+      },
+      {
+        "answers": ["fiică", "fată"]
+      }
+    ],
+    "explanation": "«Filho» é [[fiu]] e «filha» é [[fiică]]. Depois de «[[un]]» e «[[o]]», ficam sem artigo no fim."
+  },
+  {
+    "id": "a2-u02.ex.024",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.fiu", "a2-u02.v.vostru", "a1-u05.v.mic"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Fiul vostru este foarte mic.",
+    "answers": ["O vosso filho é muito pequeno.", "O vosso filho é muito pequenino."],
+    "explanation": "[[Fiul]] é «o filho», e [[vostru]] é «vosso»."
+  },
+  {
+    "id": "a2-u02.ex.025",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.nepot", "a2-u02.v.nepoata", "a2-u02.v.meu", "a1-u02.v.sunt-din"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O meu sobrinho e a minha sobrinha são de Timișoara.",
+    "answers": [
+      "Nepotul meu și nepoata mea sunt din Timișoara.",
+      "Nepoata mea și nepotul meu sunt din Timișoara."
+    ],
+    "explanation": "«Sobrinho» é [[nepot]] e «sobrinha» é [[nepoată]]. Cada nome leva o seu artigo e o seu possessivo: [[nepotul meu]], [[nepoata mea]]."
+  },
+  {
+    "id": "a2-u02.ex.026",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a2-u02.v.nepot", "a2-u02.v.nostru", "a1-u06.v.sambata"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "phrase": {
+      "target": "Nepoții noștri vin sâmbătă.",
+      "source": "Os nossos netos vêm no sábado."
+    },
+    "alternatives": [],
+    "explanation": "Em [[nepoții]], a força está no «o». O [[ț]] é o «ts» de «tsunami», e o «i» final ouve-se bem."
+  },
+  {
+    "id": "a2-u02.ex.027",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u02.v.ei", "a1-u03.v.frate"],
+      "grammar": []
+    },
+    "prompt": "Fratele ei este student.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "O irmão dela é estudante.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "O irmão dele é estudante.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "O irmão deles é estudante.",
+        "correct": false
+      }
+    ],
+    "explanation": "Depois do nome, [[ei]] é «dela». «Dele» é [[lui]], e «deles» é [[lor]]."
+  },
+  {
+    "id": "a2-u02.ex.028",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u02.v.lui", "a1-u03.v.sora"],
+      "grammar": ["a2-u02.g.dele"]
+    },
+    "template": "Radu are o soră. Sora {1} este la Timișoara.",
+    "translation": "O Radu tem uma irmã. A irmã dele está em Timișoara.",
+    "options": [
+      {
+        "id": "a",
+        "text": "ei",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "lor",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "lui",
+        "correct": true
+      }
+    ],
+    "explanation": "Quem tem a irmã é o Radu: «dele» é [[lui]]. [[Ei]] é «dela», e [[lor]] é «deles»."
+  },
+  {
+    "id": "a2-u02.ex.029",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u02.v.lui",
+        "a2-u02.v.ei",
+        "a2-u02.v.lor",
+        "a2-u02.v.nostru",
+        "a2-u02.v.vostru",
+        "a2-u02.v.tau",
+        "a1-u05.v.casa"
+      ],
+      "grammar": ["a2-u02.g.dele", "a2-u02.g.possessivos"]
+    },
+    "pairs": [
+      {
+        "target": "casa lui",
+        "source": "a casa dele"
+      },
+      {
+        "target": "casa ei",
+        "source": "a casa dela"
+      },
+      {
+        "target": "casa lor",
+        "source": "a casa deles"
+      },
+      {
+        "target": "casa noastră",
+        "source": "a nossa casa"
+      },
+      {
+        "target": "casa voastră",
+        "source": "a vossa casa"
+      },
+      {
+        "target": "casa ta",
+        "source": "a tua casa"
+      }
+    ],
+    "explanation": "[[Lui]], [[ei]] e [[lor]] dizem quem é o dono e nunca mudam. Os outros concordam com [[casa]]."
+  },
+  {
+    "id": "a2-u02.ex.030",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u02.v.lui", "a2-u02.v.lor", "a1-u02.v.coleg"],
+      "grammar": ["a2-u02.g.dele"]
+    },
+    "template": "Tiago lucrează cu Raluca. Biroul {1} este mic, dar colegii {2} sunt buni.",
+    "translation": "O Tiago trabalha com a Raluca. O escritório dele é pequeno, mas os colegas deles são bons.",
+    "blanks": [
+      {
+        "answers": ["lui", "său"]
+      },
+      {
+        "answers": ["lor"]
+      }
+    ],
+    "explanation": "O escritório é do Tiago: [[lui]]. Os colegas são dos dois: [[lor]]."
+  },
+  {
+    "id": "a2-u02.ex.031",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u02.v.sau"],
+      "grammar": ["a2-u02.g.dele"]
+    },
+    "lemma": "său",
+    "instruction": "Escreve a forma de «său» que concorda com cada nome.",
+    "cells": [
+      {
+        "label": "fratele",
+        "answers": ["său"]
+      },
+      {
+        "label": "sora",
+        "answers": ["sa"]
+      },
+      {
+        "label": "prietenii",
+        "answers": ["săi"]
+      },
+      {
+        "label": "prietenele",
+        "answers": ["sale"]
+      }
+    ],
+    "explanation": "Muda como [[tău]]: [[său]], [[sa]], [[săi]], [[sale]]. Quem manda é o nome, e não o dono."
+  },
+  {
+    "id": "a2-u02.ex.032",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.ei", "a1-u03.v.sot", "a1-u02.v.portughez"],
+      "grammar": ["a2-u02.g.dele"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O marido dela é português.",
+    "answers": ["Soțul ei este portughez.", "Soțul (ei|său) (este|e) portughez."],
+    "explanation": "«O marido dela» é [[soțul ei]], com o artigo no fim do nome. [[Soțul său]] também serve, mas é mais formal."
+  },
+  {
+    "id": "a2-u02.ex.033",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u02.v.a-semana", "a2-u02.v.tau", "a1-u03.v.tata"],
+      "grammar": []
+    },
+    "prompt": "Semeni cu tatăl tău!",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Estás com o teu pai!",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "És parecido com o teu pai!",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Moras com o teu pai!",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Semeni cu]] é «és parecido com». «Estás com» seria [[ești cu]], e «moras com», [[locuiești cu]]."
+  },
+  {
+    "id": "a2-u02.ex.034",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u02.v.a-semana"],
+      "grammar": ["a2-u01.g.trocas"]
+    },
+    "lemma": "a semăna",
+    "instruction": "Escreve o verbo no presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["semăn", "seamăn"]
+      },
+      {
+        "label": "tu",
+        "answers": ["semeni"]
+      },
+      {
+        "label": "el",
+        "answers": ["seamănă"]
+      },
+      {
+        "label": "noi",
+        "answers": ["semănăm"]
+      },
+      {
+        "label": "voi",
+        "answers": ["semănați"]
+      },
+      {
+        "label": "ei",
+        "answers": ["seamănă"]
+      }
+    ],
+    "explanation": "Com [[el]] e [[ei]], «[[e]]» passa a «[[ea]]»: [[seamănă]]. Com [[tu]], «[[ă]]» passa a «[[e]]»: [[semeni]]."
+  },
+  {
+    "id": "a2-u02.ex.035",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u02.v.a-semana", "a2-u02.v.ei", "a1-u03.v.frate"],
+      "grammar": ["a2-u02.g.dele"]
+    },
+    "prompt": "A Ioana não é parecida com o irmão dela.",
+    "bank": ["fratele", "cu", "lor", "semeni", "Ioana", "frate", "ei", "nu", "seamănă"],
+    "answers": [["Ioana", "nu", "seamănă", "cu", "fratele", "ei"]],
+    "sentence": "Ioana nu seamănă cu fratele ei.",
+    "explanation": "Com a Ioana, o verbo é [[seamănă]]. «O irmão dela» leva artigo, mesmo depois de [[cu]]: [[cu fratele ei]]."
+  },
+  {
+    "id": "a2-u02.ex.036",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.a-semana", "a2-u02.v.meu", "a1-u03.v.bunic"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Sou parecido com o meu avô.",
+    "answers": ["Semăn cu bunicul meu.", "(Eu )(semăn|seamăn|mă asemăn) cu bunicul meu."],
+    "explanation": "«Sou parecido» é um só verbo: [[semăn]]. Com possessivo, o avô leva artigo: [[bunicul meu]]."
+  },
+  {
+    "id": "a2-u02.ex.037",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a2-u02.v.a-semana", "a2-u02.v.lui", "a2-u02.v.ei", "a2-u02.v.nepoata"],
+      "grammar": ["a2-u02.g.dele"]
+    },
+    "transcript": [
+      {
+        "target": "Rita, cine este la ușă?",
+        "source": "Rita, quem está à porta?"
+      },
+      {
+        "target": "Este Andrei cu nepoata lui.",
+        "source": "É o Andrei com a sobrinha dele."
+      },
+      {
+        "target": "Seamănă cu el?",
+        "source": "É parecida com ele?"
+      },
+      {
+        "target": "Nu, seamănă cu mama ei.",
+        "source": "Não, é parecida com a mãe dela."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quem está com o Andrei?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A irmã dele",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "A filha dele",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "A sobrinha dele",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Com quem é parecida a criança?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Com a mãe",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Com o pai",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Com o tio",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Nepoata lui]] é «a sobrinha dele». [[Mama ei]] é a mãe da criança: «a mãe **dela**»."
+  },
+  {
+    "id": "a2-u02.ex.038",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u02.v.lui", "a2-u02.v.parinti", "a1-u07.v.departe"],
+      "grammar": ["a2-u02.g.dele"]
+    },
+    "phrase": {
+      "target": "Părinții lui locuiesc departe.",
+      "source": "Os pais dele moram longe."
+    },
+    "alternatives": [],
+    "explanation": "[[Părinții]] acaba em dois [[i]]: o plural e o artigo. [[Lui]] é «dele»."
+  },
+  {
+    "id": "a2-u02.ex.039",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u02.v.cum-arata", "a2-u02.v.inalt", "a2-u02.v.unchi"],
+      "grammar": []
+    },
+    "prompt": "Cum arată unchiul tău?",
+    "promptSide": "target",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Este foarte înalt.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Are doi copii.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Lucrează la o bancă.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Cum arată?]] pergunta pelo aspeto, e só [[înalt]], «alto», responde a isso."
+  },
+  {
+    "id": "a2-u02.ex.040",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u02.v.inalt", "a2-u02.v.verisoara"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "template": "Verișoara mea este {1}.",
+    "translation": "A minha prima é alta.",
+    "options": [
+      {
+        "id": "a",
+        "text": "înalt",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "înalte",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "înaltă",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Verișoara]] é feminino e singular: [[înaltă]]. [[Înalte]] é o plural feminino, «altas»."
+  },
+  {
+    "id": "a2-u02.ex.041",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u02.v.scund"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "lemma": "scund",
+    "instruction": "Escreve a forma certa de «baixo» para cada pessoa.",
+    "cells": [
+      {
+        "label": "el este",
+        "answers": ["scund"]
+      },
+      {
+        "label": "ea este",
+        "answers": ["scundă"]
+      },
+      {
+        "label": "ei sunt",
+        "answers": ["scunzi"]
+      },
+      {
+        "label": "ele sunt",
+        "answers": ["scunde"]
+      }
+    ],
+    "explanation": "Só o plural masculino muda a consoante: [[scunzi]], com [[z]]. As outras formas ficam com [[d]]."
+  },
+  {
+    "id": "a2-u02.ex.042",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.inalt", "a2-u02.v.meu", "a1-u03.v.frate"],
+      "grammar": ["a2-u02.g.possessivos", "a1-u05.g.adjetivo"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Os meus irmãos são altos.",
+    "answers": ["Frații mei sunt înalți."],
+    "explanation": "[[Frații mei]] é masculino e plural: [[înalți]], com [[ț]]."
+  },
+  {
+    "id": "a2-u02.ex.043",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u02.v.par",
+        "a2-u02.v.ochi",
+        "a2-u02.v.blond",
+        "a2-u02.v.brunet",
+        "a2-u02.v.inalt",
+        "a2-u02.v.scund"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "păr",
+        "source": "cabelo"
+      },
+      {
+        "target": "ochi",
+        "source": "olhos"
+      },
+      {
+        "target": "înalt",
+        "source": "alto"
+      },
+      {
+        "target": "scund",
+        "source": "baixo"
+      },
+      {
+        "target": "blond",
+        "source": "louro"
+      },
+      {
+        "target": "brunet",
+        "source": "moreno"
+      }
+    ],
+    "explanation": "[[Păr]] é «cabelo» e [[ochi]] é «olhos». [[Înalt]] e [[scund]] são contrários, tal como [[blond]] e [[brunet]]."
+  },
+  {
+    "id": "a2-u02.ex.044",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u02.v.par", "a2-u02.v.brunet", "a2-u02.v.lui"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "template": "Vlad are {1} blond, iar sora lui este {2}.",
+    "translation": "O Vlad tem o cabelo louro, e a irmã dele é morena.",
+    "blanks": [
+      {
+        "answers": ["părul", "păr"]
+      },
+      {
+        "answers": ["brunetă", "brună"]
+      }
+    ],
+    "explanation": "«Cabelo» é [[păr]], com ou sem artigo depois de [[are]]. A irmã é feminino: [[brunetă]]."
+  },
+  {
+    "id": "a2-u02.ex.045",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.fiica", "a2-u02.v.lor", "a2-u02.v.blond"],
+      "grammar": ["a2-u02.g.dele", "a1-u05.g.adjetivo"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Fiica lor este blondă.",
+    "answers": ["A filha deles é loura.", "A filha (deles|delas) é (loura|loira)."],
+    "explanation": "[[Lor]] tanto é «deles» como «delas». [[Blondă]] é o feminino de [[blond]]."
+  },
+  {
+    "id": "a2-u02.ex.046",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a2-u02.v.cum-arata",
+        "a2-u02.v.inalt",
+        "a2-u02.v.scund",
+        "a2-u02.v.brunet",
+        "a2-u02.v.blond",
+        "a2-u02.v.par"
+      ],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Matei, cum arată profesorul vostru?",
+        "source": "Matei, como é o vosso professor?"
+      },
+      {
+        "target": "Este scund și brunet.",
+        "source": "É baixo e moreno."
+      },
+      {
+        "target": "Și profesoara?",
+        "source": "E a professora?"
+      },
+      {
+        "target": "Ea este foarte înaltă și are păr blond.",
+        "source": "Ela é muito alta e tem cabelo louro."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Como é o professor?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Alto e louro",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Baixo e moreno",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Baixo e louro",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "E a professora?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Baixa e loura",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Alta e morena",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Alta e loura",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "O professor é [[scund și brunet]], «baixo e moreno». A professora é [[înaltă]] e tem [[păr blond]]."
+  },
+  {
+    "id": "a2-u02.ex.047",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.cum-arata", "a2-u02.v.tau", "a2-u02.v.verisoara"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Como é a tua prima? (de aspeto)",
+    "answers": [
+      "Cum arată verișoara ta?",
+      "Cum arată (verișoara|vara) ta?",
+      "(Verișoara|Vara) ta cum arată?"
+    ],
+    "explanation": "Para o aspeto, pergunta-se [[cum arată]]. «A tua prima» é [[verișoara ta]]."
+  },
+  {
+    "id": "a2-u02.ex.048",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u02.v.brunet", "a2-u02.v.scund"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "prompt": "A Ioana é morena e baixa.",
+    "bank": ["scundă", "este", "brunet", "Ioana", "și", "brunetă", "scund", "are"],
+    "answers": [
+      ["Ioana", "este", "brunetă", "și", "scundă"],
+      ["Ioana", "este", "scundă", "și", "brunetă"]
+    ],
+    "sentence": "Ioana este brunetă și scundă.",
+    "explanation": "Os dois adjetivos concordam com a Ioana e acabam em [[ă]]: [[brunetă]], [[scundă]]."
+  },
+  {
+    "id": "a2-u02.ex.049",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u02.v.ochi", "a2-u02.v.par", "a2-u02.v.blond", "a1-u05.v.mare"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Are ochi mari și păr blond.",
+      "source": "Tem olhos grandes e cabelo louro."
+    },
+    "alternatives": [],
+    "explanation": "[[Ochi]] não muda no plural, mas o adjetivo mostra-o: [[mari]]. [[Păr]] leva [[ă]]."
+  },
+  {
+    "id": "a2-u02.ex.050",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u02.v.albastru", "a2-u02.v.ochi"],
+      "grammar": []
+    },
+    "prompt": "Are ochi albaștri.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tem olhos castanhos.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Tem olhos pretos.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Tem olhos azuis.",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Albaștri]] é o plural de [[albastru]], «azul». Olhos castanhos são [[ochi căprui]], e pretos, [[ochi negri]]."
+  },
+  {
+    "id": "a2-u02.ex.051",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u02.v.negru", "a2-u02.v.par"],
+      "grammar": ["a1-u05.g.adjetivo", "a2-u02.g.possessivos"]
+    },
+    "template": "Prietena mea are păr {1}.",
+    "translation": "A minha amiga tem cabelo preto.",
+    "options": [
+      {
+        "id": "a",
+        "text": "negru",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "neagră",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "negri",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Păr]] é masculino e singular: [[negru]]. O adjetivo concorda com o cabelo, e não com a amiga."
+  },
+  {
+    "id": "a2-u02.ex.052",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u02.v.albastru"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "lemma": "albastru",
+    "instruction": "Escreve a forma de «azul» que concorda com cada nome.",
+    "cells": [
+      {
+        "label": "un pix",
+        "answers": ["albastru"]
+      },
+      {
+        "label": "o cană",
+        "answers": ["albastră"]
+      },
+      {
+        "label": "doi ochi",
+        "answers": ["albaștri"]
+      },
+      {
+        "label": "două farfurii",
+        "answers": ["albastre"]
+      }
+    ],
+    "explanation": "Quatro nomes, quatro formas: só [[albaștri]], o plural masculino, leva [[ș]]."
+  },
+  {
+    "id": "a2-u02.ex.053",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u02.v.caprui", "a2-u02.v.lung", "a2-u02.v.ochi", "a2-u02.v.par"],
+      "grammar": []
+    },
+    "template": "Irina are ochi {1} și păr {2}.",
+    "translation": "A Irina tem olhos castanhos e cabelo comprido.",
+    "blanks": [
+      {
+        "answers": ["căprui"]
+      },
+      {
+        "answers": ["lung"]
+      }
+    ],
+    "explanation": "Olhos castanhos são [[ochi căprui]]. O cabelo comprido é [[lung]], no masculino."
+  },
+  {
+    "id": "a2-u02.ex.054",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u02.v.meu", "a1-u03.v.tata"],
+      "grammar": ["a2-u02.g.mama-tata", "a2-u02.g.possessivos"]
+    },
+    "template": "{1} meu este din Iași.",
+    "translation": "O meu pai é de Iași.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tata",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Tatăl",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Mama",
+        "correct": false
+      }
+    ],
+    "explanation": "Com possessivo, «o pai» é [[tatăl]]. [[Tata]] usa-se sozinho, e [[mama]] pedia [[mea]]."
+  },
+  {
+    "id": "a2-u02.ex.055",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u02.v.tanar",
+        "a2-u02.v.batran",
+        "a2-u02.v.lung",
+        "a2-u02.v.scurt",
+        "a1-u05.v.vechi",
+        "a1-u05.v.nou"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "tânăr",
+        "source": "jovem"
+      },
+      {
+        "target": "bătrân",
+        "source": "velho (uma pessoa)"
+      },
+      {
+        "target": "vechi",
+        "source": "velho (uma coisa)"
+      },
+      {
+        "target": "nou",
+        "source": "novo (uma coisa)"
+      },
+      {
+        "target": "lung",
+        "source": "comprido"
+      },
+      {
+        "target": "scurt",
+        "source": "curto"
+      }
+    ],
+    "explanation": "Para as pessoas, [[tânăr]] e [[bătrân]]. Para as coisas, [[nou]] e [[vechi]]."
+  },
+  {
+    "id": "a2-u02.ex.056",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u03.v.mama", "a1-u03.v.tata", "a1-u06.v.birou", "a1-u05.v.bucatarie"],
+      "grammar": ["a2-u02.g.mama-tata"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O pai está no escritório e a mãe está na cozinha. (em família)",
+    "answers": [
+      "Tata este la birou, iar mama este în bucătărie.",
+      "(Tata|Tatăl meu) (este|e) (la|în) birou, (iar|și) (mama|mama mea) (este |e |)(în|la) bucătărie."
+    ],
+    "explanation": "Em família, basta [[tata]] e [[mama]]. Para comparar duas pessoas, «e» é [[iar]]; [[și]] também serve."
+  },
+  {
+    "id": "a2-u02.ex.057",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.batran", "a1-u03.v.bunica", "a2-u02.v.meu"],
+      "grammar": ["a2-u02.g.possessivos", "a1-u05.g.adjetivo"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Bunica mea nu este bătrână.",
+    "answers": [
+      "A minha avó não é velha.",
+      "A minha avó não (é|está) velha.",
+      "A minha avó não é idosa."
+    ],
+    "explanation": "[[Bătrân]] é «velho» para as pessoas, e aqui está no feminino: [[bătrână]]."
+  },
+  {
+    "id": "a2-u02.ex.058",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u02.v.scurt", "a2-u02.v.negru", "a2-u02.v.par", "a2-u02.v.var"],
+      "grammar": ["a2-u02.g.possessivos", "a1-u05.g.adjetivo"]
+    },
+    "prompt": "O meu primo tem o cabelo curto e preto.",
+    "bank": ["negru", "părul", "are", "meu", "scurtă", "și", "vărul", "scurt", "neagră"],
+    "answers": [
+      ["vărul", "meu", "are", "părul", "scurt", "și", "negru"],
+      ["vărul", "meu", "are", "părul", "negru", "și", "scurt"]
+    ],
+    "sentence": "Vărul meu are părul scurt și negru.",
+    "explanation": "Os dois adjetivos concordam com [[părul]], que é masculino: [[scurt]] e [[negru]]."
+  },
+  {
+    "id": "a2-u02.ex.059",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.albastru", "a2-u02.v.ochi", "a2-u02.v.unchi"],
+      "grammar": ["a2-u02.g.possessivos", "a1-u05.g.adjetivo"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O meu tio tem olhos azuis.",
+    "answers": ["Unchiul meu are ochi albaștri.", "Unchiul meu are (ochi|ochii) albaștri."],
+    "explanation": "«Azuis» concorda com [[ochi]], masculino e plural: [[albaștri]], com [[ș]]."
+  },
+  {
+    "id": "a2-u02.ex.060",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a2-u02.v.negru",
+        "a2-u02.v.albastru",
+        "a2-u02.v.scurt",
+        "a2-u02.v.par",
+        "a2-u02.v.ochi"
+      ],
+      "grammar": ["a2-u02.g.mama-tata"]
+    },
+    "transcript": [
+      {
+        "target": "Andrei, cum arată tatăl tău?",
+        "source": "Andrei, como é o teu pai?"
+      },
+      {
+        "target": "Este înalt și are păr negru.",
+        "source": "É alto e tem cabelo preto."
+      },
+      {
+        "target": "Și mama ta?",
+        "source": "E a tua mãe?"
+      },
+      {
+        "target": "Mama are părul scurt și ochi albaștri.",
+        "source": "A minha mãe tem o cabelo curto e olhos azuis."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quem tem olhos azuis?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A mãe do Andrei",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "O pai do Andrei",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "O Andrei",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Como é o pai?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Alto, de cabelo curto",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Alto, de cabelo preto",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Baixo, de cabelo preto",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Ochi albaștri]] tem a mãe, que também tem [[părul scurt]]. O pai é [[înalt]] e tem [[păr negru]]."
+  },
+  {
+    "id": "a2-u02.ex.061",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u02.v.tanar", "a2-u02.v.tau", "a2-u02.v.parinti"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "phrase": {
+      "target": "Părinții tăi sunt tineri.",
+      "source": "Os teus pais são jovens."
+    },
+    "alternatives": [],
+    "explanation": "[[Tânăr]] faz [[tineri]] no plural, com [[i]] e [[e]]. O possessivo é [[tăi]], com um só [[i]]."
+  },
+  {
+    "id": "a2-u02.ex.062",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a1-u03.v.mama", "a2-u02.v.caprui", "a2-u02.v.ochi"],
+      "grammar": ["a2-u02.g.mama-tata"]
+    },
+    "phrase": {
+      "target": "Mama are ochi căprui.",
+      "source": "A minha mãe tem olhos castanhos."
+    },
+    "alternatives": [],
+    "explanation": "[[Căprui]] tem duas sílabas, com a força no «u»: «că-PRUI»."
+  },
+  {
+    "id": "a2-u02.ex.063",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u02.v.harnic", "a2-u02.v.vesel"],
+      "grammar": []
+    },
+    "prompt": "Prietena mea este harnică, dar nu este veselă.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "A minha amiga é trabalhadora, mas não é alegre.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "A minha amiga é preguiçosa, mas é alegre.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "A minha amiga é alegre, mas não é trabalhadora.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Harnică]] é «trabalhadora», e o [[nu]] só nega [[veselă]], «alegre». «Preguiçosa» é [[leneșă]]."
+  },
+  {
+    "id": "a2-u02.ex.064",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u02.v.lenes", "a2-u02.v.lor", "a2-u02.v.fiu"],
+      "grammar": ["a2-u02.g.dele", "a1-u05.g.adjetivo"]
+    },
+    "template": "Fiii lor sunt {1}.",
+    "translation": "Os filhos deles são preguiçosos.",
+    "options": [
+      {
+        "id": "a",
+        "text": "leneș",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "leneși",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "leneșe",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Fiii]] é masculino e plural: [[leneși]]. [[Leneș]] é para um só, e [[leneșe]] é «preguiçosas»."
+  },
+  {
+    "id": "a2-u02.ex.065",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u02.v.politicos",
+        "a2-u02.v.simpatic",
+        "a2-u02.v.destept",
+        "a2-u02.v.vesel",
+        "a2-u02.v.harnic",
+        "a2-u02.v.lenes"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "politicos",
+        "source": "bem-educado"
+      },
+      {
+        "target": "simpatic",
+        "source": "simpático"
+      },
+      {
+        "target": "deștept",
+        "source": "inteligente"
+      },
+      {
+        "target": "vesel",
+        "source": "alegre"
+      },
+      {
+        "target": "harnic",
+        "source": "trabalhador"
+      },
+      {
+        "target": "leneș",
+        "source": "preguiçoso"
+      }
+    ],
+    "explanation": "[[Politicos]] não é «político»: é «bem-educado». [[Harnic]] e [[leneș]] são contrários."
+  },
+  {
+    "id": "a2-u02.ex.066",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u02.v.simpatic", "a2-u02.v.politicos"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "template": "Sofia este {1}, iar Matei este {2}.",
+    "translation": "A Sofia é simpática, e o Matei é bem-educado.",
+    "blanks": [
+      {
+        "answers": ["simpatică"]
+      },
+      {
+        "answers": ["politicos", "manierat", "educat"]
+      }
+    ],
+    "explanation": "A Sofia pede o feminino: [[simpatică]]. O Matei pede o masculino: [[politicos]]."
+  },
+  {
+    "id": "a2-u02.ex.067",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u02.v.destept"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "lemma": "deștept",
+    "instruction": "Escreve a forma certa de «inteligente» para cada pessoa.",
+    "cells": [
+      {
+        "label": "el este",
+        "answers": ["deștept"]
+      },
+      {
+        "label": "ea este",
+        "answers": ["deșteaptă"]
+      },
+      {
+        "label": "ei sunt",
+        "answers": ["deștepți"]
+      },
+      {
+        "label": "ele sunt",
+        "answers": ["deștepte"]
+      }
+    ],
+    "explanation": "Só o feminino singular leva «[[ea]]»: [[deșteaptă]]. O plural masculino leva [[ț]]: [[deștepți]]."
+  },
+  {
+    "id": "a2-u02.ex.068",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.simpatic", "a2-u02.v.var", "a2-u02.v.tau"],
+      "grammar": ["a2-u02.g.possessivos", "a1-u05.g.adjetivo"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Os teus primos são muito simpáticos.",
+    "answers": [
+      "Verii tăi sunt foarte simpatici.",
+      "(Verii|Verișorii) tăi sunt (foarte|tare) simpatici."
+    ],
+    "explanation": "[[Văr]] faz [[verii]], com artigo. O possessivo e o adjetivo vão também para o plural: [[tăi]], [[simpatici]]."
+  },
+  {
+    "id": "a2-u02.ex.069",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.destept", "a2-u02.v.vesel", "a2-u02.v.nepoata", "a2-u02.v.ei"],
+      "grammar": ["a2-u02.g.dele", "a1-u05.g.adjetivo"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Nepoata ei este deșteaptă și veselă.",
+    "answers": [
+      "A sobrinha dela é inteligente e alegre.",
+      "A (sobrinha|neta) dela é (inteligente|esperta) e (alegre|bem-disposta)."
+    ],
+    "explanation": "[[Nepoată]] pode ser «sobrinha» ou «neta»: aqui servem as duas. [[Ei]] é «dela»."
+  },
+  {
+    "id": "a2-u02.ex.070",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u02.v.politicos", "a2-u02.v.harnic", "a2-u02.v.nostru", "a1-u03.v.copil"],
+      "grammar": ["a2-u02.g.possessivos", "a1-u05.g.adjetivo"]
+    },
+    "prompt": "Os nossos filhos são bem-educados e trabalhadores.",
+    "bank": [
+      "harnici",
+      "copiii",
+      "politicoase",
+      "sunt",
+      "noștri",
+      "noastre",
+      "și",
+      "politicoși",
+      "copii"
+    ],
+    "answers": [
+      ["copiii", "noștri", "sunt", "politicoși", "și", "harnici"],
+      ["copiii", "noștri", "sunt", "harnici", "și", "politicoși"]
+    ],
+    "sentence": "Copiii noștri sunt politicoși și harnici.",
+    "explanation": "«**Os** nossos filhos» leva artigo: [[copiii]]. É masculino e plural, como [[noștri]], [[politicoși]] e [[harnici]]."
+  },
+  {
+    "id": "a2-u02.ex.071",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.lenes", "a2-u02.v.simpatic", "a2-u02.v.meu", "a1-u03.v.frate"],
+      "grammar": ["a2-u02.g.possessivos", "a1-u05.g.adjetivo"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O meu irmão é preguiçoso, mas é muito simpático.",
+    "answers": [
+      "Fratele meu este leneș, dar este foarte simpatic.",
+      "Fratele meu (este|e) leneș, (dar|însă) (este |e |)(foarte|tare) simpatic."
+    ],
+    "explanation": "«Preguiçoso» é [[leneș]]. Antes de um adjetivo, «muito» é [[foarte]]."
+  },
+  {
+    "id": "a2-u02.ex.072",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u02.v.harnic", "a2-u02.v.vesel", "a1-u03.v.bunic", "a2-u02.v.meu"],
+      "grammar": ["a2-u02.g.possessivos", "a1-u11.g.artigo-plural"]
+    },
+    "phrase": {
+      "target": "Bunicii mei sunt harnici și veseli.",
+      "source": "Os meus avós são trabalhadores e alegres."
+    },
+    "alternatives": [],
+    "explanation": "[[Bunicii]] acaba em dois [[i]]: o plural e o artigo. [[Harnici]] e [[veseli]] têm só um, muito leve."
+  },
+  {
+    "id": "a2-u02.ex.073",
+    "type": "reading",
+    "trains": {
+      "vocab": [
+        "a2-u02.v.scund",
+        "a2-u02.v.par",
+        "a2-u02.v.scurt",
+        "a2-u02.v.albastru",
+        "a2-u02.v.harnic",
+        "a2-u02.v.vesel",
+        "a2-u02.v.a-semana",
+        "a2-u02.v.var",
+        "a2-u02.v.unchi"
+      ],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "title": "Publicação da Rita sobre a avó",
+    "paragraphs": [
+      {
+        "target": "Bunica mea are optzeci de ani și locuiește la Porto. Este scundă și are păr scurt și ochi albaștri.",
+        "source": "A minha avó tem oitenta anos e mora no Porto. É baixa e tem cabelo curto e olhos azuis."
+      },
+      {
+        "target": "Este foarte harnică: se trezește la șase și merge la piață pe jos.",
+        "source": "É muito trabalhadora: acorda às seis e vai ao mercado a pé."
+      },
+      {
+        "target": "În vacanță mâncăm des la ea. Unchiul meu aduce vinul, iar verii mei cântă. Bunica este mereu veselă. Eu semăn cu ea!",
+        "source": "Nas férias comemos muitas vezes em casa dela. O meu tio traz o vinho, e os meus primos cantam. A avó está sempre alegre. Eu sou parecida com ela!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Como é a avó da Rita?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Alta, de olhos azuis",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Baixa, de olhos azuis",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Baixa, de cabelo comprido",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "O que faz ela de manhã?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Vai às compras sem apanhar transportes",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Fica na cama até tarde",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Vai de carro ao mercado",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "O que se passa nas férias?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A avó vai a casa da Rita",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Os primos levam o vinho",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "A família junta-se em casa da avó",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "A avó é [[scundă]], «baixa», e tem [[ochi albaștri]]. Vai ao mercado [[pe jos]], «a pé». [[Mâncăm la ea]] é «comemos em casa dela»."
+  },
+  {
+    "id": "a2-u02.ex.074",
+    "type": "freeWriting",
+    "trains": {
+      "vocab": [
+        "a2-u02.v.meu",
+        "a2-u02.v.lung",
+        "a2-u02.v.caprui",
+        "a2-u02.v.vesel",
+        "a2-u02.v.a-semana"
+      ],
+      "grammar": ["a2-u02.g.possessivos", "a1-u05.g.adjetivo"]
+    },
+    "prompt": "A Irina quer conhecer a tua família e os teus amigos. Apresenta-lhe, em romeno, uma pessoa de quem gostas: quem é, que idade tem e onde vive; como é de aspeto; que maneira de ser tem e com quem é parecida.",
+    "minWords": 40,
+    "maxWords": 60,
+    "modelAnswer": {
+      "target": "Sora mea are douăzeci și patru de ani și locuiește la Porto. Este înaltă și are părul lung și ochi căprui. Este veselă și foarte deșteaptă, dar uneori este puțin leneșă. Lucrează la un spital, iar colegii ei sunt simpatici. Seamănă cu mama. Eu semăn cu tata!",
+      "source": "A minha irmã tem vinte e quatro anos e mora no Porto. É alta e tem o cabelo comprido e olhos castanhos. É alegre e muito inteligente, mas às vezes é um pouco preguiçosa. Trabalha num hospital, e os colegas dela são simpáticos. É parecida com a mãe. Eu sou parecido com o pai!"
+    },
+    "checklist": [
+      "Disse quem é a pessoa, com o nome em primeiro lugar, com artigo, e o possessivo depois.",
+      "Disse a idade, com «de» antes de «anos» se for de 20 para cima.",
+      "Pus todos os adjetivos no masculino ou no feminino, conforme a pessoa.",
+      "Os adjetivos do cabelo e dos olhos concordam com o cabelo e com os olhos, e não com a pessoa.",
+      "Contei pelo menos duas coisas do aspeto e duas da maneira de ser."
+    ],
+    "explanation": "Não há uma só resposta certa. Compara com o exemplo o lugar dos possessivos, [[sora mea]] e [[colegii ei]], e a terminação dos adjetivos."
+  },
+  {
+    "id": "a2-u02.ex.075",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u02.v.unchi",
+        "a2-u02.v.matusa",
+        "a2-u02.v.var",
+        "a2-u02.v.parinti",
+        "a2-u02.v.fiica",
+        "a2-u02.v.nepot",
+        "a2-u02.v.tau",
+        "a2-u02.v.lui",
+        "a2-u02.v.ei",
+        "a2-u02.v.lor",
+        "a2-u02.v.nostru",
+        "a2-u02.v.vostru"
+      ],
+      "grammar": ["a2-u02.g.possessivos", "a2-u02.g.dele"]
+    },
+    "pairs": [
+      {
+        "target": "unchiul tău",
+        "source": "o teu tio"
+      },
+      {
+        "target": "mătușa lui",
+        "source": "a tia dele"
+      },
+      {
+        "target": "vărul ei",
+        "source": "o primo dela"
+      },
+      {
+        "target": "părinții lor",
+        "source": "os pais deles"
+      },
+      {
+        "target": "fiica noastră",
+        "source": "a nossa filha"
+      },
+      {
+        "target": "nepotul vostru",
+        "source": "o vosso neto"
+      }
+    ],
+    "explanation": "[[Lui]] é «dele», [[ei]] é «dela» e [[lor]] é «deles». Os outros concordam com o nome."
+  },
+  {
+    "id": "a2-u02.ex.076",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u02.v.sau", "a2-u02.v.fiica"],
+      "grammar": ["a2-u02.g.dele"]
+    },
+    "prompt": "Nuno mănâncă cu fiica sa.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "O Nuno come com a filha dele.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "O Nuno come com a tua filha.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "O Nuno come com a mulher dele.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Sa]] é a forma de [[său]] que concorda com [[fiica]]: «dele», num registo mais formal. A falar, diz-se mais [[fiica lui]]. «Tua» é [[ta]]."
+  },
+  {
+    "id": "a2-u02.ex.077",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u02.v.meu", "a1-u03.v.sora"],
+      "grammar": ["a2-u02.g.possessivos", "a1-u11.g.artigo-plural"]
+    },
+    "template": "Surorile {1} lucrează la Cluj.",
+    "translation": "As minhas irmãs trabalham em Cluj.",
+    "options": [
+      {
+        "id": "a",
+        "text": "mei",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "mea",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "mele",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Surorile]] é feminino e plural: [[mele]]. [[Mei]] é para nomes masculinos, e [[mea]] é para uma só irmã."
+  },
+  {
+    "id": "a2-u02.ex.078",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.matusa", "a2-u02.v.tau", "a2-u02.v.tanar"],
+      "grammar": ["a2-u02.g.possessivos", "a1-u05.g.adjetivo"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "A tua tia é jovem.",
+    "answers": ["Mătușa ta este tânără.", "Mătușa ta (este|e) tânără."],
+    "explanation": "[[Mătușa]] é feminino: [[ta]] e [[tânără]]. [[Nouă]] seria para uma coisa."
+  },
+  {
+    "id": "a2-u02.ex.079",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u02.v.cum-arata", "a2-u02.v.inalt", "a2-u02.v.albastru", "a2-u02.v.tau"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "template": "— Cum {1} sora ta?\n— Este înaltă și are ochi {2}.",
+    "translation": "— Como é a tua irmã?\n— É alta e tem olhos azuis.",
+    "blanks": [
+      {
+        "answers": ["arată", "este", "e"]
+      },
+      {
+        "answers": ["albaștri"]
+      }
+    ],
+    "explanation": "Pelo aspeto, pergunta-se [[cum arată]]. «Azuis» concorda com [[ochi]]: [[albaștri]]."
+  },
+  {
+    "id": "a2-u02.ex.080",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a2-u02.v.var", "a2-u02.v.inalt", "a2-u02.v.simpatic", "a2-u02.v.lenes"],
+      "grammar": []
+    },
+    "transcript": [
+      {
+        "target": "Sofia, cine este băiatul înalt?",
+        "source": "Sofia, quem é o rapaz alto?"
+      },
+      {
+        "target": "Este vărul meu, din Brașov.",
+        "source": "É o meu primo, de Brașov."
+      },
+      {
+        "target": "Este simpatic?",
+        "source": "É simpático?"
+      },
+      {
+        "target": "Da, dar foarte leneș: doarme până la prânz!",
+        "source": "É, mas muito preguiçoso: dorme até ao almoço!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quem é o rapaz?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Um colega da Sofia",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "O irmão da Sofia",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "O primo da Sofia",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "O que diz a Sofia dele?",
+        "options": [
+          {
+            "id": "a",
+            "text": "É pouco simpático",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Acorda muito tarde",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Trabalha muito",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Vărul meu]] é «o meu primo». É [[leneș]], «preguiçoso», porque dorme [[până la prânz]], «até ao almoço»."
+  },
+  {
+    "id": "a2-u02.ex.081",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u02.v.batran"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "lemma": "bătrân",
+    "instruction": "Escreve a forma certa de «velho» para cada pessoa.",
+    "cells": [
+      {
+        "label": "el este",
+        "answers": ["bătrân"]
+      },
+      {
+        "label": "ea este",
+        "answers": ["bătrână"]
+      },
+      {
+        "label": "ei sunt",
+        "answers": ["bătrâni"]
+      },
+      {
+        "label": "ele sunt",
+        "answers": ["bătrâne"]
+      }
+    ],
+    "explanation": "As terminações são as de [[bun]]: nada, [[-ă]], [[-i]], [[-e]]. O [[â]] fica sempre."
+  },
+  {
+    "id": "a2-u02.ex.082",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.lui", "a2-u02.v.harnic", "a1-u03.v.tata"],
+      "grammar": ["a2-u02.g.dele", "a2-u02.g.mama-tata"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Tatăl lui este foarte harnic.",
+    "answers": ["O pai dele é muito trabalhador."],
+    "explanation": "[[Tatăl lui]] é «o pai dele». [[Harnic]] é «trabalhador»."
+  },
+  {
+    "id": "a2-u02.ex.083",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u02.v.vesel", "a2-u02.v.simpatic", "a2-u02.v.tau", "a1-u12.v.prieten"],
+      "grammar": ["a2-u02.g.possessivos", "a1-u05.g.adjetivo"]
+    },
+    "prompt": "As tuas amigas são alegres e simpáticas.",
+    "bank": [
+      "vesele",
+      "tăi",
+      "simpatice",
+      "prietenele",
+      "și",
+      "sunt",
+      "veseli",
+      "prietenii",
+      "tale"
+    ],
+    "answers": [
+      ["prietenele", "tale", "sunt", "vesele", "și", "simpatice"],
+      ["prietenele", "tale", "sunt", "simpatice", "și", "vesele"]
+    ],
+    "sentence": "Prietenele tale sunt vesele și simpatice.",
+    "explanation": "«As tuas amigas» é [[prietenele tale]]. Os adjetivos ficam no plural feminino: [[vesele]], [[simpatice]]."
+  },
+  {
+    "id": "a2-u02.ex.084",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u02.v.scurt", "a2-u02.v.negru", "a2-u02.v.par", "a2-u02.v.ei"],
+      "grammar": ["a2-u02.g.dele"]
+    },
+    "phrase": {
+      "target": "Fratele ei are păr scurt și negru.",
+      "source": "O irmão dela tem cabelo curto e preto."
+    },
+    "alternatives": [],
+    "explanation": "[[Fratele]] leva o artigo no fim, porque vem com [[ei]]. [[Păr]] leva [[ă]]."
+  },
+  {
+    "id": "a2-u02.ex.085",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.a-semana", "a2-u02.v.lor", "a2-u02.v.fiu", "a1-u03.v.bunica"],
+      "grammar": ["a2-u02.g.dele"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O filho deles é parecido com a avó.",
+    "answers": [
+      "Fiul lor seamănă cu bunica.",
+      "(Fiul|Băiatul|Copilul) lor (seamănă|se aseamănă) cu bunica( lui| sa|)."
+    ],
+    "explanation": "«É parecido» é um só verbo: [[seamănă]]. «O filho deles» é [[fiul lor]]."
+  },
+  {
+    "id": "a2-u02.ex.086",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u02.v.parinti", "a2-u02.v.tau"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "template": "Părinții {1} sunt la Lisabona.",
+    "translation": "Os teus pais estão em Lisboa.",
+    "options": [
+      {
+        "id": "a",
+        "text": "tău",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "tăi",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "tale",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Părinții]] é masculino e plural: [[tăi]]. [[Tău]] é para um só, e [[tale]] é para nomes femininos no plural."
+  },
+  {
+    "id": "a2-u02.ex.087",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a2-u02.v.cum-arata",
+        "a2-u02.v.inalt",
+        "a2-u02.v.caprui",
+        "a2-u02.v.batran",
+        "a2-u02.v.vesel",
+        "a2-u02.v.ochi"
+      ],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "transcript": [
+      {
+        "target": "Duarte, cum arată bunicul tău?",
+        "source": "Duarte, como é o teu avô?"
+      },
+      {
+        "target": "Este înalt și are ochi căprui.",
+        "source": "É alto e tem olhos castanhos."
+      },
+      {
+        "target": "Este foarte bătrân?",
+        "source": "É muito velho?"
+      },
+      {
+        "target": "Are nouăzeci de ani, dar este vesel și merge mult pe jos.",
+        "source": "Tem noventa anos, mas é alegre e anda muito a pé."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "De que cor são os olhos do avô?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Castanhos",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Azuis",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Pretos",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "O que diz o Duarte do avô?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Está sempre em casa",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "É baixo",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "É alegre",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Ochi căprui]] são olhos castanhos. O avô é [[vesel]], «alegre», e anda [[pe jos]], «a pé»."
+  },
+  {
+    "id": "a2-u02.ex.088",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.verisoara", "a2-u02.v.lung", "a2-u02.v.par"],
+      "grammar": ["a2-u02.g.possessivos", "a1-u05.g.adjetivo"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "A minha prima tem cabelo comprido.",
+    "answers": ["Verișoara mea are păr lung.", "(Verișoara|Vara) mea are (păr|părul) lung."],
+    "explanation": "[[Lung]] concorda com [[păr]], que é masculino, e não com a prima."
+  },
+  {
+    "id": "a2-u02.ex.089",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u02.v.harnic",
+        "a2-u02.v.lenes",
+        "a2-u02.v.politicos",
+        "a2-u02.v.destept",
+        "a2-u02.v.scund",
+        "a2-u02.v.vesel"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "harnic",
+        "source": "trabalhador"
+      },
+      {
+        "target": "leneș",
+        "source": "preguiçoso"
+      },
+      {
+        "target": "politicos",
+        "source": "bem-educado"
+      },
+      {
+        "target": "deștept",
+        "source": "inteligente"
+      },
+      {
+        "target": "scund",
+        "source": "baixo"
+      },
+      {
+        "target": "vesel",
+        "source": "alegre"
+      }
+    ],
+    "explanation": "[[Harnic]] é «trabalhador» e [[leneș]] é «preguiçoso». [[Politicos]] é «bem-educado», e não «político»."
+  },
+  {
+    "id": "a2-u02.ex.090",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u02.v.meu", "a1-u03.v.tata", "a1-u03.v.mama"],
+      "grammar": ["a2-u02.g.mama-tata", "a2-u02.g.possessivos"]
+    },
+    "template": "{1} meu este înalt, iar {2} mea este scundă.",
+    "translation": "O meu pai é alto, e a minha mãe é baixa.",
+    "blanks": [
+      {
+        "answers": ["Tatăl"]
+      },
+      {
+        "answers": ["mama"]
+      }
+    ],
+    "explanation": "Com possessivo, «o pai» é [[tatăl]], com [[-l]]. «A minha mãe» é [[mama mea]]."
+  },
+  {
+    "id": "a2-u02.ex.091",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u02.v.ei", "a2-u02.v.simpatic", "a1-u12.v.prieten"],
+      "grammar": ["a2-u02.g.dele", "a1-u05.g.adjetivo"]
+    },
+    "prompt": "Os amigos dela são muito simpáticos.",
+    "bank": ["lui", "simpatici", "ei", "prietenii", "foarte", "prieteni", "sunt", "simpatice"],
+    "answers": [["prietenii", "ei", "sunt", "foarte", "simpatici"]],
+    "sentence": "Prietenii ei sunt foarte simpatici.",
+    "explanation": "«Dela» é [[ei]], depois do nome com artigo: [[prietenii ei]]. O adjetivo é [[simpatici]], no masculino plural."
+  },
+  {
+    "id": "a2-u02.ex.092",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.unchi", "a2-u02.v.lor", "a2-u02.v.politicos"],
+      "grammar": ["a2-u02.g.dele"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Unchiul lor este un om politicos.",
+    "answers": [
+      "O tio deles é um homem bem-educado.",
+      "O tio (deles|delas) é um homem (bem-educado|educado).",
+      "O tio (deles|delas) é uma pessoa (bem-educada|educada)."
+    ],
+    "explanation": "[[Lor]] é «deles» ou «delas». [[Politicos]] é «bem-educado», e não «político»."
+  },
+  {
+    "id": "a2-u02.ex.093",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u02.v.nostru"],
+      "grammar": ["a2-u02.g.possessivos"]
+    },
+    "lemma": "nostru",
+    "instruction": "Escreve a forma de «nosso» que concorda com cada nome.",
+    "cells": [
+      {
+        "label": "fratele",
+        "answers": ["nostru"]
+      },
+      {
+        "label": "sora",
+        "answers": ["noastră"]
+      },
+      {
+        "label": "frații",
+        "answers": ["noștri"]
+      },
+      {
+        "label": "surorile",
+        "answers": ["noastre"]
+      }
+    ],
+    "explanation": "As duas formas femininas levam «[[oa]]»: [[noastră]], [[noastre]]. O plural masculino leva [[ș]]: [[noștri]]."
+  },
+  {
+    "id": "a2-u02.ex.094",
+    "type": "reading",
+    "trains": {
+      "vocab": [
+        "a2-u02.v.scund",
+        "a2-u02.v.negru",
+        "a2-u02.v.lung",
+        "a2-u02.v.par",
+        "a2-u02.v.destept",
+        "a2-u02.v.ei",
+        "a2-u02.v.parinti",
+        "a2-u02.v.vesel",
+        "a2-u02.v.harnic"
+      ],
+      "grammar": ["a2-u02.g.dele", "a1-u05.g.adjetivo"]
+    },
+    "title": "Mensagem da Irina sobre uma amiga",
+    "paragraphs": [
+      {
+        "target": "Am o prietenă la București. Este scundă și are părul lung și negru.",
+        "source": "Tenho uma amiga em Bucareste. É baixa e tem o cabelo comprido e preto."
+      },
+      {
+        "target": "Este foarte deșteaptă și vorbește engleză, franceză și portugheză. Părinții ei sunt profesori, iar sora ei este doctoriță.",
+        "source": "É muito inteligente e fala inglês, francês e português. Os pais dela são professores, e a irmã dela é médica."
+      },
+      {
+        "target": "Dimineața nu este harnică: se trezește la zece! Dar este veselă și are mulți prieteni.",
+        "source": "De manhã não é trabalhadora: acorda às dez! Mas é alegre e tem muitos amigos."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Como é a amiga da Irina?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Alta, de cabelo preto",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Baixa, de cabelo louro",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Baixa, de cabelo preto",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quem trabalha na área da saúde?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A irmã da amiga",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "A mãe da amiga",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "A amiga",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Qual destas frases é verdadeira?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tem poucos amigos.",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Sabe três línguas estrangeiras.",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Gosta de acordar cedo.",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "A amiga é [[scundă]] e tem [[părul lung și negru]]. [[Sora ei]], «a irmã dela», é médica. Fala inglês, francês e português."
+  },
+  {
+    "id": "a2-u02.ex.095",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u02.v.var", "a2-u02.v.a-semana", "a2-u02.v.lui", "a1-u03.v.tata"],
+      "grammar": ["a2-u02.g.dele", "a2-u02.g.mama-tata"]
+    },
+    "phrase": {
+      "target": "Vărul meu seamănă cu tatăl lui.",
+      "source": "O meu primo é parecido com o pai dele."
+    },
+    "alternatives": [],
+    "explanation": "[[Seamănă]] tem «[[ea]]» no meio e [[ă]] no fim. Com [[lui]], «o pai» é [[tatăl]]."
+  },
+  {
+    "id": "a2-u02.ex.096",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u02.v.ochi", "a2-u02.v.lui", "a2-u02.v.albastru"],
+      "grammar": ["a2-u02.g.dele", "a1-u05.g.adjetivo"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Os olhos dele são azuis.",
+    "answers": ["Ochii lui sunt albaștri.", "Ochii (lui|săi) sunt albaștri."],
+    "explanation": "Com possessivo, «os olhos» leva artigo: [[ochii lui]]. «Azuis» é [[albaștri]], com [[ș]]."
+  },
+  {
+    "id": "a2-u02.ex.097",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u02.v.vesel", "a2-u02.v.lenes", "a2-u02.v.tau", "a1-u03.v.frate"],
+      "grammar": []
+    },
+    "prompt": "Cum este fratele tău?",
+    "promptSide": "target",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Este acasă, în bucătărie.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Este vesel, dar puțin leneș.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Are o chitară nouă.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Cum este?]] pergunta pela maneira de ser: «é alegre, mas um pouco preguiçoso». As outras dizem onde está e o que tem."
+  },
+  {
+    "id": "a2-u02.ex.098",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u02.v.batran", "a2-u02.v.ei", "a1-u03.v.bunica"],
+      "grammar": ["a2-u02.g.dele", "a1-u05.g.adjetivo"]
+    },
+    "template": "Bunica ei este foarte {1}.",
+    "translation": "A avó dela é muito velha.",
+    "options": [
+      {
+        "id": "a",
+        "text": "bătrână",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "bătrân",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "veche",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Bunica]] é feminino: [[bătrână]]. [[Veche]] é só para as coisas."
+  }
+]
