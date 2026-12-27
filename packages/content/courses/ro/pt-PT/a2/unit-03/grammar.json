@@ -6,7 +6,7 @@
     "explanation": [
       "A primeira palavra diz quem fez, e a segunda diz o que se fez. Fazem falta as duas: [[am mâncat]] é «comi».",
       "[[Am]], [[ai]] e [[au]] são iguais às formas de [[a avea]], «ter». As outras três são mais curtas: «[[a]]» em vez de [[are]], [[am]] em vez de [[avem]], [[ați]] em vez de [[aveți]].",
-      "[[Am lucrat]] serve para [[eu]] e para [[noi]]. Se a conversa não mostrar de quem se fala, põe o pronome: [[noi am lucrat]].",
+      "[[Am lucrat]] serve para [[eu]] e para [[noi]]. Se a conversa não mostrar de quem se fala, põe o pronome: [[noi am lucrat]]. E [[ați lucrat]] serve também para [[dumneavoastră]]: «o senhor trabalhou».",
       "O particípio fica igual para um homem, uma mulher ou várias pessoas: [[Ana a lucrat]], [[ei au lucrat]]."
     ],
     "comparison": "Parece «**tenho trabalhado**», mas esse tempo fala de uma coisa que ainda se repete. O romeno diz com duas palavras o que nós dizemos com uma: «**trabalhei**», «trabalhaste», «trabalhou».",
@@ -19,7 +19,7 @@
           ["[[tu]]", "[[ai lucrat]]", "trabalhaste"],
           ["[[el]], [[ea]]", "[[a lucrat]]", "trabalhou"],
           ["[[noi]]", "[[am lucrat]]", "trabalhámos"],
-          ["[[voi]], [[dumneavoastră]]", "[[ați lucrat]]", "vocês trabalharam, o senhor trabalhou"],
+          ["[[voi]]", "[[ați lucrat]]", "vocês trabalharam"],
           ["[[ei]], [[ele]]", "[[au lucrat]]", "trabalharam"]
         ]
       },

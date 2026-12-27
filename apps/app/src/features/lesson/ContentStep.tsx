@@ -10,7 +10,7 @@ import { RichText } from '../../components/RichText.tsx';
 import { TargetText } from '../../components/TargetText.tsx';
 import { refsOfForms, useCourse, useUnits } from '../course/content.ts';
 import { GrammarNoteBody } from '../grammar/GrammarNoteScreen.tsx';
-import { ListenButtons, VoiceNotice } from '../speech/ListenButtons.tsx';
+import { ListenButtons, ListenIcon, SpeechMessage, VoiceNotice } from '../speech/ListenButtons.tsx';
 import { useSpeech } from '../speech/speech.ts';
 import { WordFormList, WordNotes } from '../words/WordDetails.tsx';
 import { ReportLink } from './ReportLink.tsx';
@@ -120,7 +120,6 @@ function VocabList({ items }: { items: readonly VocabItem[] }) {
 /** Formas novas de palavras que já se conhecem, muitas delas de unidades anteriores. */
 function FormsStep({ id, entries }: { id: string; entries: readonly NewForm[] }) {
   const { i18n } = useLingui();
-  const { source } = useCourseLanguage();
   const { refs } = useCourse();
   // A rota da lição já as carregou, mesmo que não estejam abertas.
   const units = useUnits(refsOfForms(refs, entries));
@@ -134,42 +133,58 @@ function FormsStep({ id, entries }: { id: string; entries: readonly NewForm[] })
       <h1 className="font-strong mb-4">{i18n._('step.forms', { count: found.length })}</h1>
       <ul className="border-ink border-t-2">
         {found.map(({ entry, word }) => (
-          <li key={entry.id} className="border-rule @container border-b pt-4 pb-5">
-            {/* Uma só forma fica ao lado da palavra: vê-se logo o que mudou, e o passo é bem mais curto. */}
-            <div
-              className={
-                Object.keys(entry.forms).length === 1
-                  ? 'grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] items-end gap-x-6'
-                  : ''
-              }
-            >
-              <div className="@container">
-                <TargetText as="h2" size="index" text={word.marks?.target ?? word.target} />
-                <p lang={source} className="text-ink-soft">
-                  {word.translations.join(', ')}
-                </p>
-              </div>
-              <WordFormList item={entry} isCompact />
-            </div>
-            <ListenButtons
-              text={Object.values(entry.forms)}
-              whenMissing="hide"
-              about={{ text: Object.values(entry.forms).join(', '), side: 'target' }}
-            />
-            {entry.examples.length > 0 && (
-              <ul className="mt-3 flex flex-col gap-3">
-                {entry.examples.map((example) => (
-                  <li key={example.target}>
-                    <PhraseLine phrase={example} size="index" />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </li>
+          <NewFormRow key={entry.id} entry={entry} word={word} />
         ))}
       </ul>
       <VoiceNotice />
     </ContentFrame>
+  );
+}
+
+function NewFormRow({
+  entry: { forms, marks, examples },
+  word,
+}: {
+  entry: NewForm;
+  word: VocabItem;
+}) {
+  const { source } = useCourseLanguage();
+  const speech = useSpeech();
+  const texts = Object.values(forms);
+  return (
+    <li className="border-rule @container border-b pt-4 pb-5">
+      <div className="flex items-end gap-2">
+        {/* Uma só forma fica ao lado da palavra: vê-se logo o que mudou, e o passo é bem mais curto. */}
+        <div
+          className={`min-w-0 flex-1 ${
+            texts.length === 1
+              ? 'grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] items-end gap-x-6'
+              : ''
+          }`}
+        >
+          <div className="@container">
+            <TargetText as="h2" size="index" text={word.marks?.target ?? word.target} />
+            <p lang={source} className="text-ink-soft">
+              {word.translations.join(', ')}
+            </p>
+          </div>
+          <WordFormList item={{ forms, marks }} isCompact />
+        </div>
+        <span className="-mr-[min(0.75rem,var(--spacing-gutter))] shrink-0">
+          <ListenIcon text={texts} speech={speech} />
+        </span>
+      </div>
+      <SpeechMessage status={speech.hasFailed ? 'failed' : 'ready'} />
+      {examples.length > 0 && (
+        <ul className="mt-3 flex flex-col gap-3">
+          {examples.map((example) => (
+            <li key={example.target}>
+              <PhraseLine phrase={example} size="index" />
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
   );
 }
 

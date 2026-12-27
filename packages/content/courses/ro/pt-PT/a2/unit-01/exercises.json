@@ -1702,8 +1702,8 @@
     "prompt": "Eu acordo cedo e tu acordas tarde.",
     "answers": [
       "Eu mă trezesc devreme, iar tu te trezești târziu.",
-      "(Eu )mă (trezesc|scol|deștept) devreme, (iar|și) tu te (trezești|scoli|deștepți) târziu.",
-      "(Eu )mă (trezesc|scol|deștept) devreme, (iar|și) tu târziu."
+      "(Eu )mă (trezesc|scol|deștept) devreme(, iar| și) tu te (trezești|scoli|deștepți) târziu.",
+      "(Eu )mă (trezesc|scol|deștept) devreme(, iar| și) tu târziu."
     ],
     "explanation": "Comparam-se duas pessoas: «e» é [[iar]], e [[și]] também serve. Cada verbo leva o seu pronome: [[mă]] com [[eu]], [[te]] com [[tu]]."
   },

@@ -138,7 +138,13 @@ export function gradeExercise(
     }
     case 'inflection': {
       const { texts } = responseTo(exercise.type, response);
-      return overall(exercise.cells.map(({ answers }, i) => write(texts[i] ?? '', answers)));
+      return overall(
+        exercise.cells.map(({ answers, label, labelSide }, i) => {
+          const given = texts[i] ?? '';
+          const form = labelSide === 'target' ? withoutLabel(given, label) : given;
+          return { ...write(form, answers), given };
+        }),
+      );
     }
     case 'matchPairs': {
       const { matches } = responseTo(exercise.type, response);
@@ -168,6 +174,16 @@ export function gradeExercise(
       return overall(best.filter((field) => field !== undefined).slice(0, 1));
     }
   }
+}
+
+/** «eu am lucrat» numa linha que já diz «eu»: escrever também a pessoa não é um erro. */
+function withoutLabel(given: string, label: string): string {
+  const words = given.trim().split(/\s+/);
+  const own = label.split(/\s+/);
+  const isRepeated =
+    words.length > own.length &&
+    own.every((word, i) => word.toLowerCase() === words[i]?.toLowerCase());
+  return isRepeated ? words.slice(own.length).join(' ') : given;
 }
 
 const BEST_FIRST: readonly AnswerResult[] = ['correct', 'almost', 'wrong'];

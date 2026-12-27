@@ -1441,7 +1441,7 @@
     "prompt": "O pai está no escritório e a mãe está na cozinha. (em família)",
     "answers": [
       "Tata este la birou, iar mama este în bucătărie.",
-      "(Tata|Tatăl meu) (este|e) (la|în) birou, (iar|și) (mama|mama mea) (este |e |)(în|la) bucătărie."
+      "(Tata|Tatăl meu) (este|e) (la|în) birou(, iar| și) (mama|mama mea) (este |e |)(în|la) bucătărie."
     ],
     "explanation": "Em família, basta [[tata]] e [[mama]]. Para comparar duas pessoas, «e» é [[iar]]; [[și]] também serve."
   },

@@ -361,6 +361,31 @@ describe('ditado e fala', () => {
   });
 });
 
+describe('quadro de formas', () => {
+  const exercise = make({
+    type: 'inflection',
+    lemma: 'a lucra',
+    instruction: 'Escreve o passado.',
+    cells: [
+      { label: 'eu', answers: ['am lucrat'] },
+      { label: 'plural', labelSide: 'source', answers: ['case'] },
+    ],
+  });
+  const answer = (...texts: string[]) => grade(exercise, { type: 'inflection', texts });
+
+  it('aceita a resposta com a pessoa que já está no rótulo, e mostra-a sem ela', () => {
+    const { result, fields } = answer(' Eu  am lucrat', 'case');
+    expect(result).toBe('correct');
+    expect(fields[0]).toMatchObject({ given: ' Eu  am lucrat', answer: 'am lucrat' });
+    expect(answer('eu am lucrât', 'case').result).toBe('wrong');
+  });
+
+  it('não aceita outra pessoa, nem um rótulo na língua de origem', () => {
+    expect(answer('tu am lucrat', 'case').result).toBe('wrong');
+    expect(answer('am lucrat', 'plural case').result).toBe('wrong');
+  });
+});
+
 describe('ler um texto', () => {
   const question = (id: string, right: string) => ({
     id,

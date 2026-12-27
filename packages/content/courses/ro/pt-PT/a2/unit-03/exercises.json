@@ -1181,7 +1181,8 @@
       "Já não tenho dinheiro.",
       "(Eu )já não tenho (mais |)dinheiro.",
       "(Eu )não tenho mais dinheiro.",
-      "(Eu )(fiquei|estou) sem dinheiro."
+      "(Eu )(fiquei|estou) sem dinheiro.",
+      "(Eu )já não tenho dinheiro nenhum."
     ],
     "explanation": "[[Nu mai]] é «já não». [[Bani]], no plural, é «dinheiro»."
   },
@@ -2026,7 +2027,9 @@
       "(Então|Nessa altura|Nesse momento|Aí)(,|) (eu |)(percebi|compreendi|entendi).",
       "(Então|Nessa altura|Nesse momento|Aí)(,|) (nós |)(percebemos|compreendemos|entendemos).",
       "Foi (então|nessa altura|nesse momento|aí) que (eu |)(percebi|compreendi|entendi).",
-      "Foi (então|nessa altura|nesse momento|aí) que (nós |)(percebemos|compreendemos|entendemos)."
+      "Foi (então|nessa altura|nesse momento|aí) que (nós |)(percebemos|compreendemos|entendemos).",
+      "(Então|Nessa altura|Nesse momento|Aí) é que (eu |)(percebi|compreendi|entendi).",
+      "(Então|Nessa altura|Nesse momento|Aí) é que (nós |)(percebemos|compreendemos|entendemos)."
     ],
     "explanation": "[[Atunci]] é «então» ou «nessa altura». [[Înțeles]] vem de [[a înțelege]]."
   },
@@ -2360,9 +2363,9 @@
     "prompt": "Anteontem eu cozinhei e a Ana trouxe vinho.",
     "answers": [
       "Alaltăieri eu am gătit, iar Ana a adus vin.",
-      "Alaltăieri (eu |)am (gătit|făcut mâncare), (iar|și) Ana a adus vin.",
-      "(Eu )am (gătit|făcut mâncare) alaltăieri, (iar|și) Ana a adus vin.",
-      "Eu alaltăieri am (gătit|făcut mâncare), (iar|și) Ana a adus vin."
+      "Alaltăieri (eu |)am (gătit|făcut mâncare)(, iar| și) Ana a adus vin.",
+      "(Eu )am (gătit|făcut mâncare) alaltăieri(, iar| și) Ana a adus vin.",
+      "Eu alaltăieri am (gătit|făcut mâncare)(, iar| și) Ana a adus vin."
     ],
     "explanation": "Comparam-se duas pessoas: «e» é [[iar]], e [[și]] também serve. «Trouxe» é [[a adus]]."
   },
@@ -2707,7 +2710,7 @@
         ]
       }
     ],
-    "explanation": "[[Până la prânz]] é «até à hora do almoço». O jogo foi [[prost]], mas o Matei esteve [[vesel]]. No domingo, ela cozinhou: [[am gătit]]."
+    "explanation": "[[Până la prânz]] é «até à hora do almoço». [[Meciul a fost prost]] é «o jogo foi fraco», e [[a fost foarte vesel]], «esteve muito alegre». No domingo, ela cozinhou: [[am gătit]]."
   },
   {
     "id": "a2-u03.ex.097",

@@ -109,7 +109,8 @@ export function VoiceNotice() {
 }
 
 interface ListenIconProps {
-  text: string;
+  /** Uma lista lê-se com uma pausa entre as falas. */
+  text: string | readonly string[];
   speech: Speech;
   /** Posição da fala, num som partilhado por várias. */
   line?: number;
@@ -119,7 +120,8 @@ interface ListenIconProps {
 export function ListenIcon({ text, speech, line = 0 }: ListenIconProps) {
   const { i18n } = useLingui();
   const { playing, speak } = speech;
-  const status = useSoundStatus([text]);
+  const texts = typeof text === 'string' ? [text] : text;
+  const status = useSoundStatus(texts);
   const key = String(line);
   if (status === 'missing') return null;
   return (
@@ -129,11 +131,11 @@ export function ListenIcon({ text, speech, line = 0 }: ListenIconProps) {
       isDisabled={status === 'waiting'}
       isPlaying={playing?.key === key}
       onPress={() => {
-        speak([text], 'normal', key);
+        speak(texts, 'normal', key);
       }}
     >
       <span className="sr-only">{i18n._('action.listen')}</span>
-      <About text={text} side="target" />
+      <About text={texts.join(', ')} side="target" />
     </Button>
   );
 }
