@@ -6,7 +6,7 @@
     "explanation": [
       "Antes do possessivo, o nome leva sempre o artigo: [[telefon]] é «telemóvel», e «o meu telemóvel» só pode ser [[telefonul meu]]. «Um amigo meu» diz-se de outra maneira, que vem mais tarde.",
       "Os neutros fazem como nos adjetivos: masculino no singular, [[biletul meu]], e feminino no plural, [[biletele mele]].",
-      "Depois de [[în]], [[la]] ou [[pentru]], o nome de uma coisa ou de um lugar, quando está sozinho, não leva artigo: [[în cameră]]. Com o possessivo, leva-o sempre: [[în camera mea]], [[la prietenii mei]].",
+      "Depois de [[în]], [[la]] ou [[pentru]], o nome de uma coisa ou de um lugar, quando está sozinho, não leva artigo: [[în cameră]]. Com o possessivo, leva-o sempre: [[în camera mea]], [[la școala noastră]]. Com pessoas, [[la]] é «em casa de»: [[la prietenii mei]], «em casa dos meus amigos».",
       "Se houver também um adjetivo, costuma vir no fim: [[telefonul meu nou]]."
     ],
     "comparison": "Nós dizemos «**o meu** irmão», com o artigo e o possessivo antes. Em romeno, vêm os dois depois: [[fratele meu]]. A concordância é a nossa: o que conta é a coisa, e não o dono. Um homem também diz [[sora mea]], tal como nós dizemos «a **minha** irmã».",
@@ -101,18 +101,10 @@
         "caption": "[[Său]] concorda com o nome",
         "headers": ["Em português", "Mais formal", "A falar"],
         "rows": [
-          ["o irmão dele, o irmão dela", "[[fratele său]]", "[[fratele lui]], [[fratele ei]]"],
-          ["a irmã dele, a irmã dela", "[[sora sa]]", "[[sora lui]], [[sora ei]]"],
-          [
-            "os amigos dele, os amigos dela",
-            "[[prietenii săi]]",
-            "[[prietenii lui]], [[prietenii ei]]"
-          ],
-          [
-            "as amigas dele, as amigas dela",
-            "[[prietenele sale]]",
-            "[[prietenele lui]], [[prietenele ei]]"
-          ]
+          ["o irmão dele / dela", "[[fratele său]]", "[[fratele lui]], [[fratele ei]]"],
+          ["a irmã dele / dela", "[[sora sa]]", "[[sora lui]], [[sora ei]]"],
+          ["os amigos dele / dela", "[[prietenii săi]]", "[[prietenii lui]], [[prietenii ei]]"],
+          ["as amigas dele / dela", "[[prietenele sale]]", "[[prietenele lui]], [[prietenele ei]]"]
         ]
       }
     ],
@@ -151,14 +143,14 @@
   {
     "id": "a2-u02.g.mama-tata",
     "title": "[[Mama mea]], [[tatăl meu]]: a mãe e o pai",
-    "summary": "«A minha mãe» é [[mama mea]] e «o meu pai» é [[tatăl meu]]. Em família, [[mama]] e [[tata]] sozinhos já querem dizer «a minha mãe» e «o meu pai».",
+    "summary": "«A minha mãe» é [[mama mea]] e «o meu pai» é [[tatăl meu]]. Quando falas dos teus pais, [[mama]] e [[tata]] sozinhos já querem dizer «a minha mãe» e «o meu pai».",
     "explanation": [
-      "[[Tată]] tem duas formas com artigo. Com possessivo usa-se [[tatăl]]: [[tatăl meu]], [[tatăl tău]], [[tatăl ei]]. Sozinho, em família, diz-se [[tata]].",
+      "[[Tată]] tem duas formas com artigo. Com possessivo usa-se [[tatăl]]: [[tatăl meu]], [[tatăl tău]], [[tatăl ei]]. Sozinho, quando é o teu pai, diz-se [[tata]].",
       "[[Mama]] serve para os dois casos: [[Mama este acasă]], [[Mama mea este acasă]].",
       "Com os avós é igual: [[Bunica este la noi]] é «a minha avó está em nossa casa».",
       "Sem artigo, [[mamă]] e [[tată]] servem para chamar: [[Mamă, unde ești?]] E também para dizer que alguém é mãe ou pai: [[Radu este tată]]."
     ],
-    "comparison": "Nós fazemos o mesmo: em casa, «a mãe» é a nossa, e ninguém pergunta de quem. A diferença está no pai: sozinho é [[tata]], mas com possessivo passa a [[tatăl]].",
+    "comparison": "Nós fazemos o mesmo em casa: «a mãe» é a nossa, e ninguém pergunta de quem. Em romeno, isto vale também com pessoas de fora: [[Mama este acasă]], dito a um amigo, é «a minha mãe está em casa». E o pai muda: sozinho é [[tata]], com possessivo é [[tatăl]].",
     "tables": [
       {
         "caption": "Com e sem possessivo",

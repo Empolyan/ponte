@@ -538,7 +538,7 @@ Palavras-chave: _a se trezi_ «acordar», _a se spăla_ «lavar-se», _a se îmb
 - Consigo descrever o aspeto e a maneira de ser de alguém. (Falar)
 - Consigo fazer e responder a perguntas sobre a família e os amigos. (Interagir)
 - Consigo perceber a descrição de uma pessoa num texto curto. (Ler)
-- Consigo apresentar uma pessoa de que gosto em 50 palavras. (Escrever)
+- Consigo apresentar uma pessoa de quem gosto em 50 palavras. (Escrever)
 
 **Vocabulário.** Família alargada, aspeto físico e personalidade.
 

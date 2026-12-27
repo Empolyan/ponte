@@ -1584,7 +1584,7 @@
       "source": "A minha mãe tem olhos castanhos."
     },
     "alternatives": [],
-    "explanation": "[[Căprui]] tem duas sílabas, com a força no «u»: «că-PRUI»."
+    "explanation": "[[Mama]], sozinho, já é «a minha mãe». [[Ochi]] acaba num «i» muito leve."
   },
   {
     "id": "a2-u02.ex.063",
@@ -1939,7 +1939,7 @@
     },
     "checklist": [
       "Disse quem é a pessoa com o artigo no fim e o possessivo depois, como em «sora mea».",
-      "Disse a idade, com «de» antes de «anos» se for de 20 para cima.",
+      "Disse a idade, com «de» antes de «ani» se for de 20 para cima.",
       "Pus os adjetivos que falam da pessoa no masculino ou no feminino, conforme a pessoa.",
       "Os adjetivos do cabelo e dos olhos concordam com o cabelo e com os olhos, e não com a pessoa.",
       "Contei pelo menos duas coisas do aspeto e duas da maneira de ser."
@@ -2061,7 +2061,7 @@
     "direction": "sourceToTarget",
     "prompt": "A tua tia é jovem.",
     "answers": ["Mătușa ta este tânără.", "Mătușa ta (este|e) tânără."],
-    "explanation": "[[Mătușa]] é feminino: [[ta]] e [[tânără]]. [[Nouă]] não fala da idade."
+    "explanation": "[[Mătușa]] é feminino: [[ta]] e [[tânără]]. [[Nouă]] não se diz da idade de uma pessoa."
   },
   {
     "id": "a2-u02.ex.079",
