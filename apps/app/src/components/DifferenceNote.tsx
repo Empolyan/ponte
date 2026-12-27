@@ -18,9 +18,10 @@ export function DifferenceNote({
   /** A palavra a mais está riscada mesmo ao lado: não é preciso escrevê-la. */
   isExtraStruck?: boolean;
 }) {
+  // Uma palavra que falhou em dois sítios diz-se uma vez.
   const list = (found: readonly WordDifference[]): ReactNode =>
-    found.map(({ word, index }, position) => (
-      <Fragment key={index}>
+    [...new Set(found.map(({ word }) => word))].map((word, position) => (
+      <Fragment key={word}>
         {position > 0 && ', '}
         <SideText text={word} side={side} />
       </Fragment>

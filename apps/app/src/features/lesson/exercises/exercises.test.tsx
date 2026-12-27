@@ -135,6 +135,18 @@ describe('onde está o erro', () => {
     expect(within(status).getByText('o', { selector: '[lang="ro"]' })).toBeInTheDocument();
   });
 
+  it('uma palavra que falhou duas vezes diz-se uma vez', async () => {
+    const unit = testUnit('toTarget');
+    const answers = ['Radu se grăbește și nu se piaptănă.'];
+    const exercises = unit.exercises.map((exercise) =>
+      exercise.id === samples.toTarget.id ? { ...samples.toTarget, answers } : exercise,
+    );
+    await renderLesson({ ...unit, exercises });
+    await type('A tua resposta', 'radu grăbește și nu piaptănă{Enter}');
+    expect(marked()).toEqual(['se', 'se']);
+    expect(result()).toHaveTextContent('Repara em: se.');
+  });
+
   it('serve ao português, com as palavras seguidas num só destaque', async () => {
     await renderLesson(testUnit('toSource'));
     await type('A tua resposta', 'eu tenho irmã{Enter}');
@@ -630,4 +642,28 @@ it('cada exercício tem o id e o texto em «Reportar erro», sem marcas nem a re
   await type('A tua resposta', 'xyz segredo{Enter}');
   expect(report()).toMatchObject({ item: samples.toTarget.id });
   expect(JSON.stringify(report())).not.toContain('segredo');
+});
+
+describe('quadros', () => {
+  const withLemma = (lemma: string) => {
+    const unit = testUnit('inflection');
+    return {
+      ...unit,
+      exercises: unit.exercises.map((exercise) =>
+        exercise.type === 'inflection' ? { ...exercise, lemma } : exercise,
+      ),
+    };
+  };
+
+  it('uma palavra só aparece em grande', async () => {
+    await renderLesson(withLemma('a fi'));
+    expect(screen.getByText('a fi')).toBeVisible();
+  });
+
+  it('uma lista que os campos já dizem não se repete em grande', async () => {
+    await renderLesson(withLemma('eu, tu'));
+    expect(screen.queryByText('eu,')).toBeNull();
+    expect(screen.queryByText(/eu, tu/)).toBeNull();
+    expect(screen.getByRole('textbox', { name: 'eu' })).toBeVisible();
+  });
 });
