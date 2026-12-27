@@ -1,0 +1,593 @@
+[
+  {
+    "id": "a2-u03.l1",
+    "title": "Ontem trabalhei",
+    "goal": "Dizer o que fizeste ontem e na semana passada.",
+    "minutes": 11,
+    "steps": [
+      {
+        "id": "a2-u03.l1.s01",
+        "type": "vocab",
+        "items": ["a2-u03.v.ieri", "a2-u03.v.aseara", "a2-u03.v.weekend", "a2-u03.v.toata-ziua"]
+      },
+      {
+        "id": "a2-u03.l1.s02",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.001"
+      },
+      {
+        "id": "a2-u03.l1.s03",
+        "type": "grammar",
+        "note": "a2-u03.g.perfeito"
+      },
+      {
+        "id": "a2-u03.l1.s04",
+        "type": "forms",
+        "items": [
+          "a2-u03.f.a-lucra",
+          "a2-u03.f.a-manca",
+          "a2-u03.f.a-cumpara",
+          "a2-u03.f.a-asculta",
+          "a2-u03.f.a-invata",
+          "a2-u03.f.a-sta"
+        ]
+      },
+      {
+        "id": "a2-u03.l1.s05",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.002"
+      },
+      {
+        "id": "a2-u03.l1.s06",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.003"
+      },
+      {
+        "id": "a2-u03.l1.s07",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.004"
+      },
+      {
+        "id": "a2-u03.l1.s08",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.005"
+      },
+      {
+        "id": "a2-u03.l1.s09",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.006"
+      },
+      {
+        "id": "a2-u03.l1.s10",
+        "type": "vocab",
+        "items": ["a2-u03.v.trecut", "a2-u03.v.alaltaieri"]
+      },
+      {
+        "id": "a2-u03.l1.s11",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.007"
+      },
+      {
+        "id": "a2-u03.l1.s12",
+        "type": "dialogue",
+        "dialogue": "a2-u03.d.ontem"
+      },
+      {
+        "id": "a2-u03.l1.s13",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.008"
+      },
+      {
+        "id": "a2-u03.l1.s14",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.009"
+      },
+      {
+        "id": "a2-u03.l1.s15",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.010"
+      },
+      {
+        "id": "a2-u03.l1.s16",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.011"
+      },
+      {
+        "id": "a2-u03.l1.s17",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.012"
+      },
+      {
+        "id": "a2-u03.l1.s18",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.013"
+      },
+      {
+        "id": "a2-u03.l1.s19",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.014"
+      }
+    ]
+  },
+  {
+    "id": "a2-u03.l2",
+    "title": "Li, falei, fiz",
+    "goal": "Contar uma festa: quem veio e o que fizeram.",
+    "minutes": 12,
+    "steps": [
+      {
+        "id": "a2-u03.l2.s01",
+        "type": "grammar",
+        "note": "a2-u03.g.participio"
+      },
+      {
+        "id": "a2-u03.l2.s02",
+        "type": "forms",
+        "items": [
+          "a2-u03.f.a-citi",
+          "a2-u03.f.a-vorbi",
+          "a2-u03.f.a-veni",
+          "a2-u03.f.a-dormi",
+          "a2-u03.f.a-plati",
+          "a2-u03.f.a-cobori"
+        ]
+      },
+      {
+        "id": "a2-u03.l2.s03",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.015"
+      },
+      {
+        "id": "a2-u03.l2.s04",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.016"
+      },
+      {
+        "id": "a2-u03.l2.s05",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.017"
+      },
+      {
+        "id": "a2-u03.l2.s06",
+        "type": "forms",
+        "items": [
+          "a2-u03.f.a-fi",
+          "a2-u03.f.a-avea",
+          "a2-u03.f.a-face",
+          "a2-u03.f.a-bea",
+          "a2-u03.f.a-vedea",
+          "a2-u03.f.a-sti"
+        ]
+      },
+      {
+        "id": "a2-u03.l2.s07",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.018"
+      },
+      {
+        "id": "a2-u03.l2.s08",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.019"
+      },
+      {
+        "id": "a2-u03.l2.s09",
+        "type": "vocab",
+        "items": ["a2-u03.v.cum-a-fost", "a2-u03.v.petrecere", "a2-u03.v.minunat"]
+      },
+      {
+        "id": "a2-u03.l2.s10",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.020"
+      },
+      {
+        "id": "a2-u03.l2.s11",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.021"
+      },
+      {
+        "id": "a2-u03.l2.s12",
+        "type": "vocab",
+        "items": ["a2-u03.v.a-gati", "a2-u03.v.a-cauta", "a2-u03.v.a-gasi", "a2-u03.v.a-pierde"]
+      },
+      {
+        "id": "a2-u03.l2.s13",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.022"
+      },
+      {
+        "id": "a2-u03.l2.s14",
+        "type": "dialogue",
+        "dialogue": "a2-u03.d.festa"
+      },
+      {
+        "id": "a2-u03.l2.s15",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.023"
+      },
+      {
+        "id": "a2-u03.l2.s16",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.024"
+      },
+      {
+        "id": "a2-u03.l2.s17",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.025"
+      },
+      {
+        "id": "a2-u03.l2.s18",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.026"
+      },
+      {
+        "id": "a2-u03.l2.s19",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.027"
+      },
+      {
+        "id": "a2-u03.l2.s20",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.028"
+      }
+    ]
+  },
+  {
+    "id": "a2-u03.l3",
+    "title": "Quem partiu o copo?",
+    "goal": "Contar o que aconteceu em casa: quem abriu, fechou, pôs e partiu.",
+    "minutes": 11,
+    "steps": [
+      {
+        "id": "a2-u03.l3.s01",
+        "type": "forms",
+        "items": [
+          "a2-u03.f.a-merge",
+          "a2-u03.f.a-ajunge",
+          "a2-u03.f.a-aduce",
+          "a2-u03.f.a-intelege"
+        ]
+      },
+      {
+        "id": "a2-u03.l3.s02",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.029"
+      },
+      {
+        "id": "a2-u03.l3.s03",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.030"
+      },
+      {
+        "id": "a2-u03.l3.s04",
+        "type": "vocab",
+        "items": ["a2-u03.v.a-scrie", "a2-u03.v.a-spune", "a2-u03.v.a-pune", "a2-u03.v.a-ramane"]
+      },
+      {
+        "id": "a2-u03.l3.s05",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.031"
+      },
+      {
+        "id": "a2-u03.l3.s06",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.032"
+      },
+      {
+        "id": "a2-u03.l3.s07",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.033"
+      },
+      {
+        "id": "a2-u03.l3.s08",
+        "type": "vocab",
+        "items": [
+          "a2-u03.v.a-deschide",
+          "a2-u03.v.a-inchide",
+          "a2-u03.v.a-sparge",
+          "a2-u03.v.cinema"
+        ]
+      },
+      {
+        "id": "a2-u03.l3.s09",
+        "type": "dialogue",
+        "dialogue": "a2-u03.d.copo"
+      },
+      {
+        "id": "a2-u03.l3.s10",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.034"
+      },
+      {
+        "id": "a2-u03.l3.s11",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.035"
+      },
+      {
+        "id": "a2-u03.l3.s12",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.036"
+      },
+      {
+        "id": "a2-u03.l3.s13",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.037"
+      },
+      {
+        "id": "a2-u03.l3.s14",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.038"
+      },
+      {
+        "id": "a2-u03.l3.s15",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.039"
+      },
+      {
+        "id": "a2-u03.l3.s16",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.040"
+      },
+      {
+        "id": "a2-u03.l3.s17",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.041"
+      }
+    ]
+  },
+  {
+    "id": "a2-u03.l4",
+    "title": "Já foste? Ainda não",
+    "goal": "Dizer o que ainda não fizeste, o que já fizeste e o que deixaste de fazer.",
+    "minutes": 12,
+    "steps": [
+      {
+        "id": "a2-u03.l4.s01",
+        "type": "forms",
+        "items": [
+          "a2-u03.f.a-incepe",
+          "a2-u03.f.a-termina",
+          "a2-u03.f.a-pleca",
+          "a2-u03.f.a-lua",
+          "a2-u03.f.a-da",
+          "a2-u03.f.a-dansa"
+        ]
+      },
+      {
+        "id": "a2-u03.l4.s02",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.042"
+      },
+      {
+        "id": "a2-u03.l4.s03",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.043"
+      },
+      {
+        "id": "a2-u03.l4.s04",
+        "type": "vocab",
+        "items": ["a2-u03.v.deja", "a2-u03.v.inca", "a2-u03.v.nu-mai", "a2-u03.v.tot"]
+      },
+      {
+        "id": "a2-u03.l4.s05",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.044"
+      },
+      {
+        "id": "a2-u03.l4.s06",
+        "type": "grammar",
+        "note": "a2-u03.g.negacao"
+      },
+      {
+        "id": "a2-u03.l4.s07",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.045"
+      },
+      {
+        "id": "a2-u03.l4.s08",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.046"
+      },
+      {
+        "id": "a2-u03.l4.s09",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.047"
+      },
+      {
+        "id": "a2-u03.l4.s10",
+        "type": "vocab",
+        "items": ["a2-u03.v.a-uita", "a2-u03.v.a-intreba"]
+      },
+      {
+        "id": "a2-u03.l4.s11",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.048"
+      },
+      {
+        "id": "a2-u03.l4.s12",
+        "type": "dialogue",
+        "dialogue": "a2-u03.d.sibiu"
+      },
+      {
+        "id": "a2-u03.l4.s13",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.049"
+      },
+      {
+        "id": "a2-u03.l4.s14",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.050"
+      },
+      {
+        "id": "a2-u03.l4.s15",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.051"
+      },
+      {
+        "id": "a2-u03.l4.s16",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.052"
+      },
+      {
+        "id": "a2-u03.l4.s17",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.053"
+      },
+      {
+        "id": "a2-u03.l4.s18",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.054"
+      },
+      {
+        "id": "a2-u03.l4.s19",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.055"
+      }
+    ]
+  },
+  {
+    "id": "a2-u03.l5",
+    "title": "Primeiro, depois, no fim",
+    "goal": "Contar as coisas por ordem, da manhã à noite.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a2-u03.l5.s01",
+        "type": "vocab",
+        "items": ["a2-u03.v.mai-intai", "a2-u03.v.apoi", "a2-u03.v.la-sfarsit"]
+      },
+      {
+        "id": "a2-u03.l5.s02",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.056"
+      },
+      {
+        "id": "a2-u03.l5.s03",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.057"
+      },
+      {
+        "id": "a2-u03.l5.s04",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.058"
+      },
+      {
+        "id": "a2-u03.l5.s05",
+        "type": "vocab",
+        "items": ["a2-u03.v.azi-dimineata", "a2-u03.v.azi-noapte"]
+      },
+      {
+        "id": "a2-u03.l5.s06",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.059"
+      },
+      {
+        "id": "a2-u03.l5.s07",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.060"
+      },
+      {
+        "id": "a2-u03.l5.s08",
+        "type": "vocab",
+        "items": ["a2-u03.v.spectacol", "a2-u03.v.prost"]
+      },
+      {
+        "id": "a2-u03.l5.s09",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.061"
+      },
+      {
+        "id": "a2-u03.l5.s10",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.062"
+      },
+      {
+        "id": "a2-u03.l5.s11",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.063"
+      },
+      {
+        "id": "a2-u03.l5.s12",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.064"
+      },
+      {
+        "id": "a2-u03.l5.s13",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.065"
+      },
+      {
+        "id": "a2-u03.l5.s14",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.066"
+      }
+    ]
+  },
+  {
+    "id": "a2-u03.l6",
+    "title": "O meu fim de semana",
+    "goal": "Ler sobre o fim de semana de alguém e contar o teu.",
+    "minutes": 12,
+    "steps": [
+      {
+        "id": "a2-u03.l6.s01",
+        "type": "vocab",
+        "items": ["a2-u03.v.meci", "a2-u03.v.fotografie", "a2-u03.v.amuzant", "a2-u03.v.atunci"]
+      },
+      {
+        "id": "a2-u03.l6.s02",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.067"
+      },
+      {
+        "id": "a2-u03.l6.s03",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.068"
+      },
+      {
+        "id": "a2-u03.l6.s04",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.069"
+      },
+      {
+        "id": "a2-u03.l6.s05",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.070"
+      },
+      {
+        "id": "a2-u03.l6.s06",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.071"
+      },
+      {
+        "id": "a2-u03.l6.s07",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.072"
+      },
+      {
+        "id": "a2-u03.l6.s08",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.073"
+      },
+      {
+        "id": "a2-u03.l6.s09",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.074"
+      },
+      {
+        "id": "a2-u03.l6.s10",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.075"
+      },
+      {
+        "id": "a2-u03.l6.s11",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.076"
+      },
+      {
+        "id": "a2-u03.l6.s12",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.077"
+      }
+    ]
+  }
+]

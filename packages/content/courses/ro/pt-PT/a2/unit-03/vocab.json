@@ -1,0 +1,1215 @@
+[
+  {
+    "id": "a2-u03.v.ieri",
+    "target": "ieri",
+    "translations": ["ontem"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ieri sau astăzi?",
+        "source": "Ontem ou hoje?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "É uma só sílaba: «iêr», com um «i» final muito leve."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ieri/json"]
+  },
+  {
+    "id": "a2-u03.v.aseara",
+    "target": "aseară",
+    "translations": ["ontem à noite"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Aseară, la opt.",
+        "source": "Ontem à noite, às oito."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É uma só palavra e serve até à hora de dormir. Reconheces nela [[seară]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está em «ea», numa só sílaba: «a-SEA-ră»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/asear%C4%83/json"]
+  },
+  {
+    "id": "a2-u03.v.weekend",
+    "target": "weekend",
+    "translations": ["fim de semana"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "weekenduri",
+      "definite": "weekendul",
+      "definite-plural": "weekendurile"
+    },
+    "marks": {
+      "target": "weekend",
+      "plural": "weekend[uri]",
+      "definite": "weekend[ul]",
+      "definite-plural": "weekend[urile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Weekendul este scurt.",
+        "source": "O fim de semana é curto."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "«No fim de semana» é [[în weekend]], sem artigo."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Diz-se à inglesa, com a força no início: «UI-kênd»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/weekend/paradigma",
+      "https://dexonline.ro/definitie/weekend/json"
+    ]
+  },
+  {
+    "id": "a2-u03.v.toata-ziua",
+    "target": "toată ziua",
+    "translations": ["o dia todo"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Sunt la birou toată ziua.",
+        "source": "Estou no escritório o dia todo."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "[[Toată]] concorda com um nome feminino e vem antes dele: [[toată ziua]], [[toată săptămâna]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O «[[oa]]» é uma só sílaba: «TOA-tă»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/tot/json"]
+  },
+  {
+    "id": "a2-u03.v.trecut",
+    "target": "trecut",
+    "translations": ["passado"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "trecută",
+      "masculine-plural": "trecuți",
+      "feminine-plural": "trecute"
+    },
+    "marks": {
+      "target": "trecut",
+      "feminine": "trecut[ă]",
+      "masculine-plural": "trecuț[i]",
+      "feminine-plural": "trecut[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Săptămâna trecută am lucrat mult.",
+        "source": "Na semana passada trabalhei muito."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "O nome leva artigo, e não há preposição: [[luna trecută]] é «no mês passado». Com os dias também: [[lunea trecută]], «na segunda passada»."
+      },
+      {
+        "kind": "usage",
+        "text": "Vem de [[a trece]], «passar»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/trecut/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.alaltaieri",
+    "target": "alaltăieri",
+    "translations": ["anteontem"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Alaltăieri am mâncat la restaurant.",
+        "source": "Anteontem comi no restaurante."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Dentro dela está [[ieri]]: é o dia antes de ontem."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/alalt%C4%83ieri/json"]
+  },
+  {
+    "id": "a2-u03.v.cum-a-fost",
+    "target": "cum a fost?",
+    "translations": ["como foi?", "que tal foi?"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Cum a fost filmul?",
+        "source": "Como foi o filme?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Serve para um filme, uma viagem ou um dia inteiro: [[Cum a fost weekendul?]] Para responder, chega [[Bine]] ou [[A fost bine]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/fi/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.petrecere",
+    "target": "petrecere",
+    "translations": ["festa"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "petreceri",
+      "definite": "petrecerea",
+      "definite-plural": "petrecerile"
+    },
+    "marks": {
+      "target": "petrecer[e]",
+      "plural": "petrecer[i]",
+      "definite": "petrecere[a]",
+      "definite-plural": "petrecer[ile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Sofia merge la o petrecere.",
+        "source": "A Sofia vai a uma festa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É a festa com amigos. Para um dia de festa, como o Natal, usa-se outra palavra."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no segundo [[e]], e o [[c]] soa «tch»: «pê-TRÊ-tchê-rê»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/petrecere/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.minunat",
+    "target": "minunat",
+    "translations": ["maravilhoso"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "minunată",
+      "masculine-plural": "minunați",
+      "feminine-plural": "minunate"
+    },
+    "marks": {
+      "target": "minunat",
+      "feminine": "minunat[ă]",
+      "masculine-plural": "minunaț[i]",
+      "feminine-plural": "minunat[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Concertul a fost minunat.",
+        "source": "O concerto foi maravilhoso."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Sozinho, também serve para reagir: [[Minunat!]]"
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/minunat/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.a-gati",
+    "target": "a găti",
+    "translations": ["cozinhar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "gătesc",
+      "present-2sg": "gătești",
+      "present-3sg": "gătește",
+      "present-1pl": "gătim",
+      "present-2pl": "gătiți",
+      "present-3pl": "gătesc",
+      "participle": "gătit"
+    },
+    "marks": {
+      "present-1sg": "găt[esc]",
+      "present-2sg": "găt[ești]",
+      "present-3sg": "găt[ește]",
+      "present-1pl": "găt[im]",
+      "present-2pl": "găt[iți]",
+      "present-3pl": "găt[esc]",
+      "participle": "găt[it]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nuno gătește pește.",
+        "source": "O Nuno está a cozinhar peixe."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Também se usa com o prato: [[am gătit un pui]], «fiz um frango»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/g%C4%83ti/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.a-cauta",
+    "target": "a căuta",
+    "translations": ["procurar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "caut",
+      "present-2sg": "cauți",
+      "present-3sg": "caută",
+      "present-1pl": "căutăm",
+      "present-2pl": "căutați",
+      "present-3pl": "caută",
+      "participle": "căutat"
+    },
+    "marks": {
+      "present-1sg": "caut",
+      "present-2sg": "cauț[i]",
+      "present-3sg": "caut[ă]",
+      "present-1pl": "căut[ăm]",
+      "present-2pl": "căut[ați]",
+      "present-3pl": "caut[ă]",
+      "participle": "căut[at]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ce cauți?",
+        "source": "O que procuras?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "«[[Au]]» é uma só sílaba com [[eu]]: «CAUT». No particípio, a força vai para o fim: «că-u-TAT»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/c%C4%83uta/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.a-gasi",
+    "target": "a găsi",
+    "translations": ["encontrar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "găsesc",
+      "present-2sg": "găsești",
+      "present-3sg": "găsește",
+      "present-1pl": "găsim",
+      "present-2pl": "găsiți",
+      "present-3pl": "găsesc",
+      "participle": "găsit"
+    },
+    "marks": {
+      "present-1sg": "găs[esc]",
+      "present-2sg": "găs[ești]",
+      "present-3sg": "găs[ește]",
+      "present-1pl": "găs[im]",
+      "present-2pl": "găs[iți]",
+      "present-3pl": "găs[esc]",
+      "participle": "găs[it]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nu găsesc cheia.",
+        "source": "Não encontro a chave."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É o que acontece depois de [[a căuta]]: primeiro procuras, depois encontras."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/g%C4%83si/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.a-pierde",
+    "target": "a pierde",
+    "translations": ["perder"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "pierd",
+      "present-2sg": "pierzi",
+      "present-3sg": "pierde",
+      "present-1pl": "pierdem",
+      "present-2pl": "pierdeți",
+      "present-3pl": "pierd",
+      "participle": "pierdut"
+    },
+    "marks": {
+      "present-1sg": "pierd",
+      "present-2sg": "pierz[i]",
+      "present-3sg": "pierd[e]",
+      "present-1pl": "pierd[em]",
+      "present-2pl": "pierd[eți]",
+      "present-3pl": "pierd",
+      "participle": "pierd[ut]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Pierd mereu pixul.",
+        "source": "Perco sempre a caneta."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Serve para coisas, jogos e transportes: [[am pierdut trenul]], «perdi o comboio»."
+      },
+      {
+        "kind": "usage",
+        "text": "Com [[tu]], o «[[d]]» passa a «[[z]]»: [[pierzi]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pierde/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.a-scrie",
+    "target": "a scrie",
+    "translations": ["escrever"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "scriu",
+      "present-2sg": "scrii",
+      "present-3sg": "scrie",
+      "present-1pl": "scriem",
+      "present-2pl": "scrieți",
+      "present-3pl": "scriu",
+      "participle": "scris"
+    },
+    "marks": {
+      "present-1sg": "scri[u]",
+      "present-2sg": "scri[i]",
+      "present-3sg": "scri[e]",
+      "present-1pl": "scri[em]",
+      "present-2pl": "scri[eți]",
+      "present-3pl": "scri[u]",
+      "participle": "scri[s]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Scriu un mesaj.",
+        "source": "Estou a escrever uma mensagem."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "O particípio é [[scris]], e «escrito» também é irregular."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/scrie/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.a-spune",
+    "target": "a spune",
+    "translations": ["dizer"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "spun",
+      "present-2sg": "spui",
+      "present-3sg": "spune",
+      "present-1pl": "spunem",
+      "present-2pl": "spuneți",
+      "present-3pl": "spun",
+      "participle": "spus"
+    },
+    "marks": {
+      "present-1sg": "spun",
+      "present-2sg": "spu[i]",
+      "present-3sg": "spun[e]",
+      "present-1pl": "spun[em]",
+      "present-2pl": "spun[eți]",
+      "present-3pl": "spun",
+      "participle": "spu[s]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ce spui?",
+        "source": "O que dizes?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Com [[tu]], o «[[n]]» desaparece: [[spui]]. O mesmo em [[a pune]] e [[a rămâne]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/spune/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.a-pune",
+    "target": "a pune",
+    "translations": ["pôr"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "pun",
+      "present-2sg": "pui",
+      "present-3sg": "pune",
+      "present-1pl": "punem",
+      "present-2pl": "puneți",
+      "present-3pl": "pun",
+      "participle": "pus"
+    },
+    "marks": {
+      "present-1sg": "pun",
+      "present-2sg": "pu[i]",
+      "present-3sg": "pun[e]",
+      "present-1pl": "pun[em]",
+      "present-2pl": "pun[eți]",
+      "present-3pl": "pun",
+      "participle": "pu[s]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Pun cana pe masă.",
+        "source": "Ponho a caneca em cima da mesa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "[[Pui]] é «pões», mas também «frango». A frase mostra qual é."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/pune/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.a-ramane",
+    "target": "a rămâne",
+    "translations": ["ficar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "rămân",
+      "present-2sg": "rămâi",
+      "present-3sg": "rămâne",
+      "present-1pl": "rămânem",
+      "present-2pl": "rămâneți",
+      "present-3pl": "rămân",
+      "participle": "rămas"
+    },
+    "marks": {
+      "present-1sg": "rămân",
+      "present-2sg": "rămâ[i]",
+      "present-3sg": "rămân[e]",
+      "present-1pl": "rămân[em]",
+      "present-2pl": "rămân[eți]",
+      "present-3pl": "rămân",
+      "participle": "răma[s]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Astăzi rămânem acasă.",
+        "source": "Hoje ficamos em casa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É não sair ou sobrar: [[a rămas o prăjitură]], «ficou um bolo». Para «passar o tempo» num sítio, usa-se mais [[a sta]]."
+      },
+      {
+        "kind": "usage",
+        "text": "No particípio, o «[[â]]» passa a «[[a]]»: [[rămas]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/r%C4%83m%C3%A2ne/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.a-deschide",
+    "target": "a deschide",
+    "translations": ["abrir"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "deschid",
+      "present-2sg": "deschizi",
+      "present-3sg": "deschide",
+      "present-1pl": "deschidem",
+      "present-2pl": "deschideți",
+      "present-3pl": "deschid",
+      "participle": "deschis"
+    },
+    "marks": {
+      "present-1sg": "deschid",
+      "present-2sg": "deschiz[i]",
+      "present-3sg": "deschid[e]",
+      "present-1pl": "deschid[em]",
+      "present-2pl": "deschid[eți]",
+      "present-3pl": "deschid",
+      "participle": "deschi[s]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Farmacia deschide la opt.",
+        "source": "A farmácia abre às oito."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "O particípio é o [[deschis]] dos letreiros, «aberto»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/deschide/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.a-inchide",
+    "target": "a închide",
+    "translations": ["fechar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "închid",
+      "present-2sg": "închizi",
+      "present-3sg": "închide",
+      "present-1pl": "închidem",
+      "present-2pl": "închideți",
+      "present-3pl": "închid",
+      "participle": "închis"
+    },
+    "marks": {
+      "present-1sg": "închid",
+      "present-2sg": "închiz[i]",
+      "present-3sg": "închid[e]",
+      "present-1pl": "închid[em]",
+      "present-2pl": "închid[eți]",
+      "present-3pl": "închid",
+      "participle": "închi[s]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Cine închide fereastra?",
+        "source": "Quem fecha a janela?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Faz tudo como [[a deschide]]. O particípio é [[închis]], «fechado»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C3%AEnchide/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.a-sparge",
+    "target": "a sparge",
+    "translations": ["partir (um copo, um prato)"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "sparg",
+      "present-2sg": "spargi",
+      "present-3sg": "sparge",
+      "present-1pl": "spargem",
+      "present-2pl": "spargeți",
+      "present-3pl": "sparg",
+      "participle": "spart"
+    },
+    "marks": {
+      "present-1sg": "sparg",
+      "present-2sg": "sparg[i]",
+      "present-3sg": "sparg[e]",
+      "present-1pl": "sparg[em]",
+      "present-2pl": "sparg[eți]",
+      "present-3pl": "sparg",
+      "participle": "spar[t]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Pisica sparge o farfurie.",
+        "source": "O gato parte um prato."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É «partir» em bocados. «Partir» de viagem é [[a pleca]]."
+      },
+      {
+        "kind": "usage",
+        "text": "É um dos poucos verbos com particípio em [[-t]]: [[spart]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/sparge/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.cinema",
+    "target": "cinema",
+    "translations": ["cinema"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "cinemauri",
+      "definite": "cinemaul",
+      "definite-plural": "cinemaurile"
+    },
+    "marks": {
+      "target": "cinema",
+      "plural": "cinema[uri]",
+      "definite": "cinema[ul]",
+      "definite-plural": "cinema[urile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Merg la cinema cu Mihai.",
+        "source": "Vou ao cinema com o Mihai."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Quase sempre aparece sem artigo: [[la cinema]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O [[c]] soa «tch», e a força está no fim: «tchi-nê-MA»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/cinema/paradigma",
+      "https://dexonline.ro/definitie/cinema/json"
+    ]
+  },
+  {
+    "id": "a2-u03.v.deja",
+    "target": "deja",
+    "translations": ["já"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am mâncat deja.",
+        "source": "Já comi."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Vem quase sempre depois do verbo. É o contrário de [[nu… încă]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O [[j]] é o de «já», e a força está no fim: «dê-JA»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/deja/json"]
+  },
+  {
+    "id": "a2-u03.v.inca",
+    "target": "încă",
+    "translations": ["ainda"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nu am terminat încă.",
+        "source": "Ainda não acabei."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Numa resposta curta, «ainda não» é [[încă nu]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início, e o «n» ouve-se: «ÂN-că»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C3%AEnc%C4%83/json"]
+  },
+  {
+    "id": "a2-u03.v.nu-mai",
+    "target": "nu mai",
+    "translations": ["já não"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nu mai lucrez acolo.",
+        "source": "Já não trabalho lá."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Era assim, mas deixou de ser. No presente, as duas palavras vêm antes do verbo: [[nu mai vreau]] é «já não quero»."
+      },
+      {
+        "kind": "usage",
+        "text": "Não o confundas com [[mai]], o mês."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C3%AEnc%C4%83/json"]
+  },
+  {
+    "id": "a2-u03.v.tot",
+    "target": "tot",
+    "translations": ["sem parar"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ana a tot vorbit.",
+        "source": "A Ana falou sem parar."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Mostra que a ação se repetiu ou não parou. Em português, muitas vezes repetimos o verbo: «procurei, procurei»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/tot/json"]
+  },
+  {
+    "id": "a2-u03.v.a-uita",
+    "target": "a uita",
+    "translations": ["esquecer", "esquecer-se de"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "uit",
+      "present-2sg": "uiți",
+      "present-3sg": "uită",
+      "present-1pl": "uităm",
+      "present-2pl": "uitați",
+      "present-3pl": "uită",
+      "participle": "uitat"
+    },
+    "marks": {
+      "present-1sg": "uit",
+      "present-2sg": "uiț[i]",
+      "present-3sg": "uit[ă]",
+      "present-1pl": "uit[ăm]",
+      "present-2pl": "uit[ați]",
+      "present-3pl": "uit[ă]",
+      "participle": "uit[at]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Uit mereu cheia acasă.",
+        "source": "Esqueço-me sempre da chave em casa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "«Esqueço-**me**» leva pronome em português, mas em romeno não. Com pronome, é outro verbo: [[mă uit]] é «olho» ou «vejo»."
+      },
+      {
+        "kind": "usage",
+        "text": "Não há «de»: [[am uitat biletul]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/uita/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.a-intreba",
+    "target": "a întreba",
+    "translations": ["perguntar"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "întreb",
+      "present-2sg": "întrebi",
+      "present-3sg": "întreabă",
+      "present-1pl": "întrebăm",
+      "present-2pl": "întrebați",
+      "present-3pl": "întreabă",
+      "participle": "întrebat"
+    },
+    "marks": {
+      "present-1sg": "întreb",
+      "present-2sg": "întreb[i]",
+      "present-3sg": "întreab[ă]",
+      "present-1pl": "întreb[ăm]",
+      "present-2pl": "întreb[ați]",
+      "present-3pl": "întreab[ă]",
+      "participle": "întreb[at]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Întreb un chelner.",
+        "source": "Pergunto a um empregado de mesa."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "«Perguntar **a** alguém» não leva preposição: [[am întrebat un coleg]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C3%AEntreba/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.mai-intai",
+    "target": "mai întâi",
+    "translations": ["primeiro"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Mai întâi am făcut duș.",
+        "source": "Primeiro tomei duche."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Abre uma lista de ações. [[Întâi]] sozinho também serve, e já o conheces da data: [[întâi mai]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "As duas palavras dizem-se seguidas: «mai ân-TÂI»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C3%AEnt%C3%A2i/json"]
+  },
+  {
+    "id": "a2-u03.v.apoi",
+    "target": "apoi",
+    "translations": ["depois", "a seguir"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am mâncat, apoi am dormit.",
+        "source": "Comi, depois dormi."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Diz o mesmo que [[pe urmă]]. Antes de um nome, «depois de» continua a ser [[după]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim: «a-PÔI»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/apoi/json"]
+  },
+  {
+    "id": "a2-u03.v.la-sfarsit",
+    "target": "la sfârșit",
+    "translations": ["no fim"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "La sfârșit am plătit cu cardul.",
+        "source": "No fim paguei com cartão."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "[[Sfârșit]] é «fim». Em textos, também lês [[sfârșit de săptămână]], que é o mesmo que [[weekend]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/sf%C3%A2r%C8%99it/json"]
+  },
+  {
+    "id": "a2-u03.v.azi-dimineata",
+    "target": "azi-dimineață",
+    "translations": ["hoje de manhã"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Azi-dimineață am băut ceai.",
+        "source": "Hoje de manhã bebi chá."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É a manhã de hoje, que já passou. Escreve-se com hífen. [[Azi]] é o mesmo que [[astăzi]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/azi-diminea%C8%9B%C4%83/json"]
+  },
+  {
+    "id": "a2-u03.v.azi-noapte",
+    "target": "azi-noapte",
+    "translations": ["esta noite (a que passou)"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Azi-noapte am dormit puțin.",
+        "source": "Esta noite dormi pouco."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É a noite que acabou hoje de manhã, a de dormir. [[Aseară]] é antes, ao serão. A noite que aí vem é [[diseară]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/azi-noapte/json"]
+  },
+  {
+    "id": "a2-u03.v.spectacol",
+    "target": "spectacol",
+    "translations": ["espetáculo"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "spectacole",
+      "definite": "spectacolul",
+      "definite-plural": "spectacolele"
+    },
+    "marks": {
+      "target": "spectacol",
+      "plural": "spectacol[e]",
+      "definite": "spectacol[ul]",
+      "definite-plural": "spectacol[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Diseară avem bilete la un spectacol.",
+        "source": "Hoje à noite temos bilhetes para um espetáculo."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no segundo «a», e o «s» é o de «sol»: «spêc-TA-côl»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/spectacol/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.prost",
+    "target": "prost",
+    "translations": ["mau", "fraco"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "proastă",
+      "masculine-plural": "proști",
+      "feminine-plural": "proaste"
+    },
+    "marks": {
+      "target": "prost",
+      "feminine": "proast[ă]",
+      "masculine-plural": "proșt[i]",
+      "feminine-plural": "proast[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am văzut un film prost.",
+        "source": "Vi um filme fraco."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Diz-se de uma coisa sem qualidade. De uma pessoa, quer dizer «burro»: evita-o."
+      },
+      {
+        "kind": "usage",
+        "text": "No feminino, o «[[o]]» passa a «[[oa]]»: [[proastă]]."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/prost/paradigma",
+      "https://dexonline.ro/definitie/prost/json"
+    ]
+  },
+  {
+    "id": "a2-u03.v.meci",
+    "target": "meci",
+    "translations": ["jogo", "partida"],
+    "partOfSpeech": "noun",
+    "gender": "neuter",
+    "forms": {
+      "plural": "meciuri",
+      "definite": "meciul",
+      "definite-plural": "meciurile"
+    },
+    "marks": {
+      "target": "meci",
+      "plural": "meci[uri]",
+      "definite": "meci[ul]",
+      "definite-plural": "meci[urile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Meciul a început la cinci.",
+        "source": "O jogo começou às cinco."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É um jogo entre duas equipas ou dois jogadores: [[un meci de fotbal]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "É uma só sílaba, como «match» em inglês: «mêtch»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/meci/paradigma",
+      "https://dexonline.ro/definitie/meci/json"
+    ]
+  },
+  {
+    "id": "a2-u03.v.fotografie",
+    "target": "fotografie",
+    "translations": ["fotografia"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "fotografii",
+      "definite": "fotografia",
+      "definite-plural": "fotografiile"
+    },
+    "marks": {
+      "target": "fotografi[e]",
+      "plural": "fotografi[i]",
+      "definite": "fotografi[a]",
+      "definite-plural": "fotografi[ile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Bogdan a făcut trei fotografii.",
+        "source": "O Bogdan tirou três fotografias."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "«**Tirar** fotografias» é [[a face fotografii]], com o verbo «fazer»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/fotografie/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.amuzant",
+    "target": "amuzant",
+    "translations": ["divertido"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "amuzantă",
+      "masculine-plural": "amuzanți",
+      "feminine-plural": "amuzante"
+    },
+    "marks": {
+      "target": "amuzant",
+      "feminine": "amuzant[ă]",
+      "masculine-plural": "amuzanț[i]",
+      "feminine-plural": "amuzant[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Andrei este foarte amuzant.",
+        "source": "O Andrei é muito divertido."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Serve para pessoas e para coisas: [[o carte amuzantă]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O «n» ouve-se antes do «t»: «a-mu-ZANT»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/amuzant/paradigma"]
+  },
+  {
+    "id": "a2-u03.v.atunci",
+    "target": "atunci",
+    "translations": ["então", "nessa altura"],
+    "partOfSpeech": "adverb",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Concertul a fost prost. Atunci am plecat.",
+        "source": "O concerto foi mau. Então fui-me embora."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Diz o momento em que uma coisa aconteceu, ou o que se fez por causa disso."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O [[c]] soa «tch», com um «i» final muito leve: «a-TUNTCH»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/atunci/json"]
+  }
+]

@@ -1,0 +1,2792 @@
+[
+  {
+    "id": "a2-u03.ex.001",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u03.v.ieri",
+        "a2-u03.v.aseara",
+        "a2-u03.v.weekend",
+        "a1-u06.v.astazi",
+        "a1-u09.v.maine",
+        "a1-u09.v.diseara"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "ieri",
+        "source": "ontem"
+      },
+      {
+        "target": "aseară",
+        "source": "ontem à noite"
+      },
+      {
+        "target": "weekend",
+        "source": "fim de semana"
+      },
+      {
+        "target": "astăzi",
+        "source": "hoje"
+      },
+      {
+        "target": "mâine",
+        "source": "amanhã"
+      },
+      {
+        "target": "diseară",
+        "source": "hoje à noite"
+      }
+    ],
+    "explanation": "[[Ieri]] é «ontem» e [[mâine]] é «amanhã». [[Aseară]] já passou, e [[diseară]] ainda está para vir."
+  },
+  {
+    "id": "a2-u03.ex.002",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u06.v.a-lucra", "a2-u03.v.toata-ziua"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "prompt": "Am lucrat toată ziua.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tenho trabalhado todos os dias.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Trabalhei o dia todo.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Trabalho o dia todo.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Am lucrat]] parece «tenho trabalhado», mas é «trabalhei»: já acabou. «Trabalho» é [[lucrez]]."
+  },
+  {
+    "id": "a2-u03.ex.003",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u10.v.a-cumpara", "a1-u10.v.paine"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "template": "Elena {1} cumpărat pâine.",
+    "translation": "A Elena comprou pão.",
+    "options": [
+      {
+        "id": "a",
+        "text": "are",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "au",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "a",
+        "correct": true
+      }
+    ],
+    "explanation": "Com [[ea]], no passado, é «[[a]]». [[Are]] é só «ela tem», e [[au]] é para [[ei]] e «[[ele]]»."
+  },
+  {
+    "id": "a2-u03.ex.004",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": ["a1-u10.v.a-manca"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "pairs": [
+      {
+        "target": "eu am mâncat",
+        "source": "eu comi"
+      },
+      {
+        "target": "ai mâncat",
+        "source": "tu comeste"
+      },
+      {
+        "target": "ea a mâncat",
+        "source": "ela comeu"
+      },
+      {
+        "target": "noi am mâncat",
+        "source": "nós comemos"
+      },
+      {
+        "target": "ați mâncat",
+        "source": "vocês comeram"
+      },
+      {
+        "target": "ei au mâncat",
+        "source": "eles comeram"
+      }
+    ],
+    "explanation": "[[Mâncat]] nunca muda. O que diz quem comeu é a palavra anterior: [[am]], [[ai]], «[[a]]», [[am]], [[ați]], [[au]]."
+  },
+  {
+    "id": "a2-u03.ex.005",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a1-u10.v.a-cumpara"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "lemma": "a cumpăra",
+    "instruction": "Escreve o verbo no passado.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["am cumpărat"]
+      },
+      {
+        "label": "tu",
+        "answers": ["ai cumpărat"]
+      },
+      {
+        "label": "el",
+        "answers": ["a cumpărat"]
+      },
+      {
+        "label": "noi",
+        "answers": ["am cumpărat"]
+      },
+      {
+        "label": "voi",
+        "answers": ["ați cumpărat"]
+      },
+      {
+        "label": "ei",
+        "answers": ["au cumpărat"]
+      }
+    ],
+    "explanation": "[[Eu]] e [[noi]] têm a mesma forma: [[am cumpărat]]. Com [[el]] é «[[a]]», e não [[are]]; com [[voi]] é [[ați]], e não [[aveți]]."
+  },
+  {
+    "id": "a2-u03.ex.006",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u06.v.a-asculta", "a2-u03.v.aseara", "a1-u09.v.concert"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "template": "— Ce {1} ascultat aseară, Bogdan?\n— {2} ascultat un concert.",
+    "translation": "— O que ouviste ontem à noite, Bogdan?\n— Ouvi um concerto.",
+    "blanks": [
+      {
+        "answers": ["ai"]
+      },
+      {
+        "answers": ["Am", "Eu am"]
+      }
+    ],
+    "explanation": "«Ouviste» é de [[tu]]: [[ai ascultat]]. «Ouvi» é de [[eu]]: [[am ascultat]]."
+  },
+  {
+    "id": "a2-u03.ex.007",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u03.v.trecut", "a1-u06.v.a-invata", "a1-u12.v.luna"],
+      "grammar": ["a2-u03.g.perfeito", "a1-u05.g.adjetivo"]
+    },
+    "template": "Luna {1} am învățat mult.",
+    "translation": "No mês passado estudei muito.",
+    "options": [
+      {
+        "id": "a",
+        "text": "trecut",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "trecută",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "trecuți",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Luna]] é feminino, por isso é [[trecută]]. «No mês» não leva preposição em romeno."
+  },
+  {
+    "id": "a2-u03.ex.008",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u10.v.a-cumpara", "a2-u03.v.trecut", "a1-u06.v.saptamana", "a1-u10.v.peste"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Am cumpărat pește săptămâna trecută.",
+    "answers": [
+      "Comprei peixe na semana passada.",
+      "(Eu )comprei peixe na semana passada.",
+      "(Nós )comprámos peixe na semana passada.",
+      "Na semana passada(,|) (eu |)comprei peixe.",
+      "Na semana passada(,|) (nós |)comprámos peixe."
+    ],
+    "explanation": "[[Am cumpărat]] pode ser «comprei» ou «comprámos». [[Săptămâna trecută]] é «na semana passada»."
+  },
+  {
+    "id": "a2-u03.ex.009",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u03.v.ieri", "a2-u03.v.toata-ziua", "a1-u06.v.a-lucra"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Ontem trabalhei o dia todo.",
+    "answers": [
+      "Ieri am lucrat toată ziua.",
+      "Ieri (eu |)am (lucrat|muncit) (toată ziua|întreaga zi).",
+      "(Eu )am (lucrat|muncit) (toată ziua|întreaga zi) ieri.",
+      "(Eu )am (lucrat|muncit) ieri (toată ziua|întreaga zi).",
+      "Eu ieri am (lucrat|muncit) (toată ziua|întreaga zi).",
+      "Ieri toată ziua (eu |)am (lucrat|muncit)."
+    ],
+    "explanation": "«Trabalhei» são duas palavras: [[am lucrat]]. «O dia todo» é [[toată ziua]]."
+  },
+  {
+    "id": "a2-u03.ex.010",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u03.v.aseara", "a1-u09.v.a-sta", "a1-u05.v.acasa"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "prompt": "Ontem à noite ficámos em casa.",
+    "bank": ["stat", "are", "acasă", "aseară", "am", "avem", "casă"],
+    "answers": [
+      ["aseară", "am", "stat", "acasă"],
+      ["am", "stat", "acasă", "aseară"],
+      ["am", "stat", "aseară", "acasă"]
+    ],
+    "sentence": "Aseară am stat acasă.",
+    "explanation": "«Ficámos» é [[am stat]]: com [[noi]], também é [[am]], e não [[avem]]."
+  },
+  {
+    "id": "a2-u03.ex.011",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a1-u06.v.a-invata", "a2-u03.v.weekend", "a1-u09.v.a-sta", "a1-u06.v.a-asculta"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "transcript": [
+      {
+        "target": "Vlad, ai învățat în weekend?",
+        "source": "Vlad, estudaste no fim de semana?"
+      },
+      {
+        "target": "Da, sâmbătă am învățat toată ziua.",
+        "source": "Sim, no sábado estudei o dia todo."
+      },
+      {
+        "target": "Și duminică?",
+        "source": "E no domingo?"
+      },
+      {
+        "target": "Duminică am stat acasă și am ascultat muzică.",
+        "source": "No domingo fiquei em casa e ouvi música."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "O que fez o Vlad no sábado?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ficou em casa a ouvir música",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Estudou",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Trabalhou",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "E no domingo?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Não saiu de casa",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Foi a um concerto",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Estudou o dia todo",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Am învățat toată ziua]] é «estudei o dia todo». [[Am stat acasă]] é «fiquei em casa»."
+  },
+  {
+    "id": "a2-u03.ex.012",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u03.v.weekend", "a2-u03.v.trecut", "a1-u09.v.a-sta", "a1-u05.v.acasa"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "phrase": {
+      "target": "Weekendul trecut am stat acasă.",
+      "source": "No fim de semana passado fiquei em casa."
+    },
+    "alternatives": [],
+    "explanation": "[[Weekendul]] leva artigo, porque vem com [[trecut]]. [[Acasă]] é uma só palavra."
+  },
+  {
+    "id": "a2-u03.ex.013",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u03.v.alaltaieri", "a1-u10.v.a-manca", "a1-u10.v.peste"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Anteontem comi peixe.",
+    "answers": [
+      "Alaltăieri am mâncat pește.",
+      "Alaltăieri (eu |)am mâncat pește.",
+      "(Eu )am mâncat pește alaltăieri.",
+      "(Eu )am mâncat alaltăieri pește.",
+      "Eu alaltăieri am mâncat pește."
+    ],
+    "explanation": "«Anteontem» é [[alaltăieri]], com [[ieri]] lá dentro. «Comi» é [[am mâncat]]."
+  },
+  {
+    "id": "a2-u03.ex.014",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a2-u03.v.ieri", "a1-u10.v.a-manca", "a1-u11.v.restaurant"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "phrase": {
+      "target": "Ieri am mâncat la restaurant.",
+      "source": "Ontem comi no restaurante."
+    },
+    "alternatives": [],
+    "explanation": "[[Ieri]] é uma só sílaba. Em [[mâncat]], a força está no fim."
+  },
+  {
+    "id": "a2-u03.ex.015",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.a-citi",
+        "a1-u06.v.a-vorbi",
+        "a1-u09.v.a-veni",
+        "a1-u08.v.a-dormi",
+        "a1-u11.v.a-plati",
+        "a1-u08.v.a-cobori"
+      ],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "pairs": [
+      {
+        "target": "am citit",
+        "source": "li"
+      },
+      {
+        "target": "am vorbit",
+        "source": "falei"
+      },
+      {
+        "target": "am venit",
+        "source": "vim"
+      },
+      {
+        "target": "am dormit",
+        "source": "dormi"
+      },
+      {
+        "target": "am plătit",
+        "source": "paguei"
+      },
+      {
+        "target": "am coborât",
+        "source": "desci"
+      }
+    ],
+    "explanation": "Todos os verbos em [[-i]] desta lista fazem [[-it]]. [[A coborî]] acaba em [[-î]] e faz [[-ât]]."
+  },
+  {
+    "id": "a2-u03.ex.016",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u08.v.a-dormi", "a1-u09.v.pranz"],
+      "grammar": ["a2-u03.g.participio"]
+    },
+    "template": "Vlad a {1} până la prânz.",
+    "translation": "O Vlad dormiu até ao almoço.",
+    "options": [
+      {
+        "id": "a",
+        "text": "dormit",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "dormat",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "dormut",
+        "correct": false
+      }
+    ],
+    "explanation": "[[A dormi]] acaba em [[-i]], por isso o particípio acaba em [[-it]]."
+  },
+  {
+    "id": "a2-u03.ex.017",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u06.v.a-vorbi", "a1-u02.v.profesor"],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Falei com o professor.",
+    "answers": [
+      "Am vorbit cu profesorul.",
+      "(Eu )am (vorbit|discutat|stat de vorbă) cu profesorul."
+    ],
+    "explanation": "[[A vorbi]] dá [[vorbit]]. «Com **o** professor» leva artigo: [[cu profesorul]]."
+  },
+  {
+    "id": "a2-u03.ex.018",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u08.v.a-face"],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "prompt": "O que fizeste?",
+    "promptSide": "source",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ce faci?",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Ce a făcut?",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Ce ai făcut?",
+        "correct": true
+      }
+    ],
+    "explanation": "«Fizeste» é de [[tu]] e já passou: [[ai făcut]]. [[Ce faci?]] é «o que fazes?», e [[ce a făcut?]] é «o que fez?»."
+  },
+  {
+    "id": "a2-u03.ex.019",
+    "type": "inflection",
+    "trains": {
+      "vocab": [
+        "a1-u01.v.a-fi",
+        "a1-u03.v.a-avea",
+        "a1-u08.v.a-face",
+        "a1-u10.v.a-bea",
+        "a1-u08.v.a-vedea",
+        "a1-u09.v.a-sti"
+      ],
+      "grammar": ["a2-u03.g.participio"]
+    },
+    "lemma": "a fi, a avea, a face, a bea, a vedea, a ști",
+    "instruction": "Escreve o particípio.",
+    "cells": [
+      {
+        "label": "a fi",
+        "answers": ["fost"]
+      },
+      {
+        "label": "a avea",
+        "answers": ["avut"]
+      },
+      {
+        "label": "a face",
+        "answers": ["făcut"]
+      },
+      {
+        "label": "a bea",
+        "answers": ["băut"]
+      },
+      {
+        "label": "a vedea",
+        "answers": ["văzut"]
+      },
+      {
+        "label": "a ști",
+        "answers": ["știut"]
+      }
+    ],
+    "explanation": "Só [[fost]] é diferente de tudo: os outros acabam em [[-ut]]. Em [[făcut]], [[băut]] e [[văzut]], a vogal do meio passa a «[[ă]]»."
+  },
+  {
+    "id": "a2-u03.ex.020",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u03.v.cum-a-fost", "a2-u03.v.petrecere", "a2-u03.v.minunat", "a1-u01.v.a-fi"],
+      "grammar": ["a2-u03.g.participio", "a1-u05.g.adjetivo"]
+    },
+    "template": "— Cum a {1} petrecerea?\n— A fost {2}!",
+    "translation": "— Como foi a festa?\n— Foi maravilhosa!",
+    "blanks": [
+      {
+        "answers": ["fost"]
+      },
+      {
+        "answers": ["minunată"]
+      }
+    ],
+    "explanation": "«Foi» é [[a fost]]. [[Petrecerea]] é feminino: [[minunată]]. O particípio [[fost]] é que não muda."
+  },
+  {
+    "id": "a2-u03.ex.021",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u01.v.a-fi", "a2-u03.v.petrecere", "a2-u03.v.minunat"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Am fost la o petrecere minunată.",
+    "answers": [
+      "Fui a uma festa maravilhosa.",
+      "(Eu )(fui a uma|estive numa) festa (maravilhosa|fantástica|espetacular|ótima|incrível).",
+      "(Nós )(fomos a uma|estivemos numa) festa (maravilhosa|fantástica|espetacular|ótima|incrível)."
+    ],
+    "explanation": "[[Am fost la]] serve para «fui a» e para «estive em». [[Minunată]] concorda com [[petrecere]]."
+  },
+  {
+    "id": "a2-u03.ex.022",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u03.v.a-cauta", "a2-u03.v.toata-ziua", "a1-u04.v.cheie"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "prompt": "Am căutat cheia toată ziua.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Encontrei a chave ao fim do dia.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Procurei a chave o dia todo.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Perdi a chave durante o dia.",
+        "correct": false
+      }
+    ],
+    "explanation": "[[A căuta]] é «procurar». «Encontrei» é [[am găsit]], e «perdi» é [[am pierdut]]."
+  },
+  {
+    "id": "a2-u03.ex.023",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u03.v.a-gati", "a1-u10.v.a-manca", "a2-u01.v.iar"],
+      "grammar": ["a2-u03.g.perfeito", "a2-u03.g.participio"]
+    },
+    "prompt": "O Bogdan cozinhou, e nós comemos muito.",
+    "bank": ["mâncat", "a", "iar", "avem", "gătit", "are", "Bogdan", "noi", "mult", "am"],
+    "answers": [["Bogdan", "a", "gătit", "iar", "noi", "am", "mâncat", "mult"]],
+    "sentence": "Bogdan a gătit, iar noi am mâncat mult.",
+    "explanation": "Com o Bogdan é «[[a]]», e com [[noi]] é [[am]]. [[Are]] e [[avem]] só servem para dizer o que se tem."
+  },
+  {
+    "id": "a2-u03.ex.024",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u03.v.a-gati", "a2-u03.v.a-cauta", "a2-u03.v.a-gasi", "a2-u03.v.a-pierde"],
+      "grammar": ["a2-u03.g.participio"]
+    },
+    "lemma": "a găti, a căuta, a găsi, a pierde",
+    "instruction": "Escreve o particípio.",
+    "cells": [
+      {
+        "label": "a găti",
+        "answers": ["gătit"]
+      },
+      {
+        "label": "a căuta",
+        "answers": ["căutat"]
+      },
+      {
+        "label": "a găsi",
+        "answers": ["găsit"]
+      },
+      {
+        "label": "a pierde",
+        "answers": ["pierdut"]
+      }
+    ],
+    "explanation": "[[-i]] dá [[-it]], e [[-a]] dá [[-at]]. [[A pierde]] é dos verbos em [[-e]] que fazem [[-ut]]."
+  },
+  {
+    "id": "a2-u03.ex.025",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u03.v.a-pierde", "a2-u03.v.aseara", "a1-u04.v.cheie"],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Perdi a chave ontem à noite.",
+    "answers": [
+      "Am pierdut cheia aseară.",
+      "(Aseară|Ieri seară) (eu |)(am|mi-am) pierdut cheia.",
+      "(Eu )(am|mi-am) pierdut cheia (aseară|ieri seară).",
+      "(Eu )(am|mi-am) pierdut (aseară|ieri seară) cheia.",
+      "Eu (aseară|ieri seară) (am|mi-am) pierdut cheia."
+    ],
+    "explanation": "«Perdi» é [[am pierdut]]. «A chave» leva artigo no fim: [[cheia]]."
+  },
+  {
+    "id": "a2-u03.ex.026",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u03.v.a-gasi", "a1-u04.v.telefon", "a1-u05.v.sub", "a1-u05.v.pat"],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "phrase": {
+      "target": "Am găsit telefonul sub pat.",
+      "source": "Encontrei o telemóvel debaixo da cama."
+    },
+    "alternatives": [],
+    "explanation": "[[Găsit]] tem [[ă]] e acaba em [[-it]]. Depois de [[sub]], [[pat]] fica sem artigo."
+  },
+  {
+    "id": "a2-u03.ex.027",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a2-u03.v.a-gati", "a2-u03.v.cum-a-fost", "a2-u03.v.minunat", "a1-u10.v.a-manca"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "transcript": [
+      {
+        "target": "Elena, cine a gătit duminică?",
+        "source": "Elena, quem cozinhou no domingo?"
+      },
+      {
+        "target": "Nuno. A gătit pește.",
+        "source": "O Nuno. Cozinhou peixe."
+      },
+      {
+        "target": "Și cum a fost?",
+        "source": "E que tal?"
+      },
+      {
+        "target": "Minunat! Dar Sofia a mâncat un ou.",
+        "source": "Maravilhoso! Mas a Sofia comeu um ovo."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Quem cozinhou?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A Elena",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "O Nuno",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "A Sofia",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "O que comeu a Sofia?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Peixe",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Frango",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Um ovo",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Nuno a gătit]] é «o Nuno cozinhou». A Sofia não come peixe: [[a mâncat un ou]]."
+  },
+  {
+    "id": "a2-u03.ex.028",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a2-u03.v.cum-a-fost", "a2-u03.v.petrecere"],
+      "grammar": []
+    },
+    "phrase": {
+      "target": "Cum a fost petrecerea?",
+      "source": "Como foi a festa?"
+    },
+    "alternatives": [],
+    "explanation": "Em [[petrecerea]], a força está no segundo [[e]], e o [[c]] soa «tch»."
+  },
+  {
+    "id": "a2-u03.ex.029",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u07.v.a-merge", "a1-u08.v.pe-jos", "a2-u03.v.ieri"],
+      "grammar": ["a2-u03.g.participio"]
+    },
+    "template": "Ieri noi am {1} pe jos.",
+    "translation": "Ontem fomos a pé.",
+    "options": [
+      {
+        "id": "a",
+        "text": "mergem",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "mergut",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "mers",
+        "correct": true
+      }
+    ],
+    "explanation": "[[A merge]] é dos verbos em [[-e]] que fazem [[-s]]: [[mers]]. [[Mergem]] é «vamos», do presente."
+  },
+  {
+    "id": "a2-u03.ex.030",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a1-u08.v.a-ajunge", "a1-u08.v.tren", "a1-u09.v.tarziu"],
+      "grammar": ["a2-u03.g.participio"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Trenul a ajuns târziu.",
+    "answers": ["O comboio chegou tarde.", "O comboio chegou (tarde|atrasado|com atraso)."],
+    "explanation": "[[Ajuns]] vem de [[a ajunge]], «chegar». [[Târziu]] é «tarde»."
+  },
+  {
+    "id": "a2-u03.ex.031",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u03.v.a-scrie",
+        "a2-u03.v.a-spune",
+        "a2-u03.v.a-pune",
+        "a2-u03.v.a-ramane",
+        "a1-u07.v.a-merge",
+        "a1-u07.v.a-intelege",
+        "a1-u11.v.a-aduce"
+      ],
+      "grammar": ["a2-u03.g.participio"]
+    },
+    "pairs": [
+      {
+        "target": "am scris",
+        "source": "escrevi"
+      },
+      {
+        "target": "am spus",
+        "source": "disse"
+      },
+      {
+        "target": "am pus",
+        "source": "pus"
+      },
+      {
+        "target": "am rămas",
+        "source": "fiquei"
+      },
+      {
+        "target": "am mers",
+        "source": "andei"
+      },
+      {
+        "target": "am înțeles",
+        "source": "percebi"
+      },
+      {
+        "target": "am adus",
+        "source": "trouxe"
+      }
+    ],
+    "explanation": "Todos fazem o particípio em [[-s]]. [[Am pus]] quer dizer «pus»: a palavra é a mesma, mas em romeno leva [[am]]."
+  },
+  {
+    "id": "a2-u03.ex.032",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u03.v.a-pune", "a2-u03.v.a-ramane", "a1-u04.v.telefon"],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "template": "— Ce ai {1} în geantă?\n— Două cărți. Telefonul a {2} acasă.",
+    "translation": "— O que puseste na mala?\n— Dois livros. O telemóvel ficou em casa.",
+    "blanks": [
+      {
+        "answers": ["pus"]
+      },
+      {
+        "answers": ["rămas"]
+      }
+    ],
+    "explanation": "[[A pune]] dá [[pus]], e [[a rămâne]] dá [[rămas]], com «[[a]]» no meio."
+  },
+  {
+    "id": "a2-u03.ex.033",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u03.v.a-scrie", "a1-u09.v.mesaj"],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Escrevi uma mensagem.",
+    "answers": ["Am scris un mesaj.", "(Eu )am scris un (mesaj|SMS)."],
+    "explanation": "«Escrevi» é [[am scris]]. [[Mesaj]] é neutro: [[un mesaj]]."
+  },
+  {
+    "id": "a2-u03.ex.034",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u03.v.a-inchide", "a1-u05.v.usa"],
+      "grammar": ["a2-u03.g.participio"]
+    },
+    "prompt": "Cine a închis ușa?",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Quem fechou a porta?",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Quem abriu a porta?",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Quem fecha a porta?",
+        "correct": false
+      }
+    ],
+    "explanation": "[[A închis]] é «fechou». «Abriu» é [[a deschis]], e «fecha» é [[închide]]."
+  },
+  {
+    "id": "a2-u03.ex.035",
+    "type": "inflection",
+    "trains": {
+      "vocab": [
+        "a2-u03.v.a-scrie",
+        "a2-u03.v.a-spune",
+        "a2-u03.v.a-ramane",
+        "a2-u03.v.a-deschide",
+        "a2-u03.v.a-sparge"
+      ],
+      "grammar": ["a2-u03.g.participio"]
+    },
+    "lemma": "a scrie, a spune, a rămâne, a deschide, a sparge",
+    "instruction": "Escreve o particípio.",
+    "cells": [
+      {
+        "label": "a scrie",
+        "answers": ["scris"]
+      },
+      {
+        "label": "a spune",
+        "answers": ["spus"]
+      },
+      {
+        "label": "a rămâne",
+        "answers": ["rămas"]
+      },
+      {
+        "label": "a deschide",
+        "answers": ["deschis"]
+      },
+      {
+        "label": "a sparge",
+        "answers": ["spart"]
+      }
+    ],
+    "explanation": "Os quatro primeiros fazem [[-s]]. [[A sparge]] é dos poucos em [[-t]]: [[spart]]."
+  },
+  {
+    "id": "a2-u03.ex.036",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u03.v.a-sparge", "a1-u04.v.pahar", "a1-u03.v.pisica"],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "prompt": "O gato partiu um copo.",
+    "bank": ["un", "spart", "a", "pahar", "sparge", "are", "pisica", "o"],
+    "answers": [["pisica", "a", "spart", "un", "pahar"]],
+    "sentence": "Pisica a spart un pahar.",
+    "explanation": "«Partiu» é [[a spart]]. [[Sparge]] é o presente, «parte». [[Pahar]] é neutro: [[un pahar]]."
+  },
+  {
+    "id": "a2-u03.ex.037",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u03.v.a-deschide", "a1-u05.v.fereastra"],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "A Elena abriu a janela.",
+    "answers": ["Elena a deschis fereastra.", "Elena a deschis (fereastra|geamul)."],
+    "explanation": "«Abriu» é [[a deschis]]. Com a Elena é «[[a]]», e não [[are]]."
+  },
+  {
+    "id": "a2-u03.ex.038",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a2-u03.v.cinema", "a1-u08.v.a-ajunge", "a2-u03.v.a-ramane"],
+      "grammar": ["a2-u03.g.participio"]
+    },
+    "transcript": [
+      {
+        "target": "Tiago, ați fost la cinema aseară?",
+        "source": "Tiago, foram ao cinema ontem à noite?"
+      },
+      {
+        "target": "Da, dar am ajuns târziu.",
+        "source": "Fomos, mas chegámos tarde."
+      },
+      {
+        "target": "Și ce ați făcut?",
+        "source": "E o que fizeram?"
+      },
+      {
+        "target": "Am rămas în centru și am băut o bere.",
+        "source": "Ficámos no centro e bebemos uma cerveja."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "O que correu mal?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Não havia bilhetes",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "O filme era fraco",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Não chegaram a horas",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "O que fizeram depois?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ficaram no centro",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Voltaram para casa",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Viram outro filme",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Am ajuns târziu]] é «chegámos tarde». [[Am rămas în centru]] é «ficámos no centro»."
+  },
+  {
+    "id": "a2-u03.ex.039",
+    "type": "dictation",
+    "trains": {
+      "vocab": [
+        "a2-u03.v.a-pune",
+        "a2-u03.v.a-inchide",
+        "a1-u05.v.usa",
+        "a1-u04.v.pahar",
+        "a1-u05.v.dulap"
+      ],
+      "grammar": ["a2-u03.g.participio"]
+    },
+    "phrase": {
+      "target": "Am pus paharul în dulap și am închis ușa.",
+      "source": "Pus o copo no armário e fechei a porta."
+    },
+    "alternatives": [],
+    "explanation": "[[Pus]] e [[închis]] acabam em «s». [[Am]] repete-se antes de cada particípio."
+  },
+  {
+    "id": "a2-u03.ex.040",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u03.v.cinema", "a2-u03.v.ieri", "a1-u01.v.a-fi"],
+      "grammar": ["a2-u03.g.perfeito", "a2-u03.g.participio"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Ontem fomos ao cinema.",
+    "answers": [
+      "Ieri am fost la cinema.",
+      "Ieri (noi |)(am fost|am mers|ne-am dus) la (cinema|cinematograf).",
+      "(Noi )(am fost|am mers|ne-am dus) la (cinema|cinematograf) ieri.",
+      "(Noi )(am fost|am mers|ne-am dus) ieri la (cinema|cinematograf).",
+      "Noi ieri (am fost|am mers|ne-am dus) la (cinema|cinematograf)."
+    ],
+    "explanation": "«Fomos» é [[am fost]] ou [[am mers]]. «Ao cinema» é [[la cinema]], sem artigo."
+  },
+  {
+    "id": "a2-u03.ex.041",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a2-u03.v.a-deschide", "a1-u05.v.fereastra"],
+      "grammar": ["a2-u03.g.participio"]
+    },
+    "phrase": {
+      "target": "Cine a deschis fereastra?",
+      "source": "Quem abriu a janela?"
+    },
+    "alternatives": [],
+    "explanation": "Em [[deschis]], o [[ch]] lê-se como o «qu» de «quilo»: «dês-QUIS»."
+  },
+  {
+    "id": "a2-u03.ex.042",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a1-u09.v.a-incepe",
+        "a1-u09.v.a-termina",
+        "a1-u08.v.a-pleca",
+        "a1-u10.v.a-lua",
+        "a1-u09.v.a-da",
+        "a1-u06.v.a-dansa"
+      ],
+      "grammar": ["a2-u03.g.participio"]
+    },
+    "pairs": [
+      {
+        "target": "am început",
+        "source": "comecei"
+      },
+      {
+        "target": "am terminat",
+        "source": "acabei"
+      },
+      {
+        "target": "am plecat",
+        "source": "parti"
+      },
+      {
+        "target": "am luat",
+        "source": "levei"
+      },
+      {
+        "target": "am dat",
+        "source": "dei"
+      },
+      {
+        "target": "am dansat",
+        "source": "dancei"
+      }
+    ],
+    "explanation": "[[A începe]] é dos verbos em [[-e]] que fazem [[-ut]]. Os outros acabam em [[-a]] e fazem [[-at]]."
+  },
+  {
+    "id": "a2-u03.ex.043",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a1-u09.v.a-incepe", "a1-u08.v.a-pleca", "a1-u09.v.concert"],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "template": "Concertul a {1} la opt, iar noi am {2} la zece.",
+    "translation": "O concerto começou às oito, e nós saímos às dez.",
+    "blanks": [
+      {
+        "answers": ["început"]
+      },
+      {
+        "answers": ["plecat", "ieșit"]
+      }
+    ],
+    "explanation": "[[A începe]] dá [[început]], e [[a pleca]] dá [[plecat]]."
+  },
+  {
+    "id": "a2-u03.ex.044",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u03.v.nu-mai", "a1-u11.v.ban"],
+      "grammar": []
+    },
+    "direction": "targetToSource",
+    "prompt": "Nu mai am bani.",
+    "answers": [
+      "Já não tenho dinheiro.",
+      "(Eu )já não tenho (mais |)dinheiro.",
+      "(Eu )não tenho mais dinheiro.",
+      "(Eu )(fiquei|estou) sem dinheiro."
+    ],
+    "explanation": "[[Nu mai]] é «já não». [[Bani]], no plural, é «dinheiro»."
+  },
+  {
+    "id": "a2-u03.ex.045",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u10.v.a-manca", "a2-u01.v.nimic"],
+      "grammar": ["a2-u03.g.negacao", "a2-u01.g.dupla-negacao"]
+    },
+    "template": "Radu {1} mâncat nimic.",
+    "translation": "O Radu não comeu nada.",
+    "options": [
+      {
+        "id": "a",
+        "text": "nu are",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "nu a",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "a nu",
+        "correct": false
+      }
+    ],
+    "explanation": "O [[nu]] vem antes de «[[a]]». [[Nimic]] não o substitui: o verbo leva os dois."
+  },
+  {
+    "id": "a2-u03.ex.046",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u01.v.niciodata", "a1-u01.v.a-fi"],
+      "grammar": ["a2-u03.g.negacao", "a2-u01.g.dupla-negacao"]
+    },
+    "prompt": "Nunca fui a Timișoara.",
+    "bank": ["fost", "la", "nimic", "n-am", "niciodată", "Timișoara", "are"],
+    "answers": [
+      ["n-am", "fost", "niciodată", "la", "Timișoara"],
+      ["niciodată", "n-am", "fost", "la", "Timișoara"],
+      ["n-am", "fost", "la", "Timișoara", "niciodată"],
+      ["la", "Timișoara", "n-am", "fost", "niciodată"]
+    ],
+    "sentence": "N-am fost niciodată la Timișoara.",
+    "explanation": "[[N-am]] é [[nu am]], dito depressa. [[Niciodată]] pede sempre [[nu]] e fica fora de [[am fost]]."
+  },
+  {
+    "id": "a2-u03.ex.047",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u01.v.a-fi"],
+      "grammar": ["a2-u03.g.negacao"]
+    },
+    "prompt": "Ai mai fost la Iași?",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Já estiveste em Iași antes?",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Nunca foste a Iași?",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Vais muitas vezes a Iași?",
+        "correct": false
+      }
+    ],
+    "explanation": "[[Mai]], entre [[ai]] e [[fost]], pergunta se já aconteceu antes. «Nunca» seria [[niciodată]], e «muitas vezes» é [[des]]."
+  },
+  {
+    "id": "a2-u03.ex.048",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u03.v.deja", "a1-u08.v.a-pleca", "a1-u08.v.tren"],
+      "grammar": ["a2-u03.g.negacao", "a2-u03.g.participio"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O comboio já partiu.",
+    "answers": [
+      "Trenul a plecat deja.",
+      "Trenul (a plecat deja|deja a plecat|a și plecat).",
+      "Deja a plecat trenul.",
+      "A (plecat deja|și plecat) trenul."
+    ],
+    "explanation": "[[Deja]] vem depois do particípio, e não entre «[[a]]» e [[plecat]]. No meio, «já» é [[și]]: [[a și plecat]]."
+  },
+  {
+    "id": "a2-u03.ex.049",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u03.v.a-uita", "a1-u04.v.bilet", "a1-u05.v.acasa"],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Esqueci-me do bilhete em casa.",
+    "answers": ["Am uitat biletul acasă.", "(Eu )(am|mi-am) uitat biletul acasă."],
+    "explanation": "«Esqueci-**me de**» é só [[am uitat]], sem pronome nem preposição."
+  },
+  {
+    "id": "a2-u03.ex.050",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u03.v.a-uita"],
+      "grammar": ["a2-u03.g.negacao", "a2-u03.g.perfeito"]
+    },
+    "lemma": "a uita",
+    "instruction": "Escreve o verbo no passado, na negativa.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["nu am uitat", "n-am uitat"]
+      },
+      {
+        "label": "tu",
+        "answers": ["nu ai uitat", "n-ai uitat"]
+      },
+      {
+        "label": "ea",
+        "answers": ["nu a uitat", "n-a uitat"]
+      },
+      {
+        "label": "voi",
+        "answers": ["nu ați uitat", "n-ați uitat"]
+      },
+      {
+        "label": "ei",
+        "answers": ["nu au uitat", "n-au uitat"]
+      }
+    ],
+    "explanation": "As duas maneiras estão certas: [[nu am uitat]] e [[n-am uitat]]. O [[nu]] vem logo antes de [[am]], [[ai]], «[[a]]»."
+  },
+  {
+    "id": "a2-u03.ex.051",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u03.v.inca", "a2-u03.v.a-intreba"],
+      "grammar": ["a2-u03.g.negacao"]
+    },
+    "prompt": "Ainda não perguntei.",
+    "bank": ["întrebat", "nu", "întreb", "am", "încă", "deja", "a"],
+    "answers": [
+      ["încă", "nu", "am", "întrebat"],
+      ["nu", "am", "întrebat", "încă"]
+    ],
+    "sentence": "Încă nu am întrebat.",
+    "explanation": "«Ainda» é [[încă]], antes do [[nu]] ou no fim. [[Deja]] é «já»."
+  },
+  {
+    "id": "a2-u03.ex.052",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a2-u03.v.a-uita", "a2-u03.v.a-cauta", "a2-u03.v.deja", "a2-u03.v.a-intreba"],
+      "grammar": ["a2-u03.g.negacao"]
+    },
+    "transcript": [
+      {
+        "target": "Duarte, ai învățat cuvinte noi?",
+        "source": "Duarte, aprendeste palavras novas?"
+      },
+      {
+        "target": "Da, dar am uitat deja multe!",
+        "source": "Aprendi, mas já me esqueci de muitas!"
+      },
+      {
+        "target": "Ai întrebat un coleg?",
+        "source": "Perguntaste a um colega?"
+      },
+      {
+        "target": "Nu, am căutat în carte.",
+        "source": "Não, procurei no livro."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Qual é o problema do Duarte?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ainda não estudou",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Não se lembra de muitas palavras",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Perdeu o livro",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "O que fez ele?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Perguntou a um colega",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Perguntou à professora",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Procurou no livro",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Am uitat deja multe]] é «já me esqueci de muitas». [[Am căutat în carte]] é «procurei no livro»."
+  },
+  {
+    "id": "a2-u03.ex.053",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u03.v.tot", "a2-u03.v.nu-mai", "a1-u10.v.a-manca", "a2-u01.v.nimic"],
+      "grammar": ["a2-u03.g.negacao", "a2-u01.g.dupla-negacao"]
+    },
+    "template": "Pisica a {1} mâncat, iar acum {2} mai vrea nimic.",
+    "translation": "O gato comeu sem parar, e agora já não quer nada.",
+    "blanks": [
+      {
+        "answers": ["tot"]
+      },
+      {
+        "answers": ["nu"]
+      }
+    ],
+    "explanation": "[[Tot]] vem entre «[[a]]» e o particípio. «Já não» é [[nu mai]], e o [[nimic]] não dispensa o [[nu]]."
+  },
+  {
+    "id": "a2-u03.ex.054",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u03.v.nu-mai", "a1-u01.v.a-fi"],
+      "grammar": ["a2-u03.g.negacao"]
+    },
+    "phrase": {
+      "target": "N-am mai fost la Brașov.",
+      "source": "Não voltei a Brașov."
+    },
+    "alternatives": [],
+    "explanation": "[[N-am]] escreve-se com hífen. [[Mai]] fica entre [[am]] e [[fost]]."
+  },
+  {
+    "id": "a2-u03.ex.055",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a2-u03.v.tot", "a2-u03.v.a-cauta", "a2-u03.v.a-gasi", "a2-u01.v.nimic"],
+      "grammar": ["a2-u03.g.negacao"]
+    },
+    "phrase": {
+      "target": "Am tot căutat, dar n-am găsit nimic.",
+      "source": "Procurei, procurei, mas não encontrei nada."
+    },
+    "alternatives": ["Am tot căutat, dar nu am găsit nimic."],
+    "explanation": "[[N-am]] diz-se numa só sílaba. [[Tot]] tem um pouco mais de força do que [[am]]."
+  },
+  {
+    "id": "a2-u03.ex.056",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u03.v.mai-intai",
+        "a2-u03.v.apoi",
+        "a2-u03.v.la-sfarsit",
+        "a2-u03.v.deja",
+        "a2-u03.v.inca",
+        "a1-u09.v.acum"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "mai întâi",
+        "source": "primeiro"
+      },
+      {
+        "target": "apoi",
+        "source": "depois"
+      },
+      {
+        "target": "la sfârșit",
+        "source": "no fim"
+      },
+      {
+        "target": "deja",
+        "source": "já"
+      },
+      {
+        "target": "încă",
+        "source": "ainda"
+      },
+      {
+        "target": "acum",
+        "source": "agora"
+      }
+    ],
+    "explanation": "[[Mai întâi]], [[apoi]] e [[la sfârșit]] põem as ações por ordem: primeiro, depois, no fim."
+  },
+  {
+    "id": "a2-u03.ex.057",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": [
+        "a2-u03.v.mai-intai",
+        "a2-u03.v.apoi",
+        "a2-u03.v.la-sfarsit",
+        "a1-u06.v.a-dansa",
+        "a1-u10.v.a-bea"
+      ],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "template": "Mai {1} am mâncat, {2} am dansat, iar la {3} am băut o cafea.",
+    "translation": "Primeiro comemos, depois dançámos, e no fim bebemos um café.",
+    "blanks": [
+      {
+        "answers": ["întâi"]
+      },
+      {
+        "answers": ["apoi", "pe urmă", "după aceea"]
+      },
+      {
+        "answers": ["sfârșit", "final"]
+      }
+    ],
+    "explanation": "«Primeiro» são duas palavras, [[mai întâi]]. «Depois» é [[apoi]] ou [[pe urmă]], e «no fim» é [[la sfârșit]]."
+  },
+  {
+    "id": "a2-u03.ex.058",
+    "type": "wordBank",
+    "trains": {
+      "vocab": [
+        "a2-u03.v.mai-intai",
+        "a2-u03.v.apoi",
+        "a1-u06.v.a-citi",
+        "a1-u07.v.a-merge",
+        "a1-u07.v.banca"
+      ],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "prompt": "Primeiro li o jornal, depois fui ao banco.",
+    "bank": ["mers", "citit", "bancă", "am", "mai", "banca", "ziarul", "apoi", "am", "la", "întâi"],
+    "answers": [
+      ["mai", "întâi", "am", "citit", "ziarul", "apoi", "am", "mers", "la", "bancă"],
+      ["am", "citit", "mai", "întâi", "ziarul", "apoi", "am", "mers", "la", "bancă"],
+      ["mai", "întâi", "am", "citit", "ziarul", "am", "mers", "apoi", "la", "bancă"]
+    ],
+    "sentence": "Mai întâi am citit ziarul, apoi am mers la bancă.",
+    "explanation": "Cada ação leva o seu [[am]]. Depois de [[la]], [[bancă]] fica sem artigo."
+  },
+  {
+    "id": "a2-u03.ex.059",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u03.v.azi-noapte", "a1-u08.v.a-dormi", "a1-u10.v.putin"],
+      "grammar": []
+    },
+    "prompt": "Azi-noapte am dormit foarte puțin.",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ontem de manhã dormi muito pouco.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Hoje à noite vou dormir muito pouco.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Esta noite dormi muito pouco.",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Azi-noapte]] é a noite que acabou hoje de manhã. A que ainda vem é [[diseară]]."
+  },
+  {
+    "id": "a2-u03.ex.060",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u03.v.azi-dimineata", "a1-u06.v.a-citi", "a1-u04.v.ziar"],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Hoje de manhã li o jornal.",
+    "answers": [
+      "Azi-dimineață am citit ziarul.",
+      "(Azi-dimineață|Azi dimineață|Astăzi dimineață|În dimineața asta|În dimineața aceasta) (eu |)am citit ziarul.",
+      "(Eu )am citit ziarul (azi-dimineață|azi dimineață|astăzi dimineață|în dimineața asta|în dimineața aceasta).",
+      "(Eu )am citit (azi-dimineață|azi dimineață|astăzi dimineață|în dimineața asta|în dimineața aceasta) ziarul.",
+      "Eu (azi-dimineață|azi dimineață|astăzi dimineață|în dimineața asta|în dimineața aceasta) am citit ziarul."
+    ],
+    "explanation": "«Hoje de manhã» é [[azi-dimineață]], com hífen. «**O** jornal» leva artigo: [[ziarul]]."
+  },
+  {
+    "id": "a2-u03.ex.061",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u03.v.prost"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "lemma": "prost",
+    "instruction": "Escreve a forma certa de «mau» para cada coisa.",
+    "cells": [
+      {
+        "label": "filmul este",
+        "answers": ["prost"]
+      },
+      {
+        "label": "cartea este",
+        "answers": ["proastă"]
+      },
+      {
+        "label": "cartofii sunt",
+        "answers": ["proști"]
+      },
+      {
+        "label": "prăjiturile sunt",
+        "answers": ["proaste"]
+      }
+    ],
+    "explanation": "No feminino há «[[oa]]»: [[proastă]], [[proaste]]. O plural masculino leva [[ș]]: [[proști]]."
+  },
+  {
+    "id": "a2-u03.ex.062",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u03.v.spectacol", "a2-u03.v.prost", "a1-u06.v.muzica", "a1-u01.v.a-fi"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Spectacolul a fost prost, dar muzica a fost bună.",
+    "answers": [
+      "O espetáculo foi mau, mas a música foi boa.",
+      "O espetáculo foi (mau|fraco), mas a música (foi|era) boa."
+    ],
+    "explanation": "[[A fost]] é «foi», com masculino e feminino. [[Prost]] é «mau» ou «fraco»."
+  },
+  {
+    "id": "a2-u03.ex.063",
+    "type": "listening",
+    "trains": {
+      "vocab": [
+        "a2-u03.v.spectacol",
+        "a2-u03.v.prost",
+        "a1-u09.v.a-incepe",
+        "a2-u03.v.la-sfarsit",
+        "a1-u08.v.a-pleca"
+      ],
+      "grammar": ["a2-u03.g.negacao"]
+    },
+    "transcript": [
+      {
+        "target": "Mihai, cum a fost spectacolul?",
+        "source": "Mihai, como foi o espetáculo?"
+      },
+      {
+        "target": "Prost! A început la opt și jumătate.",
+        "source": "Fraco! Começou às oito e meia."
+      },
+      {
+        "target": "Și ați rămas până la sfârșit?",
+        "source": "E ficaram até ao fim?"
+      },
+      {
+        "target": "Nu, am plecat la nouă.",
+        "source": "Não, saímos às nove."
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "O que achou o Mihai?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Não gostou",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Gostou muito",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Gostou só do fim",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Quanto tempo ficou lá?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Uma hora",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Até ao fim",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Meia hora",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Prost]] é «fraco». Começou às oito e meia, e ele saiu às nove: ficou meia hora."
+  },
+  {
+    "id": "a2-u03.ex.064",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u03.v.spectacol", "a1-u09.v.a-incepe"],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O espetáculo começou às oito.",
+    "answers": [
+      "Spectacolul a început la opt.",
+      "Spectacolul a început la (opt|ora opt|8|8:00|ora 8|20|20:00|ora 20|opt seara).",
+      "La (opt|ora opt|8|8:00|ora 8|20|20:00|ora 20|opt seara) a început spectacolul."
+    ],
+    "explanation": "«Começou» é [[a început]]. «Às oito» é [[la opt]]."
+  },
+  {
+    "id": "a2-u03.ex.065",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u03.v.azi-noapte", "a1-u06.v.a-citi"],
+      "grammar": ["a2-u03.g.participio"]
+    },
+    "phrase": {
+      "target": "Azi-noapte am citit până la două.",
+      "source": "Esta noite li até às duas."
+    },
+    "alternatives": ["Azi-noapte am citit până la 2."],
+    "explanation": "[[Azi-noapte]] escreve-se com hífen. A hora é feminina: [[două]]."
+  },
+  {
+    "id": "a2-u03.ex.066",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a2-u03.v.azi-dimineata", "a2-u03.v.apoi", "a1-u06.v.a-lucra", "a1-u08.v.a-dormi"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "phrase": {
+      "target": "Azi-dimineață am lucrat, apoi am dormit.",
+      "source": "Hoje de manhã trabalhei, depois dormi."
+    },
+    "alternatives": [],
+    "explanation": "Em [[apoi]], a força está no fim. Faz uma pequena pausa na vírgula."
+  },
+  {
+    "id": "a2-u03.ex.067",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u03.v.fotografie", "a1-u08.v.a-face"],
+      "grammar": ["a2-u03.g.participio"]
+    },
+    "template": "Am {1} multe fotografii la Sibiu.",
+    "translation": "Tirei muitas fotografias em Sibiu.",
+    "options": [
+      {
+        "id": "a",
+        "text": "făcit",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "făcut",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "făcat",
+        "correct": false
+      }
+    ],
+    "explanation": "«Tirar fotografias» diz-se com [[a face]], e o particípio é [[făcut]], em [[-ut]]."
+  },
+  {
+    "id": "a2-u03.ex.068",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u03.v.meci", "a2-u03.v.aseara", "a1-u08.v.a-vedea", "a1-u12.v.fotbal"],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Ontem à noite vi um jogo de futebol.",
+    "answers": [
+      "Aseară am văzut un meci de fotbal.",
+      "(Aseară|Ieri seară) (eu |)am văzut un meci de fotbal.",
+      "(Eu )am văzut un meci de fotbal (aseară|ieri seară).",
+      "(Eu )am văzut (aseară|ieri seară) un meci de fotbal.",
+      "Eu (aseară|ieri seară) am văzut un meci de fotbal.",
+      "(Aseară|Ieri seară) (eu |)m-am uitat la un meci de fotbal.",
+      "(Eu )m-am uitat la un meci de fotbal (aseară|ieri seară).",
+      "(Eu )m-am uitat (aseară|ieri seară) la un meci de fotbal.",
+      "Eu (aseară|ieri seară) m-am uitat la un meci de fotbal."
+    ],
+    "explanation": "«Vi» é [[am văzut]]. Um jogo entre duas equipas é [[un meci]]."
+  },
+  {
+    "id": "a2-u03.ex.069",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u03.v.atunci", "a2-u03.v.amuzant", "a1-u10.v.a-lua", "a1-u08.v.taxi"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "template": "Am pierdut autobuzul. {1} am luat un taxi cu Andrei. A fost foarte {2}!",
+    "translation": "Perdi o autocarro. Então apanhei um táxi com o Andrei. Foi muito divertido!",
+    "blanks": [
+      {
+        "answers": ["Atunci", "Așa că", "Deci"]
+      },
+      {
+        "answers": ["amuzant", "distractiv"]
+      }
+    ],
+    "explanation": "«Então» é [[atunci]]. Quando se fala de uma situação, o adjetivo fica no masculino: [[amuzant]]."
+  },
+  {
+    "id": "a2-u03.ex.070",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u03.v.cum-a-fost", "a2-u03.v.amuzant"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "prompt": "Cum a fost filmul?",
+    "promptSide": "target",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "La opt și un sfert.",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Cu doi colegi.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Foarte amuzant!",
+        "correct": true
+      }
+    ],
+    "explanation": "[[Cum a fost?]] pede uma opinião: «muito divertido!». As outras respondem a «a que horas?» e a «com quem?»."
+  },
+  {
+    "id": "a2-u03.ex.071",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u03.v.fotografie", "a2-u03.v.apoi", "a1-u10.v.a-manca", "a1-u07.v.centru"],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "prompt": "Tirámos fotografias e depois comemos no centro.",
+    "bank": ["și", "fotografii", "am", "centru", "apoi", "mâncat", "luat", "făcut", "am", "în"],
+    "answers": [
+      ["am", "făcut", "fotografii", "și", "apoi", "am", "mâncat", "în", "centru"],
+      ["am", "făcut", "fotografii", "și", "am", "mâncat", "apoi", "în", "centru"]
+    ],
+    "sentence": "Am făcut fotografii și apoi am mâncat în centru.",
+    "explanation": "«Tirar» fotografias é [[a face]], e não [[a lua]]. Depois de [[în]], [[centru]] fica sem artigo."
+  },
+  {
+    "id": "a2-u03.ex.072",
+    "type": "reading",
+    "trains": {
+      "vocab": [
+        "a2-u03.v.trecut",
+        "a2-u03.v.weekend",
+        "a2-u03.v.mai-intai",
+        "a2-u03.v.apoi",
+        "a2-u03.v.fotografie",
+        "a2-u03.v.spectacol",
+        "a2-u03.v.a-cauta",
+        "a2-u03.v.a-gasi",
+        "a2-u03.v.a-intreba",
+        "a2-u03.v.atunci",
+        "a2-u03.v.a-pierde",
+        "a2-u03.v.minunat",
+        "a2-u03.v.amuzant"
+      ],
+      "grammar": ["a2-u03.g.perfeito", "a2-u03.g.participio", "a2-u03.g.negacao"]
+    },
+    "title": "Publicação da Rita sobre o fim de semana em Sibiu",
+    "paragraphs": [
+      {
+        "target": "Weekendul trecut am fost la Sibiu cu Andrei. Sâmbătă am luat trenul de la opt și am ajuns la prânz.",
+        "source": "No fim de semana passado fui a Sibiu com o Andrei. No sábado apanhámos o comboio das oito e chegámos à hora do almoço."
+      },
+      {
+        "target": "Mai întâi am mâncat în centru, apoi am făcut o sută de fotografii. Seara am văzut un spectacol foarte amuzant.",
+        "source": "Primeiro comemos no centro, depois tirámos cem fotografias. À noite vimos um espetáculo muito divertido."
+      },
+      {
+        "target": "Duminică am căutat muzeul, dar n-am găsit strada. Atunci am întrebat un chelner. Muzeul a fost minunat, dar am pierdut trenul!",
+        "source": "No domingo procurámos o museu, mas não encontrámos a rua. Então perguntámos a um empregado de mesa. O museu foi maravilhoso, mas perdemos o comboio!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "O que fizeram logo que chegaram?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Almoçaram",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Tiraram fotografias",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Foram a um espetáculo",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Como descobriram onde era o museu?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Com o telemóvel",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "O Andrei já lá tinha ido",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Pediram ajuda a uma pessoa",
+            "correct": true
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "O que correu mal no domingo?",
+        "options": [
+          {
+            "id": "a",
+            "text": "O museu estava fechado",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Não apanharam o comboio",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "O espetáculo foi fraco",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Mai întâi am mâncat]] diz o que veio primeiro. [[Am întrebat un chelner]] é «perguntámos a um empregado de mesa», e [[am pierdut trenul]] é «perdemos o comboio»."
+  },
+  {
+    "id": "a2-u03.ex.073",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u03.v.meci", "a2-u03.v.prost", "a2-u03.v.fotografie", "a1-u08.v.a-face"],
+      "grammar": ["a2-u03.g.perfeito", "a2-u03.g.participio"]
+    },
+    "phrase": {
+      "target": "Meciul a fost prost, dar am făcut multe fotografii.",
+      "source": "O jogo foi fraco, mas tirei muitas fotografias."
+    },
+    "alternatives": [],
+    "explanation": "[[Meciul]] é [[meci]] com artigo. [[Fotografii]] acaba em dois [[i]]: é o plural."
+  },
+  {
+    "id": "a2-u03.ex.074",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u03.v.amuzant", "a1-u12.v.film", "a1-u01.v.a-fi"],
+      "grammar": ["a2-u03.g.perfeito", "a2-u03.g.participio"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "O filme foi muito divertido.",
+    "answers": [
+      "Filmul a fost foarte amuzant.",
+      "Filmul a fost (foarte|tare) (amuzant|distractiv|nostim|haios)."
+    ],
+    "explanation": "«Foi» é [[a fost]]. «Muito», antes de um adjetivo, é [[foarte]]."
+  },
+  {
+    "id": "a2-u03.ex.075",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u03.v.atunci", "a1-u07.v.a-intelege"],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Atunci am înțeles.",
+    "answers": [
+      "Então percebi.",
+      "(Então|Nessa altura|Nesse momento|Aí)(,|) (eu |)(percebi|compreendi|entendi).",
+      "(Então|Nessa altura|Nesse momento|Aí)(,|) (nós |)(percebemos|compreendemos|entendemos).",
+      "Foi (então|nessa altura|nesse momento|aí) que (eu |)(percebi|compreendi|entendi).",
+      "Foi (então|nessa altura|nesse momento|aí) que (nós |)(percebemos|compreendemos|entendemos)."
+    ],
+    "explanation": "[[Atunci]] é «então» ou «nessa altura». [[Înțeles]] vem de [[a înțelege]]."
+  },
+  {
+    "id": "a2-u03.ex.076",
+    "type": "speaking",
+    "trains": {
+      "vocab": ["a2-u03.v.weekend", "a2-u03.v.trecut", "a2-u03.v.minunat", "a1-u01.v.a-fi"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "phrase": {
+      "target": "Weekendul trecut a fost minunat!",
+      "source": "O fim de semana passado foi maravilhoso!"
+    },
+    "alternatives": ["Week-endul trecut a fost minunat!"],
+    "explanation": "[[Weekendul]] começa como «ui». Em [[minunat]], a força está no fim."
+  },
+  {
+    "id": "a2-u03.ex.077",
+    "type": "freeWriting",
+    "trains": {
+      "vocab": [
+        "a2-u03.v.weekend",
+        "a1-u08.v.a-face",
+        "a2-u03.v.apoi",
+        "a2-u03.v.meci",
+        "a2-u03.v.cinema",
+        "a2-u03.v.fotografie"
+      ],
+      "grammar": ["a2-u03.g.perfeito", "a2-u03.g.participio", "a2-u03.g.negacao"]
+    },
+    "prompt": "O Andrei quer saber como foi o teu fim de semana. Responde-lhe, em romeno: diz se foi bom; conta o que fizeste no sábado e no domingo, por ordem; diz uma coisa que não fizeste.",
+    "minWords": 40,
+    "maxWords": 60,
+    "modelAnswer": {
+      "target": "Bună, Andrei! Weekendul meu a fost minunat. Sâmbătă am dormit până la zece, apoi am gătit cu fratele meu. Seara am fost la cinema, dar filmul a fost prost. Duminică am văzut un meci și am făcut multe fotografii. La sfârșit am băut o bere cu doi prieteni. N-am citit nimic! Tu ce ai făcut?",
+      "source": "Olá, Andrei! O meu fim de semana foi maravilhoso. No sábado dormi até às dez, depois cozinhei com o meu irmão. À noite fui ao cinema, mas o filme foi fraco. No domingo vi um jogo e tirei muitas fotografias. No fim bebi uma cerveja com dois amigos. Não li nada! E tu, o que fizeste?"
+    },
+    "checklist": [
+      "Escrevi duas palavras para cada ação: a que muda com a pessoa e o particípio.",
+      "Quando falei de outra pessoa, usei a forma curta de «ele» e «ela», e não a do verbo «ter».",
+      "Usei pelo menos duas palavras de ordem, como «primeiro», «depois» ou «no fim».",
+      "Na frase negativa, pus o «não» antes de tudo.",
+      "Não usei verbos com pronome, como «acordar» ou «deitar-se»: no passado, aprendem-se na próxima unidade."
+    ],
+    "explanation": "Não há uma só resposta certa. Compara com o exemplo as formas do passado, [[am gătit]] e [[a fost]], e o lugar de [[apoi]] e [[la sfârșit]]."
+  },
+  {
+    "id": "a2-u03.ex.078",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u03.v.a-deschide",
+        "a2-u03.v.a-inchide",
+        "a2-u03.v.a-gasi",
+        "a2-u03.v.a-pierde",
+        "a2-u03.v.a-intreba",
+        "a2-u03.v.a-uita"
+      ],
+      "grammar": ["a2-u03.g.participio"]
+    },
+    "pairs": [
+      {
+        "target": "am deschis",
+        "source": "abri"
+      },
+      {
+        "target": "am închis",
+        "source": "fechei"
+      },
+      {
+        "target": "am găsit",
+        "source": "encontrei"
+      },
+      {
+        "target": "am pierdut",
+        "source": "perdi"
+      },
+      {
+        "target": "am întrebat",
+        "source": "perguntei"
+      },
+      {
+        "target": "am uitat",
+        "source": "esqueci-me"
+      }
+    ],
+    "explanation": "[[Deschis]] e [[închis]] são contrários, e [[găsit]] e [[pierdut]] também."
+  },
+  {
+    "id": "a2-u03.ex.079",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u03.v.a-spune"],
+      "grammar": []
+    },
+    "lemma": "a spune",
+    "instruction": "Escreve o verbo no presente.",
+    "cells": [
+      {
+        "label": "eu",
+        "answers": ["spun"]
+      },
+      {
+        "label": "tu",
+        "answers": ["spui"]
+      },
+      {
+        "label": "el",
+        "answers": ["spune"]
+      },
+      {
+        "label": "noi",
+        "answers": ["spunem"]
+      },
+      {
+        "label": "voi",
+        "answers": ["spuneți"]
+      }
+    ],
+    "explanation": "Com [[tu]], o «[[n]]» desaparece: [[spui]]. As outras terminações são as de [[a merge]]."
+  },
+  {
+    "id": "a2-u03.ex.080",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u03.v.a-cauta", "a2-u03.v.a-gasi", "a2-u01.v.nimic"],
+      "grammar": []
+    },
+    "template": "— Ce {1}, Sofia?\n— Caut o carte, dar nu {2} nimic.",
+    "translation": "— O que procuras, Sofia?\n— Procuro um livro, mas não encontro nada.",
+    "blanks": [
+      {
+        "answers": ["cauți"]
+      },
+      {
+        "answers": ["găsesc"]
+      }
+    ],
+    "explanation": "Aqui é presente. [[Cauți]] é a forma de [[tu]], e [[găsesc]] é a de [[eu]], com [[-esc]]."
+  },
+  {
+    "id": "a2-u03.ex.081",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a1-u09.v.a-termina"],
+      "grammar": ["a2-u03.g.negacao"]
+    },
+    "prompt": "Am și terminat!",
+    "promptSide": "target",
+    "optionsSide": "source",
+    "options": [
+      {
+        "id": "a",
+        "text": "Eu nunca acabo!",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "Já acabei!",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Ainda não acabei!",
+        "correct": false
+      }
+    ],
+    "explanation": "Entre [[am]] e o particípio, [[și]] quer dizer «já». «Ainda não acabei» é [[nu am terminat încă]]."
+  },
+  {
+    "id": "a2-u03.ex.082",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u03.v.inca", "a1-u08.v.a-ajunge"],
+      "grammar": ["a2-u03.g.negacao"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "A Raluca ainda não chegou.",
+    "answers": [
+      "Raluca nu a ajuns încă.",
+      "Raluca (nu a|n-a) (ajuns|venit|sosit) încă.",
+      "Raluca încă (nu a|n-a) (ajuns|venit|sosit).",
+      "Încă (nu a|n-a) (ajuns|venit|sosit) Raluca.",
+      "(Nu a|N-a) (ajuns|venit|sosit) Raluca încă.",
+      "(Nu a|N-a) (ajuns|venit|sosit) încă Raluca."
+    ],
+    "explanation": "«Ainda não» é [[nu… încă]]. [[Încă]] fica fora de [[a ajuns]]: no fim ou antes do [[nu]]."
+  },
+  {
+    "id": "a2-u03.ex.083",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a2-u03.v.alaltaieri", "a2-u03.v.meci", "a2-u03.v.amuzant", "a1-u08.v.a-ajunge"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "transcript": [
+      {
+        "target": "Andrei, unde ai fost alaltăieri?",
+        "source": "Andrei, onde estiveste anteontem?"
+      },
+      {
+        "target": "La un meci, cu doi colegi.",
+        "source": "Num jogo, com dois colegas."
+      },
+      {
+        "target": "Cum a fost?",
+        "source": "Como foi?"
+      },
+      {
+        "target": "Amuzant, dar am ajuns acasă la miezul nopții!",
+        "source": "Divertido, mas cheguei a casa à meia-noite!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Onde esteve o Andrei?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Num espetáculo",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Num jogo",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "No cinema",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "O que diz ele?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Voltou tarde para casa",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "O jogo foi fraco",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Foi sozinho",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[La un meci]] é «num jogo». [[Am ajuns acasă la miezul nopții]] é «cheguei a casa à meia-noite»."
+  },
+  {
+    "id": "a2-u03.ex.084",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a1-u07.v.a-intelege", "a1-u06.v.lectie"],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "prompt": "Vocês perceberam a lição?",
+    "bank": ["aveți", "înțeles", "lecție", "ați", "înțelegeți", "lecția"],
+    "answers": [["ați", "înțeles", "lecția"]],
+    "sentence": "Ați înțeles lecția?",
+    "explanation": "«Vocês perceberam» é [[ați înțeles]]. [[Aveți]] é «têm», e [[înțelegeți]] é o presente."
+  },
+  {
+    "id": "a2-u03.ex.085",
+    "type": "inflection",
+    "trains": {
+      "vocab": ["a2-u03.v.trecut"],
+      "grammar": ["a1-u05.g.adjetivo"]
+    },
+    "lemma": "trecut",
+    "instruction": "Escreve a forma certa de «passado» para cada nome.",
+    "cells": [
+      {
+        "label": "anul",
+        "answers": ["trecut"]
+      },
+      {
+        "label": "luna",
+        "answers": ["trecută"]
+      },
+      {
+        "label": "anii",
+        "answers": ["trecuți"]
+      },
+      {
+        "label": "lunile",
+        "answers": ["trecute"]
+      }
+    ],
+    "explanation": "[[Trecut]] é aqui um adjetivo e concorda com o nome. Só não muda quando vem com [[am]], [[ai]], «[[a]]»."
+  },
+  {
+    "id": "a2-u03.ex.086",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u03.v.a-intreba", "a1-u07.v.a-intelege", "a1-u09.v.acum"],
+      "grammar": ["a2-u03.g.participio"]
+    },
+    "phrase": {
+      "target": "Am întrebat un profesor și acum înțeleg.",
+      "source": "Perguntei a um professor e agora percebo."
+    },
+    "alternatives": [],
+    "explanation": "[[Întrebat]] e [[înțeleg]] começam por [[î]]. O segundo verbo está no presente."
+  },
+  {
+    "id": "a2-u03.ex.087",
+    "type": "translation",
+    "trains": {
+      "vocab": [
+        "a2-u03.v.alaltaieri",
+        "a2-u03.v.a-gati",
+        "a1-u11.v.a-aduce",
+        "a1-u11.v.vin",
+        "a2-u01.v.iar"
+      ],
+      "grammar": ["a2-u03.g.perfeito", "a2-u03.g.participio"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Anteontem eu cozinhei e a Ana trouxe vinho.",
+    "answers": [
+      "Alaltăieri eu am gătit, iar Ana a adus vin.",
+      "Alaltăieri (eu |)am (gătit|făcut mâncare), (iar|și) Ana a adus vin.",
+      "(Eu )am (gătit|făcut mâncare) alaltăieri, (iar|și) Ana a adus vin.",
+      "Eu alaltăieri am (gătit|făcut mâncare), (iar|și) Ana a adus vin."
+    ],
+    "explanation": "Comparam-se duas pessoas: «e» é [[iar]], e [[și]] também serve. «Trouxe» é [[a adus]]."
+  },
+  {
+    "id": "a2-u03.ex.088",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a1-u06.v.a-lucra", "a1-u06.v.sambata"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "template": "Ioana și Pedro {1} lucrat sâmbătă.",
+    "translation": "A Ioana e o Pedro trabalharam no sábado.",
+    "options": [
+      {
+        "id": "a",
+        "text": "a",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "are",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "au",
+        "correct": true
+      }
+    ],
+    "explanation": "São duas pessoas, [[ei]]: [[au lucrat]]. «[[A]]» é para uma só."
+  },
+  {
+    "id": "a2-u03.ex.089",
+    "type": "listening",
+    "trains": {
+      "vocab": ["a2-u03.v.a-gasi", "a2-u03.v.a-uita", "a2-u03.v.a-inchide"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "transcript": [
+      {
+        "target": "Pedro, ai găsit cheia?",
+        "source": "Pedro, encontraste a chave?"
+      },
+      {
+        "target": "Da, a rămas în mașină.",
+        "source": "Encontrei, ficou no carro."
+      },
+      {
+        "target": "Și ai închis ușa?",
+        "source": "E fechaste a porta?"
+      },
+      {
+        "target": "Nu, am uitat!",
+        "source": "Não, esqueci-me!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Onde estava a chave?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No carro",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Na mala",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Na porta",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "O que se esqueceu o Pedro de fazer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Procurar a chave",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Fechar a porta",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Abrir o carro",
+            "correct": false
+          }
+        ]
+      }
+    ],
+    "explanation": "[[A rămas în mașină]] é «ficou no carro». [[Am uitat]] é «esqueci-me», e falava-se de fechar a porta."
+  },
+  {
+    "id": "a2-u03.ex.090",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u03.v.aseara", "a2-u03.v.a-scrie", "a1-u09.v.mesaj"],
+      "grammar": ["a2-u03.g.participio", "a2-u03.g.perfeito"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Ontem à noite escrevi duas mensagens.",
+    "answers": [
+      "Aseară am scris două mesaje.",
+      "(Aseară|Ieri seară) (eu |)am scris (două|2) (mesaje|SMS-uri).",
+      "(Eu )am scris (două|2) (mesaje|SMS-uri) (aseară|ieri seară).",
+      "(Eu )am scris (aseară|ieri seară) (două|2) (mesaje|SMS-uri).",
+      "Eu (aseară|ieri seară) am scris (două|2) (mesaje|SMS-uri)."
+    ],
+    "explanation": "«Ontem à noite» é [[aseară]], e «escrevi» é [[am scris]]. [[Mesaj]] é neutro: [[două mesaje]]."
+  },
+  {
+    "id": "a2-u03.ex.091",
+    "type": "matchPairs",
+    "trains": {
+      "vocab": [
+        "a2-u03.v.ieri",
+        "a2-u03.v.alaltaieri",
+        "a2-u03.v.azi-dimineata",
+        "a2-u03.v.azi-noapte",
+        "a2-u03.v.toata-ziua",
+        "a2-u03.v.atunci"
+      ],
+      "grammar": []
+    },
+    "pairs": [
+      {
+        "target": "ieri",
+        "source": "ontem"
+      },
+      {
+        "target": "alaltăieri",
+        "source": "anteontem"
+      },
+      {
+        "target": "azi-dimineață",
+        "source": "hoje de manhã"
+      },
+      {
+        "target": "azi-noapte",
+        "source": "esta noite"
+      },
+      {
+        "target": "toată ziua",
+        "source": "o dia todo"
+      },
+      {
+        "target": "atunci",
+        "source": "nessa altura"
+      }
+    ],
+    "explanation": "[[Azi]] é «hoje»: [[azi-dimineață]] é a manhã de hoje, e [[azi-noapte]] é a noite que acabou há pouco."
+  },
+  {
+    "id": "a2-u03.ex.092",
+    "type": "fillBlanks",
+    "trains": {
+      "vocab": ["a2-u03.v.a-pune", "a2-u03.v.a-sparge", "a1-u11.v.farfurie", "a1-u04.v.pahar"],
+      "grammar": ["a2-u03.g.participio"]
+    },
+    "template": "Am {1} două farfurii pe masă, dar Radu a {2} un pahar!",
+    "translation": "Pus dois pratos na mesa, mas o Radu partiu um copo!",
+    "blanks": [
+      {
+        "answers": ["pus"]
+      },
+      {
+        "answers": ["spart"]
+      }
+    ],
+    "explanation": "[[A pune]] dá [[pus]]. [[A sparge]] é dos poucos em [[-t]]: [[spart]]."
+  },
+  {
+    "id": "a2-u03.ex.093",
+    "type": "inflection",
+    "trains": {
+      "vocab": [
+        "a1-u07.v.a-merge",
+        "a1-u08.v.a-face",
+        "a1-u09.v.a-veni",
+        "a2-u03.v.a-scrie",
+        "a1-u10.v.a-lua"
+      ],
+      "grammar": ["a2-u03.g.participio"]
+    },
+    "lemma": "a merge, a face, a veni, a scrie, a lua",
+    "instruction": "Escreve o particípio.",
+    "cells": [
+      {
+        "label": "a merge",
+        "answers": ["mers"]
+      },
+      {
+        "label": "a face",
+        "answers": ["făcut"]
+      },
+      {
+        "label": "a veni",
+        "answers": ["venit"]
+      },
+      {
+        "label": "a scrie",
+        "answers": ["scris"]
+      },
+      {
+        "label": "a lua",
+        "answers": ["luat"]
+      }
+    ],
+    "explanation": "[[-i]] dá [[-it]], e [[-a]] dá [[-at]]. Os verbos em [[-e]] dividem-se entre [[-ut]] e [[-s]]."
+  },
+  {
+    "id": "a2-u03.ex.094",
+    "type": "wordBank",
+    "trains": {
+      "vocab": ["a2-u03.v.inca", "a1-u06.v.a-citi", "a1-u09.v.mesaj"],
+      "grammar": ["a2-u03.g.negacao"]
+    },
+    "prompt": "Ainda não li a mensagem.",
+    "bank": ["mesajul", "citit", "încă", "nu", "mesaj", "are", "deja", "am"],
+    "answers": [
+      ["încă", "nu", "am", "citit", "mesajul"],
+      ["nu", "am", "citit", "încă", "mesajul"],
+      ["nu", "am", "citit", "mesajul", "încă"]
+    ],
+    "sentence": "Încă nu am citit mesajul.",
+    "explanation": "[[Nu]] vem antes de [[am citit]], e [[încă]] fica de fora. «**A** mensagem» leva artigo: [[mesajul]]."
+  },
+  {
+    "id": "a2-u03.ex.095",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u03.v.petrecere", "a2-u03.v.minunat", "a2-u03.v.a-pierde", "a1-u08.v.autobuz"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "direction": "targetToSource",
+    "prompt": "Petrecerea a fost minunată, dar am pierdut autobuzul.",
+    "answers": [
+      "A festa foi maravilhosa, mas perdi o autocarro.",
+      "A festa foi (maravilhosa|fantástica|espetacular|ótima|incrível), mas (perdi|eu perdi|perdemos|nós perdemos) o autocarro."
+    ],
+    "explanation": "[[A pierde]] serve para coisas e para transportes. [[Am pierdut]] pode ser «perdi» ou «perdemos»."
+  },
+  {
+    "id": "a2-u03.ex.096",
+    "type": "reading",
+    "trains": {
+      "vocab": [
+        "a1-u06.v.a-lucra",
+        "a2-u03.v.meci",
+        "a2-u03.v.prost",
+        "a1-u09.v.a-incepe",
+        "a2-u03.v.a-gati",
+        "a1-u11.v.a-aduce",
+        "a2-u03.v.a-sparge",
+        "a2-u03.v.la-sfarsit"
+      ],
+      "grammar": ["a2-u03.g.perfeito", "a2-u03.g.participio"]
+    },
+    "title": "Mensagem da Cristina para a Elena",
+    "paragraphs": [
+      {
+        "target": "Bună, Elena! Sâmbătă am lucrat până la prânz, apoi am fost la un meci cu Matei. Meciul a fost prost, dar Matei a fost foarte vesel.",
+        "source": "Olá, Elena! No sábado trabalhei até à hora do almoço, depois fui a um jogo com o Matei. O jogo foi fraco, mas o Matei esteve muito alegre."
+      },
+      {
+        "target": "Duminică am gătit pentru părinții mei. Mama a adus o prăjitură, iar tata a adus vin. La sfârșit, Matei a spart două pahare! Tu ce ai făcut?",
+        "source": "No domingo cozinhei para os meus pais. A minha mãe trouxe um bolo, e o meu pai trouxe vinho. No fim, o Matei partiu dois copos! E tu, o que fizeste?"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "O que fez a Cristina no sábado de manhã?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Cozinhou",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "Trabalhou",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Viu um jogo",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Como correu a ida ao jogo?",
+        "options": [
+          {
+            "id": "a",
+            "text": "O Matei gostou, apesar de o jogo ter sido fraco",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "O jogo foi bom, mas o Matei não gostou",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Chegaram atrasados",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "O que aconteceu no domingo?",
+        "options": [
+          {
+            "id": "a",
+            "text": "O Matei foi a casa dos avós",
+            "correct": false
+          },
+          {
+            "id": "b",
+            "text": "A Cristina partiu dois copos",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Ela cozinhou para a família",
+            "correct": true
+          }
+        ]
+      }
+    ],
+    "explanation": "[[Până la prânz]] é «até à hora do almoço». O jogo foi [[prost]], mas o Matei esteve [[vesel]]. No domingo, ela cozinhou: [[am gătit]]."
+  },
+  {
+    "id": "a2-u03.ex.097",
+    "type": "dictation",
+    "trains": {
+      "vocab": ["a2-u03.v.a-spune", "a2-u01.v.nimic", "a2-u03.v.a-ramane", "a1-u05.v.acasa"],
+      "grammar": ["a2-u03.g.negacao"]
+    },
+    "phrase": {
+      "target": "Vlad n-a spus nimic și a rămas acasă.",
+      "source": "O Vlad não disse nada e ficou em casa."
+    },
+    "alternatives": [],
+    "explanation": "[[N-a]] é [[nu a]], com hífen. [[Spus]] e [[rămas]] acabam em «s»."
+  },
+  {
+    "id": "a2-u03.ex.098",
+    "type": "translation",
+    "trains": {
+      "vocab": ["a2-u01.v.niciodata", "a1-u01.v.a-fi"],
+      "grammar": ["a2-u03.g.negacao", "a2-u01.g.dupla-negacao"]
+    },
+    "direction": "sourceToTarget",
+    "prompt": "Nunca estive em Sibiu.",
+    "answers": [
+      "Nu am fost niciodată la Sibiu.",
+      "(Eu )(nu am|n-am) (mai |)fost niciodată (la|în) Sibiu.",
+      "(Eu )niciodată (nu am|n-am) (mai |)fost (la|în) Sibiu.",
+      "(Eu )(nu am|n-am) (mai |)fost (la|în) Sibiu niciodată.",
+      "(La|În) Sibiu (eu |)(nu am|n-am) (mai |)fost niciodată."
+    ],
+    "explanation": "[[Niciodată]] pede [[nu]] antes do verbo. «Estive em» é [[am fost la]]."
+  },
+  {
+    "id": "a2-u03.ex.099",
+    "type": "multipleChoice",
+    "trains": {
+      "vocab": ["a2-u03.v.azi-dimineata", "a1-u06.v.a-citi", "a1-u10.v.a-bea"],
+      "grammar": ["a2-u03.g.perfeito"]
+    },
+    "prompt": "Ce ai făcut azi-dimineață?",
+    "promptSide": "target",
+    "optionsSide": "target",
+    "options": [
+      {
+        "id": "a",
+        "text": "Am citit și am băut o cafea.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Citesc în fiecare dimineață.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "La opt și jumătate.",
+        "correct": false
+      }
+    ],
+    "explanation": "A pergunta é sobre a manhã de hoje, que já passou: a resposta vem no passado, [[am citit]], [[am băut]]."
+  },
+  {
+    "id": "a2-u03.ex.100",
+    "type": "chooseForm",
+    "trains": {
+      "vocab": ["a2-u03.v.mai-intai", "a2-u03.v.apoi", "a2-u03.v.a-intreba", "a1-u08.v.a-pleca"],
+      "grammar": []
+    },
+    "template": "Mai întâi am întrebat, {1} am plecat.",
+    "translation": "Primeiro perguntei, depois parti.",
+    "options": [
+      {
+        "id": "a",
+        "text": "azi-noapte",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "încă",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "apoi",
+        "correct": true
+      }
+    ],
+    "explanation": "Depois de [[mai întâi]] vem [[apoi]], «depois». [[Încă]] é «ainda», e [[azi-noapte]] é a noite que passou."
+  }
+]

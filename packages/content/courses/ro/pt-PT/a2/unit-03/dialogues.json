@@ -1,0 +1,204 @@
+[
+  {
+    "id": "a2-u03.d.ontem",
+    "title": "Um dia de trabalho",
+    "speakers": [
+      {
+        "id": "ana",
+        "name": "Ana"
+      },
+      {
+        "id": "mihai",
+        "name": "Mihai"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a2-u03.d.ontem.l1",
+        "speaker": "ana",
+        "target": "Mihai, ai lucrat ieri?",
+        "source": "Mihai, trabalhaste ontem?"
+      },
+      {
+        "id": "a2-u03.d.ontem.l2",
+        "speaker": "mihai",
+        "target": "Da, am lucrat toată ziua. Și tu?",
+        "source": "Sim, trabalhei o dia todo. E tu?"
+      },
+      {
+        "id": "a2-u03.d.ontem.l3",
+        "speaker": "ana",
+        "target": "Eu am lucrat până la prânz. Pe urmă am cumpărat pește la piață.",
+        "source": "Eu trabalhei até ao almoço. Depois comprei peixe no mercado."
+      },
+      {
+        "id": "a2-u03.d.ontem.l4",
+        "speaker": "mihai",
+        "target": "Și aseară?",
+        "source": "E ontem à noite?"
+      },
+      {
+        "id": "a2-u03.d.ontem.l5",
+        "speaker": "ana",
+        "target": "Aseară am stat acasă și am ascultat muzică.",
+        "source": "Ontem à noite fiquei em casa e ouvi música."
+      },
+      {
+        "id": "a2-u03.d.ontem.l6",
+        "speaker": "mihai",
+        "target": "Eu am învățat engleză!",
+        "source": "Eu estudei inglês!"
+      }
+    ]
+  },
+  {
+    "id": "a2-u03.d.festa",
+    "title": "Uma caneta e dez cêntimos",
+    "speakers": [
+      {
+        "id": "irina",
+        "name": "Irina"
+      },
+      {
+        "id": "bogdan",
+        "name": "Bogdan"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a2-u03.d.festa.l1",
+        "speaker": "irina",
+        "target": "Bogdan, cum a fost petrecerea?",
+        "source": "Bogdan, como foi a festa?"
+      },
+      {
+        "id": "a2-u03.d.festa.l2",
+        "speaker": "bogdan",
+        "target": "A fost minunată! Am gătit pui cu cartofi și am băut vin.",
+        "source": "Foi maravilhosa! Cozinhei frango com batatas e bebemos vinho."
+      },
+      {
+        "id": "a2-u03.d.festa.l3",
+        "speaker": "irina",
+        "target": "Cine a venit?",
+        "source": "Quem veio?"
+      },
+      {
+        "id": "a2-u03.d.festa.l4",
+        "speaker": "bogdan",
+        "target": "Vlad și doi colegi. Dar am pierdut cheia!",
+        "source": "O Vlad e dois colegas. Mas perdi a chave!"
+      },
+      {
+        "id": "a2-u03.d.festa.l5",
+        "speaker": "irina",
+        "target": "Ai căutat sub canapea?",
+        "source": "Procuraste debaixo do sofá?"
+      },
+      {
+        "id": "a2-u03.d.festa.l6",
+        "speaker": "bogdan",
+        "target": "Da. Am găsit un pix și zece bani!",
+        "source": "Procurei. Encontrei uma caneta e dez cêntimos!"
+      }
+    ]
+  },
+  {
+    "id": "a2-u03.d.copo",
+    "title": "Um copo a menos",
+    "speakers": [
+      {
+        "id": "elena",
+        "name": "Elena"
+      },
+      {
+        "id": "sofia",
+        "name": "Sofia"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a2-u03.d.copo.l1",
+        "speaker": "elena",
+        "target": "Sofia, cine a spart paharul?",
+        "source": "Sofia, quem partiu o copo?"
+      },
+      {
+        "id": "a2-u03.d.copo.l2",
+        "speaker": "sofia",
+        "target": "Nu știu, mamă. Am ajuns acum.",
+        "source": "Não sei, mãe. Cheguei agora."
+      },
+      {
+        "id": "a2-u03.d.copo.l3",
+        "speaker": "elena",
+        "target": "Și cine a deschis dulapul?",
+        "source": "E quem abriu o armário?"
+      },
+      {
+        "id": "a2-u03.d.copo.l4",
+        "speaker": "sofia",
+        "target": "Tata. A pus două pahare pe masă.",
+        "source": "O pai. Pôs dois copos na mesa."
+      },
+      {
+        "id": "a2-u03.d.copo.l5",
+        "speaker": "elena",
+        "target": "Și cine a rămas în bucătărie?",
+        "source": "E quem ficou na cozinha?"
+      },
+      {
+        "id": "a2-u03.d.copo.l6",
+        "speaker": "sofia",
+        "target": "Pisica!",
+        "source": "O gato!"
+      }
+    ]
+  },
+  {
+    "id": "a2-u03.d.sibiu",
+    "title": "Bilhetes para Sibiu",
+    "speakers": [
+      {
+        "id": "andrei",
+        "name": "Andrei"
+      },
+      {
+        "id": "rita",
+        "name": "Rita"
+      }
+    ],
+    "lines": [
+      {
+        "id": "a2-u03.d.sibiu.l1",
+        "speaker": "andrei",
+        "target": "Rita, ai mai fost la Sibiu?",
+        "source": "Rita, já estiveste em Sibiu antes?"
+      },
+      {
+        "id": "a2-u03.d.sibiu.l2",
+        "speaker": "rita",
+        "target": "Nu, n-am fost niciodată. Tu ai fost?",
+        "source": "Não, nunca lá fui. E tu, já foste?"
+      },
+      {
+        "id": "a2-u03.d.sibiu.l3",
+        "speaker": "andrei",
+        "target": "Da, de două ori. Ai cumpărat deja bilete?",
+        "source": "Já, duas vezes. Já compraste bilhetes?"
+      },
+      {
+        "id": "a2-u03.d.sibiu.l4",
+        "speaker": "rita",
+        "target": "Nu, am uitat! Dar am întrebat la gară: trenul pleacă la opt.",
+        "source": "Não, esqueci-me! Mas perguntei na estação: o comboio parte às oito."
+      },
+      {
+        "id": "a2-u03.d.sibiu.l5",
+        "speaker": "andrei",
+        "target": "Bine. Cumpăr eu două bilete.",
+        "source": "Está bem. Eu compro dois bilhetes."
+      }
+    ]
+  }
+]
