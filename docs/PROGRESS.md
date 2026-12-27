@@ -7,13 +7,39 @@
 | 2    | Design                     | Aprovada    |
 | 3    | Fatia vertical (unidade 1) | Aprovada    |
 | 4    | A1 completo                | Aprovada    |
-| 5    | Áudio                      | Em curso    |
-| 6    | A2 completo                | Por começar |
+| 5    | Áudio                      | Aprovada    |
+| 6    | A2 completo                | Em plano    |
 | 7    | B1 completo                | Por começar |
 | 8    | B2 completo                | Por começar |
 | 9    | Polimento final            | Por começar |
 
-## Fase 5 — Áudio (em curso)
+## Fase 6 — A2 completo (plano por aprovar)
+
+12 unidades, 72 lições, cerca de 460 palavras, 36 notas de gramática e o exame, como está no [currículo](CURRICULUM.md).
+
+| Entrega | Conteúdo                                                                        | Estado      |
+| ------- | ------------------------------------------------------------------------------- | ----------- |
+| 1       | Preparar a app para um segundo nível; unidades 1 a 3 (rotina, família, passado) | Por começar |
+| 2       | Unidades 4 a 6 (férias, planos, tempo)                                          | Por começar |
+| 3       | Unidades 7 a 9 (médico, cozinha, compras)                                       | Por começar |
+| 4       | Unidades 10 a 12 (casa, aniversários, trabalho) e exame do A2                   | Por começar |
+
+Cada entrega segue o caminho do A1: escrever por ordem, duas leituras por revisores diferentes, teste como aluno, sons com o acento verificado, e publicação só com o sim do dono.
+
+**A preparar na entrega 1, antes de escrever**
+
+- **Formas novas de palavras antigas.** O A2 ensina o particípio, o conjuntivo, o imperativo e o genitivo-dativo de palavras do A1 (_a lucra_ → _lucrat_). Hoje uma unidade só pode dar formas às suas próprias palavras. Falta poder juntá-las às antigas e só as mostrar na ficha quando a pessoa lá chega.
+- **Duas unidades com o mesmo número.** Em «Palavras», o filtro juntaria a unidade 1 do A1 e a unidade 1 do A2. Em «Gramática» e nas fichas, «Unidade 1» não diria de que nível é.
+- **Ler e escrever textos curtos.** O currículo do A2 pede ler anúncios e receitas e escrever 40 a 60 palavras. O brief e o ADR-021 só põem esses exercícios no B1. Proposta: antecipá-los, com perguntas sobre o texto e, na escrita, resposta-modelo e autoavaliação.
+- **Sinais que mudam a palavra.** _Fata_ em vez de _fată_ conta como «quase certo». No A2 estes pares são muitos mais. Proposta: continua a contar como acerto, mas a app diz que é outra forma.
+- **Arranque.** Voltar a medir com 24 unidades abertas (ADR-025 mediu 12).
+
+**Currículo**
+
+- 10 das 220 palavras-chave do A2 já foram ensinadas no A1 (_a cumpăra, a termina, a pleca, a ajunge, a aștepta, ocupat, concert, zahăr, mesaj, program_). Passam a revisão e dão lugar a outras.
+- A unidade 11 é a mais densa: três notas difíceis e 40 palavras. Se não couber em seis lições, tiram-se palavras e não prática.
+
+## Fase 5 — Áudio (aprovada)
 
 **O que se sabe** (confirmado a 2026-12-26)
 
