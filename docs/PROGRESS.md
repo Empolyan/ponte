@@ -19,13 +19,13 @@
 
 - A voz `ro_RO-mihai-medium` é CC0: pode usar-se e publicar-se sem pedir licença. Vai na mesma para os créditos ([ficha da voz](https://huggingface.co/rhasspy/piper-voices/blob/main/ro/ro_RO/mihai/medium/MODEL_CARD)). É uma só voz, de homem, e é a única em romeno no repositório do Piper.
 - O Piper (`OHF-Voice/piper1-gpl`, 1.9.2) é GPL. Só corre no computador que gera os ficheiros: não entra na app.
-- O A1 tem cerca de 2 800 textos diferentes para ler. São uns 84 minutos e 20 a 25 MB em MP3 (estimativa, por medir). O curso todo pode passar dos 100 MB.
+- O A1 são 68 minutos e 24,5 MB em MP3. O curso todo deve passar dos 100 MB.
 
 | Entrega | Conteúdo                                                                                                         | Estado      |
 | ------- | ---------------------------------------------------------------------------------------------------------------- | ----------- |
 | 1       | Ouvir a voz: a unidade 1 e as frases mais difíceis (datas, horas, números, _copii_ e _copiii_), normal e devagar | Aprovada    |
-| 2       | Gerar o A1 sem repetir o que já existe, e verificar a pronúncia e os ficheiros que faltam                        | Por ouvir   |
-| 3       | A app toca os ficheiros, guarda os das unidades abertas para usar sem internet e recorre à voz do dispositivo    | Por começar |
+| 2       | Gerar o A1 sem repetir o que já existe, e verificar a pronúncia e os ficheiros que faltam                        | Aprovada    |
+| 3       | A app toca os ficheiros, guarda os das unidades abertas para usar sem internet e recorre à voz do dispositivo    | Por aprovar |
 
 **Decidido**
 
@@ -33,11 +33,33 @@
 - O áudio só se descarrega quando a unidade abre. Quem começa não espera pelo curso inteiro.
 - Se a voz não convencer na entrega 1, a fase para aí e a app continua com a voz do dispositivo.
 
-### Entrega 2 (à espera de quem ouça os acentos)
+### Entrega 3 (por aprovar e publicar)
 
 **Feito**
 
-- O A1 inteiro está gerado neste computador, unidades e exame: 2384 textos em 2372 ficheiros, 68 minutos, 24,5 MB. Todos abrem no browser. Ainda não está publicado nem ligado à app.
+- A app toca os sons gravados em todo o A1, mesmo sem uma voz romena no dispositivo. Um teste mostra todos os passos do curso e confirma que nenhum botão de ouvir fica sem som.
+- Os sons das unidades abertas guardam-se para usar sem internet. Em «Sobre» vê-se quantos já estão, e os créditos da voz.
+- Se faltar um som, lê a voz do dispositivo, como até aqui (ADR-027).
+- O site e o APK vão buscar os sons a uma Release (ADR-026). O pacote está pronto em `.audio/packs/`.
+
+**Como testar**
+
+1. Abre a unidade 1, ouve um diálogo normal e devagar.
+2. Em «Definições» → «Sobre», espera até os sons estarem guardados.
+3. Desliga a internet e ouve outra vez.
+
+**Para publicar**, com o sim do dono: primeiro a Release dos sons, depois o PR ([AUDIO.md](AUDIO.md)).
+
+**Limites conhecidos**
+
+- Nunca se testou num iPhone nem num APK instalado.
+- Uma resposta certa diferente da principal é lida pela voz do dispositivo. Sem ela, não aparece o botão de ouvir.
+
+### Entrega 2 (aprovada)
+
+**Feito**
+
+- O A1 inteiro está gerado neste computador, unidades e exame: 2384 textos em 2372 ficheiros, 68 minutos, 24,5 MB. Todos abrem no browser.
 - O acento das cerca de 800 palavras foi comparado com o dexonline ([AUDIO.md](AUDIO.md)). A voz errava em 69, algumas muito usadas (_bunic_, _fratele_, _soție_, _duminică_), que ficaram corrigidas. Os nomes próprios que o dicionário não tem foram vistos um a um.
 - O volume é igual em todos os sons, com menos de 2 dB de diferença.
 - Listas, menus e reticências leem-se com pausas, e os números concordam («două supe», «douăzeci de lei»).
@@ -47,12 +69,6 @@
 
 - Se a voz obedece às correções. Medindo o som, vê-se bem em algumas palavras (_fratele_, _soție_, _copii_), mas noutras a medida não chega para o garantir.
 - _Ștefan_, _Filip_, _Cezar_ e _Lucia_ ficaram como a voz os diz: as fontes não concordam ou não dizem.
-
-**Para a entrega 3**
-
-- Publicar os sons numa Release e ir buscá-los ao compilar o site (ADR-026). Publicar só com o sim do dono.
-- Ligar cada texto ao seu ficheiro: `.audio/out/index.json` já o diz. Avisar no CI quando um texto não tem som.
-- «Devagar» abrandado pela app.
 
 ### Entrega 1 (aprovada)
 

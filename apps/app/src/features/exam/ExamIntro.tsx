@@ -5,7 +5,7 @@ import { useCourseLanguage } from '../../components/courseLanguage.ts';
 import { languageName } from '../../i18n/index.ts';
 import type { ExamSource } from '../lesson/sessionSource.ts';
 import { useScoreFormat } from '../progress/useScoreFormat.ts';
-import { useVoice } from '../speech/speech.ts';
+import { useSoundStatus } from '../speech/speech.ts';
 import { useExamLabels } from './useExamLabels.ts';
 
 interface ExamIntroProps {
@@ -28,7 +28,7 @@ export function ExamIntro({
   const { target, source } = useCourseLanguage();
   const { title, levelTitle, parts: names } = useExamLabels();
   const needed = useScoreFormat()(plan.passingScore ?? 0);
-  const isMuted = useVoice().status === 'missing';
+  const isMuted = useSoundStatus() === 'missing';
   const parts = plan.exam?.parts ?? [];
   const row = 'border-rule border-b py-2.5';
   return (

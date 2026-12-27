@@ -34,15 +34,19 @@ export const localeSchema = z
 export const cefrLevelSchema = z.enum(['A1', 'A2', 'B1', 'B2']);
 export type CefrLevel = z.infer<typeof cefrLevelSchema>;
 
-/** Caminho relativo à pasta `audio/` do curso. */
-export const audioPathSchema = z
-  .string()
-  .regex(/^[a-z0-9][a-z0-9/_-]*\.(?:opus|mp3)$/, 'caminho de áudio inválido');
+/**
+ * O ficheiro de som de cada texto na língua-alvo (ADR-027). O nome vem do que se diz e da voz: um som
+ * que muda tem outro nome.
+ */
+export const audioMapSchema = z.record(
+  textSchema,
+  z.string().regex(/^[0-9a-f]{16}\.mp3$/, 'nome de ficheiro de som inválido'),
+);
+export type AudioMap = z.infer<typeof audioMapSchema>;
 
 /** Frase na língua-alvo com a tradução na língua de origem. */
 export const phraseSchema = z.strictObject({
   target: textSchema,
   source: textSchema,
-  audio: audioPathSchema.optional(),
 });
 export type Phrase = z.infer<typeof phraseSchema>;

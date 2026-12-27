@@ -114,7 +114,7 @@ export function Dictation({ exercise }: { exercise: ExerciseOf<'dictation'> }) {
   const field = grade?.fields[0];
   const instruction = i18n._('exercise.dictation');
   return (
-    <SoundGate exercise={exercise} instruction={instruction}>
+    <SoundGate exercise={exercise} instruction={instruction} texts={[phrase.target]}>
       <ExerciseFrame
         exercise={exercise}
         instruction={instruction}

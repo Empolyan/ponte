@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { expectNothingCut, expectNoViolations } from './checks.ts';
+import { sampleUrl } from './servers.ts';
 import { entriesInReview, entriesOf, planToday, seed, threeWeeks, walkOf } from './study.ts';
 import { fakeVoice, walkLesson, type Outcome } from './unit.ts';
 
@@ -93,13 +94,17 @@ test('palavras sem exercício no curso: a pista percebe-se e nada fica cortado',
   });
 });
 
-test('sem voz romena, a revisão deixa de fora os exercícios de ouvir', async ({ page }) => {
-  await seed(page, entriesOf(progress));
-  await page.goto('./review');
-  await expect(page.getByRole('link', { name: 'Começar' })).toBeVisible();
-  await page.getByRole('link', { name: 'Começar' }).click();
-  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', /^0 de/);
-  await expect(page.getByText('Este exercício precisa de som')).toHaveCount(0);
+// O curso de exemplo não tem sons gravados.
+test.describe('sem som gravado', () => {
+  test.use({ baseURL: sampleUrl });
+  test('sem voz romena, a revisão deixa de fora os exercícios de ouvir', async ({ page }) => {
+    await seed(page, entriesOf(progress));
+    await page.goto('./review');
+    await expect(page.getByRole('link', { name: 'Começar' })).toBeVisible();
+    await page.getByRole('link', { name: 'Começar' }).click();
+    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', /^0 de/);
+    await expect(page.getByText('Este exercício precisa de som')).toHaveCount(0);
+  });
 });
 
 const states: [name: string, entries: Record<string, unknown>][] = [

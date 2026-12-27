@@ -21,6 +21,8 @@
     "validate:content": "pnpm --filter @ponte/tools validate:content",
     "answers": "pnpm --filter @ponte/tools --silent answers",
     "audio": "pnpm --filter @ponte/tools --silent audio",
+    "audio:pack": "pnpm --filter @ponte/tools --silent audio:pack",
+    "audio:fetch": "pnpm --filter @ponte/tools --silent audio:fetch",
     "audit:privacy": "pnpm --filter @ponte/tools audit:privacy",
     "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm validate:content",
     "prepare": "git config core.hooksPath .githooks || exit 0"

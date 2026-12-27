@@ -6,6 +6,7 @@ import './design/theme.css';
 import { applyTheme } from './design/theme.ts';
 import { setupNativeApp } from './features/native/setup.ts';
 import { loadPreferences } from './features/preferences/preferences.ts';
+import { keepSoundsOffline } from './features/speech/soundFiles.ts';
 import { warmUpVoices } from './features/speech/speech.ts';
 import { activateLocale, DEFAULT_LOCALE } from './i18n/index.ts';
 import { createAppRouter } from './router.ts';
@@ -15,6 +16,7 @@ const container = document.getElementById('root');
 if (!container) throw new Error('Missing #root element');
 
 warmUpVoices();
+keepSoundsOffline();
 const storage = createIndexedDbStorage('ponte');
 // O tema aplica-se antes de haver qualquer coisa no ecrã, para não piscar.
 const loading = loadPreferences(storage).then((loaded) => {

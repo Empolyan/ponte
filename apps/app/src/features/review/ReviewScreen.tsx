@@ -8,7 +8,7 @@ import { RichText } from '../../components/RichText.tsx';
 import { ButtonLink, TextLink } from '../../components/TextLink.tsx';
 import { languageName } from '../../i18n/index.ts';
 import { ScreenHeader } from '../shell/ScreenHeader.tsx';
-import { useVoice } from '../speech/speech.ts';
+import { useSoundStatus } from '../speech/speech.ts';
 import { Forecast } from './Forecast.tsx';
 import { relativeDay } from './relativeDay.ts';
 import { useTodayReview, type TodayReview } from './todayReview.ts';
@@ -111,7 +111,7 @@ function Statement({
 function Waiting({ notes }: { notes: TodayReview['waiting'] }) {
   const { i18n } = useLingui();
   const { code } = useCourseLanguage().target;
-  const isMissing = useVoice().status === 'missing';
+  const isMissing = useSoundStatus() === 'missing';
   const language = languageName(code, i18n.locale);
   return (
     <section>

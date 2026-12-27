@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import {
-  audioPathSchema,
   cefrLevelSchema,
   idSchema,
   markedTextSchema,
@@ -37,7 +36,6 @@ export const vocabItemSchema = z.strictObject({
   ),
   /** Páginas consultadas para confirmar a palavra (ex.: dexonline.ro). */
   sources: z.array(z.url({ protocol: /^https$/ })),
-  audio: audioPathSchema.optional(),
 });
 export type VocabItem = z.infer<typeof vocabItemSchema>;
 

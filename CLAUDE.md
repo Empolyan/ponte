@@ -12,6 +12,7 @@ App gratuita (PWA, uso não comercial) para aprender romeno até ao B2 com expli
 - `pnpm validate:content`: só o conteúdo
 - `pnpm answers <pasta da unidade>`: todas as respostas que a app aceita, para as rever uma a uma
 - `pnpm audio ro packages/content/courses/ro/pt-PT/a1`: gera o áudio que falta (ver `docs/AUDIO.md`)
+- `pnpm audio:fetch`: descarrega os sons já publicados; sem eles, a app usa a voz do dispositivo
 - `pnpm audit:privacy`: segredos e dados pessoais nos ficheiros e no histórico (corre também antes de cada push)
 - `pnpm --filter @ponte/app i18n:extract`: atualiza o catálogo de traduções
 - `pnpm --filter @ponte/app build:android`: prepara a web para o APK, que é compilado no CI (`android.yml`)

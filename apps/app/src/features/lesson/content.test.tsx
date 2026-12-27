@@ -1,11 +1,23 @@
 import { currentStep, planSession, startSession, unitSequence } from '@ponte/core';
 import { screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { courseQuery, unitQuery } from '../course/content.ts';
 import { createAppRouter } from '../../router.ts';
 import { createMemoryStorage } from '../../storage/memoryStorage.ts';
 import { renderSteps } from '../../test/renderSteps.tsx';
 import { languages } from '../../test/unit.ts';
+
+// Anota os textos que algum botão de ouvir pediu e que não têm som gravado.
+const silent = vi.hoisted(() => new Set<string>());
+vi.mock('../speech/recordings.ts', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../speech/recordings.ts')>();
+  const recordingOf = (text: string) => {
+    const file = original.recordingOf(text);
+    if (!file) silent.add(text);
+    return file;
+  };
+  return { ...original, recordingOf };
+});
 
 const { queryClient } = createAppRouter({
   basepath: '/',
@@ -35,6 +47,8 @@ describe('todos os passos do curso se mostram', () => {
         expect(step.textContent, name).not.toMatch(/\[\[|\]\]|\*\*|\{\d+\}/);
       }
       unmount();
+      renderSteps(steps, unit, { isAnswered: true }).unmount();
     }
+    expect([...silent], 'sem som gravado: corre `pnpm audio`').toEqual([]);
   });
 });

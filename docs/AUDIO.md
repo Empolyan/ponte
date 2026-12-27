@@ -19,9 +19,26 @@ A voz romena são dois ficheiros, para guardar em `.audio/voices/`: `ro_RO-mihai
 pnpm audio ro packages/content/courses/ro/pt-PT/a1
 ```
 
-Gera em `.audio/out/` tudo o que se ouve no nível, unidades e exame, à velocidade normal: o «Devagar» é a app que o faz. O `index.json` diz o ficheiro de cada texto. Também aceita uma só unidade ou um `.txt` com um texto por linha. O nome de cada ficheiro vem do que se diz, da voz e das correções de pronúncia: o que não mudou não se gera outra vez.
+Gera em `.audio/out/` tudo o que se ouve no nível, unidades e exame, à velocidade normal: o «Devagar» é a app que o faz. Ao lado do conteúdo escreve `audio.json` em cada unidade e `exam-audio.json` no nível, que dizem o ficheiro de cada texto e vão para o repositório. Também aceita uma só unidade ou um `.txt` com um texto por linha. O nome de cada ficheiro vem do que se diz, da voz e das correções de pronúncia: o que não mudou não se gera outra vez.
 
 Todos os sons ficam com o mesmo volume médio. As linhas de uma lista e as reticências leem-se com uma pausa.
+
+## Publicar
+
+Os sons não vão para o repositório (ADR-026). Cada nível é um pacote numa Release do GitHub:
+
+1. `pnpm audio:pack packages/content/courses/ro/pt-PT/a1` cria `.audio/packs/<nome>.tar` e escreve `audio-pack.json`, com o nome e a soma de verificação.
+2. Com o sim do dono, publica-se o pacote **antes** do PR, porque o CI vai buscá-lo:
+
+   ```sh
+   gh release create <nome> .audio/packs/<nome>.tar --latest=false --title "Sons do A1" --notes "Voz: ro_RO-mihai-medium (Piper), CC0."
+   ```
+
+3. `pnpm audio:fetch` descarrega o que faltar. O CI corre-o antes de compilar o site e o APK, e recusa um pacote diferente do que foi verificado.
+
+As Releases antigas não se apagam: são precisas para voltar a compilar versões anteriores.
+
+O validador do conteúdo falha se uma unidade com `audio.json` tiver um texto sem som: depois de mudar o romeno, corre `pnpm audio` e publica um pacote novo. Um nível ainda sem sons não falha, e a app usa a voz do dispositivo.
 
 ## Corrigir a pronúncia
 

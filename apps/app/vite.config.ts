@@ -1,8 +1,15 @@
 import { createHash } from 'node:crypto';
-import { copyFileSync, readFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  createReadStream,
+  existsSync,
+  globSync,
+  mkdirSync,
+  readFileSync,
+} from 'node:fs';
 import { dirname, join } from 'node:path';
 import { lingui } from '@lingui/vite-plugin';
-import { unitSchema } from '@ponte/core';
+import { audioMapSchema, unitSchema } from '@ponte/core';
 import tailwindcss from '@tailwindcss/vite';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
@@ -40,6 +47,8 @@ const contentPolicy = (): Plugin => ({
         // O React Aria põe estilos na página enquanto corre.
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data:",
+        // Os sons tocam-se a partir do que está guardado no dispositivo.
+        "media-src 'self' blob: data:",
         "object-src 'none'",
         "base-uri 'none'",
         "form-action 'none'",
@@ -77,6 +86,45 @@ const wholeUnit = (): Plugin => ({
   },
 });
 
+const SOUNDS = join(import.meta.dirname, '../../.audio/out');
+
+/**
+ * Os sons gravados, em `audio/`. Não estão no repositório: vêm do `pnpm audio` ou do `pnpm audio:fetch`
+ * (ADR-026). Sem eles a app compila na mesma e usa a voz do dispositivo.
+ */
+const recordings = (content: string): Plugin => ({
+  name: 'ponte:recordings',
+  configureServer({ config, middlewares }) {
+    const prefix = `${config.base}audio/`;
+    middlewares.use((request, response, next) => {
+      const name = request.url?.startsWith(prefix) ? request.url.slice(prefix.length) : '';
+      const file = join(SOUNDS, name);
+      if (!/^[0-9a-f]{16}\.mp3$/.test(name) || !existsSync(file)) {
+        next();
+        return;
+      }
+      response.setHeader('content-type', 'audio/mpeg');
+      createReadStream(file).pipe(response);
+    });
+  },
+  writeBundle({ dir }) {
+    if (!dir) return;
+    const maps = globSync('courses/*/*/*/{unit-*/audio,exam-audio}.json', { cwd: content });
+    const files = new Set(
+      maps.flatMap((map) => {
+        const sounds = audioMapSchema.parse(JSON.parse(readFileSync(join(content, map), 'utf8')));
+        return Object.values(sounds);
+      }),
+    );
+    mkdirSync(join(dir, 'audio'), { recursive: true });
+    const found = [...files].filter((file) => existsSync(join(SOUNDS, file)));
+    for (const file of found) copyFileSync(join(SOUNDS, file), join(dir, 'audio', file));
+    if (found.length < files.size) {
+      this.warn(`faltam ${files.size - found.length} sons: corre \`pnpm audio:fetch\``);
+    }
+  },
+});
+
 /**
  * `--mode e2e`: a mesma app com o curso pequeno que `e2e/writeSampleCourse.ts` escreve. Só para os testes no
  * browser: nada daí entra na app publicada.
@@ -87,6 +135,9 @@ const outDirs: Partial<Record<string, string>> = {
   e2e: join(SAMPLE, 'app'),
 };
 
+const contentOf = (mode: string) =>
+  mode === 'e2e' ? join(SAMPLE, 'content') : join(import.meta.dirname, '../../packages/content');
+
 /** `vite build --mode android`: a app vai dentro do APK, servida na raiz e sem service worker. */
 export default defineConfig(({ mode }) => ({
   base:
@@ -96,16 +147,14 @@ export default defineConfig(({ mode }) => ({
   build: { outDir: outDirs[mode] ?? 'dist' },
   resolve: {
     alias: {
-      '#content':
-        mode === 'e2e'
-          ? join(SAMPLE, 'content')
-          : join(import.meta.dirname, '../../packages/content'),
+      '#content': contentOf(mode),
     },
   },
   envDir: '../..',
   define: { __APP_VERSION__: JSON.stringify(packageJson.version) },
   plugins: [
     wholeUnit(),
+    recordings(contentOf(mode)),
     tanstackRouter({ target: 'react', autoCodeSplitting: true }),
     react(),
     lingui({ cwd: import.meta.dirname }),

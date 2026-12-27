@@ -37,6 +37,8 @@ jobs:
         run: |
           pnpm --filter @ponte/app i18n:extract
           git diff --exit-code -- packages/ui-locales
+      # Os sons estão numa Release (ADR-026). Sem eles não se publica.
+      - run: pnpm audio:fetch
       - run: pnpm --filter @ponte/app exec playwright install --with-deps chromium
       - name: Build e testes no browser
         run: pnpm test:e2e

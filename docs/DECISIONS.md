@@ -147,3 +147,13 @@
 - O acento de cada palavra confirma-se no dexonline antes de gerar. A voz decide o acento por regras e falha em palavras básicas (_bunic_, _fratele_), e quem aprende não tem como dar por isso.
 - Os sons ficam em GitHub Releases, um ficheiro por nível, e a publicação do site vai buscá-los. Um nível são cerca de 25 MB, e cada correção mudava centenas de ficheiros: no repositório, o histórico crescia para sempre.
 - No repositório ficam as correções e a ferramenta, que chegam para voltar a gerar tudo.
+
+## ADR-027 — Como a app toca e guarda os sons
+
+2026-12-27. **Decisão:**
+
+- Cada unidade tem um `audio.json` com o ficheiro de cada texto. Os campos `audio` do conteúdo saíram dos esquemas: nunca se usaram, e o mesmo texto aparece em muitos sítios.
+- Se um texto não tiver som gravado, ou não se conseguir ir buscá-lo, lê-o a voz do dispositivo. É o que acontece com respostas certas diferentes da principal, que são milhares e não se gravam.
+- Os sons de uma unidade guardam-se no dispositivo quando ela abre, uns segundos depois de a app arrancar: cerca de 2 MB por unidade. Com a poupança de dados ligada, guarda-se só o que se ouve. O service worker não os inclui: quem começa não espera pelo curso inteiro.
+- É a app que os guarda e toca, e não o service worker: o Safari pede o som aos bocados, e o service worker teria de saber responder assim.
+- O APK traz os sons lá dentro e cresce cerca de 25 MB por nível. Quando houver mais níveis, volta-se a decidir.
