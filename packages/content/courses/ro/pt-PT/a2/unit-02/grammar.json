@@ -4,9 +4,9 @@
     "title": "[[Fratele meu]], [[sora mea]]: de quem é",
     "summary": "O possessivo vem **depois** do nome, e o nome leva o artigo no fim: [[fratele meu]]. Concorda com o nome em género e número: [[prietenul meu]], [[prietena mea]], [[prietenii mei]], [[prietenele mele]].",
     "explanation": [
-      "O artigo faz sempre falta: [[telefon]] é «telemóvel», e «o meu telemóvel» só pode ser [[telefonul meu]].",
+      "Antes do possessivo, o nome leva sempre o artigo: [[telefon]] é «telemóvel», e «o meu telemóvel» só pode ser [[telefonul meu]]. «Um amigo meu» diz-se de outra maneira, que vem mais tarde.",
       "Os neutros fazem como nos adjetivos: masculino no singular, [[biletul meu]], e feminino no plural, [[biletele mele]].",
-      "Depois de [[în]], [[la]] ou [[pentru]], o nome sozinho não leva artigo: [[în cameră]]. Com o possessivo, volta a levá-lo: [[în camera mea]], [[la prietenii mei]].",
+      "Depois de [[în]], [[la]] ou [[pentru]], o nome de uma coisa ou de um lugar, quando está sozinho, não leva artigo: [[în cameră]]. Com o possessivo, leva-o sempre: [[în camera mea]], [[la prietenii mei]].",
       "Se houver também um adjetivo, costuma vir no fim: [[telefonul meu nou]]."
     ],
     "comparison": "Nós dizemos «**o meu** irmão», com o artigo e o possessivo antes. Em romeno, vêm os dois depois: [[fratele meu]]. A concordância é a nossa: o que conta é a coisa, e não o dono. Um homem também diz [[sora mea]], tal como nós dizemos «a **minha** irmã».",
@@ -28,7 +28,7 @@
         ]
       },
       {
-        "caption": "O nome leva sempre o artigo",
+        "caption": "Antes do possessivo, o nome leva o artigo",
         "headers": ["Em português", "Em romeno"],
         "rows": [
           ["o meu amigo", "[[prietenul meu]]"],
@@ -57,7 +57,7 @@
       {
         "wrong": "Meu frate este doctor.",
         "right": "Fratele meu este doctor.",
-        "why": "«**Meu** irmão» tem o possessivo antes. Em romeno, vem depois, e [[frate]] ganha o artigo."
+        "why": "Em «o **meu** irmão», o possessivo vem antes. Em romeno, vem depois, e [[frate]] ganha o artigo."
       },
       {
         "wrong": "Telefon meu este vechi.",
@@ -83,7 +83,7 @@
     "explanation": [
       "Para escolher entre [[lui]] e [[ei]], pensa no dono. Se o Radu tem uma irmã, ela é [[sora lui]]. Se é a Ana que a tem, é [[sora ei]].",
       "Com [[său]], pensa no nome que vem antes: [[fratele său]] e [[sora sa]] servem para ele e para ela. Lê-se muito em textos; a falar, é menos comum. Para «deles», só há [[lor]].",
-      "[[Ei]] tem dois sentidos. Antes do verbo, é «eles»: [[Ei sunt aici]]. Depois de um nome com artigo, é «dela»: [[casa ei]].",
+      "[[Ei]] tem dois sentidos. Logo depois de um nome com artigo, é «dela»: [[casa ei]]. Fora disso, por agora, é «eles»: [[Ei sunt aici]], [[Cine sunt ei?]]",
       "Não uses [[său]] para o «seu» de cerimónia. Dito a um senhor, «o seu irmão» é [[fratele dumneavoastră]]."
     ],
     "comparison": "É como «o irmão **dele**»: primeiro o nome com artigo, depois o dono. Mas nós deixamos muitas vezes o dono de fora, e «o Radu vem com a irmã» chega. Em romeno, é mais comum dizê-lo: [[Radu vine cu sora lui]].",
@@ -151,7 +151,7 @@
   {
     "id": "a2-u02.g.mama-tata",
     "title": "[[Mama mea]], [[tatăl meu]]: a mãe e o pai",
-    "summary": "«A minha mãe» é [[mama mea]] e «o meu pai» é [[tatăl meu]]. Sozinhos, [[mama]] e [[tata]] já querem dizer «a minha mãe» e «o meu pai».",
+    "summary": "«A minha mãe» é [[mama mea]] e «o meu pai» é [[tatăl meu]]. Em família, [[mama]] e [[tata]] sozinhos já querem dizer «a minha mãe» e «o meu pai».",
     "explanation": [
       "[[Tată]] tem duas formas com artigo. Com possessivo usa-se [[tatăl]]: [[tatăl meu]], [[tatăl tău]], [[tatăl ei]]. Sozinho, em família, diz-se [[tata]].",
       "[[Mama]] serve para os dois casos: [[Mama este acasă]], [[Mama mea este acasă]].",

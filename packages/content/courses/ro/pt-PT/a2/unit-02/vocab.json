@@ -539,7 +539,7 @@
     "examples": [
       {
         "target": "Radu vine cu fiica sa.",
-        "source": "O Radu vem com a filha."
+        "source": "O Radu vem com a filha dele."
       }
     ],
     "notes": [
@@ -1027,7 +1027,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "«Ele é novo», de idade, é [[tânăr]]. [[Nou]] é só para as coisas."
+        "text": "«Ele é novo», de idade, é [[tânăr]]. [[Nou]] não fala da idade: [[un coleg nou]] é um colega que acabou de chegar."
       },
       {
         "kind": "usage",
@@ -1066,7 +1066,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "A força está no fim: «bă-TRÂN», com o «n» bem ouvido."
+        "text": "A força está no fim: «bă-TRÂN». O «â» soa como o «e» de «de», e o «n» ouve-se bem."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/b%C4%83tr%C3%A2n/paradigma"]

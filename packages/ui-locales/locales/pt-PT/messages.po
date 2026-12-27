@@ -591,6 +591,14 @@ msgid "form.feminine"
 msgstr "Feminino"
 
 #. js-lingui-explicit-id
+msgid "form.feminineDefinite"
+msgstr "Feminino com artigo definido"
+
+#. js-lingui-explicit-id
+msgid "form.feminineDefinitePlural"
+msgstr "Feminino plural com artigo definido"
+
+#. js-lingui-explicit-id
 msgid "form.femininePlural"
 msgstr "Feminino plural"
 

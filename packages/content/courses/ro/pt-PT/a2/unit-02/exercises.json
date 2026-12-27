@@ -526,7 +526,7 @@
       "Verișoara mea vorbește franceză.",
       "(Verișoara|Vara) mea vorbește (franceză|franceza|limba franceză|franțuzește)."
     ],
-    "explanation": "«A prima» é [[verișoara]], e «minha» é [[mea]], depois do nome. As línguas ficam sem artigo: [[franceză]]."
+    "explanation": "«A prima» é [[verișoara]], e «minha» é [[mea]], depois do nome. Depois de [[vorbește]], a língua fica normalmente sem artigo: [[franceză]]."
   },
   {
     "id": "a2-u02.ex.022",
@@ -864,7 +864,7 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Sou parecido com o meu avô.",
-    "answers": ["Semăn cu bunicul meu.", "(Eu )(semăn|seamăn|mă asemăn) cu bunicul meu."],
+    "answers": ["Semăn cu bunicul meu.", "(Eu )(semăn|seamăn|mă asemăn) cu bunicul( meu|)."],
     "explanation": "«Sou parecido» é um só verbo: [[semăn]]. Com possessivo, o avô leva artigo: [[bunicul meu]]."
   },
   {
@@ -1280,7 +1280,7 @@
     "id": "a2-u02.ex.051",
     "type": "chooseForm",
     "trains": {
-      "vocab": ["a2-u02.v.negru", "a2-u02.v.par"],
+      "vocab": ["a2-u02.v.negru", "a2-u02.v.par", "a1-u12.v.prieten"],
       "grammar": ["a1-u05.g.adjetivo", "a2-u02.g.possessivos"]
     },
     "template": "Prietena mea are păr {1}.",
@@ -1420,7 +1420,7 @@
         "source": "curto"
       }
     ],
-    "explanation": "Para as pessoas, [[tânăr]] e [[bătrân]]. Para as coisas, [[nou]] e [[vechi]]."
+    "explanation": "Para a idade das pessoas, [[tânăr]] e [[bătrân]]. Para as coisas, [[nou]] e [[vechi]]."
   },
   {
     "id": "a2-u02.ex.056",
@@ -1590,7 +1590,7 @@
     "id": "a2-u02.ex.063",
     "type": "multipleChoice",
     "trains": {
-      "vocab": ["a2-u02.v.harnic", "a2-u02.v.vesel"],
+      "vocab": ["a2-u02.v.harnic", "a2-u02.v.vesel", "a1-u12.v.prieten"],
       "grammar": []
     },
     "prompt": "Prietena mea este harnică, dar nu este veselă.",
@@ -1938,9 +1938,9 @@
       "source": "A minha irmã tem vinte e quatro anos e mora no Porto. É alta e tem o cabelo comprido e olhos castanhos. É alegre e muito inteligente, mas às vezes é um pouco preguiçosa. Trabalha num hospital, e os colegas dela são simpáticos. É parecida com a mãe. Eu sou parecido com o pai!"
     },
     "checklist": [
-      "Disse quem é a pessoa, com o nome em primeiro lugar, com artigo, e o possessivo depois.",
+      "Disse quem é a pessoa com o artigo no fim e o possessivo depois, como em «sora mea».",
       "Disse a idade, com «de» antes de «anos» se for de 20 para cima.",
-      "Pus todos os adjetivos no masculino ou no feminino, conforme a pessoa.",
+      "Pus os adjetivos que falam da pessoa no masculino ou no feminino, conforme a pessoa.",
       "Os adjetivos do cabelo e dos olhos concordam com o cabelo e com os olhos, e não com a pessoa.",
       "Contei pelo menos duas coisas do aspeto e duas da maneira de ser."
     ],
@@ -2061,7 +2061,7 @@
     "direction": "sourceToTarget",
     "prompt": "A tua tia é jovem.",
     "answers": ["Mătușa ta este tânără.", "Mătușa ta (este|e) tânără."],
-    "explanation": "[[Mătușa]] é feminino: [[ta]] e [[tânără]]. [[Nouă]] seria para uma coisa."
+    "explanation": "[[Mătușa]] é feminino: [[ta]] e [[tânără]]. [[Nouă]] não fala da idade."
   },
   {
     "id": "a2-u02.ex.079",
@@ -2244,10 +2244,10 @@
     "direction": "sourceToTarget",
     "prompt": "O filho deles é parecido com a avó.",
     "answers": [
-      "Fiul lor seamănă cu bunica.",
+      "Fiul lor seamănă cu bunica lui.",
       "(Fiul|Băiatul|Copilul) lor (seamănă|se aseamănă) cu bunica( lui| sa|)."
     ],
-    "explanation": "«É parecido» é um só verbo: [[seamănă]]. «O filho deles» é [[fiul lor]]."
+    "explanation": "«É parecido» é um só verbo: [[seamănă]]. «O filho deles» é [[fiul lor]]. Em romeno, é mais comum dizer de quem é a avó: [[bunica lui]]."
   },
   {
     "id": "a2-u02.ex.086",
@@ -2499,7 +2499,7 @@
         "a2-u02.v.ei",
         "a2-u02.v.parinti",
         "a2-u02.v.vesel",
-        "a2-u02.v.harnic"
+        "a2-u02.v.lenes"
       ],
       "grammar": ["a2-u02.g.dele", "a1-u05.g.adjetivo"]
     },
@@ -2514,8 +2514,8 @@
         "source": "É muito inteligente e fala inglês, francês e português. Os pais dela são professores, e a irmã dela é médica."
       },
       {
-        "target": "Dimineața nu este harnică: se trezește la zece! Dar este veselă și are mulți prieteni.",
-        "source": "De manhã não é trabalhadora: acorda às dez! Mas é alegre e tem muitos amigos."
+        "target": "Dimineața este leneșă: se trezește la zece! Dar este veselă și are mulți prieteni.",
+        "source": "De manhã é preguiçosa: acorda às dez! Mas é alegre e tem muitos amigos."
       }
     ],
     "questions": [
@@ -2572,7 +2572,7 @@
           },
           {
             "id": "b",
-            "text": "Sabe três línguas estrangeiras.",
+            "text": "Fala várias línguas.",
             "correct": true
           },
           {
@@ -2666,6 +2666,6 @@
         "correct": false
       }
     ],
-    "explanation": "[[Bunica]] é feminino: [[bătrână]]. [[Veche]] é só para as coisas."
+    "explanation": "[[Bunica]] é feminino: [[bătrână]]. [[Veche]] não se diz da idade de uma pessoa."
   }
 ]

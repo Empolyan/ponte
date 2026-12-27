@@ -27,6 +27,24 @@
   ],
   "newForms": [
     {
+      "id": "a2-u02.f.prieten",
+      "item": "a1-u12.v.prieten",
+      "forms": {
+        "feminine-definite": "prietena",
+        "feminine-definite-plural": "prietenele"
+      },
+      "marks": {
+        "feminine-definite": "prieten[a]",
+        "feminine-definite-plural": "prieten[ele]"
+      },
+      "examples": [
+        {
+          "target": "Prietena mea este din Cluj.",
+          "source": "A minha amiga é de Cluj."
+        }
+      ]
+    },
+    {
       "id": "a2-u02.f.frate",
       "item": "a1-u03.v.frate",
       "forms": {
@@ -135,8 +153,6 @@
     "Porto",
     "Sibiu",
     "Timișoara",
-    "prietena",
-    "prietenele",
     "tata"
   ],
   "review": {

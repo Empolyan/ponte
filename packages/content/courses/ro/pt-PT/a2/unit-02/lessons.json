@@ -37,61 +37,66 @@
       },
       {
         "id": "a2-u02.l1.s07",
-        "type": "exercise",
-        "exercise": "a2-u02.ex.004"
+        "type": "forms",
+        "items": ["a2-u02.f.prieten"]
       },
       {
         "id": "a2-u02.l1.s08",
         "type": "exercise",
-        "exercise": "a2-u02.ex.005"
+        "exercise": "a2-u02.ex.004"
       },
       {
         "id": "a2-u02.l1.s09",
         "type": "exercise",
-        "exercise": "a2-u02.ex.006"
+        "exercise": "a2-u02.ex.005"
       },
       {
         "id": "a2-u02.l1.s10",
         "type": "exercise",
-        "exercise": "a2-u02.ex.007"
+        "exercise": "a2-u02.ex.006"
       },
       {
         "id": "a2-u02.l1.s11",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.007"
+      },
+      {
+        "id": "a2-u02.l1.s12",
         "type": "vocab",
         "items": ["a2-u02.v.parinti", "a2-u02.v.unchi", "a2-u02.v.matusa"]
       },
       {
-        "id": "a2-u02.l1.s12",
+        "id": "a2-u02.l1.s13",
         "type": "exercise",
         "exercise": "a2-u02.ex.008"
       },
       {
-        "id": "a2-u02.l1.s13",
+        "id": "a2-u02.l1.s14",
         "type": "dialogue",
         "dialogue": "a2-u02.d.fotografia"
       },
       {
-        "id": "a2-u02.l1.s14",
+        "id": "a2-u02.l1.s15",
         "type": "exercise",
         "exercise": "a2-u02.ex.009"
       },
       {
-        "id": "a2-u02.l1.s15",
+        "id": "a2-u02.l1.s16",
         "type": "exercise",
         "exercise": "a2-u02.ex.010"
       },
       {
-        "id": "a2-u02.l1.s16",
+        "id": "a2-u02.l1.s17",
         "type": "exercise",
         "exercise": "a2-u02.ex.011"
       },
       {
-        "id": "a2-u02.l1.s17",
+        "id": "a2-u02.l1.s18",
         "type": "exercise",
         "exercise": "a2-u02.ex.012"
       },
       {
-        "id": "a2-u02.l1.s18",
+        "id": "a2-u02.l1.s19",
         "type": "exercise",
         "exercise": "a2-u02.ex.013"
       }
@@ -199,7 +204,7 @@
   {
     "id": "a2-u02.l3",
     "title": "A casa dele, a casa dela",
-    "goal": "Dizer de quem é uma coisa e com quem alguém é parecido.",
+    "goal": "Dizer que uma coisa é dele, dela ou deles, e com quem alguém é parecido.",
     "minutes": 11,
     "steps": [
       {
@@ -525,7 +530,7 @@
         "id": "a2-u02.l6.s14",
         "type": "tip",
         "title": "Antes de escreveres",
-        "body": "Vai por partes: quem é ([[verișoara mea]]), como é de aspeto ([[este…]], [[are ochi…]]) e que maneira de ser tem. Junta as frases com [[și]], [[dar]] ou [[pentru că]]. Para «gosto dela», não uses [[îmi place]]: com uma pessoa, soa muitas vezes a atração."
+        "body": "Vai por partes: quem é ([[verișoara mea]]), como é de aspeto ([[este…]], [[are ochi…]]) e que maneira de ser tem. Junta as frases com [[și]], [[dar]] ou [[pentru că]]. Para «gosto dela», não uses [[îmi place]]: com uma pessoa, soa muitas vezes a atração. Mostra antes como ela é: [[este foarte simpatică]]."
       },
       {
         "id": "a2-u02.l6.s15",

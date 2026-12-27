@@ -30,6 +30,8 @@ export function useWordLabels() {
     feminine: i18n._('form.feminine'),
     'masculine-plural': i18n._('form.masculinePlural'),
     'feminine-plural': i18n._('form.femininePlural'),
+    'feminine-definite': i18n._('form.feminineDefinite'),
+    'feminine-definite-plural': i18n._('form.feminineDefinitePlural'),
     'present-1sg': i18n._('form.present1sg'),
     'present-2sg': i18n._('form.present2sg'),
     'present-3sg': i18n._('form.present3sg'),
