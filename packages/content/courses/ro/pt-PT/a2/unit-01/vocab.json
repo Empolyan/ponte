@@ -766,7 +766,7 @@
     "examples": [
       {
         "target": "Nu este nimeni în casă.",
-        "source": "Não está ninguém em casa."
+        "source": "Não há ninguém dentro de casa."
       }
     ],
     "notes": [
@@ -925,7 +925,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "«Por» dia, semana ou mês é [[pe]]: [[o dată pe zi]], [[o dată pe săptămână]]."
+        "text": "«Por» dia, semana ou mês é [[pe]]: [[o dată pe zi]], [[o dată pe săptămână]]. Escreve-se em duas palavras."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/dat%C4%83/json"]
@@ -946,7 +946,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "De duas em diante, leva «[[de]]» e um número no feminino: [[de trei ori]], [[de zece ori]]. Não confundas [[ori]] com [[ore]], «horas»."
+        "text": "De duas em diante, leva «[[de]]» e o número, no feminino quando o tem: [[de două ori]], [[de trei ori]], [[de zece ori]]. Não confundas [[ori]] com [[ore]], «horas»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/oar%C4%83/json"]
@@ -986,7 +986,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "Leva sempre [[la]] antes daquilo para que se olha. Para um filme servem os dois verbos: [[mă uit la un film]] e [[văd un film]]. Com a televisão, é só [[mă uit la televizor]]."
+        "text": "Aquilo para que se olha vem depois de [[la]]. Para um filme servem os dois verbos: [[mă uit la un film]] e [[văd un film]]. Com a televisão, é só [[mă uit la televizor]]."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/uita/paradigma"]
@@ -1049,7 +1049,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "Aqui o «[[de]]» faz falta, ao contrário de [[după]]. Sem ele, [[înainte]] é «em frente»: [[drept înainte]]."
+        "text": "Aqui o «[[de]]» faz falta, ao contrário de [[după]]. Sem «[[de]]», [[înainte]] não se liga a um nome: quer dizer «antes» ou, como em [[drept înainte]], «em frente»."
       },
       {
         "kind": "pronunciation",
@@ -1114,7 +1114,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "Em [[duci]] e [[duce]], o [[c]] soa «tch». Em [[duc]], é o «c» de «casa»."
+        "text": "Em [[duci]] e [[duce]], o [[c]] soa «tch». Em [[duc]], é o «c» de «casa». Com [[noi]] e [[voi]], a força fica no início, como em [[mergem]]: «DU-tchêm», «DU-tchêts»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/duce/json"]

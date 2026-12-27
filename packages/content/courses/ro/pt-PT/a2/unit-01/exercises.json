@@ -523,9 +523,9 @@
     "prompt": "Lavo os dentes de manhã e à noite.",
     "answers": [
       "Mă spăl pe dinți dimineața și seara.",
-      "(Eu )(mă spăl pe dinți|îmi spăl dinții) (dimineața și seara|seara și dimineața).",
-      "(Dimineața și seara|Seara și dimineața) (eu |)(mă spăl pe dinți|îmi spăl dinții).",
-      "Eu (dimineața și seara|seara și dimineața) (mă spăl pe dinți|îmi spăl dinții)."
+      "(Eu )(mă spăl pe dinți|îmi spăl dinții) (dimineața și seara|seara și dimineața|dimineața și noaptea|noaptea și dimineața).",
+      "(Dimineața și seara|Seara și dimineața|Dimineața și noaptea|Noaptea și dimineața) (eu |)(mă spăl pe dinți|îmi spăl dinții).",
+      "Eu (dimineața și seara|seara și dimineața|dimineața și noaptea|noaptea și dimineața) (mă spăl pe dinți|îmi spăl dinții)."
     ],
     "explanation": "«Lavo os dentes» é [[mă spăl pe dinți]]. As partes do dia vêm com artigo e sem preposição: [[dimineața]], [[seara]]."
   },
@@ -845,8 +845,8 @@
       "vocab": ["a2-u01.v.a-se-grabi", "a1-u08.v.a-pleca"],
       "grammar": ["a2-u01.g.trocas"]
     },
-    "template": "— De ce te {1}, Sofia?\n— Pentru că trenul {2} la opt și un sfert!",
-    "translation": "— Porque estás com pressa, Sofia?\n— Porque o comboio parte às oito e um quarto!",
+    "template": "— De ce te {1}, Sofia?\n— Pentru că avionul {2} la nouă și un sfert!",
+    "translation": "— Porque estás com pressa, Sofia?\n— Porque o avião parte às nove e um quarto!",
     "blanks": [
       {
         "answers": ["grăbești"]
@@ -2183,7 +2183,7 @@
       "grammar": ["a2-u01.g.trocas"]
     },
     "lemma": "a alerga, a se spăla, a se scula, a dormi, a vedea",
-    "instruction": "Escreve a forma de «ela» no presente.",
+    "instruction": "Escreve a forma de «ela» no presente, com o pronome quando o verbo o leva.",
     "cells": [
       {
         "label": "a alerga",
@@ -2604,8 +2604,8 @@
     "title": "Mensagem da Cristina para a Elena",
     "paragraphs": [
       {
-        "target": "Bună, Elena! Sâmbătă lucrez, iar Matei vine la voi. Mulțumesc mult!",
-        "source": "Olá, Elena! No sábado trabalho, e o Matei vai para vossa casa. Muito obrigada!"
+        "target": "Bună, Elena! Sâmbătă lucrez, iar Matei stă cu voi. Mulțumesc mult!",
+        "source": "Olá, Elena! No sábado trabalho, e o Matei fica convosco. Muito obrigada!"
       },
       {
         "target": "El mănâncă bine, dar nu bea niciodată lapte. După prânz se odihnește puțin și pe urmă învață.",
@@ -2628,7 +2628,7 @@
           },
           {
             "id": "b",
-            "text": "O Matei vai ficar em casa da Elena",
+            "text": "O Matei vai passar o sábado com a Elena",
             "correct": true
           },
           {
@@ -2681,7 +2681,7 @@
         ]
       }
     ],
-    "explanation": "[[Matei vine la voi]] é «o Matei vai para vossa casa». [[Nu bea niciodată lapte]] é «nunca bebe leite». À noite, a ordem é [[face duș]], [[se spală pe dinți]] e [[se culcă]]."
+    "explanation": "[[Matei stă cu voi]] é «o Matei fica convosco». [[Nu bea niciodată lapte]] é «nunca bebe leite». À noite, a ordem é [[face duș]], [[se spală pe dinți]] e [[se culcă]]."
   },
   {
     "id": "a2-u01.ex.095",
@@ -2776,17 +2776,17 @@
     "options": [
       {
         "id": "a",
-        "text": "Come antes de se lavar.",
+        "text": "Como antes de me lavar.",
         "correct": false
       },
       {
         "id": "b",
-        "text": "Toma duche antes de comer.",
+        "text": "Tomo duche antes de comer.",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Volta para a cama depois do duche.",
+        "text": "Volto para a cama depois do duche.",
         "correct": false
       }
     ],

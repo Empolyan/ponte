@@ -9,7 +9,7 @@
       "[[Eu]], [[tu]] e os outros continuam a poder cair, porque [[mă]] e [[te]] já mostram de quem se fala. [[Se]] serve para [[el]], [[ea]], [[ei]] e «[[ele]]».",
       "Alguns destes verbos também existem sem pronome. Aí, a ação é feita a outra pessoa: [[mă trezesc]] é «acordo», mas [[trezesc un copil]] é «acordo uma criança»."
     ],
-    "comparison": "Nós dizemos «deito-**me**», mas «não **me** deito». Em romeno, a ordem é sempre a da segunda frase. E nem sempre são os mesmos verbos: «acordar» não leva pronome em português, e [[a se trezi]] leva.",
+    "comparison": "Nós dizemos «deito-**me**», mas «não **me** deito». Em romeno, no presente, a ordem é sempre a da segunda frase. E nem sempre são os mesmos verbos: «acordar» não leva pronome em português, e [[a se trezi]] leva.",
     "tables": [
       {
         "caption": "O pronome vem primeiro",
@@ -64,12 +64,12 @@
   {
     "id": "a2-u01.g.trocas",
     "title": "[[Scol]], [[scoală]]: a vogal que muda",
-    "summary": "Em muitos verbos, o meio da palavra muda com a pessoa. Com [[el]] e [[ea]], antes de [[-ă]], a vogal com força abre: «[[o]]» passa a «[[oa]]», «[[e]]» a «[[ea]]» e «[[ă]]» a «[[a]]». O «[[o]]» abre também antes de [[-e]]: [[doarme]]. Com [[tu]], «[[ă]]» passa a «[[e]]», «[[t]]» a «[[ț]]» e «[[d]]» a «[[z]]». Com [[noi]] e [[voi]], não há estas trocas.",
+    "summary": "Em muitos verbos, o meio da palavra muda com a pessoa. Antes de [[-ă]], «[[o]]», «[[e]]» e «[[ă]]» com força abrem: [[scoală]], [[aleargă]], [[spală]]. Com [[tu]], o «i» final pode mudar o som anterior: [[speli]], [[înoți]], [[vezi]]. Sem força, a vogal não abre: [[alergăm]], [[spălați]].",
     "explanation": [
-      "A culpa é do fim da palavra. Antes de [[-ă]], a vogal com força abre: [[scoală]], [[aleargă]], [[spală]]. Sem força, fica como está: [[cumpăr]], [[cumpără]].",
+      "A culpa é do fim da palavra. Antes de [[-ă]], a vogal com força abre: [[scoală]], [[aleargă]], [[spală]]; o «[[o]]» abre também antes de [[-e]]: [[doarme]]. Sem força, fica como está: [[cumpăr]], [[cumpără]].",
       "O «i» de [[tu]] muda a consoante que lhe fica ao lado: [[înot]], [[înoți]]. E antes de [[-i]] e de [[-e]], o «[[ă]]» passa a «[[e]]»: [[văd]], [[vezi]], [[vede]].",
-      "Com [[noi]] e [[voi]], a força vai para o fim, e a vogal do meio deixa de abrir: [[alergăm]], [[spălați]]. Alguns verbos ficam com «[[u]]»: [[ne sculăm]], como [[jucăm]].",
-      "Nem todos mudam: os verbos com [[-esc]], como [[mă grăbesc]], ficam iguais, e [[costă]] fica com «[[o]]». Por isso, aprende cada verbo novo com a forma de [[eu]] e a de [[el]]."
+      "Nestes verbos, com [[noi]] e [[voi]] a força vai para o fim, e a vogal do meio deixa de abrir: [[alergăm]], [[spălați]]. Em alguns, o «[[o]]» passa a «[[u]]»: [[ne sculăm]], como [[jucăm]].",
+      "Nem todos mudam: os verbos com [[-esc]], como [[mă trezesc]], ficam iguais, e [[costă]] fica com «[[o]]». Por isso, aprende cada verbo novo com a forma de [[eu]] e a de [[el]]."
     ],
     "comparison": "Nós também trocamos: «d**u**rmo», mas «d**o**rmes»; «pe**ç**o», mas «pe**d**es». Em romeno, as trocas são mais frequentes, mas repetem-se de verbo para verbo: quem sabe [[dorm]], [[doarme]] já adivinha [[scol]], [[scoală]].",
     "tables": [
@@ -86,7 +86,7 @@
         ]
       },
       {
-        "caption": "Com [[noi]] e [[voi]], a força vai para o fim",
+        "caption": "Nestes verbos, com [[noi]] e [[voi]], a força vai para o fim",
         "headers": ["Verbo", "[[noi]]", "[[voi]]"],
         "rows": [
           ["[[a se scula]]", "[[ne sculăm]]", "[[vă sculați]]"],
