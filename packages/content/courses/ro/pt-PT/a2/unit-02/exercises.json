@@ -773,7 +773,7 @@
     },
     "direction": "sourceToTarget",
     "prompt": "O marido dela é português.",
-    "answers": ["Soțul ei este portughez.", "Soțul (ei|său) (este|e) portughez."],
+    "answers": ["Soțul ei este portughez.", "(Soțul|Bărbatul) (ei|său) (este|e) portughez."],
     "explanation": "«O marido dela» é [[soțul ei]], com o artigo no fim do nome. [[Soțul său]] também serve, mas é mais formal."
   },
   {
@@ -864,7 +864,11 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Sou parecido com o meu avô.",
-    "answers": ["Semăn cu bunicul meu.", "(Eu )(semăn|seamăn|mă asemăn) cu bunicul( meu|)."],
+    "answers": [
+      "Semăn cu bunicul meu.",
+      "(Eu )(semăn|seamăn|mă asemăn) cu bunicul( meu|).",
+      "(Eu )arăt ca bunicul( meu|)."
+    ],
     "explanation": "«Sou parecido» é um só verbo: [[semăn]]. Com possessivo, o avô leva artigo: [[bunicul meu]]."
   },
   {
@@ -1120,7 +1124,11 @@
     },
     "direction": "targetToSource",
     "prompt": "Fiica lor este blondă.",
-    "answers": ["A filha deles é loura.", "A filha (deles|delas) é (loura|loira)."],
+    "answers": [
+      "A filha deles é loura.",
+      "A filha (deles|delas) é (loura|loira).",
+      "A sua filha é (loura|loira)."
+    ],
     "explanation": "[[Lor]] tanto é «deles» como «delas». [[Blondă]] é o feminino de [[blond]]."
   },
   {
@@ -1759,7 +1767,8 @@
     "prompt": "Nepoata ei este deșteaptă și veselă.",
     "answers": [
       "A sobrinha dela é inteligente e alegre.",
-      "A (sobrinha|neta) dela é (inteligente|esperta) e (alegre|bem-disposta)."
+      "A (sobrinha|neta) dela é (inteligente|esperta) e (alegre|bem-disposta).",
+      "A sua (sobrinha|neta) é (inteligente|esperta) e (alegre|bem-disposta)."
     ],
     "explanation": "[[Nepoată]] pode ser «sobrinha» ou «neta»: aqui servem as duas. [[Ei]] é «dela»."
   },
@@ -2191,7 +2200,11 @@
     },
     "direction": "targetToSource",
     "prompt": "Tatăl lui este foarte harnic.",
-    "answers": ["O pai dele é muito trabalhador."],
+    "answers": [
+      "O pai dele é muito trabalhador.",
+      "O pai dele é muito (trabalhador|esforçado).",
+      "O seu pai é muito (trabalhador|esforçado)."
+    ],
     "explanation": "[[Tatăl lui]] é «o pai dele». [[Harnic]] é «trabalhador»."
   },
   {
@@ -2453,7 +2466,9 @@
     "answers": [
       "O tio deles é um homem bem-educado.",
       "O tio (deles|delas) é um homem (bem-educado|educado).",
-      "O tio (deles|delas) é uma pessoa (bem-educada|educada)."
+      "O tio (deles|delas) é uma pessoa (bem-educada|educada).",
+      "O seu tio é um homem (bem-educado|educado).",
+      "O seu tio é uma pessoa (bem-educada|educada)."
     ],
     "explanation": "[[Lor]] é «deles» ou «delas». [[Politicos]] é «bem-educado», e não «político»."
   },

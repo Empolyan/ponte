@@ -135,8 +135,14 @@ function FormsStep({ id, entries }: { id: string; entries: readonly NewForm[] })
       <ul className="border-ink border-t-2">
         {found.map(({ entry, word }) => (
           <li key={entry.id} className="border-rule @container border-b pt-4 pb-5">
-            {/* Lado a lado, quando cabem: vê-se logo o que mudou, e seis palavras não enchem três ecrãs. */}
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] items-end gap-x-6">
+            {/* Uma só forma fica ao lado da palavra: vê-se logo o que mudou, e o passo é bem mais curto. */}
+            <div
+              className={
+                Object.keys(entry.forms).length === 1
+                  ? 'grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] items-end gap-x-6'
+                  : ''
+              }
+            >
               <div className="@container">
                 <TargetText as="h2" size="index" text={word.marks?.target ?? word.target} />
                 <p lang={source} className="text-ink-soft">

@@ -10,7 +10,7 @@ const newForm = {
   item: 't.v.frate',
   forms: { 'genitive-dative': 'fratelui' },
   marks: { 'genitive-dative': 'frate[lui]' },
-  examples: [],
+  examples: [{ target: 'Cartea fratelui.', source: 'O livro do irmão.' }],
 };
 /** Uma unidade mais à frente, que junta uma forma a uma palavra da primeira. */
 const later = unitSchema.parse({
@@ -26,6 +26,7 @@ describe('formas novas de palavras antigas', () => {
     const word = wordsWithForms([base, later]).get('t.v.frate');
     expect(word?.forms).toEqual({ 'genitive-dative': 'fratelui' });
     expect(word?.marks).toEqual({ 'genitive-dative': 'frate[lui]' });
+    expect(word?.examples.map(({ target }) => target)).toEqual(['frate', 'Cartea fratelui.']);
     expect(base).toEqual(before);
   });
 
