@@ -8,14 +8,16 @@
 | 3    | Fatia vertical (unidade 1) | Aprovada    |
 | 4    | A1 completo                | Aprovada    |
 | 5    | Áudio                      | Aprovada    |
-| 6    | A2 completo                | Em plano    |
+| 6    | A2 completo                | Em curso    |
 | 7    | B1 completo                | Por começar |
 | 8    | B2 completo                | Por começar |
 | 9    | Polimento final            | Por começar |
 
-## Fase 6 — A2 completo (plano por aprovar)
+## Fase 6 — A2 completo (em curso)
 
 12 unidades, 72 lições, cerca de 460 palavras, 36 notas de gramática e o exame, como está no [currículo](CURRICULUM.md).
+
+O dono aprovou este plano a 27/12/2026, incluindo as duas propostas: ler e escrever textos curtos já no A2, e avisar quando um sinal muda a palavra.
 
 | Entrega | Conteúdo                                                                        | Estado      |
 | ------- | ------------------------------------------------------------------------------- | ----------- |
