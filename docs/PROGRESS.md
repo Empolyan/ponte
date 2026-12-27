@@ -21,11 +21,11 @@
 - O Piper (`OHF-Voice/piper1-gpl`, 1.9.2) é GPL. Só corre no computador que gera os ficheiros: não entra na app.
 - O A1 são 68 minutos e 24,5 MB em MP3. O curso todo deve passar dos 100 MB.
 
-| Entrega | Conteúdo                                                                                                         | Estado      |
-| ------- | ---------------------------------------------------------------------------------------------------------------- | ----------- |
-| 1       | Ouvir a voz: a unidade 1 e as frases mais difíceis (datas, horas, números, _copii_ e _copiii_), normal e devagar | Aprovada    |
-| 2       | Gerar o A1 sem repetir o que já existe, e verificar a pronúncia e os ficheiros que faltam                        | Aprovada    |
-| 3       | A app toca os ficheiros, guarda os das unidades abertas para usar sem internet e recorre à voz do dispositivo    | Por aprovar |
+| Entrega | Conteúdo                                                                                                         | Estado   |
+| ------- | ---------------------------------------------------------------------------------------------------------------- | -------- |
+| 1       | Ouvir a voz: a unidade 1 e as frases mais difíceis (datas, horas, números, _copii_ e _copiii_), normal e devagar | Aprovada |
+| 2       | Gerar o A1 sem repetir o que já existe, e verificar a pronúncia e os ficheiros que faltam                        | Aprovada |
+| 3       | A app toca os ficheiros, guarda os das unidades abertas para usar sem internet e recorre à voz do dispositivo    | Aprovada |
 
 **Decidido**
 
@@ -33,22 +33,20 @@
 - O áudio só se descarrega quando a unidade abre. Quem começa não espera pelo curso inteiro.
 - Se a voz não convencer na entrega 1, a fase para aí e a app continua com a voz do dispositivo.
 
-### Entrega 3 (por aprovar e publicar)
+### Entrega 3 (aprovada)
 
 **Feito**
 
 - A app toca os sons gravados em todo o A1, mesmo sem uma voz romena no dispositivo. Um teste mostra todos os passos do curso e confirma que nenhum botão de ouvir fica sem som.
 - Os sons das unidades abertas guardam-se para usar sem internet. Em «Sobre» vê-se quantos já estão, e os créditos da voz.
 - Se faltar um som, lê a voz do dispositivo, como até aqui (ADR-027).
-- O site e o APK vão buscar os sons a uma Release (ADR-026). O pacote está pronto em `.audio/packs/`.
+- O site e o APK vão buscar os sons a uma Release (ADR-026).
 
 **Como testar**
 
 1. Abre a unidade 1, ouve um diálogo normal e devagar.
 2. Em «Definições» → «Sobre», espera até os sons estarem guardados.
 3. Desliga a internet e ouve outra vez.
-
-**Para publicar**, com o sim do dono: primeiro a Release dos sons, depois o PR ([AUDIO.md](AUDIO.md)).
 
 **Limites conhecidos**
 
