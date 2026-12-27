@@ -76,7 +76,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "Diz-se à inglesa, com a força no início: «UI-kênd»."
+        "text": "Diz-se à inglesa, com a força no início e o «n» bem dito: «UI-quênd»."
       }
     ],
     "sources": [
@@ -100,7 +100,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "[[Toată]] concorda com um nome feminino e vem antes dele: [[toată ziua]], [[toată săptămâna]]."
+        "text": "[[Toată]] concorda com um nome feminino e vem antes dele, e o nome leva artigo: [[toată ziua]], [[toată săptămâna]]."
       },
       {
         "kind": "pronunciation",
@@ -135,7 +135,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "O nome leva artigo, e não há preposição: [[luna trecută]] é «no mês passado». Com os dias também: [[lunea trecută]], «na segunda passada»."
+        "text": "O nome leva artigo, e não há preposição: [[luna trecută]] é «no mês passado». Com os dias também: [[lunea trecută]], «na segunda passada». Aqui, [[lunea]] não é «às segundas»: leva artigo por causa de [[trecută]]."
       },
       {
         "kind": "usage",
@@ -217,7 +217,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "A força está no segundo [[e]], e o [[c]] soa «tch»: «pê-TRÊ-tchê-rê»."
+        "text": "A força está no segundo «[[e]]», e o [[c]] soa «tch»: «pê-TRÊ-tchê-rê»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/petrecere/paradigma"]
@@ -560,7 +560,7 @@
       },
       {
         "kind": "usage",
-        "text": "No particípio, o «[[â]]» passa a «[[a]]»: [[rămas]]."
+        "text": "No particípio, o «[[â]]» passa a «[[a]]», e a força fica no fim: [[rămas]], «ră-MAS»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/r%C4%83m%C3%A2ne/paradigma"]
@@ -767,7 +767,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "A força está no início, e o «n» ouve-se: «ÂN-că»."
+        "text": "A força está no início, e o «n» ouve-se: «ÂN-că». O «â» soa como o «e» de «de»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/%C3%AEnc%C4%83/json"]
@@ -817,7 +817,7 @@
       },
       {
         "kind": "usage",
-        "text": "Aqui é só o [[tot]] que vem entre [[am]] e o particípio. Sozinho, [[tot]] também quer dizer «tudo», e é da família de [[toată]]."
+        "text": "Este é o [[tot]] que vem entre [[am]] e o particípio: [[am tot căutat]]. Fora daí, [[tot]] também quer dizer «tudo», e é da família de [[toată]]."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/tot/json"]
@@ -897,7 +897,7 @@
     "notes": [
       {
         "kind": "usage",
-        "text": "«Perguntar **a** alguém» não leva preposição: [[am întrebat un coleg]]."
+        "text": "«Perguntar **a** um colega» não leva preposição: [[am întrebat un coleg]]. Por agora, usa-o assim, com [[un]] ou «[[o]]». Com o nome de uma pessoa, a frase pede mais duas palavras, que aprendes mais tarde."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/%C3%AEntreba/paradigma"]
@@ -922,7 +922,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "As duas palavras dizem-se seguidas: «mai ân-TÂI»."
+        "text": "As duas palavras dizem-se seguidas: «mai ân-TÂI». Os «â» soam como o «e» de «de»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/%C3%AEnt%C3%A2i/json"]
@@ -1211,7 +1211,7 @@
       },
       {
         "kind": "pronunciation",
-        "text": "O [[c]] soa «tch», com um «i» final muito leve: «a-TUNTCH»."
+        "text": "O [[c]] soa «tch», com um «i» final muito leve, e o «n» ouve-se: «a-TUNTCH»."
       }
     ],
     "sources": ["https://dexonline.ro/definitie/atunci/json"]

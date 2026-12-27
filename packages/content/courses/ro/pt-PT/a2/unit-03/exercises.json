@@ -548,7 +548,7 @@
         "answers": ["știut"]
       }
     ],
-    "explanation": "Só [[fost]] é diferente de tudo: os outros acabam em [[-ut]]. Em [[făcut]], [[băut]] e [[văzut]], a vogal do meio passa a «[[ă]]»."
+    "explanation": "Só [[fost]] é diferente de tudo: os outros acabam em [[-ut]]. Em [[făcut]], [[băut]] e [[văzut]], a vogal do meio passa a «[[ă]]»; em [[văzut]], o «d» também passa a «z»."
   },
   {
     "id": "a2-u03.ex.020",
@@ -686,7 +686,7 @@
       "source": "Encontrei o telemóvel debaixo da cama."
     },
     "alternatives": [],
-    "explanation": "[[Găsit]] tem [[ă]] e acaba em [[-it]]. Depois de [[sub]], [[pat]] fica sem artigo."
+    "explanation": "[[Găsit]] tem [[ă]] e acaba em [[-it]]. Depois de [[sub]], [[pat]] sozinho fica sem artigo."
   },
   {
     "id": "a2-u03.ex.027",
@@ -757,7 +757,7 @@
         ]
       }
     ],
-    "explanation": "[[Nuno a gătit]] é «o Nuno cozinhou». A Sofia não come peixe: [[a mâncat un ou]]."
+    "explanation": "[[Nuno a gătit]] é «o Nuno cozinhou». A Sofia comeu outra coisa: [[a mâncat un ou]]."
   },
   {
     "id": "a2-u03.ex.028",
@@ -771,7 +771,7 @@
       "source": "Como foi a festa?"
     },
     "alternatives": [],
-    "explanation": "Em [[petrecerea]], a força está no segundo [[e]], e o [[c]] soa «tch»."
+    "explanation": "Em [[petrecerea]], a força está no segundo «[[e]]», e o [[c]] soa «tch»."
   },
   {
     "id": "a2-u03.ex.029",
@@ -858,7 +858,7 @@
         "source": "trouxe"
       }
     ],
-    "explanation": "Todos fazem o particípio em [[-s]]. [[Am pus]] quer dizer «pus»: a palavra é a mesma, mas em romeno leva [[am]]."
+    "explanation": "Todos fazem o particípio em [[-s]], com a força no fim: «a-DUS». [[Am pus]] quer dizer «pus»: a palavra é a mesma, mas em romeno leva [[am]]."
   },
   {
     "id": "a2-u03.ex.032",
@@ -874,10 +874,10 @@
         "answers": ["pus"]
       },
       {
-        "answers": ["rămas"]
+        "answers": ["rămas", "stat"]
       }
     ],
-    "explanation": "[[A pune]] dá [[pus]], e [[a rămâne]] dá [[rămas]], com «[[a]]» no meio."
+    "explanation": "[[A pune]] dá [[pus]], e [[a rămâne]] dá [[rămas]], com «[[a]]» no meio. De uma coisa que não veio connosco, diz-se mais [[a rămâne]]."
   },
   {
     "id": "a2-u03.ex.033",
@@ -1286,7 +1286,11 @@
     },
     "direction": "sourceToTarget",
     "prompt": "Esqueci-me do bilhete em casa.",
-    "answers": ["Am uitat biletul acasă.", "(Eu )(am|mi-am) uitat biletul acasă."],
+    "answers": [
+      "Am uitat biletul acasă.",
+      "(Eu )(am|mi-am) uitat biletul acasă.",
+      "(Eu )(am|mi-am) uitat acasă biletul."
+    ],
     "explanation": "«Esqueci-**me de**» é só [[am uitat]], sem pronome nem preposição."
   },
   {
@@ -1544,10 +1548,11 @@
     "answers": [
       ["mai", "întâi", "am", "citit", "ziarul", "apoi", "am", "mers", "la", "bancă"],
       ["am", "citit", "mai", "întâi", "ziarul", "apoi", "am", "mers", "la", "bancă"],
-      ["mai", "întâi", "am", "citit", "ziarul", "am", "mers", "apoi", "la", "bancă"]
+      ["mai", "întâi", "am", "citit", "ziarul", "am", "mers", "apoi", "la", "bancă"],
+      ["am", "citit", "ziarul", "mai", "întâi", "apoi", "am", "mers", "la", "bancă"]
     ],
     "sentence": "Mai întâi am citit ziarul, apoi am mers la bancă.",
-    "explanation": "Cada ação leva o seu [[am]]. Depois de [[la]], [[bancă]] fica sem artigo."
+    "explanation": "Cada ação leva o seu [[am]]. Depois de [[la]], [[bancă]] sozinho fica sem artigo."
   },
   {
     "id": "a2-u03.ex.059",
@@ -1589,10 +1594,10 @@
     "prompt": "Hoje de manhã li o jornal.",
     "answers": [
       "Azi-dimineață am citit ziarul.",
-      "(Azi-dimineață|Astăzi dimineață|În dimineața asta|În dimineața aceasta) (eu |)am citit ziarul.",
-      "(Eu )am citit ziarul (azi-dimineață|astăzi dimineață|în dimineața asta|în dimineața aceasta).",
-      "(Eu )am citit (azi-dimineață|astăzi dimineață|în dimineața asta|în dimineața aceasta) ziarul.",
-      "Eu (azi-dimineață|astăzi dimineață|în dimineața asta|în dimineața aceasta) am citit ziarul."
+      "(Azi-dimineață|Astăzi-dimineață|Astăzi dimineață|În dimineața asta|În dimineața aceasta) (eu |)am citit ziarul.",
+      "(Eu )am citit ziarul (azi-dimineață|astăzi-dimineață|astăzi dimineață|în dimineața asta|în dimineața aceasta).",
+      "(Eu )am citit (azi-dimineață|astăzi-dimineață|astăzi dimineață|în dimineața asta|în dimineața aceasta) ziarul.",
+      "Eu (azi-dimineață|astăzi-dimineață|astăzi dimineață|în dimineața asta|în dimineața aceasta) am citit ziarul."
     ],
     "explanation": "«Hoje de manhã» é [[azi-dimineață]], com hífen. «**O** jornal» leva artigo: [[ziarul]]."
   },
@@ -1636,7 +1641,7 @@
     "prompt": "Spectacolul a fost prost, dar muzica a fost bună.",
     "answers": [
       "O espetáculo foi mau, mas a música foi boa.",
-      "O espetáculo (foi|era) (mau|fraco), mas a música (foi|era) boa."
+      "O espetáculo (foi|era|esteve) (mau|fraco), mas a música (foi|era|esteve) boa."
     ],
     "explanation": "[[A fost]] é «foi», com masculino e feminino. [[Prost]] é «mau» ou «fraco»."
   },
@@ -1695,27 +1700,27 @@
       },
       {
         "id": "q2",
-        "question": "Quanto tempo ficou lá?",
+        "question": "A que horas saíram?",
         "options": [
           {
             "id": "a",
-            "text": "Uma hora",
+            "text": "Às oito e meia",
             "correct": false
           },
           {
             "id": "b",
-            "text": "Até ao fim",
+            "text": "No fim",
             "correct": false
           },
           {
             "id": "c",
-            "text": "Meia hora",
+            "text": "Às nove",
             "correct": true
           }
         ]
       }
     ],
-    "explanation": "[[Prost]] é «fraco». Começou às oito e meia, e ele saiu às nove: ficou meia hora."
+    "explanation": "[[Prost]] é «fraco». [[A început la opt și jumătate]] é a hora a que começou, e [[am plecat la nouă]], a hora a que saíram."
   },
   {
     "id": "a2-u03.ex.064",
@@ -1873,7 +1878,7 @@
       ["am", "făcut", "fotografii", "și", "am", "mâncat", "apoi", "în", "centru"]
     ],
     "sentence": "Am făcut fotografii și apoi am mâncat în centru.",
-    "explanation": "«Tirar» fotografias é [[a face]], e não [[a lua]]. Depois de [[în]], [[centru]] fica sem artigo."
+    "explanation": "«Tirar» fotografias é [[a face]], e não [[a lua]]. Depois de [[în]], [[centru]] sozinho fica sem artigo."
   },
   {
     "id": "a2-u03.ex.072",
@@ -2606,7 +2611,7 @@
     "prompt": "Petrecerea a fost minunată, dar am pierdut autobuzul.",
     "answers": [
       "A festa foi maravilhosa, mas perdi o autocarro.",
-      "A festa foi (maravilhosa|fantástica|espetacular|ótima|incrível), mas (perdi|eu perdi|perdemos|nós perdemos) o autocarro."
+      "A festa (foi|esteve) (maravilhosa|fantástica|espetacular|ótima|incrível), mas (perdi|eu perdi|perdemos|nós perdemos) o autocarro."
     ],
     "explanation": "[[A pierde]] serve para coisas e para transportes. [[Am pierdut]] pode ser «perdi» ou «perdemos»."
   },

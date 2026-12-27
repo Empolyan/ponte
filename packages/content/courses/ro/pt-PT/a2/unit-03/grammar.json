@@ -133,7 +133,7 @@
   {
     "id": "a2-u03.g.negacao",
     "title": "[[N-am fost]], [[am mai fost]]: negar e dizer «já»",
-    "summary": "O [[nu]] vem antes de [[am]], [[ai]], «[[a]]»: [[nu am mers]] ou [[n-am mers]]. Entre [[am]] e o particípio cabem [[mai]] («antes», «outra vez»), [[și]] («já», «também») e [[tot]] («sem parar»): [[am mai fost]]. [[Deja]], [[încă]] e [[niciodată]] ficam de fora: [[am mâncat deja]].",
+    "summary": "O [[nu]] vem antes de [[am]], [[ai]], «[[a]]»: [[nu am mers]] ou [[n-am mers]]. Entre [[am]] e o particípio cabem [[mai]], [[și]] e [[tot]]: [[am mai fost]]. [[Deja]], [[încă]] e [[niciodată]] ficam de fora: [[am mâncat deja]].",
     "explanation": [
       "[[N-am]] é [[nu am]] dito depressa. Ouve-se e escreve-se muito, e quer dizer o mesmo.",
       "[[Ai mai fost aici?]] pergunta se já aconteceu antes. Na negativa, [[n-am mai fost]] é «não voltei a ir» ou «nunca lá tinha ido»: a conversa mostra qual.",
@@ -189,9 +189,9 @@
         "why": "[[Mai]] fica entre [[am]] e o particípio."
       },
       {
-        "wrong": "Am fost niciodată la Porto.",
-        "right": "N-am fost niciodată la Porto.",
-        "why": "«**Nunca** fui» não tem «não», mas em romeno [[niciodată]] pede [[nu]]."
+        "wrong": "Am văzut niciodată filmul.",
+        "right": "N-am văzut niciodată filmul.",
+        "why": "«**Nunca** vi» não tem «não», mas em romeno [[niciodată]] pede [[nu]]."
       }
     ]
   }

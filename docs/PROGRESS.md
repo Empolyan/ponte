@@ -21,20 +21,44 @@ O dono aprovou este plano a 27/12/2026, incluindo as duas propostas: ler e escre
 
 | Entrega | Conteúdo                                                                        | Estado      |
 | ------- | ------------------------------------------------------------------------------- | ----------- |
-| 1       | Preparar a app para um segundo nível; unidades 1 a 3 (rotina, família, passado) | Por começar |
+| 1       | Preparar a app para um segundo nível; unidades 1 a 3 (rotina, família, passado) | Por aprovar |
 | 2       | Unidades 4 a 6 (férias, planos, tempo)                                          | Por começar |
 | 3       | Unidades 7 a 9 (médico, cozinha, compras)                                       | Por começar |
 | 4       | Unidades 10 a 12 (casa, aniversários, trabalho) e exame do A2                   | Por começar |
 
 Cada entrega segue o caminho do A1: escrever por ordem, duas leituras por revisores diferentes, teste como aluno, sons com o acento verificado, e publicação só com o sim do dono.
 
-**A preparar na entrega 1, antes de escrever**
+### Entrega 1 (por aprovar)
 
-- **Formas novas de palavras antigas.** O A2 ensina o particípio, o conjuntivo, o imperativo e o genitivo-dativo de palavras do A1 (_a lucra_ → _lucrat_). Hoje uma unidade só pode dar formas às suas próprias palavras. Falta poder juntá-las às antigas e só as mostrar na ficha quando a pessoa lá chega.
-- **Duas unidades com o mesmo número.** Em «Palavras», o filtro juntaria a unidade 1 do A1 e a unidade 1 do A2. Em «Gramática» e nas fichas, «Unidade 1» não diria de que nível é.
-- **Ler e escrever textos curtos.** O currículo do A2 pede ler anúncios e receitas e escrever 40 a 60 palavras. O brief e o ADR-021 só põem esses exercícios no B1. Proposta: antecipá-los, com perguntas sobre o texto e, na escrita, resposta-modelo e autoavaliação.
-- **Sinais que mudam a palavra.** _Fata_ em vez de _fată_ conta como «quase certo». No A2 estes pares são muitos mais. Proposta: continua a contar como acerto, mas a app diz que é outra forma.
-- **Arranque.** Voltar a medir com 24 unidades abertas (ADR-025 mediu 12).
+Está pronta neste computador. Ainda não foi publicada.
+
+**Feito**
+
+- Unidades 1 a 3 do A2: «În fiecare dimineață», «Ai mei» e «Ce ai făcut ieri?». São 114 palavras, 34 formas novas de palavras do A1, 18 lições, 9 notas, 12 diálogos e 298 exercícios, com revisão e teste em cada uma. Dois revisores leram cada unidade, um depois do outro (`content-audit/a2-u01.md` a `a2-u03.md`).
+- Todos os sons das três unidades, com o acento comparado com o dexonline. A voz errava em 31 palavras, que ficaram corrigidas.
+- **Formas novas de palavras antigas:** a unidade 3 junta _lucrat_ à palavra _a lucra_, que é do A1. A ficha só mostra a forma depois de a pessoa a aprender (ADR-030).
+- **Ler e escrever textos curtos:** textos com perguntas e, no fim de cada unidade, um texto para escrever. A app não o corrige: mostra um exemplo e uma lista para comparar (ADR-028).
+- **Sinais que mudam a palavra:** _fata_ em vez de _fată_ continua a contar como acerto, mas a app diz que ficou escrita outra forma, e qual (ADR-029).
+- **Dois níveis:** em «Palavras» escolhe-se primeiro o nível e depois a unidade. As fichas e a gramática dizem «A2 · Unidade 1».
+- Corrigido: quem acabava tudo o que há do A2 sem ter feito o exame do A1 deixava de ver o A2 no Início. E um link para uma lição nova, aberto na versão antiga da app, passa a oferecer a atualização.
+- **Arranque:** com 24 unidades começadas, a app abre em 1,2 a 1,5 s num telemóvel lento simulado. Não foi preciso mexer.
+- Cada unidade feita do princípio ao fim pelo `tester`, como aluno, com os reparos importantes corrigidos.
+
+**Como testar** (depois de publicada)
+
+1. Se ainda não acabaste o A1, abre diretamente `/ponte/lesson/a2-u01.l1` (ou `a2-u02.l1`, `a2-u03.l1`).
+2. Na unidade 1, lê a nota das vogais que mudam (lição 3). É a mais difícil das nove: percebe-se?
+3. Na unidade 1, faz a lição 6. No fim, escreve o texto e toca em «Comparar». A lista ajuda-te a encontrar erros teus?
+4. Numa tradução para romeno, escreve uma palavra sem o sinal, como _oglinda_ em vez de _oglindă_. A app deve dizer que também existe, e o que é.
+5. Na unidade 3, faz a lição 2. O passo com seis verbos é comprido de mais?
+6. Depois, em «Palavras», procura «lucra»: a ficha deve mostrar o particípio.
+7. Ouve um diálogo de cada unidade, normal e devagar.
+
+**Limites conhecidos**
+
+- Nunca se testou num telemóvel real com o teclado aberto, num iPhone, num APK instalado nem com leitor de ecrã.
+- O aviso do sinal só conhece as palavras do curso: _roman_ em vez de _român_ continua sem aviso.
+- Se recarregares a página enquanto comparas o teu texto com o exemplo, a lição segue em frente e o texto perde-se.
 
 **Currículo**
 
