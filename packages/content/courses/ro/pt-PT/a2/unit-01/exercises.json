@@ -54,7 +54,7 @@
         "correct": false
       }
     ],
-    "explanation": "Com [[noi]], o pronome é [[ne]], como «nos», mas vem antes do verbo. [[Mă]] é para [[eu]], e [[se]] para [[el]], [[ea]], [[ei]] e [[ele]]."
+    "explanation": "Com [[noi]], o pronome é [[ne]], como «nos», mas vem antes do verbo. [[Mă]] é para [[eu]], e [[se]] para [[el]], [[ea]], [[ei]] e «[[ele]]»."
   },
   {
     "id": "a2-u01.ex.003",
@@ -548,7 +548,7 @@
       },
       {
         "target": "Da, acolo, lângă săpunuri.",
-        "source": "Tenho, ali, ao lado dos sabonetes."
+        "source": "Temos, ali, ao lado dos sabonetes."
       },
       {
         "target": "Și cât costă pasta de dinți?",
@@ -845,8 +845,8 @@
       "vocab": ["a2-u01.v.a-se-grabi", "a1-u08.v.a-pleca"],
       "grammar": ["a2-u01.g.trocas"]
     },
-    "template": "— De ce te {1}, Sofia?\n— Pentru că autobuzul {2} la opt fără un sfert!",
-    "translation": "— Porque estás com pressa, Sofia?\n— Porque o autocarro parte às oito menos um quarto!",
+    "template": "— De ce te {1}, Sofia?\n— Pentru că trenul {2} la opt și un sfert!",
+    "translation": "— Porque estás com pressa, Sofia?\n— Porque o comboio parte às oito e um quarto!",
     "blanks": [
       {
         "answers": ["grăbești"]
@@ -1036,7 +1036,7 @@
       "source": "Lavo-me, penteio-me e vou-me embora."
     },
     "alternatives": [],
-    "explanation": "Em [[pieptăn]], a força está no início: «PIÊP-tăn». [[Mă]] diz-se sempre sem força."
+    "explanation": "Em [[pieptăn]], a força está na primeira sílaba. [[Mă]] diz-se sempre sem força."
   },
   {
     "id": "a2-u01.ex.041",
@@ -1380,7 +1380,7 @@
       "source": "Não está ninguém em casa."
     },
     "alternatives": ["Nimeni nu e acasă.", "Nimeni nu-i acasă."],
-    "explanation": "Em [[nimeni]], a força está no início, e o «i» final quase não se ouve: «NI-mên»."
+    "explanation": "Em [[nimeni]], a força está no início, e o «i» final quase não se ouve."
   },
   {
     "id": "a2-u01.ex.054",
@@ -1636,9 +1636,6 @@
       ["marțea", "Tiago", "aleargă", "o", "dată", "pe", "săptămână"],
       ["o", "dată", "pe", "săptămână", "Tiago", "aleargă", "marțea"],
       ["Tiago", "aleargă", "marțea", "o", "dată", "pe", "săptămână"],
-      ["o", "dată", "pe", "săptămână", "marțea", "Tiago", "aleargă"],
-      ["marțea", "o", "dată", "pe", "săptămână", "Tiago", "aleargă"],
-      ["o", "dată", "pe", "săptămână", "marțea", "aleargă", "Tiago"],
       ["marțea", "aleargă", "Tiago", "o", "dată", "pe", "săptămână"]
     ],
     "sentence": "Tiago aleargă o dată pe săptămână, marțea.",
@@ -1706,7 +1703,7 @@
     "answers": [
       "Eu mă trezesc devreme, iar tu te trezești târziu.",
       "(Eu )mă (trezesc|scol|deștept) devreme, (iar|și) tu te (trezești|scoli|deștepți) târziu.",
-      "(Eu )mă (trezesc|scol|deștept) devreme, iar tu târziu."
+      "(Eu )mă (trezesc|scol|deștept) devreme, (iar|și) tu târziu."
     ],
     "explanation": "Comparam-se duas pessoas: «e» é [[iar]], e [[și]] também serve. Cada verbo leva o seu pronome: [[mă]] com [[eu]], [[te]] com [[tu]]."
   },
@@ -2090,8 +2087,8 @@
     "minWords": 40,
     "maxWords": 50,
     "modelAnswer": {
-      "target": "Lunea mă scol la șapte. Fac duș, mă îmbrac repede și beau o cafea. La opt mă duc la birou cu autobuzul. Lucrez până la cinci. Seara alerg în parc sau mă uit la un film. Nu mă culc niciodată înainte de miezul nopții.",
-      "source": "Às segundas levanto-me às sete. Tomo duche, visto-me depressa e bebo um café. Às oito vou para o escritório de autocarro. Trabalho até às cinco. À noite corro no parque ou vejo um filme. Nunca me deito antes da meia-noite."
+      "target": "Lunea mă scol la șapte. Fac duș, mă îmbrac repede și pe urmă beau o cafea. La opt mă duc la birou cu autobuzul. Lucrez până la cinci. Seara alerg în parc sau mă uit la un film. Nu mă culc niciodată înainte de miezul nopții.",
+      "source": "Às segundas levanto-me às sete. Tomo duche, visto-me depressa e depois bebo um café. Às oito vou para o escritório de autocarro. Trabalho até às cinco. À noite corro no parque ou vejo um filme. Nunca me deito antes da meia-noite."
     },
     "checklist": [
       "Disse que dia é e pus-lhe o artigo, porque é um hábito.",
@@ -2209,7 +2206,7 @@
         "answers": ["vede"]
       }
     ],
-    "explanation": "A vogal do meio abre em [[aleargă]], [[spală]], [[scoală]] e [[doarme]]. [[Vede]] acaba em [[-e]] e fica com «[[e]]»."
+    "explanation": "A vogal com força abre em [[aleargă]], [[spală]], [[scoală]] e [[doarme]]. [[Vede]] acaba em [[-e]]: o «[[ă]]» de [[văd]] passa a «[[e]]», como em [[vezi]]."
   },
   {
     "id": "a2-u01.ex.080",
@@ -2286,8 +2283,10 @@
     "prompt": "După cină ne uităm la un film.",
     "answers": [
       "Depois do jantar vemos um filme.",
-      "(Depois do|Depois de|A seguir ao|Após o) jantar(,|) (nós |)(vemos|vamos ver|estamos a ver) um filme.",
-      "(Nós )(vemos|vamos ver|estamos a ver) um filme (depois do|depois de|a seguir ao|após o) jantar."
+      "(Depois do|Depois de|A seguir ao|Após o) jantar(,|) (nós |)(vemos|vamos ver) um filme.",
+      "Depois de jantarmos(,|) (nós |)(vemos|vamos ver) um filme.",
+      "(Nós )(vemos|vamos ver) um filme (depois do|depois de|a seguir ao|após o) jantar.",
+      "(Nós )(vemos|vamos ver) um filme depois de jantarmos."
     ],
     "explanation": "[[După cină]] é «depois do jantar». [[Ne uităm la]] é «vemos»: em português, o pronome e a preposição desaparecem."
   },
@@ -2473,7 +2472,7 @@
         "options": [
           {
             "id": "a",
-            "text": "Entre a uma e as duas da manhã",
+            "text": "À uma ou às duas da manhã",
             "correct": true
           },
           {
@@ -2583,8 +2582,7 @@
     "answers": [
       ["Irina", "aleargă", "de", "două", "ori", "pe", "săptămână"],
       ["de", "două", "ori", "pe", "săptămână", "Irina", "aleargă"],
-      ["de", "două", "ori", "pe", "săptămână", "aleargă", "Irina"],
-      ["Irina", "de", "două", "ori", "pe", "săptămână", "aleargă"]
+      ["de", "două", "ori", "pe", "săptămână", "aleargă", "Irina"]
     ],
     "sentence": "Irina aleargă de două ori pe săptămână.",
     "explanation": "«Corre» é [[aleargă]], com «[[ea]]». «Duas vezes» é [[de două ori]], no feminino, e «por semana» é [[pe săptămână]]."
@@ -2614,8 +2612,8 @@
         "source": "Ele come bem, mas nunca bebe leite. Depois do almoço descansa um pouco e a seguir estuda."
       },
       {
-        "target": "Seara face duș, se spală pe dinți și se culcă la nouă și jumătate. Uneori citește înainte de somn.",
-        "source": "À noite toma duche, lava os dentes e deita-se às nove e meia. Às vezes lê antes de dormir."
+        "target": "Seara face duș, se spală pe dinți și se culcă la nouă și jumătate. Uneori citește puțin în pat.",
+        "source": "À noite toma duche, lava os dentes e deita-se às nove e meia. Às vezes lê um pouco na cama."
       }
     ],
     "questions": [
@@ -2642,11 +2640,11 @@
       },
       {
         "id": "q2",
-        "question": "O que não se deve dar ao Matei?",
+        "question": "O que é que o Matei nunca bebe?",
         "options": [
           {
             "id": "a",
-            "text": "Carne",
+            "text": "Chá",
             "correct": false
           },
           {
