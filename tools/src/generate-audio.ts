@@ -1,14 +1,15 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { unitSchema } from '@ponte/core';
+import { levelExamSchema, unitSchema } from '@ponte/core';
 import { z } from 'zod';
-import { audioFile, spokenTexts } from './audio/spoken.ts';
+import { audioFile, spokenForm, spokenInExam, spokenTexts } from './audio/spoken.ts';
 
 /**
- * Gera em MP3 tudo o que se ouve numa unidade, ou nas linhas de um ficheiro `.txt`. O Piper e a voz
- * ficam em `.audio/`, fora do repositório; o que já lá estiver gerado não se repete.
+ * Gera em MP3 tudo o que se ouve num nível (unidades e exame), numa só unidade ou nas linhas de um
+ * ficheiro `.txt`. O Piper e a voz ficam em `.audio/`, fora do repositório; o que já lá estiver
+ * gerado não se repete.
  */
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const home = join(root, '.audio');
@@ -25,6 +26,12 @@ function textsIn(path: string): string[] {
       .split(/\r?\n/)
       .filter((line) => line !== '');
   }
+  if (basename(path) === 'exam.json') return spokenInExam(levelExamSchema.parse(read(path)));
+  if (!existsSync(join(path, 'unit.json'))) {
+    return readdirSync(path)
+      .sort()
+      .flatMap((name) => textsIn(join(path, name)));
+  }
   const parts = ['vocab', 'grammar', 'dialogues', 'exercises', 'lessons'].map(
     (part): [string, unknown] => [part, read(join(path, `${part}.json`))],
   );
@@ -40,29 +47,27 @@ function generate(language: string, sources: readonly string[], python: string) 
   const { tts } = z
     .looseObject({ tts: z.looseObject({ piperVoice: z.string() }) })
     .parse(read(join(languages, `${language}.json`)));
-  const pronunciation = z
-    .record(z.string(), z.string())
+  const { stress: pronunciation, say } = z
+    .strictObject({
+      stress: z.record(z.string(), z.string()),
+      say: z.record(z.string(), z.string()),
+    })
     .parse(read(join(languages, language, 'pronunciation.json')));
 
   mkdirSync(output, { recursive: true });
   const texts = [...new Set(sources.flatMap(textsIn))];
-  const items = texts.flatMap((text) =>
-    (['normal', 'slow'] as const).map((speed) => ({
-      text,
-      speed,
-      name: audioFile(text, { voice: tts.piperVoice, speed, pronunciation }),
-    })),
-  );
-  const missing = items.filter(({ name }) => !existsSync(join(output, name)));
+  const items = texts.map((text) => {
+    const spoken = spokenForm(text, say);
+    return { text, spoken, file: audioFile(spoken, { voice: tts.piperVoice, pronunciation }) };
+  });
+  // Dois textos podem dizer-se da mesma maneira («Da» e «Da.»).
+  const files = new Map(items.map(({ file, spoken }) => [file, spoken]));
+  const missing = [...files].filter(([file]) => !existsSync(join(output, file)));
   if (missing.length > 0) {
     const job = {
       voice: join(home, 'voices', `${tts.piperVoice}.onnx`),
       pronunciation,
-      items: missing.map(({ text, speed, name }) => ({
-        text,
-        slow: speed === 'slow',
-        file: join(output, name),
-      })),
+      items: missing.map(([file, text]) => ({ text, file: join(output, file) })),
     };
     const { status } = spawnSync(python, [join(root, 'tools/audio/generate.py')], {
       input: JSON.stringify(job),
@@ -70,19 +75,13 @@ function generate(language: string, sources: readonly string[], python: string) 
     });
     if (status !== 0) throw new Error('o Piper falhou');
   }
-  const index = texts.map((text) => ({
-    text,
-    ...Object.fromEntries(
-      items.filter((item) => item.text === text).map(({ speed, name }) => [speed, name]),
-    ),
-  }));
-  writeFileSync(join(output, 'index.json'), JSON.stringify(index, null, 2));
-  console.log(`✓ ${texts.length} textos; ${missing.length} sons novos.`);
+  writeFileSync(join(output, 'index.json'), JSON.stringify(items, null, 2));
+  console.log(`✓ ${texts.length} textos em ${files.size} sons; ${missing.length} novos.`);
 }
 
 const [language, ...sources] = process.argv.slice(2);
 if (!language || sources.length === 0) {
-  console.error('Indica a língua e o que ler: pnpm audio ro packages/content/courses/…/unit-01');
+  console.error('Indica a língua e o que ler: pnpm audio ro packages/content/courses/…/a1');
   process.exitCode = 1;
 } else if (!python) {
   console.error('Falta o Piper em .audio/venv. Ver docs/AUDIO.md.');

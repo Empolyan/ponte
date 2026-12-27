@@ -3,6 +3,7 @@ import { exerciseSchema } from '../schemas/exercise.ts';
 import { base, languages } from '../testing/fixtures.ts';
 import {
   fillTemplate,
+  spokenCell,
   gradeExercise,
   isSupportedExercise,
   joinPieces,
@@ -384,5 +385,18 @@ describe('tipos por suportar e respostas trocadas', () => {
       alternatives: [],
     });
     expect(() => grade(exercise, { type: 'speaking', transcripts: ['da'] })).toThrow(TypeError);
+  });
+});
+
+describe('spokenCell', () => {
+  it('junta o rótulo à resposta, se for na língua-alvo', () => {
+    expect(spokenCell({ label: 'eu', labelSide: 'target' }, 'sunt')).toBe('eu sunt');
+    expect(spokenCell({ label: 'plural', labelSide: 'source' }, 'case')).toBe('case');
+  });
+
+  it('não lê um número que a resposta já diz por extenso', () => {
+    expect(spokenCell({ label: '110 lei', labelSide: 'target' }, 'o sută zece lei')).toBe(
+      'o sută zece lei',
+    );
   });
 });

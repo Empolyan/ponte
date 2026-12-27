@@ -7,7 +7,7 @@
 | 2    | Design                     | Aprovada    |
 | 3    | Fatia vertical (unidade 1) | Aprovada    |
 | 4    | A1 completo                | Aprovada    |
-| 5    | Áudio                      | Plano feito |
+| 5    | Áudio                      | Em curso    |
 | 6    | A2 completo                | Por começar |
 | 7    | B1 completo                | Por começar |
 | 8    | B2 completo                | Por começar |
@@ -23,8 +23,8 @@
 
 | Entrega | Conteúdo                                                                                                         | Estado      |
 | ------- | ---------------------------------------------------------------------------------------------------------------- | ----------- |
-| 1       | Ouvir a voz: a unidade 1 e as frases mais difíceis (datas, horas, números, _copii_ e _copiii_), normal e devagar | Por ouvir   |
-| 2       | Gerar o A1 sem repetir o que já existe, e verificar a pronúncia e os ficheiros que faltam                        | Por começar |
+| 1       | Ouvir a voz: a unidade 1 e as frases mais difíceis (datas, horas, números, _copii_ e _copiii_), normal e devagar | Aprovada    |
+| 2       | Gerar o A1 sem repetir o que já existe, e verificar a pronúncia e os ficheiros que faltam                        | Por ouvir   |
 | 3       | A app toca os ficheiros, guarda os das unidades abertas para usar sem internet e recorre à voz do dispositivo    | Por começar |
 
 **Decidido**
@@ -33,23 +33,31 @@
 - O áudio só se descarrega quando a unidade abre. Quem começa não espera pelo curso inteiro.
 - Se a voz não convencer na entrega 1, a fase para aí e a app continua com a voz do dispositivo.
 
-### Entrega 1 (à espera de quem a ouça)
+### Entrega 2 (à espera de quem ouça os acentos)
 
 **Feito**
 
-- `pnpm audio` gera em MP3 tudo o que se ouve numa unidade ([AUDIO.md](AUDIO.md)). Unidade 1 e 21 frases difíceis: 154 textos, normal e devagar.
-- A voz acentuava mal 7 palavras das amostras (_copii_, _taxi_, _taxiul_, 11, 15, 17 e 18). Confirmadas no dexonline e corrigidas em `languages/ro/pronunciation.json`.
-- Os 308 ficheiros abrem no browser, sem som cortado por excesso de volume. Pela média medida, o A1 dá cerca de 71 minutos: 25 MB só com a velocidade normal, 58 MB com as duas.
+- O A1 inteiro está gerado neste computador, unidades e exame: 2384 textos em 2372 ficheiros, 68 minutos, 24,5 MB. Todos abrem no browser. Ainda não está publicado nem ligado à app.
+- O acento das cerca de 800 palavras foi comparado com o dexonline ([AUDIO.md](AUDIO.md)). A voz errava em 69, algumas muito usadas (_bunic_, _fratele_, _soție_, _duminică_), que ficaram corrigidas. Os nomes próprios que o dicionário não tem foram vistos um a um.
+- O volume é igual em todos os sons, com menos de 2 dB de diferença.
+- Listas, menus e reticências leem-se com pausas, e os números concordam («două supe», «douăzeci de lei»).
+- Na app: nos exercícios de escrever preços e datas por extenso, o número já não se lê duas vezes.
 
-**Por decidir, depois de ouvir**
+**Por confirmar de ouvido**
 
-- Se a voz serve.
-- «Devagar»: gravado à parte (mais do dobro do espaço) ou abrandado pela app.
+- Se a voz obedece às correções. Medindo o som, vê-se bem em algumas palavras (_fratele_, _soție_, _copii_), mas noutras a medida não chega para o garantir.
+- _Ștefan_, _Filip_, _Cezar_ e _Lucia_ ficaram como a voz os diz: as fontes não concordam ou não dizem.
 
-**Para a entrega 2**
+**Para a entrega 3**
 
-- Confirmar no dexonline o acento de todas as palavras do A1, da mesma maneira.
-- Acertar o volume: as frases que começam por «Da» saem até 8 dB mais baixas do que outras.
+- Publicar os sons numa Release e ir buscá-los ao compilar o site (ADR-026). Publicar só com o sim do dono.
+- Ligar cada texto ao seu ficheiro: `.audio/out/index.json` já o diz. Avisar no CI quando um texto não tem som.
+- «Devagar» abrandado pela app.
+
+### Entrega 1 (aprovada)
+
+- `pnpm audio` gera em MP3 tudo o que se ouve numa unidade. Ouvidos a unidade 1 e 21 frases difíceis: a voz serve.
+- Nas amostras corrigiu-se o acento de _copii_, _taxi_, 11, 15, 17 e 18. _Taxiul_ também estava na lista, por engano: a voz já o dizia bem.
 
 ## Fase 4 — A1 completo (aprovada)
 

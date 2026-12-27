@@ -216,6 +216,12 @@ export const joinPieces = (pieces: readonly string[]) =>
 export const fillTemplate = (template: string, texts: readonly string[]) =>
   template.replace(BLANK_PATTERN, (blank, number: string) => texts[Number(number) - 1] ?? blank);
 
+/** O que se ouve num campo de um quadro. «110 lei» não se lê: a resposta já o diz por extenso. */
+export const spokenCell = (
+  { label, labelSide }: { label: string; labelSide: Side },
+  answer: string,
+) => (labelSide === 'target' && !/\d/.test(label) ? `${label} ${answer}` : answer);
+
 export interface RecapLine {
   text: string;
   side: Side;

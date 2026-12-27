@@ -25,6 +25,10 @@ class CorrectTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             correct("Ai copii?", ["ˈaɪ altˈa?"], COPII)
 
+    def test_a_stressed_i_becomes_a_full_vowel(self):
+        fixed = correct("Soție.", ["sˈotsje."], {"soție": "sotsˈiʲe"})
+        self.assertEqual(fixed, ["sotsˈiʲe."])
+
 
 if __name__ == "__main__":
     unittest.main()

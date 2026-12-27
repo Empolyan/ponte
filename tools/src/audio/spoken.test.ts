@@ -1,6 +1,6 @@
 import type { Exercise } from '@ponte/core';
 import { describe, expect, it } from 'vitest';
-import { audioFile, spokenTexts, type SpokenUnit } from './spoken.ts';
+import { audioFile, spokenForm, spokenInExam, spokenTexts, type SpokenUnit } from './spoken.ts';
 
 const base = { trains: { vocab: [], grammar: [] }, explanation: 'explicação' };
 const phrase = (target: string) => ({ target, source: 'tradução' });
@@ -71,15 +71,56 @@ describe('spokenTexts', () => {
   });
 });
 
-describe('audioFile', () => {
-  const settings = { voice: 'voz', speed: 'normal', pronunciation: { copii: 'kopˈiɪ' } } as const;
+describe('spokenInExam', () => {
+  it('junta o que se ouve em todas as partes, sem repetir', () => {
+    const dictation = (id: string, target: string): Exercise => ({
+      ...base,
+      id,
+      type: 'dictation',
+      phrase: phrase(target),
+      alternatives: [],
+    });
+    const sections = [
+      { exercises: [dictation('a', 'Bună!'), dictation('b', 'Pa!')] },
+      { exercises: [dictation('c', 'Bună!'), dictation('d', 'Pe mâine!')] },
+    ];
+    expect(spokenInExam({ sections })).toEqual(['Bună!', 'Pa!', 'Pe mâine!']);
+  });
+});
 
-  it('dá sempre o mesmo nome ao mesmo texto, e outro se mudar a voz ou a velocidade', () => {
+describe('spokenForm', () => {
+  const form = (text: string) => spokenForm(text, { '2 supe': 'două supe', '1 mai': 'întâi mai' });
+
+  it('acaba sempre com um sinal, para a voz não cortar o fim', () => {
+    expect(form('bună')).toBe('bună.');
+    expect(form('Ce faci?')).toBe('Ce faci?');
+    expect(form('Mă numesc…')).toBe('Mă numesc.');
+  });
+
+  it('faz uma pausa nas reticências', () => {
+    expect(form('un câine… mic')).toBe('un câine, mic.');
+  });
+
+  it('faz uma pausa entre as linhas de uma lista, mas não a meio de uma frase', () => {
+    expect(form('Meniu:\nmere 5 lei\nroșii 9 lei')).toBe('Meniu: mere 5 lei, roșii 9 lei.');
+    expect(form('Listă:\n– mere\n– ouă')).toBe('Listă: mere, ouă.');
+    expect(form('Sunt Ana.\nSeara lucrez\nla birou.')).toBe('Sunt Ana. Seara lucrez la birou.');
+  });
+
+  it('diz os números como a língua pede, só quando são os da lista', () => {
+    expect(form('Pe 1 mai: 2 supe')).toBe('Pe întâi mai: două supe.');
+    expect(form('11 mai, 2 supermarketuri')).toBe('11 mai, 2 supermarketuri.');
+  });
+});
+
+describe('audioFile', () => {
+  const settings = { voice: 'voz', pronunciation: { copii: 'kopˈiɪ' } } as const;
+
+  it('dá sempre o mesmo nome ao mesmo texto, e outro se mudar a voz', () => {
     const name = audioFile('Ai copii?', settings);
     expect(name).toMatch(/^[0-9a-f]{16}\.mp3$/);
     expect(audioFile('Ai copii?', settings)).toBe(name);
     expect(audioFile('Ai copii?', { ...settings, voice: 'outra' })).not.toBe(name);
-    expect(audioFile('Ai copii?', { ...settings, speed: 'slow' })).not.toBe(name);
   });
 
   it('só muda com uma correção de pronúncia se o texto tiver essa palavra', () => {

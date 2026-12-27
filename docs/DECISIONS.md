@@ -138,3 +138,12 @@
 ## ADR-025 — O conteúdo é validado na compilação
 
 2026-12-26. Ao abrir, a app carregava e voltava a validar todas as unidades já começadas. Num telemóvel lento simulado, demorava 2,2 s com doze unidades, e o tempo crescia com o curso. **Decisão:** a compilação junta os seis ficheiros de cada unidade (ADR-006) num só, já validado por `unitSchema`, e a app confia nele. Das unidades fechadas continua a ler só o título. Com doze unidades, passou a abrir em cerca de 1,2 s, perto do que demora com três. **Consequência:** uma unidade com erros faz falhar a compilação, em vez de falhar no dispositivo. O exame e os dados do curso, que são pequenos, continuam a validar-se ao abrir.
+
+## ADR-026 — Áudio gerado: o que se grava e onde fica
+
+2026-12-27. A voz do Piper foi ouvida e aceite. **Decisão:**
+
+- Grava-se só a velocidade normal, em MP3 a 48 kbps. O «Devagar» é a app que abranda: gravar as duas ocupava mais do dobro.
+- O acento de cada palavra confirma-se no dexonline antes de gerar. A voz decide o acento por regras e falha em palavras básicas (_bunic_, _fratele_), e quem aprende não tem como dar por isso.
+- Os sons ficam em GitHub Releases, um ficheiro por nível, e a publicação do site vai buscá-los. Um nível são cerca de 25 MB, e cada correção mudava centenas de ficheiros: no repositório, o histórico crescia para sempre.
+- No repositório ficam as correções e a ferramenta, que chegam para voltar a gerar tudo.

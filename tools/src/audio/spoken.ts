@@ -1,5 +1,12 @@
 import { createHash } from 'node:crypto';
-import { expandVariants, fillTemplate, plainText, type Exercise, type Unit } from '@ponte/core';
+import {
+  expandVariants,
+  fillTemplate,
+  plainText,
+  spokenCell,
+  type Exercise,
+  type Unit,
+} from '@ponte/core';
 import { tokenize } from '../content/text.ts';
 
 type Spoken = { target: string };
@@ -29,6 +36,15 @@ export function spokenTexts(unit: SpokenUnit): string[] {
     ]),
   ];
 }
+
+/** Tudo o que se ouve num exame de nível, uma vez cada. */
+export const spokenInExam = ({
+  sections,
+}: {
+  sections: readonly { exercises: readonly Exercise[] }[];
+}): string[] => [
+  ...new Set(sections.flatMap(({ exercises }) => exercises.flatMap(spokenInExercise))),
+];
 
 /** Uma dica só lê o primeiro texto na língua-alvo. */
 const firstTarget = (body: string) => {
@@ -69,9 +85,7 @@ function spokenInExercise(exercise: Exercise): string[] {
     case 'listening':
       return targets(exercise.transcript);
     case 'inflection':
-      return exercise.cells.map(({ label, labelSide, answers }) =>
-        labelSide === 'target' ? `${label} ${first(answers)}` : first(answers),
-      );
+      return exercise.cells.map((cell) => spokenCell(cell, first(cell.answers)));
     // Ainda não têm ecrã.
     case 'reading':
     case 'freeWriting':
@@ -79,22 +93,42 @@ function spokenInExercise(exercise: Exercise): string[] {
   }
 }
 
+/** O texto como se entrega à voz: com as pausas à vista e os números por extenso onde é preciso. */
+export function spokenForm(text: string, say: Readonly<Record<string, string>>): string {
+  const inWords = Object.entries(say).reduce(
+    (result, [written, spoken]) =>
+      result.replaceAll(
+        new RegExp(`(?<![\\p{L}\\p{N}])${written}(?![\\p{L}\\p{N}])`, 'gu'),
+        spoken,
+      ),
+    text,
+  );
+  // Sem frases completas, cada linha é um artigo de uma lista. Com elas, só muda de linha o texto.
+  const isList = !/[.!?]/.test(inWords);
+  const sentence = inWords
+    .replace(/^[–—] /gm, '')
+    .replace(/…$/, '')
+    .replaceAll('…', ',')
+    .replace(/([^,:;])\n/g, isList ? '$1, ' : '$1 ')
+    .replaceAll('\n', ' ');
+  return /[.!?]$/.test(sentence) ? sentence : `${sentence}.`;
+}
+
 export interface AudioSettings {
   voice: string;
-  speed: 'normal' | 'slow';
   /** Palavras que a voz diz mal, em minúsculas, com os sons certos. */
   pronunciation: Readonly<Record<string, string>>;
 }
 
 /** Muda-se quando muda a forma de gerar, para refazer todos os ficheiros. */
-const VERSION = 1;
+const VERSION = 2;
 
 /** O nome vem de tudo o que faz o som: o que não mudou nunca se gera duas vezes. */
-export function audioFile(text: string, { voice, speed, pronunciation }: AudioSettings): string {
+export function audioFile(text: string, { voice, pronunciation }: AudioSettings): string {
   const words = new Set(tokenize(text, 'und'));
   const corrections = Object.entries(pronunciation)
     .filter(([word]) => words.has(word))
     .sort();
-  const key = JSON.stringify([VERSION, voice, speed, text, corrections]);
+  const key = JSON.stringify([VERSION, voice, text, corrections]);
   return `${createHash('sha256').update(key).digest('hex').slice(0, 16)}.mp3`;
 }

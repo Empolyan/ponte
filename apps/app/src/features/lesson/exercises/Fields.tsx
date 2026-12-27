@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react';
-import { fillTemplate } from '@ponte/core';
+import { fillTemplate, spokenCell } from '@ponte/core';
 import { useCourseLanguage } from '../../../components/courseLanguage.ts';
 import { FieldResults } from '../../../components/FieldResults.tsx';
 import { GapField } from '../../../components/GapField.tsx';
@@ -103,7 +103,7 @@ export function Inflection({ exercise }: { exercise: ExerciseOf<'inflection'> })
       listen={
         grade?.fields.map(({ answer }, index) => {
           const cell = cells[index];
-          return cell?.labelSide === 'target' ? `${cell.label} ${answer}` : answer;
+          return cell ? spokenCell(cell, answer) : answer;
         }) ?? null
       }
     >
