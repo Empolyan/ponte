@@ -29,21 +29,22 @@ async function request(file: string, limit: number) {
   }, limit);
   try {
     const response = await fetch(urlOf(file), { signal: controller.signal });
+    const copy = response.clone();
     // O corpo também conta para o tempo.
-    return { response, body: await response.blob() };
+    return { response, copy, body: await response.blob() };
   } finally {
     clearTimeout(timer);
   }
 }
 
 async function download(file: string, cache: Cache | null, limit: number) {
-  const { response, body } = await request(file, limit);
+  const { response, copy, body } = await request(file, limit);
   // Um servidor pode responder com a página da app a um ficheiro que não existe.
   if (!response.ok || !response.headers.get('content-type')?.startsWith('audio/')) {
     throw new Error(`Sound not found: ${file}`);
   }
   // Sem espaço para guardar, ouve-se na mesma.
-  await cache?.put(urlOf(file), new Response(body)).catch(() => undefined);
+  await cache?.put(urlOf(file), copy).catch(() => undefined);
   return body;
 }
 
