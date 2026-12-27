@@ -1,7 +1,7 @@
 import { currentStep, planSession, startSession, unitSequence } from '@ponte/core';
 import { screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { courseQuery, unitQuery } from '../course/content.ts';
+import { courseQuery, refsOfForms, unitQuery } from '../course/content.ts';
 import { createAppRouter } from '../../router.ts';
 import { createMemoryStorage } from '../../storage/memoryStorage.ts';
 import { renderSteps } from '../../test/renderSteps.tsx';
@@ -33,12 +33,15 @@ const { refs } = await queryClient.query(courseQuery);
 describe('todos os passos do curso se mostram', { timeout: 120_000 }, () => {
   it.each(refs)('$id', async (ref) => {
     const unit = await queryClient.query(unitQuery(ref));
+    await Promise.all(
+      refsOfForms(refs, unit.newForms).map((old) => queryClient.query(unitQuery(old))),
+    );
     for (const id of unitSequence(unit)) {
       const plan = planSession(unit, id, languages);
       if (!plan) throw new Error(id);
       const session = startSession(plan, { now: 0, seed: 1 });
       const steps = plan.steps.map((_, position) => currentStep({ ...session, position }, plan));
-      const { unmount } = renderSteps(steps, unit);
+      const { unmount } = renderSteps(steps, unit, queryClient);
       const shown = screen.getAllByTestId('step');
       expect(shown).toHaveLength(steps.length);
       for (const [i, step] of shown.entries()) {
@@ -48,7 +51,7 @@ describe('todos os passos do curso se mostram', { timeout: 120_000 }, () => {
         expect(step.textContent, name).not.toMatch(/\[\[|\]\]|\*\*|\{\d+\}/);
       }
       unmount();
-      renderSteps(steps, unit, { isAnswered: true }).unmount();
+      renderSteps(steps, unit, queryClient, { isAnswered: true }).unmount();
     }
     expect([...silent], 'sem som gravado: corre `pnpm audio`').toEqual([]);
   });

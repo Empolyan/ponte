@@ -1,5 +1,6 @@
 import { I18nProvider } from '@lingui/react';
 import { gradeExercise, type SessionStep, type Unit } from '@ponte/core';
+import { QueryClientProvider, type QueryClient } from '@tanstack/react-query';
 import { render } from '@testing-library/react';
 import { CourseLanguageContext } from '../components/courseLanguage.ts';
 import { ContentStep } from '../features/lesson/ContentStep.tsx';
@@ -35,21 +36,25 @@ const answered = (step: SessionStep | null): StepControls =>
 export const renderSteps = (
   steps: readonly (SessionStep | null)[],
   unit: Unit,
+  /** Com as unidades já carregadas: um passo de formas novas mostra palavras de outras. */
+  queryClient: QueryClient,
   { isAnswered = false } = {},
 ) =>
   render(
     <I18nProvider i18n={i18n}>
-      <PreferencesContext value={{ preferences, update: nothing }}>
-        <CourseLanguageContext value={languages}>
-          {steps.map((step, index) => (
-            <StepContext key={index} value={isAnswered ? answered(step) : controls}>
-              <div data-testid="step">
-                {step?.type === 'content' && <ContentStep step={step.step} unit={unit} />}
-                {step?.type === 'exercise' && <ExerciseStep step={step} />}
-              </div>
-            </StepContext>
-          ))}
-        </CourseLanguageContext>
-      </PreferencesContext>
+      <QueryClientProvider client={queryClient}>
+        <PreferencesContext value={{ preferences, update: nothing }}>
+          <CourseLanguageContext value={languages}>
+            {steps.map((step, index) => (
+              <StepContext key={index} value={isAnswered ? answered(step) : controls}>
+                <div data-testid="step">
+                  {step?.type === 'content' && <ContentStep step={step.step} unit={unit} />}
+                  {step?.type === 'exercise' && <ExerciseStep step={step} />}
+                </div>
+              </StepContext>
+            ))}
+          </CourseLanguageContext>
+        </PreferencesContext>
+      </QueryClientProvider>
     </I18nProvider>,
   );
