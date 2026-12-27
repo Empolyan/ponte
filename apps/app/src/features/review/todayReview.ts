@@ -20,7 +20,7 @@ import { SOUND_TYPES } from '../lesson/advance.ts';
 import { usePreferences } from '../preferences/preferences.ts';
 import { useOpenUnits, useProgress, useProgressStore } from '../progress/progress.ts';
 import { localTimeZone } from '../progress/progressStore.ts';
-import { useVoice } from '../speech/speech.ts';
+import { useSoundStatus } from '../speech/speech.ts';
 import { useAgenda } from './useAgenda.ts';
 
 interface ReviewInput {
@@ -127,7 +127,7 @@ export function useTodayReview(): TodayReview {
   const languages = useCourseLanguage();
   const goal = usePreferences().preferences.dailyGoalMinutes;
   // Enquanto a lista de vozes não chega, conta com ela: na maior parte dos casos existe.
-  const hasVoice = useVoice().status !== 'missing';
+  const hasVoice = useSoundStatus() !== 'missing';
   const { savedSession } = useProgressStore();
   return useMemo(
     () =>

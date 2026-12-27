@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
+  audioMapSchema,
   coursePath,
   courseSchema,
   findForbiddenCharacters,
@@ -16,6 +17,7 @@ import {
   type VocabItem,
 } from '@ponte/core';
 import type { z } from 'zod';
+import { spokenInExam, spokenTexts } from '../audio/spoken.ts';
 import { checkWordBank, checkWrongOptions } from './alternatives.ts';
 import { checkAgainstCourse, checkGrading, checkTrainedWords } from './consistency.ts';
 import { createCoverage, noteRichTexts, type Coverage } from './coverage.ts';
@@ -74,6 +76,16 @@ export function validateContent(root: string): Issue[] {
     return undefined;
   };
 
+  /** Um nível novo pode entrar sem sons: a app usa a voz do dispositivo. Se os tiver, têm de estar todos. */
+  const checkAudio = (file: string, texts: () => string[]) => {
+    if (!existsSync(join(root, file))) return;
+    const sounds = parse(file, audioMapSchema, readJson(file));
+    if (!sounds) return;
+    for (const text of texts()) {
+      if (!Object.hasOwn(sounds, text)) report(file, `sem som: «${text}» (corre \`pnpm audio\`)`);
+    }
+  };
+
   const registry = parse('registry.json', registrySchema, readJson('registry.json'));
   const courseIds = new Set<string>();
 
@@ -129,7 +141,7 @@ export function validateContent(root: string): Issue[] {
         checkRhythm(`${unitPath}/lessons.json`, unit, language.code, report);
         checkMarkup(unitPath, unit, report);
         checkAlternatives(unitPath, unit, language, known, report);
-        checkAudio(unitPath, unit, join(root, base, 'audio'), report);
+        checkAudio(`${unitPath}/audio.json`, () => spokenTexts(unit));
       }
       if (hasExam) {
         const examFile = `${levelPath}/exam.json`;
@@ -155,7 +167,7 @@ export function validateContent(root: string): Issue[] {
           checkRichText(examFile, exercise.id, [exercise.explanation], report);
         }
         checkExam(examFile, exam, taught, report);
-        checkAudio(examFile, exam, join(root, base, 'audio'), report);
+        checkAudio(`${levelPath}/exam-audio.json`, () => spokenInExam(exam));
       }
     }
     // Uma unidade pode ensinar mais tarde outra tradução: os exercícios antigos também a aceitam.
@@ -182,26 +194,17 @@ function readUnit(path: string, readJson: (file: string) => unknown): unknown {
   return { ...main, ...Object.fromEntries(parts) };
 }
 
-/** Percorre todos os textos de um valor JSON, com a chave onde aparecem. */
-function* strings(value: unknown, key = ''): Generator<{ key: string; text: string }> {
-  if (typeof value === 'string') yield { key, text: value };
-  else if (Array.isArray(value)) for (const item of value) yield* strings(item, key);
+/** Percorre todos os textos de um valor JSON. */
+function* strings(value: unknown): Generator<string> {
+  if (typeof value === 'string') yield value;
   else if (typeof value === 'object' && value !== null)
-    for (const [childKey, child] of Object.entries(value)) yield* strings(child, childKey);
+    for (const child of Object.values(value)) yield* strings(child);
 }
 
 function checkCharacters(file: string, data: unknown, language: LanguageConfig, report: Report) {
-  for (const { text } of strings(data)) {
+  for (const text of strings(data)) {
     for (const { character, replacement } of findForbiddenCharacters(text, language)) {
       report(file, `carácter proibido "${character}" (usa "${replacement}") em: ${text}`);
-    }
-  }
-}
-
-function checkAudio(file: string, data: unknown, audioRoot: string, report: Report) {
-  for (const { key, text } of strings(data)) {
-    if (key === 'audio' && !existsSync(join(audioRoot, text))) {
-      report(file, `ficheiro de áudio em falta: ${text}`);
     }
   }
 }

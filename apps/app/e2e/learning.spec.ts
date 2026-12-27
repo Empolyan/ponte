@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { expectNothingCut, expectNoViolations, waitForOffline } from './checks.ts';
+import { sampleUrl } from './servers.ts';
 import { lessonAt, seed } from './study.ts';
 import { fakeVoice, sequence, walkLesson, type Outcome } from './unit.ts';
 
@@ -119,21 +120,25 @@ test('a mesma lição em dois separadores não perde nada', async ({ page, conte
   await expect(other.getByRole('progressbar')).toHaveAttribute('aria-valuetext', /^2 de/);
 });
 
-test('sem voz romena, os exercícios de ouvir explicam e saltam-se', async ({ page }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(window, 'speechSynthesis', {
-      value: Object.assign(new EventTarget(), { getVoices: () => [], cancel: () => undefined }),
+// O curso de exemplo não tem sons gravados.
+test.describe('sem som gravado', () => {
+  test.use({ baseURL: sampleUrl });
+  test('sem voz romena, os exercícios de ouvir explicam e saltam-se', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'speechSynthesis', {
+        value: Object.assign(new EventTarget(), { getVoices: () => [], cancel: () => undefined }),
+      });
     });
+    const lesson = sequence[1];
+    const index = lesson?.steps.findIndex(({ id }) => id.endsWith('.s15')) ?? -1;
+    if (!lesson || index < 0) throw new Error('Missing dictation');
+    await page.goto(`./lesson/${lesson.id}`);
+    await walkLesson(page, lesson, { until: index });
+    await expect(page.getByText('Este exercício precisa de som')).toBeVisible();
+    await expectNoViolations(page, 'sem voz');
+    await page.getByRole('button', { name: /Saltar todos/ }).click();
+    await expect(heading(page, 'Lição terminada')).toBeVisible();
   });
-  const lesson = sequence[1];
-  const index = lesson?.steps.findIndex(({ id }) => id.endsWith('.s15')) ?? -1;
-  if (!lesson || index < 0) throw new Error('Missing dictation');
-  await page.goto(`./lesson/${lesson.id}`);
-  await walkLesson(page, lesson, { until: index });
-  await expect(page.getByText('Este exercício precisa de som')).toBeVisible();
-  await expectNoViolations(page, 'sem voz');
-  await page.getByRole('button', { name: /Saltar todos/ }).click();
-  await expect(heading(page, 'Lição terminada')).toBeVisible();
 });
 
 test('com pouco espaço guardado, avisa e deixa estudar', async ({ page }) => {

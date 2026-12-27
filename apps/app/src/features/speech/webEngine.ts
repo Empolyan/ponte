@@ -6,6 +6,10 @@ const getSynth = () => ('speechSynthesis' in window ? window.speechSynthesis : n
 // Guardar a frase evita que o browser a apague da memória antes do fim.
 let current: SpeechSynthesisUtterance | null = null;
 
+let isPrepared = false;
+/** Há casos em que o browser ignora o pedido sem avisar. Uma voz da internet pode demorar a começar. */
+const START_LIMIT = 8000;
+
 export const webEngine: SpeechEngine = {
   isAvailable: () => getSynth() !== null,
   warmUp: () => {
@@ -22,6 +26,13 @@ export const webEngine: SpeechEngine = {
     synth?.addEventListener('voiceschanged', listener);
     return () => synth?.removeEventListener('voiceschanged', listener);
   },
+  prepare: () => {
+    if (isPrepared) return;
+    isPrepared = true;
+    const silent = new SpeechSynthesisUtterance(' ');
+    silent.volume = 0;
+    getSynth()?.speak(silent);
+  },
   speak: ({ text, voiceId, rate }) => {
     const synth = getSynth();
     const voice = synth?.getVoices().find((entry) => entry.voiceURI === voiceId);
@@ -31,10 +42,19 @@ export const webEngine: SpeechEngine = {
     utterance.lang = voice.lang;
     utterance.rate = rate;
     return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        reject(new Error('Speech did not start'));
+        if (current === utterance) synth.cancel();
+      }, START_LIMIT);
+      utterance.onstart = () => {
+        clearTimeout(timer);
+      };
       utterance.onend = () => {
+        clearTimeout(timer);
         resolve();
       };
       utterance.onerror = ({ error }) => {
+        clearTimeout(timer);
         // Parar ou recomeçar não é uma falha.
         if (error === 'interrupted' || error === 'canceled') resolve();
         else reject(new Error(error));

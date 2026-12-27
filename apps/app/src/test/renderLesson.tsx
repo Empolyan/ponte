@@ -18,6 +18,7 @@ import { PreferencesProvider } from '../features/preferences/PreferencesProvider
 import { ProgressContext } from '../features/progress/progress.ts';
 import { createProgressStore } from '../features/progress/progressStore.ts';
 import { SaveNotice } from '../features/progress/SaveNotice.tsx';
+import { clearRecordings } from '../features/speech/recordings.ts';
 import { i18n } from '../i18n/index.ts';
 import { createAppRouter } from '../router.ts';
 import { createMemoryStorage } from '../storage/memoryStorage.ts';
@@ -31,6 +32,8 @@ export async function renderLesson(
   const { queryClient } = createAppRouter({ basepath: '/', storage }).options.context;
   const { refs } = await queryClient.query(courseQuery);
   await Promise.all(refs.map((ref) => queryClient.query(unitQuery(ref))));
+  // Só os textos do curso verdadeiro têm som gravado: aqui ouve-se a voz do dispositivo.
+  clearRecordings();
   const store = createProgressStore(storage, activeCourse.id);
   await store.load();
   await store.loadSession(lessonId);

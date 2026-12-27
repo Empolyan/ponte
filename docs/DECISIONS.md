@@ -138,3 +138,24 @@
 ## ADR-025 — O conteúdo é validado na compilação
 
 2026-12-26. Ao abrir, a app carregava e voltava a validar todas as unidades já começadas. Num telemóvel lento simulado, demorava 2,2 s com doze unidades, e o tempo crescia com o curso. **Decisão:** a compilação junta os seis ficheiros de cada unidade (ADR-006) num só, já validado por `unitSchema`, e a app confia nele. Das unidades fechadas continua a ler só o título. Com doze unidades, passou a abrir em cerca de 1,2 s, perto do que demora com três. **Consequência:** uma unidade com erros faz falhar a compilação, em vez de falhar no dispositivo. O exame e os dados do curso, que são pequenos, continuam a validar-se ao abrir.
+
+## ADR-026 — Áudio gerado: o que se grava e onde fica
+
+2026-12-27. A voz do Piper foi ouvida e aceite. **Decisão:**
+
+- Grava-se só a velocidade normal, em MP3 a 48 kbps. O «Devagar» é a app que abranda: gravar as duas ocupava mais do dobro.
+- O acento de cada palavra confirma-se no dexonline antes de gerar. A voz decide o acento por regras e falha em palavras básicas (_bunic_, _fratele_), e quem aprende não tem como dar por isso.
+- Os sons ficam em GitHub Releases, um ficheiro por nível, e a publicação do site vai buscá-los. Um nível são cerca de 25 MB, e cada correção mudava centenas de ficheiros: no repositório, o histórico crescia para sempre.
+- No repositório ficam as correções e a ferramenta, que chegam para voltar a gerar tudo.
+
+## ADR-027 — Como a app toca e guarda os sons
+
+2026-12-27. **Decisão:**
+
+- Cada unidade tem um `audio.json` com o ficheiro de cada texto. Os campos `audio` do conteúdo saíram dos esquemas: nunca se usaram, e o mesmo texto aparece em muitos sítios.
+- Se um texto não tiver som gravado, ou não se conseguir ir buscá-lo, lê-o a voz do dispositivo. É o que acontece com respostas certas diferentes da principal, que são milhares e não se gravam.
+- Os sons de uma unidade guardam-se no dispositivo quando ela abre, uns segundos depois de a app arrancar: cerca de 2 MB por unidade. Com a poupança de dados ligada, guarda-se só o que se ouve. O service worker não os inclui: quem começa não espera pelo curso inteiro.
+- Os sons nunca ocupam os últimos 50 MB do espaço da app, que ficam para o progresso. Só se apagam os que já nenhum texto do curso usa.
+- Se o som demorar mais de 6 segundos a chegar, lê a voz do dispositivo. Uma chamada ou outra app a tocar param a leitura.
+- É a app que os guarda e toca, e não o service worker: o Safari pede o som aos bocados, e o service worker teria de saber responder assim.
+- O APK traz os sons lá dentro e cresce cerca de 25 MB por nível. Quando houver mais níveis, volta-se a decidir.

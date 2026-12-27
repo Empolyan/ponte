@@ -7,7 +7,7 @@ import type { SessionSource } from '../lesson/sessionSource.ts';
 import { usePreferences } from '../preferences/preferences.ts';
 import { currentQuarter, useOpenUnits, useProgressStore } from '../progress/progress.ts';
 import { localTimeZone } from '../progress/progressStore.ts';
-import { useVoice } from '../speech/speech.ts';
+import { useSoundStatus } from '../speech/speech.ts';
 import { prepareReview } from './todayReview.ts';
 
 /** A sessão da revisão diária, com exercícios de todas as unidades já começadas. */
@@ -17,7 +17,7 @@ export function DailyReviewScreen() {
   const units = useOpenUnits().map(({ unit }) => unit);
   const languages = useCourseLanguage();
   const goal = usePreferences().preferences.dailyGoalMinutes;
-  const { status } = useVoice();
+  const status = useSoundStatus();
 
   const source: SessionSource = {
     id: DAILY_REVIEW_ID,

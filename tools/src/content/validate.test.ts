@@ -317,7 +317,6 @@ describe('validateContent', () => {
     ['cedilhas', (u) => (u.title = 'Bucureşti'), /carácter proibido "ş" \(usa "ș"\)/],
     ['ids repetidos', (u) => (u.test.id = 'l-1'), /id repetido: a1-u01\.l-1/],
     ['textos vazios', (u) => (u.title = ' '), /title: texto vazio/],
-    ['áudio em falta', (u) => (firstWord(u).audio = 'a1/x.opus'), /áudio em falta: a1\/x\.opus/],
     ['género em falta', (u) => delete firstWord(u).gender, /v-1: falta o género/],
     ['plural em falta', (u) => delete firstWord(u).forms['plural'], /v-1: falta a forma "plural"/],
     [
@@ -751,4 +750,35 @@ describe.each<[string, RegExp, Change, Change]>([
 it('uma palavra curta que só difere nos sinais conta como variante', () => {
   expect(isVariant('ma', 'mă')).toBe(true);
   expect(isVariant('pa', 'mă')).toBe(false);
+});
+
+describe('sons gravados', () => {
+  const sounds = Object.fromEntries(
+    ['casă', 'O casă.', 'O casă, o casă.'].map((text) => [text, '0123456789abcdef.mp3']),
+  );
+  const audioIssues = () => validateContent(root).filter(({ file }) => file.endsWith('audio.json'));
+
+  it('um nível ainda sem sons não é um erro', () => {
+    writeUnit(makeUnit());
+    expect(audioIssues()).toEqual([]);
+  });
+
+  it('com sons, todos os textos que se ouvem têm de ter um', () => {
+    writeUnit(makeUnit());
+    write(`${unitPath}/audio.json`, sounds);
+    expect(audioIssues()).toEqual([]);
+    write(`${unitPath}/audio.json`, { ...sounds, casă: undefined });
+    expect(audioIssues()).toEqual([
+      {
+        file: `${unitPath}/audio.json`,
+        message: expect.stringMatching(/sem som: «casă»/) as string,
+      },
+    ]);
+  });
+
+  it('recusa um nome de ficheiro inventado', () => {
+    writeUnit(makeUnit());
+    write(`${unitPath}/audio.json`, { ...sounds, casă: '../casa.mp3' });
+    expect(audioIssues()).not.toEqual([]);
+  });
 });

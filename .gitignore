@@ -29,3 +29,7 @@ test-results/
 Thumbs.db
 .idea/
 .vscode/
+
+# Voz e programas para gerar o áudio (só neste computador)
+.audio/
+__pycache__/

@@ -20,6 +20,11 @@ export interface SpeechEngine {
   voices: () => readonly DeviceVoice[];
   /** Avisa quando a lista de vozes muda. */
   subscribe: (listener: () => void) => () => void;
+  /**
+   * Chamar no próprio toque, quando a voz pode ser precisa só mais tarde: o iPhone não lê nada fora de um
+   * toque enquanto não tiver lido alguma coisa dentro de um.
+   */
+  prepare?: () => void;
   /** Para o que estiver a ler e lê o texto. Resolve no fim ou se for interrompido. */
   speak: (request: SpeechRequest) => Promise<void>;
   stop: () => void;

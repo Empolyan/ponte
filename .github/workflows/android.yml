@@ -49,6 +49,8 @@ jobs:
           java-version: 21
           cache: gradle
       - run: pnpm install --frozen-lockfile
+      # Os sons vão dentro do APK (ADR-026).
+      - run: pnpm audio:fetch
       - name: Compilar a web e copiar para o projeto Android
         run: pnpm --filter @ponte/app build:android
 

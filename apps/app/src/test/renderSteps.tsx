@@ -1,5 +1,5 @@
 import { I18nProvider } from '@lingui/react';
-import type { SessionStep, Unit } from '@ponte/core';
+import { gradeExercise, type SessionStep, type Unit } from '@ponte/core';
 import { render } from '@testing-library/react';
 import { CourseLanguageContext } from '../components/courseLanguage.ts';
 import { ContentStep } from '../features/lesson/ContentStep.tsx';
@@ -8,6 +8,7 @@ import { StepContext, type StepControls } from '../features/lesson/step.ts';
 import { PreferencesContext, readPreferences } from '../features/preferences/preferences.ts';
 import { i18n } from '../i18n/index.ts';
 import { createMemoryStorage } from '../storage/memoryStorage.ts';
+import { respond } from './study.ts';
 import { languages } from './unit.ts';
 
 const nothing = () => undefined;
@@ -24,20 +25,30 @@ const controls: StepControls = {
 };
 const preferences = await readPreferences(createMemoryStorage());
 
-/** Mostra de uma vez todos os passos de uma sessão, por responder. */
-export const renderSteps = (steps: readonly (SessionStep | null)[], unit: Unit) =>
+/** Depois de uma resposta certa, que é quando aparece o botão de ouvir a frase. */
+const answered = (step: SessionStep | null): StepControls =>
+  step?.type === 'exercise'
+    ? { ...controls, grade: gradeExercise(step.exercise, respond(step.exercise, true), languages) }
+    : controls;
+
+/** Mostra de uma vez todos os passos de uma sessão, por responder ou já respondidos. */
+export const renderSteps = (
+  steps: readonly (SessionStep | null)[],
+  unit: Unit,
+  { isAnswered = false } = {},
+) =>
   render(
     <I18nProvider i18n={i18n}>
       <PreferencesContext value={{ preferences, update: nothing }}>
         <CourseLanguageContext value={languages}>
-          <StepContext value={controls}>
-            {steps.map((step, index) => (
-              <div key={index} data-testid="step">
+          {steps.map((step, index) => (
+            <StepContext key={index} value={isAnswered ? answered(step) : controls}>
+              <div data-testid="step">
                 {step?.type === 'content' && <ContentStep step={step.step} unit={unit} />}
                 {step?.type === 'exercise' && <ExerciseStep step={step} />}
               </div>
-            ))}
-          </StepContext>
+            </StepContext>
+          ))}
         </CourseLanguageContext>
       </PreferencesContext>
     </I18nProvider>,

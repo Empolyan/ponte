@@ -3,7 +3,7 @@ import type { Side } from '@ponte/core';
 import { Button } from '../../components/Button.tsx';
 import { useCourseLanguage } from '../../components/courseLanguage.ts';
 import { languageName } from '../../i18n/index.ts';
-import { useSpeech, useVoice, type Speech, type SpeechStatus } from './speech.ts';
+import { useSoundStatus, useSpeech, type Speech, type SpeechStatus } from './speech.ts';
 
 interface ListenButtonsProps {
   /** Texto na língua-alvo, sem marcas. Uma lista lê-se com uma pausa entre as falas. */
@@ -51,10 +51,11 @@ export function ListenButtons({
 }: ListenButtonsProps) {
   const { i18n } = useLingui();
   const own = useSpeech();
-  const { status, speak, ...rest } = speech ?? own;
+  const { hasFailed, speak, ...rest } = speech ?? own;
   const playing = rest.playing?.key === ALL ? rest.playing : null;
   const texts = typeof text === 'string' ? [text] : text;
-  const isDisabled = status === 'waiting' || status === 'missing';
+  const status = useSoundStatus(texts);
+  const isDisabled = status !== 'ready';
   if (isDisabled && whenMissing === 'hide') return null;
   const variant = isLarge ? 'soundLarge' : 'sound';
   return (
@@ -84,7 +85,7 @@ export function ListenButtons({
           {about && <About {...about} />}
         </Button>
       </div>
-      <SpeechMessage status={status} />
+      <SpeechMessage status={status === 'ready' && hasFailed ? 'failed' : status} />
     </div>
   );
 }
@@ -104,21 +105,22 @@ export function SpeechMessage({ status }: { status: SpeechStatus }) {
 
 /** Uma só explicação para um ecrã com vários botões de ouvir. */
 export function VoiceNotice() {
-  return <SpeechMessage status={useVoice().status} />;
+  return <SpeechMessage status={useSoundStatus()} />;
 }
 
 interface ListenIconProps {
   text: string;
-  /** Som partilhado por várias falas e a posição desta. */
-  shared?: { speech: Speech; line: number };
+  speech: Speech;
+  /** Posição da fala, num som partilhado por várias. */
+  line?: number;
 }
 
 /** Botão só com o ícone, ao lado da frase que lê. */
-export function ListenIcon({ text, shared }: ListenIconProps) {
+export function ListenIcon({ text, speech, line = 0 }: ListenIconProps) {
   const { i18n } = useLingui();
-  const own = useSpeech();
-  const { status, playing, speak } = shared?.speech ?? own;
-  const key = String(shared?.line ?? 0);
+  const { playing, speak } = speech;
+  const status = useSoundStatus([text]);
+  const key = String(line);
   if (status === 'missing') return null;
   return (
     <Button

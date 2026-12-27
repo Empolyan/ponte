@@ -6,23 +6,83 @@
 | 1    | Currículo e guia           | Aprovada    |
 | 2    | Design                     | Aprovada    |
 | 3    | Fatia vertical (unidade 1) | Aprovada    |
-| 4    | A1 completo                | Em curso    |
-| 5    | Áudio                      | Por começar |
+| 4    | A1 completo                | Aprovada    |
+| 5    | Áudio                      | Em curso    |
 | 6    | A2 completo                | Por começar |
 | 7    | B1 completo                | Por começar |
 | 8    | B2 completo                | Por começar |
 | 9    | Polimento final            | Por começar |
 
-## Fase 4 — A1 completo (em curso)
+## Fase 5 — Áudio (em curso)
+
+**O que se sabe** (confirmado a 2026-12-26)
+
+- A voz `ro_RO-mihai-medium` é CC0: pode usar-se e publicar-se sem pedir licença. Vai na mesma para os créditos ([ficha da voz](https://huggingface.co/rhasspy/piper-voices/blob/main/ro/ro_RO/mihai/medium/MODEL_CARD)). É uma só voz, de homem, e é a única em romeno no repositório do Piper.
+- O Piper (`OHF-Voice/piper1-gpl`, 1.9.2) é GPL. Só corre no computador que gera os ficheiros: não entra na app.
+- O A1 são 68 minutos e 24,5 MB em MP3. O curso todo deve passar dos 100 MB.
+
+| Entrega | Conteúdo                                                                                                         | Estado   |
+| ------- | ---------------------------------------------------------------------------------------------------------------- | -------- |
+| 1       | Ouvir a voz: a unidade 1 e as frases mais difíceis (datas, horas, números, _copii_ e _copiii_), normal e devagar | Aprovada |
+| 2       | Gerar o A1 sem repetir o que já existe, e verificar a pronúncia e os ficheiros que faltam                        | Aprovada |
+| 3       | A app toca os ficheiros, guarda os das unidades abertas para usar sem internet e recorre à voz do dispositivo    | Aprovada |
+
+**Decidido**
+
+- MP3, porque toca em todos os telemóveis, incluindo iPhones antigos.
+- O áudio só se descarrega quando a unidade abre. Quem começa não espera pelo curso inteiro.
+- Se a voz não convencer na entrega 1, a fase para aí e a app continua com a voz do dispositivo.
+
+### Entrega 3 (aprovada)
+
+**Feito**
+
+- A app toca os sons gravados em todo o A1, mesmo sem uma voz romena no dispositivo. Um teste mostra todos os passos do curso e confirma que nenhum botão de ouvir fica sem som.
+- Os sons das unidades abertas guardam-se para usar sem internet. Em «Sobre» vê-se quantos já estão, e os créditos da voz.
+- Se faltar um som, lê a voz do dispositivo, como até aqui (ADR-027).
+- O site e o APK vão buscar os sons a uma Release (ADR-026).
+
+**Como testar**
+
+1. Abre a unidade 1, ouve um diálogo normal e devagar.
+2. Em «Definições» → «Sobre», espera até os sons estarem guardados.
+3. Desliga a internet e ouve outra vez.
+
+**Limites conhecidos**
+
+- Nunca se testou num iPhone nem num APK instalado. No iPhone, falta ver sobretudo o primeiro toque sem internet e bloquear o ecrã a meio de um diálogo.
+- Uma resposta certa diferente da principal é lida pela voz do dispositivo. Sem ela, não aparece o botão de ouvir.
+
+### Entrega 2 (aprovada)
+
+**Feito**
+
+- O A1 inteiro está gerado neste computador, unidades e exame: 2384 textos em 2372 ficheiros, 68 minutos, 24,5 MB. Todos abrem no browser.
+- O acento das cerca de 800 palavras foi comparado com o dexonline ([AUDIO.md](AUDIO.md)). A voz errava em 69, algumas muito usadas (_bunic_, _fratele_, _soție_, _duminică_), que ficaram corrigidas. Os nomes próprios que o dicionário não tem foram vistos um a um.
+- O volume é igual em todos os sons, com menos de 2 dB de diferença.
+- Listas, menus e reticências leem-se com pausas, e os números concordam («două supe», «douăzeci de lei»).
+- Na app: nos exercícios de escrever preços e datas por extenso, o número já não se lê duas vezes.
+
+**Por confirmar de ouvido**
+
+- Se a voz obedece às correções. Medindo o som, vê-se bem em algumas palavras (_fratele_, _soție_, _copii_), mas noutras a medida não chega para o garantir.
+- _Ștefan_, _Filip_, _Cezar_ e _Lucia_ ficaram como a voz os diz: as fontes não concordam ou não dizem.
+
+### Entrega 1 (aprovada)
+
+- `pnpm audio` gera em MP3 tudo o que se ouve numa unidade. Ouvidos a unidade 1 e 21 frases difíceis: a voz serve.
+- Nas amostras corrigiu-se o acento de _copii_, _taxi_, 11, 15, 17 e 18. _Taxiul_ também estava na lista, por engano: a voz já o dizia bem.
+
+## Fase 4 — A1 completo (aprovada)
 
 | Entrega | Conteúdo                                            | Estado               |
 | ------- | --------------------------------------------------- | -------------------- |
 | 1       | Unidades 2 a 4, revisão diária, exportar e importar | Aprovada e publicada |
 | 2       | Unidades 5 a 7                                      | Aprovada e publicada |
 | 3       | Unidades 8 a 10                                     | Aprovada e publicada |
-| 4       | Unidades 11 e 12, exame de nível                    | Pronta, por aprovar  |
+| 4       | Unidades 11 e 12, exame de nível                    | Aprovada e publicada |
 
-### Entrega 4 (por aprovar)
+### Entrega 4 (aprovada)
 
 **Feito**
 

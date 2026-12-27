@@ -7,6 +7,7 @@ import {
   levelExamSchema,
   registrySchema,
   unitSchema,
+  type AudioMap,
   type CefrLevel,
   type Course,
   type LevelExam,
@@ -21,6 +22,7 @@ import {
 } from '@tanstack/react-query';
 import type { z } from 'zod';
 import type { CourseLanguage } from '../../components/courseLanguage.ts';
+import { addRecordings } from '../speech/recordings.ts';
 
 type Files<T = unknown> = Record<string, () => Promise<T>>;
 
@@ -41,6 +43,12 @@ const unitTitleFiles: Files = import.meta.glob<unknown>('#content/courses/*/*/*/
 const examFiles: Files = import.meta.glob<unknown>('#content/courses/*/*/*/exam.json', {
   import: 'default',
 });
+
+// Que ficheiro de som corresponde a cada texto. Um nível novo pode ainda não os ter.
+const audioFiles: Files<AudioMap> = import.meta.glob<AudioMap>(
+  ['#content/courses/*/*/*/unit-*/audio.json', '#content/courses/*/*/*/exam-audio.json'],
+  { import: 'default' },
+);
 
 const findFile = <T>(files: Files<T>, path: string) =>
   Object.entries(files).find(([file]) => file.endsWith(`/${path}`))?.[1];
@@ -123,16 +131,35 @@ async function loadCourse(): Promise<CourseData> {
   };
 }
 
+/** Sem este ficheiro ouve-se a voz do dispositivo: nunca impede de estudar. */
+async function loadAudio(path: string) {
+  const sounds = await findFile(audioFiles, path)?.().catch(() => undefined);
+  if (sounds) addRecordings(sounds);
+}
+
+/** Os ficheiros de som de todo o curso, abertos ou não. */
+export async function allSoundFiles(): Promise<ReadonlySet<string>> {
+  const maps = await Promise.all(Object.values(audioFiles).map((load) => load()));
+  return new Set(maps.flatMap((sounds) => Object.values(sounds)));
+}
+
 const unitPath = ({ folder }: UnitRef) => `${coursePath(activeCourse)}/${folder}/unit.json`;
 
 async function loadUnit(ref: UnitRef): Promise<Unit> {
-  const unit = await loadFile(unitFiles, unitPath(ref));
+  const [unit] = await Promise.all([
+    loadFile(unitFiles, unitPath(ref)),
+    loadAudio(unitPath(ref).replace(/unit\.json$/, 'audio.json')),
+  ]);
   if (unit.id !== ref.id) throw new Error(`Unexpected unit id: ${unit.id}`);
   return unit;
 }
 
 async function loadExam({ id, level }: ExamRef): Promise<LevelExam> {
-  const exam = levelExamSchema.parse(await loadFile(examFiles, examPath(level)));
+  const [data] = await Promise.all([
+    loadFile(examFiles, examPath(level)),
+    loadAudio(examPath(level).replace(/exam\.json$/, 'exam-audio.json')),
+  ]);
+  const exam = levelExamSchema.parse(data);
   if (exam.id !== id) throw new Error(`Unexpected exam id: ${exam.id}`);
   return exam;
 }

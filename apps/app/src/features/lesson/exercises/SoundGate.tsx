@@ -5,7 +5,7 @@ import { Button } from '../../../components/Button.tsx';
 import { useCourseLanguage } from '../../../components/courseLanguage.ts';
 import { languageName } from '../../../i18n/index.ts';
 import { focusHeading } from '../../shell/screenTitle.ts';
-import { useVoice } from '../../speech/speech.ts';
+import { useSoundStatus } from '../../speech/speech.ts';
 import { ExerciseReportLink } from '../ReportLink.tsx';
 import { useStep } from '../step.ts';
 
@@ -14,6 +14,8 @@ const GateContext = createContext<() => void>(() => undefined);
 interface SoundGateProps {
   exercise: SupportedExercise;
   instruction: string;
+  /** O que se tem de ouvir para fazer o exercício. */
+  texts: readonly string[];
   children: ReactNode;
 }
 
@@ -21,11 +23,11 @@ interface SoundGateProps {
  * À frente dos exercícios de ouvir. Sem voz na língua-alvo, ou se a pessoa agora não puder ouvir,
  * explica e deixa saltar este exercício ou todos os que precisam de som.
  */
-export function SoundGate({ exercise, instruction, children }: SoundGateProps) {
+export function SoundGate({ exercise, instruction, texts, children }: SoundGateProps) {
   const { i18n } = useLingui();
   const { target } = useCourseLanguage();
   const { grade, skip, skipSound, isStrayTap } = useStep();
-  const { status } = useVoice();
+  const status = useSoundStatus(texts);
   /** `null` enquanto a pessoa não disser nada; `false` se mudou de ideias. */
   const [isQuiet, setIsQuiet] = useState<boolean | null>(null);
   const isMissing = status === 'missing';

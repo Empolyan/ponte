@@ -15,8 +15,9 @@ export function Listening({ exercise }: { exercise: ExerciseOf<'listening'> }) {
   const { type, transcript, questions } = exercise;
   const isComplete = questions.every(({ id }) => choices[id]);
   const instruction = i18n._('exercise.listening');
+  const texts = transcript.map(({ target }) => target);
   return (
-    <SoundGate exercise={exercise} instruction={instruction}>
+    <SoundGate exercise={exercise} instruction={instruction} texts={texts}>
       <ExerciseFrame
         exercise={exercise}
         instruction={instruction}
@@ -25,7 +26,7 @@ export function Listening({ exercise }: { exercise: ExerciseOf<'listening'> }) {
         isAlwaysExplained
       >
         <div className="flex flex-col gap-8 pt-6">
-          {!grade && <ListenButtons isLarge text={transcript.map(({ target }) => target)} />}
+          {!grade && <ListenButtons isLarge text={texts} />}
           {grade && (
             <section>
               <h2 className="text-note text-ink-soft mb-1">{i18n._('listening.transcript')}</h2>

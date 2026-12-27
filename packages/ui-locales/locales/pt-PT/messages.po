@@ -27,6 +27,14 @@ msgid "about.licences.title"
 msgstr "Licenças"
 
 #. js-lingui-explicit-id
+msgid "about.licences.voice"
+msgstr "Voz romena: Mihai, do projeto Piper, em domínio público (CC0)."
+
+#. js-lingui-explicit-id
+msgid "about.licences.voiceLink"
+msgstr "Ver a página da voz"
+
+#. js-lingui-explicit-id
 msgid "about.offline.checking"
 msgstr "A preparar a app para funcionar sem internet…"
 
@@ -69,6 +77,14 @@ msgstr "Privacidade"
 #. js-lingui-explicit-id
 msgid "about.privacy.voice"
 msgstr "Só se aceitares falar é que o browser pode enviar o som da tua voz para o fabricante dele. O Ponte não recebe nem guarda esse som."
+
+#. js-lingui-explicit-id
+msgid "about.sounds.keeping"
+msgstr "Sons das unidades que abriste: {kept} de {total} guardados. Os outros precisam de internet."
+
+#. js-lingui-explicit-id
+msgid "about.sounds.kept"
+msgstr "Os sons das unidades que abriste também estão guardados."
 
 #. js-lingui-explicit-id
 msgid "about.source"

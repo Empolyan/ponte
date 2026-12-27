@@ -11,7 +11,11 @@ const course = 'courses/ro/pt-PT';
 rmSync(to, { recursive: true, force: true });
 cpSync(join(from, 'languages'), join(to, 'languages'), { recursive: true });
 for (const unit of SAMPLE_UNITS) {
-  cpSync(join(from, course, 'a1', unit), join(to, course, 'a1', unit), { recursive: true });
+  // Sem os sons gravados: é aqui que se testa a voz do dispositivo.
+  cpSync(join(from, course, 'a1', unit), join(to, course, 'a1', unit), {
+    recursive: true,
+    filter: (path) => !path.endsWith('audio.json'),
+  });
 }
 
 // A primeira unidade do A2 é a terceira do A1 com outros ids.
