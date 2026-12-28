@@ -2,7 +2,7 @@ import {
   languageConfigSchema,
   unitSchema,
   type LanguageConfig,
-  type SupportedExercise,
+  type Exercise,
   type Unit,
 } from '@ponte/core';
 import languageData from '@ponte/content/languages/ro.json';
@@ -137,6 +137,40 @@ export const samples = {
       },
     ],
   },
+  reading: {
+    id: 't-u01.ex.reading',
+    type: 'reading',
+    trains,
+    explanation,
+    title: 'Um anúncio na escada',
+    paragraphs: [
+      { target: 'Caut o cameră.', source: 'Procuro um quarto.' },
+      { target: 'Telefon: Mihai.', source: 'Telefone: Mihai.' },
+    ],
+    questions: [
+      {
+        id: 't-u01.ex.reading.q1',
+        question: 'O que procura o Mihai?',
+        questionSide: 'source',
+        optionsSide: 'source',
+        options: [
+          { id: 'a', text: 'Um quarto', correct: true },
+          { id: 'b', text: 'Um carro', correct: false },
+        ],
+      },
+    ],
+  },
+  freeWriting: {
+    id: 't-u01.ex.writing',
+    type: 'freeWriting',
+    trains,
+    explanation,
+    prompt: 'Apresenta o teu irmão.',
+    minWords: 3,
+    maxWords: 10,
+    modelAnswer: { target: 'Am un frate. Este înalt.', source: 'Tenho um irmão. É alto.' },
+    checklist: ['Disse o nome.', 'Usei «este».'],
+  },
   inflection: {
     id: 't-u01.ex.inflection',
     type: 'inflection',
@@ -157,7 +191,7 @@ export const samples = {
     phrase: { target: 'Bună ziua!', source: 'Boa tarde!' },
     alternatives: [],
   },
-} satisfies Record<string, SupportedExercise>;
+} satisfies Record<string, Exercise>;
 export type SampleName = keyof typeof samples;
 
 const word = (name: string, text: string, translation: string) => ({

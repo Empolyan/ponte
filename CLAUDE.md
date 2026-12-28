@@ -44,4 +44,4 @@ App gratuita (PWA, uso não comercial) para aprender romeno até ao B2 com expli
 
 ## Estado
 
-Fases 0 a 4 aprovadas: o A1 está completo e publicado. Fase 5 (áudio) em curso. Detalhes em `docs/PROGRESS.md`.
+Fases 0 a 5 aprovadas: o A1 está completo e publicado, com áudio. Fase 6 (A2): entrega 1 (unidades 1 a 3) pronta, por aprovar e publicar. Detalhes em `docs/PROGRESS.md`.

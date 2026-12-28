@@ -35,6 +35,15 @@ const openHome = async (lessons: Progress['lessons'], change: CourseShape = {}) 
   await screen.findByRole('heading', { level: 1 });
   return view;
 };
+it('com tudo feito no nível seguinte, o exame por fazer não esconde esse nível', async () => {
+  await openHome(lessonsOf({ lessons: levelDone }, lessonsDone('t-u03')));
+  expect(screen.getByText(/^Romeno · A2/i)).toBeVisible();
+  expect(screen.getByRole('heading', { level: 2, name: 'Percurso do A2' })).toBeInTheDocument();
+  expect(screen.getByText('Titlu 3')).toBeVisible();
+  // O exame continua a ser o que há para fazer.
+  expect(screen.getByRole('heading', { level: 1, name: 'Exame do A1' })).toBeVisible();
+});
+
 /** Última linha do índice do A1. */
 const lastRow = () => {
   const link = screen.queryByRole('link', { name: /^Exame do A1/ });

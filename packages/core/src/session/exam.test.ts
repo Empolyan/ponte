@@ -1,5 +1,6 @@
+import type { Exercise } from '../schemas/exercise.ts';
 import { describe, expect, it } from 'vitest';
-import type { SupportedExercise } from '../answers/gradeExercise.ts';
+
 import { makeExam, makeUnit, respond } from '../testing/course.ts';
 import { languages } from '../testing/fixtures.ts';
 import { planExam, summarizeExam } from './exam.ts';
@@ -26,12 +27,12 @@ const ex = (number: number) => `a1.exam.ex.${String(number).padStart(3, '0')}`;
 type Reply = 'right' | 'wrong' | 'skip';
 
 /** Faz o exame, ou só os primeiros `count` exercícios. */
-function take(replyTo: (exercise: SupportedExercise) => Reply, count = Infinity): Session {
+function take(replyTo: (exercise: Exercise) => Reply, count = Infinity): Session {
   let session = startSession(plan, { now: T0, seed: 1 });
   for (let i = 0; i < count && !isFinished(session); i++) session = step(session, replyTo);
   return session;
 }
-function step(session: Session, replyTo: (exercise: SupportedExercise) => Reply): Session {
+function step(session: Session, replyTo: (exercise: Exercise) => Reply): Session {
   const current = currentStep(session, plan);
   if (current?.type !== 'exercise') throw new Error('sem exercício');
   const reply = replyTo(current.exercise);
@@ -41,11 +42,11 @@ function step(session: Session, replyTo: (exercise: SupportedExercise) => Reply)
 }
 const missing =
   (...numbers: number[]) =>
-  ({ id }: SupportedExercise): Reply =>
+  ({ id }: Exercise): Reply =>
     numbers.map(ex).includes(id) ? 'wrong' : 'right';
 const without =
-  (...types: SupportedExercise['type'][]) =>
-  ({ type }: SupportedExercise): Reply =>
+  (...types: Exercise['type'][]) =>
+  ({ type }: Exercise): Reply =>
     types.includes(type) ? 'skip' : 'right';
 const result = (session: Session) => {
   const found = summarizeExam(session, plan);
@@ -207,7 +208,7 @@ describe('resultado por partes', () => {
 });
 
 describe('unidades a rever', () => {
-  const toReview = (replyTo: (exercise: SupportedExercise) => Reply) =>
+  const toReview = (replyTo: (exercise: Exercise) => Reply) =>
     result(take(replyTo)).unitsToReview.map(({ unit, items }) => [unit, items.length]);
 
   it('primeiro as que têm mais itens falhados', () => {

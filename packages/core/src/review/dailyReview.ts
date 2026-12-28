@@ -1,12 +1,8 @@
-import {
-  isSupportedExercise,
-  recapExercise,
-  type CourseLanguages,
-  type SupportedExercise,
-  type SupportedExerciseType,
-} from '../answers/gradeExercise.ts';
+import { recapExercise, type CourseLanguages } from '../answers/gradeExercise.ts';
+import type { Exercise, ExerciseType } from '../schemas/exercise.ts';
 import { dayOf } from '../progress/calendar.ts';
 import { DAILY_REVIEW_ID, PRACTICED_DAYS, type Progress } from '../progress/progress.ts';
+import { wordsWithForms } from '../progress/words.ts';
 import type { Step, Unit, VocabItem } from '../schemas/content.ts';
 import { buildPlan, type SessionPlan } from '../session/plan.ts';
 import { hashText } from '../session/random.ts';
@@ -26,6 +22,8 @@ const REST_DAYS = 7;
 /** Associar pares treina muitas palavras de uma vez, mas é o mais fácil: sem limite, enchia a sessão. */
 const MAX_PAIRS = 2;
 
+const UNMEASURED: ReadonlySet<ExerciseType> = new Set(['speaking', 'freeWriting']);
+
 export interface ReviewOptions {
   /** Unidades com tudo o que a pessoa já começou, pela ordem do curso. */
   units: readonly Unit[];
@@ -35,7 +33,7 @@ export interface ReviewOptions {
   /** Número máximo de exercícios, sem contar as repetições dos que falharem. */
   limit?: number;
   /** O que este dispositivo consegue fazer agora. Ex.: sem voz, nada de ouvir. */
-  isAvailable?: (type: SupportedExerciseType) => boolean;
+  isAvailable?: (type: ExerciseType) => boolean;
   /** «Rever mais»: se não houver nada em dia, adianta o que está mais perto de se esquecer. */
   isExtra?: boolean;
 }
@@ -52,7 +50,7 @@ export interface DailyReview {
 }
 
 interface Candidate {
-  exercise: SupportedExercise;
+  exercise: Exercise;
   /** Itens desta sessão que treina. */
   items: string[];
   /** Frase que aparece, para não a repetir. */
@@ -74,12 +72,12 @@ export function planDailyReview({
   isAvailable = () => true,
   isExtra = false,
 }: ReviewOptions): DailyReview {
-  const vocab = new Map(units.flatMap((unit) => unit.vocab).map((item) => [item.id, item]));
+  const vocab = wordsWithForms(units);
   const notes = new Set(units.flatMap((unit) => unit.grammar).map(({ id }) => id));
-  const byItem = new Map<string, SupportedExercise[]>();
+  const byItem = new Map<string, Exercise[]>();
   for (const exercise of knownExercises(units, progress)) {
-    // Falar sem ser percebido não conta (ADR-013), por isso não serve para medir a memória.
-    if (exercise.type === 'speaking' || !isAvailable(exercise.type)) continue;
+    // Falar sem ser percebido não conta (ADR-013) e um texto não tem correção: nenhum mede a memória.
+    if (UNMEASURED.has(exercise.type) || !isAvailable(exercise.type)) continue;
     for (const id of trained(exercise)) {
       const list = byItem.get(id);
       if (list) list.push(exercise);
@@ -135,28 +133,26 @@ export function restoreDailyReview(
   ) {
     return null;
   }
-  const vocab = new Map(units.flatMap((unit) => unit.vocab).map((item) => [item.id, item]));
+  const vocab = wordsWithForms(units);
   const all = new Map(units.flatMap((unit) => unit.exercises).map((entry) => [entry.id, entry]));
-  const exercises: SupportedExercise[] = [];
+  const exercises: Exercise[] = [];
   for (const id of new Set(data.queue)) {
     const item = vocab.get(recalledVocabId(id) ?? '');
     const exercise = item ? recallExercise(item) : all.get(id);
-    if (!exercise || !isSupportedExercise(exercise)) return null;
+    if (!exercise) return null;
     exercises.push(exercise);
   }
   const plan = reviewPlan(exercises, vocab, languages);
   return plan.fingerprint === data.fingerprint ? plan : null;
 }
 
-const trained = ({ trains: { vocab, grammar } }: SupportedExercise) => [
-  ...new Set([...vocab, ...grammar]),
-];
+const trained = ({ trains: { vocab, grammar } }: Exercise) => [...new Set([...vocab, ...grammar])];
 
 /** Exercícios que já apareceram em lições e revisões de unidade. Os dos testes ficam por gastar. */
 function knownExercises(
   units: readonly Unit[],
   { lessons }: Pick<Progress, 'lessons'>,
-): SupportedExercise[] {
+): Exercise[] {
   return units.flatMap(({ lessons: unitLessons, review, test, exercises }) => {
     const known = new Set<string>();
     for (const { id, steps } of [...unitLessons, review]) {
@@ -167,7 +163,7 @@ function knownExercises(
       }
     }
     for (const id of test.exercises) known.delete(id);
-    return exercises.filter(isSupportedExercise).filter(({ id }) => known.has(id));
+    return exercises.filter(({ id }) => known.has(id));
   });
 }
 
@@ -175,7 +171,7 @@ function knownExercises(
 const isRecallTurn = ({ days }: ItemSchedule) => days >= 2 && days % 2 === 0;
 
 /** A pessoa tem de se lembrar da palavra e pô-la na frase, em vez de a reconhecer. */
-function isRecalled(exercise: SupportedExercise, { target, forms }: VocabItem): boolean {
+function isRecalled(exercise: Exercise, { target, forms }: VocabItem): boolean {
   switch (exercise.type) {
     case 'translation':
       return exercise.direction === 'sourceToTarget';
@@ -192,7 +188,7 @@ function isRecalled(exercise: SupportedExercise, { target, forms }: VocabItem): 
 }
 
 interface ChooseOptions {
-  byItem: ReadonlyMap<string, readonly SupportedExercise[]>;
+  byItem: ReadonlyMap<string, readonly Exercise[]>;
   vocab: ReadonlyMap<string, VocabItem>;
   progress: Pick<Progress, 'practiced'>;
   agenda: Agenda;
@@ -206,7 +202,7 @@ function choose(
   /** O que se ganha em rever cada item. O mínimo conta para os que ainda estão bem frescos. */
   const gains = new Map(pool.map(({ id, recall }) => [id, 1 - recall + 0.05]));
   const candidates = new Map<string, Candidate>();
-  const candidateOf = (exercise: SupportedExercise): Candidate => {
+  const candidateOf = (exercise: Exercise): Candidate => {
     let candidate = candidates.get(exercise.id);
     if (!candidate) {
       const items = trained(exercise).filter((id) => gains.has(id));
@@ -248,7 +244,7 @@ function choose(
     const pairs = chosen.filter(({ exercise }) => exercise.type === 'matchPairs').length;
     const isAllowed = ({ phrase, exercise: { type } }: Candidate) =>
       !phrases.has(phrase) && (type !== 'matchPairs' || pairs < MAX_PAIRS);
-    const bestOf = (exercises: readonly SupportedExercise[], minDays = 0) =>
+    const bestOf = (exercises: readonly Exercise[], minDays = 0) =>
       exercises
         .map(candidateOf)
         .filter((candidate) => isAllowed(candidate) && daysSince(candidate) >= minDays)
@@ -314,7 +310,7 @@ function arrange(chosen: readonly Candidate[]): Candidate[] {
 }
 
 /** A frase na língua-alvo, sem maiúsculas nem pontuação: a mesma pode vir em vários exercícios. */
-function phraseOf(exercise: SupportedExercise): string {
+function phraseOf(exercise: Exercise): string {
   const lines = recapExercise(exercise);
   const inTarget = lines.filter(({ side }) => side === 'target');
   return (inTarget.length > 0 ? inTarget : lines)
@@ -329,7 +325,7 @@ function phraseOf(exercise: SupportedExercise): string {
 }
 
 function reviewPlan(
-  exercises: readonly SupportedExercise[],
+  exercises: readonly Exercise[],
   vocab: ReadonlyMap<string, VocabItem>,
   languages: CourseLanguages,
 ): SessionPlan {

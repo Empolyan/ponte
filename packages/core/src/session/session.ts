@@ -4,9 +4,8 @@ import {
   joinPieces,
   type ExerciseGrade,
   type ExerciseResponse,
-  type SupportedExercise,
-  type SupportedExerciseType,
 } from '../answers/gradeExercise.ts';
+import type { Exercise, ExerciseType } from '../schemas/exercise.ts';
 import type { AnswerResult } from '../answers/gradeWritten.ts';
 import { idSchema } from '../schemas/common.ts';
 import type { Step } from '../schemas/content.ts';
@@ -57,8 +56,11 @@ export const MAX_ATTEMPTS = 3;
 /** Tempo máximo contado num passo: acima disto, a pessoa parou. */
 export const MAX_STEP_SECONDS = 180;
 
+/** Escrever um texto demora: até aqui, ainda é estudo. */
+export const MAX_WRITING_SECONDS = 900;
+
 /** «Agora não posso»: exigem som ou voz. */
-const SKIPPABLE: readonly SupportedExerciseType[] = ['dictation', 'listening', 'speaking'];
+const SKIPPABLE: readonly ExerciseType[] = ['dictation', 'listening', 'speaking'];
 
 interface StartOptions {
   /** Instante atual, em milissegundos. */
@@ -119,7 +121,7 @@ export type SessionStep =
       type: 'exercise';
       step: Extract<Step, { type: 'exercise' }>;
       /** Já com as alternativas e as peças baralhadas. */
-      exercise: SupportedExercise;
+      exercise: Exercise;
       /** As duas colunas de `matchPairs`, baralhadas. `null` nos outros tipos. */
       columns: { targets: string[]; sources: string[] } | null;
       /** 1 na primeira vez; mais nas repetições. */
@@ -163,10 +165,15 @@ export function answerStep(
   const grade = gradeExercise(current.exercise, response, plan.languages);
   if (current.isAnswered) return { session, grade };
 
-  // O reconhecimento de voz falha muito, sobretudo com nomes: não perceber não conta como erro.
-  const outcome =
-    current.exercise.type === 'speaking' && grade.result === 'wrong' ? 'seen' : grade.result;
-  const logged = log(session, current.step.id, outcome, now, grade);
+  // Um texto escrito não tem correção. O reconhecimento de voz falha muito, sobretudo com nomes: não
+  // perceber não conta como erro.
+  const { type } = current.exercise;
+  const isUngraded = type === 'freeWriting' || (type === 'speaking' && grade.result === 'wrong');
+  const outcome = isUngraded ? 'seen' : grade.result;
+  const logged = log(session, current.step.id, outcome, now, {
+    grade,
+    ...(type === 'freeWriting' && { maxSeconds: MAX_WRITING_SECONDS }),
+  });
   const isRepeated = outcome === 'wrong' && plan.kind !== 'test' && current.attempt < MAX_ATTEMPTS;
   return {
     session: isRepeated ? { ...logged, queue: [...logged.queue, current.step.id] } : logged,
@@ -214,7 +221,7 @@ export interface SessionSummary extends OutcomeCounts {
   /** Resultado do teste. `null` nas lições, nas revisões e a meio de um teste. */
   isPassed: boolean | null;
   toReview: {
-    exercise: SupportedExercise;
+    exercise: Exercise;
     result: Exclude<AnswerResult, 'correct'>;
     /** Resultado de cada campo à primeira, para `recapExercise`. */
     fields: AnswerResult[];
@@ -277,13 +284,13 @@ function log(
   step: string,
   outcome: LogEntry['outcome'],
   now: number,
-  grade?: ExerciseGrade,
+  { grade, maxSeconds = MAX_STEP_SECONDS }: { grade?: ExerciseGrade; maxSeconds?: number } = {},
 ): Session {
   const elapsed = Math.round((now - session.clock) / 1000);
   const entry: LogEntry = {
     step,
     at: now,
-    seconds: Math.min(Math.max(elapsed, 0), MAX_STEP_SECONDS),
+    seconds: Math.min(Math.max(elapsed, 0), maxSeconds),
     outcome,
     fields: grade?.fields.map(({ result }) => result) ?? [],
   };
@@ -292,14 +299,15 @@ function log(
 
 /** Baralha o que a pessoa vai escolher, sem deixar a resposta à vista. */
 function arrange(
-  exercise: SupportedExercise,
+  exercise: Exercise,
   seed: string,
-): { exercise: SupportedExercise; columns: { targets: string[]; sources: string[] } | null } {
+): { exercise: Exercise; columns: { targets: string[]; sources: string[] } | null } {
   switch (exercise.type) {
     case 'multipleChoice':
     case 'chooseForm':
       return { exercise: { ...exercise, options: shuffle(exercise.options, seed) }, columns: null };
-    case 'listening': {
+    case 'listening':
+    case 'reading': {
       const questions = exercise.questions.map((question) => ({
         ...question,
         options: shuffle(question.options, `${seed}:${question.id}`),

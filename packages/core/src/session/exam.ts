@@ -1,8 +1,4 @@
-import {
-  isSupportedExercise,
-  type CourseLanguages,
-  type SupportedExercise,
-} from '../answers/gradeExercise.ts';
+import type { CourseLanguages } from '../answers/gradeExercise.ts';
 import type { ExamSkill, LevelExam, Step, Unit } from '../schemas/content.ts';
 import { buildPlan, type SessionPlan } from './plan.ts';
 import { countOutcomes, firstAttempts, type OutcomeCounts, type Session } from './session.ts';
@@ -11,18 +7,13 @@ import { trainedItems } from './trainedItems.ts';
 /**
  * Prepara o exame de um nível. Porta-se como um teste de unidade: usa as mesmas funções e guarda-se da
  * mesma maneira. `units` são as unidades onde se ensina o que o exame treina, pela ordem do curso.
- * Deixa de fora os exercícios ainda sem suporte.
  */
 export function planExam(
   { id, passingScore, sections }: LevelExam,
-  units: readonly Pick<Unit, 'id' | 'vocab' | 'grammar'>[],
+  units: readonly Pick<Unit, 'id' | 'vocab' | 'newForms' | 'grammar'>[],
   languages: CourseLanguages,
 ): SessionPlan {
-  const supported = sections.map(({ skill, exercises }) => ({
-    skill,
-    exercises: exercises.filter(isSupportedExercise),
-  }));
-  const exercises: SupportedExercise[] = supported.flatMap((section) => section.exercises);
+  const exercises = sections.flatMap((section) => section.exercises);
   return buildPlan({
     id,
     kind: 'test',
@@ -35,9 +26,10 @@ export function planExam(
     exercises: new Map(exercises.map((exercise) => [exercise.id, exercise])),
     passingScore,
     vocab: units.flatMap(({ vocab }) => vocab),
+    newForms: units.flatMap(({ newForms }) => newForms),
     languages,
     exam: {
-      parts: supported.map((section) => ({
+      parts: sections.map((section) => ({
         skill: section.skill,
         isGraded: section.skill !== 'speaking',
         steps: section.exercises.map((exercise) => exercise.id),

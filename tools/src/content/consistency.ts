@@ -2,11 +2,9 @@ import {
   BLANK_PATTERN,
   expandVariants,
   gradeExercise,
-  isSupportedExercise,
   type CourseLanguages,
   type Exercise,
   type ExerciseResponse,
-  type SupportedExercise,
   type VocabItem,
 } from '@ponte/core';
 import { exerciseTexts } from './exercise-texts.ts';
@@ -28,12 +26,11 @@ export function checkGrading(
   languages: CourseLanguages,
   report: Report,
 ) {
-  if (!isSupportedExercise(exercise)) return;
   const expectResult = (
     response: ExerciseResponse,
     isRight: boolean,
     what: string,
-    graded: SupportedExercise = exercise,
+    graded: Exercise = exercise,
   ) => {
     const { result } = gradeExercise(graded, response, languages);
     if ((result === 'correct') === isRight && (isRight || result === 'wrong')) return;
@@ -108,14 +105,15 @@ export function checkGrading(
         exercise.pairs.map(({ target }) => target).join(', '),
       );
       break;
-    case 'listening': {
+    case 'listening':
+    case 'reading': {
       const right = Object.fromEntries(
         exercise.questions.map(({ id, options }) => [
           id,
           options.find(({ correct }) => correct)?.id ?? '',
         ]),
       );
-      expectResult({ type: 'listening', options: right }, true, 'todas as respostas certas');
+      expectResult({ type: exercise.type, options: right }, true, 'todas as respostas certas');
       break;
     }
   }

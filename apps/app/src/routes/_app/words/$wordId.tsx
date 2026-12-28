@@ -9,7 +9,7 @@ export const Route = createFileRoute('/_app/words/$wordId')({
     const unit = ref && (await queryClient.query(unitQuery(ref)));
     const item = unit?.vocab.find(({ id }) => id === wordId);
     if (!ref || !item) throw notFound();
-    return { item, unitNumber: ref.number };
+    return { item, unit: ref };
   },
   component: function WordRoute() {
     return <WordScreen {...Route.useLoaderData()} />;

@@ -22,7 +22,7 @@ Cada unidade tem ainda uma revisão e um teste, que não entram na coluna das li
 2. **Uma dificuldade de cada vez.** Cada unidade tem no máximo três notas de gramática e só usa o que já foi ensinado.
 3. **Partir do português.** O que é parecido (géneros, concordância, tempos do passado) avança depressa. O tempo vai para o que é diferente: artigo no fim da palavra, neutro, _să_ em vez do infinitivo, casos e repetição do pronome.
 4. **Tudo volta.** Cada unidade recicla matéria anterior, indicada em «Recicla». A revisão espaçada trata das palavras.
-5. **Das frases aos textos.** No A1 e A2 treinam-se frases e mensagens curtas. A partir do B1 há leitura com perguntas e escrita com resposta-modelo e autoavaliação.
+5. **Das frases aos textos.** No A1 treinam-se frases e mensagens curtas. A partir do A2 há leitura com perguntas e escrita com resposta-modelo e autoavaliação: textos de 30 a 60 palavras no A2, mais compridos daí em diante.
 
 ### Tempo de estudo estimado
 
@@ -50,6 +50,7 @@ São estimativas nossas, não medições. As lições contam 7,5 minutos cada, o
 | _aș vrea_                                 | a1-u11     | b1-u06       |
 | _Îmi place, Îmi plac_                     | a1-u12     | a2-u11       |
 | _Îmi pare rău_                            | a1-u01     | a2-u11       |
+| _Mi-e somn_                               | a2-u01     | a2-u11       |
 | _Ai mei (os meus)_                        | a2-u02     | a2-u12       |
 | _Vii cu mine?_                            | a2-u05     | b1-u03       |
 | _Mi-e frig_                               | a2-u06     | a2-u11       |
@@ -537,7 +538,7 @@ Palavras-chave: _a se trezi_ «acordar», _a se spăla_ «lavar-se», _a se îmb
 - Consigo descrever o aspeto e a maneira de ser de alguém. (Falar)
 - Consigo fazer e responder a perguntas sobre a família e os amigos. (Interagir)
 - Consigo perceber a descrição de uma pessoa num texto curto. (Ler)
-- Consigo apresentar uma pessoa de que gosto em 50 palavras. (Escrever)
+- Consigo apresentar uma pessoa de quem gosto em 50 palavras. (Escrever)
 
 **Vocabulário.** Família alargada, aspeto físico e personalidade.
 
@@ -574,7 +575,7 @@ Palavras-chave: _părinți_ «pais», _unchi_ «tio», _mătușă_ «tia», _vă
 
 **Vocabulário.** O dia de ontem e o fim de semana passado.
 
-Palavras-chave: _ieri_ «ontem», _aseară_ «ontem à noite», _alaltăieri_ «anteontem», _trecut_ «passado», _weekend_ «fim de semana», _a găti_ «cozinhar», _a cumpăra_ «comprar», _a scrie_ «escrever», _a spune_ «dizer», _a pune_ «pôr», _a pierde_ «perder», _a găsi_ «encontrar», _a termina_ «acabar», _a rămâne_ «ficar», _spectacol_ «espetáculo», _petrecere_ «festa», _mai întâi_ «primeiro», _apoi_ «depois».
+Palavras-chave: _ieri_ «ontem», _aseară_ «ontem à noite», _alaltăieri_ «anteontem», _trecut_ «passado», _weekend_ «fim de semana», _a găti_ «cozinhar», _a întreba_ «perguntar», _a scrie_ «escrever», _a spune_ «dizer», _a pune_ «pôr», _a pierde_ «perder», _a găsi_ «encontrar», _a uita_ «esquecer», _a rămâne_ «ficar», _spectacol_ «espetáculo», _petrecere_ «festa», _mai întâi_ «primeiro», _apoi_ «depois».
 
 **Gramática ensinada**
 
@@ -588,6 +589,7 @@ Palavras-chave: _ieri_ «ontem», _aseară_ «ontem à noite», _alaltăieri_ «
 
 **Recicla:**
 
+- a1-u09, a1-u10: palavras _a termina, a cumpăra_
 - a1-u03: a avea
 - a1-u06: presente dos verbos em -a; vocabulário
 - a1-u07: presente dos verbos em -e
@@ -608,7 +610,7 @@ Palavras-chave: _ieri_ «ontem», _aseară_ «ontem à noite», _alaltăieri_ «
 
 **Vocabulário.** Viagens, alojamento e problemas de viagem.
 
-Palavras-chave: _hotel_ «hotel», _rezervare_ «reserva», _pașaport_ «passaporte», _valiză_ «mala de viagem», _zbor_ «voo», _graniță_ «fronteira», _hartă_ «mapa», _excursie_ «excursão», _cort_ «tenda», _insulă_ «ilha», _lac_ «lago», _a pleca_ «partir, ir-se embora», _a ajunge_ «chegar», _a se întoarce_ «voltar», _a vizita_ «visitar», _a se plimba_ «passear», _a se rătăci_ «perder-se», _frumos_ «bonito».
+Palavras-chave: _hotel_ «hotel», _rezervare_ «reserva», _pașaport_ «passaporte», _valiză_ «mala de viagem», _zbor_ «voo», _graniță_ «fronteira», _hartă_ «mapa», _excursie_ «excursão», _cort_ «tenda», _insulă_ «ilha», _lac_ «lago», _a rezerva_ «reservar», _suvenir_ «lembrança (objeto)», _a se întoarce_ «voltar», _a vizita_ «visitar», _a se plimba_ «passear», _a se rătăci_ «perder-se», _frumos_ «bonito».
 
 **Gramática ensinada**
 
@@ -622,6 +624,7 @@ Palavras-chave: _hotel_ «hotel», _rezervare_ «reserva», _pașaport_ «passap
 
 **Recicla:**
 
+- a1-u08: palavras _a pleca, a ajunge_
 - a1-u08: artigo depois de preposição; la, în, din e de la com lugares; vocabulário
 - a1-u12: vocabulário
 - a2-u01: verbos reflexivos no presente
@@ -640,7 +643,7 @@ Palavras-chave: _hotel_ «hotel», _rezervare_ «reserva», _pașaport_ «passap
 
 **Vocabulário.** Planos, convites, obrigações e desculpas.
 
-Palavras-chave: _plan_ «plano», _invitație_ «convite», _a invita_ «convidar», _a putea_ «poder», _trebuie_ «é preciso, ter de», _a ieși_ «sair», _a se întâlni_ «encontrar-se», _a aștepta_ «esperar», _ocupat_ «ocupado», _obosit_ «cansado», _concert_ «concerto», _teatru_ «teatro», _joc_ «jogo», _împreună_ «juntos», _poate_ «talvez», _desigur_ «claro», _din păcate_ «infelizmente», _a ajuta_ «ajudar».
+Palavras-chave: _plan_ «plano», _invitație_ «convite», _a invita_ «convidar», _a putea_ «poder», _trebuie_ «é preciso, ter de», _a ieși_ «sair», _a se întâlni_ «encontrar-se», _a refuza_ «recusar», _a accepta_ «aceitar», _obosit_ «cansado», _invitat_ «convidado», _teatru_ «teatro», _joc_ «jogo», _împreună_ «juntos», _poate_ «talvez», _desigur_ «claro», _din păcate_ «infelizmente», _a ajuta_ «ajudar».
 
 **Gramática ensinada**
 
@@ -654,6 +657,7 @@ Palavras-chave: _plan_ «plano», _invitație_ «convite», _a invita_ «convida
 
 **Recicla:**
 
+- a1-u08, a1-u09: palavras _a aștepta, ocupat, concert_
 - a1-u06: dias da semana sem preposição
 - a1-u07: presente dos verbos em -e
 - a1-u09: dizer as horas; vocabulário
@@ -739,7 +743,7 @@ Palavras-chave: _cap_ «cabeça», _gât_ «garganta, pescoço», _burtă_ «bar
 
 **Vocabulário.** Receitas, utensílios e tarefas de casa.
 
-Palavras-chave: _ceapă_ «cebola», _usturoi_ «alho», _ulei_ «óleo», _făină_ «farinha», _zahăr_ «açúcar», _sare_ «sal», _unt_ «manteiga», _oală_ «panela», _tigaie_ «frigideira», _cuptor_ «forno», _frigider_ «frigorífico», _a tăia_ «cortar», _a fierbe_ «ferver, cozer», _a prăji_ «fritar», _a adăuga_ «acrescentar», _a amesteca_ «misturar», _a spăla vasele_ «lavar a loiça», _gunoi_ «lixo».
+Palavras-chave: _ceapă_ «cebola», _usturoi_ «alho», _ulei_ «óleo», _făină_ «farinha», _piper_ «pimenta», _sare_ «sal», _unt_ «manteiga», _oală_ «panela», _tigaie_ «frigideira», _cuptor_ «forno», _frigider_ «frigorífico», _a tăia_ «cortar», _a fierbe_ «ferver, cozer», _a prăji_ «fritar», _a adăuga_ «acrescentar», _a amesteca_ «misturar», _a spăla vasele_ «lavar a loiça», _gunoi_ «lixo».
 
 **Gramática ensinada**
 
@@ -753,6 +757,7 @@ Palavras-chave: _ceapă_ «cebola», _usturoi_ «alho», _ulei_ «óleo», _făi
 
 **Recicla:**
 
+- a1-u10: palavra _zahăr_
 - a1-u01: ce/ci/che/chi e ge/gi/ghe/ghi
 - a1-u10: quantidades; vocabulário
 - a1-u11: artigo definido plural; vocabulário
@@ -877,7 +882,7 @@ Palavras-chave: _cadou_ «prenda», _zi de naștere_ «aniversário», _a se na�
 
 **Vocabulário.** Profissões, tarefas, colegas e entrevista simples.
 
-Palavras-chave: _serviciu_ «emprego, serviço», _firmă_ «empresa», _șef_ «chefe», _angajat_ «empregado», _salariu_ «salário», _ședință_ «reunião», _proiect_ «projeto», _contract_ «contrato», _experiență_ «experiência», _interviu_ «entrevista», _pauză_ «pausa», _mesaj_ «mensagem», _program_ «horário, programa», _echipă_ «equipa», _a angaja_ «contratar», _a câștiga_ «ganhar», _a suna_ «telefonar, tocar», _a răspunde_ «responder», _întrebare_ «pergunta», _răspuns_ «resposta».
+Palavras-chave: _serviciu_ «emprego, serviço», _firmă_ «empresa», _șef_ «chefe», _angajat_ «empregado», _salariu_ «salário», _ședință_ «reunião», _proiect_ «projeto», _contract_ «contrato», _experiență_ «experiência», _interviu_ «entrevista», _pauză_ «pausa», _e-mail_ «e-mail», _concediu_ «férias (do trabalho)», _echipă_ «equipa», _a angaja_ «contratar», _a câștiga_ «ganhar», _a suna_ «telefonar, tocar», _a răspunde_ «responder», _întrebare_ «pergunta», _răspuns_ «resposta».
 
 **Gramática ensinada**
 
@@ -891,6 +896,7 @@ Palavras-chave: _serviciu_ «emprego, serviço», _firmă_ «empresa», _șef_ �
 
 **Recicla:**
 
+- a1-u09: palavras _mesaj, program_
 - a1-u02: vocabulário
 - a1-u06: vocabulário
 - a2-u02: possessivos meu, tău, nostru, vostru; lui, ei, lor e său

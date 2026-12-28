@@ -1,17 +1,18 @@
 import { useLingui } from '@lingui/react';
-import type { ExerciseResponse, Side, SupportedExercise } from '@ponte/core';
+import type { ExerciseResponse, Side, Exercise } from '@ponte/core';
 import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
 import { Button } from '../../components/Button.tsx';
 import { Chip } from '../../components/Chip.tsx';
 import { Feedback } from '../../components/Feedback.tsx';
 import { MissingMarks } from '../../components/MissingMarks.tsx';
 import { ListenButtons } from '../speech/ListenButtons.tsx';
+import { OtherWords } from '../words/OtherWords.tsx';
 import { recalledWord } from './recalledWord.ts';
 import { ExerciseReportLink } from './ReportLink.tsx';
 import { useStep } from './step.ts';
 
 interface ExerciseFrameProps {
-  exercise: SupportedExercise;
+  exercise: Exercise;
   instruction: ReactNode;
   children: ReactNode;
   /** Resposta pronta a verificar, ou `null` enquanto faltar alguma coisa. */
@@ -21,6 +22,11 @@ interface ExerciseFrameProps {
    * vários campos, leva o que já se escreveu.
    */
   blank?: ExerciseResponse;
+  /** Textos dos botões, quando «Verificar» e «Não sei» não diziam o que acontece. */
+  checkLabel?: string;
+  blankLabel?: string;
+  /** Escreve-se um texto de várias linhas: Enter muda de linha, em vez de verificar. */
+  hasNewLines?: boolean;
   /** Só faltam alguns campos: «Não sei» é só para esses. */
   isPartial?: boolean;
   /** Outras ações antes de responder. */
@@ -44,6 +50,9 @@ export function ExerciseFrame({
   children,
   response,
   blank,
+  checkLabel,
+  blankLabel,
+  hasNewLines = false,
   isPartial = false,
   otherActions,
   answer,
@@ -65,7 +74,8 @@ export function ExerciseFrame({
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const { target } = event;
     const isField = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
-    if (event.key !== 'Enter' || event.nativeEvent.isComposing || !isField || grade) return;
+    if (hasNewLines || event.key !== 'Enter' || event.nativeEvent.isComposing || !isField || grade)
+      return;
     event.preventDefault();
     if (response) {
       submit(response);
@@ -100,7 +110,7 @@ export function ExerciseFrame({
                 if (response) submit(response);
               }}
             >
-              {i18n._('action.check')}
+              {checkLabel ?? i18n._('action.check')}
             </Button>
           )}
           <div className="flex flex-wrap items-center justify-center gap-x-4">
@@ -111,7 +121,8 @@ export function ExerciseFrame({
                   submit(blank);
                 }}
               >
-                {isPartial ? i18n._('action.dontKnowRest') : i18n._('action.dontKnow')}
+                {blankLabel ??
+                  (isPartial ? i18n._('action.dontKnowRest') : i18n._('action.dontKnow'))}
               </Button>
             )}
             {otherActions}
@@ -140,6 +151,9 @@ export function ExerciseFrame({
           }
         >
           {grade && <MissingMarks fields={grade.fields} />}
+          {grade?.fields.some(({ words }) => words.length > 0) && (
+            <OtherWords fields={grade.fields} />
+          )}
           {listen && <ListenButtons text={listen} whenMissing="hide" />}
         </Feedback>
       </div>

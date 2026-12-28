@@ -1,0 +1,200 @@
+[
+  {
+    "id": "a2-u02.g.possessivos",
+    "title": "[[Fratele meu]], [[sora mea]]: de quem é",
+    "summary": "O possessivo vem **depois** do nome, e o nome leva o artigo no fim: [[fratele meu]]. Concorda com o nome em género e número: [[prietenul meu]], [[prietena mea]], [[prietenii mei]], [[prietenele mele]].",
+    "explanation": [
+      "Antes do possessivo, o nome leva sempre o artigo: [[telefon]] é «telemóvel», e «o meu telemóvel» só pode ser [[telefonul meu]]. «Um amigo meu» diz-se de outra maneira, que vem mais tarde.",
+      "Os neutros fazem como nos adjetivos: masculino no singular, [[biletul meu]], e feminino no plural, [[biletele mele]].",
+      "Depois de [[în]], [[la]] ou [[pentru]], o nome de uma coisa ou de um lugar, quando está sozinho, não leva artigo: [[în cameră]]. Com o possessivo, leva-o sempre: [[în camera mea]], [[la școala noastră]]. Com pessoas, [[la]] é «em casa de»: [[la prietenii mei]], «em casa dos meus amigos».",
+      "Se houver também um adjetivo, costuma vir no fim: [[telefonul meu nou]]."
+    ],
+    "comparison": "Nós dizemos «**o meu** irmão», com o artigo e o possessivo antes. Em romeno, vêm os dois depois: [[fratele meu]]. A concordância é a nossa: o que conta é a coisa, e não o dono. Um homem também diz [[sora mea]], tal como nós dizemos «a **minha** irmã».",
+    "tables": [
+      {
+        "caption": "O possessivo concorda com o nome",
+        "headers": [
+          "De quem",
+          "Masculino e neutro",
+          "Feminino",
+          "Plural masculino",
+          "Plural feminino e neutro"
+        ],
+        "rows": [
+          ["meu", "[[meu]]", "[[mea]]", "[[mei]]", "[[mele]]"],
+          ["teu", "[[tău]]", "[[ta]]", "[[tăi]]", "[[tale]]"],
+          ["nosso", "[[nostru]]", "[[noastră]]", "[[noștri]]", "[[noastre]]"],
+          ["vosso", "[[vostru]]", "[[voastră]]", "[[voștri]]", "[[voastre]]"]
+        ]
+      },
+      {
+        "caption": "Antes do possessivo, o nome leva o artigo",
+        "headers": ["Em português", "Em romeno"],
+        "rows": [
+          ["o meu amigo", "[[prietenul meu]]"],
+          ["a minha amiga", "[[prietena mea]]"],
+          ["os meus amigos", "[[prietenii mei]]"],
+          ["as minhas amigas", "[[prietenele mele]]"],
+          ["no meu quarto", "[[în camera mea]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Prietenele mele sunt în parc.",
+        "source": "As minhas amigas estão no parque."
+      },
+      {
+        "target": "Masa noastră este ocupată.",
+        "source": "A nossa mesa está ocupada."
+      },
+      {
+        "target": "Merg la gară cu fratele meu.",
+        "source": "Vou à estação com o meu irmão."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Meu frate este doctor.",
+        "right": "Fratele meu este doctor.",
+        "why": "Em «o **meu** irmão», o possessivo vem antes. Em romeno, vem depois, e [[frate]] ganha o artigo."
+      },
+      {
+        "wrong": "Telefon meu este vechi.",
+        "right": "Telefonul meu este vechi.",
+        "why": "«**O** meu telemóvel» tem artigo, e em romeno também: [[-ul]], no fim do nome."
+      },
+      {
+        "wrong": "Sora meu este la Iași.",
+        "right": "Sora mea este la Iași.",
+        "why": "Mesmo dito por um homem: o possessivo concorda com [[sora]], que é feminino."
+      },
+      {
+        "wrong": "Prieteni mei sunt aici.",
+        "right": "Prietenii mei sunt aici.",
+        "why": "«**Os** meus amigos» tem artigo: um [[i]] é do plural e o outro é do artigo."
+      }
+    ]
+  },
+  {
+    "id": "a2-u02.g.dele",
+    "title": "[[Fratele lui]], [[fratele ei]]: dele, dela, deles",
+    "summary": "[[Lui]] é «dele», [[ei]] é «dela» e [[lor]] é «deles» ou «delas». Vêm depois do nome com artigo e **nunca mudam**. [[Său]] também é «dele» ou «dela», mas é mais formal e concorda com o nome.",
+    "explanation": [
+      "Para escolher entre [[lui]] e [[ei]], pensa no dono. Se o Radu tem uma irmã, ela é [[sora lui]]. Se é a Ana que a tem, é [[sora ei]].",
+      "Com [[său]], pensa no nome que vem antes: [[fratele său]] e [[sora sa]] servem para ele e para ela. Lê-se muito em textos; a falar, é menos comum. Para «deles», só há [[lor]].",
+      "[[Ei]] tem dois sentidos. Logo depois de um nome com artigo, é «dela»: [[casa ei]]. Fora disso, por agora, é «eles»: [[Ei sunt aici]], [[Cine sunt ei?]]",
+      "Não uses [[său]] para o «seu» de cerimónia. Dito a um senhor, «o seu irmão» é [[fratele dumneavoastră]]."
+    ],
+    "comparison": "É como «o irmão **dele**»: primeiro o nome com artigo, depois o dono. Mas nós deixamos muitas vezes o dono de fora, e «o Radu vem com a irmã» chega. Em romeno, é mais comum dizê-lo: [[Radu vine cu sora lui]].",
+    "tables": [
+      {
+        "caption": "O dono decide, e a palavra não muda",
+        "headers": ["O dono é", "Singular", "Plural"],
+        "rows": [
+          ["ele", "[[prietenul lui]]", "[[prietenii lui]]"],
+          ["ela", "[[prietenul ei]]", "[[prietenii ei]]"],
+          ["eles ou elas", "[[prietenul lor]]", "[[prietenii lor]]"]
+        ]
+      },
+      {
+        "caption": "[[Său]] concorda com o nome",
+        "headers": ["Em português", "Mais formal", "A falar"],
+        "rows": [
+          ["o irmão dele / dela", "[[fratele său]]", "[[fratele lui]], [[fratele ei]]"],
+          ["a irmã dele / dela", "[[sora sa]]", "[[sora lui]], [[sora ei]]"],
+          ["os amigos dele / dela", "[[prietenii săi]]", "[[prietenii lui]], [[prietenii ei]]"],
+          ["as amigas dele / dela", "[[prietenele sale]]", "[[prietenele lui]], [[prietenele ei]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Ioana este acasă cu pisica ei.",
+        "source": "A Ioana está em casa com o gato dela."
+      },
+      {
+        "target": "Cartea lor este pe masă.",
+        "source": "O livro deles está em cima da mesa."
+      },
+      {
+        "target": "Mihai și colegii săi lucrează mult.",
+        "source": "O Mihai e os colegas dele trabalham muito."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Casa de el este mare.",
+        "right": "Casa lui este mare.",
+        "why": "«Dele» junta «de» e «ele». Em romeno, é uma só palavra: [[lui]]."
+      },
+      {
+        "wrong": "Sora său este aici.",
+        "right": "Sora sa este aici.",
+        "why": "[[Său]] concorda com o nome, e [[sora]] é feminino."
+      },
+      {
+        "wrong": "Lui frate este doctor.",
+        "right": "Fratele lui este doctor.",
+        "why": "O dono vem depois do nome, e o nome leva artigo, como em «**o** irmão **dele**»."
+      }
+    ]
+  },
+  {
+    "id": "a2-u02.g.mama-tata",
+    "title": "[[Mama mea]], [[tatăl meu]]: a mãe e o pai",
+    "summary": "«A minha mãe» é [[mama mea]] e «o meu pai» é [[tatăl meu]]. Quando falas dos teus pais, [[mama]] e [[tata]] sozinhos já querem dizer «a minha mãe» e «o meu pai».",
+    "explanation": [
+      "[[Tată]] tem duas formas com artigo. Com possessivo usa-se [[tatăl]]: [[tatăl meu]], [[tatăl tău]], [[tatăl ei]]. Sozinho, quando é o teu pai, diz-se [[tata]].",
+      "[[Mama]] serve para os dois casos: [[Mama este acasă]], [[Mama mea este acasă]].",
+      "Com os avós é igual: [[Bunica este la noi]] é «a minha avó está em nossa casa».",
+      "Sem artigo, [[mamă]] e [[tată]] servem para chamar: [[Mamă, unde ești?]] E também para dizer que alguém é mãe ou pai: [[Radu este tată]]."
+    ],
+    "comparison": "Nós fazemos o mesmo em casa: «a mãe» é a nossa, e ninguém pergunta de quem. Em romeno, isto vale também com pessoas de fora: [[Mama este acasă]], dito a um amigo, é «a minha mãe está em casa». E o pai muda: sozinho é [[tata]], com possessivo é [[tatăl]].",
+    "tables": [
+      {
+        "caption": "Com e sem possessivo",
+        "headers": ["Em português", "Em romeno"],
+        "rows": [
+          ["a mãe (a minha)", "[[mama]]"],
+          ["a minha mãe", "[[mama mea]]"],
+          ["a tua mãe", "[[mama ta]]"],
+          ["o pai (o meu)", "[[tata]]"],
+          ["o meu pai", "[[tatăl meu]]"],
+          ["o teu pai", "[[tatăl tău]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Tata doarme pe canapea.",
+        "source": "O pai está a dormir no sofá."
+      },
+      {
+        "target": "Tatăl meu are ochi căprui.",
+        "source": "O meu pai tem olhos castanhos."
+      },
+      {
+        "target": "Mama ta este foarte tânără.",
+        "source": "A tua mãe é muito jovem."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Tata meu lucrează la Porto.",
+        "right": "Tatăl meu lucrează la Porto.",
+        "why": "Com possessivo, «o pai» é [[tatăl]], com [[-l]]. [[Tata]] fica para quando está sozinho."
+      },
+      {
+        "wrong": "Tată este acasă.",
+        "right": "Tata este acasă.",
+        "why": "«**O** pai está em casa» tem artigo. [[Tată]] é só «pai»."
+      },
+      {
+        "wrong": "Mama meu este la spital.",
+        "right": "Mama mea este la spital.",
+        "why": "[[Mama]] é feminino: o possessivo é [[mea]], mesmo que quem fala seja um homem."
+      }
+    ]
+  }
+]

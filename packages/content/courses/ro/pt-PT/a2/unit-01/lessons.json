@@ -1,0 +1,551 @@
+[
+  {
+    "id": "a2-u01.l1",
+    "title": "A que horas acordas?",
+    "goal": "Dizer a que horas acordas e te deitas.",
+    "minutes": 11,
+    "steps": [
+      {
+        "id": "a2-u01.l1.s01",
+        "type": "vocab",
+        "items": ["a2-u01.v.a-se-trezi", "a2-u01.v.a-se-culca", "a2-u01.v.de-obicei"]
+      },
+      {
+        "id": "a2-u01.l1.s02",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.001"
+      },
+      {
+        "id": "a2-u01.l1.s03",
+        "type": "grammar",
+        "note": "a2-u01.g.reflexivos"
+      },
+      {
+        "id": "a2-u01.l1.s04",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.002"
+      },
+      {
+        "id": "a2-u01.l1.s05",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.003"
+      },
+      {
+        "id": "a2-u01.l1.s06",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.004"
+      },
+      {
+        "id": "a2-u01.l1.s07",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.005"
+      },
+      {
+        "id": "a2-u01.l1.s08",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.006"
+      },
+      {
+        "id": "a2-u01.l1.s09",
+        "type": "vocab",
+        "items": [
+          "a2-u01.v.a-se-imbraca",
+          "a2-u01.v.repede",
+          "a2-u01.v.mi-e-somn",
+          "a2-u01.v.a-se-odihni"
+        ]
+      },
+      {
+        "id": "a2-u01.l1.s10",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.007"
+      },
+      {
+        "id": "a2-u01.l1.s11",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.008"
+      },
+      {
+        "id": "a2-u01.l1.s12",
+        "type": "dialogue",
+        "dialogue": "a2-u01.d.acordar"
+      },
+      {
+        "id": "a2-u01.l1.s13",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.009"
+      },
+      {
+        "id": "a2-u01.l1.s14",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.010"
+      },
+      {
+        "id": "a2-u01.l1.s15",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.011"
+      },
+      {
+        "id": "a2-u01.l1.s16",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.012"
+      },
+      {
+        "id": "a2-u01.l1.s17",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.013"
+      },
+      {
+        "id": "a2-u01.l1.s18",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.014"
+      }
+    ]
+  },
+  {
+    "id": "a2-u01.l2",
+    "title": "Na casa de banho",
+    "goal": "Falar da higiene de todos os dias.",
+    "minutes": 9,
+    "steps": [
+      {
+        "id": "a2-u01.l2.s01",
+        "type": "vocab",
+        "items": ["a2-u01.v.a-se-spala", "a2-u01.v.dus", "a2-u01.v.sapun", "a2-u01.v.prosop"]
+      },
+      {
+        "id": "a2-u01.l2.s02",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.015"
+      },
+      {
+        "id": "a2-u01.l2.s03",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.016"
+      },
+      {
+        "id": "a2-u01.l2.s04",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.017"
+      },
+      {
+        "id": "a2-u01.l2.s05",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.018"
+      },
+      {
+        "id": "a2-u01.l2.s06",
+        "type": "vocab",
+        "items": [
+          "a2-u01.v.ma-spal-pe-dinti",
+          "a2-u01.v.pasta-de-dinti",
+          "a2-u01.v.periuta-de-dinti"
+        ]
+      },
+      {
+        "id": "a2-u01.l2.s07",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.019"
+      },
+      {
+        "id": "a2-u01.l2.s08",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.020"
+      },
+      {
+        "id": "a2-u01.l2.s09",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.021"
+      },
+      {
+        "id": "a2-u01.l2.s10",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.022"
+      },
+      {
+        "id": "a2-u01.l2.s11",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.023"
+      },
+      {
+        "id": "a2-u01.l2.s12",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.024"
+      },
+      {
+        "id": "a2-u01.l2.s13",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.025"
+      },
+      {
+        "id": "a2-u01.l2.s14",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.026"
+      },
+      {
+        "id": "a2-u01.l2.s15",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.027"
+      }
+    ]
+  },
+  {
+    "id": "a2-u01.l3",
+    "title": "Ao espelho",
+    "goal": "Contar como te arranjas de manhã, quando estás com pressa.",
+    "minutes": 11,
+    "steps": [
+      {
+        "id": "a2-u01.l3.s01",
+        "type": "vocab",
+        "items": ["a2-u01.v.a-se-scula", "a2-u01.v.a-alerga", "a2-u01.v.a-se-pieptana"]
+      },
+      {
+        "id": "a2-u01.l3.s02",
+        "type": "grammar",
+        "note": "a2-u01.g.trocas"
+      },
+      {
+        "id": "a2-u01.l3.s03",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.028"
+      },
+      {
+        "id": "a2-u01.l3.s04",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.029"
+      },
+      {
+        "id": "a2-u01.l3.s05",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.031"
+      },
+      {
+        "id": "a2-u01.l3.s06",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.030"
+      },
+      {
+        "id": "a2-u01.l3.s07",
+        "type": "vocab",
+        "items": ["a2-u01.v.oglinda", "a2-u01.v.sampon", "a2-u01.v.a-se-grabi"]
+      },
+      {
+        "id": "a2-u01.l3.s08",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.032"
+      },
+      {
+        "id": "a2-u01.l3.s09",
+        "type": "dialogue",
+        "dialogue": "a2-u01.d.pressa"
+      },
+      {
+        "id": "a2-u01.l3.s10",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.033"
+      },
+      {
+        "id": "a2-u01.l3.s11",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.034"
+      },
+      {
+        "id": "a2-u01.l3.s12",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.035"
+      },
+      {
+        "id": "a2-u01.l3.s13",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.036"
+      },
+      {
+        "id": "a2-u01.l3.s14",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.037"
+      },
+      {
+        "id": "a2-u01.l3.s15",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.038"
+      },
+      {
+        "id": "a2-u01.l3.s16",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.039"
+      },
+      {
+        "id": "a2-u01.l3.s17",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.040"
+      }
+    ]
+  },
+  {
+    "id": "a2-u01.l4",
+    "title": "Sempre, às vezes, nunca",
+    "goal": "Dizer com que frequência fazes uma coisa, e o que nunca fazes.",
+    "minutes": 11,
+    "steps": [
+      {
+        "id": "a2-u01.l4.s01",
+        "type": "vocab",
+        "items": ["a2-u01.v.intotdeauna", "a2-u01.v.uneori", "a2-u01.v.niciodata"]
+      },
+      {
+        "id": "a2-u01.l4.s02",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.041"
+      },
+      {
+        "id": "a2-u01.l4.s03",
+        "type": "vocab",
+        "items": ["a2-u01.v.nimeni", "a2-u01.v.nimic", "a2-u01.v.nici", "a2-u01.v.a-intarzia"]
+      },
+      {
+        "id": "a2-u01.l4.s04",
+        "type": "grammar",
+        "note": "a2-u01.g.dupla-negacao"
+      },
+      {
+        "id": "a2-u01.l4.s05",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.042"
+      },
+      {
+        "id": "a2-u01.l4.s06",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.043"
+      },
+      {
+        "id": "a2-u01.l4.s07",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.044"
+      },
+      {
+        "id": "a2-u01.l4.s08",
+        "type": "dialogue",
+        "dialogue": "a2-u01.d.nada"
+      },
+      {
+        "id": "a2-u01.l4.s09",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.045"
+      },
+      {
+        "id": "a2-u01.l4.s10",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.046"
+      },
+      {
+        "id": "a2-u01.l4.s11",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.047"
+      },
+      {
+        "id": "a2-u01.l4.s12",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.048"
+      },
+      {
+        "id": "a2-u01.l4.s13",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.049"
+      },
+      {
+        "id": "a2-u01.l4.s14",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.050"
+      },
+      {
+        "id": "a2-u01.l4.s15",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.051"
+      },
+      {
+        "id": "a2-u01.l4.s16",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.052"
+      },
+      {
+        "id": "a2-u01.l4.s17",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.053"
+      }
+    ]
+  },
+  {
+    "id": "a2-u01.l5",
+    "title": "Quantas vezes por semana?",
+    "goal": "Comparar os teus hábitos com os de outra pessoa.",
+    "minutes": 11,
+    "steps": [
+      {
+        "id": "a2-u01.l5.s01",
+        "type": "vocab",
+        "items": ["a2-u01.v.des", "a2-u01.v.rar", "a2-u01.v.o-data", "a2-u01.v.de-doua-ori"]
+      },
+      {
+        "id": "a2-u01.l5.s02",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.054"
+      },
+      {
+        "id": "a2-u01.l5.s03",
+        "type": "tip",
+        "title": "Às segundas, às terças…",
+        "body": "Já sabes que [[luni]] é «na segunda-feira», um dia certo. Para o que fazes todas as semanas, o dia leva artigo: [[lunea]] é «às segundas-feiras». Os outros são [[marțea]], [[miercurea]], [[joia]], [[vinerea]], [[sâmbăta]] e [[duminica]]. Também podes dizer [[în fiecare luni]]."
+      },
+      {
+        "id": "a2-u01.l5.s04",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.055"
+      },
+      {
+        "id": "a2-u01.l5.s05",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.056"
+      },
+      {
+        "id": "a2-u01.l5.s06",
+        "type": "vocab",
+        "items": ["a2-u01.v.a-se-uita", "a2-u01.v.iar"]
+      },
+      {
+        "id": "a2-u01.l5.s07",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.057"
+      },
+      {
+        "id": "a2-u01.l5.s08",
+        "type": "dialogue",
+        "dialogue": "a2-u01.d.habitos"
+      },
+      {
+        "id": "a2-u01.l5.s09",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.058"
+      },
+      {
+        "id": "a2-u01.l5.s10",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.059"
+      },
+      {
+        "id": "a2-u01.l5.s11",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.060"
+      },
+      {
+        "id": "a2-u01.l5.s12",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.061"
+      },
+      {
+        "id": "a2-u01.l5.s13",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.062"
+      },
+      {
+        "id": "a2-u01.l5.s14",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.063"
+      },
+      {
+        "id": "a2-u01.l5.s15",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.064"
+      },
+      {
+        "id": "a2-u01.l5.s16",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.065"
+      },
+      {
+        "id": "a2-u01.l5.s17",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.066"
+      }
+    ]
+  },
+  {
+    "id": "a2-u01.l6",
+    "title": "Um dia da tua semana",
+    "goal": "Contar um dia por ordem, do princípio ao fim, e escrevê-lo.",
+    "minutes": 12,
+    "steps": [
+      {
+        "id": "a2-u01.l6.s01",
+        "type": "vocab",
+        "items": ["a2-u01.v.dupa", "a2-u01.v.inainte-de", "a2-u01.v.pe-urma"]
+      },
+      {
+        "id": "a2-u01.l6.s02",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.067"
+      },
+      {
+        "id": "a2-u01.l6.s03",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.068"
+      },
+      {
+        "id": "a2-u01.l6.s04",
+        "type": "vocab",
+        "items": ["a2-u01.v.a-se-duce", "a2-u01.v.miezul-noptii"]
+      },
+      {
+        "id": "a2-u01.l6.s05",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.069"
+      },
+      {
+        "id": "a2-u01.l6.s06",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.070"
+      },
+      {
+        "id": "a2-u01.l6.s07",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.071"
+      },
+      {
+        "id": "a2-u01.l6.s08",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.072"
+      },
+      {
+        "id": "a2-u01.l6.s09",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.073"
+      },
+      {
+        "id": "a2-u01.l6.s10",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.074"
+      },
+      {
+        "id": "a2-u01.l6.s11",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.075"
+      },
+      {
+        "id": "a2-u01.l6.s12",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.076"
+      },
+      {
+        "id": "a2-u01.l6.s13",
+        "type": "tip",
+        "title": "Antes de escreveres",
+        "body": "Para contar um dia por ordem, junta duas ações com [[și]] e passa à seguinte com [[pe urmă]]. [[După]] e [[înainte de]] pedem um nome: [[după cină]], [[înainte de prânz]]. Varia o começo das frases: [[Lunea…]], [[La opt…]], [[Seara…]]"
+      },
+      {
+        "id": "a2-u01.l6.s14",
+        "type": "exercise",
+        "exercise": "a2-u01.ex.077"
+      }
+    ]
+  }
+]

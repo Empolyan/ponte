@@ -1,0 +1,198 @@
+[
+  {
+    "id": "a2-u03.g.perfeito",
+    "title": "[[Am lucrat]]: contar o que já aconteceu",
+    "summary": "Para contar o que se fez, usa-se [[am]], [[ai]], «[[a]]», [[am]], [[ați]], [[au]] e um particípio, que **nunca muda**: [[am lucrat]] é «trabalhei», e não «tenho trabalhado». Nos verbos em [[-a]] (mas não em [[-ea]]), o particípio acaba em [[-at]].",
+    "explanation": [
+      "A primeira palavra diz quem fez, e a segunda diz o que se fez. Fazem falta as duas: [[am mâncat]] é «comi».",
+      "[[Am]], [[ai]] e [[au]] são iguais às formas de [[a avea]], «ter». As outras três são mais curtas: «[[a]]» em vez de [[are]], [[am]] em vez de [[avem]], [[ați]] em vez de [[aveți]].",
+      "[[Am lucrat]] serve para [[eu]] e para [[noi]]. Se a conversa não mostrar de quem se fala, põe o pronome: [[noi am lucrat]]. E [[ați lucrat]] serve também para [[dumneavoastră]]: «o senhor trabalhou».",
+      "O particípio fica igual para um homem, uma mulher ou várias pessoas: [[Ana a lucrat]], [[ei au lucrat]]."
+    ],
+    "comparison": "Parece «**tenho trabalhado**», mas esse tempo fala de uma coisa que ainda se repete. O romeno diz com duas palavras o que nós dizemos com uma: «**trabalhei**», «trabalhaste», «trabalhou».",
+    "tables": [
+      {
+        "caption": "[[A lucra]] no passado",
+        "headers": ["Pessoa", "Em romeno", "Em português"],
+        "rows": [
+          ["[[eu]]", "[[am lucrat]]", "trabalhei"],
+          ["[[tu]]", "[[ai lucrat]]", "trabalhaste"],
+          ["[[el]], [[ea]]", "[[a lucrat]]", "trabalhou"],
+          ["[[noi]]", "[[am lucrat]]", "trabalhámos"],
+          ["[[voi]]", "[[ați lucrat]]", "vocês trabalharam"],
+          ["[[ei]], [[ele]]", "[[au lucrat]]", "trabalharam"]
+        ]
+      },
+      {
+        "caption": "Três formas não são as de «ter»",
+        "headers": ["Pessoa", "«Ter», agora", "No passado"],
+        "rows": [
+          ["[[el]], [[ea]]", "[[are]]", "[[a lucrat]]"],
+          ["[[noi]]", "[[avem]]", "[[am lucrat]]"],
+          ["[[voi]]", "[[aveți]]", "[[ați lucrat]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Luni am lucrat mult.",
+        "source": "Na segunda trabalhei muito."
+      },
+      {
+        "target": "Radu a lucrat până la nouă.",
+        "source": "O Radu trabalhou até às nove."
+      },
+      {
+        "target": "Ați lucrat și sâmbătă?",
+        "source": "Vocês trabalharam também no sábado?"
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Ana are lucrat ieri.",
+        "right": "Ana a lucrat ieri.",
+        "why": "«Ela tem» é [[are]], mas no passado é «[[a]]»."
+      },
+      {
+        "wrong": "Noi avem lucrat mult.",
+        "right": "Noi am lucrat mult.",
+        "why": "«Temos» é [[avem]], mas no passado, com [[noi]], é [[am]], tal como com [[eu]]."
+      },
+      {
+        "wrong": "Eu lucrat astăzi.",
+        "right": "Eu am lucrat astăzi.",
+        "why": "«Trabalhei» é uma só palavra. Em romeno são duas, e [[am]] não pode faltar."
+      }
+    ]
+  },
+  {
+    "id": "a2-u03.g.participio",
+    "title": "[[Citit]], [[făcut]], [[mers]]: o particípio",
+    "summary": "O infinitivo mostra a terminação: [[-a]] dá [[-at]], [[-i]] dá [[-it]], [[-î]] dá [[-ât]] e [[-ea]] dá quase sempre [[-ut]]. Os verbos em [[-e]] dividem-se: uns fazem [[-ut]], outros [[-s]] e alguns [[-t]]. Fora da regra ficam [[fost]], de [[a fi]], e [[știut]], de [[a ști]].",
+    "explanation": [
+      "Nos verbos em [[-e]], a terminação não se adivinha. Aprende cada um já com o particípio: [[a face]], [[făcut]]; [[a merge]], [[mers]].",
+      "O meio da palavra também pode mudar, sobretudo nos verbos em [[-ea]] e [[-e]]: [[a vedea]], [[văzut]]; [[a bea]], [[băut]].",
+      "Já conheces alguns particípios como adjetivos: [[ocupat]], [[deschis]], [[închis]]. Sozinhos, concordam com o nome. Com [[am]], [[ai]], «[[a]]», nunca mudam.",
+      "[[A fost]] é «foi» e «esteve». E [[am fost la Cluj]] tanto é «estive em Cluj» como «fui a Cluj»."
+    ],
+    "comparison": "É como «trabalh**ado**» e «dorm**ido**»: quase todos seguem a terminação do infinitivo. E os irregulares também são os do dia a dia, como «feito», «visto» e «posto».",
+    "tables": [
+      {
+        "caption": "Do infinitivo ao particípio",
+        "headers": ["Acaba em", "Particípio em", "Exemplo"],
+        "rows": [
+          ["[[-a]]", "[[-at]]", "[[a lucra]] → [[lucrat]]"],
+          ["[[-i]]", "[[-it]]", "[[a citi]] → [[citit]]"],
+          ["[[-î]]", "[[-ât]]", "[[a coborî]] → [[coborât]]"],
+          ["[[-ea]]", "[[-ut]]", "[[a vedea]] → [[văzut]]"],
+          ["[[-e]]", "[[-ut]]", "[[a face]] → [[făcut]]"],
+          ["[[-e]]", "[[-s]]; em alguns, [[-t]]", "[[a merge]] → [[mers]]"]
+        ]
+      },
+      {
+        "caption": "Fora da regra",
+        "headers": ["Infinitivo", "Particípio"],
+        "rows": [
+          ["[[a fi]]", "[[fost]]"],
+          ["[[a ști]]", "[[știut]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Ați văzut filmul?",
+        "source": "Vocês viram o filme?"
+      },
+      {
+        "target": "Radu a mers la spital.",
+        "source": "O Radu foi ao hospital."
+      },
+      {
+        "target": "Am fost la București.",
+        "source": "Fui a Bucareste."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Am făcit o prăjitură.",
+        "right": "Am făcut o prăjitură.",
+        "why": "[[A face]] acaba em [[-e]], e não em [[-i]]: o particípio é [[făcut]]."
+      },
+      {
+        "wrong": "Muzica a fostă bună.",
+        "right": "Muzica a fost bună.",
+        "why": "Só o adjetivo concorda com [[muzica]]. O particípio fica igual."
+      },
+      {
+        "wrong": "Ieri am mergut acasă.",
+        "right": "Ieri am mers acasă.",
+        "why": "[[A merge]] é dos verbos em [[-e]] que fazem [[-s]]."
+      }
+    ]
+  },
+  {
+    "id": "a2-u03.g.negacao",
+    "title": "[[N-am fost]], [[am mai fost]]: negar e dizer «já»",
+    "summary": "O [[nu]] vem antes de [[am]], [[ai]], «[[a]]»: [[nu am mers]] ou [[n-am mers]]. Entre [[am]] e o particípio cabem [[mai]], [[și]] e [[tot]]: [[am mai fost]]. [[Deja]], [[încă]] e [[niciodată]] ficam de fora: [[am mâncat deja]].",
+    "explanation": [
+      "[[N-am]] é [[nu am]] dito depressa. Ouve-se e escreve-se muito, e quer dizer o mesmo.",
+      "[[Ai mai fost aici?]] pergunta se já aconteceu antes. Na negativa, [[n-am mai fost]] é «não voltei a ir» ou «nunca lá tinha ido»: a conversa mostra qual.",
+      "[[Am și terminat]] é «já acabei», mais depressa do que se esperava. Se antes se falou de outra ação, também pode ser «e também acabei».",
+      "Com [[niciodată]], [[nimic]] e [[nimeni]], o [[nu]] continua a ser obrigatório: [[nimeni nu a venit]]."
+    ],
+    "comparison": "«**Não** fui» tem a mesma ordem: [[nu am fost]]. A diferença está no meio: nós não separamos «fui», mas o romeno abre espaço entre [[am]] e [[fost]] para [[mai]], [[și]] e [[tot]].",
+    "tables": [
+      {
+        "caption": "As duas maneiras de negar",
+        "headers": ["Pessoa", "Completa", "Curta"],
+        "rows": [
+          ["[[eu]], [[noi]]", "[[nu am mers]]", "[[n-am mers]]"],
+          ["[[tu]]", "[[nu ai mers]]", "[[n-ai mers]]"],
+          ["[[el]], [[ea]]", "[[nu a mers]]", "[[n-a mers]]"],
+          ["[[voi]]", "[[nu ați mers]]", "[[n-ați mers]]"],
+          ["[[ei]], [[ele]]", "[[nu au mers]]", "[[n-au mers]]"]
+        ]
+      },
+      {
+        "caption": "O que cabe no meio",
+        "headers": ["Palavra", "Exemplo", "Em português"],
+        "rows": [
+          ["[[mai]]", "[[Am mai fost aici.]]", "Já aqui estive antes."],
+          ["[[și]]", "[[Am și terminat.]]", "Já acabei."],
+          ["[[tot]]", "[[Am tot vorbit.]]", "Falei sem parar."]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Nimeni nu a venit.",
+        "source": "Não veio ninguém."
+      },
+      {
+        "target": "Ai mai fost aici?",
+        "source": "Já aqui estiveste antes?"
+      },
+      {
+        "target": "Ana a și plecat.",
+        "source": "A Ana já se foi embora."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Am nu dormit bine.",
+        "right": "Nu am dormit bine.",
+        "why": "O [[nu]] não cabe no meio: vem antes de [[am]], como em «**não** dormi»."
+      },
+      {
+        "wrong": "Am fost mai aici.",
+        "right": "Am mai fost aici.",
+        "why": "[[Mai]] fica entre [[am]] e o particípio."
+      },
+      {
+        "wrong": "Am văzut niciodată filmul.",
+        "right": "N-am văzut niciodată filmul.",
+        "why": "«**Nunca** vi» não tem «não», mas em romeno [[niciodată]] pede [[nu]]."
+      }
+    ]
+  }
+]

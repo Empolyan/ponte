@@ -2,7 +2,8 @@ import {
   BLANK_PATTERN,
   type Dialogue,
   type GrammarNote,
-  type SupportedExercise,
+  type NewForm,
+  type Exercise,
   type VocabItem,
 } from '@ponte/core';
 
@@ -12,7 +13,7 @@ const withGaps = (template: string) => template.replace(BLANK_PATTERN, '___');
 const options = (list: readonly { text: string }[]) => list.map(({ text }) => text).join(' / ');
 
 /** Texto do exercício para «Reportar erro», sem nada do que a pessoa respondeu. */
-export function exerciseText(exercise: SupportedExercise): string {
+export function exerciseText(exercise: Exercise): string {
   const lines = (): readonly string[] => {
     switch (exercise.type) {
       case 'multipleChoice':
@@ -39,9 +40,14 @@ export function exerciseText(exercise: SupportedExercise): string {
       case 'dictation':
       case 'speaking':
         return phrases([exercise.phrase]);
+      case 'freeWriting':
+        return [exercise.prompt, ...phrases([exercise.modelAnswer]), ...exercise.checklist];
       case 'listening':
+      case 'reading':
         return [
-          ...phrases(exercise.transcript),
+          ...(exercise.type === 'reading'
+            ? [exercise.title, ...phrases(exercise.paragraphs)]
+            : phrases(exercise.transcript)),
           ...exercise.questions.map(
             ({ question, options: list }) => `${question} ${options(list)}`,
           ),
@@ -57,6 +63,14 @@ export const vocabText = (items: readonly VocabItem[]) =>
       `${id}: ${target} = ${translations.join(', ')}`,
       ...phrases(examples),
       ...notes.map(({ text }) => text),
+    ])
+    .join('\n');
+
+export const formsText = (list: readonly { entry: NewForm; word: VocabItem }[]) =>
+  list
+    .flatMap(({ entry: { id, forms, examples }, word }) => [
+      `${id}: ${word.target} → ${Object.values(forms).join(', ')}`,
+      ...phrases(examples),
     ])
     .join('\n');
 

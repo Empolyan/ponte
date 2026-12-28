@@ -7,13 +7,70 @@
 | 2    | Design                     | Aprovada    |
 | 3    | Fatia vertical (unidade 1) | Aprovada    |
 | 4    | A1 completo                | Aprovada    |
-| 5    | Áudio                      | Em curso    |
-| 6    | A2 completo                | Por começar |
+| 5    | Áudio                      | Aprovada    |
+| 6    | A2 completo                | Em curso    |
 | 7    | B1 completo                | Por começar |
 | 8    | B2 completo                | Por começar |
 | 9    | Polimento final            | Por começar |
 
-## Fase 5 — Áudio (em curso)
+## Fase 6 — A2 completo (em curso)
+
+12 unidades, 72 lições, cerca de 460 palavras, 36 notas de gramática e o exame, como está no [currículo](CURRICULUM.md).
+
+O dono aprovou este plano a 27/12/2026, incluindo as duas propostas: ler e escrever textos curtos já no A2, e avisar quando um sinal muda a palavra.
+
+| Entrega | Conteúdo                                                                        | Estado      |
+| ------- | ------------------------------------------------------------------------------- | ----------- |
+| 1       | Preparar a app para um segundo nível; unidades 1 a 3 (rotina, família, passado) | Por aprovar |
+| 2       | Unidades 4 a 6 (férias, planos, tempo)                                          | Por começar |
+| 3       | Unidades 7 a 9 (médico, cozinha, compras)                                       | Por começar |
+| 4       | Unidades 10 a 12 (casa, aniversários, trabalho) e exame do A2                   | Por começar |
+
+Cada entrega segue o caminho do A1: escrever por ordem, duas leituras por revisores diferentes, teste como aluno, sons com o acento verificado, e publicação só com o sim do dono.
+
+### Entrega 1 (por aprovar)
+
+Está pronta neste computador, com todas as verificações a passar. Ainda não foi publicada.
+
+Para publicar, com o sim do dono: a Release `audio-ro-a2-401db265` com os sons, e depois o PR da branch `fase-6-a2`.
+
+**Feito**
+
+- Unidades 1 a 3 do A2: «În fiecare dimineață», «Ai mei» e «Ce ai făcut ieri?». São 114 palavras, 34 formas novas de palavras do A1, 18 lições, 9 notas, 12 diálogos e 298 exercícios, com revisão e teste em cada uma. Dois revisores leram cada unidade, um depois do outro (`content-audit/a2-u01.md` a `a2-u03.md`).
+- Todos os sons das três unidades: 945 ficheiros, 10,6 MB. O acento foi comparado com o dexonline: a voz errava em 31 palavras, que ficaram corrigidas, e _weekend_ lê-se agora à inglesa.
+- **Formas novas de palavras antigas:** a unidade 3 junta _lucrat_ à palavra _a lucra_, que é do A1. A ficha só mostra a forma depois de a pessoa a aprender (ADR-030).
+- **Ler e escrever textos curtos:** textos com perguntas e, no fim de cada unidade, um texto para escrever. A app não o corrige: mostra um exemplo e uma lista para comparar (ADR-028).
+- **Sinais que mudam a palavra:** _fata_ em vez de _fată_ continua a contar como acerto, mas a app diz que ficou escrita outra forma, e qual (ADR-029).
+- **Dois níveis:** em «Palavras» escolhe-se primeiro o nível e depois a unidade. As fichas e a gramática dizem «A2 · Unidade 1».
+- **Tabelas de verbos:** escrever _eu am lucrat_ numa linha que já diz _eu_ passa a contar como certo, em todo o curso.
+- Corrigido: quem acabava tudo o que há do A2 sem ter feito o exame do A1 deixava de ver o A2 no Início. E um link para uma lição nova, aberto na versão antiga da app, passa a oferecer a atualização.
+- **Arranque:** com 24 unidades começadas, a app abre em 1,2 a 1,5 s num telemóvel lento simulado. Não foi preciso mexer.
+- Cada unidade feita do princípio ao fim pelo `tester`, como aluno, com os reparos importantes corrigidos.
+
+**Como testar** (depois de publicada)
+
+1. Se ainda não acabaste o A1, abre diretamente `/ponte/lesson/a2-u01.l1` (ou `a2-u02.l1`, `a2-u03.l1`).
+2. Na unidade 1, lê a nota das vogais que mudam (lição 3). É a mais difícil das nove: percebe-se?
+3. Na unidade 1, faz a lição 6. No fim, escreve o texto e toca em «Comparar». A lista ajuda-te a encontrar erros teus?
+4. Numa tradução para romeno, escreve uma palavra sem o sinal, como _oglinda_ em vez de _oglindă_. A app deve dizer que também existe, e o que é.
+5. Na unidade 3, faz a lição 2. O passo com seis verbos é comprido de mais?
+6. Depois, em «Palavras», procura «lucra»: a ficha deve mostrar o particípio.
+7. Ouve um diálogo de cada unidade, normal e devagar.
+
+**Limites conhecidos**
+
+- Nunca se testou num telemóvel real com o teclado aberto, num iPhone, num APK instalado nem com leitor de ecrã.
+- O aviso do sinal só conhece as palavras do curso: _roman_ em vez de _român_ continua sem aviso.
+- Uma resposta certa diferente da principal só se ouve com a voz do dispositivo.
+- Ninguém ouviu ainda os sons do A2: só se comparou o acento.
+- Se recarregares a página enquanto comparas o teu texto com o exemplo, a lição segue em frente e o texto perde-se.
+
+**Currículo**
+
+- 10 das 220 palavras-chave do A2 já foram ensinadas no A1 (_a cumpăra, a termina, a pleca, a ajunge, a aștepta, ocupat, concert, zahăr, mesaj, program_). Passam a revisão e dão lugar a outras.
+- A unidade 11 é a mais densa: três notas difíceis e 40 palavras. Se não couber em seis lições, tiram-se palavras e não prática.
+
+## Fase 5 — Áudio (aprovada)
 
 **O que se sabe** (confirmado a 2026-12-26)
 

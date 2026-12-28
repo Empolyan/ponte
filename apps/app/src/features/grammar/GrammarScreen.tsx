@@ -9,6 +9,7 @@ import { TextField } from '../../components/TextField.tsx';
 import { useCourseLanguage } from '../../components/courseLanguage.ts';
 import { EmptyState } from '../../components/EmptyState.tsx';
 import { learnedIds } from '../course/learned.ts';
+import { usePathLabels } from '../course/usePathLabels.ts';
 import { useOpenUnits, useProgress } from '../progress/progress.ts';
 import { matches } from '../search/matches.ts';
 import { ScreenHeader } from '../shell/ScreenHeader.tsx';
@@ -27,14 +28,13 @@ export function GrammarScreen() {
   const language = useCourseLanguage();
   const open = useOpenUnits();
   const progress = useProgress();
+  const pathLabels = usePathLabels();
   const [query, setQuery] = useState('');
   // Só o que já apareceu nas lições.
   const seen = useMemo(() => {
     const ids = learnedIds(open, progress, language);
     return open.flatMap(({ ref, unit }) =>
-      unit.grammar
-        .filter(({ id }) => ids.has(id))
-        .map((note) => ({ note, unitNumber: ref.number })),
+      unit.grammar.filter(({ id }) => ids.has(id)).map((note) => ({ note, unit: ref })),
     );
   }, [open, progress, language]);
   const notes = seen.filter(({ note }) => matches(query, searchable(note)));
@@ -57,7 +57,7 @@ export function GrammarScreen() {
         </p>
         {notes.length > 0 && (
           <ul className="border-ink border-t-2">
-            {notes.map(({ note, unitNumber }) => (
+            {notes.map(({ note, unit }) => (
               <li key={note.id} className="border-rule border-b">
                 <Link
                   to="/grammar/$noteId"
@@ -68,9 +68,7 @@ export function GrammarScreen() {
                     <span className="text-title font-strong">
                       <RichText text={note.title} isStrong />
                     </span>{' '}
-                    <span className="text-note text-ink-soft">
-                      {i18n._('unit.number', { number: unitNumber })}
-                    </span>
+                    <span className="text-note text-ink-soft">{pathLabels.unit(unit)}</span>
                   </span>{' '}
                   <span className="text-ink-soft">
                     <RichText text={note.summary} />

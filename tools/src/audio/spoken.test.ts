@@ -28,6 +28,13 @@ describe('spokenTexts', () => {
     ]);
   });
 
+  it('lê as formas novas de palavras antigas, uma a uma, e os exemplos', () => {
+    const newForms = [
+      { forms: { plural: 'bune', feminine: 'bună' }, examples: [phrase('Sunt bune.')] },
+    ];
+    expect(spokenTexts({ ...unit(), newForms }).slice(4, 6)).toEqual(['bune', 'Sunt bune.']);
+  });
+
   it('lê a resposta certa de uma escolha, e o enunciado só se for na língua-alvo', () => {
     const options = [
       { id: 'a', text: 'noapte', correct: false },
@@ -55,6 +62,25 @@ describe('spokenTexts', () => {
       'Eu sunt bine.',
     ]);
     expect(spokenIn({ ...exercise, direction: 'targetToSource', answers })).toEqual(['Eu vin.']);
+  });
+
+  it('lê um texto parágrafo a parágrafo, e a resposta-modelo de um texto livre', () => {
+    const paragraphs = [phrase('Caut o casă.'), phrase('Sunați-mă!')];
+    expect(
+      spokenIn({ ...base, id: 'e', type: 'reading', title: 'Anúncio', paragraphs, questions: [] }),
+    ).toEqual(['Caut o casă.', 'Sunați-mă!']);
+    expect(
+      spokenIn({
+        ...base,
+        id: 'e',
+        type: 'freeWriting',
+        prompt: 'escreve',
+        minWords: 1,
+        maxWords: 9,
+        modelAnswer: phrase('Mă trezesc devreme.'),
+        checklist: ['um', 'dois'],
+      }),
+    ).toEqual(['Mă trezesc devreme.']);
   });
 
   it('preenche as lacunas e lê uma linha de cada vez', () => {

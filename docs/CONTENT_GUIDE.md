@@ -86,6 +86,22 @@ Só se escreve a pronúncia quando surpreende um português, no máximo uma vez 
 }
 ```
 
+### Formas novas de palavras já ensinadas
+
+Quando uma unidade ensina uma forma nova de uma palavra antiga (o particípio de _a lucra_), a palavra não se repete. A forma entra em `newForms`, no `unit.json`, e aparece num passo `forms`, até 6 de cada vez, logo a seguir à nota que a explica:
+
+```json
+{
+  "id": "a2-u03.f.a-lucra",
+  "item": "a1-u06.v.a-lucra",
+  "forms": { "participle": "lucrat" },
+  "marks": { "participle": "lucr[at]" },
+  "examples": [{ "target": "Am lucrat ieri.", "source": "Trabalhei ontem." }]
+}
+```
+
+Só conta como ensinada depois desse passo. Cada uma pratica-se em pelo menos um exercício fora do teste, com a palavra antiga em `trains`. As palavras novas da unidade trazem logo todas as formas que a unidade ensina, em `forms`.
+
 ## 5. Gramática
 
 Uma nota ensina **uma** ideia, por esta ordem:
@@ -138,6 +154,12 @@ Todas as palavras romenas dos exercícios, exemplos e diálogos têm de já ter 
 - respostas aceites além da primeira, porque só o aluno as escreve;
 - alternativas erradas parecidas com uma palavra já ensinada (`casăle`, `Ma`);
 - formas e sons que uma nota de gramática já mostrou (`[[ghe]]`), mas só dentro de explicações.
+
+### Textos para ler e escrever (a partir do A2)
+
+- **`reading`**: um texto de 30 a 70 palavras no A2 (anúncio, mensagem, publicação, receita), dividido em parágrafos com tradução, e 2 a 4 perguntas. O `title` está em português e diz que texto é. As perguntas obrigam a ler o texto, e não se respondem só com o que se sabe do mundo. As opções não copiam a frase do texto palavra por palavra.
+- **`freeWriting`**: o `prompt` diz a quem se escreve e o que contar, em dois ou três pontos. A `modelAnswer` só usa o que já se ensinou, fica dentro do número de palavras pedido e soa como uma pessoa a escrever. A `checklist` tem 3 a 5 pontos que o aluno consegue confirmar sozinho: «Pus o pronome antes do verbo», e não «Escrevi bem».
+- Ninguém corrige um texto livre: não entra em testes nem exames e não conta como prática de uma palavra. Um por unidade chega, na última lição.
 
 ## 7. Tamanho
 

@@ -1,4 +1,4 @@
-import type { SupportedExercise } from '../answers/gradeExercise.ts';
+import type { Exercise } from '../schemas/exercise.ts';
 import type { VocabItem } from '../schemas/content.ts';
 
 const SUFFIX = '.auto-recall';
@@ -15,7 +15,7 @@ export const recalledVocabId = (exerciseId: string) =>
  * sinónimos: sem ela, podia dar-se como errada uma resposta certa. Uma escolha múltipla não serve,
  * porque nada garante que as traduções de outras palavras não servem também.
  */
-export function recallExercise(item: VocabItem): SupportedExercise {
+export function recallExercise(item: VocabItem): Exercise {
   const translation = item.translations.join(' / ');
   return {
     id: recallExerciseId(item.id),

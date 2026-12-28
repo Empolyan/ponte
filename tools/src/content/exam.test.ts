@@ -65,17 +65,37 @@ describe('checkExam', () => {
     expect(problems(makeExam())).toEqual([]);
   });
 
-  it('recusa um tipo que o motor ainda não corrige', () => {
-    const reading = {
-      id: 'a1.exam.ex.0',
+  const common = {
+    id: 'a1.exam.ex.0',
+    trains: { vocab: trained, grammar: [] },
+    explanation: 'explicação',
+  };
+
+  it('recusa um texto livre, que não tem nota', () => {
+    const writing: Exercise = {
+      ...common,
+      type: 'freeWriting',
+      prompt: 'escreve',
+      minWords: 1,
+      maxWords: 9,
+      modelAnswer: { target: 'Un text.', source: 'Um texto.' },
+      checklist: ['um', 'dois'],
+    };
+    expect(problems(withFirst(writing))).toEqual([expect.stringContaining('não tem nota')]);
+  });
+
+  it('aceita um texto com perguntas, desde que seja novo', () => {
+    const reading = (target: string): Exercise => ({
+      ...common,
       type: 'reading',
-      trains: { vocab: trained, grammar: [] },
-      explanation: 'explicação',
       title: 'texto',
-      paragraphs: [{ target: 'Un text.', source: 'Um texto.' }],
+      paragraphs: [{ target, source: 'Um texto.' }],
       questions: [],
-    } as unknown as Exercise;
-    expect(problems(withFirst(reading))).toEqual([expect.stringContaining('"reading"')]);
+    });
+    expect(problems(withFirst(reading('Un text care nu este în curs.')))).toEqual([]);
+    expect(problems(withFirst(reading('Eu merg la gară cu Ana!')))).toEqual([
+      expect.stringContaining('já aparece na unidade'),
+    ]);
   });
 
   it('conta só o que dá nota', () => {

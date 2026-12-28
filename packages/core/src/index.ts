@@ -17,6 +17,7 @@ export {
   type WritingLanguage,
   type WrittenGrade,
 } from './answers/gradeWritten.ts';
+export { findOtherWord, type OtherWord } from './answers/otherWord.ts';
 export type { WordDifference } from './answers/differences.ts';
 export { expandVariants } from './answers/variants.ts';
 export * from './answers/gradeExercise.ts';
@@ -56,6 +57,7 @@ export {
 } from './progress/progress.ts';
 export { dayOf, minutesByDay, studyDays } from './progress/calendar.ts';
 export * from './progress/path.ts';
+export { wordsWithForms } from './progress/words.ts';
 export {
   buildAgenda,
   dueItems,

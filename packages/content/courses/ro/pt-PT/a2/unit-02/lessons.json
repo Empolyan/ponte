@@ -1,0 +1,542 @@
+[
+  {
+    "id": "a2-u02.l1",
+    "title": "O meu irmão, a tua irmã",
+    "goal": "Dizer de quem é uma coisa e falar dos teus pais e tios.",
+    "minutes": 11,
+    "steps": [
+      {
+        "id": "a2-u02.l1.s01",
+        "type": "vocab",
+        "items": ["a2-u02.v.meu", "a2-u02.v.tau"]
+      },
+      {
+        "id": "a2-u02.l1.s02",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.001"
+      },
+      {
+        "id": "a2-u02.l1.s03",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.002"
+      },
+      {
+        "id": "a2-u02.l1.s04",
+        "type": "vocab",
+        "items": ["a2-u02.v.nostru", "a2-u02.v.vostru"]
+      },
+      {
+        "id": "a2-u02.l1.s05",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.003"
+      },
+      {
+        "id": "a2-u02.l1.s06",
+        "type": "grammar",
+        "note": "a2-u02.g.possessivos"
+      },
+      {
+        "id": "a2-u02.l1.s07",
+        "type": "forms",
+        "items": ["a2-u02.f.prieten"]
+      },
+      {
+        "id": "a2-u02.l1.s08",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.004"
+      },
+      {
+        "id": "a2-u02.l1.s09",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.005"
+      },
+      {
+        "id": "a2-u02.l1.s10",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.006"
+      },
+      {
+        "id": "a2-u02.l1.s11",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.007"
+      },
+      {
+        "id": "a2-u02.l1.s12",
+        "type": "vocab",
+        "items": ["a2-u02.v.parinti", "a2-u02.v.unchi", "a2-u02.v.matusa"]
+      },
+      {
+        "id": "a2-u02.l1.s13",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.008"
+      },
+      {
+        "id": "a2-u02.l1.s14",
+        "type": "dialogue",
+        "dialogue": "a2-u02.d.fotografia"
+      },
+      {
+        "id": "a2-u02.l1.s15",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.009"
+      },
+      {
+        "id": "a2-u02.l1.s16",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.010"
+      },
+      {
+        "id": "a2-u02.l1.s17",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.011"
+      },
+      {
+        "id": "a2-u02.l1.s18",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.012"
+      },
+      {
+        "id": "a2-u02.l1.s19",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.013"
+      }
+    ]
+  },
+  {
+    "id": "a2-u02.l2",
+    "title": "Primos, avós e sobrinhos",
+    "goal": "Falar da família toda, no singular e no plural.",
+    "minutes": 11,
+    "steps": [
+      {
+        "id": "a2-u02.l2.s01",
+        "type": "forms",
+        "items": [
+          "a2-u02.f.frate",
+          "a2-u02.f.sora",
+          "a2-u02.f.coleg",
+          "a2-u02.f.copil",
+          "a2-u02.f.bunic"
+        ]
+      },
+      {
+        "id": "a2-u02.l2.s02",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.014"
+      },
+      {
+        "id": "a2-u02.l2.s03",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.015"
+      },
+      {
+        "id": "a2-u02.l2.s04",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.016"
+      },
+      {
+        "id": "a2-u02.l2.s05",
+        "type": "vocab",
+        "items": ["a2-u02.v.var", "a2-u02.v.verisoara", "a2-u02.v.nepot", "a2-u02.v.nepoata"]
+      },
+      {
+        "id": "a2-u02.l2.s06",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.017"
+      },
+      {
+        "id": "a2-u02.l2.s07",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.018"
+      },
+      {
+        "id": "a2-u02.l2.s08",
+        "type": "dialogue",
+        "dialogue": "a2-u02.d.primos"
+      },
+      {
+        "id": "a2-u02.l2.s09",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.019"
+      },
+      {
+        "id": "a2-u02.l2.s10",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.020"
+      },
+      {
+        "id": "a2-u02.l2.s11",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.021"
+      },
+      {
+        "id": "a2-u02.l2.s12",
+        "type": "vocab",
+        "items": ["a2-u02.v.fiu", "a2-u02.v.fiica"]
+      },
+      {
+        "id": "a2-u02.l2.s13",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.022"
+      },
+      {
+        "id": "a2-u02.l2.s14",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.023"
+      },
+      {
+        "id": "a2-u02.l2.s15",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.024"
+      },
+      {
+        "id": "a2-u02.l2.s16",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.025"
+      },
+      {
+        "id": "a2-u02.l2.s17",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.026"
+      }
+    ]
+  },
+  {
+    "id": "a2-u02.l3",
+    "title": "A casa dele, a casa dela",
+    "goal": "Dizer que uma coisa é dele, dela ou deles, e com quem alguém é parecido.",
+    "minutes": 11,
+    "steps": [
+      {
+        "id": "a2-u02.l3.s01",
+        "type": "vocab",
+        "items": ["a2-u02.v.lui", "a2-u02.v.ei", "a2-u02.v.lor", "a2-u02.v.sau"]
+      },
+      {
+        "id": "a2-u02.l3.s02",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.027"
+      },
+      {
+        "id": "a2-u02.l3.s03",
+        "type": "grammar",
+        "note": "a2-u02.g.dele"
+      },
+      {
+        "id": "a2-u02.l3.s04",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.028"
+      },
+      {
+        "id": "a2-u02.l3.s05",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.029"
+      },
+      {
+        "id": "a2-u02.l3.s06",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.030"
+      },
+      {
+        "id": "a2-u02.l3.s07",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.031"
+      },
+      {
+        "id": "a2-u02.l3.s08",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.032"
+      },
+      {
+        "id": "a2-u02.l3.s09",
+        "type": "vocab",
+        "items": ["a2-u02.v.a-semana"]
+      },
+      {
+        "id": "a2-u02.l3.s10",
+        "type": "dialogue",
+        "dialogue": "a2-u02.d.irmaos"
+      },
+      {
+        "id": "a2-u02.l3.s11",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.033"
+      },
+      {
+        "id": "a2-u02.l3.s12",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.034"
+      },
+      {
+        "id": "a2-u02.l3.s13",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.035"
+      },
+      {
+        "id": "a2-u02.l3.s14",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.036"
+      },
+      {
+        "id": "a2-u02.l3.s15",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.037"
+      },
+      {
+        "id": "a2-u02.l3.s16",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.038"
+      }
+    ]
+  },
+  {
+    "id": "a2-u02.l4",
+    "title": "Alto, baixo, louro, moreno",
+    "goal": "Dizer como é uma pessoa, da altura ao cabelo.",
+    "minutes": 9,
+    "steps": [
+      {
+        "id": "a2-u02.l4.s01",
+        "type": "vocab",
+        "items": ["a2-u02.v.cum-arata", "a2-u02.v.inalt", "a2-u02.v.scund"]
+      },
+      {
+        "id": "a2-u02.l4.s02",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.039"
+      },
+      {
+        "id": "a2-u02.l4.s03",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.040"
+      },
+      {
+        "id": "a2-u02.l4.s04",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.041"
+      },
+      {
+        "id": "a2-u02.l4.s05",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.042"
+      },
+      {
+        "id": "a2-u02.l4.s06",
+        "type": "vocab",
+        "items": ["a2-u02.v.blond", "a2-u02.v.brunet", "a2-u02.v.par", "a2-u02.v.ochi"]
+      },
+      {
+        "id": "a2-u02.l4.s07",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.043"
+      },
+      {
+        "id": "a2-u02.l4.s08",
+        "type": "dialogue",
+        "dialogue": "a2-u02.d.estacao"
+      },
+      {
+        "id": "a2-u02.l4.s09",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.044"
+      },
+      {
+        "id": "a2-u02.l4.s10",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.045"
+      },
+      {
+        "id": "a2-u02.l4.s11",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.046"
+      },
+      {
+        "id": "a2-u02.l4.s12",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.047"
+      },
+      {
+        "id": "a2-u02.l4.s13",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.048"
+      },
+      {
+        "id": "a2-u02.l4.s14",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.049"
+      }
+    ]
+  },
+  {
+    "id": "a2-u02.l5",
+    "title": "Olhos azuis, cabelo preto",
+    "goal": "Dizer a cor dos olhos, como é o cabelo e se alguém é jovem ou velho.",
+    "minutes": 11,
+    "steps": [
+      {
+        "id": "a2-u02.l5.s01",
+        "type": "vocab",
+        "items": ["a2-u02.v.negru", "a2-u02.v.albastru", "a2-u02.v.caprui", "a2-u02.v.lung"]
+      },
+      {
+        "id": "a2-u02.l5.s02",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.050"
+      },
+      {
+        "id": "a2-u02.l5.s03",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.051"
+      },
+      {
+        "id": "a2-u02.l5.s04",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.052"
+      },
+      {
+        "id": "a2-u02.l5.s05",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.053"
+      },
+      {
+        "id": "a2-u02.l5.s06",
+        "type": "vocab",
+        "items": ["a2-u02.v.scurt", "a2-u02.v.tanar", "a2-u02.v.batran"]
+      },
+      {
+        "id": "a2-u02.l5.s07",
+        "type": "grammar",
+        "note": "a2-u02.g.mama-tata"
+      },
+      {
+        "id": "a2-u02.l5.s08",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.054"
+      },
+      {
+        "id": "a2-u02.l5.s09",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.055"
+      },
+      {
+        "id": "a2-u02.l5.s10",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.056"
+      },
+      {
+        "id": "a2-u02.l5.s11",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.057"
+      },
+      {
+        "id": "a2-u02.l5.s12",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.058"
+      },
+      {
+        "id": "a2-u02.l5.s13",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.059"
+      },
+      {
+        "id": "a2-u02.l5.s14",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.060"
+      },
+      {
+        "id": "a2-u02.l5.s15",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.061"
+      },
+      {
+        "id": "a2-u02.l5.s16",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.062"
+      }
+    ]
+  },
+  {
+    "id": "a2-u02.l6",
+    "title": "Simpático, mas preguiçoso",
+    "goal": "Falar da maneira de ser e apresentar uma pessoa de quem gostas.",
+    "minutes": 12,
+    "steps": [
+      {
+        "id": "a2-u02.l6.s01",
+        "type": "vocab",
+        "items": ["a2-u02.v.vesel", "a2-u02.v.harnic", "a2-u02.v.lenes"]
+      },
+      {
+        "id": "a2-u02.l6.s02",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.063"
+      },
+      {
+        "id": "a2-u02.l6.s03",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.064"
+      },
+      {
+        "id": "a2-u02.l6.s04",
+        "type": "vocab",
+        "items": ["a2-u02.v.politicos", "a2-u02.v.simpatic", "a2-u02.v.destept"]
+      },
+      {
+        "id": "a2-u02.l6.s05",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.065"
+      },
+      {
+        "id": "a2-u02.l6.s06",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.066"
+      },
+      {
+        "id": "a2-u02.l6.s07",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.067"
+      },
+      {
+        "id": "a2-u02.l6.s08",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.068"
+      },
+      {
+        "id": "a2-u02.l6.s09",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.069"
+      },
+      {
+        "id": "a2-u02.l6.s10",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.070"
+      },
+      {
+        "id": "a2-u02.l6.s11",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.071"
+      },
+      {
+        "id": "a2-u02.l6.s12",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.072"
+      },
+      {
+        "id": "a2-u02.l6.s13",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.073"
+      },
+      {
+        "id": "a2-u02.l6.s14",
+        "type": "tip",
+        "title": "Antes de escreveres",
+        "body": "Vai por partes: quem é ([[verișoara mea]]), como é de aspeto ([[este…]], [[are ochi…]]) e que maneira de ser tem. Junta as frases com [[și]], [[dar]] ou [[pentru că]]. Para «gosto dela», não uses [[îmi place]]: com uma pessoa, soa muitas vezes a atração. Mostra antes como ela é: [[este foarte simpatică]]."
+      },
+      {
+        "id": "a2-u02.l6.s15",
+        "type": "exercise",
+        "exercise": "a2-u02.ex.074"
+      }
+    ]
+  }
+]

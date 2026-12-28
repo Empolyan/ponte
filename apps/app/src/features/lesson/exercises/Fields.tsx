@@ -93,6 +93,8 @@ export function Inflection({ exercise }: { exercise: ExerciseOf<'inflection'> })
   const { grade } = useStep();
   const { type, lemma, instruction, cells } = exercise;
   const { texts, setText, isComplete, isPartial, enterKeyHint } = useDraft(exercise, cells.length);
+  // Várias palavras, uma por campo: os campos já as dizem, e em grande empurravam-nos para fora do ecrã.
+  const isList = lemma === cells.map(({ label }) => label).join(', ');
   return (
     <ExerciseFrame
       exercise={exercise}
@@ -107,9 +109,13 @@ export function Inflection({ exercise }: { exercise: ExerciseOf<'inflection'> })
         }) ?? null
       }
     >
-      <div className="my-auto py-4">
-        <TargetText as="p" size="word" text={lemma} />
-      </div>
+      {isList ? (
+        <div className="pt-6" />
+      ) : (
+        <div className="my-auto py-4">
+          <TargetText as="p" size="word" text={lemma} />
+        </div>
+      )}
       {grade ? (
         <FieldResults
           label={i18n._('feedback.fields')}

@@ -1,5 +1,6 @@
 import type { z } from 'zod';
-import type { ExerciseResponse, SupportedExercise } from '../answers/gradeExercise.ts';
+import type { ExerciseResponse } from '../answers/gradeExercise.ts';
+import type { Exercise } from '../schemas/exercise.ts';
 import type { Progress } from '../progress/progress.ts';
 import { levelExamSchema, unitSchema, type LevelExam, type Unit } from '../schemas/content.ts';
 import type { SessionPlan } from '../session/plan.ts';
@@ -214,7 +215,7 @@ export function examData(): z.input<typeof levelExamSchema> {
 export const makeExam = (): LevelExam => levelExamSchema.parse(examData());
 
 /** Resposta certa, ou errada, a um exercício. */
-export function respond(exercise: SupportedExercise, isRight: boolean): ExerciseResponse {
+export function respond(exercise: Exercise, isRight: boolean): ExerciseResponse {
   const no = 'zzz';
   switch (exercise.type) {
     case 'matchPairs':
@@ -261,7 +262,7 @@ export function respond(exercise: SupportedExercise, isRight: boolean): Exercise
 export function runSession(
   plan: SessionPlan,
   start: number,
-  isRight: (exercise: SupportedExercise, now: number) => boolean = () => true,
+  isRight: (exercise: Exercise, now: number) => boolean = () => true,
 ): Session {
   let session = startSession(plan, { now: start, seed: 1 });
   let now = start;

@@ -40,6 +40,9 @@ export function createKnown(targetLocale: string, sourceLocale: string) {
         for (const translation of item.translations) add(translation, item.target, item.id);
         for (const { source, target } of item.examples) add(source, target, item.id);
       }
+      for (const { id, examples } of unit.newForms) {
+        for (const { source, target } of examples) add(source, target, id);
+      }
       for (const note of unit.grammar) {
         for (const { source, target } of note.examples) add(source, target, note.id);
       }
@@ -61,6 +64,9 @@ export function createKnown(targetLocale: string, sourceLocale: string) {
             break;
           case 'listening':
             for (const { source, target } of exercise.transcript) add(source, target, exercise.id);
+            break;
+          case 'reading':
+            for (const { source, target } of exercise.paragraphs) add(source, target, exercise.id);
             break;
           case 'wordBank':
             add(exercise.prompt, exercise.sentence, exercise.id);

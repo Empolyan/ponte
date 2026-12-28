@@ -135,6 +135,18 @@ describe('onde está o erro', () => {
     expect(within(status).getByText('o', { selector: '[lang="ro"]' })).toBeInTheDocument();
   });
 
+  it('uma palavra que falhou duas vezes diz-se uma vez', async () => {
+    const unit = testUnit('toTarget');
+    const answers = ['Radu se grăbește și nu se piaptănă.'];
+    const exercises = unit.exercises.map((exercise) =>
+      exercise.id === samples.toTarget.id ? { ...samples.toTarget, answers } : exercise,
+    );
+    await renderLesson({ ...unit, exercises });
+    await type('A tua resposta', 'radu grăbește și nu piaptănă{Enter}');
+    expect(marked()).toEqual(['se', 'se']);
+    expect(result()).toHaveTextContent('Repara em: se.');
+  });
+
   it('serve ao português, com as palavras seguidas num só destaque', async () => {
     await renderLesson(testUnit('toSource'));
     await type('A tua resposta', 'eu tenho irmã{Enter}');
@@ -377,6 +389,97 @@ describe('pares só com o teclado', () => {
   });
 });
 
+describe('ler um texto', () => {
+  it('mostra o texto e, só depois de responder, a tradução', async () => {
+    await renderLesson(testUnit('reading'));
+    expect(heading('Lê o texto e responde.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Um anúncio na escada' })).toBeVisible();
+    expect(screen.getByText('Caut o cameră.').closest('[lang]')).toHaveAttribute('lang', 'ro');
+    expect(screen.queryByText('Procuro um quarto.')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Verificar' })).toBeDisabled();
+    await choose('Um carro');
+    await press('Verificar');
+    expect(verdict('Ainda não.')).toBeVisible();
+    expect(screen.getByText('Procuro um quarto.')).toHaveAttribute('lang', 'pt-PT');
+    expect(screen.getByRole('radio', { name: 'Um quarto certa' })).toBeInTheDocument();
+    expect(report().texto).toContain('Caut o cameră. = Procuro um quarto.');
+  });
+
+  it('também funciona sem som', async () => {
+    synth.voices = [];
+    await renderLesson(testUnit('reading'));
+    await choose('Um quarto');
+    await press('Verificar');
+    expect(verdict('Certo.')).toBeVisible();
+  });
+});
+
+describe('escrever um texto', () => {
+  const field = () => screen.getByRole<HTMLTextAreaElement>('textbox');
+
+  it('conta as palavras e compara com a resposta-modelo, sem dizer certo nem errado', async () => {
+    const { store } = await renderLesson(testUnit('freeWriting', 'chooseForm'));
+    expect(heading('Escreve um texto em romeno.')).toBeInTheDocument();
+    expect(screen.getByText('Apresenta o teu irmão.')).toHaveAttribute('lang', 'pt-PT');
+    expect(screen.getByText('0 palavras. O objetivo é escrever 3 a 10.')).toBeVisible();
+    expect(screen.queryByText(/Am un frate/)).toBeNull();
+    // Num texto, Enter muda de linha.
+    await type('O teu texto', 'Am un frate.{Enter}Buna!');
+    expect(field()).toHaveValue('Am un frate.\nBuna!');
+    expect(screen.getByText('4 palavras. O objetivo é escrever 3 a 10.')).toBeVisible();
+
+    await press('Comparar');
+    expect(heading('Compara com um exemplo')).toHaveFocus();
+    expect(screen.queryByText(/^(Certo|Quase certo|Ainda não)\.$/)).toBeNull();
+    expect(screen.getByText(/Buna!/)).toHaveAttribute('lang', 'ro');
+    expect(screen.getByText('Am un frate. Este înalt.', { ignore: '.sr-only' })).toBeVisible();
+    expect(screen.getByText('Tenho um irmão. É alto.')).toBeVisible();
+    const check = screen.getByRole('checkbox', { name: 'Usei «este».' });
+    expect(check).not.toBeChecked();
+    await userEvent.click(check);
+    expect(check).toBeChecked();
+
+    await press('Continuar');
+    await choose('un');
+    await press('Verificar');
+    await press('Continuar');
+    // Só conta o que tem correção.
+    expect(screen.getByText('1 de 1 certa à primeira')).toBeVisible();
+    expect(store.getState().progress.answers['t-u01.v.frate']).toHaveLength(1);
+  });
+
+  it('pode voltar ao texto, com o que já tinha escrito', async () => {
+    await renderLesson(testUnit('freeWriting'));
+    await type('O teu texto', 'Am un frate');
+    await press('Comparar');
+    await press('Mudar o meu texto');
+    expect(field()).toHaveValue('Am un frate');
+    expect(heading('Escreve um texto em romeno.')).toHaveFocus();
+    await type('O teu texto', ' mic');
+    await press('Comparar');
+    expect(screen.getByText('Am un frate mic')).toBeVisible();
+  });
+
+  it('quem não quer escrever pode ver logo o exemplo', async () => {
+    await renderLesson(testUnit('freeWriting'));
+    expect(screen.getByRole('button', { name: 'Comparar' })).toBeDisabled();
+    await press('Ver só o exemplo');
+    expect(screen.getByText('Tenho um irmão. É alto.')).toBeVisible();
+    expect(screen.getByText('Não escreveste nada desta vez.')).toBeVisible();
+    await press('Continuar');
+    expect(heading('Lição terminada')).toBeInTheDocument();
+  });
+
+  it('o que se escreveu nunca vai em «Reportar erro»', async () => {
+    await renderLesson(testUnit('freeWriting'));
+    await type('O teu texto', 'xyz segredo');
+    await press('Comparar');
+    expect(report().item).toBe('t-u01.ex.writing');
+    expect(report().texto).toContain('Am un frate. Este înalt.');
+    expect(JSON.stringify(report())).not.toContain('segredo');
+  });
+});
+
 describe('ouvir', () => {
   it('ditado: o texto só aparece depois da resposta', async () => {
     const { container } = await renderLesson(testUnit('dictation'));
@@ -539,4 +642,28 @@ it('cada exercício tem o id e o texto em «Reportar erro», sem marcas nem a re
   await type('A tua resposta', 'xyz segredo{Enter}');
   expect(report()).toMatchObject({ item: samples.toTarget.id });
   expect(JSON.stringify(report())).not.toContain('segredo');
+});
+
+describe('quadros', () => {
+  const withLemma = (lemma: string) => {
+    const unit = testUnit('inflection');
+    return {
+      ...unit,
+      exercises: unit.exercises.map((exercise) =>
+        exercise.type === 'inflection' ? { ...exercise, lemma } : exercise,
+      ),
+    };
+  };
+
+  it('uma palavra só aparece em grande', async () => {
+    await renderLesson(withLemma('a fi'));
+    expect(screen.getByText('a fi')).toBeVisible();
+  });
+
+  it('uma lista que os campos já dizem não se repete em grande', async () => {
+    await renderLesson(withLemma('eu, tu'));
+    expect(screen.queryByText('eu,')).toBeNull();
+    expect(screen.queryByText(/eu, tu/)).toBeNull();
+    expect(screen.getByRole('textbox', { name: 'eu' })).toBeVisible();
+  });
 });

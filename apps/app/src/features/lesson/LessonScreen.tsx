@@ -14,7 +14,7 @@ import {
   type ExerciseResponse,
   type Session,
   type SessionPlan,
-  type SupportedExerciseType,
+  type ExerciseType,
   type Unit,
 } from '@ponte/core';
 import { Navigate, useBlocker } from '@tanstack/react-router';
@@ -151,7 +151,7 @@ function SessionRun({ source, opened }: { source: SessionSource; opened: Positio
   };
   useScreenTitle(titles[kind]);
 
-  const isUnavailable = (type: SupportedExerciseType) =>
+  const isUnavailable = (type: ExerciseType) =>
     (isMuted.current && SOUND_TYPES.includes(type)) ||
     (type === 'speaking' && (speaking === 'off' || !canRecognise()));
 

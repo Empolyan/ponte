@@ -3,17 +3,17 @@ import {
   skipStep,
   type Session,
   type SessionPlan,
-  type SupportedExerciseType,
+  type ExerciseType,
 } from '@ponte/core';
 
 /** Exercícios que precisam de som. */
-export const SOUND_TYPES: readonly SupportedExerciseType[] = ['dictation', 'listening'];
+export const SOUND_TYPES: readonly ExerciseType[] = ['dictation', 'listening'];
 
 /** Passa à frente dos exercícios que este dispositivo não consegue fazer, ou que a pessoa dispensou. */
 export function skipUnavailable(
   session: Session,
   plan: SessionPlan,
-  isUnavailable: (type: SupportedExerciseType) => boolean,
+  isUnavailable: (type: ExerciseType) => boolean,
   now: number,
 ): Session {
   let next = session;

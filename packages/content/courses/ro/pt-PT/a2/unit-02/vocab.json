@@ -1,0 +1,1274 @@
+[
+  {
+    "id": "a2-u02.v.meu",
+    "target": "meu",
+    "translations": ["meu", "minha", "meus", "minhas"],
+    "partOfSpeech": "determiner",
+    "forms": {
+      "feminine": "mea",
+      "masculine-plural": "mei",
+      "feminine-plural": "mele"
+    },
+    "marks": {
+      "target": "m[eu]",
+      "feminine": "m[ea]",
+      "masculine-plural": "m[ei]",
+      "feminine-plural": "m[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Telefonul meu este nou.",
+        "source": "O meu telemóvel é novo."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Vem depois do nome, e o nome leva o artigo no fim: [[telefonul meu]] é, à letra, «o telemóvel meu»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "[[Mea]] é uma só sílaba: o «ea» diz-se de uma vez, como em [[seara]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/meu/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.tau",
+    "target": "tău",
+    "translations": ["teu", "tua", "teus", "tuas"],
+    "partOfSpeech": "determiner",
+    "forms": {
+      "feminine": "ta",
+      "masculine-plural": "tăi",
+      "feminine-plural": "tale"
+    },
+    "marks": {
+      "target": "t[ău]",
+      "feminine": "t[a]",
+      "masculine-plural": "t[ăi]",
+      "feminine-plural": "t[ale]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Unde este geanta ta?",
+        "source": "Onde está a tua mala?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É para quem tratas por [[tu]]. No feminino, o «[[ă]]» desaparece: [[ta]], [[tale]]."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/t%C4%83u/paradigma",
+      "https://dexonline.ro/definitie/t%C4%83u/json"
+    ]
+  },
+  {
+    "id": "a2-u02.v.nostru",
+    "target": "nostru",
+    "translations": ["nosso", "nossa", "nossos", "nossas"],
+    "partOfSpeech": "determiner",
+    "forms": {
+      "feminine": "noastră",
+      "masculine-plural": "noștri",
+      "feminine-plural": "noastre"
+    },
+    "marks": {
+      "target": "nostr[u]",
+      "feminine": "noastr[ă]",
+      "masculine-plural": "noștr[i]",
+      "feminine-plural": "noastr[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Profesorul nostru este din Iași.",
+        "source": "O nosso professor é de Iași."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "O meio da palavra também muda: «[[oa]]» nas formas femininas, [[noastră]] e [[noastre]], e «[[ș]]» em [[noștri]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Em [[noștri]], o [[i]] final ouve-se bem, porque vem depois de «tr»: «NÔCH-tri»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/nostru/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.vostru",
+    "target": "vostru",
+    "translations": ["vosso", "vossa", "vossos", "vossas"],
+    "partOfSpeech": "determiner",
+    "forms": {
+      "feminine": "voastră",
+      "masculine-plural": "voștri",
+      "feminine-plural": "voastre"
+    },
+    "marks": {
+      "target": "vostr[u]",
+      "feminine": "voastr[ă]",
+      "masculine-plural": "voștr[i]",
+      "feminine-plural": "voastr[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Unde este mașina voastră?",
+        "source": "Onde está o vosso carro?"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Muda como [[nostru]] e é para quem tratas por [[voi]]."
+      },
+      {
+        "kind": "usage",
+        "text": "Com quem tratas por [[dumneavoastră]], usa essa mesma palavra, que nunca muda: [[mașina dumneavoastră]] é «o seu carro»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/vostru/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.parinti",
+    "target": "părinți",
+    "translations": ["pais"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "definite-plural": "părinții"
+    },
+    "marks": {
+      "target": "părinț[i]",
+      "definite-plural": "părinț[ii]"
+    },
+    "missingForms": ["plural", "definite"],
+    "examples": [
+      {
+        "target": "Părinții mei sunt la Cluj.",
+        "source": "Os meus pais estão em Cluj."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não são «parentes»: são só o pai e a mãe."
+      },
+      {
+        "kind": "usage",
+        "text": "Também ouves [[ai mei]], «os meus», para falar dos pais ou da família: [[Ai mei sunt la Cluj]]. Por agora, aprende a expressão inteira."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/p%C4%83rinte/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.unchi",
+    "target": "unchi",
+    "translations": ["tio"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "unchi",
+      "definite": "unchiul",
+      "definite-plural": "unchii"
+    },
+    "marks": {
+      "target": "unchi",
+      "plural": "unchi",
+      "definite": "unchi[ul]",
+      "definite-plural": "unchi[i]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am un unchi la Brașov.",
+        "source": "Tenho um tio em Brașov."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É igual no singular e no plural: [[un unchi]], [[doi unchi]]. Só com artigo se distinguem: [[unchiul]], [[unchii]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Soa quase «unc», com o «n» bem ouvido e um «i» final muito leve."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/unchi/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.matusa",
+    "target": "mătușă",
+    "translations": ["tia"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "mătuși",
+      "definite": "mătușa",
+      "definite-plural": "mătușile"
+    },
+    "marks": {
+      "target": "mătuș[ă]",
+      "plural": "mătuș[i]",
+      "definite": "mătuș[a]",
+      "definite-plural": "mătuș[ile]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Mătușa mea lucrează la un spital.",
+        "source": "A minha tia trabalha num hospital."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no meio: «mă-TU-chă», com o «ch» de «chá»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/m%C4%83tu%C8%99%C4%83/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.var",
+    "target": "văr",
+    "translations": ["primo"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "veri",
+      "definite": "vărul",
+      "definite-plural": "verii"
+    },
+    "marks": {
+      "target": "văr",
+      "plural": "ver[i]",
+      "definite": "văr[ul]",
+      "definite-plural": "ver[ii]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Am un văr la București.",
+        "source": "Tenho um primo em Bucareste."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "No plural, «[[ă]]» passa a «[[e]]»: [[doi veri]], [[verii mei]]. [[Veri]] também é o plural de [[vară]], «verão»: a frase mostra qual é."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/v%C4%83r/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.verisoara",
+    "target": "verișoară",
+    "translations": ["prima"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "verișoare",
+      "definite": "verișoara",
+      "definite-plural": "verișoarele"
+    },
+    "marks": {
+      "target": "verișoar[ă]",
+      "plural": "verișoar[e]",
+      "definite": "verișoar[a]",
+      "definite-plural": "verișoar[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Verișoara mea dansează bine.",
+        "source": "A minha prima dança bem."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São quatro sílabas, com a força no «oa»: «vê-ri-CHOA-ră»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/veri%C8%99oar%C4%83/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.nepot",
+    "target": "nepot",
+    "translations": ["neto", "sobrinho"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "nepoți",
+      "definite": "nepotul",
+      "definite-plural": "nepoții"
+    },
+    "marks": {
+      "target": "nepot",
+      "plural": "nepoț[i]",
+      "definite": "nepot[ul]",
+      "definite-plural": "nepoț[ii]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Maria are doi nepoți.",
+        "source": "A Maria tem dois netos."
+      },
+      {
+        "target": "Nepotul meu are șase ani.",
+        "source": "O meu sobrinho tem seis anos."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É «neto» e também «sobrinho»: em romeno, a palavra é a mesma. Para um avô, é o neto; para um tio, é o sobrinho."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/nepot/paradigma",
+      "https://dexonline.ro/definitie/nepot/json"
+    ]
+  },
+  {
+    "id": "a2-u02.v.nepoata",
+    "target": "nepoată",
+    "translations": ["neta", "sobrinha"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "nepoate",
+      "definite": "nepoata",
+      "definite-plural": "nepoatele"
+    },
+    "marks": {
+      "target": "nepoat[ă]",
+      "plural": "nepoat[e]",
+      "definite": "nepoat[a]",
+      "definite-plural": "nepoat[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Nepoata mea este la școală.",
+        "source": "A minha neta está na escola."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Tal como [[nepot]], serve para as duas: «neta» e «sobrinha»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São três sílabas, com a força no «oa»: «nê-POA-tă»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/nepoat%C4%83/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.fiu",
+    "target": "fiu",
+    "translations": ["filho"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "fii",
+      "definite": "fiul",
+      "definite-plural": "fiii"
+    },
+    "marks": {
+      "target": "fi[u]",
+      "plural": "fi[i]",
+      "definite": "fiu[l]",
+      "definite-plural": "fi[ii]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Dan este fiul nostru.",
+        "source": "O Dan é o nosso filho."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Só se diz na família: um rapaz qualquer é [[un băiat]]. No dia a dia, também ouves [[băiatul meu]] para «o meu filho»."
+      },
+      {
+        "kind": "usage",
+        "text": "Conta os [[i]]: [[doi fii]] tem dois, e [[fiii mei]], com artigo, tem três."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/fiu/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.fiica",
+    "target": "fiică",
+    "translations": ["filha"],
+    "partOfSpeech": "noun",
+    "gender": "feminine",
+    "forms": {
+      "plural": "fiice",
+      "definite": "fiica",
+      "definite-plural": "fiicele"
+    },
+    "marks": {
+      "target": "fiic[ă]",
+      "plural": "fiic[e]",
+      "definite": "fiic[a]",
+      "definite-plural": "fiic[ele]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Fiica mea are trei ani.",
+        "source": "A minha filha tem três anos."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "No dia a dia, também ouves [[fata mea]] para «a minha filha»."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São duas sílabas, com um «i» longo: «FII-că». Em [[fiice]], o [[c]] soa «tch»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/fiic%C4%83/paradigma",
+      "https://dexonline.ro/definitie/fiic%C4%83/json"
+    ]
+  },
+  {
+    "id": "a2-u02.v.lui",
+    "target": "lui",
+    "translations": ["dele"],
+    "partOfSpeech": "pronoun",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Telefonul lui este vechi.",
+        "source": "O telemóvel dele é velho."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "O dono é um homem ou um rapaz. A palavra nunca muda: [[fratele lui]], [[sora lui]], [[prietenii lui]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "É uma só sílaba e rima com «Rui»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/lui/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.ei",
+    "target": "ei",
+    "translations": ["dela"],
+    "partOfSpeech": "pronoun",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Fratele ei este doctor.",
+        "source": "O irmão dela é médico."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "A dona é uma mulher ou uma rapariga. Escreve-se e diz-se como [[ei]], «eles», mas vem depois de um nome com artigo: [[casa ei]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ei/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.lor",
+    "target": "lor",
+    "translations": ["deles", "delas"],
+    "partOfSpeech": "pronoun",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Casa lor este aproape.",
+        "source": "A casa deles é perto."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Serve para eles e para elas, e nunca muda: [[prietenul lor]], [[prietenii lor]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/lor/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.sau",
+    "target": "său",
+    "translations": ["dele (mais formal)", "dela (mais formal)"],
+    "partOfSpeech": "determiner",
+    "forms": {
+      "feminine": "sa",
+      "masculine-plural": "săi",
+      "feminine-plural": "sale"
+    },
+    "marks": {
+      "target": "s[ău]",
+      "feminine": "s[a]",
+      "masculine-plural": "s[ăi]",
+      "feminine-plural": "s[ale]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Radu vine cu fiica sa.",
+        "source": "O Radu vem com a filha dele."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "register",
+        "text": "Lê-se mais do que se ouve. A falar, é mais comum [[lui]] ou [[ei]]."
+      },
+      {
+        "kind": "usage",
+        "text": "Só um sinal o separa de [[sau]], «ou»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/s%C4%83u/paradigma",
+      "https://dexonline.ro/definitie/s%C4%83u/json"
+    ]
+  },
+  {
+    "id": "a2-u02.v.a-semana",
+    "target": "a semăna",
+    "translations": ["ser parecido", "parecer-se"],
+    "partOfSpeech": "verb",
+    "forms": {
+      "present-1sg": "semăn",
+      "present-2sg": "semeni",
+      "present-3sg": "seamănă",
+      "present-1pl": "semănăm",
+      "present-2pl": "semănați",
+      "present-3pl": "seamănă"
+    },
+    "marks": {
+      "target": "a semăna",
+      "present-1sg": "semăn",
+      "present-2sg": "semen[i]",
+      "present-3sg": "seamăn[ă]",
+      "present-1pl": "semăn[ăm]",
+      "present-2pl": "semăn[ați]",
+      "present-3pl": "seamăn[ă]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Semeni cu mama ta.",
+        "source": "És parecido com a tua mãe."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Pede [[cu]], «com», e não leva pronome: [[seamănă cu el]], «é parecida com ele». Sem [[cu]], no plural, é «são parecidos»: [[Nu seamănă]]."
+      },
+      {
+        "kind": "usage",
+        "text": "As vogais do meio mudam como em [[aleargă]] e [[speli]]: [[semăn]], [[semeni]], [[seamănă]]."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/sem%C4%83na/paradigma",
+      "https://dexonline.ro/definitie/sem%C4%83na/json"
+    ]
+  },
+  {
+    "id": "a2-u02.v.cum-arata",
+    "target": "cum arată?",
+    "translations": ["como é? (de aspeto)"],
+    "partOfSpeech": "expression",
+    "forms": {},
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Cum arată profesorul tău?",
+        "source": "Como é o teu professor? (de aspeto)"
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Pergunta só pelo aspeto. Para a maneira de ser, pergunta-se [[Cum este?]] Por agora, aprende a frase inteira."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no segundo [[a]]: «a-RA-tă»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/ar%C4%83ta/json"]
+  },
+  {
+    "id": "a2-u02.v.inalt",
+    "target": "înalt",
+    "translations": ["alto"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "înaltă",
+      "masculine-plural": "înalți",
+      "feminine-plural": "înalte"
+    },
+    "marks": {
+      "target": "înalt",
+      "feminine": "înalt[ă]",
+      "masculine-plural": "înalț[i]",
+      "feminine-plural": "înalt[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Vlad este înalt.",
+        "source": "O Vlad é alto."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "São duas sílabas, com a força no «a»: «â-NALT». O «â» soa como o «e» de «de»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/%C3%AEnalt/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.scund",
+    "target": "scund",
+    "translations": ["baixo"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "scundă",
+      "masculine-plural": "scunzi",
+      "feminine-plural": "scunde"
+    },
+    "marks": {
+      "target": "scund",
+      "feminine": "scund[ă]",
+      "masculine-plural": "scunz[i]",
+      "feminine-plural": "scund[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Unchiul meu este scund.",
+        "source": "O meu tio é baixo."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Usa-se sobretudo para pessoas. No plural masculino, «[[d]]» passa a «[[z]]»: [[scunzi]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O «s» é o de «sol», e o «n» ouve-se bem: «scund», numa só sílaba."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/scund/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.blond",
+    "target": "blond",
+    "translations": ["louro"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "blondă",
+      "masculine-plural": "blonzi",
+      "feminine-plural": "blonde"
+    },
+    "marks": {
+      "target": "blond",
+      "feminine": "blond[ă]",
+      "masculine-plural": "blonz[i]",
+      "feminine-plural": "blond[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Fratele ei este blond.",
+        "source": "O irmão dela é louro."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Diz-se das pessoas e do cabelo: [[păr blond]] é «cabelo louro»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/blond/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.brunet",
+    "target": "brunet",
+    "translations": ["moreno"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "brunetă",
+      "masculine-plural": "bruneți",
+      "feminine-plural": "brunete"
+    },
+    "marks": {
+      "target": "brunet",
+      "feminine": "brunet[ă]",
+      "masculine-plural": "bruneț[i]",
+      "feminine-plural": "brunet[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Sora mea este brunetă.",
+        "source": "A minha irmã é morena."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Diz-se de quem tem o cabelo escuro. Não serve para quem ficou moreno na praia."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/brunet/paradigma",
+      "https://dexonline.ro/definitie/brunet/json"
+    ]
+  },
+  {
+    "id": "a2-u02.v.par",
+    "target": "păr",
+    "translations": ["cabelo"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "definite": "părul"
+    },
+    "marks": {
+      "target": "păr",
+      "definite": "păr[ul]"
+    },
+    "missingForms": ["plural"],
+    "examples": [
+      {
+        "target": "Rita are păr blond.",
+        "source": "A Rita tem cabelo louro."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Com ou sem artigo, como em português: [[are păr blond]] ou [[are părul blond]]."
+      },
+      {
+        "kind": "usage",
+        "text": "Neste sentido, usa-se no singular, para o cabelo todo."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/p%C4%83r/paradigma",
+      "https://dexonline.ro/definitie/p%C4%83r/json"
+    ]
+  },
+  {
+    "id": "a2-u02.v.ochi",
+    "target": "ochi",
+    "translations": ["olho", "olhos"],
+    "partOfSpeech": "noun",
+    "gender": "masculine",
+    "forms": {
+      "plural": "ochi",
+      "definite": "ochiul",
+      "definite-plural": "ochii"
+    },
+    "marks": {
+      "target": "ochi",
+      "plural": "ochi",
+      "definite": "ochi[ul]",
+      "definite-plural": "ochi[i]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Pisica are ochi mari.",
+        "source": "O gato tem olhos grandes."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É igual no singular e no plural: [[un ochi]], [[doi ochi]]. Com artigo, «os olhos» é [[ochii]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "Soa quase «ôc», com um «i» final muito leve."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/ochi/paradigma",
+      "https://dexonline.ro/definitie/ochi/json"
+    ]
+  },
+  {
+    "id": "a2-u02.v.negru",
+    "target": "negru",
+    "translations": ["preto"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "neagră",
+      "masculine-plural": "negri",
+      "feminine-plural": "negre"
+    },
+    "marks": {
+      "target": "negr[u]",
+      "feminine": "neagr[ă]",
+      "masculine-plural": "negr[i]",
+      "feminine-plural": "negr[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Mașina noastră este neagră.",
+        "source": "O nosso carro é preto."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "No feminino singular, «[[e]]» passa a «[[ea]]»: [[un telefon negru]], mas [[o mașină neagră]]. No plural volta o «[[e]]»: [[negre]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/negru/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.albastru",
+    "target": "albastru",
+    "translations": ["azul"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "albastră",
+      "masculine-plural": "albaștri",
+      "feminine-plural": "albastre"
+    },
+    "marks": {
+      "target": "albastr[u]",
+      "feminine": "albastr[ă]",
+      "masculine-plural": "albaștr[i]",
+      "feminine-plural": "albastr[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ușa este albastră.",
+        "source": "A porta é azul."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "No plural masculino, «[[s]]» passa a «[[ș]]», como em [[noștri]]: [[ochi albaștri]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no meio, e o «s» é o de «sol»: «al-BAS-tru». Só [[albaștri]] tem o «ch» de «chá»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/albastru/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.caprui",
+    "target": "căprui",
+    "translations": ["castanho (dos olhos)"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "căpruie",
+      "masculine-plural": "căprui",
+      "feminine-plural": "căprui"
+    },
+    "marks": {
+      "target": "căprui",
+      "feminine": "căprui[e]",
+      "masculine-plural": "căprui",
+      "feminine-plural": "căprui"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Copilul are ochi căprui.",
+        "source": "A criança tem olhos castanhos."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Só se diz dos olhos."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "São duas sílabas, com a força no «u»: «că-PRUI»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/c%C4%83prui/paradigma",
+      "https://dexonline.ro/definitie/c%C4%83prui/json"
+    ]
+  },
+  {
+    "id": "a2-u02.v.lung",
+    "target": "lung",
+    "translations": ["comprido"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "lungă",
+      "masculine-plural": "lungi",
+      "feminine-plural": "lungi"
+    },
+    "marks": {
+      "target": "lung",
+      "feminine": "lung[ă]",
+      "masculine-plural": "lung[i]",
+      "feminine-plural": "lung[i]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Ana are păr lung.",
+        "source": "A Ana tem cabelo comprido."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não é «longe»: isso é [[departe]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "O [[g]] é o de «gato», mas em [[lungi]] soa «dj»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/lung/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.scurt",
+    "target": "scurt",
+    "translations": ["curto"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "scurtă",
+      "masculine-plural": "scurți",
+      "feminine-plural": "scurte"
+    },
+    "marks": {
+      "target": "scurt",
+      "feminine": "scurt[ă]",
+      "masculine-plural": "scurț[i]",
+      "feminine-plural": "scurt[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Filmul este scurt.",
+        "source": "O filme é curto."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "Serve para o comprimento e para o tempo: [[păr scurt]], [[un film scurt]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/scurt/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.tanar",
+    "target": "tânăr",
+    "translations": ["jovem"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "tânără",
+      "masculine-plural": "tineri",
+      "feminine-plural": "tinere"
+    },
+    "marks": {
+      "target": "tânăr",
+      "feminine": "tânăr[ă]",
+      "masculine-plural": "tiner[i]",
+      "feminine-plural": "tiner[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Doctorul este foarte tânăr.",
+        "source": "O médico é muito jovem."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "«Ele é novo», de idade, é [[tânăr]]. [[Nou]] não fala da idade de uma pessoa: [[un coleg nou]] é um colega que acabou de chegar."
+      },
+      {
+        "kind": "usage",
+        "text": "No plural, as duas vogais mudam: [[tineri]], [[tinere]]."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/t%C3%A2n%C4%83r/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.batran",
+    "target": "bătrân",
+    "translations": ["velho", "idoso"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "bătrână",
+      "masculine-plural": "bătrâni",
+      "feminine-plural": "bătrâne"
+    },
+    "marks": {
+      "target": "bătrân",
+      "feminine": "bătrân[ă]",
+      "masculine-plural": "bătrân[i]",
+      "feminine-plural": "bătrân[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Câinele nostru este bătrân.",
+        "source": "O nosso cão é velho."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "É para pessoas e animais; para as coisas, é [[vechi]]. [[Un prieten bătrân]] tem muita idade; [[un prieten vechi]] é teu amigo há muito tempo."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim: «bă-TRÂN». O «â» soa como o «e» de «de», e o «n» ouve-se bem."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/b%C4%83tr%C3%A2n/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.vesel",
+    "target": "vesel",
+    "translations": ["alegre"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "veselă",
+      "masculine-plural": "veseli",
+      "feminine-plural": "vesele"
+    },
+    "marks": {
+      "target": "vesel",
+      "feminine": "vesel[ă]",
+      "masculine-plural": "vesel[i]",
+      "feminine-plural": "vesel[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Bogdan este vesel.",
+        "source": "O Bogdan é alegre."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início, e o «s» é o de «sol»: «VÊ-sêl»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/vesel/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.harnic",
+    "target": "harnic",
+    "translations": ["trabalhador"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "harnică",
+      "masculine-plural": "harnici",
+      "feminine-plural": "harnice"
+    },
+    "marks": {
+      "target": "harnic",
+      "feminine": "harnic[ă]",
+      "masculine-plural": "harnic[i]",
+      "feminine-plural": "harnic[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Tatăl ei este harnic.",
+        "source": "O pai dela é trabalhador."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O [[h]] ouve-se, como um sopro, e a força está no início: «HAR-nic». Em [[harnici]] e [[harnice]], o [[c]] soa «tch»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/harnic/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.lenes",
+    "target": "leneș",
+    "translations": ["preguiçoso"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "leneșă",
+      "masculine-plural": "leneși",
+      "feminine-plural": "leneșe"
+    },
+    "marks": {
+      "target": "leneș",
+      "feminine": "leneș[ă]",
+      "masculine-plural": "leneș[i]",
+      "feminine-plural": "leneș[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Pisica noastră este leneșă.",
+        "source": "O nosso gato é preguiçoso."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "A força está no início: «LÊ-nêch», com o «ch» de «chá»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/lene%C8%99/paradigma",
+      "https://dexonline.ro/definitie/lene%C8%99/json"
+    ]
+  },
+  {
+    "id": "a2-u02.v.politicos",
+    "target": "politicos",
+    "translations": ["bem-educado"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "politicoasă",
+      "masculine-plural": "politicoși",
+      "feminine-plural": "politicoase"
+    },
+    "marks": {
+      "target": "politicos",
+      "feminine": "politicoas[ă]",
+      "masculine-plural": "politicoș[i]",
+      "feminine-plural": "politicoas[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Colegul nostru este politicos.",
+        "source": "O nosso colega é bem-educado."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "falseFriend",
+        "text": "Não é «político», que se diz de outra maneira. É quem diz [[vă rog]] e [[mulțumesc]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim, e o «s» é sempre o de «sol»: «pô-li-ti-CÔS»."
+      }
+    ],
+    "sources": [
+      "https://dexonline.ro/definitie/politicos/paradigma",
+      "https://dexonline.ro/definitie/politicos/json"
+    ]
+  },
+  {
+    "id": "a2-u02.v.simpatic",
+    "target": "simpatic",
+    "translations": ["simpático"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "simpatică",
+      "masculine-plural": "simpatici",
+      "feminine-plural": "simpatice"
+    },
+    "marks": {
+      "target": "simpatic",
+      "feminine": "simpatic[ă]",
+      "masculine-plural": "simpatic[i]",
+      "feminine-plural": "simpatic[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Verișoara lui este simpatică.",
+        "source": "A prima dele é simpática."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "pronunciation",
+        "text": "O «m» ouve-se bem, e a força está no «a»: «sim-PA-tic»."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/simpatic/paradigma"]
+  },
+  {
+    "id": "a2-u02.v.destept",
+    "target": "deștept",
+    "translations": ["inteligente", "esperto"],
+    "partOfSpeech": "adjective",
+    "forms": {
+      "feminine": "deșteaptă",
+      "masculine-plural": "deștepți",
+      "feminine-plural": "deștepte"
+    },
+    "marks": {
+      "target": "deștept",
+      "feminine": "deșteapt[ă]",
+      "masculine-plural": "deștepț[i]",
+      "feminine-plural": "deștept[e]"
+    },
+    "missingForms": [],
+    "examples": [
+      {
+        "target": "Fiul lor este foarte deștept.",
+        "source": "O filho deles é muito inteligente."
+      }
+    ],
+    "notes": [
+      {
+        "kind": "usage",
+        "text": "No feminino singular, «[[e]]» passa a «[[ea]]»: [[deșteaptă]]. No plural volta o «[[e]]»: [[deștepte]]."
+      },
+      {
+        "kind": "pronunciation",
+        "text": "A força está no fim: «dêch-TÊPT», com o «p» e o «t» bem ouvidos."
+      }
+    ],
+    "sources": ["https://dexonline.ro/definitie/de%C8%99tept/paradigma"]
+  }
+]

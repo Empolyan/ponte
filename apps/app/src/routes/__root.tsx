@@ -1,7 +1,13 @@
 import { useLingui } from '@lingui/react';
 import { DAILY_REVIEW_ID } from '@ponte/core';
 import type { QueryClient } from '@tanstack/react-query';
-import { createRootRouteWithContext, Outlet, useLocation, useRouter } from '@tanstack/react-router';
+import {
+  createRootRouteWithContext,
+  isNotFound,
+  Outlet,
+  useMatches,
+  useRouter,
+} from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { CourseLanguageContext } from '../components/courseLanguage.ts';
 import { NotFoundScreen } from '../components/StatusScreens.tsx';
@@ -55,7 +61,12 @@ function RootLayout() {
   const { language } = useCourse();
   const { progress, storage } = Route.useRouteContext();
   const router = useRouter();
-  const isLesson = useLocation({ select: ({ pathname }) => pathname.startsWith('/lesson/') });
+  // Uma lição que não se encontra pode só existir na versão nova: aí o aviso faz falta.
+  const isLesson = useMatches({
+    select: (matches) =>
+      matches.some(({ routeId }) => routeId.startsWith('/lesson')) &&
+      !matches.some(({ error }) => isNotFound(error)),
+  });
   useEffect(() => focusHeadingOnNavigation(router), [router]);
   useEffect(() => {
     // Ao voltar à app, traz o que se fez noutro separador.

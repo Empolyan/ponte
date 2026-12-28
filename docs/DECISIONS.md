@@ -111,7 +111,7 @@
 - Guardam-se a melhor nota e a última. O progresso continua na versão 2, com um campo opcional. O campo entrou antes de a versão 2 ser publicada: nenhuma app publicada o desconhece.
 - No fim, mostra o resultado de cada parte e as unidades com mais palavras e notas falhadas. O último resultado volta a ver-se a partir da entrada do exame, no mesmo dispositivo, até se começar outro.
 - Abre quando se chega ao fim do nível e fica fora da sequência do curso: não tranca o nível seguinte. Os exercícios não entram na revisão diária, mas as respostas contam para a memória das palavras.
-- No A1, a parte de ler usa `multipleChoice` com o texto no enunciado. O tipo `reading` só chega no B1.
+- No A1, a parte de ler usa `multipleChoice` com o texto no enunciado. O tipo `reading` chegou depois, no A2 (ADR-028).
 
 ## ADR-022 — Escrever dentro da frase
 
@@ -139,6 +139,8 @@
 
 2026-12-26. Ao abrir, a app carregava e voltava a validar todas as unidades já começadas. Num telemóvel lento simulado, demorava 2,2 s com doze unidades, e o tempo crescia com o curso. **Decisão:** a compilação junta os seis ficheiros de cada unidade (ADR-006) num só, já validado por `unitSchema`, e a app confia nele. Das unidades fechadas continua a ler só o título. Com doze unidades, passou a abrir em cerca de 1,2 s, perto do que demora com três. **Consequência:** uma unidade com erros faz falhar a compilação, em vez de falhar no dispositivo. O exame e os dados do curso, que são pequenos, continuam a validar-se ao abrir.
 
+Medido outra vez a 2026-12-27, num telemóvel seis vezes mais lento do que este computador e com as unidades todas começadas: cerca de 1,0 s com 12 e 1,2 a 1,5 s com 24. Não se mexe por agora. Volta-se a medir no B1.
+
 ## ADR-026 — Áudio gerado: o que se grava e onde fica
 
 2026-12-27. A voz do Piper foi ouvida e aceite. **Decisão:**
@@ -159,3 +161,25 @@
 - Se o som demorar mais de 6 segundos a chegar, lê a voz do dispositivo. Uma chamada ou outra app a tocar param a leitura.
 - É a app que os guarda e toca, e não o service worker: o Safari pede o som aos bocados, e o service worker teria de saber responder assim.
 - O APK traz os sons lá dentro e cresce cerca de 25 MB por nível. Quando houver mais níveis, volta-se a decidir.
+
+## ADR-028 — Ler e escrever textos já no A2
+
+2026-12-27. O currículo do A2 pede ler anúncios e receitas e escrever 40 a 60 palavras, mas o brief e o ADR-021 só punham esses exercícios no B1. O dono do produto aprovou antecipá-los. **Decisão:**
+
+- **Ler** (`reading`): um texto curto e perguntas de escolha, corrigidas como as de ouvir. A tradução e o som só aparecem depois de responder, porque ali se treina a leitura. Pode entrar em lições, testes, exames e na revisão diária.
+- **Escrever** (`freeWriting`): a app não corrige. Conta as palavras, mostra um exemplo e uma lista para a pessoa comparar, e deixa-a voltar ao texto. Não conta para a nota, não volta como erro e não mexe na memória das palavras: marcar tudo como certo ou errado seria inventar. Por isso não entra em testes nem em exames, e o validador não o conta como prática de uma palavra.
+- O texto fica no dispositivo só enquanto o exercício está no ecrã, como o rascunho do ADR-022. «Reportar erro» nunca o leva.
+- O tempo a escrever conta como estudo até 15 minutos; nos outros passos, o limite continua a ser 3.
+
+## ADR-029 — Um sinal em falta que dá outra palavra
+
+2026-12-27. _Fata_ em vez de _fată_ conta como «quase certo» (ADR-013), mas quer dizer «a rapariga». No A2 estes pares são muitos mais. **Decisão:** continua a contar como acerto, porque a pessoa pode só não ter o sinal no teclado, e a app passa a dizer o que ficou escrito: outra forma da mesma palavra, e qual, ou outra palavra, e o que significa. Descobre-o nas palavras e formas que o próprio conteúdo declara, só com as que a pessoa já encontrou. Não há nenhuma regra do romeno no código. **Consequência:** um par que o curso não ensina, como _roman_ e _român_, continua sem aviso.
+
+## ADR-030 — Formas novas de palavras antigas
+
+2026-12-27. O A2 ensina o particípio, o conjuntivo, o imperativo e o genitivo-dativo de palavras do A1. **Decisão:**
+
+- Uma unidade pode ter `newForms`, no `unit.json`: a palavra antiga, as formas e as marcas. Aparecem num passo `forms`, ao lado da palavra que já se conhece.
+- A palavra continua a ser a mesma: o mesmo id, o mesmo histórico na revisão. Mudar a unidade antiga mostrava a forma cedo demais.
+- A ficha, a procura e o aviso do ADR-029 só usam a forma depois desse passo. O validador também só a conta como ensinada a partir daí, e exige que se pratique.
+- Em «Palavras», com mais de um nível começado, escolhe-se primeiro o nível e depois a unidade: há uma unidade 1 em cada nível.

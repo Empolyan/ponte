@@ -1,0 +1,186 @@
+[
+  {
+    "id": "a2-u01.g.reflexivos",
+    "title": "[[Mă trezesc]], [[te trezești]]: os verbos com pronome",
+    "summary": "Há verbos que levam um pronome, e ele muda com a pessoa: [[mă]], [[te]], [[se]], [[ne]], [[vă]], [[se]]. No presente, vem sempre **antes** do verbo: [[mă culc]], [[nu mă culc]].",
+    "explanation": [
+      "Já sabias um de cor: [[mă numesc]], [[te numești]]. No dicionário, estes verbos trazem [[se]]: [[a se culca]].",
+      "O [[nu]] vem antes do pronome, e, por agora, nada se mete entre o pronome e o verbo: [[Nu mă culc devreme]].",
+      "Continuas a não precisar de [[eu]] nem de [[tu]]: [[mă]] e [[te]] já mostram de quem se fala. Com [[el]], [[ea]], [[ei]] e «[[ele]]», o pronome é sempre «[[se]]».",
+      "Alguns destes verbos também existem sem pronome. Aí, a ação é feita a outra pessoa: [[mă trezesc]] é «acordo», mas [[trezesc un copil]] é «acordo uma criança»."
+    ],
+    "comparison": "Nós dizemos «deito-**me**», mas «não **me** deito». Em romeno, no presente, a ordem é sempre a da segunda frase. E nem sempre são os mesmos verbos: «acordar» não leva pronome em português, e [[a se trezi]] leva.",
+    "tables": [
+      {
+        "caption": "O pronome vem primeiro",
+        "headers": ["Pessoa", "[[a se trezi]]", "[[a se culca]]"],
+        "rows": [
+          ["[[eu]]", "[[mă trezesc]]", "[[mă culc]]"],
+          ["[[tu]]", "[[te trezești]]", "[[te culci]]"],
+          ["[[el]], [[ea]]", "[[se trezește]]", "[[se culcă]]"],
+          ["[[noi]]", "[[ne trezim]]", "[[ne culcăm]]"],
+          ["[[voi]], [[dumneavoastră]]", "[[vă treziți]]", "[[vă culcați]]"],
+          ["[[ei]], [[ele]]", "[[se trezesc]]", "[[se culcă]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Te culci târziu?",
+        "source": "Deitas-te tarde?"
+      },
+      {
+        "target": "Nu mă trezesc devreme.",
+        "source": "Não acordo cedo."
+      },
+      {
+        "target": "La ce oră vă treziți?",
+        "source": "A que horas acorda a senhora?"
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Trezesc-mă la șase.",
+        "right": "Mă trezesc la șase.",
+        "why": "Em «deito-**me**», o pronome vem depois. Em romeno, no presente, vem sempre antes."
+      },
+      {
+        "wrong": "Eu trezesc la șase.",
+        "right": "Eu mă trezesc la șase.",
+        "why": "«Acordo» não tem pronome em português, mas em romeno faz falta. [[Eu]] não o substitui."
+      },
+      {
+        "wrong": "Noi se culcăm la zece.",
+        "right": "Noi ne culcăm la zece.",
+        "why": "[[Se]] é só para [[el]], [[ea]], [[ei]] e «[[ele]]». Com [[noi]], é [[ne]]."
+      },
+      {
+        "wrong": "Mă nu culc târziu.",
+        "right": "Nu mă culc târziu.",
+        "why": "O [[nu]] vem primeiro, como em «**não** me deito»."
+      }
+    ]
+  },
+  {
+    "id": "a2-u01.g.trocas",
+    "title": "[[Scol]], [[scoală]]: a vogal que muda",
+    "summary": "Em muitos verbos, o meio da palavra muda com a pessoa. Antes de [[-ă]], «[[o]]», «[[e]]» e «[[ă]]» com força abrem: [[scoală]], [[aleargă]], [[spală]]. Com [[tu]], o «i» final pode mudar o som anterior: [[speli]], [[înoți]], [[vezi]]. Sem força, a vogal não abre: [[alergăm]], [[spălați]].",
+    "explanation": [
+      "A culpa é do fim da palavra. Antes de [[-ă]], a vogal com força abre: [[scoală]], [[aleargă]], [[spală]]; o «[[o]]» abre também antes de [[-e]]: [[doarme]]. Sem força, fica como está: [[cumpăr]], [[cumpără]].",
+      "O «i» de [[tu]] muda a consoante que lhe fica ao lado: [[înot]], [[înoți]]. E antes de [[-i]] e de [[-e]], o «[[ă]]» passa a «[[e]]»: [[văd]], [[vezi]], [[vede]].",
+      "Nestes verbos, com [[noi]] e [[voi]] a força vai para o fim, e a vogal do meio deixa de abrir: [[alergăm]], [[spălați]]. Em alguns, o «[[o]]» passa a «[[u]]»: [[ne sculăm]], como [[jucăm]].",
+      "Nem todos mudam: os verbos com [[-esc]], como [[mă trezesc]], ficam iguais, e [[costă]] fica com «[[o]]». Por isso, aprende cada verbo novo com a forma de [[eu]] e a de [[el]]."
+    ],
+    "comparison": "Nós também trocamos: «d**u**rmo», mas «d**o**rmes»; «pe**ç**o», mas «pe**d**es». Em romeno, as trocas são mais frequentes, mas repetem-se de verbo para verbo: quem sabe [[dorm]], [[doarme]] já adivinha [[scol]], [[scoală]].",
+    "tables": [
+      {
+        "caption": "As trocas mais comuns",
+        "headers": ["Troca", "[[eu]]", "[[tu]]", "[[el]], [[ea]]"],
+        "rows": [
+          ["«[[o]]» → «[[oa]]»", "[[mă scol]]", "[[te scoli]]", "[[se scoală]]"],
+          ["«[[e]]» → «[[ea]]»", "[[alerg]]", "[[alergi]]", "[[aleargă]]"],
+          ["«[[ă]]» → «[[e]]», «[[a]]»", "[[mă spăl]]", "[[te speli]]", "[[se spală]]"],
+          ["«[[ie]]» → «[[ia]]»", "[[mă pieptăn]]", "[[te piepteni]]", "[[se piaptănă]]"],
+          ["«[[t]]» → «[[ț]]»", "[[aștept]]", "[[aștepți]]", "[[așteaptă]]"],
+          ["«[[d]]» → «[[z]]»", "[[văd]]", "[[vezi]]", "[[vede]]"]
+        ]
+      },
+      {
+        "caption": "Nestes verbos, com [[noi]] e [[voi]], a força vai para o fim",
+        "headers": ["Verbo", "[[noi]]", "[[voi]]"],
+        "rows": [
+          ["[[a se scula]]", "[[ne sculăm]]", "[[vă sculați]]"],
+          ["[[a alerga]]", "[[alergăm]]", "[[alergați]]"],
+          ["[[a se spăla]]", "[[ne spălăm]]", "[[vă spălați]]"],
+          ["[[a se pieptăna]]", "[[ne pieptănăm]]", "[[vă pieptănați]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Sofia aleargă la autobuz.",
+        "source": "A Sofia corre para o autocarro."
+      },
+      {
+        "target": "Te speli cu apă rece?",
+        "source": "Lavas-te com água fria?"
+      },
+      {
+        "target": "Ana doarme puțin.",
+        "source": "A Ana dorme pouco."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Radu alergă repede.",
+        "right": "Radu aleargă repede.",
+        "why": "Antes de [[-ă]], o «[[e]]» com força passa a «[[ea]]», como em [[pleacă]]."
+      },
+      {
+        "wrong": "Tu te spăli cu săpun.",
+        "right": "Tu te speli cu săpun.",
+        "why": "Com [[tu]], o «[[ă]]» passa a «[[e]]», como em [[văd]], [[vezi]]."
+      },
+      {
+        "wrong": "Noi ne scolăm devreme.",
+        "right": "Noi ne sculăm devreme.",
+        "why": "Com [[noi]] e [[voi]], a raiz deste verbo leva «[[u]]»: [[sculăm]], [[sculați]]."
+      }
+    ]
+  },
+  {
+    "id": "a2-u01.g.dupla-negacao",
+    "title": "[[Nimeni nu vine]]: negar duas vezes",
+    "summary": "Com [[nimeni]], [[nimic]], [[niciodată]] e [[nici]], o verbo leva **sempre** [[nu]], venha a palavra antes ou depois dele: [[Nimeni nu vine]], [[Nu vine nimeni]].",
+    "explanation": [
+      "O [[nu]] fica colado ao verbo. Por agora, só o pronome se mete no meio: [[Nu mă grăbesc niciodată]].",
+      "[[Nimeni]] e [[niciodată]] podem vir antes ou depois do verbo. [[Nimic]] costuma vir depois: [[Nu mănânc nimic]].",
+      "Podes juntar várias, com um só [[nu]]: [[Nimeni nu întârzie niciodată]].",
+      "Numa resposta sem verbo, não há [[nu]]: à pergunta [[Cine vine?]] responde-se só [[Nimeni]]. E «eu também não» é [[nici eu]]."
+    ],
+    "comparison": "Quando a palavra vem depois do verbo, fazemos igual: «**não** como **nada**». Quando vem antes, o nosso «não» desaparece: «**ninguém** vem». O romeno não o deixa cair: [[Nimeni nu vine]].",
+    "tables": [
+      {
+        "caption": "Em romeno, há sempre [[nu]]",
+        "headers": ["Em português", "Em romeno"],
+        "rows": [
+          ["**Ninguém** vem.", "[[Nimeni nu vine.]]"],
+          ["**Não** como **nada**.", "[[Nu mănânc nimic.]]"],
+          ["**Nunca** me atraso.", "[[Nu întârzii niciodată.]]"],
+          ["Eu **também não** sei.", "[[Nici eu nu știu.]]"]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "target": "Nimeni nu mănâncă pâinea.",
+        "source": "Ninguém come o pão."
+      },
+      {
+        "target": "Astăzi nu fac nimic.",
+        "source": "Hoje não faço nada."
+      },
+      {
+        "target": "Niciodată nu dorm după-amiaza.",
+        "source": "Nunca durmo à tarde."
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Nimeni vine.",
+        "right": "Nimeni nu vine.",
+        "why": "«Ninguém vem» só nega uma vez. Em romeno, o verbo leva sempre [[nu]]."
+      },
+      {
+        "wrong": "Niciodată beau bere.",
+        "right": "Niciodată nu beau bere.",
+        "why": "«**Nunca** bebo» não tem «não». Em romeno, faz falta."
+      },
+      {
+        "wrong": "— Nu știu. — Și eu nu.",
+        "right": "— Nu știu. — Nici eu.",
+        "why": "«Eu também não» diz-se [[nici eu]]. [[Și eu]] é «eu também», para concordar com uma frase sem [[nu]]."
+      }
+    ]
+  }
+]

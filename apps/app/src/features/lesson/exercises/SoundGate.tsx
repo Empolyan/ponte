@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react';
-import type { SupportedExercise } from '@ponte/core';
+import type { Exercise } from '@ponte/core';
 import { createContext, use, useEffect, useState, type ReactNode } from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { useCourseLanguage } from '../../../components/courseLanguage.ts';
@@ -12,7 +12,7 @@ import { useStep } from '../step.ts';
 const GateContext = createContext<() => void>(() => undefined);
 
 interface SoundGateProps {
-  exercise: SupportedExercise;
+  exercise: Exercise;
   instruction: string;
   /** O que se tem de ouvir para fazer o exercício. */
   texts: readonly string[];

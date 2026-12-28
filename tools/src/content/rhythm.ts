@@ -41,15 +41,18 @@ export function checkRhythm(file: string, unit: Unit, locale: string, report: Re
   const exercises = new Map(unit.exercises.map((exercise) => [exercise.id, exercise]));
   const taught = new Set<string>();
   const vocab = new Map(unit.vocab.map((item) => [item.id, item]));
+  const newForms = new Map(unit.newForms.map((entry) => [entry.id, entry]));
   const grammar = new Map(unit.grammar.map((note) => [note.id, note]));
 
   const examplesOf = (step: Lesson['steps'][number]) => {
     const list =
       step.type === 'vocab'
         ? step.items.flatMap((item) => vocab.get(item)?.examples ?? [])
-        : step.type === 'grammar'
-          ? (grammar.get(step.note)?.examples ?? [])
-          : [];
+        : step.type === 'forms'
+          ? step.items.flatMap((id) => newForms.get(id)?.examples ?? [])
+          : step.type === 'grammar'
+            ? (grammar.get(step.note)?.examples ?? [])
+            : [];
     return list.map(({ target }) => normalise(target, locale));
   };
 

@@ -4,6 +4,7 @@ import {
   audioMapSchema,
   coursePath,
   courseSchema,
+  countWords,
   findForbiddenCharacters,
   languageConfigSchema,
   plainText,
@@ -13,6 +14,7 @@ import {
   type Exercise,
   type LanguageConfig,
   type Lesson,
+  type NewForm,
   type Unit,
   type VocabItem,
 } from '@ponte/core';
@@ -22,6 +24,7 @@ import { checkWordBank, checkWrongOptions } from './alternatives.ts';
 import { checkAgainstCourse, checkGrading, checkTrainedWords } from './consistency.ts';
 import { createCoverage, noteRichTexts, type Coverage } from './coverage.ts';
 import { checkExam } from './exam.ts';
+import { exerciseTexts } from './exercise-texts.ts';
 import { createKnown, type Known } from './known.ts';
 import { checkRhythm } from './rhythm.ts';
 import { hasBrokenMarkup, normalise } from './text.ts';
@@ -137,7 +140,7 @@ export function validateContent(root: string): Issue[] {
         checked.push(
           ...unit.exercises.map((exercise) => ({ file: `${unitPath}/exercises.json`, exercise })),
         );
-        checkUnit(unitPath, unit, language, introduced, coverage, report);
+        checkUnit(unitPath, unit, language, { introduced, coverage, items }, report);
         checkRhythm(`${unitPath}/lessons.json`, unit, language.code, report);
         checkMarkup(unitPath, unit, report);
         checkAlternatives(unitPath, unit, language, known, report);
@@ -216,6 +219,7 @@ function unitIds(unit: Unit): string[] {
     unit.test.id,
     ...unit.objectives.map((o) => o.id),
     ...unit.vocab.map((v) => v.id),
+    ...unit.newForms.map((f) => f.id),
     ...unit.grammar.map((g) => g.id),
     ...unit.dialogues.flatMap((d) => [d.id, ...d.lines.map((line) => line.id)]),
     ...unit.exercises.map((e) => e.id),
@@ -255,8 +259,16 @@ function checkUnit(
   file: string,
   unit: Unit,
   language: LanguageConfig,
-  introduced: Introduced,
-  coverage: Coverage,
+  {
+    introduced,
+    coverage,
+    items: words,
+  }: {
+    introduced: Introduced;
+    coverage: Coverage;
+    /** Todas as palavras do curso, com as formas que as unidades lhes vão juntando. */
+    items: Map<string, VocabItem>;
+  },
   report: Report,
 ) {
   for (const [kind, [min, max]] of Object.entries(UNIT_LIMITS)) {
@@ -270,9 +282,11 @@ function checkUnit(
   const exercises = new Map(unit.exercises.map((exercise) => [exercise.id, exercise]));
   const vocab = new Map(unit.vocab.map((item) => [item.id, item]));
   const grammar = new Map(unit.grammar.map((note) => [note.id, note]));
+  const newForms = new Map(unit.newForms.map((entry) => [entry.id, entry]));
   const dialogues = new Map(unit.dialogues.map((dialogue) => [dialogue.id, dialogue]));
   const unused = {
     vocab: new Set(unit.vocab.map((v) => v.id)),
+    newForms: new Set(newForms.keys()),
     grammar: new Set(unit.grammar.map((g) => g.id)),
     dialogue: new Set(unit.dialogues.map((d) => d.id)),
     exercise: new Set(exercises.keys()),
@@ -290,6 +304,26 @@ function checkUnit(
     coverage.exercise(exercise, `${file}/exercises.json`);
   };
 
+  /** Junta as formas à palavra a partir daqui: antes deste passo, ninguém as aprendeu. */
+  const addForms = (entry: NewForm) => {
+    const word = words.get(entry.item);
+    if (!word || !introduced.vocab.has(entry.item)) {
+      report(file, `${entry.id}: a palavra "${entry.item}" ainda não foi ensinada`);
+      return;
+    }
+    for (const form of Object.keys(entry.forms)) {
+      if (!language.forms.includes(form)) {
+        report(file, `${entry.id}: forma desconhecida "${form}"`);
+      }
+      if (form in word.forms) {
+        report(file, `${entry.id}: "${word.target}" já tem a forma "${form}"`);
+      }
+    }
+    checkMarks(file, { ...entry, target: word.target }, report);
+    words.set(word.id, { ...word, forms: { ...word.forms, ...entry.forms } });
+    coverage.forms(entry, `${file}/unit.json`);
+  };
+
   const walk = (lesson: Lesson) => {
     for (const step of lesson.steps) {
       if (step.type === 'vocab') {
@@ -300,6 +334,12 @@ function checkUnit(
         // Só depois de juntar todas: as palavras do mesmo passo aparecem juntas.
         const items = step.items.flatMap((id) => vocab.get(id) ?? []);
         coverage.teach(items, `${file}/vocab.json`);
+      } else if (step.type === 'forms') {
+        for (const id of step.items) use('newForms', id, step.id);
+        for (const id of step.items) {
+          const entry = newForms.get(id);
+          if (entry) addForms(entry);
+        }
       } else if (step.type === 'grammar') {
         use('grammar', step.note, step.id, introduced.grammar.has(step.note));
         introduced.grammar.add(step.note);
@@ -320,10 +360,12 @@ function checkUnit(
   for (const id of unit.test.exercises) useExercise(id, unit.test.id);
 
   const inTest = new Set(unit.test.exercises);
+  /** O que se pratica: um texto livre não tem correção, por isso ninguém dá pelo erro. */
+  const practice = unit.exercises.filter(
+    ({ id, type }) => !inTest.has(id) && type !== 'freeWriting',
+  );
   for (const item of unit.vocab) {
-    const count = unit.exercises.filter(
-      ({ id, trains }) => !inTest.has(id) && trains.vocab.includes(item.id),
-    ).length;
+    const count = practice.filter(({ trains }) => trains.vocab.includes(item.id)).length;
     if (count < MIN_PRACTICE) {
       report(
         file,
@@ -332,13 +374,25 @@ function checkUnit(
       );
     }
   }
+  for (const { id, item, forms } of unit.newForms) {
+    const texts = Object.values(forms);
+    const isPractised = practice.some(
+      (exercise) =>
+        exercise.trains.vocab.includes(item) &&
+        exerciseTexts(exercise).some(({ text }) => coverage.hasAny(text, texts)),
+    );
+    if (!isPractised) {
+      report(
+        file,
+        `${id}: nenhum exercício fora do teste treina "${texts.join(', ')}". ` +
+          `Junta um que use a forma nova e tenha "${item}" em "trains"`,
+      );
+    }
+  }
   // A revisão diária só usa exercícios de lições e revisões, e a pessoa pode não ter voz.
   for (const note of unit.grammar) {
-    const isReviewed = unit.exercises.some(
-      (exercise) =>
-        !inTest.has(exercise.id) &&
-        !SOUND_TYPES.has(exercise.type) &&
-        exercise.trains.grammar.includes(note.id),
+    const isReviewed = practice.some(
+      (exercise) => !SOUND_TYPES.has(exercise.type) && exercise.trains.grammar.includes(note.id),
     );
     if (!isReviewed) {
       report(file, `${note.id}: falta um exercício sem som, fora do teste, que treine esta nota`);
@@ -348,6 +402,21 @@ function checkUnit(
       report(
         file,
         `${note.id}: a explicação tem ${length} parágrafos; o máximo é ${MAX_NOTE_PARAGRAPHS}`,
+      );
+    }
+  }
+
+  for (const exercise of unit.exercises) {
+    if (exercise.type !== 'freeWriting') continue;
+    const { id, modelAnswer, minWords, maxWords } = exercise;
+    if (inTest.has(id)) {
+      report(file, `${id}: um texto livre não tem nota, por isso não entra num teste`);
+    }
+    const count = countWords(modelAnswer.target);
+    if (count < minWords || count > maxWords) {
+      report(
+        file,
+        `${id}: a resposta-modelo tem ${count} palavras; pedem-se ${minWords} a ${maxWords}`,
       );
     }
   }
@@ -408,7 +477,11 @@ function checkAlternatives(
   }
 }
 
-function checkMarks(file: string, item: VocabItem, report: Report) {
+function checkMarks(
+  file: string,
+  item: Pick<VocabItem, 'id' | 'target' | 'forms' | 'marks'>,
+  report: Report,
+) {
   for (const [key, marked] of Object.entries(item.marks ?? {})) {
     const value = key === 'target' ? item.target : item.forms[key];
     if (value === undefined) {

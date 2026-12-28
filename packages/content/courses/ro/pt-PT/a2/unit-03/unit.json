@@ -1,0 +1,585 @@
+{
+  "id": "a2-u03",
+  "title": "Ce ai făcut ieri?",
+  "titleTranslation": "O que fizeste ontem?",
+  "description": "Contar o que fizeste ontem e no fim de semana, por ordem, e perguntar aos outros como foi.",
+  "objectives": [
+    {
+      "id": "a2-u03.o1",
+      "skill": "speaking",
+      "text": "Consigo contar o que fiz ontem, por ordem."
+    },
+    {
+      "id": "a2-u03.o2",
+      "skill": "interaction",
+      "text": "Consigo perguntar a alguém como correu o fim de semana."
+    },
+    {
+      "id": "a2-u03.o3",
+      "skill": "reading",
+      "text": "Consigo perceber uma mensagem ou publicação sobre acontecimentos passados."
+    },
+    {
+      "id": "a2-u03.o4",
+      "skill": "writing",
+      "text": "Consigo escrever uma mensagem a contar o fim de semana."
+    }
+  ],
+  "newForms": [
+    {
+      "id": "a2-u03.f.a-lucra",
+      "item": "a1-u06.v.a-lucra",
+      "forms": {
+        "participle": "lucrat"
+      },
+      "marks": {
+        "participle": "lucr[at]"
+      },
+      "examples": [
+        {
+          "target": "Am lucrat ieri.",
+          "source": "Trabalhei ontem."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-manca",
+      "item": "a1-u10.v.a-manca",
+      "forms": {
+        "participle": "mâncat"
+      },
+      "marks": {
+        "participle": "mânc[at]"
+      },
+      "examples": [
+        {
+          "target": "Ai mâncat pește?",
+          "source": "Comeste peixe?"
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-cumpara",
+      "item": "a1-u10.v.a-cumpara",
+      "forms": {
+        "participle": "cumpărat"
+      },
+      "marks": {
+        "participle": "cumpăr[at]"
+      },
+      "examples": [
+        {
+          "target": "Cristina a cumpărat mere.",
+          "source": "A Cristina comprou maçãs."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-asculta",
+      "item": "a1-u06.v.a-asculta",
+      "forms": {
+        "participle": "ascultat"
+      },
+      "marks": {
+        "participle": "ascult[at]"
+      },
+      "examples": [
+        {
+          "target": "Ei au ascultat muzică.",
+          "source": "Eles ouviram música."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-invata",
+      "item": "a1-u06.v.a-invata",
+      "forms": {
+        "participle": "învățat"
+      },
+      "marks": {
+        "participle": "învăț[at]"
+      },
+      "examples": [
+        {
+          "target": "Noi am învățat cuvinte noi.",
+          "source": "Aprendemos palavras novas."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-sta",
+      "item": "a1-u09.v.a-sta",
+      "forms": {
+        "participle": "stat"
+      },
+      "marks": {
+        "participle": "st[at]"
+      },
+      "examples": [
+        {
+          "target": "Duminică am stat acasă.",
+          "source": "No domingo fiquei em casa."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-citi",
+      "item": "a1-u06.v.a-citi",
+      "forms": {
+        "participle": "citit"
+      },
+      "marks": {
+        "participle": "cit[it]"
+      },
+      "examples": [
+        {
+          "target": "Ai citit ziarul?",
+          "source": "Leste o jornal?"
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-vorbi",
+      "item": "a1-u06.v.a-vorbi",
+      "forms": {
+        "participle": "vorbit"
+      },
+      "marks": {
+        "participle": "vorb[it]"
+      },
+      "examples": [
+        {
+          "target": "Elena a vorbit cu Nuno.",
+          "source": "A Elena falou com o Nuno."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-veni",
+      "item": "a1-u09.v.a-veni",
+      "forms": {
+        "participle": "venit"
+      },
+      "marks": {
+        "participle": "ven[it]"
+      },
+      "examples": [
+        {
+          "target": "Vlad a venit cu bicicleta.",
+          "source": "O Vlad veio de bicicleta."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-dormi",
+      "item": "a1-u08.v.a-dormi",
+      "forms": {
+        "participle": "dormit"
+      },
+      "marks": {
+        "participle": "dorm[it]"
+      },
+      "examples": [
+        {
+          "target": "Am dormit până la zece.",
+          "source": "Dormi até às dez."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-plati",
+      "item": "a1-u11.v.a-plati",
+      "forms": {
+        "participle": "plătit"
+      },
+      "marks": {
+        "participle": "plăt[it]"
+      },
+      "examples": [
+        {
+          "target": "Cine a plătit?",
+          "source": "Quem pagou?"
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-cobori",
+      "item": "a1-u08.v.a-cobori",
+      "forms": {
+        "participle": "coborât"
+      },
+      "marks": {
+        "participle": "cobor[ât]"
+      },
+      "examples": [
+        {
+          "target": "Am coborât la gară.",
+          "source": "Saí na estação."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-fi",
+      "item": "a1-u01.v.a-fi",
+      "forms": {
+        "participle": "fost"
+      },
+      "examples": [
+        {
+          "target": "Ieri am fost la piață.",
+          "source": "Ontem fui ao mercado."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-avea",
+      "item": "a1-u03.v.a-avea",
+      "forms": {
+        "participle": "avut"
+      },
+      "marks": {
+        "participle": "av[ut]"
+      },
+      "examples": [
+        {
+          "target": "Astăzi am avut două lecții.",
+          "source": "Hoje tive duas aulas."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-face",
+      "item": "a1-u08.v.a-face",
+      "forms": {
+        "participle": "făcut"
+      },
+      "marks": {
+        "participle": "făc[ut]"
+      },
+      "examples": [
+        {
+          "target": "Cine a făcut cafeaua?",
+          "source": "Quem fez o café?"
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-bea",
+      "item": "a1-u10.v.a-bea",
+      "forms": {
+        "participle": "băut"
+      },
+      "marks": {
+        "participle": "bă[ut]"
+      },
+      "examples": [
+        {
+          "target": "Am băut un ceai cald.",
+          "source": "Bebi um chá quente."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-vedea",
+      "item": "a1-u08.v.a-vedea",
+      "forms": {
+        "participle": "văzut"
+      },
+      "marks": {
+        "participle": "văz[ut]"
+      },
+      "examples": [
+        {
+          "target": "Am văzut un film.",
+          "source": "Vi um filme."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-sti",
+      "item": "a1-u09.v.a-sti",
+      "forms": {
+        "participle": "știut"
+      },
+      "marks": {
+        "participle": "ști[ut]"
+      },
+      "examples": [
+        {
+          "target": "Cine a știut?",
+          "source": "Quem soube?"
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-merge",
+      "item": "a1-u07.v.a-merge",
+      "forms": {
+        "participle": "mers"
+      },
+      "marks": {
+        "participle": "mer[s]"
+      },
+      "examples": [
+        {
+          "target": "Am mers la școală pe jos.",
+          "source": "Fui a pé para a escola."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-ajunge",
+      "item": "a1-u08.v.a-ajunge",
+      "forms": {
+        "participle": "ajuns"
+      },
+      "marks": {
+        "participle": "ajun[s]"
+      },
+      "examples": [
+        {
+          "target": "Am ajuns la opt.",
+          "source": "Cheguei às oito."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-aduce",
+      "item": "a1-u11.v.a-aduce",
+      "forms": {
+        "participle": "adus"
+      },
+      "marks": {
+        "participle": "adu[s]"
+      },
+      "examples": [
+        {
+          "target": "Radu a adus vin.",
+          "source": "O Radu trouxe vinho."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-intelege",
+      "item": "a1-u07.v.a-intelege",
+      "forms": {
+        "participle": "înțeles"
+      },
+      "marks": {
+        "participle": "înțele[s]"
+      },
+      "examples": [
+        {
+          "target": "Am înțeles lecția.",
+          "source": "Percebi a lição."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-incepe",
+      "item": "a1-u09.v.a-incepe",
+      "forms": {
+        "participle": "început"
+      },
+      "marks": {
+        "participle": "încep[ut]"
+      },
+      "examples": [
+        {
+          "target": "Filmul a început.",
+          "source": "O filme começou."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-termina",
+      "item": "a1-u09.v.a-termina",
+      "forms": {
+        "participle": "terminat"
+      },
+      "marks": {
+        "participle": "termin[at]"
+      },
+      "examples": [
+        {
+          "target": "Am terminat cartea.",
+          "source": "Acabei o livro."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-pleca",
+      "item": "a1-u08.v.a-pleca",
+      "forms": {
+        "participle": "plecat"
+      },
+      "marks": {
+        "participle": "plec[at]"
+      },
+      "examples": [
+        {
+          "target": "Trenul a plecat la șase.",
+          "source": "O comboio partiu às seis."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-lua",
+      "item": "a1-u10.v.a-lua",
+      "forms": {
+        "participle": "luat"
+      },
+      "marks": {
+        "participle": "lu[at]"
+      },
+      "examples": [
+        {
+          "target": "Am luat un taxi.",
+          "source": "Apanhei um táxi."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-da",
+      "item": "a1-u09.v.a-da",
+      "forms": {
+        "participle": "dat"
+      },
+      "marks": {
+        "participle": "d[at]"
+      },
+      "examples": [
+        {
+          "target": "Am dat un concert la Cluj.",
+          "source": "Dei um concerto em Cluj."
+        }
+      ]
+    },
+    {
+      "id": "a2-u03.f.a-dansa",
+      "item": "a1-u06.v.a-dansa",
+      "forms": {
+        "participle": "dansat"
+      },
+      "marks": {
+        "participle": "dans[at]"
+      },
+      "examples": [
+        {
+          "target": "Ana a dansat mult.",
+          "source": "A Ana dançou muito."
+        }
+      ]
+    }
+  ],
+  "extraWords": [
+    "Ana",
+    "Andrei",
+    "Bogdan",
+    "Brașov",
+    "București",
+    "Cluj",
+    "Cristina",
+    "Duarte",
+    "Elena",
+    "Iași",
+    "Ioana",
+    "Matei",
+    "Mihai",
+    "Nuno",
+    "Pedro",
+    "Radu",
+    "Raluca",
+    "Rita",
+    "Sibiu",
+    "Sofia",
+    "Tiago",
+    "Timișoara",
+    "Vlad",
+    "ați",
+    "n-am",
+    "n-ai",
+    "n-a",
+    "n-ați",
+    "n-au",
+    "azi",
+    "tata"
+  ],
+  "review": {
+    "id": "a2-u03.rev",
+    "title": "Revisão",
+    "goal": "Juntar tudo: os particípios, a negação e a ordem dos acontecimentos.",
+    "minutes": 10,
+    "steps": [
+      {
+        "id": "a2-u03.rev.s01",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.078"
+      },
+      {
+        "id": "a2-u03.rev.s02",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.079"
+      },
+      {
+        "id": "a2-u03.rev.s03",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.080"
+      },
+      {
+        "id": "a2-u03.rev.s04",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.081"
+      },
+      {
+        "id": "a2-u03.rev.s05",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.082"
+      },
+      {
+        "id": "a2-u03.rev.s06",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.083"
+      },
+      {
+        "id": "a2-u03.rev.s07",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.084"
+      },
+      {
+        "id": "a2-u03.rev.s08",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.085"
+      },
+      {
+        "id": "a2-u03.rev.s09",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.086"
+      },
+      {
+        "id": "a2-u03.rev.s10",
+        "type": "exercise",
+        "exercise": "a2-u03.ex.087"
+      }
+    ]
+  },
+  "test": {
+    "id": "a2-u03.test",
+    "passingScore": 0.7,
+    "exercises": [
+      "a2-u03.ex.088",
+      "a2-u03.ex.089",
+      "a2-u03.ex.090",
+      "a2-u03.ex.091",
+      "a2-u03.ex.092",
+      "a2-u03.ex.093",
+      "a2-u03.ex.094",
+      "a2-u03.ex.095",
+      "a2-u03.ex.096",
+      "a2-u03.ex.097",
+      "a2-u03.ex.098",
+      "a2-u03.ex.099",
+      "a2-u03.ex.100"
+    ]
+  }
+}
